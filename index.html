@@ -58,14 +58,18 @@
   .btn-print { flex: 1; padding: 13px; background: #ece7f2; color: #2b1e38; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
 
   /* 동의 체크 및 하단 고지/사업자 정보 */
-  .consent-box { margin-top: 14px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
   .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
   .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
   .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
-  .sub-pay-panel select, .sub-pay-panel input[type="text"] { width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
   .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
 
   .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
@@ -77,7 +81,7 @@
 
   /* 결제 모달 & 약관 모달 */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-  .modal { background: #fff; width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
   .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
   .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
@@ -92,6 +96,7 @@
   @media (max-width: 520px) {
     .row-3 { grid-template-columns: 1fr 1fr; }
     .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -200,7 +205,7 @@
     <div class="notice-box">
       <strong>이용 및 환불 안내</strong>
       · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 지원 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
-      · 무통장입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
+      · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
       · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 텍스트 다운로드를 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
       · 사주 풀이는 전통 명리·데이터 기반의 참고 및 마음 돌봄 콘텐츠이며, 전문적인 의료·법률·투자 판단을 대체하지 않습니다.<br>
       · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
@@ -233,31 +238,63 @@
     </div>
 
     <div class="test-hint">
-      ※ 결제 테스트 안내: 테스트 번호는 <strong>000-0000-0000</strong>, 비밀번호는 <strong>000000</strong>을 기준으로 입력·확인해 주세요.
+      ※ 결제 테스트 안내: 테스트 번호는 <strong>000-0000-0000</strong>, 비밀번호는 <strong>000000</strong>을 입력해 주세요. (실제 PG사 연동 전 테스트 화면입니다.)
     </div>
 
     <div class="pay-methods">
-      <button type="button" class="pay-method active" data-method="CARD" data-label="신용/체크카드">신용/체크카드</button>
+      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
       <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
       <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
       <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
     </div>
 
-    <!-- 기존 신용카드 테스트 입력란 -->
+    <!-- 신용카드 선택 화면 -->
     <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
-      <strong>신용/체크카드 테스트 정보</strong>
-      <label class="sub-label" for="cardTestPhone">연락처 (테스트: 000-0000-0000)</label>
-      <input type="text" id="cardTestPhone" value="000-0000-0000" placeholder="000-0000-0000">
-      <label class="sub-label" for="cardTestPw">결제 비밀번호 (테스트: 000000)</label>
-      <input type="text" id="cardTestPw" value="000000" maxlength="6" placeholder="000000">
+      <strong>신용카드 결제 정보 입력</strong>
+      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <select id="cardIssuerSelect">
+        <option value="KB국민카드" selected>KB국민카드</option>
+        <option value="신한카드">신한카드</option>
+        <option value="BC카드">BC카드</option>
+        <option value="삼성카드">삼성카드</option>
+        <option value="현대카드">현대카드</option>
+        <option value="롯데카드">롯데카드</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">카드번호 (테스트: 0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000" placeholder="0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 / 테스트 000000</label>
+          <input type="password" id="cardPwInput" value="000000" maxlength="6" placeholder="000000">
+        </div>
+      </div>
     </div>
 
-    <!-- 계좌이체 / 무통장입금 및 현금영수증 루틴 -->
+    <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 루틴 -->
     <div class="sub-pay-panel" id="bankTransferPanel">
-      <strong id="bankPanelTitle">계좌이체 / 무통장입금 안내</strong>
+      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <select id="virtualBankSelect">
+          <option value="KB국민은행" selected>KB국민은행</option>
+          <option value="신한은행">신한은행</option>
+          <option value="NH농협은행">NH농협은행</option>
+          <option value="우리은행">우리은행</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+        </div>
+      </div>
+
       <div class="bank-box">
-        <div><strong>입금은행:</strong> KB국민은행</div>
-        <div><strong>계좌번호:</strong> 839202-04-142885</div>
+        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
         <div><strong>예금주:</strong> (주)바이트빈</div>
         <div><strong>입금액:</strong> 19,900원</div>
       </div>
@@ -273,6 +310,9 @@
         <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
         <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
       </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 (테스트: 000000)</label>
+      <input type="password" id="cashPwInput" value="000000" maxlength="6" placeholder="000000">
     </div>
 
     <div class="consent-box">
@@ -384,7 +424,7 @@
 
   let currentReportData = null;
   let selectedPayMethod = "CARD";
-  let selectedPayLabel = "신용/체크카드";
+  let selectedPayLabel = "신용카드";
   let isPaying = false;
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
@@ -730,17 +770,38 @@
       .replace(/"/g, "&quot;");
   }
 
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = {
+      "KB국민은행": "990",
+      "신한은행": "880",
+      "NH농협은행": "770",
+      "우리은행": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
   function syncPaymentPanels() {
     const cardPanel = document.getElementById("cardTestPanel");
     const bankPanel = document.getElementById("bankTransferPanel");
     const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
 
-    if (selectedPayMethod === "TRANSFER" || selectedPayMethod === "VIRTUAL_ACCOUNT") {
+    if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
       cardPanel.style.display = "none";
       bankPanel.style.display = "block";
-      bankTitle.innerText = (selectedPayMethod === "VIRTUAL_ACCOUNT")
-        ? "무통장입금(가상계좌) 및 현금영수증 안내"
-        : "계좌이체 및 현금영수증 안내";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+    } else if (selectedPayMethod === "TRANSFER") {
+      cardPanel.style.display = "none";
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
     } else {
       cardPanel.style.display = "block";
       bankPanel.style.display = "none";
@@ -778,7 +839,7 @@
     });
     el.classList.add("active");
     selectedPayMethod = el.getAttribute("data-method") || "CARD";
-    selectedPayLabel = el.getAttribute("data-label") || "신용/체크카드";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
     syncPaymentPanels();
   }
 
@@ -793,12 +854,35 @@
       return;
     }
 
+    let pwVal = "";
+    let extraInfo = "";
+
     if (selectedPayMethod === "CARD" || selectedPayMethod === "EASY_PAY") {
-      const pwVal = (document.getElementById("cardTestPw").value || "").trim();
-      if (!pwVal) {
-        alert("테스트 결제 비밀번호(000000)를 입력해 주세요.");
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호, 유효기간 및 비밀번호(테스트: 000000)를 입력해 주세요.");
         return;
       }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호(테스트: 000000)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== "000000") {
+      alert("테스트 비밀번호는 000000입니다. 000000을 입력해 주세요.");
+      return;
     }
 
     isPaying = true;
@@ -825,6 +909,7 @@
         amount: PAYMENT_AMOUNT,
         method: selectedPayMethod,
         methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
         depositAccount: DEPOSIT_BANK_INFO,
         cashReceipt: { type: cashType, number: cashNumber },
         buyerSignature: buyerSig,
@@ -834,6 +919,14 @@
 
     closePayModal();
     unlockReportUI();
+    alert(
+      "결제가 완료되었습니다! (테스트 승인)\n" +
+      "· 결제수단: " + selectedPayLabel + "\n" +
+      "· 결제금액: 19,900원\n" +
+      (extraInfo ? "· 상세정보: " + extraInfo + "\n" : "") +
+      "상세 사주 풀이 화면을 확인하실 수 있습니다."
+    );
+
     isPaying = false;
     confirmBtn.disabled = false;
     confirmBtn.innerText = "결제하기";
@@ -958,7 +1051,7 @@
       titleEl.innerText = "이용약관 ((주) 바이트빈)";
       bodyEl.innerText =
         "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
-        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 재회운 풀이 콘텐츠를 웹 화면과 다운로드 형태로 제공합니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금)이며, 무통장입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 재회운 풀이 콘텐츠를 웹 화면과 다운로드 형태로 제공합니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금)이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
         "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
         "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -984,6 +1077,7 @@
     document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
     document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadBtn").addEventListener("click", downloadReport);
     document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
