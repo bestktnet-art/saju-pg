@@ -70,6 +70,7 @@
   }
   .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
   .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
 
   .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
@@ -204,7 +205,7 @@
     <!-- 서비스 이용 및 환불 유의사항 -->
     <div class="notice-box">
       <strong>이용 및 환불 안내</strong>
-      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 지원 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
+      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
       · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
       · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 텍스트 다운로드를 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
       · 사주 풀이는 전통 명리·데이터 기반의 참고 및 마음 돌봄 콘텐츠이며, 전문적인 의료·법률·투자 판단을 대체하지 않습니다.<br>
@@ -238,7 +239,7 @@
     </div>
 
     <div class="test-hint">
-      ※ 결제 테스트 안내: 테스트 번호는 <strong>000-0000-0000</strong>, 비밀번호는 <strong>000000</strong>을 입력해 주세요. (실제 PG사 연동 전 테스트 화면입니다.)
+      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
     </div>
 
     <div class="pay-methods">
@@ -261,8 +262,8 @@
         <option value="롯데카드">롯데카드</option>
       </select>
 
-      <label class="sub-label" for="cardNumberInput">카드번호 (테스트: 0000-0000-0000)</label>
-      <input type="text" id="cardNumberInput" value="0000-0000-0000" placeholder="0000-0000-0000">
+      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
 
       <div class="card-grid-2">
         <div>
@@ -270,10 +271,29 @@
           <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
         </div>
         <div>
-          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 / 테스트 000000</label>
-          <input type="password" id="cardPwInput" value="000000" maxlength="6" placeholder="000000">
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
         </div>
       </div>
+    </div>
+
+    <!-- 간편결제 선택 화면 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>간편결제 수단 선택</strong>
+      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <select id="easyPayProviderSelect">
+        <option value="네이버페이" selected>네이버페이</option>
+        <option value="카카오페이">카카오페이</option>
+        <option value="토스페이">토스페이</option>
+        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
+        <option value="페이코">페이코</option>
+      </select>
+      <div class="easy-pay-note">
+        · 네이버페이, 카카오페이, 토스페이 등 2030세대 이용 비중이 높은 간편결제 화면 흐름을 시뮬레이션합니다.<br>
+        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
     </div>
 
     <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 루틴 -->
@@ -311,8 +331,8 @@
         <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
       </div>
 
-      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 (테스트: 000000)</label>
-      <input type="password" id="cashPwInput" value="000000" maxlength="6" placeholder="000000">
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
     </div>
 
     <div class="consent-box">
@@ -421,6 +441,7 @@
 
   const PAYMENT_AMOUNT = 19900;
   const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const TEST_PW_PREFIX = "00";
 
   let currentReportData = null;
   let selectedPayMethod = "CARD";
@@ -787,26 +808,31 @@
 
   function syncPaymentPanels() {
     const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
     const bankPanel = document.getElementById("bankTransferPanel");
     const bankTitle = document.getElementById("bankPanelTitle");
     const virtualWrap = document.getElementById("virtualAccountSelectWrap");
 
-    if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
-      cardPanel.style.display = "none";
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
       bankPanel.style.display = "block";
       virtualWrap.style.display = "block";
       bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
       updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
     } else if (selectedPayMethod === "TRANSFER") {
-      cardPanel.style.display = "none";
       bankPanel.style.display = "block";
       virtualWrap.style.display = "none";
       bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
     } else {
       cardPanel.style.display = "block";
-      bankPanel.style.display = "none";
     }
-    syncCashReceiptInputVisibility();
   }
 
   function syncCashReceiptInputVisibility() {
@@ -857,20 +883,28 @@
     let pwVal = "";
     let extraInfo = "";
 
-    if (selectedPayMethod === "CARD" || selectedPayMethod === "EASY_PAY") {
+    if (selectedPayMethod === "CARD") {
       pwVal = (document.getElementById("cardPwInput").value || "").trim();
       const issuer = document.getElementById("cardIssuerSelect").value;
       const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
-        alert("카드번호, 유효기간 및 비밀번호(테스트: 000000)를 입력해 주세요.");
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
         return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
-        alert("결제 확인 비밀번호(테스트: 000000)를 입력해 주세요.");
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
         return;
       }
       if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
@@ -880,8 +914,8 @@
       }
     }
 
-    if (pwVal !== "000000") {
-      alert("테스트 비밀번호는 000000입니다. 000000을 입력해 주세요.");
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
       return;
     }
 
@@ -1051,7 +1085,7 @@
       titleEl.innerText = "이용약관 ((주) 바이트빈)";
       bodyEl.innerText =
         "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
-        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 재회운 풀이 콘텐츠를 웹 화면과 다운로드 형태로 제공합니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금)이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 재회운 풀이 콘텐츠를 웹 화면과 다운로드 형태로 제공합니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
         "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
         "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1059,7 +1093,7 @@
       bodyEl.innerText =
         "1. 수집 항목\n사주 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 이름(닉네임), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다.\n\n" +
         "2. 이용 목적\n사주·운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
-        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 결제 처리 및 정산 연동\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
         "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
         "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
     }
