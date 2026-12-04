@@ -338,4 +338,789 @@
       </select>
 
       <div id="cashReceiptNumberWrap">
-        <label class="sub-label" for="cashReceiptNumber">현금영
+        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 약관/개인정보 모달 -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">안내</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
+  const JIJI = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
+  const DDI_NAME = ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"];
+
+  const PREVIEW_OPENERS = [
+    "{name}님({gender}), {ddi}·{dayGanJi} 일주({hourShort})로 보면 두 사람 사이에 남아 있던 마음이 아직 완전히 식지 않고 다시 흔들리고 있습니다.",
+    "{name}님({gender})이 지닌 {dayGanJi} 일주와 {ddi}({hourShort})의 흐름은 잊으려 해도 자꾸 떠오르는 그 사람과의 마음을 조용히 비추고 있습니다.",
+    "{name}님({gender})의 {ddi} · {dayGanJi} 일주({hourShort})를 보면 지난 추억이 단순한 과거로 끝나지 않고 지금 마음속에서 다시 살아나고 있습니다.",
+    "{name}님({gender})의 {ddi} 기운과 {dayGanJi} 일주({hourShort})는 감정의 파도가 한풀 가라앉은 뒤 진짜 속마음이 드러나는 자리에 서 있습니다."
+  ];
+
+  const PREVIEW_DETAILS = [
+    "상대방 역시 {name}님({gender})과의 기억이 문득 떠오를 때가 잦아지며, 마음 한구석이 허전해지는 순간들이 늘어나고 있습니다.",
+    "겉으로는 아무렇지 않게 지내려 해도, {name}님({gender})과 함께했던 편하고 따뜻했던 시간의 잔상이 상대 마음속에 선명하게 남아 있습니다.",
+    "말은 아끼고 있지만 속으로는 {name}님({gender})이 지금 어떻게 지내는지, 혹시 같은 마음일지 조심스럽게 궁금해하는 기운이 느껴집니다.",
+    "서로 거리를 둔 시간이 쌓였지만 {name}님({gender})이 남긴 다정한 인상이 쉽게 지워지지 않아 마음이 다시 기울 여지가 남아 있습니다."
+  ];
+
+  const VIBE_SLOTS = [
+    "하루 일을 마치고 집에 돌아와 마음이 편해지는 저녁 무렵",
+    "혼자 조용히 시간을 보내며 생각이 많아지는 밤",
+    "바쁜 일과가 지나가고 한숨 돌리는 여유로운 시간",
+    "주말을 앞두거나 마음이 한결 가벼워지는 순간",
+    "익숙한 노래나 풍경에 문득 마음이 약해지는 때",
+    "억지로 애쓰지 않아도 감정이 차분히 가라앉는 시간"
+  ];
+
+  const TRIGGER_STYLES = [
+    "문득 생각나서 건네는 짧은 안부 메시지",
+    "예전에 함께 나눴던 이야기나 사진이 떠오른 가벼운 질문",
+    "오래 고민하다가 용기 내어 보내는 조심스러운 연락",
+    "잘 지내는지 궁금해하다 자연스럽게 이어지는 대화",
+    "서운했던 마음은 내려놓고 건네는 따뜻한 인사",
+    "부담 없이 웃으며 답할 수 있는 가벼운 말 걸기"
+  ];
+
+  const MIND_PROFILES = [
+    {
+      summary: "겉으로는 무심해 보여도 혼자 있으면 {name}님({gender}) 생각이 자꾸 맴돌며 마음이 쓰이는 상태입니다.",
+      body: "상대방은 아무렇지 않은 척 지내려 하지만, 혼자 있는 시간이 길어질수록 {name}님({gender})과 나눴던 대화와 온기가 자꾸 떠오릅니다. 지금 연락해도 될지 혼자 재어 보면서도 쉽게 용기를 내지 못하는 마음이 큽니다."
+    },
+    {
+      summary: "자존심과 현실적인 고민 때문에 선뜻 먼저 다가서지 못하지만, 마음 속에는 아쉬움과 미련이 남아 있습니다.",
+      body: "헤어질 때는 감정이 앞서거나 표현을 서툴게 했던 부분이 있어, 시간이 갈수록 {name}님({gender})의 진심이 더 크게 느껴집니다. 거절당할까 봐 망설이는 마음이 앞서므로, 다그치기보다 마음을 열 시간을 주는 것이 좋습니다."
+    },
+    {
+      summary: "서운했던 감정은 많이 가라앉고, 함께 있을 때 편하고 다정했던 기억이 다시 살아나는 때입니다.",
+      body: "시간이 흐르면서 날카로웠던 감정은 누그러지고, {name}님({gender})과 함께했을 때의 편안함과 익숙함이 더 또렷해지고 있습니다. 상대도 예전처럼 편하게 웃으며 이야기할 수 있을지 조심스럽게 마음을 살피고 있습니다."
+    },
+    {
+      summary: "마음은 이미 많이 기울었지만, 어떤 말로 먼저 다가가야 할지 몰라 망설이는 눈치 상태입니다.",
+      body: "상대방은 {name}님({gender})의 소식이 궁금하면서도 '갑자기 연락하면 부담스럽지 않을까' 하고 스스로 멈칫하고 있습니다. 무거운 이야기보다 가볍고 따뜻한 계기가 생기면 마음이 훨씬 쉽게 움직일 수 있습니다."
+    }
+  ];
+
+  const ACTION_PROFILES = [
+    {
+      stance: "먼저 연락 추천",
+      summary: "「먼저 연락 추천」 {timingWindow}에는 {name}님({gender})이 짧고 부담 없는 안부로 먼저 말을 꺼내는 편이 좋습니다.",
+      body: "[먼저 연락 추천] 상대도 망설이며 눈치를 보고 있으니, {name}님({gender})이 먼저 가볍게 다가가는 쪽이 흐름을 빠르게 엽니다. 1) 첫 메시지는 '잘 지내? 오늘 문득 생각나서'처럼 답하기 편한 한 줄로 보내세요. 2) 상대가 조심스럽게 답하더라도 곧바로 재회 얘기를 꺼내지 말고 편한 대화부터 이어가세요. 3) 답장이 조금 늦더라도 재촉하지 말고 여유롭게 기다려 주세요."
+    },
+    {
+      stance: "기다림 추천",
+      summary: "「기다림 추천」 {timingWindow}까지는 {name}님({gender})이 먼저 재촉하기보다 상대가 마음을 정리하고 다가올 때까지 기다리는 편이 좋습니다.",
+      body: "[기다림 추천] 상대 마음에 아직 정리할 고민이 남아 있어, 지금 먼저 다가가면 방어심이 앞설 수 있습니다. 1) 당장은 연락을 서두르지 말고 {name}님({gender})의 일상을 챙기며 마음을 차분히 가라앉히세요. 2) 상대에게 먼저 연락이 올 때는 차갑게 밀어내기보다 따뜻하고 담담하게 받아 주세요. 3) 대화가 자연스럽게 이어질 때까지 만남을 서두르지 않는 것이 유리합니다."
+    },
+    {
+      stance: "먼저 연락 추천",
+      summary: "「먼저 연락 추천」 {timingWindow} 무렵 마음이 다시 이어질 여지가 열리니, 부담 없는 계기를 살려 먼저 인사해 보세요.",
+      body: "[먼저 연락 추천] 두 사람 사이의 서먹함이 한결 누그러졌으므로, {name}님({gender})이 먼저 건네는 다정한 한마디가 좋은 시작이 됩니다. 1) 과거의 잘못이나 서운함을 꺼내기보다 지금 편하게 주고받을 수 있는 가벼운 주제로 말을 거세요. 2) {timingWindow} 중 {vibeSlot}에 맞춰 부담 없이 메시지를 보내 보세요. 3) 반응이 천천히 오더라도 조급해하지 말고 차분한 온도를 지켜 주세요."
+    },
+    {
+      stance: "기다림 추천",
+      summary: "「기다림 추천」 {timingWindow} 전후까지는 먼저 연락해 마음을 재촉하기보다, {name}님({gender})의 페이스를 지키며 상대의 움직임을 기다리는 편이 안전합니다.",
+      body: "[기다림 추천] 상대방이 혼자 마음을 굳히는 시간이 필요하므로, 지금은 {name}님({gender})이 한 걸음 물러나 기다리는 편이 훨씬 좋습니다. 1) 연락하고 싶은 마음이 올라와도 길고 감정적인 메시지는 참아 주세요. 2) {timingWindow} 전후로 상대의 말투나 반응에 변화가 보일 때 자연스럽게 호흡을 맞추세요. 3) 기다리는 동안 {name}님({gender}) 스스로를 잘 돌보며 단단한 마음을 지켜 주세요."
+    }
+  ];
+
+  const PAYMENT_AMOUNT = 19900;
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const TEST_PW_PREFIX = "00";
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "신용카드";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  function isRestrictedUnder18(dateStr) {
+    if (!dateStr) return false;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age <= 17;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "재회운 핵심 흐름" : "[무료 맛보기] 재회운 핵심 흐름";
+  }
+
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate;
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem("saju_report_data");
+      sessionStorage.removeItem("saju_verified_payment");
+      sessionStorage.removeItem("saju_pending_order");
+    } catch (e) {}
+
+    document.getElementById("userName").value = "";
+    document.getElementById("gender").value = "F";
+    document.getElementById("calendarType").value = "solar";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("birthHour").value = "unknown";
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "재회운 확인하기" : "재회운 미리보기";
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function formatMonthDay(year, monthIndex0, dayOfMonth) {
+    const dt = new Date(year, monthIndex0, dayOfMonth);
+    return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
+  }
+
+  function getUpcomingPeriodCandidates(now) {
+    const y = now.getFullYear();
+    const m0 = now.getMonth();
+    const d = now.getDate();
+    const curM = (m0 + 1) + "월";
+    const nextM = (((m0 + 1) % 12) + 1) + "월";
+
+    const w1Start = formatMonthDay(y, m0, d);
+    const w1End = formatMonthDay(y, m0, d + 6);
+    const w2Start = formatMonthDay(y, m0, d + 7);
+    const w2End = formatMonthDay(y, m0, d + 14);
+    const w3Start = formatMonthDay(y, m0, d + 15);
+    const w3End = formatMonthDay(y, m0, d + 24);
+
+    if (d <= 10) {
+      return [
+        curM + " 중순(11~15일 무렵)",
+        curM + " 하순(20~25일 전후)",
+        nextM + " 첫째 주(1~7일 사이)",
+        w1Start + "~" + w1End + " 사이",
+        w2Start + "~" + w2End + " 무렵"
+      ];
+    }
+    if (d <= 20) {
+      return [
+        curM + " 하순(21~27일 무렵)",
+        nextM + " 첫째 주(1~7일 사이)",
+        nextM + " 둘째 주(8~14일 전후)",
+        w1Start + "~" + w1End + " 사이",
+        w2Start + "~" + w2End + " 무렵"
+      ];
+    }
+    return [
+      w1Start + "~" + w1End + " (" + curM + " 말~" + nextM + " 초순)",
+      nextM + " 첫째 주~둘째 주(1~12일 무렵)",
+      nextM + " 중순(11~18일 전후)",
+      nextM + " 하순(20일 이후)",
+      w2Start + "~" + w2End + " 무렵",
+      w3Start + "~" + w3End + " 사이"
+    ];
+  }
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "")
+      .replace(/\{name\}/g, vars.name || "")
+      .replace(/\{gender\}/g, vars.gender || "")
+      .replace(/\{ddi\}/g, vars.ddi || "")
+      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
+      .replace(/\{hourShort\}/g, vars.hourShort || "")
+      .replace(/\{mJi\}/g, vars.mJi || "")
+      .replace(/\{dJi\}/g, vars.dJi || "")
+      .replace(/\{timingWindow\}/g, vars.timingWindow || "")
+      .replace(/\{vibeSlot\}/g, vars.vibeSlot || "");
+  }
+
+  function buildHighlightedTimingHtml(data) {
+    const safeName = escapeHtml(data.name || "의뢰인");
+    const safeGender = escapeHtml(data.gender || "여성");
+    const safeDdi = escapeHtml(data.ddi || "");
+    const safeDayGanJi = escapeHtml(data.dayGanJi || "");
+    const safeHourText = escapeHtml(data.hourText || "");
+    const safeTiming = '<span class="timing-highlight">' + escapeHtml(data.timingWindow || "") + '</span>';
+    const safeVibe = escapeHtml(data.vibeSlot || "");
+    const safeTrigger = escapeHtml(data.triggerStyle || "");
+
+    return (
+      safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
+      ")를 보면, <span class=\"timing-highlight\">연락이나 재회 물꼬가 트일 결정적 시기는 " +
+      escapeHtml(data.timingWindow || "") + "입니다</span>. 특히 " + safeVibe + "에 " +
+      safeTrigger + "이 오가며 멈춰 있던 공기가 부드럽게 풀릴 수 있습니다. 막연히 기다리기보다 " +
+      safeTiming + " 전후로 마음의 변화를 차분히 살펴보세요."
+    );
+  }
+
+  function runPreview() {
+    const rawNameInput = (document.getElementById("userName").value || "").trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "남성" : "여성";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const calendarLabel = calendarType === "lunar" ? "음력" : "양력";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    if (!dateStr) {
+      alert("생년월일을 입력해 주세요.");
+      return;
+    }
+
+    if (isRestrictedUnder18(dateStr)) {
+      const nameForRestricted = rawNameInput || "의뢰인";
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">이용 제한 안내</div>';
+      document.getElementById("userSummaryTitle").innerText = nameForRestricted + "님 (" + gender + ")";
+      document.getElementById("sajuMetaText").innerText = "생년월일: " + calendarLabel + " " + dateStr + " · 만 17세 이하 사주 풀이 불가";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    if (isReportUnlocked && paidCustomerSignature) {
+      const currentSig = normalizeIdentitySignature(rawNameInput || "의뢰인", genderCode, calendarType, dateStr);
+      if (currentSig === paidCustomerSignature && currentReportData) {
+        renderReportToDOM(currentReportData);
+        document.getElementById("resultSection").style.display = "block";
+        unlockReportUI();
+        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      resetToInitialScreen();
+      return;
+    }
+
+    const name = rawNameInput || "의뢰인";
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+    let solarMonth = m;
+    if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+    if (solarMonth <= 0) solarMonth += 12;
+    const mJi = (solarMonth + 1) % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const now = new Date();
+    const curMonthNum = now.getMonth() + 1;
+    const curDayNum = now.getDate();
+
+    const ddi = DDI_NAME[yJi];
+    const dayGanJi = CHEONGAN[dGan] + JIJI[dJi];
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourJiName = JIJI[((hourNum % 12) + 12) % 12];
+    const hourShort = isHourUnknown ? "시각 미상" : (hourJiName + " 시주");
+    const hourText = isHourUnknown ? "태어난 시: 모름(삼주 기준 풀이)" : "태어난 시: " + hourJiName + " 기준";
+    const birthDisplay = calendarLabel + " " + dateStr;
+    const sajuText = "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + CHEONGAN[mGan] + JIJI[mJi] + " · 일 " + dayGanJi + " · " + calendarLabel + " · 성별 " + gender + " (" + hourText + ")";
+
+    const genderOffset = (genderCode === "M") ? 1 : 0;
+    const hourSeed = isHourUnknown ? 2 : hourNum;
+    const timeSeed = curMonthNum + curDayNum;
+
+    const tplVars = {
+      name: name,
+      gender: gender,
+      ddi: ddi,
+      dayGanJi: dayGanJi,
+      hourShort: hourShort,
+      mJi: JIJI[mJi],
+      dJi: JIJI[dJi],
+      timingWindow: "",
+      vibeSlot: ""
+    };
+
+    const upcomingPeriods = getUpcomingPeriodCandidates(now);
+    const openerIdx = (yJi + m + d + hourSeed + genderOffset + timeSeed) % PREVIEW_OPENERS.length;
+    const detailIdx = (dayCycle + mJi + dJi + hourSeed + genderOffset + timeSeed) % PREVIEW_DETAILS.length;
+
+    const periodIdx = (yJi * 3 + m * 2 + d + hourSeed * 2 + genderOffset + timeSeed) % upcomingPeriods.length;
+    const slotIdx = (dayCycle + mJi + hourSeed * 3 + genderOffset + curDayNum) % VIBE_SLOTS.length;
+    const triggerIdx = (mJi * 2 + dJi + hourSeed + genderOffset + timeSeed) % TRIGGER_STYLES.length;
+    const mindIdx = (dayCycle + yJi + genderOffset + curMonthNum) % MIND_PROFILES.length;
+    const actionIdx = (mJi + hourSeed + genderOffset + curDayNum) % ACTION_PROFILES.length;
+
+    const timingWindow = upcomingPeriods[periodIdx];
+    const vibeSlot = VIBE_SLOTS[slotIdx];
+    const triggerStyle = TRIGGER_STYLES[triggerIdx];
+
+    tplVars.timingWindow = timingWindow;
+    tplVars.vibeSlot = vibeSlot;
+
+    const previewText =
+      applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " +
+      applyTextTemplate(PREVIEW_DETAILS[detailIdx], tplVars);
+
+    const mindProfile = MIND_PROFILES[mindIdx];
+    const summaryMind = "한 줄 요약: " + applyTextTemplate(mindProfile.summary, tplVars);
+    const detailMind = applyTextTemplate(mindProfile.body, tplVars);
+
+    const summaryTiming = "한 줄 요약: " + timingWindow + ", " + vibeSlot + "에 " + triggerStyle + "로 이어지기 쉽습니다.";
+    const detailTiming =
+      name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
+      ")를 보면, 연락이나 재회 물꼬가 트일 결정적 시기는 " + timingWindow + "입니다. 특히 " + vibeSlot + "에 " +
+      triggerStyle + "이 오가며 멈춰 있던 공기가 부드럽게 풀릴 수 있습니다. 막연히 기다리기보다 " +
+      timingWindow + " 전후로 마음의 변화를 차분히 살펴보세요.";
+
+    const actionProfile = ACTION_PROFILES[actionIdx];
+    const summaryAction = "한 줄 요약: " + applyTextTemplate(actionProfile.summary, tplVars);
+    const detailAction = applyTextTemplate(actionProfile.body, tplVars);
+
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      ddi: ddi,
+      dayGanJi: dayGanJi,
+      hourText: hourText,
+      saju: sajuText,
+      timingWindow: timingWindow,
+      vibeSlot: vibeSlot,
+      triggerStyle: triggerStyle,
+      previewText: previewText,
+      summaryMind: summaryMind,
+      detailMind: detailMind,
+      summaryTiming: summaryTiming,
+      detailTiming: detailTiming,
+      summaryAction: summaryAction,
+      detailAction: detailAction
+    };
+
+    renderReportToDOM(currentReportData);
+
+    try {
+      sessionStorage.setItem("saju_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "남성" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) {
+      genderSelect.value = resolvedGenderCode;
+    }
+    const calendarSelect = document.getElementById("calendarType");
+    if (calendarSelect && data.calendarType) {
+      calendarSelect.value = data.calendarType;
+    }
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · 일주 기운 정밀 매칭 결과</div>';
+
+    document.getElementById("userSummaryTitle").innerText = data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 재회운 진단";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("previewText").innerText = data.previewText;
+
+    document.getElementById("summaryMind").innerText = data.summaryMind;
+    document.getElementById("detailMind").innerText = data.detailMind;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("detailTiming").innerHTML = buildHighlightedTimingHtml(data);
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+    document.getElementById("detailAction").innerText = data.detailAction;
+    syncCoreFlowHeading(isReportUnlocked);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = {
+      "KB국민은행": "990",
+      "신한은행": "880",
+      "NH농협은행": "770",
+      "우리은행": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 재회운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 재회운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    const orderId = "SAJU_KO_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr
+    );
+
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem("saju_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    unlockReportUI();
+    alert(
+      "결제가 완료되었습니다! (테스트 승인)\n" +
+      "· 결제수단: " + selectedPayLabel + "\n" +
+      "· 결제금액: 19,900원\n" +
+      (extraInfo ? "· 상세정보: " + extraInfo + "\n" : "") +
+      "상세 사주 풀이 화면을 확인하실 수 있습니다."
+    );
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI() {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "남성" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr
+      );
+    }
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 재회운 풀이 콘텐츠를 웹 화면과 인쇄/PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n사주 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 이름(닉네임), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다.\n\n" +
+        "2. 이용 목적\n사주·운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !isRestrictedUnder18(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "남성" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI();
+        }
+      }
+    } catch (e) {
+      console.error("결제 상태 복원 중 오류:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
