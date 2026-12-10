@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연애운 결제 완료</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background: #f6f4fa;
+      color: #1f2430;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #e4e7ec;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(31, 36, 48, 0.06);
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #5b2c83;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .meta {
+      margin-top: 14px;
+      padding: 12px;
+      background: #faf7fd;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #475467;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 style="margin: 0 0 8px; font-size: 1.45rem;">결제가 완료되었습니다</h1>
+    <p style="margin: 0; color: #475467;">연애운 정밀 사주 풀이가 준비되었습니다. 아래 버튼을 눌러 본문을 확인하세요.</p>
+    <div id="orderMeta" class="meta"></div>
+    <a id="backLink" class="btn" href="index.html">연애운 본문 보러 가기</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get("orderId") || "테스트 주문번호";
+    const returnTo = params.get("returnTo") || "index.html";
+    document.getElementById("orderMeta").innerHTML =
+      `<div><strong>상품명:</strong> 연애운 정밀 사주 풀이</div>
+       <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+       <div><strong>주문번호:</strong> ${orderId}</div>`;
+    document.getElementById("backLink").href = returnTo;
+  </script>
+</body>
+</html>
