@@ -1,452 +1,1225 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>지금 내게 다가오는 연애운의 흐름</title>
-  <style>
-    :root {
-      --bg: #f6f4fa;
-      --card: #ffffff;
-      --primary: #5b2c83;
-      --primary-dark: #431d63;
-      --accent: #e91e63;
-      --text: #1f2430;
-      --muted: #667085;
-      --border: #e4e7ec;
-      --soft: #faf7fd;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .wrap { max-width: 720px; margin: 28px auto 60px; padding: 0 16px; }
-    .hero {
-      background: linear-gradient(135deg, #2a1042, #5b2c83);
-      color: #fff;
-      border-radius: 18px 18px 0 0;
-      padding: 28px 24px;
-      text-align: center;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: 1.65rem; }
-    .hero p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 18px 18px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(31, 36, 48, 0.06);
-    }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d0d5dd;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      background: #fff;
-    }
-    .notice {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: var(--soft);
-      border-radius: 10px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .btn-primary {
-      width: 100%;
-      margin-top: 16px;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .result-box {
-      margin-top: 24px;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      display: none;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: #f3e8ff;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-    .locked-area { position: relative; margin-top: 16px; }
-    .blurred { filter: blur(6px); user-select: none; pointer-events: none; }
-    .lock-overlay {
-      margin-top: 12px;
-      padding: 18px;
-      border-radius: 12px;
-      background: #fdf4ff;
-      border: 1px solid #e9d5ff;
-      text-align: center;
-    }
-    .btn-pay {
-      padding: 12px 22px;
-      border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .btn-sub {
-      padding: 10px 14px;
-      border: 1px solid #d0d5dd;
-      border-radius: 10px;
-      background: #fff;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .compat-box {
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 14px;
-      border: 1px dashed #c084fc;
-      background: #faf5ff;
-      display: none;
-    }
-    .footer {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal {
-      width: 100%; max-width: 440px; background: #fff; border-radius: 16px; padding: 22px;
-    }
-    @media print {
-      .btn-primary, .btn-pay, .actions, .lock-overlay, .modal-backdrop { display: none !important; }
-      .blurred { filter: none !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지금 내게 다가오는 연애운의 흐름</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.5; }
+
+  /* 결과 영역 */
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+
+  /* 잠금(블러) 영역 */
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; filter: blur(5px); user-select: none; pointer-events: none; transition: filter 0.3s ease; }
+  .locked-content.unlocked { filter: none; user-select: auto; pointer-events: auto; }
+  .locked-content h4 { margin: 14px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+  .timing-highlight { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; color: #3b1d54; background: #f4eef9; padding: 1px 4px; border-radius: 4px; }
+
+  .paywall-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.96) 45%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+  }
+  .paywall-overlay p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-overlay span { font-size: 13px; color: #666; margin-bottom: 16px; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  /* 궁합 연결 박스 (인연의 움직임 판정 + 결제 완료 시에만 노출) */
+  .compat-box { display: none; margin-top: 18px; padding: 18px; border-radius: 12px; background: #faf8fc; border: 1px dashed #9d75c2; }
+  .compat-box h4 { margin: 4px 0 8px; font-size: 15px; color: #2b1e38; }
+  .compat-box p { margin: 0 0 12px; font-size: 13px; color: #555; line-height: 1.6; }
+  .btn-compat { width: 100%; padding: 12px; background: #4a2c5e; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 4px; }
+  .btn-compat:hover { background: #371f47; }
+  .compat-result { margin-top: 12px; padding: 12px; background: #fff; border-radius: 8px; border: 1px solid #e6dff0; font-size: 13.5px; color: #222; line-height: 1.65; }
+
+  /* 인쇄 / PDF 저장 영역 */
+  .download-area { display: none; margin-top: 18px; }
+  .btn-print { width: 100%; padding: 13px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-print:hover { background: #3f2b52; }
+
+  /* 동의 체크 및 하단 고지/사업자 정보 */
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  /* 결제 모달 & 약관 모달 */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.7; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <h1>지금 내게 다가오는 연애운의 흐름</h1>
-      <p>마음이 머무는 순간이나 새로운 인연이 궁금하다면, 생년월일로 현재 연애 기운을 살펴보세요.</p>
+
+<div class="wrap">
+  <div class="header">
+    <h1>지금 내게 다가오는 연애운의 흐름</h1>
+    <p>마음이 머무는 순간이나 다가올 인연이 궁금하다면, 생년월일 입력으로 현재 연애 기운을 조용히 살펴보세요.</p>
+  </div>
+
+  <!-- 생년월일 및 태어난 시 입력 -->
+  <div class="section">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">이름 (또는 닉네임)</label>
+        <input type="text" id="userName" placeholder="예: 김지민" value="김지민">
+      </div>
+      <div class="field">
+        <label for="gender">성별</label>
+        <select id="gender">
+          <option value="F">여성</option>
+          <option value="M">남성</option>
+        </select>
+      </div>
     </div>
 
-    <div class="panel">
-      <form id="loveForm">
-        <div class="grid">
-          <div>
-            <label for="userName">이름 (또는 닉네임)</label>
-            <input id="userName" type="text" placeholder="예: 김지민" required />
-          </div>
-          <div>
-            <label for="gender">성별</label>
-            <select id="gender">
-              <option value="female">여성</option>
-              <option value="male">남성</option>
-            </select>
-          </div>
-          <div>
-            <label for="calendarType">양력 / 음력</label>
-            <select id="calendarType">
-              <option value="solar">양력</option>
-              <option value="lunar">음력</option>
-            </select>
-          </div>
-          <div>
-            <label for="birthDate">생년월일</label>
-            <input id="birthDate" type="date" required />
-          </div>
-        </div>
-        <div style="margin-top: 14px;">
-          <label for="birthTime">태어난 시간</label>
-          <select id="birthTime">
-            <option value="unknown">모름 (시간 미상)</option>
-            <option value="early_morning">새벽 (01:30~05:29)</option>
-            <option value="morning">아침·오전 (05:30~11:29)</option>
-            <option value="afternoon">오후 (11:30~17:29)</option>
-            <option value="evening">저녁·밤 (17:30~23:29)</option>
-            <option value="late_night">심야 (23:30~01:29)</option>
-          </select>
-        </div>
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">양력 / 음력</label>
+        <select id="calendarType">
+          <option value="solar" selected>양력</option>
+          <option value="lunar">음력</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">생년월일</label>
+        <input type="date" id="birthDate" value="1994-01-01">
+      </div>
+      <div class="field">
+        <label for="birthHour">태어난 시간</label>
+        <select id="birthHour">
+          <option value="unknown" selected>모름 (시간 미상)</option>
+          <option value="0">자시 (23:30~01:29)</option>
+          <option value="1">축시 (01:30~03:29)</option>
+          <option value="2">인시 (03:30~05:29)</option>
+          <option value="3">묘시 (05:30~07:29)</option>
+          <option value="4">진시 (07:30~09:29)</option>
+          <option value="5">사시 (09:30~11:29)</option>
+          <option value="6">오시 (11:30~13:29)</option>
+          <option value="7">미시 (13:30~15:29)</option>
+          <option value="8">신시 (15:30~17:29)</option>
+          <option value="9">유시 (17:30~19:29)</option>
+          <option value="10">술시 (19:30~21:29)</option>
+          <option value="11">해시 (21:30~23:29)</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ 1~2월 초순(입춘·설날 전) 출생자는 명리 연도 기준으로 전년도 띠가 적용되며, 1994년 입춘 이후 출생자부터 개띠로 반영됩니다. 만 17세 이하(남녀 모두)는 사주 풀이가 제한됩니다.</div>
 
-        <div class="notice">
-          ※ 입춘·설날 전후 출생자는 명리 기준에 따라 연도 기운이 달라질 수 있으며, 만 17세 이하는 이용이 제한됩니다.
-        </div>
+    <button type="button" class="btn-primary" id="previewBtn">연애운 미리보기</button>
+  </div>
 
-        <button id="previewBtn" class="btn-primary" type="submit">연애운 미리보기</button>
-      </form>
+  <!-- 결과 및 맛보기 + 잠금 -->
+  <div class="section" id="resultSection">
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
 
-      <div id="resultSection" class="result-box">
-        <span id="flowBadge" class="badge">[무료 맛보기] 연애운 핵심 흐름</span>
-        <h2 id="previewTitle" style="margin: 4px 0 10px; font-size: 1.25rem;"></h2>
-        <p id="previewSummary" style="margin: 0;"></p>
+    <!-- 만 17세 이하 이용 제한 안내 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>만 17세 이하 사주 풀이 불가 안내</h3>
+      <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 사주 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+    </div>
 
-        <div class="locked-area">
-          <div id="detailContent" class="blurred">
-            <h3>1. 현재 나의 연애 기운과 끌림의 결</h3>
-            <p id="sec1Text"></p>
-            <h3>2. 인연이 움직이거나 다가오는 시기</h3>
-            <p id="sec2Text"></p>
-            <h3>3. 관계가 깊어지기 위한 실전 조언</h3>
-            <p id="sec3Text"></p>
-          </div>
+    <div id="normalReportWrap">
+      <!-- 무료 맛보기 영역 -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">[무료 맛보기] 연애운 핵심 흐름</h3>
+        <p id="previewText"></p>
+      </div>
 
-          <div id="lockBox" class="lock-overlay">
-            <p style="margin: 0 0 10px; font-weight: 700;">연애운 정밀 사주 풀이 (19,900원, VAT 포함)</p>
-            <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--muted);">
-              결제 완료 시 상세 풀이 3단 구성과 텍스트 저장(.txt), 인쇄/PDF 저장이 열립니다.
-            </p>
-            <button id="openPayBtn" class="btn-pay" type="button">상세 연애운 열람하기 (19,900원)</button>
-          </div>
-        </div>
+      <!-- 하단 가림 + 결제 유도 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 현재 나의 연애 기운과 끌림의 결</h4>
+          <div class="one-line-summary" id="summaryMind"></div>
+          <p id="detailMind"></p>
 
-        <div id="unlockedActions" class="actions" style="display: none;">
-          <button id="downloadTxtBtn" class="btn-sub" type="button">풀이 텍스트(.txt) 저장</button>
-          <button id="printPdfBtn" class="btn-sub" type="button">인쇄 / PDF 저장</button>
+          <h4>2. 인연이 움직이거나 다가오는 시기</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <p id="detailTiming"></p>
+
+          <h4>3. 관계가 깊어지기 위한 실전 조언</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <p id="detailAction"></p>
         </div>
 
-        <!-- 인연의 움직임(approach) 판정 시에만 노출, 기다림(wait) 시 숨김 -->
-        <div id="compatibilityBox" class="compat-box">
-          <span class="badge">인연의 움직임 감지 · 선택 연결</span>
-          <h3 style="margin: 4px 0 8px;">마음에 걸리는 그 사람, 생년월일을 아시나요?</h3>
-          <p style="margin: 0 0 12px; font-size: 0.93rem; color: var(--muted);">
-            가까운 시일에 인연의 접점과 움직임이 열리는 흐름이 보입니다. 염두에 둔 상대가 있다면 상대방 정보를 입력해 궁합 흐름도 살펴보세요.
-          </p>
-          <div class="grid">
-            <div>
-              <label for="partnerName">상대방 이름 (또는 닉네임)</label>
-              <input id="partnerName" type="text" placeholder="예: 박준호" />
-            </div>
-            <div>
-              <label for="partnerBirthDate">상대방 생년월일</label>
-              <input id="partnerBirthDate" type="date" />
-            </div>
-          </div>
-          <button id="checkCompatBtn" class="btn-sub" style="margin-top: 12px;" type="button">
-            상대방과의 궁합 흐름 미리보기
-          </button>
-          <div id="compatPreview" style="margin-top: 12px; font-size: 0.94rem;"></div>
+        <div class="paywall-overlay" id="paywallOverlay">
+          <p>결제를 하시면 상세한 풀이를 드립니다</p>
+          <span>한 줄 요약 + 연애 기운 · 인연이 다가오는 시기 · 관계 발전 조언 전체 열람</span>
+          <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
         </div>
       </div>
 
-      <div class="footer">
-        <div>(주) 바이트빈 | 대표자: 황철우 | 사업자등록번호: 371-03-04592 | 통신판매업 신고: 신고 준비 중</div>
-        <div>사업장 소재지: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)</div>
-        <div>고객문의: bytebean.contact@gmail.com | 연락처: 010-9878-9918</div>
-        <div style="margin-top: 6px;">
-          디지털 콘텐츠 열람 완료 후 단순 변심 환불은 제한되며, 시스템·제공 오류 등 당사 귀책 시 확인 후 재제공 또는 환불 처리합니다.
+      <!-- 인연의 움직임(approach) 판정 + 결제 완료 시에만 나타나는 궁합 연결 영역 -->
+      <div class="compat-box" id="compatibilityBox">
+        <div class="tag-match">인연의 움직임 감지 · 선택 연결</div>
+        <h4>마음에 걸리는 그 사람, 생년월일을 아시나요?</h4>
+        <p>가까운 시일에 인연의 접점과 움직임이 열리는 흐름이 보입니다. 염두에 둔 상대가 있다면 생년월일을 입력해 궁합 흐름도 살펴보세요.</p>
+        <div class="row-2">
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="partnerName">상대방 이름 (또는 닉네임)</label>
+            <input type="text" id="partnerName" placeholder="예: 박준호">
+          </div>
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="partnerBirthDate">상대방 생년월일</label>
+            <input type="date" id="partnerBirthDate">
+          </div>
         </div>
+        <button type="button" class="btn-compat" id="checkCompatBtn">상대방과의 궁합 흐름 미리보기</button>
+        <div class="compat-result" id="compatResultText" style="display: none;"></div>
       </div>
+
+      <!-- 결제 완료 후 인쇄 / PDF 저장 버튼 -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-print" id="printBtn">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+
+    <!-- 서비스 이용 및 환불 유의사항 -->
+    <div class="notice-box">
+      <strong>이용 및 환불 안내</strong>
+      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
+      · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 인쇄/PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 사주 풀이는 전통 명리·데이터 기반의 참고 및 마음 돌봄 콘텐츠이며, 전문적인 의료·법률·투자 판단을 대체하지 않습니다.<br>
+      · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
     </div>
   </div>
 
-  <div id="payModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 style="margin: 0 0 8px;">안전 결제 테스트</h3>
-      <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--muted);">
-        상품명: 연애운 정밀 사주 풀이 (19,900원, VAT 포함)<br />
-        테스트 카드번호: <strong>0000-0000-0000-0000</strong>
-      </p>
-      <label for="testCard">카드번호 입력</label>
-      <input id="testCard" type="text" value="0000-0000-0000-0000" />
-      <label style="margin-top: 12px; font-weight: 500; font-size: 0.85rem;">
-        <input id="agreeCheck" type="checkbox" style="width: auto; margin-right: 6px;" checked />
-        디지털 콘텐츠 제공 방식 및 환불·이용 안내를 확인했습니다.
+  <!-- 하단 사업자 정보 (Footer) -->
+  <footer class="footer">
+    <div>
+      <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
+      사업자등록번호: 371-03-04592 | 통신판매업 신고번호: 신고 준비 중<br>
+      사업장 소재지: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      고객문의: bytebean.contact@gmail.com | 연락처: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">이용약관</button>
+      <button type="button" id="openPrivacyBtn">개인정보처리방침</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 결제창 모달 -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>안전 결제</h3>
+    <div class="order-summary">
+      <div><strong>상품명:</strong> 연애운 정밀 사주 풀이 (디지털 리포트)</div>
+      <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
+    </div>
+
+    <!-- 신용카드 선택 화면 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>신용카드 결제 정보 입력</strong>
+      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <select id="cardIssuerSelect">
+        <option value="KB국민카드" selected>KB국민카드</option>
+        <option value="신한카드">신한카드</option>
+        <option value="BC카드">BC카드</option>
+        <option value="삼성카드">삼성카드</option>
+        <option value="현대카드">현대카드</option>
+        <option value="롯데카드">롯데카드</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- 간편결제 선택 화면 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>간편결제 수단 선택</strong>
+      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <select id="easyPayProviderSelect">
+        <option value="네이버페이" selected>네이버페이</option>
+        <option value="카카오페이">카카오페이</option>
+        <option value="토스페이">토스페이</option>
+        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
+        <option value="페이코">페이코</option>
+      </select>
+      <div class="easy-pay-note">
+        · 네이버페이, 카카오페이, 토스페이 등 2030세대 이용 비중이 높은 간편결제 화면 흐름을 시뮬레이션합니다.<br>
+        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 루틴 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <select id="virtualBankSelect">
+          <option value="KB국민은행" selected>KB국민은행</option>
+          <option value="신한은행">신한은행</option>
+          <option value="NH농협은행">NH농협은행</option>
+          <option value="우리은행">우리은행</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
+        <div><strong>예금주:</strong> (주)바이트빈</div>
+        <div><strong>입금액:</strong> 19,900원</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">현금영수증 발급 신청</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>소득공제용 (개인)</option>
+        <option value="EXPENSE">지출증빙용 (사업자)</option>
+        <option value="NONE">미발급</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
       </label>
-      <div class="actions">
-        <button id="confirmPayBtn" class="btn-pay" style="flex: 1;" type="button">결제 완료 처리</button>
-        <button id="closeModalBtn" class="btn-sub" type="button">취소</button>
-      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
     </div>
   </div>
+</div>
 
-  <script>
-    const STORAGE_KEY = "saju_ko_love_payment_v1";
-    let currentReport = null;
+<!-- 약관/개인정보 모달 -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">안내</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
 
-    function hashNumber(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return Math.abs(h);
+<script>
+(function () {
+  const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
+  const JIJI = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
+  const DDI_NAME = ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"];
+
+  const PREVIEW_OPENERS = [
+    "{name}님({gender}), {ddi}·{dayGanJi} 일주({hourShort})로 보면 지금 내면에서 연애 감정의 결이 조용히 움직이기 시작했습니다.",
+    "{name}님({gender})이 지닌 {dayGanJi} 일주와 {ddi}({hourShort})의 흐름은 다가오는 만남과 마음의 변화를 섬세하게 비추고 있습니다.",
+    "{name}님({gender})의 {ddi} · {dayGanJi} 일주({hourShort})를 보면 일상의 리듬 속에서 새로운 끌림이나 관계의 온도가 살아나는 자리에 있습니다.",
+    "{name}님({gender})의 {ddi} 기운과 {dayGanJi} 일주({hourShort})는 감정의 방향을 가다듬으며 다음 인연의 물꼬를 살피는 시기를 나타냅니다."
+  ];
+
+  const PREVIEW_DETAILS = [
+    "스스로에게 솔직해질수록 {name}님({gender})의 따뜻한 매력이 자연스럽게 전해지며 대화나 접점이 생길 여지가 커지고 있습니다.",
+    "겉으로는 차분해 보여도 속으로는 편하게 마음을 나눌 수 있는 사람이나 안정적인 관계에 대한 기대가 자라나고 있습니다.",
+    "과하게 애쓰기보다 {name}님({gender})다운 여유와 온도를 지킬 때 상대가 먼저 다가오거나 마음이 통할 순간이 열립니다.",
+    "지금의 기운은 서두르기보다 감정의 흐름을 읽으며 나에게 맞는 인연의 결을 가려내는 데 힘을 실어주고 있습니다."
+  ];
+
+  const VIBE_SLOTS = [
+    "하루 일과를 마치고 마음이 한결 편안해지는 저녁 무렵",
+    "조용히 생각을 정리하며 대화가 깊어지기 쉬운 밤",
+    "바쁜 일정이 지나가고 숨을 고르는 여유로운 시간",
+    "주말을 앞두거나 기분이 가벼워지는 순간",
+    "익숙한 공간이나 산책길에서 문득 마음이 열리는 때",
+    "억지로 힘을 빼고 자연스러운 분위기가 만들어지는 시간"
+  ];
+
+  const TRIGGER_STYLES = [
+    "가벼운 안부와 근황을 묻는 짧은 대화",
+    "공통의 관심사나 취향으로 이어지는 자연스러운 말 걸기",
+    "오래 고민하다가 건네는 진심 어린 한마디",
+    "일상 속에서 우연히 마주치거나 이어지는 연락",
+    "부담 없이 웃으며 대화를 이어갈 수 있는 질문",
+    "서로의 속도를 맞추며 가까워지는 계기"
+  ];
+
+  const LOVE_VIBE_PROFILES = [
+    {
+      summary: "스스로에게 편안한 분위기를 유지할 때 {name}님({gender})의 진정성이 가장 선명하게 드러나는 시기입니다.",
+      body: "{name}님({gender})은 상대의 기분을 세심하게 헤아리는 다정함을 지니고 있습니다. 꾸밈이나 과장보다 편안한 말투와 진솔한 태도를 유지할 때 호감이 자연스럽게 쌓이고, 마음의 문이 열리는 속도가 빨라집니다."
+    },
+    {
+      summary: "감정의 깊이를 재촉하기보다, 서로의 템포를 맞추며 천천히 정을 쌓아갈 때 끌림이 커집니다.",
+      body: "지금은 첫눈에 모든 것을 단정 짓기보다 대화와 만남 속에서 드러나는 생활 감각과 배려를 살펴보는 것이 좋습니다. {name}님({gender})이 차분한 기준을 지킬수록 신뢰할 수 있는 인연과 결이 맞기 쉽습니다."
+    },
+    {
+      summary: "생각이 많아질수록 마음이 흔들릴 수 있으니, 가벼운 호감과 설렘을 자연스럽게 즐기는 자세가 유리합니다.",
+      body: "마음속으로 미리 결과를 계산하기보다 지금 느껴지는 작은 끌림이나 따뜻한 순간을 있는 그대로 받아들여 보세요. {name}님({gender})의 밝고 담백한 반응이 상대에게 좋은 인상을 남깁니다."
+    },
+    {
+      summary: "내면의 기준이 뚜렷해지면서, 이전과 다른 결의 안정감 있는 연애 기운이 자리 잡는 흐름입니다.",
+      body: "상대의 말과 행동에서 일관성과 따뜻함을 느끼는 순간 마음이 깊어집니다. {name}님({gender})이 스스로를 아끼는 태도를 분명히 할 때 상대 역시 존중하는 마음으로 다가오게 됩니다."
+    }
+  ];
+
+  const APPROACH_ACTION_PROFILES = [
+    {
+      stance: "자연스러운 다가감 추천",
+      summary: "「자연스러운 다가감 추천」 {timingWindow}에는 {name}님({gender})이 부담 없는 대화로 먼저 온기를 건네는 편이 좋습니다.",
+      body: "[자연스러운 다가감 추천] 인연의 움직임이 열리고 있으므로, {name}님({gender})이 가볍고 따뜻하게 말을 건네면 흐름이 빠르게 이어집니다. 1) 무거운 고백이나 기대를 앞세우기보다 '요즘 어떻게 지내세요?' 같은 가벼운 안부부터 시작하세요. 2) {timingWindow} 중 {vibeSlot}에 맞춰 부담 없는 대화를 이어가 보세요. 3) 상대의 반응 속도를 살피며 무리하지 않고 거리를 좁혀 가세요."
+    },
+    {
+      stance: "여유로운 호응 추천",
+      summary: "「여유로운 호응 추천」 {timingWindow} 무렵 다가오는 신호나 접점에 {name}님({gender})이 열린 마음으로 응대해 보세요.",
+      body: "[여유로운 호응 추천] 상대의 관심이나 연락의 물꼬가 트이기 쉬운 때입니다. 1) 조심스럽게 다가오는 말에 지나친 경계를 두기보다 편안한 미소와 담백한 답변으로 받아 주세요. 2) {timingWindow} 전후로 {triggerStyle}가 생기면 대화를 자연스럽게 이어가 보세요. 3) 서두르지 않고 서로를 알아가는 시간을 충분히 갖는 것이 좋습니다."
+    }
+  ];
+
+  const WAIT_ACTION_PROFILES = [
+    {
+      stance: "차분한 기다림 추천",
+      summary: "「차분한 기다림 추천」 {timingWindow}까지는 {name}님({gender})이 먼저 서두르기보다 내 흐름을 다듬으며 기다리는 편이 좋습니다.",
+      body: "[차분한 기다림 추천] 지금은 관계의 속도를 재촉하기보다 {name}님({gender})의 마음과 일상을 안정시키는 것이 먼저입니다. 1) 상대의 작은 신호에 성급히 의미를 부여하거나 결론을 내리지 마세요. 2) {timingWindow}까지는 스스로의 컨디션과 생활 리듬을 단단히 다지는 데 집중하세요. 3) 흐름이 무르익고 마음이 한결 가벼워졌을 때 다음 걸음을 내디뎌도 늦지 않습니다."
+    },
+    {
+      stance: "내면 정비 및 관망 추천",
+      summary: "「내면 정비 및 관망 추천」 {timingWindow} 전후까지는 조급함을 내려놓고 상황을 차분히 지켜보는 편이 안전합니다.",
+      body: "[내면 정비 및 관망 추천] 당장 무리해서 인연을 만들려 하기보다, 내가 어떤 관계를 원하는지 기준을 분명히 하는 시기입니다. 1) 마음이 앞서 판단하기보다 한 걸음 물러나 상대와 상황을 객관적으로 보세요. 2) {timingWindow} 동안 {vibeSlot}에 나만의 휴식과 취미 시간을 확보하세요. 3) 흔들림이 가라앉은 뒤 자연스럽게 이어지는 인연을 선택하는 것이 좋습니다."
+    }
+  ];
+
+  const PAYMENT_AMOUNT = 19900;
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const TEST_PW_PREFIX = "00";
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "신용카드";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  function isRestrictedUnder18(dateStr) {
+    if (!dateStr) return false;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age <= 17;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "연애운 핵심 흐름" : "[무료 맛보기] 연애운 핵심 흐름";
+  }
+
+  function syncCompatibilityBoxVisibility() {
+    const box = document.getElementById("compatibilityBox");
+    if (!box) return;
+    if (isReportUnlocked && currentReportData && currentReportData.flowType === "approach") {
+      box.style.display = "block";
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate;
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem("saju_love_report_data");
+      sessionStorage.removeItem("saju_love_verified_payment");
+      sessionStorage.removeItem("saju_love_pending_order");
+    } catch (e) {}
+
+    document.getElementById("userName").value = "";
+    document.getElementById("gender").value = "F";
+    document.getElementById("calendarType").value = "solar";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("birthHour").value = "unknown";
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("compatibilityBox").style.display = "none";
+    document.getElementById("compatResultText").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "연애운 확인하기" : "연애운 미리보기";
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function formatMonthDay(year, monthIndex0, dayOfMonth) {
+    const dt = new Date(year, monthIndex0, dayOfMonth);
+    return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
+  }
+
+  function getUpcomingPeriodCandidates(now) {
+    const y = now.getFullYear();
+    const m0 = now.getMonth();
+    const d = now.getDate();
+    const curM = (m0 + 1) + "월";
+    const nextM = (((m0 + 1) % 12) + 1) + "월";
+
+    const w1Start = formatMonthDay(y, m0, d);
+    const w1End = formatMonthDay(y, m0, d + 6);
+    const w2Start = formatMonthDay(y, m0, d + 7);
+    const w2End = formatMonthDay(y, m0, d + 14);
+    const w3Start = formatMonthDay(y, m0, d + 15);
+    const w3End = formatMonthDay(y, m0, d + 24);
+
+    if (d <= 10) {
+      return [
+        curM + " 중순(11~15일 무렵)",
+        curM + " 하순(20~25일 전후)",
+        nextM + " 첫째 주(1~7일 사이)",
+        w1Start + "~" + w1End + " 사이",
+        w2Start + "~" + w2End + " 무렵"
+      ];
+    }
+    if (d <= 20) {
+      return [
+        curM + " 하순(21~27일 무렵)",
+        nextM + " 첫째 주(1~7일 사이)",
+        nextM + " 둘째 주(8~14일 전후)",
+        w1Start + "~" + w1End + " 사이",
+        w2Start + "~" + w2End + " 무렵"
+      ];
+    }
+    return [
+      w1Start + "~" + w1End + " (" + curM + " 말~" + nextM + " 초순)",
+      nextM + " 첫째 주~둘째 주(1~12일 무렵)",
+      nextM + " 중순(11~18일 전후)",
+      nextM + " 하순(20일 이후)",
+      w2Start + "~" + w2End + " 무렵",
+      w3Start + "~" + w3End + " 사이"
+    ];
+  }
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "")
+      .replace(/\{name\}/g, vars.name || "")
+      .replace(/\{gender\}/g, vars.gender || "")
+      .replace(/\{ddi\}/g, vars.ddi || "")
+      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
+      .replace(/\{hourShort\}/g, vars.hourShort || "")
+      .replace(/\{mJi\}/g, vars.mJi || "")
+      .replace(/\{dJi\}/g, vars.dJi || "")
+      .replace(/\{timingWindow\}/g, vars.timingWindow || "")
+      .replace(/\{vibeSlot\}/g, vars.vibeSlot || "")
+      .replace(/\{triggerStyle\}/g, vars.triggerStyle || "");
+  }
+
+  function buildHighlightedTimingHtml(data) {
+    const safeName = escapeHtml(data.name || "의뢰인");
+    const safeGender = escapeHtml(data.gender || "여성");
+    const safeDdi = escapeHtml(data.ddi || "");
+    const safeDayGanJi = escapeHtml(data.dayGanJi || "");
+    const safeHourText = escapeHtml(data.hourText || "");
+    const safeTiming = '<span class="timing-highlight">' + escapeHtml(data.timingWindow || "") + '</span>';
+    const safeVibe = escapeHtml(data.vibeSlot || "");
+    const safeTrigger = escapeHtml(data.triggerStyle || "");
+
+    if (data.flowType === "approach") {
+      return (
+        safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
+        ")를 보면, <span class=\"timing-highlight\">인연이 움직이거나 다가올 시기는 " +
+        escapeHtml(data.timingWindow || "") + "입니다</span>. 특히 " + safeVibe + "에 " +
+        safeTrigger + "가 이어지며 관계의 기운이 살아날 수 있습니다. " + safeTiming + " 전후로 주변의 흐름을 잘 살펴보세요."
+      );
     }
 
-    function getUpcomingWindow(seed) {
-      const now = new Date();
-      const startOffset = 5 + (seed % 14);
-      const endOffset = startOffset + 5 + (seed % 5);
-      const sDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + startOffset);
-      const eDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + endOffset);
-      const fmt = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
-      return `${fmt(sDate)} ~ ${fmt(eDate)}`;
+    return (
+      safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
+      ")를 보면, <span class=\"timing-highlight\">지금은 서두르기보다 기다리며 흐름을 다듬을 시기로 " +
+      escapeHtml(data.timingWindow || "") + "까지</span> 차분히 호흡을 고르는 것이 좋습니다. " + safeVibe + "에 " +
+      "마음을 정리하며 " + safeTiming + " 이후 자연스럽게 열리는 변화를 기다려 보세요."
+    );
+  }
+
+  function runPreview() {
+    const rawNameInput = (document.getElementById("userName").value || "").trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "남성" : "여성";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const calendarLabel = calendarType === "lunar" ? "음력" : "양력";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    if (!dateStr) {
+      alert("생년월일을 입력해 주세요.");
+      return;
     }
 
-    function buildLoveReport(payload) {
-      const sig = `${payload.name}|${payload.gender}|${payload.calendarType}|${payload.birthDate}|${payload.birthTime}`;
-      const seed = hashNumber(sig);
-      // 짝수/홀수 또는 시드 기준으로 '움직임(approach)' vs '기다림(wait)' 판정
-      const flowType = seed % 2 === 0 ? "approach" : "wait";
-      const windowStr = getUpcomingWindow(seed);
-
-      if (flowType === "approach") {
-        return {
-          sig,
-          flowType,
-          name: payload.name,
-          title: `${payload.name}님의 연애운: 인연의 기운이 움직이기 시작하는 흐름`,
-          preview: `현재 흐름상 막혀 있던 정서적 거리가 좁혀지며, 다가오는 ${windowStr} 전후로 새로운 접점이나 마음의 신호가 포착되기 쉬운 시기입니다.`,
-          sec1: `${payload.name}님은 상대의 진심을 섬세하게 읽어내는 힘이 강합니다. 지금은 스스로를 과하게 감추기보다 편안한 온도를 유지할 때 좋은 인연의 결이 자연스럽게 맞물립니다.`,
-          sec2: `다가오는 ${windowStr} 구간에 대화의 물꼬가 트이거나 만남·연락의 계기가 생기기 쉽습니다. 시기를 놓치지 않되 서두르기보다 자연스러운 흐름에 올라타는 것이 유리합니다.`,
-          sec3: `마음에 남는 사람이 있다면 짧은 안부나 가벼운 대화로 먼저 온기를 건네 보세요. 상대의 반응 속도를 살피며 한 걸음씩 거리를 좁히는 것이 좋습니다.`
-        };
-      }
-
-      return {
-        sig,
-        flowType,
-        name: payload.name,
-        title: `${payload.name}님의 연애운: 성급한 판단보다 내 흐름을 다듬을 기다림의 시기`,
-        preview: `지금은 겉으로 드러나는 변화보다 내면의 기준과 마음을 정리해야 하는 시점입니다. ${windowStr}까지는 조급함을 내려놓고 흐름을 관망하는 편이 안정적입니다.`,
-        sec1: `감정의 진폭이 커지기 쉬운 구간이라 상대의 작은 말이나 행동에 의미를 크게 부여할 수 있습니다. 먼저 내 마음의 중심을 단단히 잡는 것이 우선입니다.`,
-        sec2: `${windowStr} 전후로 상황이 조금씩 정돈되지만, 당장 결론을 내리려 하기보다 상대의 일관된 태도와 시간을 지켜보는 것이 시행착오를 줄입니다.`,
-        sec3: `지금은 관계의 답을 재촉하기보다 나만의 일과 컨디션을 챙기며 여유를 회복할 때입니다. 흐름이 무르익을 때까지 성급한 단정을 미루세요.`
-      };
-    }
-
-    function applyLockState() {
-      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
-      const isPaidForCurrent = saved && currentReport && saved.sig === currentReport.sig && saved.paid === true;
-      const detailEl = document.getElementById("detailContent");
-      const lockBox = document.getElementById("lockBox");
-      const actionsEl = document.getElementById("unlockedActions");
-      const badgeEl = document.getElementById("flowBadge");
-      const compatBox = document.getElementById("compatibilityBox");
-
-      if (isPaidForCurrent) {
-        detailEl.classList.remove("blurred");
-        lockBox.style.display = "none";
-        actionsEl.style.display = "flex";
-        badgeEl.textContent = "정밀 연애운 풀이 열람 완료";
-        // 기다림(wait)일 때는 절대 띄우지 않고, 인연의 움직임(approach)일 때만 노출
-        compatBox.style.display = currentReport.flowType === "approach" ? "block" : "none";
-      } else {
-        detailEl.classList.add("blurred");
-        lockBox.style.display = "block";
-        actionsEl.style.display = "none";
-        badgeEl.textContent = "[무료 맛보기] 연애운 핵심 흐름";
-        compatBox.style.display = "none";
-      }
-    }
-
-    document.getElementById("loveForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById("userName").value.trim(),
-        gender: document.getElementById("gender").value,
-        calendarType: document.getElementById("calendarType").value,
-        birthDate: document.getElementById("birthDate").value,
-        birthTime: document.getElementById("birthTime").value
-      };
-      currentReport = buildLoveReport(payload);
-      document.getElementById("previewTitle").textContent = currentReport.title;
-      document.getElementById("previewSummary").textContent = currentReport.preview;
-      document.getElementById("sec1Text").textContent = currentReport.sec1;
-      document.getElementById("sec2Text").textContent = currentReport.sec2;
-      document.getElementById("sec3Text").textContent = currentReport.sec3;
-      document.getElementById("compatPreview").textContent = "";
+    if (isRestrictedUnder18(dateStr)) {
+      const nameForRestricted = rawNameInput || "의뢰인";
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">이용 제한 안내</div>';
+      document.getElementById("userSummaryTitle").innerText = nameForRestricted + "님 (" + gender + ")";
+      document.getElementById("sajuMetaText").innerText = "생년월일: " + calendarLabel + " " + dateStr + " · 만 17세 이하 사주 풀이 불가";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("compatibilityBox").style.display = "none";
       document.getElementById("resultSection").style.display = "block";
-      applyLockState();
-    });
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
 
-    document.getElementById("openPayBtn").addEventListener("click", () => {
-      document.getElementById("payModal").style.display = "flex";
-    });
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("payModal").style.display = "none";
-    });
-
-    document.getElementById("confirmPayBtn").addEventListener("click", () => {
-      if (!document.getElementById("agreeCheck").checked || !currentReport) return;
-      const orderId = "LOVE_KO_" + Date.now();
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
-        sig: currentReport.sig,
-        paid: true,
-        orderId,
-        amount: 19900
-      }));
-      document.getElementById("payModal").style.display = "none";
-      applyLockState();
-      window.location.href = `success.html?orderId=${encodeURIComponent(orderId)}&returnTo=${encodeURIComponent(window.location.pathname)}`;
-    });
-
-    document.getElementById("checkCompatBtn").addEventListener("click", () => {
-      if (!currentReport || currentReport.flowType !== "approach") return;
-      const pName = document.getElementById("partnerName").value.trim() || "상대방";
-      const pDate = document.getElementById("partnerBirthDate").value;
-      if (!pDate) {
-        document.getElementById("compatPreview").textContent = "상대방 생년월일을 먼저 입력해 주세요.";
+    if (isReportUnlocked && paidCustomerSignature) {
+      const currentSig = normalizeIdentitySignature(rawNameInput || "의뢰인", genderCode, calendarType, dateStr);
+      if (currentSig === paidCustomerSignature && currentReportData) {
+        renderReportToDOM(currentReportData);
+        document.getElementById("resultSection").style.display = "block";
+        unlockReportUI();
+        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
-      const score = 68 + (hashNumber(currentReport.sig + pDate) % 27);
-      document.getElementById("compatPreview").innerHTML =
-        `<strong>${currentReport.name}님 &amp; ${pName}님(${pDate}) 궁합 흐름 요약:</strong> 관계 호흡 지수 <strong>${score}점</strong> 흐름으로, 대화 템포와 감정 표현의 차이를 조율할 때 끌림이 커지는 조합입니다.`;
+      resetToInitialScreen();
+      return;
+    }
+
+    const name = rawNameInput || "의뢰인";
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+    let solarMonth = m;
+    if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+    if (solarMonth <= 0) solarMonth += 12;
+    const mJi = (solarMonth + 1) % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const now = new Date();
+    const curMonthNum = now.getMonth() + 1;
+    const curDayNum = now.getDate();
+
+    const ddi = DDI_NAME[yJi];
+    const dayGanJi = CHEONGAN[dGan] + JIJI[dJi];
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourJiName = JIJI[((hourNum % 12) + 12) % 12];
+    const hourShort = isHourUnknown ? "시각 미상" : (hourJiName + " 시주");
+    const hourText = isHourUnknown ? "태어난 시: 모름(삼주 기준 풀이)" : "태어난 시: " + hourJiName + " 기준";
+    const birthDisplay = calendarLabel + " " + dateStr;
+    const sajuText = "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + CHEONGAN[mGan] + JIJI[mJi] + " · 일 " + dayGanJi + " · " + calendarLabel + " · 성별 " + gender + " (" + hourText + ")";
+
+    const genderOffset = (genderCode === "M") ? 1 : 0;
+    const hourSeed = isHourUnknown ? 2 : hourNum;
+    const timeSeed = curMonthNum + curDayNum;
+
+    const flowScore = yJi + m + d + hourSeed + genderOffset + timeSeed;
+    const flowType = (flowScore % 2 === 0) ? "approach" : "wait";
+
+    const tplVars = {
+      name: name,
+      gender: gender,
+      ddi: ddi,
+      dayGanJi: dayGanJi,
+      hourShort: hourShort,
+      mJi: JIJI[mJi],
+      dJi: JIJI[dJi],
+      timingWindow: "",
+      vibeSlot: "",
+      triggerStyle: ""
+    };
+
+    const upcomingPeriods = getUpcomingPeriodCandidates(now);
+    const openerIdx = (yJi + m + d + hourSeed + genderOffset + timeSeed) % PREVIEW_OPENERS.length;
+    const detailIdx = (dayCycle + mJi + dJi + hourSeed + genderOffset + timeSeed) % PREVIEW_DETAILS.length;
+
+    const periodIdx = (yJi * 3 + m * 2 + d + hourSeed * 2 + genderOffset + timeSeed) % upcomingPeriods.length;
+    const slotIdx = (dayCycle + mJi + hourSeed * 3 + genderOffset + curDayNum) % VIBE_SLOTS.length;
+    const triggerIdx = (mJi * 2 + dJi + hourSeed + genderOffset + timeSeed) % TRIGGER_STYLES.length;
+    const mindIdx = (dayCycle + yJi + genderOffset + curMonthNum) % LOVE_VIBE_PROFILES.length;
+    const actionIdx = (mJi + hourSeed + genderOffset + curDayNum) % 2;
+
+    const timingWindow = upcomingPeriods[periodIdx];
+    const vibeSlot = VIBE_SLOTS[slotIdx];
+    const triggerStyle = TRIGGER_STYLES[triggerIdx];
+
+    tplVars.timingWindow = timingWindow;
+    tplVars.vibeSlot = vibeSlot;
+    tplVars.triggerStyle = triggerStyle;
+
+    const previewText =
+      applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " +
+      applyTextTemplate(PREVIEW_DETAILS[detailIdx], tplVars);
+
+    const mindProfile = LOVE_VIBE_PROFILES[mindIdx];
+    const summaryMind = "한 줄 요약: " + applyTextTemplate(mindProfile.summary, tplVars);
+    const detailMind = applyTextTemplate(mindProfile.body, tplVars);
+
+    const summaryTiming = (flowType === "approach")
+      ? "한 줄 요약: " + timingWindow + ", " + vibeSlot + "에 " + triggerStyle + "로 인연의 흐름이 열리기 쉽습니다."
+      : "한 줄 요약: " + timingWindow + "까지는 서두르지 않고 내면의 흐름을 다듬는 기다림이 유리합니다.";
+
+    const detailTiming = (flowType === "approach")
+      ? (name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
+         ")를 보면, 인연이 움직이거나 다가올 시기는 " + timingWindow + "입니다. 특히 " + vibeSlot + "에 " +
+         triggerStyle + "가 이어지며 멈춰 있던 기운이 부드럽게 움직일 수 있습니다. " + timingWindow + " 전후로 마음의 신호를 놓치지 말고 살펴보세요.")
+      : (name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
+         ")를 보면, 지금은 조급히 결론을 내리기보다 " + timingWindow + "까지 기다리며 흐름을 정비하는 시기가 적합합니다. " +
+         vibeSlot + "에 감정의 파도를 가라앉히고, " + timingWindow + " 이후 자연스럽게 열리는 흐름을 지켜보세요.");
+
+    const actionProfile = (flowType === "approach")
+      ? APPROACH_ACTION_PROFILES[actionIdx]
+      : WAIT_ACTION_PROFILES[actionIdx];
+
+    const summaryAction = "한 줄 요약: " + applyTextTemplate(actionProfile.summary, tplVars);
+    const detailAction = applyTextTemplate(actionProfile.body, tplVars);
+
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      ddi: ddi,
+      dayGanJi: dayGanJi,
+      hourText: hourText,
+      saju: sajuText,
+      flowType: flowType,
+      timingWindow: timingWindow,
+      vibeSlot: vibeSlot,
+      triggerStyle: triggerStyle,
+      previewText: previewText,
+      summaryMind: summaryMind,
+      detailMind: detailMind,
+      summaryTiming: summaryTiming,
+      detailTiming: detailTiming,
+      summaryAction: summaryAction,
+      detailAction: detailAction
+    };
+
+    renderReportToDOM(currentReportData);
+
+    try {
+      sessionStorage.setItem("saju_love_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("compatibilityBox").style.display = "none";
+    document.getElementById("compatResultText").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "남성" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) {
+      genderSelect.value = resolvedGenderCode;
+    }
+    const calendarSelect = document.getElementById("calendarType");
+    if (calendarSelect && data.calendarType) {
+      calendarSelect.value = data.calendarType;
+    }
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · 일주 기운 정밀 매칭 결과</div>';
+
+    document.getElementById("userSummaryTitle").innerText = data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 연애운 진단";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("previewText").innerText = data.previewText;
+
+    document.getElementById("summaryMind").innerText = data.summaryMind;
+    document.getElementById("detailMind").innerText = data.detailMind;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("detailTiming").innerHTML = buildHighlightedTimingHtml(data);
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+    document.getElementById("detailAction").innerText = data.detailAction;
+    syncCoreFlowHeading(isReportUnlocked);
+    syncCompatibilityBoxVisibility();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = {
+      "KB국민은행": "990",
+      "신한은행": "880",
+      "NH농협은행": "770",
+      "우리은행": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 연애운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 연애운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    const orderId = "LOVE_KO_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr
+    );
+
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem("saju_love_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_love_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    unlockReportUI();
+    alert(
+      "결제가 완료되었습니다! (테스트 승인)\n" +
+      "· 결제수단: " + selectedPayLabel + "\n" +
+      "· 결제금액: 19,900원\n" +
+      (extraInfo ? "· 상세정보: " + extraInfo + "\n" : "") +
+      "상세 연애운 풀이 화면을 확인하실 수 있습니다."
+    );
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI() {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "남성" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr
+      );
+    }
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+    syncCompatibilityBoxVisibility();
+  }
+
+  function previewCompatibility() {
+    if (!isReportUnlocked || !currentReportData || currentReportData.flowType !== "approach") {
+      document.getElementById("compatibilityBox").style.display = "none";
+      return;
+    }
+    const partnerName = (document.getElementById("partnerName").value || "").trim() || "상대방";
+    const partnerDate = document.getElementById("partnerBirthDate").value;
+    const outEl = document.getElementById("compatResultText");
+
+    if (!partnerDate) {
+      outEl.style.display = "block";
+      outEl.innerText = "상대방 생년월일을 먼저 입력해 주세요.";
+      return;
+    }
+
+    const seedStr = currentReportData.dateStr + "|" + partnerName + "|" + partnerDate;
+    let sum = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      sum += seedStr.charCodeAt(i) * (i + 3);
+    }
+    const score = 70 + (sum % 25);
+    outEl.style.display = "block";
+    outEl.innerHTML =
+      "<strong>" + escapeHtml(currentReportData.name) + "님 &amp; " + escapeHtml(partnerName) + "님(" + escapeHtml(partnerDate) + ") 궁합 흐름 요약:</strong><br>" +
+      "현재 기운 조화 지수는 <strong>" + score + "점</strong> 흐름으로, 대화 호흡과 서로의 생활 템포를 편안하게 맞출 때 호감이 자연스럽게 깊어지는 조합입니다.";
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 연애운 풀이 콘텐츠를 웹 화면과 인쇄/PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n사주 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 이름(닉네임), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다.\n\n" +
+        "2. 이용 목적\n사주·운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    syncCompatibilityBoxVisibility();
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("checkCompatBtn").addEventListener("click", previewCompatibility);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
     });
 
-    document.getElementById("downloadTxtBtn").addEventListener("click", () => {
-      if (!currentReport) return;
-      const text = [
-        currentReport.title,
-        "",
-        "[핵심 흐름]",
-        currentReport.preview,
-        "",
-        "1. 현재 나의 연애 기운과 끌림의 결",
-        currentReport.sec1,
-        "",
-        "2. 인연이 움직이거나 다가오는 시기",
-        currentReport.sec2,
-        "",
-        "3. 관계가 깊어지기 위한 실전 조언",
-        currentReport.sec3
-      ].join("\n");
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${currentReport.name}_연애운_풀이.txt`;
-      a.click();
-    });
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_love_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_love_report_data");
 
-    document.getElementById("printPdfBtn").addEventListener("click", () => {
-      window.print();
-    });
-  </script>
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !isRestrictedUnder18(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "남성" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI();
+        }
+      }
+    } catch (e) {
+      console.error("결제 상태 복원 중 오류:", e);
+    }
+  });
+})();
+</script>
 </body>
 </html>
