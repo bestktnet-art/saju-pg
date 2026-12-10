@@ -256,7 +256,7 @@
     <div>
       <strong>(주) 바이트빈（Bytebean Co., Ltd.）</strong> | 代表者：황철우<br>
       事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
-      所在地：서울특별시 강남구 자곡로 101, 래미안강남힐즈상価 1층 101호(자곡동)<br>
+      所在地：서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
       お問い合わせ：bytebean.contact@gmail.com | 電話番号：010-9878-9918
     </div>
     <div class="footer-links">
@@ -378,7 +378,6 @@
 
 <script>
 (function () {
-  // 日本語恋愛運（四柱イモ）専用プロンプト基準定義（LLM連携・品質管理用）
   const RENAI_JA_PROMPT = `
 あなたは日本の四柱推命をもとに、ご相談者の心に寄り添う恋愛運専門カウンセラー「四柱イモ」です。
 入力されたご相談者様の生年月日・出生時間および命式情報をもとに、日本人ユーザーが読んで自然で信頼感のある恋愛運鑑定を作成してください。
@@ -590,9 +589,30 @@
     };
   }
 
-  function formatMonthDayJp(year, monthIndex0, dayOfMonth) {
+  function getJunLabelJp(dayOfMonth) {
+    if (dayOfMonth <= 10) return "上旬";
+    if (dayOfMonth <= 20) return "中旬";
+    return "下旬";
+  }
+
+  function formatDateWithJunJp(year, monthIndex0, dayOfMonth) {
     const dt = new Date(year, monthIndex0, dayOfMonth);
-    return (dt.getMonth() + 1) + "月" + dt.getDate() + "日";
+    const m = dt.getMonth() + 1;
+    const d = dt.getDate();
+    return m + "月" + getJunLabelJp(d) + "（" + m + "月" + d + "日";
+  }
+
+  function formatRangeWithJunJp(year, monthIndex0, startDayOffset, endDayOffset, suffixNote) {
+    const sDt = new Date(year, monthIndex0, startDayOffset);
+    const eDt = new Date(year, monthIndex0, endDayOffset);
+    const sM = sDt.getMonth() + 1;
+    const sD = sDt.getDate();
+    const eM = eDt.getMonth() + 1;
+    const eD = eDt.getDate();
+    const sJun = sM + "月" + getJunLabelJp(sD);
+    const eJun = eM + "月" + getJunLabelJp(eD);
+    const junPart = (sJun === eJun) ? sJun : (sJun + "〜" + eJun);
+    return junPart + "（" + sM + "月" + sD + "日〜" + eM + "月" + eD + "日・" + suffixNote + "）";
   }
 
   function getNameSeed(name) {
@@ -608,44 +628,27 @@
     const m0 = now.getMonth();
     const d = now.getDate();
 
-    const m1 = (((m0 + 1) % 12) + 1) + "月";
-    const m2 = (((m0 + 2) % 12) + 1) + "月";
-    const m5 = (((m0 + 5) % 12) + 1) + "月";
-    const m6 = (((m0 + 6) % 12) + 1) + "月";
-    const m7 = (((m0 + 7) % 12) + 1) + "月";
-
-    const p4Start = formatMonthDayJp(y, m0, d + 28);
-    const p4End = formatMonthDayJp(y, m0, d + 35);
-    const p6Start = formatMonthDayJp(y, m0, d + 36);
-    const p6End = formatMonthDayJp(y, m0, d + 45);
-    const p8Start = formatMonthDayJp(y, m0, d + 49);
-    const p8End = formatMonthDayJp(y, m0, d + 63);
-
-    const h5Start = formatMonthDayJp(y, m0, d + 150);
-    const h6Start = formatMonthDayJp(y, m0, d + 180);
-    const h7End = formatMonthDayJp(y, m0, d + 210);
-
     if (flowType === "approach") {
       const nearList = [
-        m1 + "中旬〜下旬（" + p4Start + "〜" + p4End + "・約4〜5週間後ごろ）",
-        m1 + "下旬〜" + m2 + "初旬（" + p6Start + "〜" + p6End + "・約5〜6週間後ごろ）",
-        m2 + "上旬〜中旬（" + p8Start + "〜" + p8End + "・約7〜9週間後ごろ）"
+        formatRangeWithJunJp(y, m0, d + 28, d + 35, "約4〜5週間後ごろ"),
+        formatRangeWithJunJp(y, m0, d + 36, d + 45, "約5〜6週間後ごろ"),
+        formatRangeWithJunJp(y, m0, d + 49, d + 63, "約7〜9週間後ごろ")
       ];
       return nearList[variantIdx % nearList.length];
     }
 
     if (flowType === "half_year") {
       const halfYearList = [
-        m6 + "前後（" + h6Start + "ごろ・今から約6か月後以降）",
-        m5 + "下旬〜" + m6 + "中旬（" + h5Start + "〜" + h6Start + "・約5〜6か月後以降）",
-        m6 + "中旬〜" + m7 + "初旬（" + h6Start + "〜" + h7End + "・約6〜7か月後以降）"
+        formatRangeWithJunJp(y, m0, d + 175, d + 185, "今から約6か月後以降"),
+        formatRangeWithJunJp(y, m0, d + 150, d + 175, "約5〜6か月後以降"),
+        formatRangeWithJunJp(y, m0, d + 180, d + 210, "約6〜7か月後以降")
       ];
       return halfYearList[variantIdx % halfYearList.length];
     }
 
     const waitList = [
-      m1 + "中旬〜下旬（" + p4Start + "〜" + p4End + "・約4〜5週間後ごろ）",
-      m1 + "下旬〜" + m2 + "初旬（" + p6Start + "〜" + p6End + "・約5〜6週間後ごろ）"
+      formatRangeWithJunJp(y, m0, d + 28, d + 35, "約4〜5週間後ごろ"),
+      formatRangeWithJunJp(y, m0, d + 36, d + 45, "約5〜6週間後ごろ")
     ];
     return waitList[variantIdx % waitList.length];
   }
