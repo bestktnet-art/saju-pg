@@ -118,7 +118,7 @@
 <div class="wrap">
   <div class="header">
     <h1>今、あなたに近づく恋愛運の流れ</h1>
-    <p>気になるご縁や恋の動きを知りたいときは、生年月日を入力して現在の恋愛の気配をそっと確かめてみてください。</p>
+    <p>気になるご縁や恋の動きを知りたいときは、生年月日を入力して今の恋愛の気配をそっと確かめてみてください。</p>
   </div>
 
   <!-- 生年月日および生まれた時間入力 -->
@@ -195,22 +195,22 @@
       <!-- ぼかし＆決済誘導 -->
       <div class="locked-wrapper">
         <div class="locked-content" id="lockedContent">
-          <h4>1. 現在の恋愛の気運と惹かれ合うポイント</h4>
+          <h4>1. 今の恋愛の気配と惹かれ合うポイント</h4>
           <div class="one-line-summary" id="summaryMind"></div>
           <p id="detailMind"></p>
 
-          <h4>2. ご縁が動き出しやすいタイミング</h4>
+          <h4>2. 恋の動きが活発になりやすい時期</h4>
           <div class="one-line-summary" id="summaryTiming"></div>
           <p id="detailTiming"></p>
 
-          <h4>3. 今の流れに合った実践アドバイス</h4>
+          <h4>3. 今の流れに合わせたアドバイス</h4>
           <div class="one-line-summary" id="summaryAction"></div>
           <p id="detailAction"></p>
         </div>
 
         <div class="paywall-overlay" id="paywallOverlay">
           <p>お支払い後、詳しい鑑定結果をご覧いただけます</p>
-          <span>ひとことまとめ＋恋愛の気運・ご縁のタイミング・実践アドバイスの全文表示</span>
+          <span>ひとことまとめ＋今の恋愛の気配・恋の動きやすい時期・アドバイスの全文表示</span>
           <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
         </div>
       </div>
@@ -391,9 +391,9 @@
 4. 四柱推命用語の解説：
    - 専門用語に触れる際は、漢語や専門用語だけを並べず、一般の読者にもわかりやすい自然な日本語に噛み砕いて説明してください。
 5. 構成の固定：
-   - 現在の恋愛の気運と惹かれ合うポイント
-   - ご縁が動き出しやすいタイミング
-   - 今の流れに合った実践アドバイス
+   - 今の恋愛の気配と惹かれ合うポイント
+   - 恋の動きが活発になりやすい時期
+   - 今の流れに合わせたアドバイス
 `.trim();
   void RENAI_JA_PROMPT;
 
@@ -595,13 +595,6 @@
     return "下旬";
   }
 
-  function formatDateWithJunJp(year, monthIndex0, dayOfMonth) {
-    const dt = new Date(year, monthIndex0, dayOfMonth);
-    const m = dt.getMonth() + 1;
-    const d = dt.getDate();
-    return m + "月" + getJunLabelJp(d) + "（" + m + "月" + d + "日";
-  }
-
   function formatRangeWithJunJp(year, monthIndex0, startDayOffset, endDayOffset, suffixNote) {
     const sDt = new Date(year, monthIndex0, startDayOffset);
     const eDt = new Date(year, monthIndex0, endDayOffset);
@@ -680,7 +673,7 @@
     if (data.flowType === "approach") {
       return (
         safeName + "さん（" + safeGender + "）の" + safeEto + "・" + safeDayGanJi + "の日柱（" + safeHourText +
-        "）を見ると、ご縁が動き出しやすいタイミングは<span class=\"timing-highlight\">" +
+        "）を見ると、ご縁が動き出しやすい時期は<span class=\"timing-highlight\">" +
         escapeHtml(data.timingWindow || "") + "</span>です。とくに" + safeVibe + "に" +
         safeTrigger + "が生まれやすく、流れが前向きに転じやすくなります。" + safeTiming + "の前後をご注目ください。"
       );
@@ -850,7 +843,7 @@
       summaryTiming = "ひとことまとめ：" + timingWindow + "に" + triggerStyle + "からご縁が動きやすい流れです。";
       detailTiming =
         name + "さん（" + gender + "）の" + eto + "・" + dayGanJi + "の日柱（" + hourText +
-        "）を見ると、ご縁が動き出しやすいタイミングは" + timingWindow + "です。とくに" + vibeSlot + "に" +
+        "）を見ると、ご縁が動き出しやすい時期は" + timingWindow + "です。とくに" + vibeSlot + "に" +
         triggerStyle + "が生まれやすく、流れが前向きに転じやすくなります。" + timingWindow + "の前後をご注目ください。";
     } else if (flowType === "half_year") {
       summaryTiming = "ひとことまとめ：今は急がず、" + timingWindow + "に向けてご自身の土台を整える時期です。";
