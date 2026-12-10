@@ -219,7 +219,7 @@
       <div class="compat-box" id="compatibilityBox">
         <div class="tag-match">인연의 움직임 감지 · 선택 연결</div>
         <h4>마음에 걸리는 그 사람, 생년월일을 아시나요?</h4>
-        <p>가까운 시일에 인연의 접점과 움직임이 열리는 흐름이 보입니다. 염두에 둔 상대가 있다면 생년월일을 입력해 궁합 흐름도 살펴보세요.</p>
+        <p>앞으로 1~2개월 안에 인연의 접점과 움직임이 열리는 흐름이 보입니다. 염두에 둔 상대가 있다면 생년월일을 입력해 궁합 흐름도 살펴보세요.</p>
         <div class="row-2">
           <div class="field" style="margin-bottom: 10px;">
             <label for="partnerName">상대방 이름 (또는 닉네임)</label>
@@ -458,12 +458,12 @@
     {
       stance: "자연스러운 다가감 추천",
       summary: "「자연스러운 다가감 추천」 {timingWindow}에는 {name}님({gender})이 부담 없는 대화로 먼저 온기를 건네는 편이 좋습니다.",
-      body: "[자연스러운 다가감 추천] 인연의 움직임이 열리고 있으므로, {name}님({gender})이 가볍고 따뜻하게 말을 건네면 흐름이 빠르게 이어집니다. 1) 무거운 고백이나 기대를 앞세우기보다 '요즘 어떻게 지내세요?' 같은 가벼운 안부부터 시작하세요. 2) {timingWindow} 중 {vibeSlot}에 맞춰 부담 없는 대화를 이어가 보세요. 3) 상대의 반응 속도를 살피며 무리하지 않고 거리를 좁혀 가세요."
+      body: "[자연스러운 다가감 추천] 앞으로 약 2개월 이내에 인연의 움직임이 열리므로, {name}님({gender})이 가볍고 따뜻하게 말을 건네면 흐름이 자연스럽게 이어집니다. 1) 무거운 고백이나 기대를 앞세우기보다 '요즘 어떻게 지내세요?' 같은 가벼운 안부부터 시작하세요. 2) {timingWindow} 중 {vibeSlot}에 맞춰 부담 없는 대화를 이어가 보세요. 3) 상대의 반응 속도를 살피며 무리하지 않고 거리를 좁혀 가세요."
     },
     {
       stance: "여유로운 호응 추천",
       summary: "「여유로운 호응 추천」 {timingWindow} 무렵 다가오는 신호나 접점에 {name}님({gender})이 열린 마음으로 응대해 보세요.",
-      body: "[여유로운 호응 추천] 상대의 관심이나 연락의 물꼬가 트이기 쉬운 때입니다. 1) 조심스럽게 다가오는 말에 지나친 경계를 두기보다 편안한 미소와 담백한 답변으로 받아 주세요. 2) {timingWindow} 전후로 {triggerStyle}가 생기면 대화를 자연스럽게 이어가 보세요. 3) 서두르지 않고 서로를 알아가는 시간을 충분히 갖는 것이 좋습니다."
+      body: "[여유로운 호응 추천] 상대의 관심이나 연락의 물꼬가 트이기 쉬운 1~2개월 흐름입니다. 1) 조심스럽게 다가오는 말에 지나친 경계를 두기보다 편안한 미소와 담백한 답변으로 받아 주세요. 2) {timingWindow} 전후로 {triggerStyle}가 생기면 대화를 자연스럽게 이어가 보세요. 3) 서두르지 않고 서로를 알아가는 시간을 충분히 갖는 것이 좋습니다."
     }
   ];
 
@@ -583,45 +583,31 @@
     return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
   }
 
+  // 현재 시점 기준 약 2주 뒤부터 약 2개월(최대 60일) 안팎의 현실적인 흐름 구간 생성
   function getUpcomingPeriodCandidates(now) {
     const y = now.getFullYear();
     const m0 = now.getMonth();
     const d = now.getDate();
-    const curM = (m0 + 1) + "월";
-    const nextM = (((m0 + 1) % 12) + 1) + "월";
 
-    const w1Start = formatMonthDay(y, m0, d);
-    const w1End = formatMonthDay(y, m0, d + 6);
-    const w2Start = formatMonthDay(y, m0, d + 7);
-    const w2End = formatMonthDay(y, m0, d + 14);
-    const w3Start = formatMonthDay(y, m0, d + 15);
-    const w3End = formatMonthDay(y, m0, d + 24);
+    const m1 = (((m0 + 1) % 12) + 1) + "월";
+    const m2 = (((m0 + 2) % 12) + 1) + "월";
 
-    if (d <= 10) {
-      return [
-        curM + " 중순(11~15일 무렵)",
-        curM + " 하순(20~25일 전후)",
-        nextM + " 첫째 주(1~7일 사이)",
-        w1Start + "~" + w1End + " 사이",
-        w2Start + "~" + w2End + " 무렵"
-      ];
-    }
-    if (d <= 20) {
-      return [
-        curM + " 하순(21~27일 무렵)",
-        nextM + " 첫째 주(1~7일 사이)",
-        nextM + " 둘째 주(8~14일 전후)",
-        w1Start + "~" + w1End + " 사이",
-        w2Start + "~" + w2End + " 무렵"
-      ];
-    }
+    const w2Start = formatMonthDay(y, m0, d + 14);
+    const w2End = formatMonthDay(y, m0, d + 24);
+    const w4Start = formatMonthDay(y, m0, d + 25);
+    const w4End = formatMonthDay(y, m0, d + 38);
+    const w6Start = formatMonthDay(y, m0, d + 39);
+    const w6End = formatMonthDay(y, m0, d + 52);
+    const w8Start = formatMonthDay(y, m0, d + 45);
+    const w8End = formatMonthDay(y, m0, d + 60);
+
     return [
-      w1Start + "~" + w1End + " (" + curM + " 말~" + nextM + " 초순)",
-      nextM + " 첫째 주~둘째 주(1~12일 무렵)",
-      nextM + " 중순(11~18일 전후)",
-      nextM + " 하순(20일 이후)",
-      w2Start + "~" + w2End + " 무렵",
-      w3Start + "~" + w3End + " 사이"
+      m1 + " 중순~하순(" + w2Start + "~" + w2End + " 무렵)",
+      m1 + " 하순~" + m2 + " 초순(" + w4Start + "~" + w4End + " 사이)",
+      m2 + " 상순~중순(앞으로 약 4~6주 안팎)",
+      m2 + " 중순~하순(앞으로 약 6~8주 안팎)",
+      "앞으로 두 달 이내(" + w6Start + "~" + w6End + " 전후)",
+      "앞으로 두 달 안팎(" + w8Start + "~" + w8End + " 사이)"
     ];
   }
 
@@ -652,16 +638,16 @@
     if (data.flowType === "approach") {
       return (
         safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
-        ")를 보면, <span class=\"timing-highlight\">인연이 움직이거나 다가올 시기는 " +
-        escapeHtml(data.timingWindow || "") + "입니다</span>. 특히 " + safeVibe + "에 " +
-        safeTrigger + "가 이어지며 관계의 기운이 살아날 수 있습니다. " + safeTiming + " 전후로 주변의 흐름을 잘 살펴보세요."
+        ")를 보면, 앞으로 약 2개월 이내에 인연이 움직이거나 다가올 시기는 <span class=\"timing-highlight\">" +
+        escapeHtml(data.timingWindow || "") + "</span>입니다. 특히 " + safeVibe + "에 " +
+        safeTrigger + "가 이어지며 관계의 기운이 살아날 수 있습니다. " + safeTiming + " 전후로 주변의 흐름을 차분히 살펴보세요."
       );
     }
 
     return (
       safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
-      ")를 보면, <span class=\"timing-highlight\">지금은 서두르기보다 기다리며 흐름을 다듬을 시기로 " +
-      escapeHtml(data.timingWindow || "") + "까지</span> 차분히 호흡을 고르는 것이 좋습니다. " + safeVibe + "에 " +
+      ")를 보면, 지금은 서두르기보다 <span class=\"timing-highlight\">" +
+      escapeHtml(data.timingWindow || "") + "</span>까지 기다리며 내면의 흐름을 다듬는 것이 좋습니다. " + safeVibe + "에 " +
       "마음을 정리하며 " + safeTiming + " 이후 자연스럽게 열리는 변화를 기다려 보세요."
     );
   }
@@ -807,13 +793,13 @@
     const detailMind = applyTextTemplate(mindProfile.body, tplVars);
 
     const summaryTiming = (flowType === "approach")
-      ? "한 줄 요약: " + timingWindow + ", " + vibeSlot + "에 " + triggerStyle + "로 인연의 흐름이 열리기 쉽습니다."
+      ? "한 줄 요약: 앞으로 약 2개월 이내, " + timingWindow + "에 " + triggerStyle + "로 인연의 흐름이 열리기 쉽습니다."
       : "한 줄 요약: " + timingWindow + "까지는 서두르지 않고 내면의 흐름을 다듬는 기다림이 유리합니다.";
 
     const detailTiming = (flowType === "approach")
       ? (name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
-         ")를 보면, 인연이 움직이거나 다가올 시기는 " + timingWindow + "입니다. 특히 " + vibeSlot + "에 " +
-         triggerStyle + "가 이어지며 멈춰 있던 기운이 부드럽게 움직일 수 있습니다. " + timingWindow + " 전후로 마음의 신호를 놓치지 말고 살펴보세요.")
+         ")를 보면, 앞으로 약 2개월 이내에 인연이 움직이거나 다가올 시기는 " + timingWindow + "입니다. 특히 " + vibeSlot + "에 " +
+         triggerStyle + "가 이어지며 멈춰 있던 기운이 부드럽게 움직일 수 있습니다. " + timingWindow + " 전후로 마음의 신호를 차분히 살펴보세요.")
       : (name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
          ")를 보면, 지금은 조급히 결론을 내리기보다 " + timingWindow + "까지 기다리며 흐름을 정비하는 시기가 적합합니다. " +
          vibeSlot + "에 감정의 파도를 가라앉히고, " + timingWindow + " 이후 자연스럽게 열리는 흐름을 지켜보세요.");
