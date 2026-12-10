@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今、あなたに近づく恋愛運の流れ</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 115px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+
+  /* 結果エリア */
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.8; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.7; }
+
+  /* ロック（ぼかし）エリア */
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; filter: blur(5px); user-select: none; pointer-events: none; transition: filter 0.3s ease; }
+  .locked-content.unlocked { filter: none; user-select: auto; pointer-events: auto; }
+  .locked-content h4 { margin: 14px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; color: #333; }
+  .timing-highlight { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; color: #3b1d54; background: #f4eef9; padding: 1px 4px; border-radius: 4px; }
+
+  .paywall-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.96) 45%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+  }
+  .paywall-overlay p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-overlay span { font-size: 13px; color: #666; margin-bottom: 16px; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  /* ご縁の動き（approach）判定＋決済完了時のみ表示される相性入力エリア */
+  .compat-box { display: none; margin-top: 18px; padding: 18px; border-radius: 12px; background: #faf8fc; border: 1px dashed #9d75c2; }
+  .compat-box h4 { margin: 4px 0 8px; font-size: 15px; color: #2b1e38; }
+  .compat-box p { margin: 0 0 12px; font-size: 13px; color: #555; line-height: 1.65; }
+  .btn-compat { width: 100%; padding: 12px; background: #4a2c5e; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 4px; }
+  .btn-compat:hover { background: #371f47; }
+  .compat-result { margin-top: 12px; padding: 12px; background: #fff; border-radius: 8px; border: 1px solid #e6dff0; font-size: 13.5px; color: #222; line-height: 1.7; }
+
+  /* 印刷 / PDF保存エリア */
+  .download-area { display: none; margin-top: 18px; }
+  .btn-print { width: 100%; padding: 13px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-print:hover { background: #3f2b52; }
+
+  /* 同意チェックおよび注意事項・事業者情報 */
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.7; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.7; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  /* 決済モーダル & 規約モーダル */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>今、あなたに近づく恋愛運の流れ</h1>
+    <p>気になるご縁や恋の動きを知りたいときは、生年月日を入力して現在の恋愛の気配をそっと確かめてみてください。</p>
+  </div>
+
+  <!-- 生年月日および生まれた時間入力 -->
+  <div class="section">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">お名前（またはニックネーム）</label>
+        <input type="text" id="userName" placeholder="例：佐藤 美咲" value="佐藤 美咲">
+      </div>
+      <div class="field">
+        <label for="gender">性別</label>
+        <select id="gender">
+          <option value="F">女性</option>
+          <option value="M">男性</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">暦区分</label>
+        <select id="calendarType">
+          <option value="solar" selected>新暦（太陽暦）</option>
+          <option value="lunar">旧暦</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">生年月日</label>
+        <input type="date" id="birthDate" value="1994-01-01">
+      </div>
+      <div class="field">
+        <label for="birthHour">生まれた時間帯</label>
+        <select id="birthHour">
+          <option value="unknown" selected>わからない（時刻不明）</option>
+          <option value="0">子の刻（23:30〜01:29）</option>
+          <option value="1">丑の刻（01:30〜03:29）</option>
+          <option value="2">寅の刻（03:30〜05:29）</option>
+          <option value="3">卯の刻（05:30〜07:29）</option>
+          <option value="4">辰の刻（07:30〜09:29）</option>
+          <option value="5">巳の刻（09:30〜11:29）</option>
+          <option value="6">午の刻（11:30〜13:29）</option>
+          <option value="7">未の刻（13:30〜15:29）</option>
+          <option value="8">申の刻（15:30〜17:29）</option>
+          <option value="9">酉の刻（17:30〜19:29）</option>
+          <option value="10">戌の刻（19:30〜21:29）</option>
+          <option value="11">亥の刻（21:30〜23:29）</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ 立春・旧正月前にお生まれの方は暦の基準により前年の干支（えと）が適用されます。14歳以下（男女問わず）のご利用は制限されています。</div>
+
+    <button type="button" class="btn-primary" id="previewBtn">恋愛運を見る（無料プレビュー）</button>
+  </div>
+
+  <!-- 結果・プレビュー・ロック -->
+  <div class="section" id="resultSection">
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <!-- 14歳以下利用制限案内 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>14歳以下ご利用制限のご案内</h3>
+      <p>当サービスでは14歳以下のお客様（男女問わず）への詳細鑑定をご提供しておりません。生年月日をご確認のうえ、対象年齢をご確認ください。</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <!-- 無料プレビューエリア -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">【無料プレビュー】恋愛運の核心の流れ</h3>
+        <p id="previewText"></p>
+      </div>
+
+      <!-- ぼかし＆決済誘導 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 現在の恋愛の気運と惹かれ合うポイント</h4>
+          <div class="one-line-summary" id="summaryMind"></div>
+          <p id="detailMind"></p>
+
+          <h4>2. ご縁が動き出しやすいタイミング</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <p id="detailTiming"></p>
+
+          <h4>3. 今の流れに合った実践アドバイス</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <p id="detailAction"></p>
+        </div>
+
+        <div class="paywall-overlay" id="paywallOverlay">
+          <p>お支払い後、詳しい鑑定結果をご覧いただけます</p>
+          <span>ひとことまとめ＋恋愛の気運・ご縁のタイミング・実践アドバイスの全文表示</span>
+          <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
+        </div>
+      </div>
+
+      <!-- ご縁の動き（approach）判定＋決済完了時のみ表示される相性入力エリア -->
+      <div class="compat-box" id="compatibilityBox">
+        <div class="tag-match">ご縁の動きあり・ご希望の方のみ</div>
+        <h4>気になっているお相手、生年月日をご存知ですか？</h4>
+        <p>比較的近い流れの中にご縁の接点が見えやすい時期です。思い浮かぶお相手がいらっしゃる場合は、生年月日を入力して相性の流れも確かめてみてください。</p>
+        <div class="row-2">
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="partnerName">お相手のお名前（またはニックネーム）</label>
+            <input type="text" id="partnerName" placeholder="例：高橋 健太">
+          </div>
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="partnerBirthDate">お相手の生年月日</label>
+            <input type="date" id="partnerBirthDate">
+          </div>
+        </div>
+        <button type="button" class="btn-compat" id="checkCompatBtn">お相手との相性の流れを見る</button>
+        <div class="compat-result" id="compatResultText" style="display: none;"></div>
+      </div>
+
+      <!-- 決済完了後の印刷 / PDF保存ボタン -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-print" id="printBtn">印刷 / PDF保存</button>
+      </div>
+    </div>
+
+    <!-- ご利用・お支払い・キャンセル規定 -->
+    <div class="notice-box">
+      <strong>ご利用・お支払い・返金に関するご案内</strong>
+      · 対応決済手段：クレジットカード（JCB・VISA・Mastercard・American Express等）、コンビニ決済・銀行振込などの現金決済、スマホ決済（PayPay・LINE Pay・楽天ペイ・d払い等）<br>
+      · 振込先口座（韓国法人）：KB국민은행 839202-04-142885（口座名義：(주)바이트빈）<br>
+      · 本商品はご入力情報をもとに鑑定結果を画面表示および印刷/PDF保存で提供するデジタルコンテンツです（郵送物はありません）。<br>
+      · 占術・統計データに基づく読み物であり、医療・法律・投資等の専門的判断を代替するものではありません。<br>
+      · 閲覧前のキャンセルはお問い合わせ窓口にてご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金・キャンセルの対象外となります。二重決済やシステム不具合の際は確認のうえ速やかに対応いたします。
+    </div>
+  </div>
+
+  <!-- 特定商取引法に基づく表記・事業者情報（フッター） -->
+  <footer class="footer">
+    <div>
+      <strong>(주) 바이트빈（Bytebean Co., Ltd.）</strong> | 代表者：황철우<br>
+      事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
+      所在地：서울특별시 강남구 자곡로 101, 래미안강남힐즈상価 1층 101호(자곡동)<br>
+      お問い合わせ：bytebean.contact@gmail.com | 電話番号：010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 決済モーダル -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>お支払い方法の選択</h3>
+    <div class="order-summary">
+      <div><strong>商品名：</strong>恋愛運の詳細鑑定レポート（デジタル版）</div>
+      <div><strong>お支払い金額：</strong>2,000円（税込）</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ テスト画面のご案内：テスト用カード番号は <strong>0000-0000-0000-0000</strong>（16桁）、暗証番号上2桁のテスト値は <strong>00</strong> です。（決済代行連携前のテスト表示です）
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
+      <button type="button" class="pay-method" data-method="CASH" data-label="現金決済（コンビニ・振込）">現金決済（コンビニ・振込）</button>
+      <button type="button" class="pay-method" data-method="WALLET" data-label="スマホ決済">スマホ決済</button>
+      <button type="button" class="pay-method" data-method="BANK_TRANSFER" data-label="銀行振込">銀行振込</button>
+    </div>
+
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>クレジットカード情報入力</strong>
+      <label class="sub-label" for="cardBrandSelect">カードブランド選択</label>
+      <select id="cardBrandSelect">
+        <option value="JCB" selected>JCB</option>
+        <option value="VISA">VISA</option>
+        <option value="Mastercard">Mastercard</option>
+        <option value="American Express">American Express</option>
+        <option value="Diners Club">Diners Club</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">カード番号 16桁（テスト：0000-0000-0000-0000）</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">暗証番号 上2桁（テスト：00）</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-pay-panel" id="cashPayPanel">
+      <strong id="cashPanelTitle">現金決済（コンビニ決済・銀行振込）のご案内</strong>
+      <label class="sub-label" for="cashMethodSelect">お支払い方法の選択</label>
+      <select id="cashMethodSelect">
+        <option value="セブン-イレブン（コンビニ現金）" selected>セブン-イレブン（コンビニ現金）</option>
+        <option value="ローソン（コンビニ現金）">ローソン（コンビニ現金）</option>
+        <option value="ファミリーマート（コンビニ現金）">ファミリーマート（コンビニ現金）</option>
+        <option value="銀行振込（三菱UFJ・三井住友・みずほ等）">銀行振込（三菱UFJ・三井住友・みずほ等）</option>
+      </select>
+      <div class="virtual-acct-badge" id="generatedCashCode">
+        テスト払込番号：9900-8392-0414-2885（金額：2,000円）
+      </div>
+      <div class="bank-box">
+        <div><strong>法人振込先：</strong>KB국민은행 839202-04-142885</div>
+        <div><strong>口座名義：</strong>(주)바이트빈</div>
+        <div><strong>お支払い金額：</strong>2,000円（税込）</div>
+      </div>
+      <label class="sub-label" for="cashPwInput">確認用コード 上2桁（テスト：00）</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>スマホ決済（QR・コード決済）の選択</strong>
+      <label class="sub-label" for="easyPayProviderSelect">決済サービス選択</label>
+      <select id="easyPayProviderSelect">
+        <option value="PayPay" selected>PayPay</option>
+        <option value="LINE Pay">LINE Pay</option>
+        <option value="楽天ペイ">楽天ペイ</option>
+        <option value="d払い">d払い</option>
+        <option value="au PAY">au PAY</option>
+      </select>
+      <div class="easy-pay-note">
+        · 日本国内でよく利用されるスマホ決済の画面フローを表示しています。<br>
+        · 実際の決済連携は、決済代行会社（PortOne等）および加盟店契約の有効化後に反映されます。
+      </div>
+      <label class="sub-label" for="easyPayPwInput">確認用コード 上2桁（テスト：00）</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタルコンテンツの提供方法、返金・キャンセル規定、利用規約およびプライバシーポリシーに同意します。</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">お支払いへ進む</button>
+    </div>
+  </div>
+</div>
+
+<!-- 規約・プライバシーポリシーモーダル -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 日本語恋愛運（四柱イモ）専用プロンプト基準定義（LLM連携・品質管理用）
+  const RENAI_JA_PROMPT = `
+あなたは日本の四柱推命をもとに、ご相談者の心に寄り添う恋愛運専門カウンセラー「四柱イモ」です。
+入力されたご相談者様の生年月日・出生時間および命式情報をもとに、日本人ユーザーが読んで自然で信頼感のある恋愛運鑑定を作成してください。
+
+【作成原則】
+1. 文体：丁寧で品格があり、温かみのある「です・ます」調を使用してください。不自然な直訳調や砕けすぎた表現は避けてください。
+2. 呼称：気になる相手や恋人候補は「お相手」で自然に統一してください。
+3. 表現基準：
+   - 不安をあおる断定的な表現や極端な表現は使用しないでください。
+   - 「今は心の整理や土台づくりが必要な時期です」「無理に動くより、落ち着いた流れを待つことでご縁が整いやすくなります」のように、流れと現実的なアドバイスを中心にお伝えください。
+4. 四柱推命用語の解説：
+   - 専門用語に触れる際は、漢語や専門用語だけを並べず、一般の読者にもわかりやすい自然な日本語に噛み砕いて説明してください。
+5. 構成の固定：
+   - 現在の恋愛の気運と惹かれ合うポイント
+   - ご縁が動き出しやすいタイミング
+   - 今の流れに合った実践アドバイス
+`.trim();
+  void RENAI_JA_PROMPT;
+
+  const JIKKAN = ["甲（きのえ）", "乙（きのと）", "丙（ひのえ）", "丁（ひのと）", "戊（つちのえ）", "己（つちのと）", "庚（かのえ）", "辛（かのと）", "壬（みずのえ）", "癸（みずのと）"];
+  const JUNISHI = ["子（ね）", "丑（うし）", "寅（とら）", "卯（う）", "辰（たつ）", "巳（み）", "午（うま）", "未（ひつじ）", "申（さる）", "酉（とり）", "戌（いぬ）", "亥（いのしし）"];
+  const ETO_NAME = ["子年（ねずみ）", "丑年（うし）", "寅年（とら）", "卯年（うさぎ）", "辰年（りゅう）", "巳年（へび）", "午年（うま）", "未年（ひつじ）", "申年（さる）", "酉年（とり）", "戌年（いぬ）", "亥年（いのしし）"];
+
+  const PREVIEW_OPENERS = [
+    "{name}さん（{gender}）、{eto}・{dayGanJi}の日柱（{hourShort}）を見ると、今の恋愛の気配は人それぞれのリズムで静かに動き始めています。",
+    "{name}さん（{gender}）がお持ちの{dayGanJi}の日柱と{eto}（{hourShort}）の流れは、これから近づくご縁や心の変化を丁寧に映し出しています。",
+    "{name}さん（{gender}）の{eto}・{dayGanJi}の日柱（{hourShort}）からは、日常の中で新しい惹かれ合いや接点が生まれる気配が感じられます。",
+    "{name}さん（{gender}）の{eto}と{dayGanJi}の日柱（{hourShort}）は、今すぐ動くべきか、少し先を見据えて整えるべきかの分かれ目を示しています。"
+  ];
+
+  const PREVIEW_DETAILS = [
+    "比較的近い流れの中で接点が生まれやすい人もいれば、今は無理に動かず数か月後に流れが整ってから縁が動きやすい人もいます。",
+    "ご自身の本音や心地よい距離感を大切にするほど、{name}さん（{gender}）らしい自然な魅力が伝わりやすくなります。",
+    "同世代でも生まれた日や日柱、時間帯によって恋のテンポは異なります。今の自分のペースに合った歩幅を大切にすると安心です。",
+    "焦らず流れを見極めることで、{name}さん（{gender}）にとって無理のない心地よいご縁の輪郭が見えやすくなります。"
+  ];
+
+  const VIBE_SLOTS = [
+    "一日の仕事を終えて帰宅し、気持ちがほっとゆるむ夕方〜夜のはじめ",
+    "ひとりで静かに過ごし、考えごとが深まりやすい夜更け",
+    "忙しさがひと段落して、心にゆとりが生まれる時間帯",
+    "週末を控えて気分が少し軽くなるタイミング",
+    "お気に入りの場所や散歩の途中で、ふと気持ちがやわらぐひととき",
+    "無理に気負わなくても、気持ちが落ち着いてくる時間帯"
+  ];
+
+  const TRIGGER_STYLES = [
+    "近況を尋ねるさりげない短いメッセージ",
+    "共通の話題や好きなものから広がる自然な会話",
+    "少し迷いながらも伝える素直なひと言",
+    "日常の中でつながる思いがけないきっかけ",
+    "気負わず笑顔で返しやすい質問や声かけ",
+    "お互いのペースを確かめながら近づく流れ"
+  ];
+
+  const LOVE_VIBE_PROFILES = [
+    {
+      summary: "自然体で心地よい空気を保つほど、{name}さん（{gender}）の誠実さや温かさが際立つ流れです。",
+      body: "{name}さん（{gender}）はお相手の気持ちを細やかに受け止める感性をお持ちです。無理に合わせようとするより、ご自身が心地よいと思える距離感と穏やかさを大切にすることで、自然と好意や安心感がつながっていきます。"
+    },
+    {
+      summary: "結論を急がず、会話や接点の中で見せる誠実さや居心地の良さを確かめることで魅力が増します。",
+      body: "今は短い印象だけで決めつけるより、言葉の端々や日々の気遣いから相性のよさを感じ取るのがおすすめです。{name}さん（{gender}）が落ち着いた軸を持つほど、信頼できるご縁を引き寄せやすくなります。"
+    },
+    {
+      summary: "考えすぎて心を固めるより、小さなときめきや心地よいやり取りを素直に受け止めるのが吉です。",
+      body: "先回りして不安を抱えるよりも、今感じられる温かなやり取りや好感のサインを穏やかに楽しんでみてください。{name}さん（{gender}）の柔らかさがお相手の心を開くきっかけになります。"
+    },
+    {
+      summary: "ご自身の基準が整うことで、これまでとは違う落ち着きと安定感のある恋愛の流れに入っています。",
+      body: "お相手とのやり取りの中で「無理なく続けられるか」という感覚が大切になる時期です。{name}さん（{gender}）がご自身を大切に扱う姿勢を貫くほど、お相手からも丁寧に扱われる流れが作れます。"
+    }
+  ];
+
+  const APPROACH_ACTIONS = [
+    {
+      stance: "自然な歩み寄りおすすめ",
+      summary: "「自然な歩み寄りおすすめ」{timingWindow}は、{name}さん（{gender}）から重くならない一言で声をかけてみるのがおすすめです。",
+      body: "【自然な歩み寄りおすすめ】ご縁の動きが開きつつあるため、{name}さん（{gender}）から気負わない挨拶や近況を伝えると流れが動きやすくなります。1）重い相談や期待を詰め込まず、短いひと言から始めてみてください。2）{timingWindow}の{vibeSlot}を意識すると会話が続きやすくなります。3）お相手の返信ペースを尊重しながら少しずつ距離を縮めましょう。"
+    },
+    {
+      stance: "穏やかな呼応おすすめ",
+      summary: "「穏やかな呼応おすすめ」{timingWindow}前後に届く小さなサインや接点に、{name}さん（{gender}）は温かく応じてみてください。",
+      body: "【穏やかな呼応おすすめ】お相手からの連絡や接点が生まれやすい流れです。1）構えすぎず、明るく落ち着いた返答でやり取りを受け止めてみてください。2）{timingWindow}ごろに{triggerStyle}があったら、無理のない範囲で会話を広げてみましょう。3）急いで答えを求めず、お互いの空気を味わう時間を大切にしてください。"
+    }
+  ];
+
+  const NEAR_WAIT_ACTIONS = [
+    {
+      stance: "自分の基準と心地よさを整える時期",
+      summary: "「自分の基準と心地よさを整える時期」{timingWindow}までは、{name}さん（{gender}）が求める関係や距離感を落ち着いて整理してみてください。",
+      body: "【自分の基準と心地よさを整える時期】今は気持ちだけで動くよりも、自分がどんな関わり方を望んでいるかを確認すると安心です。1）お相手の言葉や態度の小さな変化に振り回されすぎず、落ち着いた視点を持ちましょう。2）{timingWindow}までは{vibeSlot}に自分の気持ちを整理する時間をとってみてください。3）軸が定まってから動くことで、納得のいく選択につながります。"
+    },
+    {
+      stance: "日常のリズムと体調を優先する時期",
+      summary: "「日常のリズムと体調を優先する時期」{timingWindow}の前後までは、恋愛に力を入れすぎず{name}さん（{gender}）ご自身の生活を充実させましょう。",
+      body: "【日常のリズムと体調を優先する時期】無理にご縁を進めようとするよりも、日々の暮らしや心のゆとりを整えることが先決です。1）恋の行方ばかりを追いかけず、仕事や趣味・休息のバランスを大切にしましょう。2）{timingWindow}は{vibeSlot}に心を休める時間を意識してみてください。3）気持ちが軽やかに整ったときに訪れる自然な流れを大切にしましょう。"
+    }
+  ];
+
+  const HALF_YEAR_ACTIONS = [
+    {
+      stance: "今は焦らず約半年（5〜7か月）後以降を見据える時期",
+      summary: "「今は焦らず約半年（5〜7か月）後以降を見据える時期」当面は大きな進展を急がず、{timingWindow}以降に向けてご自身の土台を育てましょう。",
+      body: "【今は焦らず約半年（5〜7か月）後以降を見据える時期】今は恋愛で結果を急ぐタイミングではなく、{timingWindow}以降になってからご縁の流れや環境が整いやすい時期です。1）今すぐ動きがないからといって焦ったり落ち込んだりしないでください。2）これからの数か月は、{name}さん（{gender}）自身の魅力や生活基盤をじっくり磨く時間として活かしましょう。3）{timingWindow}の前後で気持ちが軽くなり、新しい流れが訪れたときに自然な一歩を踏み出してみてください。"
+    },
+    {
+      stance: "無理なアプローチは控え、半年後以降の変化を待つ時期",
+      summary: "「無理なアプローチは控え、半年後以降の変化を待つ時期」今は関係を急いで固めるより、{timingWindow}以降に自然に開く流れを待つほうが安心です。",
+      body: "【無理なアプローチは控え、半年後以降の変化を待つ時期】現在の流れでは無理に押すほど心が疲れやすく、{timingWindow}以降になってから気持ちと状況がかみ合いやすくなります。1）今は状況や展開を無理に引き寄せようとせず、一歩引いて見守りましょう。2）{timingWindow}までは{vibeSlot}に自分の日常を穏やかに楽しんでください。3）{timingWindow}以降、無理なく会話やご縁がつながるタイミングを落ち着いて迎えましょう。"
+    }
+  ];
+
+  const PAYMENT_AMOUNT_JPY = 2000;
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885（口座名義：(주)바이트빈）";
+  const TEST_PW_PREFIX = "00";
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "クレジットカード";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  function isRestrictedUnder14(dateStr) {
+    if (!dateStr) return false;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age <= 14;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "恋愛運の核心の流れ" : "【無料プレビュー】恋愛運の核心の流れ";
+  }
+
+  function syncCompatibilityBoxVisibility() {
+    const box = document.getElementById("compatibilityBox");
+    if (!box) return;
+    if (isReportUnlocked && currentReportData && currentReportData.flowType === "approach") {
+      box.style.display = "block";
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate;
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem("saju_ja_love_report_data");
+      sessionStorage.removeItem("saju_ja_love_verified_payment");
+      sessionStorage.removeItem("saju_ja_love_pending_order");
+    } catch (e) {}
+
+    document.getElementById("userName").value = "";
+    document.getElementById("gender").value = "F";
+    document.getElementById("calendarType").value = "solar";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("birthHour").value = "unknown";
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("compatibilityBox").style.display = "none";
+    document.getElementById("compatResultText").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "恋愛運の鑑定結果を見る" : "恋愛運を見る（無料プレビュー）";
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function formatMonthDayJp(year, monthIndex0, dayOfMonth) {
+    const dt = new Date(year, monthIndex0, dayOfMonth);
+    return (dt.getMonth() + 1) + "月" + dt.getDate() + "日";
+  }
+
+  function getNameSeed(name) {
+    let total = 0;
+    for (let i = 0; i < name.length; i++) {
+      total += name.charCodeAt(i) * (i + 5);
+    }
+    return total;
+  }
+
+  function getPeriodWindowByFlow(now, flowType, variantIdx) {
+    const y = now.getFullYear();
+    const m0 = now.getMonth();
+    const d = now.getDate();
+
+    const m1 = (((m0 + 1) % 12) + 1) + "月";
+    const m2 = (((m0 + 2) % 12) + 1) + "月";
+    const m5 = (((m0 + 5) % 12) + 1) + "月";
+    const m6 = (((m0 + 6) % 12) + 1) + "月";
+    const m7 = (((m0 + 7) % 12) + 1) + "月";
+
+    const p4Start = formatMonthDayJp(y, m0, d + 28);
+    const p4End = formatMonthDayJp(y, m0, d + 35);
+    const p6Start = formatMonthDayJp(y, m0, d + 36);
+    const p6End = formatMonthDayJp(y, m0, d + 45);
+    const p8Start = formatMonthDayJp(y, m0, d + 49);
+    const p8End = formatMonthDayJp(y, m0, d + 63);
+
+    const h5Start = formatMonthDayJp(y, m0, d + 150);
+    const h6Start = formatMonthDayJp(y, m0, d + 180);
+    const h7End = formatMonthDayJp(y, m0, d + 210);
+
+    if (flowType === "approach") {
+      const nearList = [
+        m1 + "中旬〜下旬（" + p4Start + "〜" + p4End + "・約4〜5週間後ごろ）",
+        m1 + "下旬〜" + m2 + "初旬（" + p6Start + "〜" + p6End + "・約5〜6週間後ごろ）",
+        m2 + "上旬〜中旬（" + p8Start + "〜" + p8End + "・約7〜9週間後ごろ）"
+      ];
+      return nearList[variantIdx % nearList.length];
+    }
+
+    if (flowType === "half_year") {
+      const halfYearList = [
+        m6 + "前後（" + h6Start + "ごろ・今から約6か月後以降）",
+        m5 + "下旬〜" + m6 + "中旬（" + h5Start + "〜" + h6Start + "・約5〜6か月後以降）",
+        m6 + "中旬〜" + m7 + "初旬（" + h6Start + "〜" + h7End + "・約6〜7か月後以降）"
+      ];
+      return halfYearList[variantIdx % halfYearList.length];
+    }
+
+    const waitList = [
+      m1 + "中旬〜下旬（" + p4Start + "〜" + p4End + "・約4〜5週間後ごろ）",
+      m1 + "下旬〜" + m2 + "初旬（" + p6Start + "〜" + p6End + "・約5〜6週間後ごろ）"
+    ];
+    return waitList[variantIdx % waitList.length];
+  }
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "")
+      .replace(/\{name\}/g, vars.name || "")
+      .replace(/\{gender\}/g, vars.gender || "")
+      .replace(/\{eto\}/g, vars.eto || "")
+      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
+      .replace(/\{hourShort\}/g, vars.hourShort || "")
+      .replace(/\{mJi\}/g, vars.mJi || "")
+      .replace(/\{dJi\}/g, vars.dJi || "")
+      .replace(/\{timingWindow\}/g, vars.timingWindow || "")
+      .replace(/\{vibeSlot\}/g, vars.vibeSlot || "")
+      .replace(/\{triggerStyle\}/g, vars.triggerStyle || "");
+  }
+
+  function buildHighlightedTimingHtml(data) {
+    const safeName = escapeHtml(data.name || "お客様");
+    const safeGender = escapeHtml(data.gender || "女性");
+    const safeEto = escapeHtml(data.eto || "");
+    const safeDayGanJi = escapeHtml(data.dayGanJi || "");
+    const safeHourText = escapeHtml(data.hourText || "");
+    const safeTiming = '<span class="timing-highlight">' + escapeHtml(data.timingWindow || "") + '</span>';
+    const safeVibe = escapeHtml(data.vibeSlot || "");
+    const safeTrigger = escapeHtml(data.triggerStyle || "");
+
+    if (data.flowType === "approach") {
+      return (
+        safeName + "さん（" + safeGender + "）の" + safeEto + "・" + safeDayGanJi + "の日柱（" + safeHourText +
+        "）を見ると、ご縁が動き出しやすいタイミングは<span class=\"timing-highlight\">" +
+        escapeHtml(data.timingWindow || "") + "</span>です。とくに" + safeVibe + "に" +
+        safeTrigger + "が生まれやすく、流れが前向きに転じやすくなります。" + safeTiming + "の前後をご注目ください。"
+      );
+    }
+
+    if (data.flowType === "half_year") {
+      return (
+        safeName + "さん（" + safeGender + "）の" + safeEto + "・" + safeDayGanJi + "の日柱（" + safeHourText +
+        "）を見ると、今は急いで結果を求める時期ではなく、<span class=\"timing-highlight\">" +
+        escapeHtml(data.timingWindow || "") + "</span>にかけて変化の流れが本格化しやすくなります。" + safeVibe + "に" +
+        "ご自身の土台を整えながら、" + safeTiming + "以降に訪れる自然な流れを見守ってみてください。"
+      );
+    }
+
+    return (
+      safeName + "さん（" + safeGender + "）の" + safeEto + "・" + safeDayGanJi + "の日柱（" + safeHourText +
+      "）を見ると、今は急がず待つ時期で、<span class=\"timing-highlight\">" +
+      escapeHtml(data.timingWindow || "") + "</span>まで落ち着いて流れを整えるのがおすすめです。" + safeVibe + "に" +
+      "心を整えながら、" + safeTiming + "以降に自然に訪れる変化を見守ってみてください。"
+    );
+  }
+
+  function runPreview() {
+    const rawNameInput = (document.getElementById("userName").value || "").trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "男性" : "女性";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const calendarLabel = calendarType === "lunar" ? "旧暦" : "新暦";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    if (!dateStr) {
+      alert("生年月日を入力してください。");
+      return;
+    }
+
+    if (isRestrictedUnder14(dateStr)) {
+      const nameForRestricted = rawNameInput || "お客様";
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">ご利用制限のご案内</div>';
+      document.getElementById("userSummaryTitle").innerText = nameForRestricted + "さん（" + gender + "）";
+      document.getElementById("sajuMetaText").innerText = "生年月日：" + calendarLabel + " " + dateStr + " · 14歳以下ご利用不可";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("compatibilityBox").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    if (isReportUnlocked && paidCustomerSignature) {
+      const currentSig = normalizeIdentitySignature(rawNameInput || "お客様", genderCode, calendarType, dateStr);
+      if (currentSig === paidCustomerSignature && currentReportData) {
+        renderReportToDOM(currentReportData);
+        document.getElementById("resultSection").style.display = "block";
+        unlockReportUI();
+        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      resetToInitialScreen();
+      return;
+    }
+
+    const name = rawNameInput || "お客様";
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+    let solarMonth = m;
+    if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+    if (solarMonth <= 0) solarMonth += 12;
+    const mJi = (solarMonth + 1) % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const now = new Date();
+    const curMonthNum = now.getMonth() + 1;
+    const curDayNum = now.getDate();
+
+    const eto = ETO_NAME[yJi];
+    const dayGanJi = JIKKAN[dGan] + JUNISHI[dJi];
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourJiName = JUNISHI[((hourNum % 12) + 12) % 12];
+    const hourShort = isHourUnknown ? "時刻不明" : (hourJiName + "の刻");
+    const hourText = isHourUnknown ? "生まれた時間：不明（三柱基準）" : "生まれた時間：" + hourJiName + "基準";
+    const birthDisplay = calendarLabel + " " + dateStr;
+    const sajuText = "年 " + JIKKAN[yGan] + JUNISHI[yJi] + " · 月 " + JIKKAN[mGan] + JUNISHI[mJi] + " · 日 " + dayGanJi + " · " + calendarLabel + " · " + gender + "（" + hourText + "）";
+
+    const genderOffset = (genderCode === "M") ? 1 : 0;
+    const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
+    const nameSeed = getNameSeed(name);
+    const timeSeed = curMonthNum + curDayNum;
+
+    const personalSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13 + nameSeed;
+    const flowMode = personalSeed % 4;
+    const flowType = (flowMode === 0) ? "approach" : (flowMode === 1 ? "half_year" : "near_wait");
+
+    const tplVars = {
+      name: name,
+      gender: gender,
+      eto: eto,
+      dayGanJi: dayGanJi,
+      hourShort: hourShort,
+      mJi: JUNISHI[mJi],
+      dJi: JUNISHI[dJi],
+      timingWindow: "",
+      vibeSlot: "",
+      triggerStyle: ""
+    };
+
+    const openerIdx = (personalSeed + timeSeed) % PREVIEW_OPENERS.length;
+    const detailIdx = (dayCycle + d * 3 + hourSeed + timeSeed) % PREVIEW_DETAILS.length;
+
+    const slotIdx = (dayCycle + d + hourSeed * 3 + genderOffset + curDayNum) % VIBE_SLOTS.length;
+    const triggerIdx = (dJi * 2 + d + hourSeed + genderOffset + nameSeed) % TRIGGER_STYLES.length;
+    const mindIdx = (dayCycle + d + hourSeed + genderOffset + nameSeed) % LOVE_VIBE_PROFILES.length;
+    const actionIdx = (d + hourSeed + genderOffset + nameSeed) % 2;
+
+    const timingWindow = getPeriodWindowByFlow(now, flowType, personalSeed);
+    const vibeSlot = VIBE_SLOTS[slotIdx];
+    const triggerStyle = TRIGGER_STYLES[triggerIdx];
+
+    tplVars.timingWindow = timingWindow;
+    tplVars.vibeSlot = vibeSlot;
+    tplVars.triggerStyle = triggerStyle;
+
+    const previewText =
+      applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " +
+      applyTextTemplate(PREVIEW_DETAILS[detailIdx], tplVars);
+
+    const mindProfile = LOVE_VIBE_PROFILES[mindIdx];
+    const summaryMind = "ひとことまとめ：" + applyTextTemplate(mindProfile.summary, tplVars);
+    const detailMind = applyTextTemplate(mindProfile.body, tplVars);
+
+    let summaryTiming = "";
+    let detailTiming = "";
+
+    if (flowType === "approach") {
+      summaryTiming = "ひとことまとめ：" + timingWindow + "に" + triggerStyle + "からご縁が動きやすい流れです。";
+      detailTiming =
+        name + "さん（" + gender + "）の" + eto + "・" + dayGanJi + "の日柱（" + hourText +
+        "）を見ると、ご縁が動き出しやすいタイミングは" + timingWindow + "です。とくに" + vibeSlot + "に" +
+        triggerStyle + "が生まれやすく、流れが前向きに転じやすくなります。" + timingWindow + "の前後をご注目ください。";
+    } else if (flowType === "half_year") {
+      summaryTiming = "ひとことまとめ：今は急がず、" + timingWindow + "に向けてご自身の土台を整える時期です。";
+      detailTiming =
+        name + "さん（" + gender + "）の" + eto + "・" + dayGanJi + "の日柱（" + hourText +
+        "）を見ると、今は無理に結果を求める時期ではなく、" + timingWindow + "にかけて変化の流れが本格化しやすくなります。" +
+        vibeSlot + "にご自身の土台を整えながら、" + timingWindow + "以降に訪れる自然な流れを見守ってみてください。";
+    } else {
+      summaryTiming = "ひとことまとめ：" + timingWindow + "までは焦らずご自身の流れを整えて待つのが安心です。";
+      detailTiming =
+        name + "さん（" + gender + "）の" + eto + "・" + dayGanJi + "の日柱（" + hourText +
+        "）を見ると、今は急がず待つ時期で、" + timingWindow + "まで落ち着いて流れを整えるのがおすすめです。" +
+        vibeSlot + "に心を整えながら、" + timingWindow + "以降に自然に訪れる変化を見守ってみてください。";
+    }
+
+    const actionPool =
+      flowType === "approach" ? APPROACH_ACTIONS :
+      flowType === "half_year" ? HALF_YEAR_ACTIONS : NEAR_WAIT_ACTIONS;
+
+    const actionProfile = actionPool[actionIdx];
+    const summaryAction = "ひとことまとめ：" + applyTextTemplate(actionProfile.summary, tplVars);
+    const detailAction = applyTextTemplate(actionProfile.body, tplVars);
+
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      eto: eto,
+      dayGanJi: dayGanJi,
+      hourText: hourText,
+      saju: sajuText,
+      flowType: flowType,
+      timingWindow: timingWindow,
+      vibeSlot: vibeSlot,
+      triggerStyle: triggerStyle,
+      previewText: previewText,
+      summaryMind: summaryMind,
+      detailMind: detailMind,
+      summaryTiming: summaryTiming,
+      detailTiming: detailTiming,
+      summaryAction: summaryAction,
+      detailAction: detailAction
+    };
+
+    renderReportToDOM(currentReportData);
+
+    try {
+      sessionStorage.setItem("saju_ja_love_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("compatibilityBox").style.display = "none";
+    document.getElementById("compatResultText").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "男性" : "女性");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "男性" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) {
+      genderSelect.value = resolvedGenderCode;
+    }
+    const calendarSelect = document.getElementById("calendarType");
+    if (calendarSelect && data.calendarType) {
+      calendarSelect.value = data.calendarType;
+    }
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">四柱イモ · ' + escapeHtml(data.eto) + ' · 日柱の流れリーディング</div>';
+
+    document.getElementById("userSummaryTitle").innerText = data.name + "さん（" + genderLabel + " · " + data.eto + " · " + data.dayGanJi + "）恋愛運リーディング";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("previewText").innerText = data.previewText;
+
+    document.getElementById("summaryMind").innerText = data.summaryMind;
+    document.getElementById("detailMind").innerText = data.detailMind;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("detailTiming").innerHTML = buildHighlightedTimingHtml(data);
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+    document.getElementById("detailAction").innerText = data.detailAction;
+    syncCoreFlowHeading(isReportUnlocked);
+    syncCompatibilityBoxVisibility();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateCashCodePreview() {
+    const methodEl = document.getElementById("cashMethodSelect");
+    const badgeEl = document.getElementById("generatedCashCode");
+    if (!methodEl || !badgeEl) return;
+    const methodName = methodEl.value || "セブン-イレブン（コンビニ現金）";
+    const prefixMap = {
+      "セブン-イレブン（コンビニ現金）": "7110",
+      "ローソン（コンビニ現金）": "8120",
+      "ファミリーマート（コンビニ現金）": "9130",
+      "銀行振込（三菱UFJ・三井住友・みずほ等）": "5500"
+    };
+    const prefix = prefixMap[methodName] || "9900";
+    badgeEl.innerText = "テスト払込番号（" + methodName + "）：" + prefix + "-8392-0414-2885（2,000円）";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const cashPanel = document.getElementById("cashPayPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const cashTitle = document.getElementById("cashPanelTitle");
+    const cashSelect = document.getElementById("cashMethodSelect");
+
+    cardPanel.style.display = "none";
+    cashPanel.style.display = "none";
+    easyPanel.style.display = "none";
+
+    if (selectedPayMethod === "WALLET") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "BANK_TRANSFER") {
+      cashPanel.style.display = "block";
+      cashTitle.innerText = "銀行振込のご案内";
+      if (cashSelect) cashSelect.value = "銀行振込（三菱UFJ・三井住友・みずほ等）";
+      updateCashCodePreview();
+    } else if (selectedPayMethod === "CASH") {
+      cashPanel.style.display = "block";
+      cashTitle.innerText = "現金決済（コンビニ決済・銀行振込）のご案内";
+      if (cashSelect && cashSelect.value === "銀行振込（三菱UFJ・三井住友・みずほ等）") {
+        cashSelect.value = "セブン-イレブン（コンビニ現金）";
+      }
+      updateCashCodePreview();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に恋愛運（無料プレビュー）をご確認ください。");
+      return;
+    }
+    if (isRestrictedUnder14(currentReportData.dateStr)) {
+      alert("14歳以下（男女問わず）のご利用は制限されています。");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "お申し込み者：" + currentReportData.name + "（" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + "）";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に恋愛運（無料プレビュー）をご確認ください。");
+      return;
+    }
+    if (isRestrictedUnder14(currentReportData.dateStr)) {
+      alert("14歳以下（男女問わず）のご利用は制限されています。");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("利用規約・返金規定・プライバシーポリシーへの同意にチェックを入れてください。");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const brand = document.getElementById("cardBrandSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("カード番号16桁、有効期限、暗証番号上2桁（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = brand + "（" + cardNo + "）";
+    } else if (selectedPayMethod === "WALLET") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("確認用コード上2桁（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = "スマホ決済（" + provider + "）";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("確認用コード上2桁（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = document.getElementById("generatedCashCode").innerText;
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("テスト用の確認コード上2桁は 00 です。00 を入力してください。");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "処理中...";
+
+    const orderId = "LOVE_JP_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr
+    );
+
+    try {
+      sessionStorage.setItem("saju_ja_love_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_ja_love_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT_JPY,
+        currency: "JPY",
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    unlockReportUI();
+    alert(
+      "お支払いが完了しました（テスト承認）\n" +
+      "· お支払い方法：" + selectedPayLabel + "\n" +
+      "· お支払い金額：2,000円（税込）\n" +
+      (extraInfo ? "· 詳細：" + extraInfo + "\n" : "") +
+      "詳細鑑定レポートをご覧いただけます。"
+    );
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "お支払いへ進む";
+  }
+
+  function unlockReportUI() {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "男性" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr
+      );
+    }
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+    syncCompatibilityBoxVisibility();
+  }
+
+  function previewCompatibilityJa() {
+    if (!isReportUnlocked || !currentReportData || currentReportData.flowType !== "approach") {
+      document.getElementById("compatibilityBox").style.display = "none";
+      return;
+    }
+    const partnerName = (document.getElementById("partnerName").value || "").trim() || "お相手";
+    const partnerDate = document.getElementById("partnerBirthDate").value;
+    const outEl = document.getElementById("compatResultText");
+
+    if (!partnerDate) {
+      outEl.style.display = "block";
+      outEl.innerText = "お相手の生年月日をご入力ください。";
+      return;
+    }
+
+    const seedStr = currentReportData.dateStr + "|" + partnerName + "|" + partnerDate;
+    let sum = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      sum += seedStr.charCodeAt(i) * (i + 3);
+    }
+    const score = 70 + (sum % 25);
+    outEl.style.display = "block";
+    outEl.innerHTML =
+      "<strong>" + escapeHtml(currentReportData.name) + "さん＆" + escapeHtml(partnerName) + "さん（" + escapeHtml(partnerDate) + "）相性の流れ：</strong><br>" +
+      "歩調の合いやすさ目安は <strong>" + score + "%</strong> の流れです。会話のテンポや無理のない距離感を大切にすることで、自然に距離が縮まりやすい組み合わせです。";
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約（(주) 바이트빈）";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、(주) 바이트빈（以下「当社」）が提供するオンライン恋愛運デジタル鑑定サービスの利用条件を定めるものです。\n\n" +
+        "第2条（サービス内容・年齢制限・お支払い）\n1. ご入力いただいた生年月日等の情報をもとに恋愛運鑑定コンテンツを画面および印刷/PDF形式で提供します。14歳以下（男女問わず）はご利用いただけません。\n2. クレジットカード、コンビニ決済・銀行振込などの現金決済、スマホ決済に対応します（振込先：KB국민은행 839202-04-142885）。\n3. 鑑定内容は占術・統計データに基づく参考情報であり、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
+        "第3条（キャンセル・返金）\n1. 閲覧前のキャンセルはご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は原則として返金できません。\n2. 二重決済やシステム不具合など当社起因の事案が確認された場合は、速やかに返金または再提供いたします。\n\n" +
+        "第4条（権利およびお問い合わせ）\n文章・画面構成の無断転載・再配布を禁じます。連絡先：bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "プライバシーポリシー（(주) 바이트빈）";
+      bodyEl.innerText =
+        "1. 取得する情報\n鑑定の提供、決済処理、お問い合わせ対応のため、お名前（ニックネーム）、性別、生年月日、生まれた時間帯（任意）、注文情報、連絡先・メールアドレス等を取得する場合があります。\n\n" +
+        "2. 利用目的\n恋愛運鑑定レポートの作成・表示、決済確認・返金対応、お問い合わせ対応および品質改善のため。\n\n" +
+        "3. 決済業務の委託について\n当社は決済処理および精算連携のため、決済代行サービス（PortOne等）および契約決済事業者へ必要な範囲で業務を委託します。\n\n" +
+        "4. 保有期間・安全管理\n利用目的の達成または法令に基づく取引記録保持期間の終了後、適切に管理・消去いたします。\n\n" +
+        "5. お問い合わせ窓口\n(주) 바이트빈 個人情報窓口：bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    syncCompatibilityBoxVisibility();
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("checkCompatBtn").addEventListener("click", previewCompatibilityJa);
+    document.getElementById("cashMethodSelect").addEventListener("change", updateCashCodePreview);
+    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_ja_love_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_ja_love_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT_JPY &&
+          savedReport &&
+          savedReport.name &&
+          !isRestrictedUnder14(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "男性" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI();
+        }
+      }
+    } catch (e) {
+      console.error("決済状態復元エラー:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
