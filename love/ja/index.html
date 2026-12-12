@@ -206,8 +206,8 @@
     </div>
 
     <div id="normalReportWrap">
-      <!-- 無料プレビュー（今の恋愛エネルギーのヒント） -->
-      <div class="preview-card">
+      <!-- 無料プレビュー（お支払い完了後は非表示） -->
+      <div class="preview-card" id="freePreviewBox">
         <h3 id="coreFlowTitle">【無料プレビュー】今の恋愛エネルギーのヒント</h3>
         <p id="previewSummaryLine"></p>
       </div>
@@ -227,7 +227,7 @@
             <p id="detailTiming"></p>
           </div>
 
-          <h4>3. 近づく人の特徴と出会いやすい場所・状況</h4>
+          <h4>3. お相手の特徴と出会いやすい場所・状況</h4>
           <div class="one-line-summary" id="summaryMatch"></div>
           <div class="unlocked-details" id="detailMatchWrap">
             <p id="detailMatch"></p>
@@ -261,7 +261,7 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <p>2,000円（税込）で全5セクションと1枚まとめPDFをご覧いただけます</p>
-        <span>含まれる内容：① 今の恋愛エネルギーと流れ ② ご縁が近づく時期 ③ 近づく人の特徴と出会いやすい場所・状況 ④ 近づくときと待つときの判断サイン ⑤ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 1枚まとめPDF</span>
+        <span>含まれる内容：① 今の恋愛エネルギーと流れ ② ご縁が近づく時期 ③ お相手の特徴と出会いやすい場所・状況 ④ 近づくときと待つときの判断サイン ⑤ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 1枚まとめPDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
       </div>
 
@@ -423,7 +423,7 @@
 
   const PREVIEW_HINTS = [
     "ご自身らしくいられる穏やかな空気が育ちつつあります。具体的な時期や出会いのヒントは、詳細鑑定でご覧いただけます。",
-    "心の呼吸が落ち着き、自然体の魅力が伝わりやすい流れに入っています。詳しいタイミングや相手の特徴は、詳細鑑定でご案内します。",
+    "心の呼吸が落ち着き、自然体の魅力が伝わりやすい流れに入っています。詳しいタイミングやお相手の特徴は、詳細鑑定でご案内します。",
     "日々のリズムを整えることで、恋の糸口が見えやすくなる時期です。動きやすい日時候補や言葉の例は、詳細鑑定でお確かめください。",
     "焦らずご自身のペースを大切にすると、心地よいご縁につながりやすい流れです。詳しい流れや避けたい行動は、詳細鑑定でご確認いただけます。"
   ];
@@ -431,64 +431,64 @@
   const SECTION_HINTS = {
     energy: "ヒント：今の恋愛エネルギーと心の流れがどの方向に向かっているかをお伝えします。",
     timing: "ヒント：恋の流れが動きやすい具体的な日時候補は、詳細鑑定でご案内します。",
-    match: "ヒント：あなたに惹かれやすい方の雰囲気や出会いやすい場は、詳細鑑定でご覧いただけます。",
-    stance: "ヒント：自分から近づきやすいサインと待つほうが落ち着いたサインは、詳細鑑定でお伝えします。",
+    match: "ヒント：お相手の特徴や出会いやすい場所・状況は、詳細鑑定でご覧いただけます。",
+    stance: "ヒント：近づくときと待つときの判断サインは、詳細鑑定でお伝えします。",
     action: "ヒント：LINEでそのまま使えるひと言3つと避けたい行動4つは、詳細鑑定で表示されます。"
   };
 
   const ENERGY_PROFILES = [
     {
       summary: "ひとことまとめ：ご自身らしくいられる穏やかな空気を大切にすると、自然体の魅力が伝わりやすい流れです。",
-      body: "今の恋愛エネルギーは、無理に背伸びをしたり注目を集めようと頑張ったりするよりも、普段どおりのやわらかく落ち着いた雰囲気を保ったときに力を発揮しやすい流れです。言葉遣いや気配りの細やかさに心地よさを感じてもらいやすく、焦りを手放すほどご自身のあたたかな人柄が伝わりやすくなります。気持ちが揺れるときは一息つき、今どんな距離感が心地よいかをそっと確かめてみてください。"
+      body: "今の恋愛エネルギーは、無理に背伸びをしたり注目を集めようと頑張ったりするよりも、普段どおりのやわらかく落ち着いた雰囲気を保ったときに力を発揮しやすい流れです。言葉遣いや気配りの細やかさに心地よさを感じてもらいやすく、焦りを手放すほどご自身のあたたかな人柄が伝わりやすくなります。気持ちが揺れるときは一息つき、今どんな距離感が心地よいかをそっと確かめてみてください。無理に自分の気持ちを大きく見せようとしなくても、落ち着いた空気感がそのまま魅力につながりやすい時期です。"
     },
     {
       summary: "ひとことまとめ：急いで答えを出すよりも、会話のテンポや心地よさを確かめながら絆を育てやすい流れです。",
-      body: "現在の流れでは、最初の印象の派手さよりも、話していて無理がないか、言葉や行動に一貫性があるかといった安心感が恋の鍵になりやすいです。少しずつお互いのペースを知っていく時間の中で、親しみや好意が育ちやすい流れが見られます。期待が大きくなりすぎると小さな反応にも心が揺れやすくなるので、今のやり取りの心地よさを大切にしながら穏やかに歩んでみてください。"
+      body: "現在の流れでは、最初の印象の派手さよりも、話していて無理がないか、言葉や行動に一貫性があるかといった安心感が恋の鍵になりやすいです。少しずつお互いのペースを知っていく時間の中で、親しみや好意が育ちやすい流れが見られます。期待が大きくなりすぎると小さな反応にも心が揺れやすくなるので、今のやり取りの心地よさを大切にしながら穏やかに歩んでみてください。相手の反応に一喜一憂しすぎず、自然体でいられるかどうかをひとつの目安にしてみると安心です。"
     },
     {
       summary: "ひとことまとめ：考えすぎて気持ちが疲れるときは、ご自身の生活リズムを整えることで流れが整いやすくなります。",
-      body: "今は恋の展開を頭の中で何度も組み立てるよりも、日々の暮らしや休息のバランスを整えることで心のゆとりが戻りやすい時期です。仕事や趣味、ひとりの時間を大切にできていると、人に向き合うときの表情や言葉にも自然な余裕が生まれます。まだ起きていない出来事を気にしすぎず、今できる心地よい日常を積み重ねてみてください。"
+      body: "今は恋の展開を頭の中で何度も組み立てるよりも、日々の暮らしや休息のバランスを整えることで心のゆとりが戻りやすい時期です。仕事や趣味、ひとりの時間を大切にできていると、人に向き合うときの表情や言葉にも自然な余裕が生まれます。まだ起きていない出来事を気にしすぎず、今できる心地よい日常を積み重ねてみてください。ご自身の心と体が満たされているときほど、人との関わりも軽やかに広がりやすくなります。"
     },
     {
       summary: "ひとことまとめ：大切にしたい基準が少しずつはっきりし、落ち着いた目線で恋を選びやすい流れです。",
-      body: "これまでの経験を通して、自分が心地よくいられる関係や、無理をしたくないポイントが明確になりつつある流れです。勢いだけで流されるよりも、一緒にいて安心できるか、お互いの気持ちを尊重し合えるかを大切にしやすい時期といえます。ご自身の本音を丁寧に受け止めることで、無理のないあたたかなご縁につながりやすくなります。"
+      body: "これまでの経験を通して、自分が心地よくいられる関係や、無理をしたくないポイントが明確になりつつある流れです。勢いだけで流されるよりも、一緒にいて安心できるか、お互いの気持ちを尊重し合えるかを大切にしやすい時期といえます。ご自身の本音を丁寧に受け止めることで、無理のないあたたかなご縁につながりやすくなります。周囲の意見よりも、自分がほっとできる感覚を軸にしてみてください。"
     }
   ];
 
   const MATCH_PROFILES = [
     {
-      summary: "ひとことまとめ：言葉遣いが落ち着いていて生活リズムが安定している方と、無理なく話せる場でつながりやすい流れです。",
-      body: "近づきやすい方は、感情を急かすよりも穏やかな会話を大切にし、相手の話に耳を傾ける落ち着きを持ったタイプである流れが強いです。出会いやすいのは、友人・知人の集まりや少人数の趣味・学びの場、仕事帰りに軽くお茶や食事をするような気負わない時間です。はじめから特別な場を作ろうとせず、自然体で話せる空気感を大切にしてみてください。"
+      summary: "ひとことまとめ：落ち着きのある会話ができる方・気配りがある方・自分のペースを大切にする方と、カフェや少人数の集まり・趣味の場などで出会いやすい流れです。",
+      body: "惹かれやすいお相手の特徴は、①感情を急かさず落ち着いた言葉遣いで話せること、②周囲へのさりげない気配りがあること、③お互いの生活や時間を尊重する余裕を持っていることの3つに表れやすいです。出会いやすい場所や状況は、お気に入りのカフェやベーカリー、少人数の食事会やワイン・お茶の会、興味のある趣味や学びのワークショップなど、無理なく会話が弾みやすい場です。肩肘張らずに話せる場所を選ぶと、お相手との距離も自然に縮まりやすくなります。"
     },
     {
-      summary: "ひとことまとめ：気負わないユーモアとさりげない気配りがある方と、日常の延長や紹介の場で出会いやすい流れです。",
-      body: "近づきやすい方は、飾り気よりも思いやりや誠実さがにじみ出る雰囲気を持ち、一緒にいると肩の力が抜けやすい傾向があります。よく立ち寄るカフェや散歩コース、信頼できる知人からのご紹介など、緊張しにくい日常の場面でご縁のきっかけが生まれやすい流れです。構えすぎず、笑顔で交わせる短い会話から関係を温めてみてください。"
+      summary: "ひとことまとめ：気負わないユーモアがある方・約束や時間を大切にする方・聞き上手な方と、日常のカフェや知人の紹介・イベントの場などで出会いやすい流れです。",
+      body: "惹かれやすいお相手の特徴は、①気取らず自然体で笑えるユーモアがあること、②小さな約束や時間を丁寧に守る誠実さがあること、③相手の話を急かさず受け止められる聞き上手な面があることです。出会いやすい場所や状況は、休日のカフェや散歩の延長、信頼できる友人・知人からのご紹介、少人数の季節イベントや交流会など、リラックスして言葉を交わせる場面です。気楽な空気の中で交わすひと言が、ご縁のきっかけになりやすい流れです。"
     },
     {
-      summary: "ひとことまとめ：自分の時間を大切にしながら誠実に向き合う方と、共通の興味や学びの場で距離が縮まりやすい流れです。",
-      body: "近づきやすい方は、言葉巧みさよりも行動の丁寧さや約束を重んじる姿勢が印象に残りやすく、落ち着いた信頼感を育みやすいタイプです。興味のある講座やイベント、趣味のコミュニティ、親しい方の集まりなど、自然な話題が生まれやすい状況で出会いやすい流れが見られます。相手のペースを尊重しながら、少しずつ会話の幅を広げてみてください。"
+      summary: "ひとことまとめ：誠実に向き合う方・学ぶ姿勢がある方・穏やかな空気感を持つ方と、講座やコミュニティ・日常の場などで出会いやすい流れです。",
+      body: "惹かれやすいお相手の特徴は、①言葉だけでなく行動でも誠実さを示せること、②新しいことや好きなことに対して前向きな姿勢があること、③一緒にいてせわしなさを感じにくい穏やかさがあることです。出会いやすい場所や状況は、語学や料理・アートなどの教室、読書会や小規模な勉強会、行きつけのお店など、共通の話題が生まれやすい場です。相手のペースを大切にしながら、少しずつ会話の深さを広げてみてください。"
     },
     {
-      summary: "ひとことまとめ：素直でやわらかな表現ができる方と、気楽なやり取りや日常のきっかけで結びつきやすい流れです。",
-      body: "近づきやすい方は、気持ちを遠回しにしすぎず、あたたかく分かりやすい言葉でやり取りできる雰囲気を持った方である流れです。知人との集まりや日常のちょっとしたご縁、久しぶりの再会など、無理なく言葉を交わせる場から気持ちが通いやすくなります。相手の反応を過度に読みすぎず、素直なやり取りを楽しんでみてください。"
+      summary: "ひとことまとめ：素直な気持ちを伝えられる方・思いやりがある方・自然体でいられる方と、少人数の集まりや日常のきっかけで出会いやすい流れです。",
+      body: "惹かれやすいお相手の特徴は、①遠回しすぎずやわらかな言葉で気持ちを伝えられること、②相手の体調や気分を気遣う思いやりがあること、③無理をさせない自然体な魅力があることです。出会いやすい場所や状況は、気の合う仲間との食事会、カフェやギャラリー、日常のちょっとした交流の場など、飾らずに話せる空間です。お互いに気負わず向き合える場を選ぶことで、あたたかいご縁につながりやすくなります。"
     }
   ];
 
   const LINE_MESSAGES_POOL = [
     [
-      "季節の変わり目だけど、体調崩してない？ふと思い出して連絡してみたよ。",
-      "最近ふとあの頃の話題を思い出してね。負担のないときにゆっくり返事してもらえたらうれしいな。",
-      "今度よかったら、気楽にお茶でもしながら近況を話せたらうれしいな。"
+      "はじめまして！〇〇の話題が気になって声をかけてみました。よかったら少しお話ししませんか？",
+      "さっきの〇〇のお話、とても面白かったですね。もしよければ今度お茶でもご一緒できたらうれしいです。",
+      "お時間のあるときで大丈夫なので、よかったら今度の週末に軽くランチやカフェに行きませんか？"
     ],
     [
-      "急に連絡してびっくりしたかな？元気で過ごしてるか気になって送ってみたよ。",
-      "お返事はいつでも大丈夫だから、気楽なタイミングで読んでもらえたらうれしいな。",
-      "最近どんな毎日を過ごしているのかなと思って。無理のないときにひと言もらえたらうれしいな。"
+      "お話しできてうれしかったです！〇〇のお話が印象に残りました。よかったらまたお話ししませんか？",
+      "気になっているカフェがあるのですが、もしよろしければ今度ご一緒できたらうれしいです。",
+      "ご都合のよいタイミングで大丈夫なので、よかったら今度軽くお茶でもしながらお話ししませんか？"
     ],
     [
-      "ふと顔が浮かんでね。最近ゆっくり休めてるかなと思って連絡してみたよ。",
-      "今度タイミングが合いそうだったら、気兼ねなく近況を話せたらうれしいな。",
-      "よかったらまた気軽にやり取りできたらうれしいな。忙しいときはあとで大丈夫だよ。"
+      "先日は少ししかお話しできませんでしたが、〇〇のことをもっと聞いてみたいなと思いました。よかったら今度お茶しませんか？",
+      "もしよろしければ、今度お時間のあるときに軽くランチやコーヒーでもご一緒できたらうれしいです。",
+      "素敵な雰囲気だなと思って声をかけてみました。よかったら今度ゆっくりお話しできたらうれしいです。"
     ]
   ];
 
@@ -496,12 +496,12 @@
     [
       "最初のやり取りや早い段階で、恋愛感情や結論を急いで確かめようとすること",
       "お返事が来る前に続けてメッセージを送ったり、返信の早さを気にしすぎたりすること",
-      "相手のちょっとした言葉や反応をひとりで深く考えすぎて、不安を大きくしてしまうこと",
-      "相手に合わせすぎて、ご自身の生活リズムや心地よさを後回しにしてしまうこと"
+      "お相手のちょっとした言葉や反応をひとりで深く考えすぎて、不安を大きくしてしまうこと",
+      "お相手に合わせすぎて、ご自身の生活リズムや心地よさを後回しにしてしまうこと"
     ],
     [
       "お相手の気持ちを測ろうとして、わざと冷たい態度をとったり試すような言動をしたりすること",
-      "過去のすれ違いや不安を早い段階から持ち出して、やり取りを重くしてしまうこと",
+      "過去の恋愛や不安を早い段階から持ち出して、最初のやり取りを重くしてしまうこと",
       "疲れているときや深夜の勢いで、気持ちをそのままぶつけるように連絡すること",
       "流れがゆっくりに感じられるときに、焦って極端な結論を出そうとすること"
     ]
@@ -542,6 +542,12 @@
     const banner = document.getElementById("paidCompletedBanner");
     if (!banner) return;
     banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
   }
 
   function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
@@ -586,6 +592,7 @@
 
     clearDetailedDOM();
     syncPaidBanner();
+    syncFreePreviewVisibility();
     document.getElementById("restrictedBox").style.display = "none";
     document.getElementById("normalReportWrap").style.display = "block";
     document.getElementById("lockedContent").classList.remove("unlocked");
@@ -632,81 +639,77 @@
     return total;
   }
 
-  // 準備・見守り期間が動き始める日時より前に来るよう設計し、重複と「後以降」表記を回避
+  // 準備・見守り期間が終了する日（N日）の翌日（N+1日）から動き始めるよう連続構成（空白期間・日付矛盾なし）
   function buildJpLoveTimingPlan(now, flowType, seed) {
     const y = now.getFullYear();
     const m0 = now.getMonth();
     const d = now.getDate();
 
     if (flowType === "approach") {
-      const openDt = new Date(y, m0, d + 12 + (seed % 8));
+      const startDt = new Date(y, m0, d + 12 + (seed % 8));
       const slot = ["午後2時〜4時", "午後7時30分〜9時30分", "午後3時〜5時"][seed % 3];
-      const exactOpenStr = formatJpFullDateWithWeekday(openDt) + " " + slot;
+      const startStr = formatJpFullDateWithWeekday(startDt) + " " + slot;
       return {
-        exactDateTime: exactOpenStr,
-        summaryLine: "ひとことまとめ：" + exactOpenStr + "から、ご縁につながるきっかけが動きやすい流れです。",
+        exactDateTime: startStr,
+        summaryLine: "ひとことまとめ：" + startStr + "からご縁の動きが本格化しやすくなります。",
         detailText:
-          "恋の流れが動き始めやすいタイミングは、" + exactOpenStr +
-          "です。この時間帯に負担のない短い挨拶や近況メッセージを届けると、自然なやり取りにつながりやすくなります。返信のペースに合わせながら、焦らずゆっくり距離を縮めてみてください。"
+          startStr + "から恋のきっかけが動きやすい流れです。この時間帯に気負わないあいさつや近況のやり取りを交わすと、自然な流れに乗りやすくなります。返信のペースに合わせながら、焦らずゆっくり距離を縮めてみてください。"
       };
     }
 
     if (flowType === "half_year") {
       const prepEndDt = new Date(y, m0, d + 165 + (seed % 10));
-      const openDt = new Date(y, m0, d + 178 + (seed % 10));
+      const startDt = new Date(prepEndDt.getFullYear(), prepEndDt.getMonth(), prepEndDt.getDate() + 1);
       const slot = ["午後2時30分〜4時30分", "午後7時〜9時"][seed % 2];
-      const prepEndLabel = formatJpFullDateWithWeekday(prepEndDt);
-      const exactOpenStr = formatJpFullDateWithWeekday(openDt) + " " + slot;
+      const prepEndStr = formatJpFullDateWithWeekday(prepEndDt);
+      const startStr = formatJpFullDateWithWeekday(startDt) + " " + slot;
       return {
-        exactDateTime: exactOpenStr,
-        summaryLine: "ひとことまとめ：" + prepEndLabel + "までは整える時期で、" + exactOpenStr + "から流れがひらきやすいです。",
+        exactDateTime: startStr,
+        summaryLine: "ひとことまとめ：" + prepEndStr + "までを整える期間とし、続く" + startStr + "から流れがひらきやすくなります。",
         detailText:
-          prepEndLabel + "までは、ご自身の生活リズムや心のゆとりを大切に整える時期です。そのあとの" +
-          exactOpenStr + "から、出会い方や会話の空気感が少しずつ変わりやすくなります。無理に急がず、心が軽くなったタイミングで新しい流れを受け止めてみてください。"
+          prepEndStr + "までは生活リズムや心のゆとりを整える期間とし、途切れることなく続く" +
+          startStr + "から出会い方や会話の空気が動きやすくなります。焦らずご自身のペースを保ちながら、自然な変化を迎えてみてください。"
       };
     }
 
     const prepEndDt = new Date(y, m0, d + 24 + (seed % 7));
-    const openDt = new Date(y, m0, d + 31 + (seed % 7));
+    const startDt = new Date(prepEndDt.getFullYear(), prepEndDt.getMonth(), prepEndDt.getDate() + 1);
     const slot = ["午後7時30分〜9時30分", "午後2時〜4時"][seed % 2];
-    const prepEndLabel = formatJpFullDateWithWeekday(prepEndDt);
-    const exactOpenStr = formatJpFullDateWithWeekday(openDt) + " " + slot;
+    const prepEndStr = formatJpFullDateWithWeekday(prepEndDt);
+    const startStr = formatJpFullDateWithWeekday(startDt) + " " + slot;
     return {
-      exactDateTime: exactOpenStr,
-      summaryLine: "ひとことまとめ：" + prepEndLabel + "までは流れを見守り、" + exactOpenStr + "から少しずつ動きやすくなります。",
+      exactDateTime: startStr,
+      summaryLine: "ひとことまとめ：" + prepEndStr + "までを見守る期間とし、続く" + startStr + "から少しずつ動きやすくなります。",
       detailText:
-        prepEndLabel + "までは、ご自身の気持ちや大切にしたい基準を落ち着いて見守る時期です。その時期を過ぎた" +
-        exactOpenStr + "から、気負わない言葉かけや交流を広げやすくなります。まずは焦らず心のゆとりを保ちながら、穏やかなタイミングを待ってみてください。"
+        prepEndStr + "まではご自身の気持ちや大切にしたい基準を見守る期間とし、そのまま続く" +
+        startStr + "から交流ややり取りを広げやすくなります。まずは落ち着いて心の余白を整えてみてください。"
     };
   }
 
   function buildJpLoveStancePlan(flowType, timingPlan) {
     if (flowType === "approach") {
       return {
-        summaryLine: "ひとことまとめ：" + timingPlan.exactDateTime + "ごろから、会話のやり取りが心地よいときにやわらかく歩み寄ってみてください。",
+        summaryLine: "ひとことまとめ：" + timingPlan.exactDateTime + "以降、返信テンポや誘いやすさを見て一歩ずつ近づいてみてください。",
         detailText:
-          "自分から近づきやすいサイン：会話に自然な反応があり、ご自身の心にも焦りより穏やかさがあるときです。" +
-          "待つほうが落ち着いたサイン：返信が長く空いたり予定が合いにくかったりして、気持ちだけが先走っているときです。" +
-          "最初から答えを急がず、短いひと言から様子を見てみてください。"
+          "まず" + timingPlan.exactDateTime +
+          "のタイミングを過ぎたあと、返信が比較的スムーズで、お相手からも質問や次の話題が返ってくるなら、短いメッセージから距離を縮めやすい状態です。反対に返信が丸一日以上空いたり「今は忙しくて」と予定の提案がなかったりするときは、無理に押さず落ち着いた間合いを待つほうが安心です。やり取りの温度感を確かめながら、心地よいペースで進めてみてください。"
       };
     }
 
     if (flowType === "half_year") {
       return {
-        summaryLine: "ひとことまとめ：" + timingPlan.exactDateTime + "まではご自身のペースを整え、その後に自然なきっかけを活かしてみてください。",
+        summaryLine: "ひとことまとめ：" + timingPlan.exactDateTime + "以降、無理のないやり取りや食事・お茶の提案が自然に出るタイミングで近づいてみてください。",
         detailText:
-          "自分から近づきやすいサイン：無理のない会話のきっかけが生まれ、お互いに気負わず時間を共有できそうなときです。" +
-          "待つほうが落ち着いたサイン：まだタイミングが熟していないと感じたり、気持ちを伝えようとして気疲れしたりするときです。" +
-          "整える時間には日々の暮らしや休息を大切にしてくださいね。"
+          "整える期間を終えて" + timingPlan.exactDateTime +
+          "に入ったあと、会話が途切れにくく、お相手からも「今度よかったら」といった予定の提案が出るなら、やわらかく距離を縮めやすいサインです。一方で、やり取りが単発で終わったり、日程や会う話題がまったく出なかったりするときは、焦らずご自身の日常を大切にしながら待つほうが落ち着きます。お互いに無理のない流れかどうかを見極めてみてください。"
       };
     }
 
     return {
-      summaryLine: "ひとことまとめ：見守る時期を経たあと、" + timingPlan.exactDateTime + "からやさしいひと言で近づいてみてください。",
+      summaryLine: "ひとことまとめ：見守る期間を終えた" + timingPlan.exactDateTime + "以降、返信の速さや自然な誘い合いの有無を見て近づいてみてください。",
       detailText:
-        "自分から近づきやすいサイン：やり取りが無理なく続き、自然体で話せる空気感が生まれているときです。" +
-        "待つほうが落ち着いたサイン：気持ちが揺れやすかったり、予定や相手の温度感がまだ見えにくかったりするときです。" +
-        "近づくときと待つときのメリハリをつけて、心地よい距離感を育てていきましょう。"
+        "見守る期間を過ぎて" + timingPlan.exactDateTime +
+        "以降になったとき、返信のテンポが落ち着いていて、お相手からも質問や次の約束につながるひと言が出るなら近づきやすい流れです。逆に返信の間隔が長く、こちらばかりが話題や予定を組み立てている状態なら、無理に踏み込まず待つほうが心地よい関係を保てます。観察できる反応をもとに、少しずつ歩幅を合わせていきましょう。"
     };
   }
 
@@ -732,6 +735,7 @@
       paidCustomerSignature = "";
       clearDetailedDOM();
       syncPaidBanner();
+      syncFreePreviewVisibility();
       document.getElementById("matchBadgeArea").innerHTML =
         '<div class="tag-match">ご利用制限のご案内</div>';
       document.getElementById("userSummaryTitle").innerText = nameForRestricted + "さん（" + gender + "）";
@@ -866,6 +870,7 @@
 
     isReportUnlocked = false;
     syncPaidBanner();
+    syncFreePreviewVisibility();
     document.getElementById("lockedContent").classList.remove("unlocked");
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
@@ -910,8 +915,7 @@
     document.getElementById("summaryAction").innerText = data.summaryAction;
 
     document.getElementById("detailEnergy").innerText = data.detailEnergy;
-    document.getElementById("detailTiming").innerHTML =
-      '<span class="timing-highlight">' + escapeHtml(data.timingDisplay || "") + '</span> — ' + escapeHtml(data.detailTiming || "");
+    document.getElementById("detailTiming").innerText = data.detailTiming;
     document.getElementById("detailMatch").innerText = data.detailMatch;
     document.getElementById("detailStance").innerText = data.detailStance;
 
@@ -946,7 +950,7 @@
     document.getElementById("sheetTiming").innerHTML =
       "<strong>ご縁が近づく時期：</strong>" + escapeHtml((data.summaryTiming || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetMatch").innerHTML =
-      "<strong>近づく人の特徴と出会いやすい場所・状況：</strong>" + escapeHtml((data.summaryMatch || "").replace(/^ひとことまとめ：/, ""));
+      "<strong>お相手の特徴と出会いやすい場所・状況：</strong>" + escapeHtml((data.summaryMatch || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetStance").innerHTML =
       "<strong>近づくときと待つときの判断サイン：</strong>" + escapeHtml((data.summaryStance || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetMessages").innerHTML =
@@ -1049,12 +1053,12 @@
       : ((data.name || "お客様") + "さん 恋愛運1枚まとめ");
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 38px " + fontFamily;
-    ctx.fillText(titleText, 88, 114);
+    ctx.font = "bold 36px " + fontFamily;
+    ctx.fillText(titleText, 88, 110);
 
     ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 21px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 154, width - 176, 30);
+    ctx.font = "bold 20px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 148, width - 176, 28);
 
     ctx.strokeStyle = "#e6dff0";
     ctx.lineWidth = 3;
@@ -1062,7 +1066,7 @@
     ctx.moveTo(88, y + 6);
     ctx.lineTo(width - 88, y + 6);
     ctx.stroke();
-    y += 30;
+    y += 28;
 
     const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
     const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
@@ -1072,57 +1076,57 @@
     const stanceLine = (data.summaryStance || "").replace(/^ひとことまとめ：/, "");
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 25px " + fontFamily;
+    ctx.font = "bold 24px " + fontFamily;
     ctx.fillText("1. 今の恋愛エネルギーと流れ", 88, y);
-    y += 32;
+    y += 30;
     ctx.fillStyle = "#222222";
-    ctx.font = "22px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, energyLine, 88, y, width - 176, 31) + 10;
+    ctx.font = "21px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, energyLine, 88, y, width - 176, 29) + 8;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 25px " + fontFamily;
+    ctx.font = "bold 24px " + fontFamily;
     ctx.fillText("2. ご縁が近づく時期", 88, y);
-    y += 32;
+    y += 30;
     ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 22px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 31) + 10;
+    ctx.font = "bold 21px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 29) + 8;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 25px " + fontFamily;
-    ctx.fillText("3. 近づく人の特徴と出会いやすい場所・状況", 88, y);
-    y += 32;
+    ctx.font = "bold 24px " + fontFamily;
+    ctx.fillText("3. お相手の特徴と出会いやすい場所・状況", 88, y);
+    y += 30;
     ctx.fillStyle = "#222222";
-    ctx.font = "22px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, matchLine, 88, y, width - 176, 31) + 10;
+    ctx.font = "21px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, matchLine, 88, y, width - 176, 29) + 8;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 25px " + fontFamily;
+    ctx.font = "bold 24px " + fontFamily;
     ctx.fillText("4. 近づくときと待つときの判断サイン", 88, y);
-    y += 32;
+    y += 30;
     ctx.fillStyle = "#222222";
-    ctx.font = "22px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 31) + 12;
+    ctx.font = "21px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 29) + 10;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 25px " + fontFamily;
+    ctx.font = "bold 24px " + fontFamily;
     ctx.fillText("5. すぐ使えるひと言（3つ）", 88, y);
-    y += 32;
+    y += 30;
     ctx.fillStyle = "#222222";
-    ctx.font = "21px " + fontFamily;
+    ctx.font = "20px " + fontFamily;
     for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 29) + 4;
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 28) + 3;
     }
-    y += 8;
+    y += 6;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 25px " + fontFamily;
+    ctx.font = "bold 24px " + fontFamily;
     ctx.fillText("避けたい行動（4つ）", 88, y);
-    y += 32;
+    y += 30;
     ctx.fillStyle = "#222222";
-    ctx.font = "21px " + fontFamily;
+    ctx.font = "20px " + fontFamily;
     for (let j = 0; j < Math.min(4, avoids.length); j++) {
       if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 29) + 4;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 28) + 3;
     }
 
     return canvas;
@@ -1467,6 +1471,7 @@
       renderReportToDOM(currentReportData, true);
     }
     syncPaidBanner();
+    syncFreePreviewVisibility();
     document.getElementById("resultSection").style.display = "block";
     document.getElementById("lockedContent").classList.add("unlocked");
     document.getElementById("paywallOverlay").style.display = "none";
@@ -1511,6 +1516,7 @@
   window.addEventListener("DOMContentLoaded", function () {
     clearDetailedDOM();
     syncPaidBanner();
+    syncFreePreviewVisibility();
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
 
