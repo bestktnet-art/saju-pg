@@ -256,10 +256,10 @@
     <strong id="userSummaryTitle" style="font-size:17px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
 
-    <!-- 만 17세 이하 이용 제한 안내 -->
+    <!-- 제한/불가 안내 박스 -->
     <div class="restricted-box" id="restrictedBox">
-      <h3>만 17세 이하 사주 풀이 불가 안내</h3>
-      <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 궁합 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+      <h3 id="restrictedTitle">안내</h3>
+      <p id="restrictedMessage"></p>
     </div>
 
     <div id="normalReportWrap">
@@ -579,6 +579,22 @@
     return diffDays >= 3652;
   }
 
+  function showBlockedNotice(title, message) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = '<div class="tag-match">이용 안내</div>';
+    document.getElementById("restrictedTitle").innerText = title;
+    document.getElementById("restrictedMessage").innerText = message;
+    document.getElementById("restrictedBox").style.display = "block";
+    document.getElementById("normalReportWrap").style.display = "none";
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function syncCoreFlowHeading(unlocked) {
     const heading = document.getElementById("coreFlowTitle");
     if (!heading) return;
@@ -769,10 +785,51 @@
     };
   }
 
+  function buildFlowNarrative(score, grade, ageGapPrefix, personA, personB) {
+    if (score < 60) {
+      return {
+        summary:
+          "한 줄 요약: " + ageGapPrefix + "궁합 지수 " + score + "점(" + grade +
+          ")으로, 서로 다른 리듬을 차분히 맞춰 가는 노력이 필요한 흐름입니다.",
+        detail:
+          ageGapPrefix +
+          personA.name + "님과 " + personB.name + "님의 기운이 만나는 흐름은 궁합 지수 " + score + "점(" + grade + ")으로 나타납니다. " +
+          "평소 생활 속도와 감정을 꺼내는 방식에 차이가 있어 초반에는 서로의 의도를 다르게 받아들이기 쉬운 조합입니다. " +
+          "그렇다고 관계가 불가능하다는 뜻이 아니라, 대화를 통해 서로의 기준을 맞춰 가야 할 여지가 크다는 의미로 읽어 주세요. " +
+          "상대의 행동을 단정 짓지 않고 궁금한 점을 부드럽게 확인하는 습관이 오해를 줄이는 열쇠가 됩니다. " +
+          "작은 약속과 대화의 호흡을 천천히 조율해 나갈수록 두 사람만의 균형을 찾아갈 수 있습니다."
+      };
+    }
+
+    return {
+      summary:
+        "한 줄 요약: " + ageGapPrefix + "궁합 지수 " + score + "점(" + grade +
+        ")으로, 대화를 통해 서로의 장점을 자연스럽게 살릴 수 있는 흐름입니다.",
+      detail:
+        ageGapPrefix +
+        personA.name + "님과 " + personB.name + "님의 기운이 만나는 흐름은 궁합 지수 " + score + "점(" + grade + ")으로 나타납니다. " +
+        "서로 다른 삶의 결을 지니고 있어 익숙해질수록 서로에게 필요한 균형을 채워 주기 쉬운 조합입니다. " +
+        "초반에는 속도 차이를 느끼더라도 대화가 이어질수록 편안한 안정감이 자리 잡기 쉽습니다. " +
+        "상대를 내 기준에 맞추려 하기보다 두 분만의 대화 리듬을 만들어 갈 때 흐름이 부드럽게 이어집니다. " +
+        "차분한 소통과 배려가 쌓일수록 관계의 신뢰감이 탄탄해지는 방향입니다."
+    };
+  }
+
   function runPreview() {
+    const genderCodeA = document.getElementById("genderA").value === "M" ? "M" : "F";
+    const genderCodeB = document.getElementById("genderB").value === "M" ? "M" : "F";
+
+    if (genderCodeA === genderCodeB) {
+      showBlockedNotice(
+        "동성 궁합 안내",
+        "동성 궁합은 봐드릴 수 없습니다"
+      );
+      return;
+    }
+
     const personA = computeSajuInfo(
       document.getElementById("userNameA").value,
-      document.getElementById("genderA").value === "M" ? "M" : "F",
+      genderCodeA,
       document.getElementById("calendarTypeA").value === "lunar" ? "lunar" : "solar",
       document.getElementById("birthDateA").value,
       document.getElementById("birthHourA").value
@@ -780,7 +837,7 @@
 
     const personB = computeSajuInfo(
       document.getElementById("userNameB").value,
-      document.getElementById("genderB").value === "M" ? "M" : "F",
+      genderCodeB,
       document.getElementById("calendarTypeB").value === "lunar" ? "lunar" : "solar",
       document.getElementById("birthDateB").value,
       document.getElementById("birthHourB").value
@@ -792,19 +849,10 @@
     }
 
     if (isRestrictedUnder18(personA.dateStr) || isRestrictedUnder18(personB.dateStr)) {
-      currentReportData = null;
-      isReportUnlocked = false;
-      paidCustomerSignature = "";
-      clearDetailedDOM();
-      syncPaidBanner();
-      syncFreePreviewVisibility();
-      document.getElementById("matchBadgeArea").innerHTML = '<div class="tag-match">이용 제한 안내</div>';
-      document.getElementById("userSummaryTitle").innerText = personA.name + "님 & " + personB.name + "님";
-      document.getElementById("sajuMetaText").innerText = "만 17세 이하 이용자 궁합 풀이 제한";
-      document.getElementById("restrictedBox").style.display = "block";
-      document.getElementById("normalReportWrap").style.display = "none";
-      document.getElementById("resultSection").style.display = "block";
-      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      showBlockedNotice(
+        "만 17세 이하 사주 풀이 불가 안내",
+        "본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 궁합 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요."
+      );
       return;
     }
 
@@ -830,28 +878,25 @@
       (personA.isHourUnknown ? 2 : personA.hourNum + 1) +
       (personB.isHourUnknown ? 4 : personB.hourNum + 1);
 
-    const score = 74 + (seed % 21);
-    const grade = score >= 88 ? "A+ (매우 조화로운 흐름)" : (score >= 80 ? "A (균형 잡힌 성장 흐름)" : "B+ (서로 맞추며 깊어지는 흐름)");
+    // 42~94점대 설계(40~60점대 저점 조합 포함)
+    const score = 42 + ((seed * 7) % 53);
+    const grade =
+      score >= 85 ? "A+ (매우 조화로운 흐름)" :
+      (score >= 72 ? "A (균형 잡힌 성장 흐름)" :
+      (score >= 60 ? "B (조율이 필요한 흐름)" : "C (보완과 조율이 필요한 흐름)"));
+
     const ageGap10Plus = hasAgeGap10OrMore(personA.dateStr, personB.dateStr);
     const ageGapPrefix = ageGap10Plus ? "나이 차이가 있지만, 두 분의 기운은 서로를 채우는 흐름입니다. " : "";
 
     const timingPlan = buildCompatTimingPlan(new Date(), seed);
     const msgs = COMPAT_MESSAGES_POOL[seed % COMPAT_MESSAGES_POOL.length];
     const avoids = COMPAT_AVOID_POOL[seed % COMPAT_AVOID_POOL.length];
+    const flowPack = buildFlowNarrative(score, grade, ageGapPrefix, personA, personB);
 
-    const summaryFlow =
-      "한 줄 요약: " + ageGapPrefix + "궁합 지수 " + score + "점(" + grade +
-      ")으로, 대화를 통해 서로의 장점을 자연스럽게 살릴 수 있는 흐름입니다.";
+    const summaryFlow = flowPack.summary;
+    const detailFlow = flowPack.detail;
 
-    const detailFlow =
-      ageGapPrefix +
-      personA.name + "님과 " + personB.name + "님의 기운이 만나는 흐름은 궁합 지수 " + score + "점(" + grade + ")으로 나타납니다. " +
-      "서로 다른 삶의 결을 지니고 있어 익숙해질수록 서로에게 필요한 균형을 채워 주기 쉬운 조합입니다. " +
-      "초반에는 속도 차이를 느끼더라도 대화가 이어질수록 편안한 안정감이 자리 잡기 쉽습니다. " +
-      "상대를 내 기준에 맞추려 하기보다 두 분만의 대화 리듬을 만들어 갈 때 흐름이 부드럽게 이어집니다. " +
-      "차분한 소통과 배려가 쌓일수록 관계의 신뢰감이 탄탄해지는 방향입니다.";
-
-    const summaryFit = "한 줄 요약: 성격·생활 방식·표현 방식의 결이 서로를 보완하며, 편하게 대화를 나눌 때 호흡이 맞습니다.";
+    const summaryFit = "한 줄 요약: 성격·생활 방식·표현 방식의 결을 살려 대화할 때 호흡이 맞습니다.";
     const detailFit =
       "성격 면에서는 한쪽이 흐름을 이끌면 다른 한쪽이 상황을 차분히 정리해 주며 균형을 맞추기 쉬운 편입니다. " +
       "생활 방식에서는 일과 휴식의 리듬을 서로 존중할 때 일상 속 편안함이 자연스럽게 커집니다. " +
@@ -1362,6 +1407,10 @@
       alert("먼저 궁합운 미리보기를 조회해 주세요.");
       return;
     }
+    if (currentReportData.personA.genderCode === currentReportData.personB.genderCode) {
+      showBlockedNotice("동성 궁합 안내", "동성 궁합은 봐드릴 수 없습니다");
+      return;
+    }
     if (isRestrictedUnder18(currentReportData.personA.dateStr) || isRestrictedUnder18(currentReportData.personB.dateStr)) {
       alert("만 17세 이하(남녀 모두)는 궁합 풀이가 제공되지 않습니다.");
       return;
@@ -1390,6 +1439,11 @@
     if (isPaying) return;
     if (!currentReportData || !currentReportData.personA) {
       alert("먼저 궁합운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (currentReportData.personA.genderCode === currentReportData.personB.genderCode) {
+      closePayModal();
+      showBlockedNotice("동성 궁합 안내", "동성 궁합은 봐드릴 수 없습니다");
       return;
     }
     if (isRestrictedUnder18(currentReportData.personA.dateStr) || isRestrictedUnder18(currentReportData.personB.dateStr)) {
@@ -1566,6 +1620,7 @@
           savedReport &&
           savedReport.personA &&
           savedReport.personB &&
+          savedReport.personA.genderCode !== savedReport.personB.genderCode &&
           !isRestrictedUnder18(savedReport.personA.dateStr) &&
           !isRestrictedUnder18(savedReport.personB.dateStr)
         ) {
