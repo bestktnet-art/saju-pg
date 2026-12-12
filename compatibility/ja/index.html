@@ -139,7 +139,7 @@
 <div class="wrap">
   <div class="header">
     <h1>私たち、本当に相性がいいの？</h1>
-    <p>おふたりの生年月日から、気運の流れやよく合うポイント、気をつけたい時期と関係を深めるヒントを読み解きます。</p>
+    <p>おふたりの生年月日から、運気の流れやよく合うポイント、気をつけたい時期と関係を深めるヒントを読み解きます。</p>
     <div class="header-scope">2,000円（税込） · 全5セクション ＋ 1枚まとめPDF付き</div>
   </div>
 
@@ -256,7 +256,7 @@
     <div id="matchBadgeArea"></div>
     <strong id="userSummaryTitle" style="font-size:17px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
-    <div class="score-scale-bar" id="scoreScaleBar">90〜100点 最高 ・ 80〜89点 上 ・ 70〜79点 中の上 ・ 60〜69点 中 ・ 59点以下 下</div>
+    <div class="score-scale-bar" id="scoreScaleBar">90〜100点 最高 ・ 80〜89点 高め ・ 70〜79点 やや高め ・ 60〜69点 標準 ・ 59点以下 低め</div>
 
     <!-- 制限・ご利用不可案内 -->
     <div class="restricted-box" id="restrictedBox">
@@ -267,14 +267,14 @@
     <div id="normalReportWrap">
       <!-- 無料プレビュー（お支払い完了後は非表示） -->
       <div class="preview-card" id="freePreviewBox">
-        <h3 id="coreFlowTitle">【無料プレビュー】おふたりの関係 흐름のヒント</h3>
+        <h3 id="coreFlowTitle">【無料プレビュー】おふたりの関係の流れのヒント</h3>
         <p id="previewSummaryLine"></p>
       </div>
 
       <!-- 5セクションのヒント＆（お支払い後）詳細鑑定 -->
       <div class="locked-wrapper">
         <div class="locked-content" id="lockedContent">
-          <h4>1. おふたりの気運と相性の流れ</h4>
+          <h4>1. おふたりの運気と相性の流れ</h4>
           <div class="one-line-summary" id="summaryFlow"></div>
           <div class="unlocked-details" id="detailFlowWrap">
             <p id="detailFlow"></p>
@@ -321,7 +321,7 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <p>2,000円（税込）で全5セクションと1枚まとめPDFをご覧いただけます</p>
-        <span>含まれる内容：① おふたりの気運と相性の流れ（スコア） ② よく合うポイント ③ すれ違いやすい点と気をつけたい時期 ④ 関係をよくするための工夫 ⑤ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 1枚まとめPDF</span>
+        <span>含まれる内容：① おふたりの運気と相性の流れ（スコア） ② よく合うポイント ③ すれ違いやすい点と気をつけたい時期 ④ 関係をよくするための工夫 ⑤ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 1枚まとめPDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
       </div>
 
@@ -480,16 +480,16 @@
   const JUNISHI = ["子（ね）", "丑（うし）", "寅（とら）", "卯（う）", "辰（たつ）", "巳（み）", "午（うま）", "未（ひつじ）", "申（さる）", "酉（とり）", "戌（いぬ）", "亥（いのしし）"];
   const ETO_NAME = ["子年（ねずみ）", "丑年（うし）", "寅年（とら）", "卯年（うさぎ）", "辰年（りゅう）", "巳年（へび）", "午年（うま）", "未年（ひつじ）", "申年（さる）", "酉年（とり）", "戌年（いぬ）", "亥年（いのしし）"];
   const WEEKDAY_JP = ["日", "月", "火", "水", "木", "金", "土"];
-  const SCORE_SCALE_JP = "90〜100点 最高 ・ 80〜89点 上 ・ 70〜79点 中の上 ・ 60〜69点 中 ・ 59点以下 下";
+  const SCORE_SCALE_JP = "90〜100点 最高 ・ 80〜89点 高め ・ 70〜79点 やや高め ・ 60〜69点 標準 ・ 59点以下 低め";
 
   const PREVIEW_HINTS = [
-    "おふたりの気運が重なるときにどのような空気が生まれやすいか、基本的な方向性をご案内します。相性スコアや気をつけたい日付、LINEで使えるひと言は詳細鑑定でご覧いただけます。",
+    "おふたりの運気が重なるときにどのような空気が生まれやすいか、基本的な方向性をご案内します。相性スコアや気をつけたい日付、LINEで使えるひと言は詳細鑑定でご覧いただけます。",
     "会話のテンポや心地よさのヒントをそっとお伝えします。よく合うポイントや気をつけたい時期、関係を深める工夫は詳細鑑定で確認できます。",
     "一緒に過ごす時間の中で育ちやすいリズムのヒントです。具体的な日付の目安や避けたい行動、1枚まとめPDFは詳細鑑定で表示されます。"
   ];
 
   const SECTION_HINTS = {
-    flow: "ヒント：おふたりの気運が重なる流れと相性スコアは、詳細鑑定でご案内します。",
+    flow: "ヒント：おふたりの運気が重なる流れと相性スコアは、詳細鑑定でご案内します。",
     fit: "ヒント：性格や生活ペース、気持ちの伝え方などよく合うポイントは、詳細鑑定でご覧いただけます。",
     caution: "ヒント：すれ違いやすい点と気をつけたい日付は、詳細鑑定でお伝えします。",
     improve: "ヒント：お相手の話の聞き方や予定の合わせ方など、関係をよくする工夫は詳細鑑定で表示されます。",
@@ -519,7 +519,7 @@
       "モヤモヤを抱えたまま溜め込み、一気に感情をぶつけるように伝えてしまうこと",
       "返信が遅いときに続けてメッセージを送ったり、気持ちを急いで確かめようとすること",
       "お相手のひと言や表情をひとりで深読みして、不安を膨らませてしまうこと",
-      "ご自身の生活リズムや無理のないラインを後回しにして合わせすぎてしまうこと"
+      "ご自身の生活リズムやご自身にとって無理のない加減を後回しにして合わせすぎてしまうこと"
     ],
     [
       "お相手の気持ちを測ろうとして、わざとそっけなくしたり試すような言い方をしたりすること",
@@ -584,7 +584,7 @@
   function syncCoreFlowHeading(unlocked) {
     const heading = document.getElementById("coreFlowTitle");
     if (!heading) return;
-    heading.innerText = unlocked ? "おふたりの気運と相性の流れ" : "【無料プレビュー】おふたりの関係 흐름のヒント".replace("흐름", "流れ");
+    heading.innerText = unlocked ? "おふたりの運気と相性の流れ" : "【無料プレビュー】おふたりの関係の流れのヒント";
   }
 
   function syncPaidBanner() {
@@ -752,7 +752,6 @@
     return y + "年" + m + "月" + d + "日（" + w + "）";
   }
 
-  // 時刻を入れず日付のみで連続期間を構成（空白期間・日付矛盾なし）
   function buildJpCompatTimingPlan(now, seed) {
     const cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 12 + (seed % 7));
     const afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
@@ -765,9 +764,9 @@
       summaryLine: "ひとことまとめ：" + cautionEndStr + "までは注意し、" + afterStartStr + "以降から流れが整いやすくなります。",
       detailText:
         cautionEndStr + "までは注意し、" + afterStartStr + "以降から流れが整いやすくなります。" +
-        "注意したい期間中は、疲れや予定の重なりから言葉が短くなったり、受け取り方の違いが起きたりしやすい流れです。" +
+        "注意したい期間中は、疲れや予定の重なりから口調がきつくなったり、受け取り方の違いが起きたりしやすい流れです。" +
         "その期間を過ぎると気持ちの余裕が戻り、お相手とのやり取りにもやわらかな空気が生まれやすくなります。" +
-        "急いで白黒をつけようとせず、お互いに無理のないペースを保ちながら歩み寄ってみてください。" +
+        "急いで白黒をつけようとせず、お互いにご自身にとって無理のない加減を保ちながら歩み寄ってみてください。" +
         "気をつける時期と心をひらきやすい時期を分けて捉えることで、心地よい関係を育てやすくなります。"
     };
   }
@@ -809,7 +808,7 @@
     if (genderCodeA === genderCodeB) {
       showBlockedNotice(
         "同性の相性について",
-        "同性の相性は占うことができません"
+        "同性同士の相性につきましては、現在ご案内を控えております。"
       );
       return;
     }
@@ -865,10 +864,9 @@
       (personA.isHourUnknown ? 2 : personA.hourNum + 1) +
       (personB.isHourUnknown ? 4 : personB.hourNum + 1);
 
-    // 42〜94点の範囲でスコアを算出（40〜60点台も含み、等級表示は行わない）
     const score = 42 + ((seed * 7) % 53);
     const ageGap10Plus = hasAgeGap10OrMore(personA.dateStr, personB.dateStr);
-    const gapPrefix = ageGap10Plus ? "年齢差はありますが、おふたりの気運は互いを補い合う流れです。" : "";
+    const gapPrefix = ageGap10Plus ? "年齢差はありますが、おふたりの運気は互いを補い合う流れです。" : "";
 
     const timingPlan = buildJpCompatTimingPlan(new Date(), seed);
     const msgs = COMPAT_JP_MESSAGES_POOL[seed % COMPAT_JP_MESSAGES_POOL.length];
@@ -889,11 +887,11 @@
     const summaryCaution = timingPlan.summaryLine;
     const detailCaution = timingPlan.detailText;
 
-    const summaryImprove = "ひとことまとめ：お相手の言葉を最後まで聞き、返信の間隔や予定の相談を無理のない形で合わせていくことが大切です。";
+    const summaryImprove = "ひとことまとめ：お相手の言葉を最後まで聞き、返信の間隔や予定や会うタイミングを無理のない形で相談し合っていくことが大切です。";
     const detailImprove =
       "お話しするときは、お相手が言葉を言い終えるまで待ってからご自身の気持ちを伝えると、誤解が生まれにくくなります。" +
-      "連絡のやり取りでは、返信が遅いときも急かさず、お相手の生活時間帯を思いやりながら穏やかな間合いを保ってみてください。" +
-      "会う日や予定を決めるときは、どちらかに偏らず、お互いが無理なく過ごせる日や時間を相談して決めるのがおすすめです。" +
+      "連絡のやり取りでは、返信が遅いときも急かさず、お相手の生活リズムを思いやりながら穏やかな間合いを保ってみてください。" +
+      "会う日や予定を決めるときは、どちらかに偏らず、予定や会うタイミングを無理のない形で相談し合っていくのがおすすめです。" +
       "気になることがあるときは、責める口調ではなく「こういうときに少し気になった」とやわらかく伝えてみてください。" +
       "日常の小さな気配りや感謝を言葉にして届けることで、おふたりの関係はよりあたたかく整っていきます。";
 
@@ -996,7 +994,7 @@
     document.getElementById("sheetScale").innerHTML =
       "<strong>スコア基準：</strong>" + escapeHtml(SCORE_SCALE_JP);
     document.getElementById("sheetFlow").innerHTML =
-      "<strong>おふたりの気運と相性の流れ：</strong>" + escapeHtml((data.summaryFlow || "").replace(/^ひとことまとめ：/, ""));
+      "<strong>おふたりの運気と相性の流れ：</strong>" + escapeHtml((data.summaryFlow || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetFit").innerHTML =
       "<strong>よく合うポイント：</strong>" + escapeHtml((data.summaryFit || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetCaution").innerHTML =
@@ -1126,7 +1124,7 @@
 
     ctx.fillStyle = "#2b1e38";
     ctx.font = "bold 23.5px " + fontFamily;
-    ctx.fillText("1. おふたりの気運と相性の流れ", 88, y);
+    ctx.fillText("1. おふたりの運気と相性の流れ", 88, y);
     y += 28;
     ctx.fillStyle = "#222222";
     ctx.font = "20px " + fontFamily;
@@ -1391,7 +1389,7 @@
       return;
     }
     if (currentReportData.personA.genderCode === currentReportData.personB.genderCode) {
-      showBlockedNotice("同性の相性について", "同性の相性は占うことができません");
+      showBlockedNotice("同性の相性について", "同性同士の相性につきましては、現在ご案内を控えております。");
       return;
     }
     if (isRestrictedUnder14(currentReportData.personA.dateStr) || isRestrictedUnder14(currentReportData.personB.dateStr)) {
@@ -1426,7 +1424,7 @@
     }
     if (currentReportData.personA.genderCode === currentReportData.personB.genderCode) {
       closePayModal();
-      showBlockedNotice("同性の相性について", "同性の相性は占うことができません");
+      showBlockedNotice("同性の相性について", "同性同士の相性につきましては、現在ご案内を控えております。");
       return;
     }
     if (isRestrictedUnder14(currentReportData.personA.dateStr) || isRestrictedUnder14(currentReportData.personB.dateStr)) {
