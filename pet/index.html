@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 아이, 지금 어떤 마음일까?</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .block-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .block-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 12px; }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 11px 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
+
+  /* 결과 영역 */
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; line-height: 1.6; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  /* 미리보기 힌트 및 상세 풀이 영역 */
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  /* 추천 문구 & 피해야 할 행동 목록 */
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  /* 한 장 요약 카드 */
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.6; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  /* PDF 다운로드 영역 */
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  /* 동의 체크 및 하단 고지/사업자 정보 */
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  /* 결제 모달 & 약관 모달 */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.7; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-2 { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>우리 아이, 지금 어떤 마음일까?</h1>
+    <p>반려동물의 성향과 기운, 좋아하는 환경, 조심할 시기와 보호자와의 호흡을 조용히 살펴보세요.</p>
+    <div class="header-scope">상세 풀이 19,900원 · 5개 섹션 + 한 장 요약 PDF 포함</div>
+  </div>
+
+  <!-- 반려동물 및 주인 정보 입력 -->
+  <div class="section" id="inputSection">
+    <div class="block-card">
+      <div class="block-title">반려동물 정보</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="animalSpecies">동물 구분</label>
+          <select id="animalSpecies">
+            <option value="dog" selected>반려견</option>
+            <option value="cat">반려묘</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="petGender">성별</label>
+          <select id="petGender">
+            <option value="M" selected>수컷</option>
+            <option value="F">암컷</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="petName">이름</label>
+          <input type="text" id="petName" placeholder="예: 콩이" value="콩이">
+        </div>
+        <div class="field">
+          <label for="petBreed">견종 / 묘종 선택</label>
+          <select id="petBreed"></select>
+        </div>
+      </div>
+
+      <div class="field" id="customBreedWrap" style="display:none;">
+        <label for="customBreedInput">기타 품종 직접 입력</label>
+        <input type="text" id="customBreedInput" placeholder="예: 시바이누, 벵갈, 믹스 등">
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="petBirthDate">생년월일 (선택)</label>
+          <input type="date" id="petBirthDate" value="2022-04-10">
+        </div>
+        <div class="field">
+          <label for="petAge">나이 (세)</label>
+          <input type="number" id="petAge" min="0" max="35" step="1" placeholder="예: 4" value="4">
+        </div>
+      </div>
+      <div class="helper-note">※ 생년월일을 모르면 나이만 입력하세요. 생년월일과 나이를 함께 입력하면 더 세밀하게 반영됩니다.</div>
+    </div>
+
+    <div class="block-card">
+      <div class="block-title">주인(보호자) 정보</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="ownerName">주인 이름 (또는 닉네임)</label>
+          <input type="text" id="ownerName" placeholder="예: 김지민" value="김지민">
+        </div>
+        <div class="field">
+          <label for="ownerBirthDate">주인 생년월일</label>
+          <input type="date" id="ownerBirthDate" value="1994-01-01">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="previewBtn">반려동물 운세 미리보기</button>
+  </div>
+
+  <!-- 결과 및 맛보기 + 잠금 -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 반려동물 운세 상세 풀이가 열렸습니다.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="petMetaText"></div>
+
+    <div id="normalReportWrap">
+      <!-- 무료 미리보기 영역 (결제 완료 후 숨김) -->
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">[무료 맛보기] 우리 아이의 기운 힌트</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- 5개 섹션 힌트 + (결제 후) 상세 풀이 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 우리 아이의 성향과 지금의 기운</h4>
+          <div class="one-line-summary" id="summaryPersonality"></div>
+          <div class="unlocked-details" id="detailPersonalityWrap">
+            <p id="detailPersonality"></p>
+          </div>
+
+          <h4>2. 좋아하는 환경과 놀이, 스트레스 신호</h4>
+          <div class="one-line-summary" id="summaryEnv"></div>
+          <div class="unlocked-details" id="detailEnvWrap">
+            <p id="detailEnv"></p>
+          </div>
+
+          <h4>3. 건강 흐름과 조심할 시기</h4>
+          <div class="one-line-summary" id="summaryHealth"></div>
+          <div class="unlocked-details" id="detailHealthWrap">
+            <p id="detailHealth"></p>
+          </div>
+
+          <h4>4. 주인과의 궁합: 잘 맞는 점, 부딪히는 점</h4>
+          <div class="one-line-summary" id="summaryBond"></div>
+          <div class="unlocked-details" id="detailBondWrap">
+            <p id="detailBond"></p>
+          </div>
+
+          <h4>5. 바로 쓸 수 있는 한마디와 피해야 할 행동</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <!-- 한 장 요약 카드 -->
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">반려동물 운세 한 장 요약</div>
+              <div class="one-sheet-row" id="sheetPersonality"></div>
+              <div class="one-sheet-row" id="sheetEnv"></div>
+              <div class="one-sheet-row" id="sheetHealth"></div>
+              <div class="one-sheet-row" id="sheetBond"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>19,900원 결제하시면 반려동물 운세 전체 상세 풀이와 한 장 요약 PDF를 드립니다</p>
+        <span>포함 범위: ① 우리 아이의 성향과 지금의 기운 ② 좋아하는 환경과 놀이, 스트레스 신호 ③ 건강 흐름과 조심할 시기 ④ 주인과의 궁합(잘 맞는 점·부딪히는 점) ⑤ 바로 쓸 수 있는 한마디(3개) 및 피해야 할 행동(4개) + 한 장 요약 PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
+      </div>
+
+      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 입력 폼과 푸터를 제외한 반려동물 운세 한 장 요약 PDF가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 저장이 번거로운 경우 외부 브라우저 열기 또는 다운로드 목록을 확인해 주세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- 서비스 이용 및 환불 유의사항 -->
+    <div class="notice-box">
+      <strong>이용 및 환불 안내</strong>
+      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
+      · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 한 장 요약 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 사주 풀이는 전통 명리·데이터 기반의 참고 및 마음 돌봄 콘텐츠이며, 전문적인 수의학적 진단이나 치료, 법률·투자 판단을 대체하지 않습니다.<br>
+      · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
+    </div>
+  </div>
+
+  <!-- 하단 사업자 정보 (Footer) -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
+      사업자등록번호: 371-03-04592 | 통신판매업 신고번호: 신고 준비 중<br>
+      사업장 소재지: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      고객문의: bytebean.contact@gmail.com | 연락처: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">이용약관</button>
+      <button type="button" id="openPrivacyBtn">개인정보처리방침</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 결제창 모달 -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>안전 결제</h3>
+    <div class="order-summary">
+      <div><strong>상품명:</strong> 반려동물 운세 정밀 사주 풀이 (디지털 리포트 + 한 장 요약 PDF)</div>
+      <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+      <div><strong>구성:</strong> 성향과 기운 · 환경/놀이/스트레스 · 건강과 조심 시기 · 주인 궁합 · 한마디 3개 &amp; 피할 행동 4개</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
+    </div>
+
+    <!-- 신용카드 선택 화면 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>신용카드 결제 정보 입력</strong>
+      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <select id="cardIssuerSelect">
+        <option value="KB국민카드" selected>KB국민카드</option>
+        <option value="신한카드">신한카드</option>
+        <option value="BC카드">BC카드</option>
+        <option value="삼성카드">삼성카드</option>
+        <option value="현대카드">현대카드</option>
+        <option value="롯데카드">롯데카드</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- 간편결제 선택 화면 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>간편결제 수단 선택</strong>
+      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <select id="easyPayProviderSelect">
+        <option value="네이버페이" selected>네이버페이</option>
+        <option value="카카오페이">카카오페이</option>
+        <option value="토스페이">토스페이</option>
+        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
+        <option value="페이코">페이코</option>
+      </select>
+      <div class="easy-pay-note">
+        · 네이버페이, 카카오페이, 토스페이 등 2030세대 이용 비중이 높은 간편결제 화면 흐름을 시뮬레이션합니다.<br>
+        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 루틴 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <select id="virtualBankSelect">
+          <option value="KB국민은행" selected>KB국민은행</option>
+          <option value="신한은행">신한은행</option>
+          <option value="NH농협은행">NH농협은행</option>
+          <option value="우리은행">우리은행</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
+        <div><strong>예금주:</strong> (주)바이트빈</div>
+        <div><strong>입금액:</strong> 19,900원</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">현금영수증 발급 신청</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>소득공제용 (개인)</option>
+        <option value="EXPENSE">지출증빙용 (사업자)</option>
+        <option value="NONE">미발급</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 약관/개인정보 모달 -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">안내</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const WEEKDAY_KR = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const DOG_BREEDS = [
+    "푸들",
+    "말티즈",
+    "치와와",
+    "셰퍼드",
+    "포메라니안",
+    "골든리트리버",
+    "비숑프리제",
+    "시추",
+    "믹스",
+    "기타"
+  ];
+
+  const CAT_BREEDS = [
+    "코리안숏헤어",
+    "러시안블루",
+    "먼치킨",
+    "스코티시폴드",
+    "랙돌",
+    "뱅갈",
+    "페르시안",
+    "믹스",
+    "기타"
+  ];
+
+  const BREED_TRAITS = {
+    "푸들": "총명함과 교감 속도가 빠르고 보호자 눈치를 세심하게 살피는 성향",
+    "말티즈": "애정 표현이 섬세하고 곁에 머물며 다정한 신호를 주고받는 성향",
+    "치와와": "작은 체구에도 자기 영역과 애착 대상에 대한 애정이 깊은 성향",
+    "셰퍼드": "집중력과 충성심이 높고 신뢰가 쌓인 환경에서 안정감을 느끼는 성향",
+    "포메라니안": "호기심과 표현력이 풍부하고 감정의 기복이 빠르게 드러나는 성향",
+    "골든리트리버": "온화하고 사람과의 교류를 좋아하며 함께하는 시간에 활력이 살아나는 성향",
+    "비숑프리제": "밝은 에너지와 놀이 욕구가 있으면서도 익숙한 루틴에서 편안해지는 성향",
+    "시추": "차분하고 느긋한 호흡을 선호하며 조용한 애정 교감을 좋아하는 성향",
+    "코리안숏헤어": "환경 관찰력이 뛰어나고 스스로의 공간과 리듬을 소중히 여기는 성향",
+    "러시안블루": "신중하고 조용한 분위기를 선호하며 신뢰가 생긴 상대를 천천히 따르는 성향",
+    "먼치킨": "호기심이 많고 낮은 동선이나 익숙한 구석 공간에서 탐색을 즐기는 성향",
+    "스코티시폴드": "온순하고 차분한 자리에서 머무르며 부드러운 손길에 반응하는 성향",
+    "랙돌": "차분하고 다정한 교감을 좋아하며 안전한 공간에서 긴장을 푸는 성향",
+    "뱅갈": "활동성과 탐구심이 높고 움직임이 있는 놀이에서 몰입도가 높아지는 성향",
+    "페르시안": "조용하고 안정된 환경을 좋아하며 갑작스러운 소음이나 변화를 덜 선호하는 성향",
+    "믹스": "다양한 기질이 조화롭게 어우러져 유연하게 적응하는 성향",
+    "기타": "개체별 기질과 생활 습관이 뚜렷하게 드러나는 성향"
+  };
+
+  const PREVIEW_HINTS = [
+    "지금 우리 아이가 어떤 결로 마음을 표현하고 있는지 핵심 힌트를 보여드립니다. 세부 성향, 조심할 날짜, 보호자와의 궁합과 한마디 문구는 결제 후 상세 풀이에서 열립니다.",
+    "일상 속 기분과 애정 신호의 흐름을 가볍게 살펴보실 수 있습니다. 좋아하는 환경과 놀이, 스트레스 신호, 피해야 할 행동은 결제 후 확인하실 수 있습니다.",
+    "현재 기운의 방향과 돌봄 포인트를 짚어 드립니다. 구체적인 조심 시기 날짜와 추천 한마디 3개, 한 장 요약 PDF는 결제 후 제공됩니다."
+  ];
+
+  const SECTION_HINTS = {
+    personality: "힌트: 품종 특징과 현재 나이대 흐름에 따른 성향 및 기운은 결제 후 확인하실 수 있습니다.",
+    env: "힌트: 편안해하는 공간, 잘 맞는 놀이 방식, 스트레스 신호는 결제 후 열립니다.",
+    health: "힌트: 컨디션 흐름과 조심할 날짜 구간은 결제 후 상세 풀이에서 안내됩니다.",
+    bond: "힌트: 주인님과 잘 맞는 부분과 호흡을 맞춰야 할 지점은 결제 후 공개됩니다.",
+    action: "힌트: 바로 건넬 수 있는 한마디 3개와 피해야 할 행동 4개는 결제 후 표시됩니다."
+  };
+
+  const PET_MESSAGES_POOL = [
+    [
+      "오늘도 내 곁에 있어 줘서 고마워, 천천히 쉬어도 돼.",
+      "조금만 기다려 줄래? 금방 돌아와서 같이 놀자.",
+      "오늘은 네가 좋아하는 방식으로 편하게 하루 보내자."
+    ],
+    [
+      "네가 편하게 쉬는 모습을 보니 내 마음도 한결 따뜻해진다.",
+      "언제든 마음 내킬 때 다가와 줘, 오늘도 사랑해.",
+      "천천히 걸어도 괜찮아, 네 속도에 맞춰 갈게."
+    ],
+    [
+      "잘 먹고 잘 쉬어 줘서 정말 다행이야, 오늘도 고마워.",
+      "조용히 곁에 있어 주는 것만으로도 큰 힘이 돼.",
+      "잠깐만 쉬고 나서 좋아하는 놀이 잠깐 해볼까?"
+    ]
+  ];
+
+  const PET_AVOID_POOL = [
+    [
+      "컨디션이나 기분이 가라앉았을 때 큰 소리나 갑작스러운 훈육으로 놀라게 하는 행동",
+      "휴식이나 잠자리를 방해하며 억지로 놀이나 스킨십을 이어가려는 것",
+      "식사·산책·놀이 시간대가 하루아침에 크게 뒤바뀌는 불규칙한 환경 조성",
+      "평소와 다른 신호가 보일 때 가볍게 넘기며 혼자 추측으로만 대응하는 태도"
+    ],
+    [
+      "낯선 자극이나 많은 인파 속에 무리하게 데리고 나가 에너지를 소진시키는 행동",
+      "보호자의 기분 변화나 조급함을 그대로 드러내며 다그치는 듯한 태도",
+      "좋아하는 간식이나 놀이를 보상·통제 수단으로만 과도하게 사용하는 것",
+      "휴식이 필요한 순간에도 계속 주의를 끌려 해 긴장을 풀지 못하게 하는 행동"
+    ]
+  ];
+
+  const PAYMENT_AMOUNT = 19900;
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const TEST_PW_PREFIX = "00";
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "신용카드";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  function syncBreedOptions(species, selectedBreed) {
+    const selectEl = document.getElementById("petBreed");
+    if (!selectEl) return;
+    const list = species === "cat" ? CAT_BREEDS : DOG_BREEDS;
+    selectEl.innerHTML = list.map(function (b) {
+      return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+    }).join("");
+    if (selectedBreed && list.indexOf(selectedBreed) !== -1) {
+      selectEl.value = selectedBreed;
+    } else {
+      selectEl.value = list[0];
+    }
+    syncCustomBreedVisibility();
+  }
+
+  function syncCustomBreedVisibility() {
+    const breedVal = document.getElementById("petBreed").value;
+    const wrap = document.getElementById("customBreedWrap");
+    if (!wrap) return;
+    wrap.style.display = (breedVal === "기타") ? "block" : "none";
+  }
+
+  function deriveAgeFromBirthDate(dateStr) {
+    if (!dateStr) return null;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return Math.max(0, age);
+  }
+
+  function formatFullDateWithWeekday(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth() + 1;
+    const d = dateObj.getDate();
+    const w = WEEKDAY_KR[dateObj.getDay()];
+    return y + "년 " + m + "월 " + d + "일(" + w + ")";
+  }
+
+  function getSeedFromInputs(data) {
+    const str = [
+      data.species,
+      data.petName,
+      data.petGenderCode,
+      data.resolvedBreed,
+      String(data.age),
+      data.petBirthDate,
+      data.ownerName,
+      data.ownerBirthDate
+    ].join("|");
+    let total = 0;
+    for (let i = 0; i < str.length; i++) {
+      total += str.charCodeAt(i) * (i + 7);
+    }
+    return total;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "우리 아이의 성향과 지금의 기운" : "[무료 맛보기] 우리 아이의 기운 힌트";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailPersonality").innerText = "";
+    document.getElementById("detailEnv").innerText = "";
+    document.getElementById("detailHealth").innerText = "";
+    document.getElementById("detailBond").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetPersonality").innerHTML = "";
+    document.getElementById("sheetEnv").innerHTML = "";
+    document.getElementById("sheetHealth").innerHTML = "";
+    document.getElementById("sheetBond").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem("saju_pet_report_data");
+      sessionStorage.removeItem("saju_pet_verified_payment");
+    } catch (e) {}
+
+    document.getElementById("petName").value = "";
+    document.getElementById("petBirthDate").value = "";
+    document.getElementById("petAge").value = "";
+    document.getElementById("customBreedInput").value = "";
+    document.getElementById("ownerName").value = "";
+    document.getElementById("ownerBirthDate").value = "";
+
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    document.getElementById("previewBtn").innerText = "반려동물 운세 미리보기";
+    syncCoreFlowHeading(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function runPreview() {
+    const species = document.getElementById("animalSpecies").value === "cat" ? "cat" : "dog";
+    const speciesLabel = species === "cat" ? "반려묘" : "반려견";
+    const petGenderCode = document.getElementById("petGender").value === "F" ? "F" : "M";
+    const petGenderLabel = petGenderCode === "F" ? "암컷" : "수컷";
+    const petName = (document.getElementById("petName").value || "").trim() || "우리 아이";
+    const selectedBreed = document.getElementById("petBreed").value;
+    const customBreed = (document.getElementById("customBreedInput").value || "").trim();
+    const resolvedBreed = (selectedBreed === "기타") ? (customBreed || "기타 품종") : selectedBreed;
+
+    const petBirthDate = document.getElementById("petBirthDate").value;
+    const rawAgeInput = document.getElementById("petAge").value;
+    let age = null;
+    if (rawAgeInput !== "" && !isNaN(Number(rawAgeInput))) {
+      age = Math.max(0, parseInt(rawAgeInput, 10));
+    } else if (petBirthDate) {
+      age = deriveAgeFromBirthDate(petBirthDate);
+    }
+
+    if (age === null && !petBirthDate) {
+      alert("생년월일을 모르시면 나이를 입력해 주세요.");
+      return;
+    }
+
+    const displayAge = (age !== null) ? (age + "세") : "나이 미입력";
+    const ageSummaryText = petBirthDate ? (displayAge + " · 생일 " + petBirthDate) : (displayAge + " (생년월일 미입력)");
+
+    const ownerName = (document.getElementById("ownerName").value || "").trim() || "보호자";
+    const ownerBirthDate = document.getElementById("ownerBirthDate").value;
+    const ownerText = ownerBirthDate ? (ownerName + " (" + ownerBirthDate + ")") : ownerName;
+
+    const traitText = BREED_TRAITS[selectedBreed] || BREED_TRAITS["기타"];
+    const metaLine =
+      speciesLabel + " · " + resolvedBreed + " · " + petGenderLabel + " · " + ageSummaryText + " · 주인: " + ownerText;
+
+    const draftData = {
+      species: species,
+      speciesLabel: speciesLabel,
+      petName: petName,
+      petGenderCode: petGenderCode,
+      petGenderLabel: petGenderLabel,
+      selectedBreed: selectedBreed,
+      customBreed: customBreed,
+      resolvedBreed: resolvedBreed,
+      petBirthDate: petBirthDate,
+      age: age,
+      displayAge: displayAge,
+      ownerName: ownerName,
+      ownerBirthDate: ownerBirthDate,
+      metaLine: metaLine
+    };
+
+    const pairSig = JSON.stringify(draftData);
+    if (isReportUnlocked && paidCustomerSignature) {
+      if (pairSig === paidCustomerSignature && currentReportData) {
+        renderReportToDOM(currentReportData, true);
+        unlockReportUI(true);
+        return;
+      }
+      resetToInitialScreen();
+      return;
+    }
+
+    const seed = getSeedFromInputs(draftData);
+    const now = new Date();
+    const cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 10 + (seed % 7));
+    const afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
+    const cautionEndStr = formatFullDateWithWeekday(cautionEndDt);
+    const afterStartStr = formatFullDateWithWeekday(afterStartDt);
+
+    const playStyle = species === "cat"
+      ? "짧고 집중력 있는 사냥·터치 놀이와 조용한 캣타워·창가 관찰 시간"
+      : "코를 사용하는 노즈워크와 짧은 산책 놀이, 익숙한 장난감 교감 놀이";
+    const stressSign = species === "cat"
+      ? "숨는 시간이 길어지거나 그루밍 패턴이 달라지고, 귀·꼬리 움직임이 경계 쪽으로 기울어지는 모습"
+      : "하품이나 입술 핥기가 잦아지거나 꼬리가 내려가고, 평소 즐기던 놀이·간식에 시큰둥해지는 모습";
+
+    const summaryPersonality =
+      "한 줄 요약: " + resolvedBreed + " 성향과 " + displayAge +
+      " 흐름에 맞춰, 익숙하고 차분한 돌봄 속에서 안정감이 커지는 시기입니다.";
+    const detailPersonality =
+      petName + "의 품종(" + resolvedBreed + ")과 " + displayAge + " 흐름을 함께 살펴보면, " + traitText + "이 두드러지는 때입니다. " +
+      "성별(" + petGenderLabel + ")과 현재 생활 리듬이 어우러지면서, 낯선 자극보다는 믿을 수 있는 일상의 반복에 더 편안함을 느끼기 쉽습니다. " +
+      "감정 기복이 크지 않도록 차분한 목소리와 일정한 동선을 유지하면 본래의 밝고 다정한 결이 자연스럽게 살아납니다. " +
+      "나이가 들수록 무리한 활동량보다 회복 시간의 균형이 중요해지므로, 쉬는 시간을 충분히 존중해 주세요. " +
+      "우리 아이가 스스로 다가올 때 따뜻하게 맞아 주는 태도가 마음의 신뢰를 단단히 만들어 줍니다.";
+
+    const summaryEnv =
+      "한 줄 요약: " + playStyle + "을 즐기며, " + stressSign + "을 조기에 살피는 것이 좋습니다.";
+    const detailEnv =
+      "좋아하는 공간과 환경으로는 소음이 적고 냄새나 동선이 예측 가능한 조용한 휴식 자리와 익숙한 실내 공간이 잘 맞습니다. " +
+      "놀이 방식에서는 " + playStyle + "처럼 부담 없이 성취감과 즐거움을 느낄 수 있는 활동이 긍정적인 활력을 줍니다. " +
+      "반대로 " + stressSign + "이 보인다면 지금 환경이나 자극이 조금 과하다는 신호일 수 있습니다. " +
+      "스트레스 신호가 나타날 때는 억지로 달래거나 끌어내기보다 조용히 쉬어 갈 공간을 열어 두는 편이 좋습니다. " +
+      "좋아하는 놀이와 충분한 휴식을 번갈아 배치하면 하루의 에너지가 훨씬 고르게 유지됩니다.";
+
+    const summaryHealth =
+      "한 줄 요약: " + cautionEndStr + "까지는 컨디션과 환경 변화를 살피며 조심하시고, " +
+      afterStartStr + " 이후부터 한결 편안한 흐름이 이어집니다.";
+    const detailHealth =
+      cautionEndStr + "까지는 컨디션과 환경 변화를 살피며 조심하시고, " + afterStartStr + " 이후부터 한결 편안한 흐름이 이어집니다. " +
+      "기온 변화나 일교차가 커지는 날에는 식욕·수면·배변·활동량처럼 기본적인 일상 리듬을 세심하게 지켜보는 것이 도움이 됩니다. " +
+      "이 풀이는 참고용 흐름 안내이며 질병이나 건강 상태를 단정하거나 진단하는 용도가 아닙니다. " +
+      "평소와 다른 행동이나 불편해 보이는 모습이 이어진다면 미루지 말고 수의사 진료를 통해 확인해 주세요. " +
+      "조심할 기간을 차분히 넘긴 뒤에도 규칙적인 수분 섭취와 휴식 습관을 꾸준히 이어가면 좋습니다.";
+
+    const summaryBond =
+      "한 줄 요약: " + ownerName + "님과 따뜻한 일상 루틴을 함께할 때 잘 맞고, 일정이나 마음이 조급할 때 부딪히기 쉽습니다.";
+    const detailBond =
+      ownerName + "님과 " + petName + "의 궁합에서는 다정한 목소리와 일정한 돌봄 리듬을 나눌 때 서로에게 큰 안정감이 생깁니다. " +
+      "잘 맞는 점은 " + ownerName + "님의 세심한 관심이 " + petName + "의 정서적 유대감을 키워 주고, " +
+      petName + "의 곁에 머무는 온기가 보호자의 마음에도 편안함을 전해 준다는 것입니다. " +
+      "부딪히기 쉬운 점은 보호자가 바쁘거나 마음이 조급할 때 " + playStyle.split("과")[0] + "나 스킨십을 서두르면서 호흡이 어긋나는 순간입니다. " +
+      "서로의 속도가 다를 수 있다는 점을 이해하고, 반응이 느릴 때도 재촉하지 않는 여유를 가져 보세요. " +
+      "작은 신호를 읽어 주며 함께하는 시간을 쌓을수록 두 분의 유대가 더욱 깊어집니다.";
+
+    const summaryAction =
+      "한 줄 요약: 따뜻한 한마디로 마음을 전하고, 놀람이나 불규칙한 루틴·억지 스킨십 등 4가지는 피하세요.";
+
+    currentReportData = Object.assign({}, draftData, {
+      pairSig: pairSig,
+      previewHint: PREVIEW_HINTS[seed % PREVIEW_HINTS.length],
+      summaryPersonality: summaryPersonality,
+      detailPersonality: detailPersonality,
+      summaryEnv: summaryEnv,
+      detailEnv: detailEnv,
+      summaryHealth: summaryHealth,
+      detailHealth: detailHealth,
+      cautionDateRangeText: cautionEndStr + " ~ " + afterStartStr,
+      summaryBond: summaryBond,
+      detailBond: detailBond,
+      summaryAction: summaryAction,
+      recommendedMessages: PET_MESSAGES_POOL[seed % PET_MESSAGES_POOL.length],
+      avoidActions: PET_AVOID_POOL[seed % PET_AVOID_POOL.length]
+    });
+
+    renderReportToDOM(currentReportData, false);
+
+    try {
+      sessionStorage.setItem("saju_pet_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("previewBtn").innerText = "반려동물 운세 미리보기";
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.speciesLabel) + ' · ' + escapeHtml(data.resolvedBreed) + ' 운세 리포트</div>';
+    document.getElementById("userSummaryTitle").innerText =
+      data.petName + " (" + data.speciesLabel + " · " + data.resolvedBreed + ") & " + data.ownerName + "님 운세";
+    document.getElementById("petMetaText").innerText = data.metaLine;
+    document.getElementById("previewSummaryLine").innerText = data.previewHint;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryPersonality").innerText = SECTION_HINTS.personality;
+      document.getElementById("summaryEnv").innerText = SECTION_HINTS.env;
+      document.getElementById("summaryHealth").innerText = SECTION_HINTS.health;
+      document.getElementById("summaryBond").innerText = SECTION_HINTS.bond;
+      document.getElementById("summaryAction").innerText = SECTION_HINTS.action;
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("summaryPersonality").innerText = data.summaryPersonality;
+    document.getElementById("summaryEnv").innerText = data.summaryEnv;
+    document.getElementById("summaryHealth").innerText = data.summaryHealth;
+    document.getElementById("summaryBond").innerText = data.summaryBond;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailPersonality").innerText = data.detailPersonality;
+    document.getElementById("detailEnv").innerText = data.detailEnv;
+    document.getElementById("detailHealth").innerText = data.detailHealth;
+    document.getElementById("detailBond").innerText = data.detailBond;
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">복사</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText =
+      data.petName + "(" + data.speciesLabel + " · " + data.resolvedBreed + ") & " + data.ownerName + "님 운세 한 장 요약";
+    document.getElementById("sheetPersonality").innerHTML =
+      "<strong>우리 아이의 성향과 지금의 기운:</strong> " + escapeHtml((data.summaryPersonality || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetEnv").innerHTML =
+      "<strong>좋아하는 환경과 놀이, 스트레스 신호:</strong> " + escapeHtml((data.summaryEnv || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetHealth").innerHTML =
+      "<strong>건강 흐름과 조심할 시기:</strong> " + escapeHtml((data.summaryHealth || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetBond").innerHTML =
+      "<strong>주인과의 궁합(잘 맞는 점·부딪히는 점):</strong> " + escapeHtml((data.summaryBond || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>바로 쓸 수 있는 한마디 3개:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>피해야 할 행동 4개:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "복사됨";
+      setTimeout(function () { btnEl.innerText = prev || "복사"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const str = String(text || "");
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        continue;
+      }
+      const testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderPetSummaryCardToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 34px " + fontFamily;
+    ctx.fillText((data.petName || "우리 아이") + " (" + (data.speciesLabel || "") + " · " + (data.resolvedBreed || "") + ") 한 장 요약", 88, 108);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 19.5px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 146, width - 176, 27);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 26;
+
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const persLine = (data.summaryPersonality || "").replace(/^한 줄 요약:\s*/, "");
+    const envLine = (data.summaryEnv || "").replace(/^한 줄 요약:\s*/, "");
+    const healthLine = (data.summaryHealth || "").replace(/^한 줄 요약:\s*/, "");
+    const bondLine = (data.summaryBond || "").replace(/^한 줄 요약:\s*/, "");
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("1. 우리 아이의 성향과 지금의 기운", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 27) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("2. 좋아하는 환경과 놀이, 스트레스 신호", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 27) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("3. 건강 흐름과 조심할 시기", 88, y);
+    y += 28;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 27) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("4. 주인과의 궁합: 잘 맞는 점, 부딪히는 점", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, bondLine, 88, y, width - 176, 27) + 9;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("5. 바로 쓸 수 있는 한마디 (3개)", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 26) + 3;
+    }
+    y += 5;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("피해야 할 행동 (4개)", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 26) + 3;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadPetOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.petName || "반려동물").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_반려동물운세_한장요약.pdf";
+
+    try {
+      const canvas = renderPetSummaryCardToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML =
+          "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
+      }
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = {
+      "KB국민은행": "990",
+      "신한은행": "880",
+      "NH농협은행": "770",
+      "우리은행": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.petName) {
+      alert("먼저 반려동물 운세 미리보기를 조회해 주세요.");
+      return;
+    }
+    document.getElementById("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.ownerName + "님 (" + currentReportData.petName + " · " + currentReportData.speciesLabel + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.petName) {
+      alert("먼저 반려동물 운세 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    const orderId = "PET_KO_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = currentReportData.pairSig || "";
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem("saju_pet_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_pet_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("결제가 완료되었습니다. 전체 반려동물 운세 상세 풀이가 열렸습니다.");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      paidCustomerSignature = currentReportData.pairSig || "";
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    document.getElementById("previewBtn").innerText = "반려동물 운세 확인하기";
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 반려동물 및 보호자 정보를 바탕으로 운세 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 운세 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 수의학적 진단이나 치료, 법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n반려동물 운세 제공, 결제 처리 및 고객 문의 응대를 위해 반려동물 정보(종류, 이름, 성별, 품종, 생년월일/나이), 보호자 정보(이름, 생년월일), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다.\n\n" +
+        "2. 이용 목적\n운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    syncBreedOptions("dog", "푸들");
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    syncCoreFlowHeading(false);
+
+    document.getElementById("animalSpecies").addEventListener("change", function () {
+      syncBreedOptions(this.value, null);
+    });
+    document.getElementById("petBreed").addEventListener("change", syncCustomBreedVisibility);
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadPetOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_pet_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_pet_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.petName
+        ) {
+          currentReportData = savedReport;
+          const sp = savedReport.species === "cat" ? "cat" : "dog";
+          document.getElementById("animalSpecies").value = sp;
+          syncBreedOptions(sp, savedReport.selectedBreed || null);
+          document.getElementById("petGender").value = savedReport.petGenderCode || "M";
+          document.getElementById("petName").value = savedReport.petName || "";
+          document.getElementById("customBreedInput").value = savedReport.customBreed || "";
+          document.getElementById("petBirthDate").value = savedReport.petBirthDate || "";
+          document.getElementById("petAge").value = (savedReport.age !== null && savedReport.age !== undefined) ? String(savedReport.age) : "";
+          document.getElementById("ownerName").value = savedReport.ownerName || "";
+          document.getElementById("ownerBirthDate").value = savedReport.ownerBirthDate || "";
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("결제 상태 복원 중 오류:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
