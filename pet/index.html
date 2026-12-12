@@ -267,7 +267,7 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <p>19,900원 결제하시면 반려동물 운세 전체 상세 풀이와 한 장 요약 PDF를 드립니다</p>
-        <span>포함 범위: ① 성향과 지금의 기운 ② 환경·놀이 처방 ③ 건강 흐름과 조심할 시기 ④ 주인과의 궁합 ⑤ 바로 쓸 수 있는 한마디(3개) 및 피해야 할 행동(4개) + 한 장 요약 PDF</span>
+        <span>포함 범위: ① 성향과 지금의 기운 ② 환경·놀이 처방 ③ 건강 흐름과 조심할 시기 ④ 주인과의 궁합(행운 색깔 처방 포함) ⑤ 바로 쓸 수 있는 한마디(3개) 및 피해야 할 행동(4개) + 한 장 요약 PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 
@@ -313,7 +313,7 @@
     <div class="order-summary">
       <div><strong>상품명:</strong> 반려동물 운세 정밀 사주 풀이 (디지털 리포트 + 한 장 요약 PDF)</div>
       <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
-      <div><strong>구성:</strong> 성향·기운 · 환경/놀이 처방 · 건강 흐름 · 주인 궁합 · 한마디 3개 &amp; 피할 행동 4개</div>
+      <div><strong>구성:</strong> 성향·기운 · 환경/놀이 처방 · 건강 흐름 · 주인 궁합(색깔 처방) · 한마디 3개 &amp; 피할 행동 4개</div>
       <div id="modalBuyerInfo"></div>
     </div>
 
@@ -465,9 +465,17 @@
     "금(金)": "단단한 기준과 규칙성이 잡혔을 때 마음이 차분해지는 쇠의 기운"
   };
 
+  const OHANG_COLOR_MAP = {
+    "목(木)": "청록색",
+    "화(火)": "산호빛",
+    "토(土)": "머스터드색",
+    "금(金)": "은회색",
+    "수(水)": "남색"
+  };
+
   const PREVIEW_HINTS = [
     "출생 연도에서 짚어 본 띠·오행 흐름과 돌봄 포인트의 힌트를 보여드립니다. 상세 처방과 날짜, 한마디 문구는 결제 후 열립니다.",
-    "나이와 생년 띠가 엮이는 현재 리듬의 힌트입니다. 주인님과의 띠·오행 궁합과 구체적 처방은 결제 후 확인하실 수 있습니다.",
+    "나이와 생년 띠가 엮이는 현재 리듬의 힌트입니다. 주인님과의 띠·오행 궁합과 행운 색깔 처방은 결제 후 확인하실 수 있습니다.",
     "우리 아이의 기운과 보호자님과의 호흡을 짚어 드립니다. 조심할 날짜 구간, 추천 한마디 3개, 한 장 요약 PDF는 결제 후 제공됩니다."
   ];
 
@@ -475,7 +483,7 @@
     personality: "힌트: 띠·오행 흐름으로 본 성향과 나이대에 맞춘 돌봄 기준은 결제 후 열립니다.",
     env: "힌트: 식단·잠자리·놀이 처방과 스트레스 신호는 결제 후 확인하실 수 있습니다.",
     health: "힌트: 조심할 날짜 구간과 살필 컨디션 포인트는 결제 후 상세 풀이에서 안내됩니다.",
-    bond: "힌트: 주인님과 우리 아이의 띠·오행 관계와 호흡 포인트는 결제 후 공개됩니다.",
+    bond: "힌트: 주인님과 우리 아이의 띠·오행 관계와 행운 색깔 처방은 결제 후 공개됩니다.",
     action: "힌트: 바로 건넬 수 있는 한마디 3개와 피해야 할 행동 4개는 결제 후 표시됩니다."
   };
 
@@ -522,6 +530,17 @@
   let isPaying = false;
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
+
+  function josaTopic(word) {
+    if (!word) return "는";
+    const lastChar = String(word).trim().slice(-1);
+    const code = lastChar.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      const jong = (code - 0xAC00) % 28;
+      return jong !== 0 ? "은" : "는";
+    }
+    return "는";
+  }
 
   function syncBreedOptions(species, selectedBreed) {
     const selectEl = document.getElementById("petBreed");
@@ -574,7 +593,45 @@
     return "성년기(" + age + "세)";
   }
 
-  function describeOhangRelation(petOh, ownerOh) {
+  function buildLuckyColorPrescription(petOh, ownerOh, species) {
+    const generates = {
+      "목(木)": "화(火)",
+      "화(火)": "토(土)",
+      "토(土)": "금(金)",
+      "금(金)": "수(水)",
+      "수(水)": "목(木)"
+    };
+    let targetOh = petOh;
+    if (generates[ownerOh] === petOh) {
+      targetOh = petOh;
+    } else if (generates[petOh] === ownerOh) {
+      targetOh = ownerOh;
+    } else if (petOh === ownerOh) {
+      targetOh = petOh;
+    }
+
+    const colorName = OHANG_COLOR_MAP[targetOh] || "머스터드색";
+    let itemName = "잠자리 담요";
+    if (species === "dog") {
+      if (targetOh === "금(金)" || targetOh === "목(木)") itemName = "산책 리드줄";
+      else if (targetOh === "토(土)") itemName = "잠자리 담요";
+      else itemName = "노즈워크 장난감";
+    } else {
+      if (targetOh === "화(火)" || targetOh === "목(木)") itemName = "장난감";
+      else if (targetOh === "금(金)") itemName = "밥그릇";
+      else itemName = "잠자리 담요";
+    }
+
+    return {
+      targetOh: targetOh,
+      colorName: colorName,
+      itemName: itemName,
+      summarySentence: colorName + " " + itemName + "로 " + targetOh + " 결을 살리면 호흡을 맞추기 좋습니다."
+    };
+  }
+
+  function describeOhangRelation(petName, petOh, ownerOh, colorPlan) {
+    const josa = josaTopic(petName);
     const generates = {
       "목(木)": "화(火)",
       "화(火)": "토(土)",
@@ -583,15 +640,27 @@
       "수(水)": "목(木)"
     };
     if (petOh === ownerOh) {
-      return "같은 " + petOh + " 기운이 만나 닮은 결이 강하므로, 함께 있는 시간과 각자 쉬는 시간의 균형을 맞춰 주면 좋습니다.";
+      return (
+        "같은 " + petOh + " 기운이 만나 닮은 흐름이 강하므로, 함께 머무는 시간과 각자 쉬는 시간의 균형을 맞춰 주면 좋습니다. " +
+        colorPlan.colorName + " " + colorPlan.itemName + "를 곁에 두면 " + colorPlan.targetOh + "의 차분한 기준을 맞추는 데 도움이 됩니다."
+      );
     }
     if (generates[ownerOh] === petOh) {
-      return "보호자님의 " + ownerOh + " 기운이 " + petOh + " 기운을 살려 주는 상생 흐름이라, 정성껏 돌볼수록 안정감이 커집니다.";
+      return (
+        "보호자님의 " + ownerOh + " 기운이 " + petName + josa + " 지닌 " + petOh + " 기운을 살려 주는 상생 흐름이라, 정성껏 돌볼수록 안정감이 커집니다. " +
+        colorPlan.colorName + " " + colorPlan.itemName + "를 활용하면 " + colorPlan.targetOh + "의 흐름이 한결 부드럽게 이어집니다."
+      );
     }
     if (generates[petOh] === ownerOh) {
-      return petOh + " 기운이 보호자님의 " + ownerOh + " 기운을 북돋는 흐름이라, 서로의 존재가 일상에 활기를 더해 줍니다.";
+      return (
+        petName + josa + " 지닌 " + petOh + " 기운이 보호자님의 " + ownerOh + " 기운을 북돋는 흐름이라, 서로의 존재가 일상에 활기를 더해 줍니다. " +
+        colorPlan.colorName + " " + colorPlan.itemName + "를 곁에 두면 " + colorPlan.targetOh + "의 결을 살려 호흡을 맞추기 좋습니다."
+      );
     }
-    return ownerOh + " 기운과 " + petOh + " 기운이 만나는 흐름으로, 서로 다른 속도를 차분히 맞추며 호흡을 조율해 가는 것이 중요합니다.";
+    return (
+      ownerOh + " 기운과 " + petOh + " 기운이 만나는 흐름으로, 서로 다른 속도를 차분히 맞추며 호흡을 조율해 가는 것이 중요합니다. " +
+      colorPlan.colorName + " " + colorPlan.itemName + "를 두면 " + colorPlan.targetOh + " 기운을 살려 대화를 이어가기 수월합니다."
+    );
   }
 
   function formatFullDateWithWeekday(dateObj) {
@@ -691,6 +760,7 @@
     const petGenderCode = document.getElementById("petGender").value === "M" ? "M" : "F";
     const petGenderLabel = petGenderCode === "M" ? "수컷" : "암컷";
     const petName = (document.getElementById("petName").value || "").trim() || "우리 아이";
+    const petJosa = josaTopic(petName);
     const selectedBreed = document.getElementById("petBreed").value;
     const customBreed = (document.getElementById("customBreedInput").value || "").trim();
     const resolvedBreed = (selectedBreed === "기타") ? (customBreed || "기타 품종") : selectedBreed;
@@ -743,6 +813,7 @@
       species: species,
       speciesLabel: speciesLabel,
       petName: petName,
+      petJosa: petJosa,
       petGenderCode: petGenderCode,
       petGenderLabel: petGenderLabel,
       selectedBreed: selectedBreed,
@@ -782,35 +853,36 @@
 
     const ohangFlowDesc = OHANG_FLOW[petZodiac.ohang] || OHANG_FLOW["토(土)"];
     const breedLinkSentence = (selectedBreed && selectedBreed !== "기타" && selectedBreed !== "믹스")
-      ? (resolvedBreed + " 품종의 결이 " + petZodiac.ohang + " 기운과 겹쳐 조용한 신뢰감을 더합니다. ")
+      ? (resolvedBreed + "의 차분한 결이 " + petZodiac.ohang + " 기운과 맞물려 조용한 신뢰감을 더해 줍니다. ")
       : "";
 
     const summaryPersonality =
-      "한 줄 요약: " + yearPrefix + " " + petZodiac.ddi + "인 " + petName +
-      "은 " + petZodiac.ohang + " 흐름과 " + stageLabel + "에 맞춰 차분한 일상이 안정을 줍니다.";
+      "한 줄 요약: " + yearPrefix + " " + petZodiac.ddi + "인 " + petName + petJosa +
+      " " + petZodiac.ohang + " 흐름과 " + stageLabel + "에 맞춰 차분한 일상이 안정을 줍니다.";
 
     const detailPersonality =
-      yearPrefix + " " + petZodiac.ddi + "해 흐름을 지닌 " + petName + "는 " + ohangFlowDesc + "이 드러나는 시기에 있습니다. " +
+      yearPrefix + " " + petZodiac.ddi + "해 흐름을 지닌 " + petName + petJosa +
+      " " + ohangFlowDesc + "이 드러나는 시기에 있습니다. " +
       breedLinkSentence +
       stageLabel + " 단계에서는 과도한 자극을 줄이고, 잠들기 전 조용한 환경을 마련해 주면 마음이 훨씬 편안해집니다. " +
       petGenderLabel + " 특유의 생활 리듬을 서두르지 않고 지켜볼수록 " + petName + "의 애정 표현이 자연스럽게 살아납니다. " +
-      "억지로 기분을 끌어올리려 하기보다 곁에서 차분히 지켜봐 주는 주인님의 태도가 든든한 기준이 됩니다. " +
+      "억지로 기분을 끌어올리려 하기보다 곁에서 차분히 지켜봐 주는 손길이 든든한 기준이 됩니다. " +
       "집안에서 자랑거리로 꺼내기 좋은, " + petName + "만의 다정하고 믿음직한 매력이 돋보이는 흐름입니다.";
 
     const feedPrescription = species === "cat"
-      ? "연령과 체중에 맞춘 시니어·성묘 주식 사료를 기준으로 삼고, 삶은 닭가슴살이나 흰살생선 토핑은 일주일 2회 이내, 간식 총량은 하루 섭취 열량의 10% 이내로 제한하며 염분·양념이 들어간 음식은 피하세요."
-      : "연령과 활동량에 맞춘 주식 사료를 정량 급여하고, 삶은 소고기·닭가슴살 소량 특식은 일주일 2회 이내, 간식 총량은 하루 섭취 열량의 10% 이내로 조절하며 뼈·자극적인 양념 음식은 피하세요.";
+      ? "연령과 체중에 맞춘 사료를 정량 급여하고, 삶은 닭가슴살이나 흰살생선 소량 특식은 주 2회 이내, 간식 총량은 하루 섭취 열량의 10% 이내로 제한하며 염분·양념이 들어간 음식은 피하세요."
+      : "연령과 활동량에 맞춘 사료를 정량 급여하고, 삶은 소고기·닭가슴살 소량 특식은 주 2회 이내, 간식 총량은 하루 섭취 열량의 10% 이내로 조절하며 뼈·자극적인 양념 음식은 피하세요.";
 
     const restAndPlayPrescription = species === "cat"
-      ? "낮잠을 방해하지 않는 바닥 위 조용한 쿠션이나 아늑한 숨숨집을 마련해 주시고, 하루 2~3회 5~10분씩 바닥 위 낚싯대·터널 놀이를 이어가며 높은 곳 점프 착지 무리는 피하세요. 숨기가 길어지거나 그루밍 횟수가 급격히 달라지면 휴식이 더 필요하다는 신호로 살펴보세요."
+      ? "낮잠을 방해하지 않는 바닥 위 조용한 쿠션이나 아늑한 숨숨집을 마련해 주시고, 하루 2~3회 5~10분씩 바닥 위 놀이로 에너지를 쓰게 하며 높은 곳 점프 착지 무리는 피하세요. 숨기가 길어지거나 그루밍 횟수가 달라지면 휴식이 더 필요하다는 신호로 살펴보세요."
       : "외풍이 닿지 않는 바닥 위 포근한 침대를 휴식처로 두고, 하루 1~2회 15분 안팎의 노즈워크와 짧은 산책으로 에너지를 쓰게 하며 과격한 점프나 장시간 뛰기는 피하세요. 하품·입술 핥기가 잦아지거나 꼬리가 내려가면 긴장이나 피로 신호로 보고 쉬게 해 주세요.";
 
     const summaryEnv =
-      "한 줄 요약: " + petName + "는 주 2회 이내 소량 특식과 바닥 위 휴식·놀이, 스트레스 신호 조기 파악이 핵심입니다.";
+      "한 줄 요약: " + petName + petJosa + " 주 2회 이내 소량 특식과 바닥 위 휴식·놀이, 스트레스 신호 조기 파악이 핵심입니다.";
 
     const detailEnv =
       feedPrescription + " " + restAndPlayPrescription + " " +
-      "식사 시간과 휴식 시간의 경계를 분명히 두면 " + petName + "가 하루 일과를 예측하기 쉬워집니다. " +
+      "식사 시간과 휴식 시간의 경계를 분명히 두면 " + petName + petJosa + " 하루 일과를 예측하기 쉬워집니다. " +
       "놀이를 마친 뒤에는 스스로 물러나 쉴 수 있도록 여백을 남겨 주세요. " +
       "작은 변화라도 스트레스 신호가 보이면 조용한 공간에서 숨을 고르게 돕는 것이 좋습니다.";
 
@@ -824,26 +896,28 @@
       "본 안내에 적힌 날짜와 풀이는 참고용 흐름이며, 질병을 단정하거나 진단하는 의학적 판단이 아닙니다. " +
       "식욕 저하·무기력·구토나 설사 등 평소와 다른 징후가 보이면 미루지 말고 수의사 진료를 통해 확인하세요.";
 
+    const colorPlan = buildLuckyColorPrescription(petZodiac.ohang, ownerOhang || petZodiac.ohang, species);
     const bondRelationText = (ownerDdi && ownerOhang)
-      ? ("주인님(" + ownerDdi + " · " + ownerOhang + ")과 " + petName + "(" + petZodiac.ddi + " · " + petZodiac.ohang + ")의 띠·오행 관계를 보면, " + describeOhangRelation(petZodiac.ohang, ownerOhang))
-      : ("주인님과 " + petName + "(" + petZodiac.ddi + " · " + petZodiac.ohang + ")의 띠 흐름을 보면, " + petZodiac.ohang + " 결을 존중하며 차분한 일상을 나눌 때 호흡이 맞춰지기 좋습니다.");
+      ? ("주인님(" + ownerDdi + " · " + ownerOhang + ")과 " + petName + "(" + petZodiac.ddi + " · " + petZodiac.ohang + ")의 띠·오행 관계를 보면, " + describeOhangRelation(petName, petZodiac.ohang, ownerOhang, colorPlan))
+      : ("주인님과 " + petName + "(" + petZodiac.ddi + " · " + petZodiac.ohang + ")의 띠 흐름을 보면, " + petZodiac.ohang + " 결을 존중하며 차분한 일상을 나눌 때 호흡이 맞춰지기 좋습니다. " + colorPlan.summarySentence);
 
     const summaryBond =
-      "한 줄 요약: " + petZodiac.ddi + " " + petName + "와 주인님의 띠·오행 호흡을 살리고, 조급한 재촉만 줄이면 관계가 편안해집니다.";
+      "한 줄 요약: " + petZodiac.ddi + " " + petName + "와 주인님의 띠·오행 호흡을 살리고, " + colorPlan.summarySentence;
 
     const detailBond =
       bondRelationText + " " +
-      "잘 맞는 점은 함께 보내는 시간 속에서 서로의 생활 습관과 정서적 온기를 자연스럽게 주고받으며 유대가 깊어진다는 것입니다. " +
-      "부딪히기 쉬운 점은 주인님이 바쁘거나 마음이 급할 때 " + petName + "의 반응 속도를 기다리지 못하고 재촉하거나 다그치듯 다가갈 때입니다. " +
-      "띠와 오행의 결이 다르더라도 다정한 목소리로 신호를 맞추면 서로에게 큰 위안이 됩니다. " +
-      "무엇보다 " + petName + "가 스스로 다가올 때 따뜻하게 맞아 주고 물러날 때 기다려 주는 호흡이 중요합니다. " +
-      "꾸준한 다정함이 쌓일수록 주인님과 " + petName + "의 일상은 더욱 단단해집니다.";
+      "함께 보내는 시간 속에서 서로의 생활 습관과 정서적 온기를 자연스럽게 주고받으며 유대가 깊어집니다. " +
+      "한쪽이 바쁘거나 마음이 급할 때 " + petName + "의 반응 속도를 기다리지 못하고 재촉하거나 다그치듯 다가갈 때 호흡이 어긋나기 쉽습니다. " +
+      "다정한 목소리로 신호를 맞추면 서로에게 큰 위안이 됩니다. " +
+      petName + petJosa + " 스스로 다가올 때 따뜻하게 맞아 주고 물러날 때 기다려 주는 호흡이 중요합니다. " +
+      "꾸준한 다정함이 쌓일수록 " + petName + "와 함께하는 일상이 더욱 단단해집니다.";
 
     const summaryAction =
       "한 줄 요약: " + petName + "에게 전할 한마디 3가지와 일상에서 피해야 할 행동 4가지를 확인해 보세요.";
 
     currentReportData = Object.assign({}, draftData, {
       pairSig: pairSig,
+      colorPlan: colorPlan,
       previewHint: PREVIEW_HINTS[seed % PREVIEW_HINTS.length],
       summaryPersonality: summaryPersonality,
       detailPersonality: detailPersonality,
@@ -940,7 +1014,7 @@
     document.getElementById("sheetHealth").innerHTML =
       "<strong>3. 건강 흐름과 조심할 시기:</strong> " + escapeHtml((data.summaryHealth || "").replace(/^한 줄 요약:\s*/, ""));
     document.getElementById("sheetBond").innerHTML =
-      "<strong>4. 주인과의 궁합:</strong> " + escapeHtml((data.summaryBond || "").replace(/^한 줄 요약:\s*/, ""));
+      "<strong>4. 주인과의 궁합(행운 색깔 처방):</strong> " + escapeHtml((data.summaryBond || "").replace(/^한 줄 요약:\s*/, ""));
     document.getElementById("sheetMessages").innerHTML =
       "<strong>5. 바로 쓸 수 있는 한마디 3개:</strong>" +
       '<ul class="one-sheet-sublist">' +
@@ -1084,7 +1158,7 @@
 
     ctx.fillStyle = "#2b1e38";
     ctx.font = "bold 23px " + fontFamily;
-    ctx.fillText("4. 주인과의 궁합", 88, y);
+    ctx.fillText("4. 주인과의 궁합(행운 색깔 처방)", 88, y);
     y += 28;
     ctx.fillStyle = "#222222";
     ctx.font = "19.5px " + fontFamily;
