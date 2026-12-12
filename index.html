@@ -998,126 +998,220 @@
     if (cb) cb();
   }
 
-  function wrapLines(text, maxCharsPerLine) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    const lines = [];
-    let current = "";
-    for (let i = 0; i < words.length; i++) {
-      const candidate = current ? (current + " " + words[i]) : words[i];
-      if (candidate.length <= maxCharsPerLine) {
-        current = candidate;
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const str = String(text || "");
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        continue;
+      }
+      const testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
       } else {
-        if (current) lines.push(current);
-        if (words[i].length > maxCharsPerLine) {
-          for (let j = 0; j < words[i].length; j += maxCharsPerLine) {
-            lines.push(words[i].slice(j, j + maxCharsPerLine));
-          }
-          current = "";
-        } else {
-          current = words[i];
-        }
+        line = testLine;
       }
     }
-    if (current) lines.push(current);
-    return lines;
-  }
-
-  // 한글 문자열을 PDF 리터럴 문자열(<FEFF...> UTF-16BE Hex)로 인코딩
-  function toPdfHexString(str) {
-    let hex = "FEFF";
-    const s = String(str || "");
-    for (let i = 0; i < s.length; i++) {
-      const code = s.charCodeAt(i);
-      hex += ((code >> 8) & 0xff).toString(16).toUpperCase().padStart(2, "0");
-      hex += (code & 0xff).toString(16).toUpperCase().padStart(2, "0");
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
     }
-    return "<" + hex + ">";
+    return curY;
   }
 
-  // 한 장 요약 전용 PDF(A4 세로 1페이지) 바이너리 생성
-  function buildOnePagePdfBytes(data) {
+  function renderOnePageSummaryCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 40px " + fontFamily;
+    ctx.fillText((data.name || "의뢰인") + "님 재회운 한 장 요약", 88, 122);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 24px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 168, width - 176, 34);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 8);
+    ctx.lineTo(width - 88, y + 8);
+    ctx.stroke();
+    y += 42;
+
     const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
     const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
     const mindLine = (data.summaryMind || "").replace(/^한 줄 요약:\s*/, "");
     const timingLine = data.timingDisplay || "";
     const stanceLine = (data.summaryAction || "").replace(/^한 줄 요약:\s*/, "");
 
-    const rawLines = [];
-    rawLines.push({ text: (data.name || "의뢰인") + "님 재회운 한 장 요약", size: 15, leading: 24 });
-    rawLines.push({ text: data.saju || "", size: 9.5, leading: 18 });
-    rawLines.push({ text: " ", size: 10, leading: 10 });
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 28px " + fontFamily;
+    ctx.fillText("1. 상대 속마음", 88, y);
+    y += 38;
+    ctx.fillStyle = "#222222";
+    ctx.font = "25px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, mindLine, 88, y, width - 176, 36) + 18;
 
-    wrapLines("상대 속마음: " + mindLine, 46).forEach(function (l) {
-      rawLines.push({ text: l, size: 10.5, leading: 16 });
-    });
-    rawLines.push({ text: " ", size: 10, leading: 8 });
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 28px " + fontFamily;
+    ctx.fillText("2. 연락 시기", 88, y);
+    y += 38;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 26px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 36) + 18;
 
-    wrapLines("연락 시기: " + timingLine, 46).forEach(function (l) {
-      rawLines.push({ text: l, size: 10.5, leading: 16 });
-    });
-    rawLines.push({ text: " ", size: 10, leading: 8 });
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 28px " + fontFamily;
+    ctx.fillText("3. 연락 vs 기다림", 88, y);
+    y += 38;
+    ctx.fillStyle = "#222222";
+    ctx.font = "25px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 36) + 22;
 
-    wrapLines("연락 vs 기다림: " + stanceLine, 46).forEach(function (l) {
-      rawLines.push({ text: l, size: 10.5, leading: 16 });
-    });
-    rawLines.push({ text: " ", size: 10, leading: 10 });
-
-    rawLines.push({ text: "보낼 추천 문구 (3개)", size: 11.5, leading: 18 });
-    msgs.slice(0, 3).forEach(function (m, idx) {
-      wrapLines((idx + 1) + ". " + m, 45).forEach(function (l) {
-        rawLines.push({ text: l, size: 10, leading: 15 });
-      });
-    });
-    rawLines.push({ text: " ", size: 10, leading: 10 });
-
-    rawLines.push({ text: "피해야 할 행동 (4개)", size: 11.5, leading: 18 });
-    avoids.slice(0, 4).forEach(function (a, idx) {
-      wrapLines((idx + 1) + ". " + a, 45).forEach(function (l) {
-        rawLines.push({ text: l, size: 10, leading: 15 });
-      });
-    });
-
-    let streamOps = "BT\n";
-    let curY = 790;
-    for (let i = 0; i < rawLines.length; i++) {
-      const item = rawLines[i];
-      if (curY < 55) break;
-      streamOps += "/F1 " + item.size + " Tf\n";
-      streamOps += "45 " + curY + " Td\n";
-      streamOps += toPdfHexString(item.text) + " Tj\n";
-      streamOps += "-45 " + (-curY) + " Td\n";
-      curY -= item.leading;
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 28px " + fontFamily;
+    ctx.fillText("4. 보낼 추천 문구 (3개)", 88, y);
+    y += 38;
+    ctx.fillStyle = "#222222";
+    ctx.font = "24px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 34) + 6;
     }
-    streamOps += "ET\n";
+    y += 16;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 28px " + fontFamily;
+    ctx.fillText("5. 피해야 할 행동 (4개)", 88, y);
+    y += 38;
+    ctx.fillStyle = "#222222";
+    ctx.font = "24px " + fontFamily;
+    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+      if (y > height - 110) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 34) + 6;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
 
     const encoder = new TextEncoder();
-    const streamBytes = encoder.encode(streamOps);
+    const contentBytes = encoder.encode(contentStreamStr);
 
-    const objects = [
-      "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-      "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
-      "4 0 obj\n<< /Type /Font /Subtype /Type0 /BaseFont /HYGoThic-Medium /Encoding /UniKS-UTF16-H /DescendantFonts [6 0 R] >>\nendobj\n",
-      "5 0 obj\n<< /Length " + streamBytes.length + " >>\nstream\n" + streamOps + "endstream\nendobj\n",
-      "6 0 obj\n<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HYGoThic-Medium /CIDSystemInfo << /Registry (Adobe) /Ordering (Korea1) /Supplement 2 >> /DW 1000 >>\nendobj\n"
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
     ];
 
-    let pdfStr = "%PDF-1.4\n";
     const offsets = [0];
-    for (let i = 0; i < objects.length; i++) {
-      offsets.push(encoder.encode(pdfStr).length);
-      pdfStr += objects[i];
-    }
+    let runningOffset = encoder.encode(headerStr).length;
 
-    const xrefOffset = encoder.encode(pdfStr).length;
-    pdfStr += "xref\n0 " + (objects.length + 1) + "\n";
-    pdfStr += "0000000000 65535 f \n";
-    for (let i = 1; i <= objects.length; i++) {
-      pdfStr += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
-    }
-    pdfStr += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
 
-    return encoder.encode(pdfStr);
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
   }
 
   function downloadOnePagePdf() {
@@ -1131,7 +1225,11 @@
     const fileName = safeName + "_재회운_한장요약.pdf";
 
     try {
-      const pdfBytes = buildOnePagePdfBytes(currentReportData);
+      const canvas = renderOnePageSummaryCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
       const blobUrl = URL.createObjectURL(blob);
 
@@ -1156,11 +1254,11 @@
 
       setTimeout(function () {
         URL.revokeObjectURL(blobUrl);
-      }, 15000);
+      }, 20000);
 
       if (statusEl) {
         statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong> 생성 및 다운로드를 실행했습니다. 인앱 브라우저나 사파리에서는 화면 상단/하단 공유·다운로드 메뉴에서 파일 앱에 저장해 주세요.";
+          "<strong>" + escapeHtml(fileName) + "</strong> 생성 및 다운로드를 실행했습니다. 다른 기기나 뷰어에서도 한글이 깨지지 않고 보이도록 한 장 이미지가 내장되었습니다.";
       }
     } catch (err) {
       if (statusEl) {
@@ -1475,3 +1573,6 @@
 </script>
 </body>
 </html>
+```[cite: 3]
+
+저장소에 반영하신 뒤 스마트폰 브라우저(사파리·크롬·인앱 브라우저)에서 테스트해 보시고, 이어서 **궁합**이나 **재물운** 페이지 작업으로 넘어가실 때 언제든 말씀해 주세요.
