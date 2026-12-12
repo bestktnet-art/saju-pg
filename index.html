@@ -1027,7 +1027,7 @@
     return curY;
   }
 
-  function renderOnePageSummaryCanvas(data) {
+  function renderSummaryCardToCanvas(data) {
     const width = 1240;
     const height = 1754;
     const canvas = document.createElement("canvas");
@@ -1047,9 +1047,14 @@
     ctx.lineWidth = 6;
     ctx.strokeRect(48, 48, width - 96, height - 96);
 
+    const cardTitleEl = document.getElementById("oneSheetTitle");
+    const titleText = (cardTitleEl && cardTitleEl.innerText)
+      ? cardTitleEl.innerText
+      : ((data.name || "의뢰인") + "님 재회운 한 장 요약");
+
     ctx.fillStyle = "#2b1e38";
     ctx.font = "bold 40px " + fontFamily;
-    ctx.fillText((data.name || "의뢰인") + "님 재회운 한 장 요약", 88, 122);
+    ctx.fillText(titleText, 88, 122);
 
     ctx.fillStyle = "#5b2c83";
     ctx.font = "bold 24px " + fontFamily;
@@ -1225,7 +1230,7 @@
     const fileName = safeName + "_재회운_한장요약.pdf";
 
     try {
-      const canvas = renderOnePageSummaryCanvas(currentReportData);
+      const canvas = renderSummaryCardToCanvas(currentReportData);
       const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
       const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
       const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
@@ -1258,7 +1263,8 @@
 
       if (statusEl) {
         statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong> 생성 및 다운로드를 실행했습니다. 다른 기기나 뷰어에서도 한글이 깨지지 않고 보이도록 한 장 이미지가 내장되었습니다.";
+          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
       }
     } catch (err) {
       if (statusEl) {
@@ -1575,4 +1581,4 @@
 </html>
 ```[cite: 3]
 
-저장소에 반영하신 뒤 스마트폰 브라우저(사파리·크롬·인앱 브라우저)에서 테스트해 보시고, 이어서 **궁합**이나 **재물운** 페이지 작업으로 넘어가실 때 언제든 말씀해 주세요.
+저장소에 반영하신 뒤 확인해 보시고, 일본판(`ja/index.html`) 쪽도 같은 방식으로 반영하실 필요가 생기면 언제든 말씀해 주세요!
