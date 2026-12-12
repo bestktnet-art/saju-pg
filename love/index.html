@@ -10,7 +10,8 @@
   .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
   .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
   .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
-  .header p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
   .section { padding: 24px; }
   .field { margin-bottom: 16px; }
   .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
@@ -24,6 +25,7 @@
 
   /* 결과 영역 */
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
   .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
 
   .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
@@ -35,39 +37,54 @@
   .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
   .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
 
-  /* 잠금(블러) 영역 */
+  /* 미리보기 요약 및 상세 풀이 영역 */
   .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
-  .locked-content { padding: 18px; background: #fff; filter: blur(5px); user-select: none; pointer-events: none; transition: filter 0.3s ease; }
-  .locked-content.unlocked { filter: none; user-select: auto; pointer-events: auto; }
-  .locked-content h4 { margin: 14px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
   .locked-content h4:first-child { margin-top: 0; }
   .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
   .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
   .timing-highlight { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; color: #3b1d54; background: #f4eef9; padding: 1px 4px; border-radius: 4px; }
 
-  .paywall-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.96) 45%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px; text-align: center;
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  /* 추천 문구 & 피해야 할 행동 목록 */
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  /* 한 장 요약 카드 */
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
   }
-  .paywall-overlay p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
-  .paywall-overlay span { font-size: 13px; color: #666; margin-bottom: 16px; }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.6; }
   .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
   .btn-pay:hover { background: #cc2944; }
 
-  /* 궁합 연결 박스 (인연의 움직임 판정 + 결제 완료 시에만 노출) */
-  .compat-box { display: none; margin-top: 18px; padding: 18px; border-radius: 12px; background: #faf8fc; border: 1px dashed #9d75c2; }
-  .compat-box h4 { margin: 4px 0 8px; font-size: 15px; color: #2b1e38; }
-  .compat-box p { margin: 0 0 12px; font-size: 13px; color: #555; line-height: 1.6; }
-  .btn-compat { width: 100%; padding: 12px; background: #4a2c5e; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 4px; }
-  .btn-compat:hover { background: #371f47; }
-  .compat-result { margin-top: 12px; padding: 12px; background: #fff; border-radius: 8px; border: 1px solid #e6dff0; font-size: 13.5px; color: #222; line-height: 1.65; }
-
-  /* 인쇄 / PDF 저장 영역 */
+  /* PDF 다운로드 영역 */
   .download-area { display: none; margin-top: 18px; }
-  .btn-print { width: 100%; padding: 13px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
-  .btn-print:hover { background: #3f2b52; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
 
   /* 동의 체크 및 하단 고지/사업자 정보 */
   .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
@@ -110,6 +127,7 @@
     .row-3 { grid-template-columns: 1fr 1fr; }
     .row-3 .calendar-field { grid-column: 1 / -1; }
     .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -118,11 +136,12 @@
 <div class="wrap">
   <div class="header">
     <h1>지금 내게 다가오는 연애운의 흐름</h1>
-    <p>마음이 머무는 순간이나 다가올 인연의 시기가 궁금하다면, 생년월일 입력으로 현재 연애 기운을 조용히 살펴보세요.</p>
+    <p>나에게 맞는 인연의 결이나 다가올 만남의 시기가 궁금하다면, 생년월일 입력으로 현재 연애 흐름을 조용히 살펴보세요.</p>
+    <div class="header-scope">상세 풀이 19,900원 · 5개 섹션 + 한 장 요약 PDF 포함</div>
   </div>
 
   <!-- 생년월일 및 태어난 시 입력 -->
-  <div class="section">
+  <div class="section" id="inputSection">
     <div class="row-2">
       <div class="field">
         <label for="userName">이름 (또는 닉네임)</label>
@@ -168,13 +187,14 @@
         </select>
       </div>
     </div>
-    <div class="helper-note">※ 1~2월 초순(입춘·설날 전) 출생자는 명리 연도 기준으로 전년도 띠가 적용되며, 1994년 입춘 이후 출생자부터 개띠로 반영됩니다. 만 17세 이하(남녀 모두)는 사주 풀이가 제한됩니다.</div>
+    <div class="helper-note">※ 입춘·설날 전 출생자는 명리 연도 기준으로 전년도 띠가 적용됩니다. 만 17세 이하(남녀 모두)는 사주 풀이가 제한됩니다.</div>
 
     <button type="button" class="btn-primary" id="previewBtn">연애운 미리보기</button>
   </div>
 
   <!-- 결과 및 맛보기 + 잠금 -->
   <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 연애운 상세 풀이가 열렸습니다.</div>
     <div id="matchBadgeArea"></div>
     <strong id="userSummaryTitle" style="font-size:17px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
@@ -186,57 +206,71 @@
     </div>
 
     <div id="normalReportWrap">
-      <!-- 무료 맛보기 영역 -->
+      <!-- 무료 맛보기 영역 (핵심 흐름 요약만 노출) -->
       <div class="preview-card">
-        <h3 id="coreFlowTitle">[무료 맛보기] 연애운 핵심 흐름</h3>
-        <p id="previewText"></p>
+        <h3 id="coreFlowTitle">[무료 맛보기] 연애운 핵심 흐름 요약</h3>
+        <p id="previewSummaryLine"></p>
       </div>
 
-      <!-- 하단 가림 + 결제 유도 -->
+      <!-- 한 줄 요약 + (결제 후) 5개 섹션 상세 풀이 -->
       <div class="locked-wrapper">
         <div class="locked-content" id="lockedContent">
-          <h4>1. 현재 나의 연애 기운과 끌림의 결</h4>
-          <div class="one-line-summary" id="summaryMind"></div>
-          <p id="detailMind"></p>
+          <h4>1. 지금 나의 연애 기운</h4>
+          <div class="one-line-summary" id="summaryEnergy"></div>
+          <div class="unlocked-details" id="detailEnergyWrap">
+            <p id="detailEnergy"></p>
+          </div>
 
-          <h4>2. 인연이 움직이거나 다가오는 시기</h4>
+          <h4>2. 인연이 다가오는 시기</h4>
           <div class="one-line-summary" id="summaryTiming"></div>
-          <p id="detailTiming"></p>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTiming"></p>
+          </div>
 
-          <h4>3. 지금 시기에 맞는 실전 방향</h4>
-          <div class="one-line-summary" id="summaryAction"></div>
-          <p id="detailAction"></p>
-        </div>
+          <h4>3. 다가올 인연의 모습과 만남의 자리</h4>
+          <div class="one-line-summary" id="summaryMatch"></div>
+          <div class="unlocked-details" id="detailMatchWrap">
+            <p id="detailMatch"></p>
+          </div>
 
-        <div class="paywall-overlay" id="paywallOverlay">
-          <p>결제를 하시면 상세한 풀이를 드립니다</p>
-          <span>한 줄 요약 + 연애 기운 · 인연이 움직이는 시기 · 실전 방향 전체 열람</span>
-          <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
+          <h4>4. 다가가도 되는 때 vs 기다릴 때</h4>
+          <div class="one-line-summary" id="summaryStance"></div>
+          <div class="unlocked-details" id="detailStanceWrap">
+            <p id="detailStance"></p>
+          </div>
+
+          <div class="unlocked-details" id="paidExtraSection">
+            <h4>5. 바로 쓸 수 있는 한마디와 피해야 할 행동</h4>
+            <div class="one-line-summary" id="summaryAction"></div>
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <!-- 한 장 요약 카드 -->
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">연애운 한 장 요약</div>
+              <div class="one-sheet-row" id="sheetEnergy"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetMatch"></div>
+              <div class="one-sheet-row" id="sheetStance"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 가까운 시일(approach)에 인연의 움직임이 열릴 때만 나타나는 궁합 연결 영역 -->
-      <div class="compat-box" id="compatibilityBox">
-        <div class="tag-match">인연의 움직임 감지 · 선택 연결</div>
-        <h4>마음에 걸리는 그 사람, 생년월일을 아시나요?</h4>
-        <p>비교적 가까운 흐름 속에 인연의 접점이 열리는 기운이 보입니다. 염두에 둔 상대가 있다면 생년월일을 입력해 궁합 흐름도 살펴보세요.</p>
-        <div class="row-2">
-          <div class="field" style="margin-bottom: 10px;">
-            <label for="partnerName">상대방 이름 (또는 닉네임)</label>
-            <input type="text" id="partnerName" placeholder="예: 박준호">
-          </div>
-          <div class="field" style="margin-bottom: 10px;">
-            <label for="partnerBirthDate">상대방 생년월일</label>
-            <input type="date" id="partnerBirthDate">
-          </div>
-        </div>
-        <button type="button" class="btn-compat" id="checkCompatBtn">상대방과의 궁합 흐름 미리보기</button>
-        <div class="compat-result" id="compatResultText" style="display: none;"></div>
+      <div class="paywall-box" id="paywallOverlay">
+        <p>19,900원 결제하시면 연애운 전체 상세 풀이와 한 장 요약 PDF를 드립니다</p>
+        <span>포함 범위: ① 지금 나의 연애 기운 ② 인연이 다가오는 시기 ③ 다가올 인연의 모습과 만남의 자리 ④ 다가가도 되는 때 vs 기다릴 때 ⑤ 바로 쓸 수 있는 한마디(3개) 및 피해야 할 행동(4개) + 한 장 요약 PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 
-      <!-- 결제 완료 후 인쇄 / PDF 저장 버튼 -->
+      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-print" id="printBtn">인쇄 / PDF 저장</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 입력 폼과 푸터를 제외한 연애운 한 장 요약 PDF가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 저장이 번거로운 경우 외부 브라우저 열기 또는 다운로드 목록을 확인해 주세요.
+        </div>
       </div>
     </div>
 
@@ -245,14 +279,14 @@
       <strong>이용 및 환불 안내</strong>
       · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
       · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
-      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 인쇄/PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 한 장 요약 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
       · 사주 풀이는 전통 명리·데이터 기반의 참고 및 마음 돌봄 콘텐츠이며, 전문적인 의료·법률·투자 판단을 대체하지 않습니다.<br>
       · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
     </div>
   </div>
 
   <!-- 하단 사업자 정보 (Footer) -->
-  <footer class="footer">
+  <footer class="footer" id="siteFooter">
     <div>
       <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
       사업자등록번호: 371-03-04592 | 통신판매업 신고번호: 신고 준비 중<br>
@@ -271,8 +305,9 @@
   <div class="modal">
     <h3>안전 결제</h3>
     <div class="order-summary">
-      <div><strong>상품명:</strong> 연애운 정밀 사주 풀이 (디지털 리포트)</div>
+      <div><strong>상품명:</strong> 연애운 정밀 사주 풀이 (디지털 리포트 + 한 장 요약 PDF)</div>
       <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+      <div><strong>구성:</strong> 연애 기운 · 다가올 시기 · 인연의 모습과 자리 · 움직임/기다림 기준 · 한마디 3개 &amp; 피할 행동 4개</div>
       <div id="modalBuyerInfo"></div>
     </div>
 
@@ -402,95 +437,84 @@
   const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
   const JIJI = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
   const DDI_NAME = ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"];
+  const WEEKDAY_KR = ["일", "월", "화", "수", "목", "금", "토"];
 
-  const PREVIEW_OPENERS = [
-    "{name}님({gender}), {ddi}·{dayGanJi} 일주({hourShort})로 보면 지금 연애 기운의 결이 각자 다른 속도로 움직이고 있습니다.",
-    "{name}님({gender})이 지닌 {dayGanJi} 일주와 {ddi}({hourShort})의 흐름은 현재 마음의 상태와 인연이 열리는 시기를 비추고 있습니다.",
-    "{name}님({gender})의 {ddi} · {dayGanJi} 일주({hourShort})를 보면 지금 당장 움직일 때인지, 호흡을 길게 가져갈 때인지가 분명히 갈립니다.",
-    "{name}님({gender})의 {ddi} 기운과 {dayGanJi} 일주({hourShort})는 나에게 맞는 인연의 결을 가려내며 시기를 가늠하는 자리에 있습니다."
+  const PREVIEW_FLOW_HINTS = [
+    "지금 연애 기운은 내면의 호흡을 다듬으며 끌림의 기준이 또렷해지는 자리에 있습니다. 구체적인 다가올 시기와 인연의 모습, 다가갈 타이밍은 상세 풀이에서 확인하실 수 있습니다.",
+    "현재 마음의 결이 차분히 정리되면서, 나에게 맞는 대화 온도와 관계의 리듬이 잡혀 가는 흐름입니다. 실제 인연이 다가오는 날짜·시간대와 만남의 자리는 상세 풀이에서 열립니다.",
+    "지금은 막연한 기대보다 스스로의 일상을 단단히 세울 때 끌림의 결이 선명해지는 시기입니다. 다가올 시점과 움직여야 할 신호는 상세 풀이에서 확인하실 수 있습니다.",
+    "감정의 파도가 한풀 가라앉으며 진짜 내게 편한 사람의 기준이 드러나는 흐름입니다. 인연이 다가오는 시기, 만남의 자리, 한마디 예시는 상세 풀이에서 보실 수 있습니다."
   ];
 
-  const PREVIEW_DETAILS = [
-    "누군가는 가까운 시일 안에 접점이 열리지만, 또 누군가는 지금은 때가 아니라 몇 달 뒤 흐름이 무르익을 때 인연의 윤곽이 뚜렷해집니다.",
-    "스스로의 기준과 감정을 차분히 다듬을수록 내게 맞는 관계의 방향이 선명해지며 불필요한 소모도 줄어듭니다.",
-    "억지로 시기를 앞당기려 하기보다 {name}님({gender})의 현재 흐름에 맞는 타이밍과 태도를 잡는 것이 중요합니다.",
-    "같은 나이대라도 생일과 일주, 타고난 흐름에 따라 연애의 속도가 다르므로 각자의 리듬에 맞춰 보는 것이 좋습니다."
-  ];
-
-  const VIBE_SLOTS = [
-    "하루 일과를 마치고 마음이 한결 편안해지는 저녁 무렵",
-    "조용히 생각을 정리하며 대화가 깊어지기 쉬운 밤",
-    "바쁜 일정이 지나가고 숨을 고르는 여유로운 시간",
-    "주말을 앞두거나 기분이 가벼워지는 순간",
-    "익숙한 공간이나 산책길에서 문득 마음이 열리는 때",
-    "억지로 힘을 빼고 자연스러운 분위기가 만들어지는 시간"
-  ];
-
-  const TRIGGER_STYLES = [
-    "가벼운 안부와 근황을 묻는 짧은 대화",
-    "공통의 관심사나 취향으로 이어지는 자연스러운 말 걸기",
-    "오래 고민하다가 건네는 진심 어린 한마디",
-    "일상 속에서 자연스럽게 이어지는 연락이나 만남",
-    "부담 없이 웃으며 대화를 이어갈 수 있는 질문",
-    "서로의 속도를 맞추며 가까워지는 계기"
-  ];
-
-  const LOVE_VIBE_PROFILES = [
+  const ENERGY_PROFILES = [
     {
-      summary: "스스로에게 편안한 분위기를 유지할 때 {name}님({gender})의 진정성이 가장 선명하게 드러나는 시기입니다.",
-      body: "{name}님({gender})은 상대의 기분을 세심하게 헤아리는 다정함을 지니고 있습니다. 꾸밈이나 과장보다 편안한 말투와 진솔한 태도를 유지할 때 나에게 맞는 인연과 결이 맞기 쉽습니다."
+      summary: "스스로에게 편안한 분위기를 지킬 때 진정성과 매력이 가장 자연스럽게 드러나는 연애 기운입니다.",
+      body: "현재 연애 흐름은 무리해서 꾸미거나 시선을 끌려 애쓰기보다, 평소처럼 담백하고 다정한 결을 유지할 때 힘이 살아납니다. 상대의 말과 행동에서 느껴지는 세심함이나 생활 감각에 마음이 끌리기 쉬우며, 억지로 감정을 앞세우지 않을수록 본래의 따뜻한 분위기가 잘 전달됩니다. 마음이 흔들릴 때는 한 박자 쉬며 '지금 나에게 편한 관계인가'를 먼저 물어보는 것이 좋습니다."
     },
     {
-      summary: "감정의 깊이를 재촉하기보다, 서로의 템포와 생활 감각을 차분히 살필 때 관계의 안정감이 커집니다.",
-      body: "지금은 첫인상이나 순간적인 기분에 휘둘리기보다 대화와 행동에서 드러나는 일관성과 배려를 살펴보는 것이 좋습니다. {name}님({gender})이 차분한 기준을 지킬수록 신뢰할 수 있는 인연이 남습니다."
+      summary: "감정의 깊이를 서두르기보다 서로의 템포와 생활 감각이 맞는지 차분히 살필 때 안정감이 커지는 상태입니다.",
+      body: "지금 연애 기운은 첫인상의 화려함보다 대화의 호흡과 약속·태도의 일관성에 끌리는 방향을 띱니다. 급하게 마음을 키우기보다 천천히 서로를 알아가는 과정 속에서 호감이 쌓이기 쉽습니다. 기대치가 높아질수록 상대의 작은 행동에도 마음이 출렁일 수 있으므로, 기대를 낮추고 현재의 대화 온도를 객관적으로 바라보는 균형이 필요합니다."
     },
     {
-      summary: "생각이 많아질수록 마음이 흔들릴 수 있으니, 무리한 기대를 내려놓고 현재의 리듬을 지키는 자세가 유리합니다.",
-      body: "마음속으로 앞서 결과를 재촉하기보다 지금 {name}님({gender})에게 편하고 자연스러운 일상과 대화를 이어가 보세요. 과하지 않은 태도가 오히려 좋은 인상을 남깁니다."
+      summary: "생각이 많아질수록 마음이 흔들릴 수 있으니, 무리한 기대를 내려놓고 현재의 일상을 지키는 쪽이 유리한 기운입니다.",
+      body: "지금은 연애 흐름을 머릿속으로 먼저 계산하거나 결과를 재촉하기보다, 스스로의 일상 리듬을 지킬 때 매력이 안정됩니다. 취미·일·휴식의 균형이 잡혀 있을수록 상대 앞에서도 여유 있는 태도가 나오고, 과도한 긴장이나 조급함이 줄어듭니다. 마음이 분주할 때는 연락이나 만남의 의미를 과대해석하지 않는 것이 좋습니다."
     },
     {
-      summary: "내면의 기준이 뚜렷해지면서, 이전보다 한층 성숙하고 단단한 연애 관점이 자리 잡는 흐름입니다.",
-      body: "상대의 말과 행동에서 진심과 책임감을 느끼는 순간 마음이 깊어집니다. {name}님({gender})이 스스로를 존중하는 기준을 분명히 할 때 건강한 관계가 만들어집니다."
+      summary: "내면의 기준이 한층 단단해지면서, 이전보다 한층 성숙하고 현실적인 연애 감각이 자리 잡는 흐름입니다.",
+      body: "최근 경험들을 거치며 '내가 중요하게 여기는 태도'와 '선 넘지 않았으면 하는 지점'이 분명해지는 시기입니다. 감정적인 끌림만으로도 쉽게 흔들리지 않고, 함께 있을 때 마음이 놓이고 존중받는 느낌을 소중하게 여기게 됩니다. 스스로의 기준을 명확히 세울수록 헛된 관계 소모를 줄일 수 있습니다."
     }
   ];
 
-  const APPROACH_ACTIONS = [
+  const MATCH_PROFILES = [
     {
-      stance: "가벼운 대화로 먼저 물꼬 트기",
-      summary: "「가벼운 대화로 먼저 물꼬 트기」 {timingWindow} 무렵에는 {name}님({gender})이 부담 없는 말 걸기로 자연스럽게 접점을 열어 보세요.",
-      body: "[가벼운 대화로 먼저 물꼬 트기] 비교적 가까운 시일에 흐름이 열리므로 무겁지 않게 말을 건네는 것이 유리합니다. 1) 거창한 고백이나 기대를 앞세우기보다 '요즘 어떻게 지내세요?' 같은 가벼운 안부부터 시작하세요. 2) {timingWindow} 중 {vibeSlot}에 맞춰 부담 없는 대화를 이어가 보세요. 3) 상대의 반응 속도를 살피며 무리하지 않고 거리를 좁혀 가세요."
+      summary: "말투가 차분하고 약속·생활 리듬이 안정적인 사람과 자연스러운 대화 속에서 인연이 이어지기 쉽습니다.",
+      body: "다가올 인연은 요란하게 감정을 몰아붙이기보다, 일상적인 대화를 편안하게 이어가며 서로의 생각을 존중하는 성향일 가능성이 큽니다. 만남의 자리는 지인 모임이나 소규모 스터디·취미 클래스, 또는 퇴근 후 가볍게 차나 식사를 나누는 자리처럼 대화가 오가기 쉬운 공간에서 접점이 생기기 좋습니다. 처음부터 특별한 이벤트를 만들기보다 자연스럽게 안부를 주고받을 수 있는 자리에 마음을 열어 두세요."
     },
     {
-      stance: "열린 마음으로 호응하며 호흡 맞추기",
-      summary: "「열린 마음으로 호응하며 호흡 맞추기」 {timingWindow} 전후로 다가오는 신호나 접점에 {name}님({gender})이 편안하게 응대해 보세요.",
-      body: "[열린 마음으로 호응하며 호흡 맞추기] 인연의 접점이나 대화 계기가 생기기 쉬운 때입니다. 1) 지나친 경계나 의심보다 편안하고 담백한 반응으로 대화를 받아 주세요. 2) {timingWindow} 전후로 {triggerStyle}가 이어지면 자연스럽게 이야기를 넓혀 보세요. 3) 서로를 알아가는 시간을 서두르지 말고 차분히 이어가세요."
+      summary: "유머 감각이 과하지 않으면서도 배려심이 은근한 사람과, 익숙한 일상 동선이나 소개 자리에서 만날 여지가 큽니다.",
+      body: "다가올 인연은 겉치레보다 실질적인 배려와 성실함이 돋보이는 타입으로, 함께 있으면 긴장이 풀리고 부담이 덜한 느낌을 주기 쉽습니다. 자주 찾는 카페나 동네 산책길, 동료·지인을 통한 가벼운 자리처럼 긴장도가 낮은 환경에서 인연의 실마리가 잡히기 좋습니다. 무리한 설정보다 편하게 웃을 수 있는 자리에서 자연스럽게 대화를 이어가 보세요."
+    },
+    {
+      summary: "자기 일에 성실하고 감정 기복이 크지 않은 사람과, 배움·관심사가 겹치는 모임이나 일상 속에서 가까워지기 쉽습니다.",
+      body: "다가올 인연은 말을 앞세우기보다 행동으로 마음을 보여주는 편이며, 상대의 이야기를 끝까지 들으려는 태도를 지닌 사람일 가능성이 높습니다. 관심 분야가 비슷한 모임이나 강연·동호회, 지인과의 가벼운 저녁 자리처럼 공통의 화제가 생기기 쉬운 곳에서 접점이 열리기 좋습니다. 상대의 페이스를 존중하며 천천히 친해지는 흐름을 만들어 보세요."
+    },
+    {
+      summary: "솔직하고 담백하게 마음을 표현하는 사람과, 지인 소개나 일상 속 우연한 재회·대화 계기에서 인연이 닿기 쉽습니다.",
+      body: "다가올 인연은 돌려 말하기보다 마음을 비교적 곧고 편안하게 전하는 성향으로, 함께 있을 때 답답함이 적고 소통이 수월한 느낌을 줄 수 있습니다. 지인의 추천이나 가벼운 모임, 일상적인 대화 자리에서 첫인상보다 실제 대화의 결이 맞을 때 호감이 깊어지기 쉽습니다. 열린 자세로 대화를 이어가며 서로의 성향을 차분히 확인해 보세요."
     }
   ];
 
-  const NEAR_WAIT_ACTIONS = [
-    {
-      stance: "내 기준과 경계 먼저 세우기",
-      summary: "「내 기준과 경계 먼저 세우기」 {timingWindow}까지는 {name}님({gender})이 상대에게 맞추기보다 내가 원하는 관계의 기준부터 정리해 보세요.",
-      body: "[내 기준과 경계 먼저 세우기] 지금은 마음이 앞서기보다 내가 어떤 태도와 거리를 원하는지 분명히 할 때입니다. 1) 상대의 말 한마디에 흔들리기보다 일관된 행동과 태도를 차분히 보세요. 2) {timingWindow}까지는 {vibeSlot}에 내 생각과 감정을 정리하는 시간을 가지세요. 3) 기준이 선명해진 뒤 움직이면 후회할 선택을 줄일 수 있습니다."
-    },
-    {
-      stance: "일상 리듬과 컨디션 우선 챙기기",
-      summary: "「일상 리듬과 컨디션 우선 챙기기」 {timingWindow} 전후까지는 연애에 에너지를 쏟기보다 {name}님({gender})의 생활과 마음을 먼저 돌보세요.",
-      body: "[일상 리듬과 컨디션 우선 챙기기] 억지로 인연을 만들려 하거나 답을 재촉하기보다 내 일상의 균형을 잡는 것이 우선입니다. 1) 연애 고민에 하루의 대부분을 쓰지 말고 일·취미·휴식의 균형을 맞추세요. 2) {timingWindow} 동안 나만의 시간을 확보하며 마음을 가볍게 유지하세요. 3) 여유가 회복된 시점에 자연스럽게 이어지는 인연을 맞이하는 것이 좋습니다."
-    }
+  const RECOMMENDED_MESSAGES_POOL = [
+    [
+      "요즘 날씨가 확 달라졌는데 잘 지내고 계세요? 문득 생각나서 가볍게 안부 여쭤봐요.",
+      "오늘 지나가다 생각난 이야기가 있는데, 부담 없으실 때 편하게 답장 주세요.",
+      "이번 주 일정은 어떠세요? 괜찮으시면 잠깐 차 한잔하면서 근황 나누고 싶어요."
+    ],
+    [
+      "갑자기 연락드려 죄송해요! 별일 없이 지내시는지 궁금해서 짧게 인사 남겨요.",
+      "요즘 하루 어떻게 보내고 계신지 궁금했어요. 편하실 때 가볍게 한마디 해주세요.",
+      "전에 말씀하셨던 이야기 생각나서 연락드렸어요. 요즘도 그쪽 관심사 계속 즐기고 계신가요?"
+    ],
+    [
+      "바쁘실 텐데 잠깐 안부만 전해요. 요즘 컨디션은 괜찮으신가요?",
+      "오늘 저녁 시간 어떠세요? 무리 없으시면 가볍게 이야기 나누는 자리 만들면 좋겠어요.",
+      "문득 생각나서 짧게 남겨봐요. 요즘 가장 즐겁게 보내고 계신 일이 있나요?"
+    ]
   ];
 
-  const HALF_YEAR_ACTIONS = [
-    {
-      stance: "지금은 때가 아니니 반년(약 6개월) 이후를 내다보기",
-      summary: "「지금은 때가 아니니 반년(약 6개월) 이후를 내다보기」 당장은 인연의 결이 무르익지 않았으므로 {timingWindow} 이후를 바라보며 실력과 일상을 다지세요.",
-      body: "[지금은 때가 아니니 반년(약 6개월) 이후를 내다보기] 지금은 연애에서 큰 진전을 서두를 때가 아니며, {timingWindow} 이후에야 인연의 흐름과 환경이 한결 무르익는 시기입니다. 1) 당장 결과가 나오지 않는다고 조급해하거나 스스로를 탓하지 마세요. 2) 앞으로 몇 달은 {name}님({gender})의 일과 생활 기반, 매력을 단단히 쌓는 준비 기간으로 쓰세요. 3) {timingWindow} 전후로 마음이 가볍고 주변 환경이 달라질 때 새로운 인연의 흐름을 차분히 맞이해 보세요."
-    },
-    {
-      stance: "무리한 접근은 미루고 약 6개월 뒤 흐름 기다리기",
-      summary: "「무리한 접근은 미루고 약 6개월 뒤 흐름 기다리기」 지금은 서둘러 관계를 확정 짓기보다 {timingWindow} 이후 자연스럽게 열리는 변화를 기다리는 편이 좋습니다.",
-      body: "[무리한 접근은 미루고 약 6개월 뒤 흐름 기다리기] 현재 시점에서는 억지로 인연을 붙잡으려 할수록 마음이 지치기 쉽고, {timingWindow} 이후가 되어야 상황과 마음의 결이 맞물리기 시작합니다. 1) 당장은 만남이나 관계 진전에 집착하지 말고 한 걸음 물러나 보세요. 2) {timingWindow}까지는 {vibeSlot}에 나만의 일상을 충실히 채우며 관망하세요. 3) {timingWindow} 이후 자연스럽게 대화가 이어지거나 새로운 인연의 기운이 다가올 때 움직여도 충분합니다."
-    }
+  const AVOID_ACTIONS_POOL = [
+    [
+      "첫 대화나 초기 만남에서 연애 여부·속마음을 성급하게 캐묻거나 결론을 재촉하는 행동",
+      "답장이 늦어진다고 짧은 시간에 연달아 메시지를 보내며 상대의 부담을 키우는 것",
+      "상대의 작은 말이나 표정을 혼자 확대 해석하며 불안을 스스로 키우는 습관",
+      "상대에게 맞추려다 본인의 일정·감정·생활 기준을 무리하게 희생하는 태도"
+    ],
+    [
+      "상대의 관심을 끌기 위해 일부러 차갑게 굴거나 애매한 신호로 시험하려는 행동",
+      "과거 연애의 상처나 서운함을 첫 만남 자리부터 꺼내 무거운 분위기를 만드는 것",
+      "술자리나 밤늦은 시간 감정이 들뜬 상태에서 충동적으로 연락하거나 약속을 잡는 것",
+      "인연이 더디게 느껴진다고 조급해하며 성급하게 관계를 단정 짓는 태도"
+    ]
   ];
 
   const PAYMENT_AMOUNT = 19900;
@@ -521,18 +545,13 @@
   function syncCoreFlowHeading(unlocked) {
     const heading = document.getElementById("coreFlowTitle");
     if (!heading) return;
-    heading.innerText = unlocked ? "연애운 핵심 흐름" : "[무료 맛보기] 연애운 핵심 흐름";
+    heading.innerText = unlocked ? "연애운 핵심 흐름 요약" : "[무료 맛보기] 연애운 핵심 흐름 요약";
   }
 
-  function syncCompatibilityBoxVisibility() {
-    const box = document.getElementById("compatibilityBox");
-    if (!box) return;
-    // 인연의 움직임(approach)이 열린 흐름 + 결제 완료일 때만 노출 (기다림/6개월 뒤 흐름에서는 숨김)
-    if (isReportUnlocked && currentReportData && currentReportData.flowType === "approach") {
-      box.style.display = "block";
-    } else {
-      box.style.display = "none";
-    }
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
   }
 
   function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
@@ -541,6 +560,23 @@
     const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
     const cleanDate = String(dateStr || "").trim();
     return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate;
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailEnergy").innerText = "";
+    document.getElementById("detailTiming").innerHTML = "";
+    document.getElementById("detailMatch").innerText = "";
+    document.getElementById("detailStance").innerText = "";
+    document.getElementById("summaryAction").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetEnergy").innerHTML = "";
+    document.getElementById("sheetTiming").innerHTML = "";
+    document.getElementById("sheetMatch").innerHTML = "";
+    document.getElementById("sheetStance").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
   }
 
   function resetToInitialScreen() {
@@ -560,13 +596,13 @@
     document.getElementById("birthDate").value = "";
     document.getElementById("birthHour").value = "unknown";
 
+    clearDetailedDOM();
+    syncPaidBanner();
     document.getElementById("restrictedBox").style.display = "none";
     document.getElementById("normalReportWrap").style.display = "block";
     document.getElementById("lockedContent").classList.remove("unlocked");
-    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
-    document.getElementById("compatibilityBox").style.display = "none";
-    document.getElementById("compatResultText").style.display = "none";
     document.getElementById("resultSection").style.display = "none";
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
@@ -592,9 +628,12 @@
     };
   }
 
-  function formatMonthDay(year, monthIndex0, dayOfMonth) {
-    const dt = new Date(year, monthIndex0, dayOfMonth);
-    return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
+  function formatFullDateWithWeekday(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth() + 1;
+    const d = dateObj.getDate();
+    const w = WEEKDAY_KR[dateObj.getDay()];
+    return y + "년 " + m + "월 " + d + "일(" + w + ")";
   }
 
   function getNameSeed(name) {
@@ -605,101 +644,92 @@
     return total;
   }
 
-  function getPeriodWindowByFlow(now, flowType, variantIdx) {
+  function buildTimingPlanByFlow(now, flowType, seed) {
     const y = now.getFullYear();
     const m0 = now.getMonth();
     const d = now.getDate();
 
-    const m1 = (((m0 + 1) % 12) + 1) + "월";
-    const m2 = (((m0 + 2) % 12) + 1) + "월";
-    const m5 = (((m0 + 5) % 12) + 1) + "월";
-    const m6 = (((m0 + 6) % 12) + 1) + "월";
-    const m7 = (((m0 + 7) % 12) + 1) + "월";
-
-    const p4Start = formatMonthDay(y, m0, d + 28);
-    const p4End = formatMonthDay(y, m0, d + 35);
-    const p6Start = formatMonthDay(y, m0, d + 36);
-    const p6End = formatMonthDay(y, m0, d + 45);
-    const p8Start = formatMonthDay(y, m0, d + 49);
-    const p8End = formatMonthDay(y, m0, d + 63);
-
-    const h5Start = formatMonthDay(y, m0, d + 150);
-    const h6Start = formatMonthDay(y, m0, d + 180);
-    const h7End = formatMonthDay(y, m0, d + 210);
-
     if (flowType === "approach") {
-      const nearList = [
-        m1 + " 중순~하순(" + p4Start + "~" + p4End + ", 앞으로 약 4~5주 안팎)",
-        m1 + " 하순~" + m2 + " 초순(" + p6Start + "~" + p6End + ", 앞으로 약 5~6주 안팎)",
-        m2 + " 상순~중순(" + p8Start + "~" + p8End + ", 앞으로 약 7~9주 안팎)"
-      ];
-      return nearList[variantIdx % nearList.length];
+      const targetDt = new Date(y, m0, d + 12 + (seed % 8));
+      const endDt = new Date(y, m0, d + 20 + (seed % 7));
+      const slots = ["오후 14:00~16:00", "저녁 19:30~21:30", "오후 15:00~17:30"];
+      const slot = slots[seed % slots.length];
+      const exactStr = formatFullDateWithWeekday(targetDt) + " " + slot;
+      const rangeStr = formatFullDateWithWeekday(targetDt) + " ~ " + formatFullDateWithWeekday(endDt);
+      return {
+        exactDateTime: exactStr,
+        rangeText: rangeStr,
+        summaryLine: "한 줄 요약: " + exactStr + " 전후로 인연이 다가오는 흐름이 열리기 쉽습니다.",
+        detailText:
+          "다가올 인연의 흐름이 뚜렷해지는 시점은 " + exactStr + "입니다(" + rangeStr +
+          " 구간 내). 해당 일시의 " + slot + "에 가벼운 대화나 약속이 이어지면 서로의 호흡이 자연스럽게 맞기 쉽습니다. " +
+          "기한이 지나기 전에 편안한 인사부터 건네 보세요."
+      };
     }
 
     if (flowType === "half_year") {
-      const halfYearList = [
-        m6 + " 전후(" + h6Start + " 무렵, 지금으로부터 약 6개월 이후)",
-        m5 + " 하순~" + m6 + " 중순(" + h5Start + "~" + h6Start + ", 약 5~6개월 이후)",
-        m6 + " 중순~" + m7 + " 초순(" + h6Start + "~" + h7End + ", 약 6~7개월 이후)"
-      ];
-      return halfYearList[variantIdx % halfYearList.length];
+      const targetDt = new Date(y, m0, d + 175 + (seed % 14));
+      const endDt = new Date(y, m0, d + 190 + (seed % 14));
+      const slots = ["오후 14:30~16:30", "저녁 19:00~21:00"];
+      const slot = slots[seed % slots.length];
+      const exactStr = formatFullDateWithWeekday(targetDt) + " " + slot;
+      const rangeStr = formatFullDateWithWeekday(targetDt) + " ~ " + formatFullDateWithWeekday(endDt);
+      return {
+        exactDateTime: exactStr,
+        rangeText: rangeStr,
+        summaryLine: "한 줄 요약: 약 6개월 뒤인 " + exactStr + " 무렵부터 인연의 흐름이 본격적으로 열립니다.",
+        detailText:
+          "지금 당장 큰 변화를 재촉하기보다, 약 6개월 뒤인 " + exactStr + " 전후(" + rangeStr +
+          " 구간)부터 인연과 만남의 흐름이 한결 선명해집니다. 그전까지는 내면의 기준과 일상을 다지는 준비 기간으로 두고, " +
+          exactStr + " 이후 자연스럽게 열리는 접점에 마음을 열어 보세요."
+      };
     }
 
-    const waitList = [
-      m1 + " 중순~하순(" + p4Start + "~" + p4End + ", 앞으로 약 4~5주 안팎)",
-      m1 + " 하순~" + m2 + " 초순(" + p6Start + "~" + p6End + ", 앞으로 약 5~6주 안팎)"
-    ];
-    return waitList[variantIdx % waitList.length];
+    const targetDt = new Date(y, m0, d + 28 + (seed % 10));
+    const endDt = new Date(y, m0, d + 38 + (seed % 10));
+    const slots = ["저녁 19:30~21:30", "오후 14:00~16:00"];
+    const slot = slots[seed % slots.length];
+    const exactStr = formatFullDateWithWeekday(targetDt) + " " + slot;
+    const rangeStr = formatFullDateWithWeekday(targetDt) + " ~ " + formatFullDateWithWeekday(endDt);
+    return {
+      exactDateTime: exactStr,
+      rangeText: rangeStr,
+      summaryLine: "한 줄 요약: " + rangeStr + "까지는 흐름을 다듬고, " + exactStr + " 이후부터 움직임을 넓혀 보세요.",
+      detailText:
+        "지금부터 " + rangeStr + "까지는 내 기준과 마음의 여유를 정돈하는 시기가 유리하며, " +
+        exactStr + " 이후부터 인연의 접점을 넓혀 가는 흐름이 자연스럽게 이어집니다. " +
+        exactStr + " 전후로 주변 대화나 만남의 분위기를 살피며 한 걸음씩 다가가 보세요."
+    };
   }
 
-  function applyTextTemplate(tpl, vars) {
-    return String(tpl || "")
-      .replace(/\{name\}/g, vars.name || "")
-      .replace(/\{gender\}/g, vars.gender || "")
-      .replace(/\{ddi\}/g, vars.ddi || "")
-      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
-      .replace(/\{hourShort\}/g, vars.hourShort || "")
-      .replace(/\{mJi\}/g, vars.mJi || "")
-      .replace(/\{dJi\}/g, vars.dJi || "")
-      .replace(/\{timingWindow\}/g, vars.timingWindow || "")
-      .replace(/\{vibeSlot\}/g, vars.vibeSlot || "")
-      .replace(/\{triggerStyle\}/g, vars.triggerStyle || "");
-  }
-
-  function buildHighlightedTimingHtml(data) {
-    const safeName = escapeHtml(data.name || "의뢰인");
-    const safeGender = escapeHtml(data.gender || "여성");
-    const safeDdi = escapeHtml(data.ddi || "");
-    const safeDayGanJi = escapeHtml(data.dayGanJi || "");
-    const safeHourText = escapeHtml(data.hourText || "");
-    const safeTiming = '<span class="timing-highlight">' + escapeHtml(data.timingWindow || "") + '</span>';
-    const safeVibe = escapeHtml(data.vibeSlot || "");
-    const safeTrigger = escapeHtml(data.triggerStyle || "");
-
-    if (data.flowType === "approach") {
-      return (
-        safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
-        ")를 보면, 인연이 움직이거나 다가올 시기는 <span class=\"timing-highlight\">" +
-        escapeHtml(data.timingWindow || "") + "</span>입니다. 특히 " + safeVibe + "에 " +
-        safeTrigger + "가 이어지며 관계의 기운이 살아날 수 있습니다. " + safeTiming + " 전후로 주변의 흐름을 차분히 살펴보세요."
-      );
+  function buildStancePlanByFlow(flowType, timingPlan) {
+    if (flowType === "approach") {
+      return {
+        summaryLine: "한 줄 요약: " + timingPlan.exactDateTime + " 전후로 가벼운 안부·대화로 먼저 물꼬를 터 보세요.",
+        detailText:
+          "먼저 다가가도 되는 신호: 상대가 대화에 호응하거나 공통의 화제가 이어지고, 본인의 마음에도 조급함보다 여유가 느껴질 때입니다. " +
+          "기다리는 편이 나은 신호: 상대의 답장이 뜸하거나 일정이 여의치 않고, 나 역시 감정적으로 들떠 있을 때입니다. " +
+          timingPlan.exactDateTime + "에는 무거운 고백 대신 짧은 인사부터 건네며 반응 속도를 지켜보세요."
+      };
     }
 
-    if (data.flowType === "half_year") {
-      return (
-        safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
-        ")를 보면, 지금은 서둘러 인연을 재촉할 때가 아니며 <span class=\"timing-highlight\">" +
-        escapeHtml(data.timingWindow || "") + "</span>에 접어들면서 변화의 결이 본격적으로 열립니다. " + safeVibe + "에 " +
-        "내면과 일상을 다지며 " + safeTiming + " 이후 찾아오는 흐름을 여유롭게 지켜보세요."
-      );
+    if (flowType === "half_year") {
+      return {
+        summaryLine: "한 줄 요약: 지금은 서두르기보다 일상을 다지며 " + timingPlan.exactDateTime + " 이후 흐름을 기다리세요.",
+        detailText:
+          "먼저 다가가도 되는 신호: " + timingPlan.exactDateTime + " 이후 자연스러운 대화 계기가 생기고, 둘 다 부담 없이 시간을 나눌 여력이 생길 때입니다. " +
+          "기다리는 편이 나은 신호: 지금처럼 인연의 타이밍이 아직 무르익지 않았거나, 상대를 설득하듯 애써야 할 것 같을 때입니다. " +
+          timingPlan.exactDateTime + " 전까지는 스스로의 생활 리듬과 매력을 가꾸며 때를 기다리세요."
+      };
     }
 
-    return (
-      safeName + "님(" + safeGender + ")의 " + safeDdi + " · " + safeDayGanJi + " 일주(" + safeHourText +
-      ")를 보면, 지금은 서두르기보다 <span class=\"timing-highlight\">" +
-      escapeHtml(data.timingWindow || "") + "</span>까지 기다리며 내면의 흐름과 기준을 다듬는 것이 좋습니다. " + safeVibe + "에 " +
-      "마음을 정리하며 " + safeTiming + " 이후 자연스럽게 열리는 변화를 기다려 보세요."
-    );
+    return {
+      summaryLine: "한 줄 요약: " + timingPlan.rangeText + "까지는 흐름을 살피며 기다리고, " + timingPlan.exactDateTime + " 이후 자연스럽게 다가가세요.",
+      detailText:
+        "먼저 다가가도 되는 신호: " + timingPlan.exactDateTime + " 이후 대화가 편안하게 오가고, 무리하지 않아도 만남의 접점이 만들어질 때입니다. " +
+        "기다리는 편이 나은 신호: " + timingPlan.rangeText + " 동안 마음이 흔들리거나 상대의 태도가 아직 정해지지 않았을 때입니다. " +
+        "기다림과 움직임의 경계를 분명히 하며 차분히 흐름을 이어가세요."
+    };
   }
 
   function runPreview() {
@@ -722,13 +752,14 @@
       currentReportData = null;
       isReportUnlocked = false;
       paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
       document.getElementById("matchBadgeArea").innerHTML =
         '<div class="tag-match">이용 제한 안내</div>';
       document.getElementById("userSummaryTitle").innerText = nameForRestricted + "님 (" + gender + ")";
       document.getElementById("sajuMetaText").innerText = "생년월일: " + calendarLabel + " " + dateStr + " · 만 17세 이하 사주 풀이 불가";
       document.getElementById("restrictedBox").style.display = "block";
       document.getElementById("normalReportWrap").style.display = "none";
-      document.getElementById("compatibilityBox").style.display = "none";
       document.getElementById("resultSection").style.display = "block";
       document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -740,10 +771,8 @@
     if (isReportUnlocked && paidCustomerSignature) {
       const currentSig = normalizeIdentitySignature(rawNameInput || "의뢰인", genderCode, calendarType, dateStr);
       if (currentSig === paidCustomerSignature && currentReportData) {
-        renderReportToDOM(currentReportData);
-        document.getElementById("resultSection").style.display = "block";
-        unlockReportUI();
-        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        renderReportToDOM(currentReportData, true);
+        unlockReportUI(true);
         return;
       }
       resetToInitialScreen();
@@ -784,95 +813,43 @@
     const dJi = dayCycle % 12;
 
     const now = new Date();
-    const curMonthNum = now.getMonth() + 1;
-    const curDayNum = now.getDate();
-
     const ddi = DDI_NAME[yJi];
     const dayGanJi = CHEONGAN[dGan] + JIJI[dJi];
     const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
     const hourJiName = JIJI[((hourNum % 12) + 12) % 12];
-    const hourShort = isHourUnknown ? "시각 미상" : (hourJiName + " 시주");
-    const hourText = isHourUnknown ? "태어난 시: 모름(삼주 기준 풀이)" : "태어난 시: " + hourJiName + " 기준";
+    const hourText = isHourUnknown ? "태어난 시: 모름(삼주 기준)" : "태어난 시: " + hourJiName + " 기준";
     const birthDisplay = calendarLabel + " " + dateStr;
     const sajuText = "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + CHEONGAN[mGan] + JIJI[mJi] + " · 일 " + dayGanJi + " · " + calendarLabel + " · 성별 " + gender + " (" + hourText + ")";
 
     const genderOffset = (genderCode === "M") ? 1 : 0;
     const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
     const nameSeed = getNameSeed(name);
-    const timeSeed = curMonthNum + curDayNum;
-
-    // 개인별(생일·일주·시각·이름) 차이 반영: 'approach'(움직임) / 'near_wait'(가까운 정비·기다림) / 'half_year'(약 6개월 뒤 변화)
     const personalSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13 + nameSeed;
+
     const flowMode = personalSeed % 4;
     const flowType = (flowMode === 0) ? "approach" : (flowMode === 1 ? "half_year" : "near_wait");
 
-    const tplVars = {
-      name: name,
-      gender: gender,
-      ddi: ddi,
-      dayGanJi: dayGanJi,
-      hourShort: hourShort,
-      mJi: JIJI[mJi],
-      dJi: JIJI[dJi],
-      timingWindow: "",
-      vibeSlot: "",
-      triggerStyle: ""
-    };
+    const previewSummaryLine = PREVIEW_FLOW_HINTS[personalSeed % PREVIEW_FLOW_HINTS.length];
+    const energyProfile = ENERGY_PROFILES[personalSeed % ENERGY_PROFILES.length];
+    const matchProfile = MATCH_PROFILES[(personalSeed + 2) % MATCH_PROFILES.length];
+    const timingPlan = buildTimingPlanByFlow(now, flowType, personalSeed);
+    const stancePlan = buildStancePlanByFlow(flowType, timingPlan);
+    const recommendedMessages = RECOMMENDED_MESSAGES_POOL[personalSeed % RECOMMENDED_MESSAGES_POOL.length];
+    const avoidActions = AVOID_ACTIONS_POOL[personalSeed % AVOID_ACTIONS_POOL.length];
 
-    const openerIdx = (personalSeed + timeSeed) % PREVIEW_OPENERS.length;
-    const detailIdx = (dayCycle + d * 3 + hourSeed + timeSeed) % PREVIEW_DETAILS.length;
+    const summaryEnergy = "한 줄 요약: " + energyProfile.summary;
+    const detailEnergy = energyProfile.body;
 
-    const slotIdx = (dayCycle + d + hourSeed * 3 + genderOffset + curDayNum) % VIBE_SLOTS.length;
-    const triggerIdx = (dJi * 2 + d + hourSeed + genderOffset + nameSeed) % TRIGGER_STYLES.length;
-    const mindIdx = (dayCycle + d + hourSeed + genderOffset + nameSeed) % LOVE_VIBE_PROFILES.length;
-    const actionIdx = (d + hourSeed + genderOffset + nameSeed) % 2;
+    const summaryTiming = timingPlan.summaryLine;
+    const detailTiming = timingPlan.detailText;
 
-    const timingWindow = getPeriodWindowByFlow(now, flowType, personalSeed);
-    const vibeSlot = VIBE_SLOTS[slotIdx];
-    const triggerStyle = TRIGGER_STYLES[triggerIdx];
+    const summaryMatch = "한 줄 요약: " + matchProfile.summary;
+    const detailMatch = matchProfile.body;
 
-    tplVars.timingWindow = timingWindow;
-    tplVars.vibeSlot = vibeSlot;
-    tplVars.triggerStyle = triggerStyle;
+    const summaryStance = stancePlan.summaryLine;
+    const detailStance = stancePlan.detailText;
 
-    const previewText =
-      applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " +
-      applyTextTemplate(PREVIEW_DETAILS[detailIdx], tplVars);
-
-    const mindProfile = LOVE_VIBE_PROFILES[mindIdx];
-    const summaryMind = "한 줄 요약: " + applyTextTemplate(mindProfile.summary, tplVars);
-    const detailMind = applyTextTemplate(mindProfile.body, tplVars);
-
-    let summaryTiming = "";
-    let detailTiming = "";
-
-    if (flowType === "approach") {
-      summaryTiming = "한 줄 요약: " + timingWindow + "에 " + triggerStyle + "로 인연의 흐름이 열리기 쉽습니다.";
-      detailTiming =
-        name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
-        ")를 보면, 인연이 움직이거나 다가올 시기는 " + timingWindow + "입니다. 특히 " + vibeSlot + "에 " +
-        triggerStyle + "가 이어지며 멈춰 있던 기운이 부드럽게 움직일 수 있습니다. " + timingWindow + " 전후로 주변의 흐름을 차분히 살펴보세요.";
-    } else if (flowType === "half_year") {
-      summaryTiming = "한 줄 요약: 지금은 때를 재촉하기보다 " + timingWindow + "에 변화의 흐름이 열리도록 준비하는 시기입니다.";
-      detailTiming =
-        name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
-        ")를 보면, 당장 눈앞의 변화가 크지 않더라도 " + timingWindow + "부터 인연과 환경의 결이 달라지기 쉽습니다. " +
-        vibeSlot + "에 내면과 일상을 단단히 다지며, " + timingWindow + " 이후 자연스럽게 다가오는 흐름을 지켜보세요.";
-    } else {
-      summaryTiming = "한 줄 요약: " + timingWindow + "까지는 서두르지 않고 내면의 흐름과 기준을 다듬는 기다림이 유리합니다.";
-      detailTiming =
-        name + "님(" + gender + ")의 " + ddi + " · " + dayGanJi + " 일주(" + hourText +
-        ")를 보면, 지금은 조급히 결론을 내리기보다 " + timingWindow + "까지 기다리며 흐름을 정비하는 시기가 적합합니다. " +
-        vibeSlot + "에 감정의 파도를 가라앉히고, " + timingWindow + " 이후 자연스럽게 열리는 흐름을 지켜보세요.";
-    }
-
-    const actionPool =
-      flowType === "approach" ? APPROACH_ACTIONS :
-      flowType === "half_year" ? HALF_YEAR_ACTIONS : NEAR_WAIT_ACTIONS;
-
-    const actionProfile = actionPool[actionIdx];
-    const summaryAction = "한 줄 요약: " + applyTextTemplate(actionProfile.summary, tplVars);
-    const detailAction = applyTextTemplate(actionProfile.body, tplVars);
+    const summaryAction = "한 줄 요약: 부담 없는 한마디로 대화를 열고, 성급한 재촉과 과한 기대는 피하세요.";
 
     currentReportData = {
       name: name,
@@ -888,29 +865,32 @@
       hourText: hourText,
       saju: sajuText,
       flowType: flowType,
-      timingWindow: timingWindow,
-      vibeSlot: vibeSlot,
-      triggerStyle: triggerStyle,
-      previewText: previewText,
-      summaryMind: summaryMind,
-      detailMind: detailMind,
+      previewSummaryLine: previewSummaryLine,
+      summaryEnergy: summaryEnergy,
+      detailEnergy: detailEnergy,
       summaryTiming: summaryTiming,
       detailTiming: detailTiming,
+      timingDisplay: timingPlan.exactDateTime,
+      summaryMatch: summaryMatch,
+      detailMatch: detailMatch,
+      summaryStance: summaryStance,
+      detailStance: detailStance,
       summaryAction: summaryAction,
-      detailAction: detailAction
+      recommendedMessages: recommendedMessages,
+      avoidActions: avoidActions
     };
 
-    renderReportToDOM(currentReportData);
+    renderReportToDOM(currentReportData, false);
 
     try {
       sessionStorage.setItem("saju_love_report_data", JSON.stringify(currentReportData));
     } catch (e) {}
 
+    isReportUnlocked = false;
+    syncPaidBanner();
     document.getElementById("lockedContent").classList.remove("unlocked");
-    document.getElementById("paywallOverlay").style.display = "flex";
+    document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
-    document.getElementById("compatibilityBox").style.display = "none";
-    document.getElementById("compatResultText").style.display = "none";
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
 
@@ -918,33 +898,402 @@
     document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function renderReportToDOM(data) {
+  function renderReportToDOM(data, includeFullDetails) {
     const genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
     const resolvedGenderCode = data.genderCode || (genderLabel === "남성" ? "M" : "F");
     const genderSelect = document.getElementById("gender");
-    if (genderSelect) {
-      genderSelect.value = resolvedGenderCode;
-    }
+    if (genderSelect) genderSelect.value = resolvedGenderCode;
     const calendarSelect = document.getElementById("calendarType");
-    if (calendarSelect && data.calendarType) {
-      calendarSelect.value = data.calendarType;
-    }
+    if (calendarSelect && data.calendarType) calendarSelect.value = data.calendarType;
 
     document.getElementById("matchBadgeArea").innerHTML =
-      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · 일주 기운 정밀 매칭 결과</div>';
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' 일주 연애운 흐름</div>';
 
-    document.getElementById("userSummaryTitle").innerText = data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 연애운 진단";
+    document.getElementById("userSummaryTitle").innerText =
+      data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 연애운 흐름";
     document.getElementById("sajuMetaText").innerText = data.saju;
-    document.getElementById("previewText").innerText = data.previewText;
+    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
 
-    document.getElementById("summaryMind").innerText = data.summaryMind;
-    document.getElementById("detailMind").innerText = data.detailMind;
+    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
     document.getElementById("summaryTiming").innerText = data.summaryTiming;
-    document.getElementById("detailTiming").innerHTML = buildHighlightedTimingHtml(data);
+    document.getElementById("summaryMatch").innerText = data.summaryMatch;
+    document.getElementById("summaryStance").innerText = data.summaryStance;
+
+    if (!includeFullDetails) {
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("detailEnergy").innerText = data.detailEnergy;
+    document.getElementById("detailTiming").innerHTML =
+      '<span class="timing-highlight">' + escapeHtml(data.timingDisplay || "") + '</span> · ' + escapeHtml(data.detailTiming || "");
+    document.getElementById("detailMatch").innerText = data.detailMatch;
+    document.getElementById("detailStance").innerText = data.detailStance;
     document.getElementById("summaryAction").innerText = data.summaryAction;
-    document.getElementById("detailAction").innerText = data.detailAction;
-    syncCoreFlowHeading(isReportUnlocked);
-    syncCompatibilityBoxVisibility();
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">복사</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        const textToCopy = msgs[i] || "";
+        copyTextSafely(textToCopy, btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText = data.name + "님 연애운 한 장 요약";
+    document.getElementById("sheetEnergy").innerHTML =
+      "<strong>지금 나의 연애 기운:</strong> " + escapeHtml((data.summaryEnergy || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetTiming").innerHTML =
+      "<strong>인연이 다가오는 시기:</strong> " + escapeHtml(data.timingDisplay || "");
+    document.getElementById("sheetMatch").innerHTML =
+      "<strong>다가올 인연의 모습과 자리:</strong> " + escapeHtml((data.summaryMatch || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetStance").innerHTML =
+      "<strong>다가가도 되는 때 vs 기다릴 때:</strong> " + escapeHtml((data.summaryStance || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>바로 쓸 수 있는 한마디 3개:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>피해야 할 행동 4개:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "복사됨";
+      setTimeout(function () { btnEl.innerText = prev || "복사"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const str = String(text || "");
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        continue;
+      }
+      const testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderLoveSummaryCardToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    const cardTitleEl = document.getElementById("oneSheetTitle");
+    const titleText = (cardTitleEl && cardTitleEl.innerText)
+      ? cardTitleEl.innerText
+      : ((data.name || "의뢰인") + "님 연애운 한 장 요약");
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 38px " + fontFamily;
+    ctx.fillText(titleText, 88, 116);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 22px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 158, width - 176, 30);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 34;
+
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const energyLine = (data.summaryEnergy || "").replace(/^한 줄 요약:\s*/, "");
+    const timingLine = data.timingDisplay || "";
+    const matchLine = (data.summaryMatch || "").replace(/^한 줄 요약:\s*/, "");
+    const stanceLine = (data.summaryStance || "").replace(/^한 줄 요약:\s*/, "");
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 25px " + fontFamily;
+    ctx.fillText("1. 지금 나의 연애 기운", 88, y);
+    y += 33;
+    ctx.fillStyle = "#222222";
+    ctx.font = "22px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, energyLine, 88, y, width - 176, 31) + 10;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 25px " + fontFamily;
+    ctx.fillText("2. 인연이 다가오는 시기", 88, y);
+    y += 33;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 23px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 31) + 10;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 25px " + fontFamily;
+    ctx.fillText("3. 다가올 인연의 모습과 만남의 자리", 88, y);
+    y += 33;
+    ctx.fillStyle = "#222222";
+    ctx.font = "22px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, matchLine, 88, y, width - 176, 31) + 10;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 25px " + fontFamily;
+    ctx.fillText("4. 다가가도 되는 때 vs 기다릴 때", 88, y);
+    y += 33;
+    ctx.fillStyle = "#222222";
+    ctx.font = "22px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 31) + 12;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 25px " + fontFamily;
+    ctx.fillText("5. 바로 쓸 수 있는 한마디 (3개)", 88, y);
+    y += 33;
+    ctx.fillStyle = "#222222";
+    ctx.font = "21px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 30) + 4;
+    }
+    y += 10;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 25px " + fontFamily;
+    ctx.fillText("피해야 할 행동 (4개)", 88, y);
+    y += 33;
+    ctx.fillStyle = "#222222";
+    ctx.font = "21px " + fontFamily;
+    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 30) + 4;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadLoveOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || "연애운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_연애운_한장요약.pdf";
+
+    try {
+      const canvas = renderLoveSummaryCardToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML =
+          "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
+      }
+    }
   }
 
   function escapeHtml(str) {
@@ -1124,21 +1473,18 @@
     } catch (e) {}
 
     closePayModal();
-    unlockReportUI();
-    alert(
-      "결제가 완료되었습니다! (테스트 승인)\n" +
-      "· 결제수단: " + selectedPayLabel + "\n" +
-      "· 결제금액: 19,900원\n" +
-      (extraInfo ? "· 상세정보: " + extraInfo + "\n" : "") +
-      "상세 연애운 풀이 화면을 확인하실 수 있습니다."
-    );
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("결제가 완료되었습니다. 전체 연애운 상세 풀이가 열렸습니다.");
 
     isPaying = false;
     confirmBtn.disabled = false;
     confirmBtn.innerText = "결제하기";
   }
 
-  function unlockReportUI() {
+  function unlockReportUI(shouldScrollTop) {
     isReportUnlocked = true;
     if (currentReportData) {
       const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "남성" ? "M" : "F");
@@ -1148,40 +1494,22 @@
         currentReportData.calendarType,
         currentReportData.dateStr
       );
+      renderReportToDOM(currentReportData, true);
     }
+    syncPaidBanner();
+    document.getElementById("resultSection").style.display = "block";
     document.getElementById("lockedContent").classList.add("unlocked");
     document.getElementById("paywallOverlay").style.display = "none";
     document.getElementById("downloadArea").style.display = "block";
     setActionButtonLabel(true);
     syncCoreFlowHeading(true);
-    syncCompatibilityBoxVisibility();
-  }
 
-  function previewCompatibility() {
-    if (!isReportUnlocked || !currentReportData || currentReportData.flowType !== "approach") {
-      document.getElementById("compatibilityBox").style.display = "none";
-      return;
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
-    const partnerName = (document.getElementById("partnerName").value || "").trim() || "상대방";
-    const partnerDate = document.getElementById("partnerBirthDate").value;
-    const outEl = document.getElementById("compatResultText");
-
-    if (!partnerDate) {
-      outEl.style.display = "block";
-      outEl.innerText = "상대방 생년월일을 먼저 입력해 주세요.";
-      return;
-    }
-
-    const seedStr = currentReportData.dateStr + "|" + partnerName + "|" + partnerDate;
-    let sum = 0;
-    for (let i = 0; i < seedStr.length; i++) {
-      sum += seedStr.charCodeAt(i) * (i + 3);
-    }
-    const score = 70 + (sum % 25);
-    outEl.style.display = "block";
-    outEl.innerHTML =
-      "<strong>" + escapeHtml(currentReportData.name) + "님 &amp; " + escapeHtml(partnerName) + "님(" + escapeHtml(partnerDate) + ") 궁합 흐름 요약:</strong><br>" +
-      "현재 기운 조화 지수는 <strong>" + score + "점</strong> 흐름으로, 대화 호흡과 서로의 생활 템포를 편안하게 맞출 때 호감이 자연스럽게 깊어지는 조합입니다.";
   }
 
   function openPolicyModal(type) {
@@ -1191,7 +1519,7 @@
       titleEl.innerText = "이용약관 ((주) 바이트빈)";
       bodyEl.innerText =
         "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
-        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 연애운 풀이 콘텐츠를 웹 화면과 인쇄/PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 연애운 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
         "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
         "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1211,17 +1539,18 @@
   }
 
   window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
-    syncCompatibilityBoxVisibility();
+
     document.getElementById("previewBtn").addEventListener("click", runPreview);
     document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
-    document.getElementById("checkCompatBtn").addEventListener("click", previewCompatibility);
     document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
     document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
-    document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadLoveOnePagePdf);
     document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
     document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
@@ -1259,9 +1588,9 @@
           if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
           if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
 
-          renderReportToDOM(savedReport);
+          renderReportToDOM(savedReport, true);
           document.getElementById("resultSection").style.display = "block";
-          unlockReportUI();
+          unlockReportUI(false);
         }
       }
     } catch (e) {
