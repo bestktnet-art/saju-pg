@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うちの子、今どんな気持ち？</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 20.5px; line-height: 1.48; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .block-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .block-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 12px; }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 11px 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
+
+  /* 結果エリア */
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; line-height: 1.6; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.8; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  /* プレビューヒントおよび詳細鑑定エリア */
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  /* すぐ使えるひと言 & 避けたい行動 */
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.65; }
+
+  /* 1枚まとめカード */
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.6; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  /* PDF保存エリア */
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  /* 同意チェックおよび注意事項・事業者情報 */
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.7; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.7; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  /* 決済モーダル & 規約モーダル */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-2 { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>うちの子、今どんな気持ち？</h1>
+    <p>生まれ年の干支や五行の流れ、飼い主さんとの相性から、今の心地よい過ごし方をやさしく読み解きます。</p>
+    <div class="header-scope">2,000円（税込） · 全5セクション ＋ 1枚まとめPDF付き</div>
+  </div>
+
+  <!-- ペットおよび飼い主情報入力 -->
+  <div class="section" id="inputSection">
+    <div class="block-card">
+      <div class="block-title">うちの子（ペット）の情報</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="animalSpecies">犬 / 猫 区分</label>
+          <select id="animalSpecies">
+            <option value="cat" selected>猫</option>
+            <option value="dog">犬</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="petGender">性別</label>
+          <select id="petGender">
+            <option value="F" selected>メス</option>
+            <option value="M">オス</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="petName">名前</label>
+          <input type="text" id="petName" placeholder="例：ドルコ" value="ドルコ">
+        </div>
+        <div class="field">
+          <label for="petBreed">品種選択</label>
+          <select id="petBreed"></select>
+        </div>
+      </div>
+
+      <div class="field" id="customBreedWrap" style="display:none;">
+        <label for="customBreedInput">その他（品種を直接入力）</label>
+        <input type="text" id="customBreedInput" placeholder="例：ミックス、その他">
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="petBirthDate">生年月日（任意）</label>
+          <input type="date" id="petBirthDate" value="">
+        </div>
+        <div class="field">
+          <label for="petAge">年齢（歳）</label>
+          <input type="number" id="petAge" min="0" max="35" step="1" placeholder="例：8" value="8">
+        </div>
+      </div>
+      <div class="helper-note">※ 生年月日がわからない場合は年齢だけご入力ください。年齢から推定した生まれ年と干支・五行の流れをもとに読み解きます。</div>
+    </div>
+
+    <div class="block-card">
+      <div class="block-title">飼い主さんの情報</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="ownerName">飼い主 名前</label>
+          <input type="text" id="ownerName" placeholder="例：佐藤 美咲" value="佐藤 美咲">
+        </div>
+        <div class="field">
+          <label for="ownerBirthDate">飼い主 生年月日</label>
+          <input type="date" id="ownerBirthDate" value="1994-01-01">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="previewBtn">うちの子のヒントを見る（無料プレビュー）</button>
+  </div>
+
+  <!-- 結果・プレビュー・ロック -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">お支払いが完了しました。ペット鑑定の詳細をご覧いただけます。</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="petMetaText"></div>
+
+    <div id="normalReportWrap">
+      <!-- 無料プレビュー（お支払い完了後は非表示） -->
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">【無料プレビュー】今の流れのヒント</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- 5セクションのヒント＆（お支払い後）詳細鑑定 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 性格と今の流れ</h4>
+          <div class="one-line-summary" id="summaryPersonality"></div>
+          <div class="unlocked-details" id="detailPersonalityWrap">
+            <p id="detailPersonality"></p>
+          </div>
+
+          <h4>2. 環境・遊びの工夫</h4>
+          <div class="one-line-summary" id="summaryEnv"></div>
+          <div class="unlocked-details" id="detailEnvWrap">
+            <p id="detailEnv"></p>
+          </div>
+
+          <h4>3. 体調の流れと気をつけたい時期</h4>
+          <div class="one-line-summary" id="summaryHealth"></div>
+          <div class="unlocked-details" id="detailHealthWrap">
+            <p id="detailHealth"></p>
+          </div>
+
+          <h4>4. 飼い主さんとの相性とラッキーカラー</h4>
+          <div class="one-line-summary" id="summaryBond"></div>
+          <div class="unlocked-details" id="detailBondWrap">
+            <p id="detailBond"></p>
+          </div>
+
+          <h4>5. すぐ使えるひと言と避けたい行動</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <!-- 1枚まとめカード -->
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">1枚まとめ</div>
+              <div class="one-sheet-row" id="sheetPersonality"></div>
+              <div class="one-sheet-row" id="sheetEnv"></div>
+              <div class="one-sheet-row" id="sheetHealth"></div>
+              <div class="one-sheet-row" id="sheetBond"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>2,000円（税込）で全5セクションと1枚まとめPDFをご覧いただけます</p>
+        <span>含まれる内容：① 性格と今の流れ ② 環境・遊びの工夫 ③ 体調の流れと気をつけたい時期 ④ 飼い主さんとの相性とラッキーカラー ⑤ すぐ使えるひと言（3つ・コピー可）＋ 避けたい行動（4つ）＋ 1枚まとめPDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
+      </div>
+
+      <!-- お支払い完了後の1枚まとめPDFダウンロード -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">1枚まとめPDFをダウンロード</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 入力フォームとフッターを除いた1枚まとめPDFがダウンロードされます。Instagram・YouTube等のアプリ内ブラウザやSafari・Chromeで保存しづらい場合は、ブラウザのメニューから外部ブラウザで開いてお試しください。
+        </div>
+      </div>
+    </div>
+
+    <!-- ご利用・お支払い・キャンセル規定 -->
+    <div class="notice-box">
+      <strong>ご利用・お支払い・返金に関するご案内</strong>
+      · 対応決済手段：クレジットカード（JCB・VISA・Mastercard・American Express等）、コンビニ決済・銀行振込などの現金決済、スマホ決済（PayPay・LINE Pay・楽天ペイ・d払い等）<br>
+      · 振込先口座（韓国法人）：KB국민은행 839202-04-142885（口座名義：(주)바이트빈）<br>
+      · 本商品はご入力情報をもとに鑑定結果を画面表示および印刷/PDF保存で提供するデジタルコンテンツです（郵送物はありません）。<br>
+      · 占術・統計データに基づく読み物であり、獣医師による診断や治療、医療・法律・投資等の専門的判断を代替するものではありません。<br>
+      · 閲覧前のキャンセルはお問い合わせ窓口にてご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金・キャンセルの対象外となります。二重決済やシステム不具合の際は確認のうえ速やかに対応いたします。
+    </div>
+  </div>
+
+  <!-- 特定商取引法に基づく表記・事業者情報（フッター） -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>(주) 바이트빈（Bytebean Co., Ltd.）</strong> | 代表者：황철우<br>
+      事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
+      所在地：서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      お問い合わせ：bytebean.contact@gmail.com | 電話番号：010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 決済モーダル -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>お支払い方法の選択</h3>
+    <div class="order-summary">
+      <div><strong>商品名：</strong>ペット鑑定の詳細レポート（2,000円・税込／1枚まとめPDF付き）</div>
+      <div><strong>お支払い金額：</strong>2,000円（税込）</div>
+      <div><strong>収録内容：</strong>全5セクション（性格と流れ・環境と遊び・体調の時期・飼い主さんとの相性とラッキーカラー・ひと言3つ＆避けたい行動4つ）＋ 1枚まとめPDF</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ テスト画面のご案内：テスト用カード番号は <strong>0000-0000-0000-0000</strong>（16桁）、テスト用確認コードは <strong>00</strong> をご入力ください。（決済代行連携前のテスト表示です）
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
+      <button type="button" class="pay-method" data-method="CASH" data-label="現金決済（コンビニ・振込）">現金決済（コンビニ・振込）</button>
+      <button type="button" class="pay-method" data-method="WALLET" data-label="スマホ決済">スマホ決済</button>
+      <button type="button" class="pay-method" data-method="BANK_TRANSFER" data-label="銀行振込">銀行振込</button>
+    </div>
+
+    <!-- クレジットカード入力欄 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>クレジットカード情報入力</strong>
+      <label class="sub-label" for="cardBrandSelect">カードブランド選択</label>
+      <select id="cardBrandSelect">
+        <option value="JCB" selected>JCB</option>
+        <option value="VISA">VISA</option>
+        <option value="Mastercard">Mastercard</option>
+        <option value="American Express">American Express</option>
+        <option value="Diners Club">Diners Club</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">カード番号 16桁（テスト：0000-0000-0000-0000）</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">テスト用確認コード（テスト：00）</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- 現金決済（コンビニ決済・銀行振込）パネル -->
+    <div class="sub-pay-panel" id="cashPayPanel">
+      <strong id="cashPanelTitle">現金決済（コンビニ決済・銀行振込）のご案内</strong>
+      <label class="sub-label" for="cashMethodSelect">お支払い方法の選択</label>
+      <select id="cashMethodSelect">
+        <option value="セブン-イレブン（コンビニ現金）" selected>セブン-イレブン（コンビニ現金）</option>
+        <option value="ローソン（コンビニ現金）">ローソン（コンビニ現金）</option>
+        <option value="ファミリーマート（コンビニ現金）">ファミリーマート（コンビニ現金）</option>
+        <option value="銀行振込（三菱UFJ・三井住友・みずほ等）">銀行振込（三菱UFJ・三井住友・みずほ等）</option>
+      </select>
+      <div class="virtual-acct-badge" id="generatedCashCode">
+        テスト払込番号：9900-8392-0414-2885（金額：2,000円）
+      </div>
+      <div class="bank-box">
+        <div><strong>法人振込先：</strong>KB국민은행 839202-04-142885</div>
+        <div><strong>口座名義：</strong>(주)바이트빈</div>
+        <div><strong>お支払い金額：</strong>2,000円（税込）</div>
+      </div>
+      <label class="sub-label" for="cashPwInput">テスト用確認コード（テスト：00）</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- スマホ決済（PayPay・LINE Pay・楽天ペイ等）パネル -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>スマホ決済（QR・コード決済）の選択</strong>
+      <label class="sub-label" for="easyPayProviderSelect">決済サービス選択</label>
+      <select id="easyPayProviderSelect">
+        <option value="PayPay" selected>PayPay</option>
+        <option value="LINE Pay">LINE Pay</option>
+        <option value="楽天ペイ">楽天ペイ</option>
+        <option value="d払い">d払い</option>
+        <option value="au PAY">au PAY</option>
+      </select>
+      <div class="easy-pay-note">
+        · 日本国内でよく利用されるスマホ決済の画面フローを表示しています。<br>
+        · 実際の決済連携は、決済代行会社（PortOne等）および加盟店契約の有効化後に反映されます。
+      </div>
+      <label class="sub-label" for="easyPayPwInput">テスト用確認コード（テスト：00）</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタルコンテンツの提供方法、返金・キャンセル規定、利用規約およびプライバシーポリシーに同意します。</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">お支払いへ進む</button>
+    </div>
+  </div>
+</div>
+
+<!-- 規約・プライバシーポリシーモーダル -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const WEEKDAY_JP = ["日", "月", "火", "水", "木", "金", "土"];
+  const ETO_JP = [
+    "子年", "丑年", "寅年", "卯年", "辰年", "巳年",
+    "午年", "未年", "申年", "酉年", "戌年", "亥年"
+  ];
+  const OHANG_JP = [
+    "水", "土", "木", "木", "土", "火",
+    "火", "土", "金", "金", "土", "水"
+  ];
+
+  const DOG_BREEDS = [
+    "トイプードル", "チワワ", "ミニチュアダックスフンド", "柴犬", "ポメラニアン",
+    "ゴールデンレトリバー", "フレンチブルドッグ", "マルチーズ", "ミックス", "その他"
+  ];
+
+  const CAT_BREEDS = [
+    "ロシアンブルー", "スコティッシュフォールド", "マンチカン", "アメリカンショートヘア",
+    "ラグドール", "ブリティッシュショートヘア", "ベンガル", "ミックス", "その他"
+  ];
+
+  const OHANG_FLOW_JP = {
+    "水": "周囲の空気をやさしく感じ取り、心のつながりに穏やかに反応する水の流れ",
+    "土": "安心できる居場所やリズムを大切にし、落ち着いた信頼を育てる土の流れ",
+    "木": "好奇心や動くリズムが自然に芽生え、自分のペースで伸びていく木の流れ",
+    "火": "あたたかさや明るさがめぐりやすく、やさしい関わりに反応しやすい火の流れ",
+    "金": "決まった流れや心地よい秩序が整うと、気持ちがすっと落ち着く金の流れ"
+  };
+
+  const OHANG_COLOR_JP = {
+    "木": "グリーン",
+    "火": "コーラルピンク",
+    "土": "マスタード",
+    "金": "シルバーグレー",
+    "水": "ネイビー"
+  };
+
+  const PREVIEW_HINTS_JP = [
+    "生まれ年の干支と五行の流れから、今の過ごし方のヒントをお届けします。詳しい流れやラッキーカラー、ひと言メッセージは詳細鑑定でご覧いただけます。",
+    "年齢と干支が重なる現在のリズムをそっとご案内します。飼い主さんとの相性や環境づくりの工夫は、詳細鑑定でお確かめください。",
+    "今の穏やかな時間に向けたヒントです。気をつけたい日付の目安や避けたい行動、1枚まとめPDFは詳細鑑定で表示されます。"
+  ];
+
+  const SECTION_HINTS_JP = {
+    personality: "ヒント：干支と五行の流れから見る性格や今のペースは、詳細鑑定でご案内します。",
+    env: "ヒント：フードやおやつの目安、遊び方や休ませ方の工夫は、詳細鑑定でご覧いただけます。",
+    health: "ヒント：体調面で気をつけたい日付の目安と日常のチェックポイントは、詳細鑑定でお伝えします。",
+    bond: "ヒント：飼い主さんとの干支・五行の相性とラッキーカラーは、詳細鑑定で表示されます。",
+    action: "ヒント：すぐ使えるひと言3つと避けたい行動4つは、詳細鑑定で開きます。"
+  };
+
+  const PET_JP_MESSAGES_POOL = [
+    [
+      "今日もそばで落ち着いて過ごしてくれてありがとう。あなたがリラックスしていると私もほっとします。",
+      "シニア期を迎えてもやさしい空気を届けてくれて、毎日の暮らしがあたたかくなります。",
+      "今日は無理のないペースで遊んだあと、お気に入りの場所でゆっくり休んでくださいね。"
+    ],
+    [
+      "一緒に過ごす時間があるおかげで、毎日の暮らしにやさしい笑顔が増えています。",
+      "あなたのペースを大切にしながら、今日も心地よい時間を過ごしていきましょう。",
+      "お気に入りの場所でゆっくり羽を伸ばして、また気分のよいときに声をかけてね。"
+    ],
+    [
+      "いつもそばにいてくれてありがとう。あなたの穏やかな様子を見るだけで心が和らぎます。",
+      "無理をせず自分のリズムで過ごしながら、今日もあたたかい一日にしていきましょう。",
+      "ごはんのあともおやつのあとも、あなたが落ち着ける場所でゆったり休んでくださいね。"
+    ]
+  ];
+
+  const PET_JP_AVOID_POOL = [
+    [
+      "体調や気分が落ち着かない日に、大きな声や急な動きで驚かせてしまうこと",
+      "お昼寝や休息の時間帯に、抱っこや遊びを無理に続けようとすること",
+      "フードの種類や量を急に大きく変えたり、おやつを与えすぎたりすること",
+      "歩き方や食欲のちょっとした変化を見過ごして、受診の目安を後回しにすること"
+    ],
+    [
+      "慣れない環境やにぎやかな場所に無理に連れて行き、疲れを溜め込ませてしまうこと",
+      "飼い主さんの焦りや忙しさをそのままぶつけるように、せわしなく接してしまうこと",
+      "おやつや遊びを気分の埋め合わせのように与えすぎて、日々のリズムを崩すこと",
+      "ひとりで静かに休みたいサインを出しているときに、何度も声をかけて落ち着けなくすること"
+    ]
+  ];
+
+  const PAYMENT_AMOUNT_JPY = 2000;
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885（口座名義：(주)바이트빈）";
+  const TEST_PW_PREFIX = "00";
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "クレジットカード";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  function syncBreedOptions(species, selectedBreed) {
+    const selectEl = document.getElementById("petBreed");
+    if (!selectEl) return;
+    const list = species === "dog" ? DOG_BREEDS : CAT_BREEDS;
+    selectEl.innerHTML = list.map(function (b) {
+      return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+    }).join("");
+    if (selectedBreed && list.indexOf(selectedBreed) !== -1) {
+      selectEl.value = selectedBreed;
+    } else {
+      selectEl.value = list[0];
+    }
+    syncCustomBreedVisibility();
+  }
+
+  function syncCustomBreedVisibility() {
+    const breedVal = document.getElementById("petBreed").value;
+    const wrap = document.getElementById("customBreedWrap");
+    if (!wrap) return;
+    wrap.style.display = (breedVal === "その他") ? "block" : "none";
+  }
+
+  function deriveAgeFromBirthDate(dateStr) {
+    if (!dateStr) return null;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return Math.max(0, age);
+  }
+
+  function getZodiacJp(year) {
+    const idx = ((year - 4) % 12 + 12) % 12;
+    return {
+      idx: idx,
+      eto: ETO_JP[idx],
+      ohang: OHANG_JP[idx]
+    };
+  }
+
+  function getAgeStageJp(age) {
+    if (age <= 1) return "成長期（" + age + "歳）";
+    if (age >= 7) return "シニア期（" + age + "歳）";
+    return "おとな期（" + age + "歳）";
+  }
+
+  function buildLuckyColorJp(petOh, ownerOh, species) {
+    const generates = {
+      "木": "火",
+      "火": "土",
+      "土": "金",
+      "金": "水",
+      "水": "木"
+    };
+    let targetOh = petOh;
+    if (generates[ownerOh] === petOh) {
+      targetOh = petOh;
+    } else if (generates[petOh] === ownerOh) {
+      targetOh = ownerOh;
+    } else if (petOh === ownerOh) {
+      targetOh = petOh;
+    }
+
+    const colorName = OHANG_COLOR_JP[targetOh] || "マスタード";
+    let itemName = "ブランケット";
+    if (species === "dog") {
+      if (targetOh === "金" || targetOh === "木") itemName = "リード";
+      else if (targetOh === "土") itemName = "ブランケット";
+      else itemName = "おもちゃ";
+    } else {
+      if (targetOh === "火" || targetOh === "木") itemName = "おもちゃ";
+      else if (targetOh === "金") itemName = "フードボウル";
+      else itemName = "ブランケット";
+    }
+
+    return {
+      targetOh: targetOh,
+      colorName: colorName,
+      itemName: itemName,
+      summarySentence: colorName + "カラーの" + itemName + "で" + targetOh + "の調和を取り入れると過ごしやすくなります。"
+    };
+  }
+
+  function describeOhangBondJp(petName, petOh, ownerOh, colorPlan) {
+    const generates = {
+      "木": "火",
+      "火": "土",
+      "土": "金",
+      "金": "水",
+      "水": "木"
+    };
+    if (petOh === ownerOh) {
+      return (
+        petName + "さんと飼い主さんは同じ" + petOh + "の流れが重なりやすく、似た安心感を共有しやすい関係です。" +
+        colorPlan.colorName + "カラーの" + colorPlan.itemName + "をそばに置くと、" +
+        colorPlan.targetOh + "の落ち着いた空気を整える助けになります。"
+      );
+    }
+    if (generates[ownerOh] === petOh) {
+      return (
+        "飼い主さんの" + ownerOh + "の流れが、" + petName + "さんの" + petOh +
+        "の流れをやさしく支える関係で、丁寧な関わりほど安心感が広がりやすくなります。" +
+        colorPlan.colorName + "カラーの" + colorPlan.itemName + "を取り入れると、" +
+        colorPlan.targetOh + "の穏やかなリズムが保ちやすくなります。"
+      );
+    }
+    if (generates[petOh] === ownerOh) {
+      return (
+        petName + "さんの" + petOh + "の流れが、飼い主さんの" + ownerOh +
+        "の流れをあたたかく後押しする関係で、日々の暮らしにやわらかな活気をもたらします。" +
+        colorPlan.colorName + "カラーの" + colorPlan.itemName + "を添えると、" +
+        colorPlan.targetOh + "のバランスが整いやすくなります。"
+      );
+    }
+    return (
+      "飼い主さんの" + ownerOh + "と" + petName + "さんの" + petOh +
+      "が向き合う流れで、お互いのペースを尊重しながら少しずつ呼吸を合わせていくことが大切です。" +
+      colorPlan.colorName + "カラーの" + colorPlan.itemName + "を活用すると、" +
+      colorPlan.targetOh + "の流れを活かして穏やかにやり取りしやすくなります。"
+    );
+  }
+
+  function formatJpFullDateWithWeekday(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth() + 1;
+    const d = dateObj.getDate();
+    const w = WEEKDAY_JP[dateObj.getDay()];
+    return y + "年" + m + "月" + d + "日（" + w + "）";
+  }
+
+  function getSeedFromInputs(data) {
+    const str = [
+      data.species,
+      data.petName,
+      data.petGenderCode,
+      data.resolvedBreed,
+      String(data.age),
+      String(data.birthYear),
+      data.petBirthDate,
+      data.ownerName,
+      data.ownerBirthDate
+    ].join("|");
+    let total = 0;
+    for (let i = 0; i < str.length; i++) {
+      total += str.charCodeAt(i) * (i + 7);
+    }
+    return total;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "性格と今の流れ" : "【無料プレビュー】今の流れのヒント";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailPersonality").innerText = "";
+    document.getElementById("detailEnv").innerText = "";
+    document.getElementById("detailHealth").innerText = "";
+    document.getElementById("detailBond").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetPersonality").innerHTML = "";
+    document.getElementById("sheetEnv").innerHTML = "";
+    document.getElementById("sheetHealth").innerHTML = "";
+    document.getElementById("sheetBond").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem("saju_pet_ja_report_data");
+      sessionStorage.removeItem("saju_pet_ja_verified_payment");
+    } catch (e) {}
+
+    document.getElementById("petName").value = "";
+    document.getElementById("petBirthDate").value = "";
+    document.getElementById("petAge").value = "";
+    document.getElementById("customBreedInput").value = "";
+    document.getElementById("ownerName").value = "";
+    document.getElementById("ownerBirthDate").value = "";
+
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    document.getElementById("previewBtn").innerText = "うちの子のヒントを見る（無料プレビュー）";
+    syncCoreFlowHeading(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function runPreview() {
+    const species = document.getElementById("animalSpecies").value === "dog" ? "dog" : "cat";
+    const speciesLabel = species === "dog" ? "犬" : "猫";
+    const petGenderCode = document.getElementById("petGender").value === "M" ? "M" : "F";
+    const petGenderLabel = petGenderCode === "M" ? "オス" : "メス";
+    const petName = (document.getElementById("petName").value || "").trim() || "うちの子";
+    const selectedBreed = document.getElementById("petBreed").value;
+    const customBreed = (document.getElementById("customBreedInput").value || "").trim();
+    const resolvedBreed = (selectedBreed === "その他") ? (customBreed || "その他") : selectedBreed;
+
+    const petBirthDate = document.getElementById("petBirthDate").value;
+    const rawAgeInput = document.getElementById("petAge").value;
+    let age = null;
+    if (rawAgeInput !== "" && !isNaN(Number(rawAgeInput))) {
+      age = Math.max(0, parseInt(rawAgeInput, 10));
+    } else if (petBirthDate) {
+      age = deriveAgeFromBirthDate(petBirthDate);
+    }
+
+    if (age === null && !petBirthDate) {
+      alert("生年月日がわからない場合は年齢をご入力ください。");
+      return;
+    }
+
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const resolvedAge = (age !== null) ? age : 1;
+    const isEstimatedYear = !petBirthDate;
+    const birthYear = petBirthDate
+      ? parseInt(petBirthDate.split("-")[0], 10)
+      : (curYear - resolvedAge);
+
+    const petZodiac = getZodiacJp(birthYear);
+    const stageLabel = getAgeStageJp(resolvedAge);
+    const yearPrefix = isEstimatedYear ? ("推定" + birthYear + "年生まれ") : (birthYear + "年生まれ");
+
+    const ownerName = (document.getElementById("ownerName").value || "").trim() || "飼い主さん";
+    const ownerBirthDate = document.getElementById("ownerBirthDate").value;
+
+    let ownerEto = "";
+    let ownerOhang = "";
+    let ownerInfoText = ownerName;
+    if (ownerBirthDate) {
+      const oy = parseInt(ownerBirthDate.split("-")[0], 10);
+      const oz = getZodiacJp(oy);
+      ownerEto = oz.eto;
+      ownerOhang = oz.ohang;
+      ownerInfoText = ownerName + "（" + oy + "年生まれ・" + oz.eto + "・" + oz.ohang + "）";
+    }
+
+    const metaLine =
+      yearPrefix + "・" + petZodiac.eto + "・" + petZodiac.ohang + "・" +
+      stageLabel + "・" + petGenderLabel + "・品種：" + resolvedBreed + " / 飼い主：" + ownerInfoText;
+
+    const draftData = {
+      species: species,
+      speciesLabel: speciesLabel,
+      petName: petName,
+      petGenderCode: petGenderCode,
+      petGenderLabel: petGenderLabel,
+      selectedBreed: selectedBreed,
+      customBreed: customBreed,
+      resolvedBreed: resolvedBreed,
+      petBirthDate: petBirthDate,
+      age: resolvedAge,
+      isEstimatedYear: isEstimatedYear,
+      yearPrefix: yearPrefix,
+      stageLabel: stageLabel,
+      birthYear: birthYear,
+      petEto: petZodiac.eto,
+      petOhang: petZodiac.ohang,
+      ownerName: ownerName,
+      ownerBirthDate: ownerBirthDate,
+      ownerEto: ownerEto,
+      ownerOhang: ownerOhang,
+      metaLine: metaLine
+    };
+
+    const pairSig = JSON.stringify(draftData);
+    if (isReportUnlocked && paidCustomerSignature) {
+      if (pairSig === paidCustomerSignature && currentReportData) {
+        renderReportToDOM(currentReportData, true);
+        unlockReportUI(true);
+        return;
+      }
+      resetToInitialScreen();
+      return;
+    }
+
+    const seed = getSeedFromInputs(draftData);
+    const cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 10 + (seed % 7));
+    const afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
+    const cautionEndStr = formatJpFullDateWithWeekday(cautionEndDt);
+    const afterStartStr = formatJpFullDateWithWeekday(afterStartDt);
+
+    const ohangFlowDesc = OHANG_FLOW_JP[petZodiac.ohang] || OHANG_FLOW_JP["土"];
+    const breedLinkSentence = (selectedBreed && selectedBreed !== "その他" && selectedBreed !== "ミックス")
+      ? (resolvedBreed + "らしい穏やかな気配が" + petZodiac.ohang + "の流れと重なり、落ち着いた安心感につながりやすいです。")
+      : "";
+
+    const summaryPersonality =
+      "ひとことまとめ：" + yearPrefix + "の" + petZodiac.eto + "・" + petZodiac.ohang +
+      "の流れを持つ" + petName + "さんは、" + stageLabel + "のペースに合わせた穏やかな環境で心が整いやすいです。";
+
+    const detailPersonality =
+      yearPrefix + "の" + petZodiac.eto + "・" + petZodiac.ohang + "の流れを持つ" + petName +
+      "さんは、今まさに" + ohangFlowDesc + "が表れやすい時期にあります。" +
+      breedLinkSentence +
+      stageLabel + "の今は、大きな刺激を増やすよりも、慣れた空間でゆっくり休める時間が心の安定につながりやすくなります。" +
+      petGenderLabel + "の自然体なリズムを急かさず見守ることで、" + petName + "さんらしいやさしさがより伝わりやすくなります。" +
+      "飼い主さんのやわらかな声かけや落ち着いた雰囲気があるほど、安心して過ごせる流れです。" +
+      "日々の暮らしの中でほっとできる瞬間を大切にしながら、今のあたたかな魅力を育んでみてください。";
+
+    const feedPrescription = species === "cat"
+      ? "年齢や体型に合ったフードを基本とし、茹でたささみや白身魚を少量（週2回を目安・おやつは1日の必要カロリーの10%以内）取り入れつつ、塩分や調味料を含むものは控えてください。"
+      : "年齢や活動量に合ったフードを適量とし、茹でた鶏むね肉や赤身肉を少量（週2回を目安・おやつは1日の必要カロリーの10%以内）添えつつ、骨や味付けのあるものは避けてください。";
+
+    const playAndRestPrescription = species === "cat"
+      ? "床面での短い追いかけ遊びやトンネル遊びを1日2回・各5〜10分ほど取り入れ、高い場所からの飛び降りには無理のない高さ調整を心がけましょう。隠れる時間が増えたりグルーミングの調子が変わったりしたときは、静かに休める場所を用意してあげてください。"
+      : "お部屋の中でのノーズワークや短いお散歩を1日1〜2回・各15分ほど取り入れ、急な段差の上り下りは控えて負担を減らしましょう。あくびや口元をなめる仕草が増えたり動きがゆっくりになったりしたときは、無理に誘わず落ち着いて休ませてください。";
+
+    const summaryEnv =
+      "ひとことまとめ：" + petName + "さんには、週2回を目安とした少量のトッピングと無理のない遊び・休息のバランスが合います。";
+
+    const detailEnv =
+      feedPrescription + " " + playAndRestPrescription + " " +
+      "ごはんの時間と休む時間のメリハリがあると、" + petName + "さんも一日の見通しが立ちやすくなります。" +
+      "遊んだあとはすぐに次の刺激を重ねず、自分のペースでクールダウンできる余白を残してあげましょう。" +
+      "いつもと違う様子が見えたときは、静かな場所で様子をうかがいながら安心できる環境を整えてください。" +
+      "日々の小さな工夫を続けることで、より心地よい暮らしのリズムが整いやすくなります。";
+
+    const summaryHealth =
+      "ひとことまとめ：" + cautionEndStr + "までは気温差や体調の変化に気をつけ、" +
+      afterStartStr + "以降から落ち着いた流れに入りやすくなります。";
+
+    const detailHealth =
+      cautionEndStr + "までは気温差や体調の変化に気をつけ、" + afterStartStr + "以降から落ち着いた流れに入りやすくなります。" +
+      "朝晩の冷え込みや室内の乾燥が進む時期は、呼吸器や関節、おなかの調子など日々の小さな変化に目を配ってみてください。" +
+      stageLabel + "のタイミングでは、お水や室温の心地よさを整えてあげるだけでも過ごしやすさが変わります。" +
+      "こちらの時期案内は占術や傾向をもとにした読み物であり、病気の有無や健康状態を断定するものではありません。" +
+      "食欲の低下や元気がない様子、普段と異なる仕草が続く場合は、早めに動物病院へご相談くださいね。";
+
+    const colorPlan = buildLuckyColorJp(petZodiac.ohang, ownerOhang || petZodiac.ohang, species);
+    const bondText = (ownerEto && ownerOhang)
+      ? ("飼い主さん（" + ownerEto + "・" + ownerOhang + "）と" + petName + "さん（" + petZodiac.eto + "・" + petZodiac.ohang + "）の相性を見ると、" + describeOhangBondJp(petName, petZodiac.ohang, ownerOhang, colorPlan))
+      : ("飼い主さんと" + petName + "さん（" + petZodiac.eto + "・" + petZodiac.ohang + "）の流れを見ると、" + petZodiac.ohang + "の穏やかなリズムを大切にすることで心が通いやすくなります。" + colorPlan.summarySentence);
+
+    const summaryBond =
+      "ひとことまとめ：" + petName + "さんと飼い主さんの流れを活かし、" + colorPlan.summarySentence;
+
+    const detailBond =
+      bondText + " " +
+      "毎日の何気ないふれあいや落ち着いた声かけが、おふたりにとって安心できる土台になります。" +
+      "飼い主さんがお忙しいときや気持ちに余裕がないときは、知らず知らずのうちに接し方が早足になり、すれ違いが生まれることもあります。" +
+      "そんなときは一度深呼吸をして、今の" + petName + "さんがどんな気分でいるかをそっと感じてみてください。" +
+      "近づきたい気持ちとひとりで休みたい気持ちのどちらも大切にできると、距離感がより心地よくなります。" +
+      "あたたかな時間を重ねながら、おふたりならではの信頼関係をゆっくり深めていきましょう。";
+
+    const summaryAction =
+      "ひとことまとめ：" + petName + "さんに届けたいひと言3つと、日常で気をつけたい行動4つをご確認ください。";
+
+    currentReportData = Object.assign({}, draftData, {
+      pairSig: pairSig,
+      colorPlan: colorPlan,
+      previewHint: PREVIEW_HINTS_JP[seed % PREVIEW_HINTS_JP.length],
+      summaryPersonality: summaryPersonality,
+      detailPersonality: detailPersonality,
+      summaryEnv: summaryEnv,
+      detailEnv: detailEnv,
+      summaryHealth: summaryHealth,
+      detailHealth: detailHealth,
+      summaryBond: summaryBond,
+      detailBond: detailBond,
+      summaryAction: summaryAction,
+      recommendedMessages: PET_JP_MESSAGES_POOL[seed % PET_JP_MESSAGES_POOL.length],
+      avoidActions: PET_JP_AVOID_POOL[seed % PET_JP_AVOID_POOL.length]
+    });
+
+    renderReportToDOM(currentReportData, false);
+
+    try {
+      sessionStorage.setItem("saju_pet_ja_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("previewBtn").innerText = "うちの子のヒントを見る（無料プレビュー）";
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.yearPrefix) + '・' + escapeHtml(data.petEto) + '・' + escapeHtml(data.petOhang) + '・' + escapeHtml(data.resolvedBreed) + '</div>';
+    document.getElementById("userSummaryTitle").innerText =
+      data.petName + "さん（" + data.resolvedBreed + "）＆ " + data.ownerName + "さんの鑑定";
+    document.getElementById("petMetaText").innerText = data.metaLine;
+    document.getElementById("previewSummaryLine").innerText = data.previewHint;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryPersonality").innerText = SECTION_HINTS_JP.personality;
+      document.getElementById("summaryEnv").innerText = SECTION_HINTS_JP.env;
+      document.getElementById("summaryHealth").innerText = SECTION_HINTS_JP.health;
+      document.getElementById("summaryBond").innerText = SECTION_HINTS_JP.bond;
+      document.getElementById("summaryAction").innerText = SECTION_HINTS_JP.action;
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("summaryPersonality").innerText = data.summaryPersonality;
+    document.getElementById("summaryEnv").innerText = data.summaryEnv;
+    document.getElementById("summaryHealth").innerText = data.summaryHealth;
+    document.getElementById("summaryBond").innerText = data.summaryBond;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailPersonality").innerText = data.detailPersonality;
+    document.getElementById("detailEnv").innerText = data.detailEnv;
+    document.getElementById("detailHealth").innerText = data.detailHealth;
+    document.getElementById("detailBond").innerText = data.detailBond;
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">コピー</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText =
+      data.petName + "さん（" + data.resolvedBreed + "）＆ " + data.ownerName + "さん 1枚まとめ";
+    document.getElementById("sheetPersonality").innerHTML =
+      "<strong>1. 性格と今の流れ：</strong>" + escapeHtml((data.summaryPersonality || "").replace(/^ひとことまとめ：/, ""));
+    document.getElementById("sheetEnv").innerHTML =
+      "<strong>2. 環境・遊びの工夫：</strong>" + escapeHtml((data.summaryEnv || "").replace(/^ひとことまとめ：/, ""));
+    document.getElementById("sheetHealth").innerHTML =
+      "<strong>3. 体調の流れと気をつけたい時期：</strong>" + escapeHtml((data.summaryHealth || "").replace(/^ひとことまとめ：/, ""));
+    document.getElementById("sheetBond").innerHTML =
+      "<strong>4. 飼い主さんとの相性とラッキーカラー：</strong>" + escapeHtml((data.summaryBond || "").replace(/^ひとことまとめ：/, ""));
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>5. すぐ使えるひと言（3つ）：</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>避けたい行動（4つ）：</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "コピー済み";
+      setTimeout(function () { btnEl.innerText = prev || "コピー"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const str = String(text || "");
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        continue;
+      }
+      const testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderPetJpSummaryCardCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 31px " + fontFamily;
+    ctx.fillText((data.petName || "うちの子") + "さん（" + (data.resolvedBreed || "") + "）＆ " + (data.ownerName || "飼い主さん") + " 1枚まとめ", 88, 104);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 18.5px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 140, width - 176, 26);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 24;
+
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const persLine = (data.summaryPersonality || "").replace(/^ひとことまとめ：/, "");
+    const envLine = (data.summaryEnv || "").replace(/^ひとことまとめ：/, "");
+    const healthLine = (data.summaryHealth || "").replace(/^ひとことまとめ：/, "");
+    const bondLine = (data.summaryBond || "").replace(/^ひとことまとめ：/, "");
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23px " + fontFamily;
+    ctx.fillText("1. 性格と今の流れ", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 26.5) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23px " + fontFamily;
+    ctx.fillText("2. 環境・遊びの工夫", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 26.5) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23px " + fontFamily;
+    ctx.fillText("3. 体調の流れと気をつけたい時期", 88, y);
+    y += 28;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 19.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 26.5) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23px " + fontFamily;
+    ctx.fillText("4. 飼い主さんとの相性とラッキーカラー", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, bondLine, 88, y, width - 176, 26.5) + 9;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23px " + fontFamily;
+    ctx.fillText("5. すぐ使えるひと言（3つ）", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 26) + 3;
+    }
+    y += 5;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23px " + fontFamily;
+    ctx.fillText("避けたい行動（4つ）", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 26) + 3;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadPetJpSummaryPdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("お支払い完了後に1枚まとめPDFをダウンロードいただけます。");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.petName || "ペット鑑定").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf_-]/g, "_");
+    const fileName = safeName + "_ペット鑑定_1枚まとめ.pdf";
+
+    try {
+      const canvas = renderPetJpSummaryCardCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB）のダウンロードを実行しました。1枚まとめ画像が埋め込まれているため、別の端末やビューアでも日本語がそのまま表示されます。";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML =
+          "PDFの作成中に問題が発生しました。SafariやChromeなどの外部ブラウザで再度お試しください。";
+      }
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateCashCodePreview() {
+    const methodEl = document.getElementById("cashMethodSelect");
+    const badgeEl = document.getElementById("generatedCashCode");
+    if (!methodEl || !badgeEl) return;
+    const methodName = methodEl.value || "セブン-イレブン（コンビニ現金）";
+    const prefixMap = {
+      "セブン-イレブン（コンビニ現金）": "7110",
+      "ローソン（コンビニ現金）": "8120",
+      "ファミリーマート（コンビニ現金）": "9130",
+      "銀行振込（三菱UFJ・三井住友・みずほ等）": "5500"
+    };
+    const prefix = prefixMap[methodName] || "9900";
+    badgeEl.innerText = "テスト払込番号：" + prefix + "-8392-0414-2885（金額：2,000円）";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const cashPanel = document.getElementById("cashPayPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const cashTitle = document.getElementById("cashPanelTitle");
+    const cashSelect = document.getElementById("cashMethodSelect");
+
+    cardPanel.style.display = "none";
+    cashPanel.style.display = "none";
+    easyPanel.style.display = "none";
+
+    if (selectedPayMethod === "WALLET") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "BANK_TRANSFER") {
+      cashPanel.style.display = "block";
+      cashTitle.innerText = "銀行振込のご案内";
+      if (cashSelect) cashSelect.value = "銀行振込（三菱UFJ・三井住友・みずほ等）";
+      updateCashCodePreview();
+    } else if (selectedPayMethod === "CASH") {
+      cashPanel.style.display = "block";
+      cashTitle.innerText = "現金決済（コンビニ決済・銀行振込）のご案内";
+      if (cashSelect && cashSelect.value === "銀行振込（三菱UFJ・三井住友・みずほ等）") {
+        cashSelect.value = "セブン-イレブン（コンビニ現金）";
+      }
+      updateCashCodePreview();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.petName) {
+      alert("先にうちの子のヒント（無料プレビュー）をご確認ください。");
+      return;
+    }
+    document.getElementById("modalBuyerInfo").innerText =
+      "お申し込み者：" + currentReportData.ownerName + "（" + currentReportData.petName + "・" + currentReportData.speciesLabel + "）";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.petName) {
+      alert("先にうちの子のヒント（無料プレビュー）をご確認ください。");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("利用規約・返金規定・プライバシーポリシーへの同意にチェックを入れてください。");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const brand = document.getElementById("cardBrandSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("カード番号16桁、有効期限、テスト用確認コード（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = brand + "（" + cardNo + "）";
+    } else if (selectedPayMethod === "WALLET") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("テスト用確認コード（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = "スマホ決済（" + provider + "）";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("テスト用確認コード（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = document.getElementById("generatedCashCode").innerText;
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("テスト用確認コードは 00 です。00 を入力してください。");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "処理中...";
+
+    const orderId = "PET_JP_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = currentReportData.pairSig || "";
+
+    try {
+      sessionStorage.setItem("saju_pet_ja_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_pet_ja_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT_JPY,
+        currency: "JPY",
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("お支払いが完了しました。ペット鑑定の詳細をご覧いただけます。");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "お支払いへ進む";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      paidCustomerSignature = currentReportData.pairSig || "";
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    document.getElementById("previewBtn").innerText = "ペット鑑定の詳細を見る";
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約（(주) 바이트빈）";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、(주) 바이트빈（以下「当社」）が提供するオンライン鑑定デジタルレポートサービスの利用条件を定めるものです。\n\n" +
+        "第2条（サービス内容・お支払い）\n1. ご入力いただいたペットおよび飼い主さんの情報をもとに鑑定コンテンツを画面および1枚まとめPDF形式で提供します。\n2. クレジットカード、コンビニ決済・銀行振込などの現金決済、スマホ決済に対応します（振込先：KB국민은행 839202-04-142885）。\n3. 鑑定内容は占術・統計データに基づく読み物であり、獣医師による診断や治療、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
+        "第3条（キャンセル・返金）\n1. 閲覧前のキャンセルはご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金できません。\n2. 二重決済やシステム不具合など当社起因の事案が確認された場合は、速やかに返金または再提供いたします。\n\n" +
+        "第4条（権利およびお問い合わせ）\n文章・画面構成の無断転載・再配布を禁じます。連絡先：bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "プライバシーポリシー（(주) 바이트빈）";
+      bodyEl.innerText =
+        "1. 取得する情報\n鑑定の提供、決済処理、お問い合わせ対応のため、ペット情報（種類・名前・性別・品種・生年月日/年齢）、飼い主さんのお名前・生年月日、注文情報、連絡先・メールアドレス等を取得する場合があります。\n\n" +
+        "2. 利用目的\n鑑定レポートの作成・表示、決済確認・返金対応、お問い合わせ対応および品質改善のため。\n\n" +
+        "3. 決済業務の委託について\n当社は決済処理および精算連携のため、決済代行サービス（PortOne等）および契約決済事業者へ必要な範囲で業務を委託します。\n\n" +
+        "4. 保有期間・安全管理\n利用目的の達成または法令に基づく取引記録保持期間の終了後、適切に管理・消去いたします。\n\n" +
+        "5. お問い合わせ窓口\n(주) 바이트빈 個人情報窓口：bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    syncBreedOptions("cat", "ロシアンブルー");
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    syncCoreFlowHeading(false);
+
+    document.getElementById("animalSpecies").addEventListener("change", function () {
+      syncBreedOptions(this.value, null);
+    });
+    document.getElementById("petBreed").addEventListener("change", syncCustomBreedVisibility);
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("cashMethodSelect").addEventListener("change", updateCashCodePreview);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadPetJpSummaryPdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_pet_ja_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_pet_ja_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT_JPY &&
+          savedReport &&
+          savedReport.petName
+        ) {
+          currentReportData = savedReport;
+          const sp = savedReport.species === "dog" ? "dog" : "cat";
+          document.getElementById("animalSpecies").value = sp;
+          syncBreedOptions(sp, savedReport.selectedBreed || null);
+          document.getElementById("petGender").value = savedReport.petGenderCode || "F";
+          document.getElementById("petName").value = savedReport.petName || "";
+          document.getElementById("customBreedInput").value = savedReport.customBreed || "";
+          document.getElementById("petBirthDate").value = savedReport.petBirthDate || "";
+          document.getElementById("petAge").value = (savedReport.age !== null && savedReport.age !== undefined) ? String(savedReport.age) : "";
+          document.getElementById("ownerName").value = savedReport.ownerName || "";
+          document.getElementById("ownerBirthDate").value = savedReport.ownerBirthDate || "";
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("決済状態復元エラー:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
