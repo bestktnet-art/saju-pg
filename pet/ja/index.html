@@ -483,7 +483,7 @@
   const PET_JP_MESSAGES_POOL = [
     [
       "今日もそばで落ち着いて過ごしてくれてありがとう。あなたがリラックスしていると私もほっとします。",
-      "シニア期を迎えてもやさしい空気を届けてくれて、毎日の暮らしがあたたかくなります。",
+      "今のペースでやさしい空気を届けてくれて、毎日の暮らしがあたたかくなります。",
       "今日は無理のないペースで遊んだあと、お気に入りの場所でゆっくり休んでくださいね。"
     ],
     [
@@ -524,6 +524,14 @@
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function syncBreedOptions(species, selectedBreed) {
     const selectEl = document.getElementById("petBreed");
     if (!selectEl) return;
@@ -540,15 +548,15 @@
   }
 
   function syncCustomBreedVisibility() {
-    const breedVal = document.getElementById("petBreed").value;
+    const breedSelect = document.getElementById("petBreed");
     const wrap = document.getElementById("customBreedWrap");
-    if (!wrap) return;
-    wrap.style.display = (breedVal === "その他") ? "block" : "none";
+    if (!breedSelect || !wrap) return;
+    wrap.style.display = (breedSelect.value === "その他") ? "block" : "none";
   }
 
   function deriveAgeFromBirthDate(dateStr) {
     if (!dateStr) return null;
-    const parts = dateStr.split("-").map(Number);
+    const parts = String(dateStr).split("-").map(Number);
     if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return null;
     const now = new Date();
     let age = now.getFullYear() - parts[0];
@@ -561,7 +569,8 @@
   }
 
   function getZodiacJp(year) {
-    const idx = ((year - 4) % 12 + 12) % 12;
+    const safeYear = Number.isFinite(Number(year)) ? Number(year) : 2018;
+    const idx = ((safeYear - 4) % 12 + 12) % 12;
     return {
       idx: idx,
       eto: ETO_JP[idx],
@@ -570,13 +579,15 @@
   }
 
   function getAgeStageJp(age) {
-    if (age <= 1) return "成長期（" + age + "歳）";
-    if (age >= 7) return "シニア期（" + age + "歳）";
-    return "おとな期（" + age + "歳）";
+    const numAge = Number.isFinite(Number(age)) ? Number(age) : 1;
+    if (numAge <= 1) return "成長期（" + numAge + "歳）";
+    if (numAge >= 7) return "シニア期（" + numAge + "歳）";
+    return "おとな期（" + numAge + "歳）";
   }
 
-  // 犬・猫それぞれの種類に合うアイテム3〜4個と五行ごとの理由を生成
   function buildLuckyColorItemsJp(petOh, ownerOh, species) {
+    const safePetOh = OHANG_COLOR_JP[petOh] ? petOh : "土";
+    const safeOwnerOh = OHANG_COLOR_JP[ownerOh] ? ownerOh : safePetOh;
     const generates = {
       "木": "火",
       "火": "土",
@@ -584,52 +595,47 @@
       "金": "水",
       "水": "木"
     };
-    let targetOh = petOh;
-    if (generates[ownerOh] === petOh) {
-      targetOh = petOh;
-    } else if (generates[petOh] === ownerOh) {
-      targetOh = ownerOh;
-    } else if (petOh === ownerOh) {
-      targetOh = petOh;
+
+    let targetOh = safePetOh;
+    if (generates[safeOwnerOh] === safePetOh) {
+      targetOh = safePetOh;
+    } else if (generates[safePetOh] === safeOwnerOh) {
+      targetOh = safeOwnerOh;
+    } else if (safePetOh === safeOwnerOh) {
+      targetOh = safePetOh;
     }
 
     const colorName = OHANG_COLOR_JP[targetOh] || "マスタード";
     const baseReason = OHANG_REASON_JP[targetOh] || "穏やかな調和を整えるため";
 
+    let pool;
     if (species === "dog") {
-      const dogPool = [
+      pool = [
         { item: "服", reason: colorName + "の服は、" + targetOh + "の五行に合わせて" + baseReason + "に取り入れやすいアイテムです。" },
         { item: "帽子", reason: colorName + "の帽子は、お出かけ先で" + targetOh + "の穏やかなリズムを保つために役立ちます。" },
         { item: "リボン・スカーフ", reason: colorName + "のリボン・スカーフは、首元から" + targetOh + "の心地よさを添えるためにぴったりです。" },
         { item: "首輪・リード", reason: colorName + "の首輪・リードは、お散歩の歩幅を" + targetOh + "の流れに合わせるために心強い相棒になります。" },
         { item: "おもちゃ", reason: colorName + "のおもちゃは、遊び時間に" + targetOh + "の軽やかなめぐりを生むために取り入れやすいです。" }
       ];
-      const count = (targetOh === "土" || targetOh === "水") ? 4 : 3;
-      const offset = (targetOh.charCodeAt(0) + (ownerOh ? ownerOh.charCodeAt(0) : 0)) % dogPool.length;
-      const chosen = [];
-      for (let i = 0; i < count; i++) {
-        chosen.push(dogPool[(offset + i) % dogPool.length]);
-      }
-      return {
-        targetOh: targetOh,
-        colorName: colorName,
-        items: chosen,
-        itemNamesText: chosen.map(function (x) { return x.item; }).join("・")
-      };
+    } else {
+      pool = [
+        { item: "リボン首輪", reason: colorName + "のリボン首輪は、" + targetOh + "の五行に合わせて" + baseReason + "に寄り添うアイテムです。" },
+        { item: "おもちゃ", reason: colorName + "のおもちゃは、無理のない遊びの中で" + targetOh + "の心地よい刺激をつくるために向いています。" },
+        { item: "食器", reason: colorName + "の食器は、毎日の食事時間に" + targetOh + "の落ち着いた安心感を添えるために役立ちます。" },
+        { item: "寝床のブランケット", reason: colorName + "の寝床のブランケットは、休む時間に" + targetOh + "の安らぎを包むために心地よい選択です。" }
+      ];
     }
 
-    const catPool = [
-      { item: "リボン首輪", reason: colorName + "のリボン首輪は、" + targetOh + "の五行に合わせて" + baseReason + "に寄り添うアイテムです。" },
-      { item: "おもちゃ", reason: colorName + "のおもちゃは、無理のない遊びの中で" + targetOh + "の心地よい刺激をつくるために向いています。" },
-      { item: "食器", reason: colorName + "の食器は、毎日の食事時間に" + targetOh + "の落ち着いた安心感を添えるために役立ちます。" },
-      { item: "寝床のブランケット", reason: colorName + "の寝床のブランケットは、休む時間に" + targetOh + "の安らぎを包むために心地よい選択です。" }
-    ];
     const count = (targetOh === "土" || targetOh === "水") ? 4 : 3;
-    const offset = (targetOh.charCodeAt(0) + (ownerOh ? ownerOh.charCodeAt(0) : 0)) % catPool.length;
+    const sumCode = String(targetOh + safeOwnerOh).split("").reduce(function (acc, ch) {
+      return acc + ch.charCodeAt(0);
+    }, 0);
+    const offset = sumCode % pool.length;
     const chosen = [];
-    for (let j = 0; j < count; j++) {
-      chosen.push(catPool[(offset + j) % catPool.length]);
+    for (let i = 0; i < count; i++) {
+      chosen.push(pool[(offset + i) % pool.length]);
     }
+
     return {
       targetOh: targetOh,
       colorName: colorName,
@@ -664,7 +670,7 @@
         "が向き合う流れで、お互いのペースを尊重しながら少しずつ呼吸を合わせていくことが大切です。";
     }
 
-    const reasonLines = (colorPlan.items || []).map(function (entry) {
+    const reasonLines = (colorPlan && Array.isArray(colorPlan.items) ? colorPlan.items : []).map(function (entry) {
       return entry.reason;
     }).join(" ");
 
@@ -773,7 +779,7 @@
     const petGenderCode = document.getElementById("petGender").value === "M" ? "M" : "F";
     const petGenderLabel = petGenderCode === "M" ? "オス" : "メス";
     const petName = (document.getElementById("petName").value || "").trim() || "うちの子";
-    const selectedBreed = document.getElementById("petBreed").value;
+    const selectedBreed = document.getElementById("petBreed").value || (species === "dog" ? DOG_BREEDS[0] : CAT_BREEDS[0]);
     const customBreed = (document.getElementById("customBreedInput").value || "").trim();
     const resolvedBreed = (selectedBreed === "その他") ? (customBreed || "その他") : selectedBreed;
 
@@ -795,9 +801,8 @@
     const curYear = now.getFullYear();
     const resolvedAge = (age !== null) ? age : 1;
     const isEstimatedYear = !petBirthDate;
-    const birthYear = petBirthDate
-      ? parseInt(petBirthDate.split("-")[0], 10)
-      : (curYear - resolvedAge);
+    const parsedBirthYear = petBirthDate ? parseInt(String(petBirthDate).split("-")[0], 10) : NaN;
+    const birthYear = Number.isFinite(parsedBirthYear) ? parsedBirthYear : (curYear - resolvedAge);
 
     const petZodiac = getZodiacJp(birthYear);
     const stageLabel = getAgeStageJp(resolvedAge);
@@ -810,11 +815,13 @@
     let ownerOhang = "";
     let ownerInfoText = ownerName;
     if (ownerBirthDate) {
-      const oy = parseInt(ownerBirthDate.split("-")[0], 10);
-      const oz = getZodiacJp(oy);
-      ownerEto = oz.eto;
-      ownerOhang = oz.ohang;
-      ownerInfoText = ownerName + "（" + oy + "年生まれ・" + oz.eto + "・" + oz.ohang + "）";
+      const oy = parseInt(String(ownerBirthDate).split("-")[0], 10);
+      if (Number.isFinite(oy)) {
+        const oz = getZodiacJp(oy);
+        ownerEto = oz.eto;
+        ownerOhang = oz.ohang;
+        ownerInfoText = ownerName + "（" + oy + "年生まれ・" + oz.eto + "・" + oz.ohang + "）";
+      }
     }
 
     const metaLine =
@@ -859,8 +866,8 @@
     const seed = getSeedFromInputs(draftData);
     const cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 10 + (seed % 7));
     const afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
-    const cautionEndStr = formatFullDateWithWeekday(cautionEndDt);
-    const afterStartStr = formatFullDateWithWeekday(afterStartDt);
+    const cautionEndStr = formatJpFullDateWithWeekday(cautionEndDt);
+    const afterStartStr = formatJpFullDateWithWeekday(afterStartDt);
 
     const ohangFlowDesc = OHANG_FLOW_JP[petZodiac.ohang] || OHANG_FLOW_JP["土"];
     const breedLinkSentence = (selectedBreed && selectedBreed !== "その他" && selectedBreed !== "ミックス")
@@ -1364,14 +1371,6 @@
     }
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function updateCashCodePreview() {
     const methodEl = document.getElementById("cashMethodSelect");
     const badgeEl = document.getElementById("generatedCashCode");
@@ -1581,7 +1580,9 @@
   }
 
   window.addEventListener("DOMContentLoaded", function () {
-    syncBreedOptions("cat", "ロシアンブルー");
+    const speciesSelect = document.getElementById("animalSpecies");
+    const initialSpecies = (speciesSelect && speciesSelect.value === "dog") ? "dog" : "cat";
+    syncBreedOptions(initialSpecies, initialSpecies === "cat" ? "ロシアンブルー" : null);
     clearDetailedDOM();
     syncPaidBanner();
     syncFreePreviewVisibility();
@@ -1620,7 +1621,10 @@
           verifiedPayment.ok === true &&
           Number(verifiedPayment.amount) === PAYMENT_AMOUNT_JPY &&
           savedReport &&
-          savedReport.petName
+          savedReport.petName &&
+          savedReport.colorPlan &&
+          Array.isArray(savedReport.colorPlan.items) &&
+          savedReport.colorPlan.items.length >= 3
         ) {
           currentReportData = savedReport;
           const sp = savedReport.species === "dog" ? "dog" : "cat";
