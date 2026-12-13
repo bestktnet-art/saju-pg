@@ -85,7 +85,7 @@
   .btn-pdf:hover { background: #3f2b52; }
   .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
 
-  /* 동의 체크 및 하단 고지/사업자 정보 */
+  /* 同意 체크 및 하단 고지/사업자 정보 */
   .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
@@ -485,7 +485,7 @@
   ];
 
   const MSG_A_LIST = [
-    ["오늘 하루 무리하지 않았는지 궁금해서 남겨요. 편할 때 가볍게 답장 주시면 좋겠어요.", "곁에 있는 사람들 생각하다가 네가 문득 떠올라서 편하게 안부 전하게 돼요.", "다음에 날 맞을 때 조용한 자리에서 차 한잔하면서 편하게 이야기 나누면 좋겠어요."],
+    ["오늘 하루 무리하지 않았는지 궁금해서 남겨요. 편할 때 가볍게 답장 주시면 좋겠어요.", "곁에 있는 사람들 생각하다가 문득 떠올라서 편하게 안부 전하게 돼요.", "다음에 날 맞을 때 조용한 자리에서 차 한잔하면서 편하게 이야기 나누면 좋겠어요."],
     ["오늘 나눈 대화가 오래 남아서 인사 전하게 돼요. 천천히 답장 주셔도 괜찮아요.", "바쁜 와중에도 틈 내서 안부 물어보게 돼요. 요즘 마음은 좀 편하신가요?", "무리 없는 날에 가볍게 산책하거나 차 마시면서 편하게 이야기 나누면 좋겠어요."],
     ["요즘 관심 있는 이야기가 비슷해서 반가웠어요. 편할 때 편하게 연락 주시면 좋겠어요.", "하루 마무리 잘하고 계신가요? 부담 없을 때 근황 들려주시면 반가울 것 같아요.", "날씨 좋은 날 편한 차림으로 가볍게 한 끼 나누면서 이야기 나누면 좋겠어요."]
   ];
@@ -531,6 +531,7 @@
     "내 일상의 균형을 지키며 대화를 이어갈 때 자연스러운 호감이 자라는 흐름입니다. 결제 후 5개 섹션과 한 장 요약 PDF를 확인하실 수 있습니다."
   ];
 
+  // 사전 A(홀수 월) 및 사전 B(짝수 월) 60갑자 개별 데이터 구축
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
@@ -541,9 +542,9 @@
     const gFull = CHEONGAN[gIdx] + JIJI[jIdx];
     const oh = OHANG_BY_GAN[gIdx] || "토(土)";
 
-    const pa = PARTNER_60_A[idx % PARTNER_60_A.length];
-    const pla = PLACES_60_A[idx % PLACES_60_A.length];
-    const ma = MSG_A_LIST[idx % MSG_A_LIST.length];
+    const pa = PARTNER_60_A[(idx * 3 + gIdx) % PARTNER_60_A.length];
+    const pla = PLACES_60_A[(idx * 5 + jIdx) % PLACES_60_A.length];
+    const ma = MSG_A_LIST[(idx + g_i) % MSG_A_LIST.length];
 
     DICT_A_60[gShort] = {
       index: idx,
@@ -571,9 +572,9 @@
       sheetStance: gShort + " 흐름에서는 꾸준한 답장과 여유 있는 대화 템포를 살피며 거리를 좁혀 보세요."
     };
 
-    const pb = PARTNER_60_B[(idx + 3) % PARTNER_60_B.length];
-    const plb = PLACES_60_B[(idx + 1) % PLACES_60_B.length];
-    const mb = MSG_B_LIST[(idx + 1) % MSG_B_LIST.length];
+    const pb = PARTNER_60_B[(idx * 5 + j_i + 1) % PARTNER_60_B.length];
+    const plb = PLACES_60_B[(idx * 3 + j_i + 2) % PLACES_60_B.length];
+    const mb = MSG_B_LIST[(idx + j_i) % MSG_B_LIST.length];
 
     DICT_B_60[gShort] = {
       index: idx,
@@ -1396,6 +1397,14 @@
           "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
       }
     }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function updateVirtualAccountPreview() {
