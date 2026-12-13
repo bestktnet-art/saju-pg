@@ -204,7 +204,7 @@
     <button type="button" class="btn-primary" id="previewBtn">반려동물 운세 미리보기</button>
   </div>
 
-  <!-- 結果 및 맛보기 + 잠금 -->
+  <!-- 결과 및 맛보기 + 잠금 -->
   <div class="section" id="resultSection">
     <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 반려동물 운세 상세 풀이가 열렸습니다.</div>
     <div id="matchBadgeArea"></div>
@@ -458,11 +458,31 @@
   ];
 
   const OHANG_FLOW = {
-    "수(水)": "유연하게 분위기를 읽으며 정서적 교감에 민감하게 반응하는 물의 기운",
-    "토(土)": "자기만의 자리와 안정감을 소중히 여기며 묵직한 신뢰를 다지는 흙의 기운",
-    "목(木)": "스스로 움직이는 리듬과 탐구심이 살아나며 자발적 호흡이 중요한 나무의 기운",
-    "화(火)": "온기와 생동감이 살아 있어 다정한 반응과 활기가 도는 불의 기운",
-    "금(金)": "단단한 기준과 규칙성이 잡혔을 때 마음이 차분해지는 쇠의 기운"
+    "수(水)": "주변 공기를 빠르게 읽으며 정서적 교감에 민감하게 반응하는 물 기운",
+    "토(土)": "안정된 자리와 일상의 기준을 소중히 여기며 묵직하게 마음을 다지는 흙 기운",
+    "목(木)": "스스로 움직이는 리듬과 탐구심이 돋보이며 자발적인 호흡이 살아나는 나무 기운",
+    "화(火)": "온기와 생동감이 살아 있어 다정한 반응과 활기가 도는 불 기운",
+    "금(金)": "분명한 기준과 규칙성이 잡혔을 때 마음이 또렷해지는 쇠 기운"
+  };
+
+  const BREED_TEMPERAMENT = {
+    "푸들": { adj: "영리하고 활기찬", link: "활동적인 에너지와 오행 흐름이 어우러져 반응이 빠른 편입니다." },
+    "말티즈": { adj: "다정하고 애교가 넘치는", link: "곁에 가까이 다가오며 오행 흐름에 따라 기분 표현이 섬세한 편입니다." },
+    "치와와": { adj: "당차고 자기 주장이 뚜렷한", link: "작은 체구에도 오행 기운의 선이 분명해 호불호가 또렷한 편입니다." },
+    "셰퍼드": { adj: "집중력과 책임감이 돋보이는", link: "오행의 중심이 탄탄하게 잡혀 규칙적인 호흡에서 안정감을 느끼는 편입니다." },
+    "포메라니안": { adj: "발랄하고 에너지가 넘치는", link: "경쾌한 움직임과 오행의 활기가 만나 주변 분위기에 빠르게 반응하는 편입니다." },
+    "골든리트리버": { adj: "온화하고 포용력이 넓은", link: "오행 기운이 넉넉하게 흐르며 함께하는 사람과 호흡을 맞추기 쉬운 편입니다." },
+    "비숑프리제": { adj: "명랑하고 장난기가 풍부한", link: "오행의 밝은 기운이 살아 있어 놀이 속에서 경쾌한 매력이 돋보이는 편입니다." },
+    "시추": { adj: "느긋하고 여유가 느껴지는", link: "오행 흐름을 급하게 몰아붙이기보다 천천히 쉬어 가며 균형을 잡는 편입니다." },
+    "러시안블루": { adj: "조용하고 신중하게 살피는", link: "오행 기운을 차분히 가라앉히며 신뢰가 쌓인 뒤 마음을 여는 편입니다." },
+    "코리안숏헤어": { adj: "민첩하고 눈치가 빠른", link: "오행 감각이 또렷해 공간의 변화와 소리·움직임을 금방 알아차리는 편입니다." },
+    "먼치킨": { adj: "호기심이 많고 아기자기한", link: "오행 기운이 가볍게 흐르며 짧은 동선에서도 재미를 찾아내는 편입니다." },
+    "스코티시폴드": { adj: "온순하고 조용한 시간을 즐기는", link: "오행의 부드러운 결을 따라 차분한 자리에서 안정을 찾는 편입니다." },
+    "랙돌": { adj: "다정하고 느긋하게 기대는", link: "오행의 온기가 잔잔히 퍼지며 편안한 품에서 긴장을 푸는 편입니다." },
+    "뱅갈": { adj: "활동적이고 탐험심이 강한", link: "오행의 활기찬 에너지가 살아 있어 움직임이 있는 놀이에서 몰입도가 높아지는 편입니다." },
+    "페르시안": { adj: "정적인 분위기를 선호하는", link: "오행의 차분한 기운이 중심을 잡아 소음이나 급한 움직임 없이 조용히 쉬는 편입니다." },
+    "믹스": { adj: "유연하고 상황에 잘 녹아드는", link: "오행의 여러 기운이 두루 어우러져 환경에 맞춰 자연스럽게 적응하는 편입니다." },
+    "기타": { adj: "개성 있는 리듬을 지닌", link: "오행 흐름이 뚜렷하게 나타나 나름의 생활 속도를 만들어 가는 편입니다." }
   };
 
   const OHANG_COLOR_KR = {
@@ -487,39 +507,6 @@
     action: "힌트: 바로 건넬 수 있는 한마디 3개와 피해야 할 행동 4개는 결제 후 표시됩니다."
   };
 
-  const PET_MESSAGES_POOL = [
-    [
-      "오늘도 내 곁에 조용히 머물러 줘서 고마워, 네가 편하면 나도 참 좋아.",
-      "오늘은 정해진 특식과 휴식으로 몸과 마음 둘 다 든든하게 채우자.",
-      "편한 자리에서 푹 쉬고, 다가오고 싶을 때 언제든 살며시 알려 줘."
-    ],
-    [
-      "함께 지내는 시간 덕분에 하루가 한결 따뜻해져, 늘 고마워.",
-      "네 리듬에 맞춰 천천히 갈 테니까 서두르지 말고 편하게 있어 줘.",
-      "오늘도 네가 좋아하는 방식으로 기분 좋게 쉬어 보자."
-    ],
-    [
-      "곁에서 다정하게 있어 주는 것만으로도 큰 힘이 돼, 정말 고마워.",
-      "천천히 쉬면서 컨디션 잘 챙기고, 기분 좋을 때 가볍게 놀자.",
-      "오늘 하루도 네가 안심할 수 있는 자리에서 편안히 보내자."
-    ]
-  ];
-
-  const PET_AVOID_POOL = [
-    [
-      "컨디션이 가라앉은 날 큰 소리나 갑작스러운 움직임으로 놀라게 하는 행동",
-      "낮잠이나 휴식 시간에 억지로 안거나 놀이를 이어가려 하는 것",
-      "식사량·사료 종류를 한꺼번에 바꾸거나 간식을 과도하게 급여하는 습관",
-      "몸짓이나 식욕 변화를 가볍게 넘기고 수의사 확인을 미루는 태도"
-    ],
-    [
-      "낯선 자극이나 혼잡한 공간에 무리하게 데리고 나가 에너지를 소진시키는 행동",
-      "보호자의 조급함이나 짜증을 그대로 드러내며 재촉하듯 다가가는 태도",
-      "간식이나 놀이를 과도하게 쥐여 주며 식사 균형을 흐트러뜨리는 행동",
-      "휴식이 필요한 순간에도 계속 주의를 끌려 해 긴장을 풀지 못하게 하는 행동"
-    ]
-  ];
-
   const PAYMENT_AMOUNT = 19900;
   const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
   const TEST_PW_PREFIX = "00";
@@ -539,15 +526,22 @@
       .replace(/"/g, "&quot;");
   }
 
-  function josaTopic(word) {
-    if (!word) return "는";
+  function hasJongsung(word) {
+    if (!word) return false;
     const lastChar = String(word).trim().slice(-1);
     const code = lastChar.charCodeAt(0);
     if (code >= 0xAC00 && code <= 0xD7A3) {
-      const jong = (code - 0xAC00) % 28;
-      return jong !== 0 ? "은" : "는";
+      return ((code - 0xAC00) % 28) !== 0;
     }
-    return "는";
+    return false;
+  }
+
+  function josaTopic(word) {
+    return hasJongsung(word) ? "은" : "는";
+  }
+
+  function josaWith(word) {
+    return hasJongsung(word) ? "과" : "와";
   }
 
   function syncBreedOptions(species, selectedBreed) {
@@ -603,7 +597,21 @@
     return "성년기(" + numAge + "세)";
   }
 
-  // 반려견·반려묘별 소품 3~4개와 오행 연결 이유 생성
+  function calcHealthDates(now, petDdi, petOh, age, seed) {
+    const ohOffset = String(petOh || "").length;
+    const ddiOffset = String(petDdi || "").length;
+    const ageOffset = age >= 7 ? 4 : (age <= 1 ? 2 : 0);
+    const spanDays = 7 + ((seed + ohOffset * 3 + ddiOffset * 2 + ageOffset) % 15);
+    const cautionEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + spanDays);
+    const afterStart = new Date(cautionEnd.getFullYear(), cautionEnd.getMonth(), cautionEnd.getDate() + 1);
+    return {
+      cautionEnd: cautionEnd,
+      afterStart: afterStart,
+      cautionEndStr: formatFullDateWithWeekday(cautionEnd),
+      afterStartStr: formatFullDateWithWeekday(afterStart)
+    };
+  }
+
   function buildColorItemsPrescription(petOh, ownerOh, species) {
     const safePetOh = OHANG_COLOR_KR[petOh] ? petOh : "토(土)";
     const safeOwnerOh = OHANG_COLOR_KR[ownerOh] ? ownerOh : safePetOh;
@@ -676,11 +684,11 @@
         "같은 " + petOh + " 기운이 만나 닮은 흐름이 강하므로, 함께 머무는 시간과 각자 쉬는 시간의 균형을 맞춰 주면 좋습니다.";
     } else if (generates[ownerOh] === petOh) {
       baseRel =
-        "보호자님의 " + ownerOh + " 기운이 " + petName + josa + " 지닌 " + petOh +
+        "보호자님의 " + ownerOh + " 기운이 " + petName + josa + " 품은 " + petOh +
         " 기운을 살려 주는 상생 흐름이라, 정성껏 돌볼수록 안정감이 커집니다.";
     } else if (generates[petOh] === ownerOh) {
       baseRel =
-        petName + josa + " 지닌 " + petOh + " 기운이 보호자님의 " + ownerOh +
+        petName + josa + " 품은 " + petOh + " 기운이 보호자님의 " + ownerOh +
         " 기운을 북돋는 흐름이라, 서로의 존재가 일상에 활기를 더해 줍니다.";
     } else {
       baseRel =
@@ -697,6 +705,55 @@
       colorPlan.itemNamesText + " (" + colorPlan.items.length + "가지 소품)에 담아 활용해 보세요. " +
       reasonText
     );
+  }
+
+  function buildTailoredMessages(petName, species, age, resolvedBreed, petDdi, seed) {
+    const topicJosa = josaTopic(petName);
+    if (age >= 7) {
+      return [
+        "오늘도 곁에서 조용히 쉬어 줘서 고마워, " + petName + topicJosa + " 편하면 나도 참 든든해.",
+        "물도 잘 마시고 밥도 맛있게 먹어 줘서 고마워, " + resolvedBreed + " 컨디션 살피며 천천히 가자.",
+        "포근한 자리에서 푹 쉬고, 기분 좋을 때 살짝 다가와 줘."
+      ];
+    }
+    if (species === "dog") {
+      return [
+        petName + "야, 오늘도 내 곁에 와 줘서 고마워, " + petDdi + " 기운처럼 씩씩하고 사랑스러워.",
+        "산책하고 놀 때 네가 웃는 모습 보면 오늘 하루 피로가 싹 풀린다.",
+        "좋아하는 소품 곁에서 편하게 쉬고, 내일도 같이 기분 좋게 걸어 보자."
+      ];
+    }
+    return [
+      petName + "야, 오늘도 조용히 곁에 머물러 줘서 고마워, 네가 편하면 집안 공기가 따뜻해져.",
+      "네가 쉬고 싶을 때는 충분히 쉬게 해 줄 테니까 마음 편히 있어 줘.",
+      "기분 좋을 때 살짝 다가와 주는 그 순간이 나에게는 큰 선물이야."
+    ];
+  }
+
+  function buildTailoredAvoids(species, age, seed) {
+    const fourthItem = (age >= 7)
+      ? "체중·음수량·활력·배변 변화를 가볍게 넘기고 정기 검진이나 수의사 확인을 미루는 태도"
+      : "식욕·활력·배변의 변화를 가볍게 넘기고 이상 징후가 이어질 때 수의사 확인을 미루는 태도";
+
+    if (seed % 2 === 0) {
+      return [
+        "컨디션이나 기분이 가라앉은 날 큰 소리나 갑작스러운 움직임으로 놀라게 하는 행동",
+        "낮잠이나 휴식 시간에 억지로 안거나 놀이를 이어가려 하는 것",
+        "식사량·사료 종류를 한꺼번에 바꾸거나 간식을 과도하게 급여하는 습관",
+        fourthItem
+      ];
+    }
+
+    const activeNote = species === "dog"
+      ? "외출이나 놀이 시간에 무리하게 속도를 강요해 지치게 하는 행동"
+      : "조용히 쉬고 싶은 공간까지 억지로 손길을 뻗어 긴장을 풀지 못하게 하는 행동";
+
+    return [
+      activeNote,
+      "바쁘거나 마음이 조급할 때 큰 목소리나 재촉하는 듯한 태도로 다가가는 것",
+      "좋아하는 특식이나 간식을 과도하게 주어 식사 균형을 흐트러뜨리는 행동",
+      fourthItem
+    ];
   }
 
   function formatFullDateWithWeekday(dateObj) {
@@ -797,6 +854,7 @@
     const petGenderLabel = petGenderCode === "M" ? "수컷" : "암컷";
     const petName = (document.getElementById("petName").value || "").trim() || "우리 아이";
     const petJosa = josaTopic(petName);
+    const petWithJosa = josaWith(petName);
     const selectedBreed = document.getElementById("petBreed").value || (species === "dog" ? DOG_BREEDS[0] : CAT_BREEDS[0]);
     const customBreed = (document.getElementById("customBreedInput").value || "").trim();
     const resolvedBreed = (selectedBreed === "기타") ? (customBreed || "기타 품종") : selectedBreed;
@@ -851,6 +909,7 @@
       speciesLabel: speciesLabel,
       petName: petName,
       petJosa: petJosa,
+      petWithJosa: petWithJosa,
       petGenderCode: petGenderCode,
       petGenderLabel: petGenderLabel,
       selectedBreed: selectedBreed,
@@ -883,53 +942,63 @@
     }
 
     const seed = getSeedFromInputs(draftData);
-    const cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 10 + (seed % 7));
-    const afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
-    const cautionEndStr = formatFullDateWithWeekday(cautionEndDt);
-    const afterStartStr = formatFullDateWithWeekday(afterStartDt);
+    const healthDates = calcHealthDates(now, petZodiac.ddi, petZodiac.ohang, resolvedAge, seed);
+    const cautionEndStr = healthDates.cautionEndStr;
+    const afterStartStr = healthDates.afterStartStr;
 
     const ohangFlowDesc = OHANG_FLOW[petZodiac.ohang] || OHANG_FLOW["토(土)"];
-    const breedLinkSentence = (selectedBreed && selectedBreed !== "기타" && selectedBreed !== "믹스")
-      ? (resolvedBreed + "의 차분한 결이 " + petZodiac.ohang + " 기운과 맞물려 조용한 신뢰감을 더해 줍니다. ")
-      : "";
+    const breedProfile = BREED_TEMPERAMENT[selectedBreed] || BREED_TEMPERAMENT["기타"];
 
     const summaryPersonality =
       "한 줄 요약: " + yearPrefix + " " + petZodiac.ddi + "인 " + petName + petJosa +
-      " " + petZodiac.ohang + " 흐름과 " + stageLabel + "에 맞춰 차분한 일상이 안정을 줍니다.";
+      " " + breedProfile.adj + " 결을 품고 " + stageLabel + "에 맞는 리듬을 찾아가는 흐름입니다.";
 
     const detailPersonality =
-      yearPrefix + " " + petZodiac.ddi + "해 흐름을 지닌 " + petName + petJosa +
-      " " + ohangFlowDesc + "이 드러나는 시기에 있습니다. " +
-      breedLinkSentence +
-      stageLabel + " 단계에서는 과도한 자극을 줄이고, 잠들기 전 조용한 환경을 마련해 주면 마음이 훨씬 편안해집니다. " +
-      petGenderLabel + " 특유의 생활 리듬을 서두르지 않고 지켜볼수록 " + petName + "의 애정 표현이 자연스럽게 살아납니다. " +
-      "억지로 기분을 끌어올리려 하기보다 곁에서 차분히 지켜봐 주는 손길이 든든한 기준이 됩니다. " +
-      "집안에서 자랑거리로 꺼내기 좋은, " + petName + "만의 다정하고 믿음직한 매력이 돋보이는 흐름입니다.";
+      yearPrefix + " " + petZodiac.ddi + "해 흐름을 따라 태어난 " + petName + petJosa +
+      " " + breedProfile.adj + " 성향과 " + ohangFlowDesc + "이 어우러지는 시기에 있습니다. " +
+      breedProfile.link + " " +
+      stageLabel + " 단계에서는 나이대에 맞는 활동량과 쉬는 시간의 균형을 맞춰 주면 마음이 한결 편안해집니다. " +
+      petGenderLabel + " 특유의 생활 호흡을 급하게 몰아붙이지 않고 지켜볼수록 " + petName + "의 매력이 자연스럽게 살아납니다. " +
+      "억지로 기분을 끌어올리려 하기보다 곁에서 차분히 살펴봐 주는 손길이 든든한 기준이 됩니다.";
 
+    const seniorCareNote = resolvedAge >= 7
+      ? "시니어 시기에는 정기 검진 주기와 체중 변화, 하루 음수량과 배변 상태를 꼼꼼히 기록해 두는 것이 큰 도움이 됩니다. "
+      : "식사량과 활동 후 숨 고르기 속도, 음수량을 규칙적으로 살펴보며 기본 컨디션을 지켜 주세요. ";
+
+    const meatCount = (seed % 2 === 0) ? "주 2회" : "주 3회";
     const feedPrescription = species === "cat"
-      ? "연령과 체중에 맞춘 사료를 정량 급여하고, 삶은 닭가슴살이나 흰살생선 소량 특식은 주 2회 이내, 간식 총량은 하루 섭취 열량의 10% 이내로 제한하며 염분·양념이 들어간 음식은 피하세요."
-      : "연령과 활동량에 맞춘 사료를 정량 급여하고, 삶은 소고기·닭가슴살 소량 특식은 주 2회 이내, 간식 총량은 하루 섭취 열량의 10% 이내로 조절하며 뼈·자극적인 양념 음식은 피하세요.";
+      ? "연령과 체중에 맞춘 사료를 정량 급여하고, 삶은 닭가슴살이나 흰살생선 특식은 " + meatCount + " 이내로 소량 급여하며 간식 총량은 하루 섭취 열량의 10% 이내로 제한하되 염분·양념 음식은 피하세요."
+      : "연령과 활동량에 맞춘 사료를 정량 급여하고, 삶은 소고기·닭가슴살 특식은 " + meatCount + " 이내로 소량 급여하며 간식 총량은 하루 섭취 열량의 10% 이내로 조절하되 뼈·자극적인 양념 음식은 피하세요.";
 
     const restAndPlayPrescription = species === "cat"
-      ? "낮잠을 방해하지 않는 바닥 위 조용한 쿠션이나 아늑한 숨숨집을 마련해 주시고, 하루 2~3회 5~10분씩 바닥 위 놀이로 에너지를 쓰게 하며 높은 곳 점프 착지 무리는 피하세요. 숨기가 길어지거나 그루밍 횟수가 달라지면 휴식이 더 필요하다는 신호로 살펴보세요."
+      ? "낮잠을 방해하지 않는 바닥 위 조용한 휴식 자리를 마련해 주시고, 하루 2~3회 5~10분씩 바닥 위 놀이로 에너지를 쓰게 하며 높은 곳 점프 착지 무리는 피하세요. 숨는 시간이 길어지거나 그루밍 횟수가 달라지면 휴식이 더 필요하다는 신호로 살펴보세요."
       : "외풍이 닿지 않는 바닥 위 포근한 침대를 휴식처로 두고, 하루 1~2회 15분 안팎의 노즈워크와 짧은 산책으로 에너지를 쓰게 하며 과격한 점프나 장시간 뛰기는 피하세요. 하품·입술 핥기가 잦아지거나 꼬리가 내려가면 긴장이나 피로 신호로 보고 쉬게 해 주세요.";
 
     const summaryEnv =
-      "한 줄 요약: " + petName + petJosa + " 주 2회 이내 소량 특식과 바닥 위 휴식·놀이, 스트레스 신호 조기 파악이 핵심입니다.";
+      "한 줄 요약: " + petName + petJosa + " " + meatCount + " 이내 소량 특식과 " + stageLabel + " 맞춤 루틴, 신호 살피기가 중요합니다.";
 
     const detailEnv =
-      feedPrescription + " " + restAndPlayPrescription + " " +
+      feedPrescription + " " + restAndPlayPrescription + " " + seniorCareNote +
       "식사 시간과 휴식 시간의 경계를 분명히 두면 " + petName + petJosa + " 하루 일과를 예측하기 쉬워집니다. " +
-      "놀이를 마친 뒤에는 스스로 물러나 쉴 수 있도록 여백을 남겨 주세요. " +
-      "작은 변화라도 스트레스 신호가 보이면 조용한 공간에서 숨을 고르게 돕는 것이 좋습니다.";
+      "놀이를 마친 뒤에는 스스로 물러나 쉴 수 있도록 여백을 남겨 주세요.";
+
+    const healthFocusByOhang = {
+      "목(木)": "관절과 근육의 긴장 풀기, 산책·놀이 전후 몸풀기",
+      "화(火)": "열감과 흥분 가라앉히기, 휴식 시간 확보",
+      "토(土)": "소화 리듬과 체중·식사량 변화 살피기",
+      "금(金)": "건조한 공기와 호흡기·피부 컨디션 살피기",
+      "수(水)": "체온 유지와 음수량·휴식 리듬 살피기"
+    };
+    const focusPoint = healthFocusByOhang[petZodiac.ohang] || "일교차와 컨디션 변화 살피기";
 
     const summaryHealth =
       "한 줄 요약: " + cautionEndStr + "까지는 조심하시고, " + afterStartStr + " 이후부터 잘 풀립니다.";
 
     const detailHealth =
-      cautionEndStr + "까지는 컨디션과 일교차 변화를 살피며 조심하시고, " + afterStartStr + " 이후부터 한결 편안한 흐름이 이어집니다. " +
-      "이 기간에는 아침저녁 기온 차와 실내 건조함으로 인한 호흡기·관절·소화 리듬 변화를 세심하게 살펴 주세요. " +
-      stageLabel + " 흐름에서는 갑작스러운 온도 변화나 컨디션 저하가 눈에 띄기 쉬우니 미지근한 물과 포근한 보온 환경을 챙겨 주시면 좋습니다. " +
+      cautionEndStr + "까지는 조심하시고, " + afterStartStr + " 이후부터 잘 풀립니다. " +
+      yearPrefix + " " + petZodiac.ddi + "(" + petZodiac.ohang + ")와 " + stageLabel +
+      " 흐름에서는 " + focusPoint + "에 특히 신경 써 주시면 좋습니다. " +
+      (resolvedAge >= 7 ? "고령 시기이므로 정기 검진 일정과 체중·음수량 체크를 함께 이어가 주세요. " : "") +
       "본 안내에 적힌 날짜와 풀이는 참고용 흐름이며, 질병을 단정하거나 진단하는 의학적 판단이 아닙니다. " +
       "식욕 저하·무기력·구토나 설사 등 평소와 다른 징후가 보이면 미루지 말고 수의사 진료를 통해 확인하세요.";
 
@@ -939,18 +1008,21 @@
       : ("주인님과 " + petName + "(" + petZodiac.ddi + " · " + petZodiac.ohang + ")의 띠 흐름을 보면, " + petZodiac.ohang + " 결을 존중하며 차분한 일상을 나눌 때 호흡이 맞춰지기 좋습니다. " + describeOhangRelation(petName, petZodiac.ohang, petZodiac.ohang, colorPlan));
 
     const summaryBond =
-      "한 줄 요약: " + petName + " & 주인님 궁합 행운 색깔은 " + colorPlan.colorName + "이며, " + colorPlan.itemNamesText + " (" + colorPlan.items.length + "가지 소품)에 활용하면 좋습니다.";
+      "한 줄 요약: " + petName + petWithJosa + " 주인님 궁합 행운 색깔은 " + colorPlan.colorName +
+      "이며, " + colorPlan.itemNamesText + " (" + colorPlan.items.length + "가지 소품)에 활용하면 좋습니다.";
 
     const detailBond =
       bondText + " " +
       "함께 보내는 시간 속에서 서로의 생활 습관과 정서적 온기를 자연스럽게 주고받으며 유대가 깊어집니다. " +
       "한쪽이 바쁘거나 마음이 급할 때 " + petName + "의 반응 속도를 기다리지 못하고 재촉하거나 다그치듯 다가갈 때 호흡이 어긋나기 쉽습니다. " +
       "다정한 목소리로 신호를 맞추면 서로에게 큰 위안이 됩니다. " +
-      petName + petJosa + " 스스로 다가올 때 따뜻하게 맞아 주고 물러날 때 기다려 주는 호흡이 중요합니다. " +
-      "꾸준한 다정함이 쌓일수록 " + petName + "와 함께하는 일상이 더욱 단단해집니다.";
+      petName + petJosa + " 스스로 다가올 때 따뜻하게 맞아 주고 물러날 때 기다려 주는 호흡이 중요합니다.";
 
     const summaryAction =
       "한 줄 요약: " + petName + "에게 전할 한마디 3가지와 일상에서 피해야 할 행동 4가지를 확인해 보세요.";
+
+    const msgs = buildTailoredMessages(petName, species, resolvedAge, resolvedBreed, petZodiac.ddi, seed);
+    const avoids = buildTailoredAvoids(species, resolvedAge, seed);
 
     currentReportData = Object.assign({}, draftData, {
       pairSig: pairSig,
@@ -965,8 +1037,8 @@
       summaryBond: summaryBond,
       detailBond: detailBond,
       summaryAction: summaryAction,
-      recommendedMessages: PET_MESSAGES_POOL[seed % PET_MESSAGES_POOL.length],
-      avoidActions: PET_AVOID_POOL[seed % PET_AVOID_POOL.length]
+      recommendedMessages: msgs,
+      avoidActions: avoids
     });
 
     renderReportToDOM(currentReportData, false);
