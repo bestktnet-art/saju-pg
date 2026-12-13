@@ -429,26 +429,15 @@
 
   const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
 
-  const SOLAR_MONTH_WOLUN = {
-    1: "정(丁)축(丑)",
-    2: "무(戊)인(寅)",
-    3: "기(己)묘(卯)",
-    4: "경(庚)진(辰)",
-    5: "신(辛)사(巳)",
-    6: "임(壬)오(午)",
-    7: "계(癸)미(未)",
-    8: "갑(甲)신(申)",
-    9: "을(乙)유(酉)",
-    10: "병(丙)술(戌)",
-    11: "정(丁)해(亥)",
-    12: "무(戊)자(子)"
-  };
-
-  const MID_LONG_WINDOWS = [
-    { date: new Date(2027, 2, 6), wolun: "기(己)묘(卯)", phrase: "일주 지지가 묘목(卯)과 유금(酉)이 묘유충(卯酉沖)을 지나 호흡이 맞춰지는 시점" },
-    { date: new Date(2027, 3, 5), wolun: "경(庚)진(辰)", phrase: "일주 지지가 진토(辰)와 술토(戌)가 진술충(辰戌沖)의 매듭을 풀고 안정되는 시점" },
-    { date: new Date(2027, 4, 5), wolun: "신(辛)사(巳)", phrase: "일주 지지가 사화(巳)와 해수(亥)가 사해충(巳亥沖)을 지나 흐름이 정돈되는 시점" },
-    { date: new Date(2027, 5, 6), wolun: "임(壬)오(午)", phrase: "일주 지지가 자수(子)와 오화(午)가 자오충(子午沖)을 풀고 합세로 이어지는 시점" }
+  const TIMING_CANDIDATES = [
+    { y: 2027, m: 3, d: 6, phrase: "일주 지지가 묘목(卯)과 유금(酉)이 묘유충(卯酉沖)을 지나 호흡이 맞춰지는 시점" },
+    { y: 2027, m: 3, d: 18, phrase: "일주 지지가 묘목(卯)과 술토(戌)가 묘술육합(卯戌六合)으로 맞물리며 온기가 도는 시점" },
+    { y: 2027, m: 4, d: 5, phrase: "일주 지지가 진토(辰)와 술토(戌)가 진술충(辰戌沖)의 매듭을 풀고 안정되는 시점" },
+    { y: 2027, m: 4, d: 17, phrase: "일주 지지가 진토(辰)와 유금(酉)이 진유육합(辰酉六合)으로 짝을 이루는 시점" },
+    { y: 2027, m: 5, d: 5, phrase: "일주 지지가 사화(巳)와 해수(亥)가 사해충(巳亥沖)을 지나 흐름이 정돈되는 시점" },
+    { y: 2027, m: 5, d: 19, phrase: "일주 지지가 사화(巳)와 신금(申)이 사신육합(巳申六合)으로 호흡을 맞추는 시점" },
+    { y: 2027, m: 6, d: 6, phrase: "일주 지지가 자수(子)와 오화(午)가 자오충(子午沖)을 풀고 합세로 이어지는 시점" },
+    { y: 2027, m: 6, d: 18, phrase: "일주 지지가 오화(午)와 미토(未)가 오미육합(午未六合)으로 조화를 이루는 시점" }
   ];
 
   const PARTNER_TRAITS_20 = [
@@ -772,8 +761,8 @@
     const dictRef = DICT_A_60[ganjiShort] || DICT_A_60["갑자"];
     const idx = dictRef.index;
     const dJiFull = JIJI[dayCycle % 12];
-    const win = MID_LONG_WINDOWS[(idx + seed) % MID_LONG_WINDOWS.length];
-    const openDt = win.date;
+    const win = TIMING_CANDIDATES[(idx * 3 + seed) % TIMING_CANDIDATES.length];
+    const openDt = new Date(win.y, win.m - 1, win.d);
     const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
     const pStr = formatFullDateWithWeekday(prevDt);
     const oStr = formatFullDateWithWeekday(openDt);
