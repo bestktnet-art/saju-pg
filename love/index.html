@@ -85,7 +85,7 @@
   .btn-pdf:hover { background: #3f2b52; }
   .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
 
-  /* 同意 체크 및 하단 고지/사업자 정보 */
+  /* 동의 체크 및 하단 고지/사업자 정보 */
   .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
@@ -108,7 +108,7 @@
   .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
   .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
 
-  /* 決済モーダル & 規約モーダル */
+  /* 결제 모달 & 약관 모달 */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
   .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
@@ -191,7 +191,7 @@
     <button type="button" class="btn-primary" id="previewBtn">연애운 미리보기</button>
   </div>
 
-  <!-- 結果 및 맛보기 + 잠금 -->
+  <!-- 결과 및 맛보기 + 잠금 -->
   <div class="section" id="resultSection">
     <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 연애운 상세 풀이가 열렸습니다.</div>
     <div id="matchBadgeArea"></div>
@@ -485,16 +485,17 @@
     { place: "한적한 전시장이나 책방 주변 카페", why: "여유로운 공기 속에서 서로의 가치관과 생활 감각을 무리 없이 나누기 좋기 때문입니다." }
   ];
 
+  // 명령조(~줘, ~봐, ~가자 등) 없이 자연스럽게 제안·안부로만 구성한 한마디
   const MSG_A_LIST = [
-    ["오늘 하루 무리하지 않았어? 편할 때 가볍게 답장 남겨도 돼.", "곁에 있는 사람들 생각하다가 네가 문득 떠올라서 편하게 안부 전하게 돼.", "다음에 날 맞을 때 조용한 자리에서 차 한잔하면서 편하게 이야기 나누게 되길 바라."],
-    ["오늘 나눈 대화가 오래 남아서 인사 전해. 천천히 답장 줘도 괜찮아.", "바쁜 와중에도 틈 내서 안부 물어보게 돼. 요즘 마음은 좀 편해?", "무리 없는 날에 가볍게 산책하거나 차 마시면서 편하게 이야기 나누면 좋겠어."],
-    ["요즘 관심 있는 이야기가 비슷해서 반가웠어. 편할 때 편하게 연락 남겨도 돼.", "하루 마무리 잘하고 있어? 부담 없을 때 근황 들려주면 반가울 것 같아.", "날씨 좋은 날 편한 차림으로 가볍게 한 끼 나누면서 이야기 나누면 좋겠어."]
+    ["오늘 하루 무리하지 않았는지 궁금해서 남겨요. 편할 때 가볍게 답장 주시면 좋겠어요.", "곁에 있는 사람들 생각하다가 문득 떠올라서 편하게 안부 전하게 돼요.", "다음에 날 맞을 때 조용한 자리에서 차 한잔하면서 편하게 이야기 나누면 좋겠어요."],
+    ["오늘 나눈 대화가 오래 남아서 인사 전하게 돼요. 천천히 답장 주셔도 괜찮아요.", "바쁜 와중에도 틈 내서 안부 물어보게 돼요. 요즘 마음은 좀 편하신가요?", "무리 없는 날에 가볍게 산책하거나 차 마시면서 편하게 이야기 나누면 좋겠어요."],
+    ["요즘 관심 있는 이야기가 비슷해서 반가웠어요. 편할 때 편하게 연락 주시면 좋겠어요.", "하루 마무리 잘하고 계신가요? 부담 없을 때 근황 들려주시면 반가울 것 같아요.", "날씨 좋은 날 편한 차림으로 가볍게 한 끼 나누면서 이야기 나누면 좋겠어요."]
   ];
 
   const MSG_B_LIST = [
-    ["요즘 어떻게 지내? 바쁜 일 끝나고 한숨 돌릴 때 편하게 답장 남겨도 돼.", "오늘 대화하면서 마음이 참 편했어. 다음에 날 맞을 때 또 편하게 이야기 나누면 좋겠어.", "주변에 마음이 통하는 사람이 많지 않은데, 편하게 안부 나누면 반가울 것 같아."],
-    ["오늘 하루도 수고 많았어. 여유 생길 때 가볍게 인사 전해 줘.", "갑자기 안부가 궁금해서 안부 남겨 보게 돼. 요즘 푹 쉬고 있어?", "편한 날에 산책길 걷다가 조용한 카페에서 차 한잔 같이 하면 좋겠어."],
-    ["말을 아끼지 않고 편하게 대해 줘서 고마웠어. 천천히 답장 줘도 괜찮아.", "요즘 생활 리듬은 어때? 무리하지 않고 잘 지냈으면 좋겠어.", "다음에 시간 맞을 때 부담 없는 자리에서 가볍게 얼굴 보면 반가울 것 같아."]
+    ["요즘 어떻게 지내시는지 궁금해서 남겨요. 바쁜 일 끝나고 한숨 돌릴 때 편하게 답장 주시면 좋겠어요.", "오늘 대화하면서 마음이 참 편했어요. 다음에 날 맞을 때 또 편하게 이야기 나누면 좋겠어요.", "주변에 마음이 통하는 사람이 많지 않은데, 편하게 안부 나누면 반가울 것 같아요."],
+    ["오늘 하루도 수고 많으셨어요. 여유 생길 때 가볍게 인사 전해 주시면 좋겠어요.", "갑자기 안부가 궁금해서 안부 남겨 보게 돼요. 요즘 푹 쉬고 계신가요?", "편한 날에 산책길 걷다가 조용한 카페에서 차 한잔 같이 하면 좋겠어요."],
+    ["말을 아끼지 않고 편하게 대해 주셔서 고마웠어요. 천천히 답장 주셔도 괜찮아요.", "요즘 생활 리듬은 어떠신가요? 무리하지 않고 잘 지내셨으면 좋겠어요.", "다음에 시간 맞을 때 부담 없는 자리에서 가볍게 얼굴 뵈면 반가울 것 같아요."]
   ];
 
   const AVOID_A_LIST = [
@@ -536,75 +537,73 @@
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
-  (function buildDictionariesAB() {
-    for (let idx = 0; idx < 60; idx++) {
-      const gIdx = idx % 10;
-      const jIdx = idx % 12;
-      const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
-      const gFull = CHEONGAN[gIdx] + JIJI[jIdx];
-      const oh = OHANG_BY_GAN[gIdx] || "토(土)";
+  for (let idx = 0; idx < 60; idx++) {
+    const gIdx = idx % 10;
+    const jIdx = idx % 12;
+    const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
+    const gFull = CHEONGAN[gIdx] + JIJI[jIdx];
+    const oh = OHANG_BY_GAN[gIdx] || "토(土)";
 
-      const pa = PARTNER_60_A[idx % PARTNER_60_A.length];
-      const pla = PLACES_60_A[idx % PLACES_60_A.length];
-      const ma = MSG_A_LIST[idx % MSG_A_LIST.length];
+    const pa = PARTNER_60_A[idx % PARTNER_60_A.length];
+    const pla = PLACES_60_A[idx % PLACES_60_A.length];
+    const ma = MSG_A_LIST[idx % MSG_A_LIST.length];
 
-      DICT_A_60[gShort] = {
-        index: idx,
-        soft: "명리학의 " + gFull + "(" + oh + ") 결을 보면, " + (idx + 1) + "번째 흐름에서 말끝에 다정한 온기를 한 번 더 실어 줄 때 주변 관계가 한결 부드럽게 열립니다.",
-        eye: gShort + " 흐름에서 주변을 돌아보면 생활 수준과 현실 감각이 맞는 남자가 이미 곁에 있을 수 있으며, 겉보기에 무난해 보여도 끝까지 결말이 좋은 인연인지 살펴보시고 전혀 아니라고 생각했던 분이 속이 꽉 찬 그분일 수 있으니 놓치지 마세요.",
-        partner: "어울리는 상대는 " + pa.partner + "입니다. " + pa.why,
-        place: "편한 만남 장소로는 " + pla.place + "를 권해 드립니다. " + pla.why,
-        msgs: [
-          ma[0] + " (" + gShort + "·" + (idx + 1) + "번 결)",
-          ma[1] + " (" + oh + " 호흡)",
-          ma[2] + " (" + pla.place + ")"
-        ],
-        avoids: [
-          gShort + " 흐름(#" + (idx + 1) + ")에서 " + AVOID_A_LIST[0],
-          gFull + " 국면에서 " + AVOID_A_LIST[1],
-          oh + " 기준에서 " + AVOID_A_LIST[2],
-          "일상 균형 면에서 " + AVOID_A_LIST[3]
-        ],
-        sumEnergy: "한 줄 요약: " + gShort + " 결에서는 다정한 표현과 곁의 속 깊은 인연 확인이 핵심입니다.",
-        sumMatch: "한 줄 요약: " + pla.place + "에서 현실 감각이 맞는 상대와 차분히 호흡을 맞춰 보세요.",
-        sumStance: "한 줄 요약: " + gShort + " 흐름에서는 꾸준한 답장과 자연스러운 대화 여백을 함께 살피며 속도를 맞추세요.",
-        sumAction: "한 줄 요약: " + (idx + 1) + "번 결에 맞춰 편한 안부 한마디로 대화를 열고 성급한 단정과 조급함은 피하세요.",
-        sheetEnergy: gShort + "(" + oh + ") 결에서는 말투를 다정하게 다듬고 곁의 숨은 진국 인연을 살피는 것이 중심입니다.",
-        sheetMatch: pa.partner + "와 " + pla.place + "에서 호흡을 맞추는 것이 어울립니다.",
-        sheetStance: gShort + " 흐름에서는 꾸준한 답장과 여유 있는 대화 템포를 살피며 거리를 좁혀 보세요."
-      };
+    DICT_A_60[gShort] = {
+      index: idx,
+      soft: "명리학의 " + gFull + "(" + oh + ") 결을 보면, " + (idx + 1) + "번째 흐름에서 말끝에 다정한 온기를 한 번 더 실어 줄 때 주변 관계가 한결 부드럽게 열립니다.",
+      eye: gShort + " 흐름에서 주변을 돌아보면 생활 수준과 현실 감각이 맞는 남자가 이미 곁에 있을 수 있으며, 겉보기에 무난해 보여도 끝까지 결말이 좋은 인연인지 살펴보시고 전혀 아니라고 생각했던 분이 속이 꽉 찬 그분일 수 있으니 놓치지 마세요.",
+      partner: "어울리는 상대는 " + pa.partner + "입니다. " + pa.why,
+      place: "편한 만남 장소로는 " + pla.place + "를 권해 드립니다. " + pla.why,
+      msgs: [
+        ma[0] + " (" + gShort + "·" + (idx + 1) + "번 결)",
+        ma[1] + " (" + oh + " 호흡)",
+        ma[2] + " (" + pla.place + ")"
+      ],
+      avoids: [
+        gShort + " 흐름(#" + (idx + 1) + ")에서 " + AVOID_A_LIST[0],
+        gFull + " 국면에서 " + AVOID_A_LIST[1],
+        oh + " 기준에서 " + AVOID_A_LIST[2],
+        "일상 균형 면에서 " + AVOID_A_LIST[3]
+      ],
+      sumEnergy: "한 줄 요약: " + gShort + " 결에서는 다정한 표현과 곁의 속 깊은 인연 확인이 핵심입니다.",
+      sumMatch: "한 줄 요약: " + pla.place + "에서 현실 감각이 맞는 상대와 차분히 호흡을 맞춰 보세요.",
+      sumStance: "한 줄 요약: " + gShort + " 흐름에서는 꾸준한 답장과 자연스러운 대화 여백을 함께 살피며 속도를 맞추세요.",
+      sumAction: "한 줄 요약: " + (idx + 1) + "번 결에 맞춰 편한 안부 한마디로 대화를 열고 성급한 단정과 조급함은 피하세요.",
+      sheetEnergy: gShort + "(" + oh + ") 결에서는 말투를 다정하게 다듬고 곁의 숨은 진국 인연을 살피는 것이 중심입니다.",
+      sheetMatch: pa.partner + "와 " + pla.place + "에서 호흡을 맞추는 것이 어울립니다.",
+      sheetStance: gShort + " 흐름에서는 꾸준한 답장과 여유 있는 대화 템포를 살피며 거리를 좁혀 보세요."
+    };
 
-      const pb = PARTNER_60_B[(idx + 3) % PARTNER_60_B.length];
-      const plb = PLACES_60_B[(idx + 1) % PLACES_60_B.length];
-      const mb = MSG_B_LIST[(idx + 1) % MSG_B_LIST.length];
+    const pb = PARTNER_60_B[(idx + 3) % PARTNER_60_B.length];
+    const plb = PLACES_60_B[(idx + 1) % PLACES_60_B.length];
+    const mb = MSG_B_LIST[(idx + 1) % MSG_B_LIST.length];
 
-      DICT_B_60[gShort] = {
-        index: idx,
-        soft: "명리학에서 " + gFull + "(" + oh + ")의 흐름을 읽을 때, " + (idx + 1) + "번째 국면에서 서두르는 말투 대신 다정한 호흡을 고르면 마음이 오가는 길목이 한결 넓어집니다.",
-        eye: gShort + " 시선으로 곁을 살펴보면 내 일상의 기준과 맞물리는 남자 중 겉보기와 달리 결말이 단단한 인연이 숨어 있을 수 있으니, 처음엔 거리가 느껴졌던 분이 속이 알찬 인연일 수 있다는 점을 기억하고 차분히 확인해 보세요.",
-        partner: "잘 맞는 상대는 " + pb.partner + "입니다. " + pb.why,
-        place: "권하는 만남 장소는 " + plb.place + "입니다. " + plb.why,
-        msgs: [
-          mb[0] + " (" + gShort + "·" + (idx + 1) + "번 국면)",
-          mb[1] + " (" + oh + " 온기)",
-          mb[2] + " (" + plb.place + ")"
-        ],
-        avoids: [
-          gShort + " 국면(#" + (idx + 1) + ")에서 " + AVOID_B_LIST[0],
-          gFull + " 흐름에서 " + AVOID_B_LIST[1],
-          oh + " 균형 면에서 " + AVOID_B_LIST[2],
-          "관계 호흡 면에서 " + AVOID_B_LIST[3]
-        ],
-        sumEnergy: "한 줄 요약: " + gShort + " 흐름에서는 부드러운 말투와 숨은 진국 인연을 살피는 눈이 중요합니다.",
-        sumMatch: "한 줄 요약: " + plb.place + "에서 호흡이 맞는 분과 부담 없이 대화를 이어가 보세요.",
-        sumStance: "한 줄 요약: " + gShort + " 국면에서는 서로 먼저 안부를 묻고 반응이 이어질 때 한 걸음 가까이 다가가세요.",
-        sumAction: "한 줄 요약: " + (idx + 1) + "번 국면에 맞춰 따뜻한 한마디로 마음을 전하고 첫인상 단정이나 재촉은 피하세요.",
-        sheetEnergy: gShort + "(" + oh + ") 국면에서는 부드러운 대화 호흡과 곁에 있는 속 꽉 찬 인연 확인이 중요합니다.",
-        sheetMatch: pb.partner + "와 " + plb.place + "에서 자연스럽게 대화를 이어가 보세요.",
-        sheetStance: gShort + " 국면에서는 답장 흐름과 편한 안부 오감을 보며 한 걸음씩 다가가 보세요."
-      };
-    }
-  })();
+    DICT_B_60[gShort] = {
+      index: idx,
+      soft: "명리학에서 " + gFull + "(" + oh + ")의 흐름을 읽을 때, " + (idx + 1) + "번째 국면에서 서두르는 말투 대신 다정한 호흡을 고르면 마음이 오가는 길목이 한결 넓어집니다.",
+      eye: gShort + " 시선으로 곁을 살펴보면 내 일상의 기준과 맞물리는 남자 중 겉보기와 달리 결말이 단단한 인연이 숨어 있을 수 있으니, 처음엔 거리가 느껴졌던 분이 속이 알찬 인연일 수 있다는 점을 기억하고 차분히 확인해 보세요.",
+      partner: "잘 맞는 상대는 " + pb.partner + "입니다. " + pb.why,
+      place: "권하는 만남 장소는 " + plb.place + "입니다. " + plb.why,
+      msgs: [
+        mb[0] + " (" + gShort + "·" + (idx + 1) + "번 국면)",
+        mb[1] + " (" + oh + " 온기)",
+        mb[2] + " (" + plb.place + ")"
+      ],
+      avoids: [
+        gShort + " 국면(#" + (idx + 1) + ")에서 " + AVOID_B_LIST[0],
+        gFull + " 흐름에서 " + AVOID_B_LIST[1],
+        oh + " 균형 면에서 " + AVOID_B_LIST[2],
+        "관계 호흡 면에서 " + AVOID_B_LIST[3]
+      ],
+      sumEnergy: "한 줄 요약: " + gShort + " 흐름에서는 부드러운 말투와 숨은 진국 인연을 살피는 눈이 중요합니다.",
+      sumMatch: "한 줄 요약: " + plb.place + "에서 호흡이 맞는 분과 부담 없이 대화를 이어가 보세요.",
+      sumStance: "한 줄 요약: " + gShort + " 국면에서는 서로 먼저 안부를 묻고 반응이 이어질 때 한 걸음 가까이 다가가세요.",
+      sumAction: "한 줄 요약: " + (idx + 1) + "번 국면에 맞춰 따뜻한 한마디로 마음을 전하고 첫인상 단정이나 재촉은 피하세요.",
+      sheetEnergy: gShort + "(" + oh + ") 국면에서는 부드러운 대화 호흡과 곁에 있는 속 꽉 찬 인연 확인이 중요합니다.",
+      sheetMatch: pb.partner + "와 " + plb.place + "에서 자연스럽게 대화를 이어가 보세요.",
+      sheetStance: gShort + " 국면에서는 답장 흐름과 편한 안부 오감을 보며 한 걸음씩 다가가 보세요."
+    };
+  }
 
   const SECTION_HINTS = {
     energy: "힌트: 홀수 월 사전 A·짝수 월 사전 B와 60갑자 기준의 다정하게 다듬어 볼 표현, 곁의 인연을 살피는 시선은 결제 후 상세 풀이에서 확인하세요.",
@@ -625,9 +624,17 @@
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function isRestrictedUnder18(dateStr) {
     if (!dateStr) return false;
-    const parts = dateStr.split("-").map(Number);
+    const parts = String(dateStr).split("-").map(Number);
     if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
     const now = new Date();
     let age = now.getFullYear() - parts[0];
@@ -740,13 +747,13 @@
 
   function getNameSeed(name) {
     let total = 0;
-    for (let i = 0; i < name.length; i++) {
-      total += name.charCodeAt(i) * (i + 5);
+    const str = String(name || "");
+    for (let i = 0; i < str.length; i++) {
+      total += str.charCodeAt(i) * (i + 5);
     }
     return total;
   }
 
-  // 절기·월운·합충 중 하나로 날짜 경계와 지지 합충 근거 설명(시각 표현 금지)
   function buildSeasonalTimingPlan(now, ganjiShort, dayOhang, monthGanJi, dayCycle, seed) {
     const y = now.getFullYear();
     const m0 = now.getMonth();
@@ -881,13 +888,11 @@
     const m = solar.m;
     const d = solar.d;
 
-    // 입춘(2월 4일) 기준 명리 연도
     let sajuYear = y;
     if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
     const yGan = ((sajuYear - 4) % 10 + 10) % 10;
     const yJi = ((sajuYear - 4) % 12 + 12) % 12;
 
-    // 절기 기준 월주 산출
     const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
     const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
     const mJi = solarMonth % 12;
@@ -1142,3 +1147,556 @@
     if (line !== "") {
       ctx.fillText(line, x, curY);
       curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderLoveSummaryCardToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 35px " + fontFamily;
+    ctx.fillText((data.name || "의뢰인") + "님 연애운 한 장 요약", 88, 108);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 19.5px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 146, width - 176, 27);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 26;
+
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const energyLine = data.sheetEnergyText || "";
+    const timingLine = (data.summaryTiming || "").replace(/^한 줄 요약:\s*/, "");
+    const matchLine = data.sheetMatchText || "";
+    const stanceLine = data.sheetStanceText || "";
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("1. 지금의 연애 기운과 흐름", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, energyLine, 88, y, width - 176, 27) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("2. 인연이 다가오는 시기", 88, y);
+    y += 28;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 27) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("3. 끌리는 상대의 특징과 만남의 장", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, matchLine, 88, y, width - 176, 27) + 7;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("4. 다가갈 때와 기다릴 때의 신호", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "20px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 27) + 9;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("5. 바로 쓸 수 있는 한마디 (3개)", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 26) + 3;
+    }
+    y += 5;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 23.5px " + fontFamily;
+    ctx.fillText("피해야 할 행동 (4개)", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19.5px " + fontFamily;
+    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 26) + 3;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadLoveOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || "연애운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_연애운_한장요약.pdf";
+
+    try {
+      const canvas = renderLoveSummaryCardToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML =
+          "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
+      }
+    }
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = {
+      "KB국민은행": "990",
+      "신한은행": "880",
+      "NH농협은행": "770",
+      "우리은행": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 연애운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 연애운 풀이가 제공되지 않습니다.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 연애운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 연애운 풀이가 제공되지 않습니다.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    const orderId = "LOVE_KO_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr
+    );
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem("saju_love_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_love_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("결제가 완료되었습니다. 전체 연애운 상세 풀이가 열렸습니다.");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "남성" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr
+      );
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 연애운 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n사주 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 이름(닉네임), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다.\n\n" +
+        "2. 이용 목적\n사주·운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadLoveOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_love_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_love_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !isRestrictedUnder18(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "남성" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("결제 상태 복원 중 오류:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
