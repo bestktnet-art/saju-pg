@@ -449,22 +449,22 @@
     "경(庚)진(辰)", "신(辛)사(巳)", "임(壬)오(午)", "계(癸)미(未)"
   ];
 
-  const HAP_CHUNG_CATALOG = [
-    { j1: "자(子)", j2: "오(午)", desc: "자수(子)와 오화(午)가 자오충(子午沖)을 이루는 흐름", days: 11 },
-    { j1: "축(丑)", j2: "미(未)", desc: "축토(丑)와 미토(未)가 축미충(丑未沖)을 이루는 흐름", days: 13 },
-    { j1: "인(寅)", j2: "신(申)", desc: "인목(寅)과 신금(申)이 인신충(寅申沖)을 이루는 흐름", days: 15 },
-    { j1: "묘(卯)", j2: "유(酉)", desc: "묘목(卯)과 유금(酉)이 묘유충(卯酉沖)을 이루는 흐름", days: 17 },
-    { j1: "진(辰)", j2: "술(戌)", desc: "진토(辰)와 술토(戌)가 진술충(辰戌沖)을 이루는 흐름", days: 19 },
-    { j1: "사(巳)", j2: "해(亥)", desc: "사화(巳)와 해수(亥)가 사해충(巳亥沖)을 이루는 흐름", days: 21 },
-    { j1: "자(子)", j2: "축(丑)", desc: "자수(子)와 축토(丑)가 자축육합(子丑六合)으로 이어지는 흐름", days: 12 },
-    { j1: "인(寅)", j2: "해(亥)", desc: "인목(寅)과 해수(亥)가 인해육합(寅亥六合)으로 이어지는 흐름", days: 14 },
-    { j1: "묘(卯)", j2: "술(戌)", desc: "묘목(卯)과 술토(戌)가 묘술육합(卯戌六合)으로 이어지는 흐름", days: 16 },
-    { j1: "진(辰)", j2: "유(酉)", desc: "진토(辰)와 유금(酉)이 진유육합(辰酉六合)으로 이어지는 흐름", days: 18 },
-    { j1: "사(巳)", j2: "신(申)", desc: "사화(巳)와 신금(申)이 사신육합(巳申六合)으로 이어지는 흐름", days: 20 },
-    { j1: "오(午)", j2: "미(未)", desc: "오화(午)와 미토(未)가 오미육합(午未六合)으로 이어지는 흐름", days: 22 }
+  const HAP_CHUNG_NATURAL = [
+    { j1: "자(子)", j2: "오(午)", phrase: "자오충(子午沖)이 풀리며 합세 흐름으로 넘어가는 때", days: 11 },
+    { j1: "축(丑)", j2: "미(未)", phrase: "축미충(丑未沖)의 긴장이 가라앉고 조화로 이어지는 때", days: 13 },
+    { j1: "인(寅)", j2: "신(申)", phrase: "인신충(寅申沖)의 팽팽함이 풀리며 균형을 잡는 때", days: 15 },
+    { j1: "묘(卯)", j2: "유(酉)", phrase: "묘유충(卯酉沖)을 지나 호흡이 맞춰지는 때", days: 17 },
+    { j1: "진(辰)", j2: "술(戌)", phrase: "진술충(辰戌沖)의 매듭이 풀리며 안정되는 때", days: 19 },
+    { j1: "사(巳)", j2: "해(亥)", phrase: "사해충(巳亥沖)을 지나 흐름이 정돈되는 때", days: 21 },
+    { j1: "자(子)", j2: "축(丑)", phrase: "자수(子)와 축토(丑)가 자축육합(子丑六合)으로 묶이며 안정되는 때", days: 12 },
+    { j1: "인(寅)", j2: "해(亥)", phrase: "인목(寅)과 해수(亥)가 인해육합(寅亥六合)으로 이어지며 호흡이 열리는 때", days: 14 },
+    { j1: "묘(卯)", j2: "술(戌)", phrase: "묘목(卯)과 술토(戌)가 묘술육합(卯戌六合)으로 맞물리며 온기가 도는 때", days: 16 },
+    { j1: "진(辰)", j2: "유(酉)", phrase: "진토(辰)와 유금(酉)이 진유육합(辰酉六合)으로 짝을 이루는 때", days: 18 },
+    { j1: "사(巳)", j2: "신(申)", phrase: "사화(巳)와 신금(申)이 사신육합(巳申六合)으로 호흡을 맞추는 때", days: 20 },
+    { j1: "오(午)", j2: "미(未)", phrase: "오화(午)와 미토(未)가 오미육합(午未六合)으로 조화를 이루는 때", days: 22 }
   ];
 
-  const PARTNER_TRAITS_60 = [
+  const PARTNER_TRAITS_20 = [
     "말과 행동이 한결같고 현실 감각이 단단한 실속형 남자",
     "약속을 끝까지 지키며 묵묵히 제자리를 채우는 성실한 남자",
     "대화를 급하게 몰아붙이지 않고 여유 있게 듣는 차분한 남자",
@@ -473,11 +473,21 @@
     "작은 약속도 가볍게 넘기지 않고 책임감 있게 챙기는 남자",
     "말투가 부드럽고 함께 있을 때 마음이 놓이는 온화한 남자",
     "상황을 차분히 살피며 성급하게 판단하지 않는 신중한 남자",
-    "일상의 약속을 소중히 여기고 태도가 변함없는 믿음직한 남자",
-    "상대의 이야기를 끝까지 경청하며 조급하지 않게 호흡을 맞추는 남자"
+    "생활 리듬이 흐트러지지 않고 약속을 소중히 여기는 남자",
+    "실속 있는 생활 감각과 따뜻한 마음을 함께 품은 남자",
+    "상대의 이야기를 끝까지 경청하며 조급하지 않게 호흡을 맞추는 남자",
+    "생활의 틀이 단정하고 타인의 처지를 헤아리는 따뜻한 남자",
+    "과장 없이 담백하게 마음을 전하며 곁을 지켜 주는 남자",
+    "말을 아끼되 중요한 순간에 믿음을 주는 신중한 남자",
+    "일상의 기준이 맞고 편안한 분위기를 만들어 주는 남자",
+    "차분한 시선으로 주변을 살피며 성급히 다투지 않는 남자",
+    "자기 일의 책임을 다하면서도 주변 분위기를 편하게 만드는 남자",
+    "약속과 일상의 호흡이 고르고 대화가 진중한 남자",
+    "서두르지 않고 상대의 마음을 살피며 다가오는 남자",
+    "담백한 성품 속에서 현실적인 신뢰감을 주는 남자"
   ];
 
-  const PARTNER_WHY_60 = [
+  const PARTNER_REASONS_20 = [
     "꾸준한 실천력이 있는 분을 곁에서 보면 마음이 쉽게 놓이기 때문입니다.",
     "말보다 행동으로 신뢰를 증명하는 분과 함께할 때 오해가 줄어들기 때문입니다.",
     "일상의 기준이 맞는 분과 마주해야 감정 소모 없이 대화가 이어지기 때문입니다.",
@@ -487,51 +497,56 @@
     "말의 무게를 아는 분과 함께할 때 믿음이 단단히 쌓이기 때문입니다.",
     "편안한 호흡으로 다가오는 분과 마주할 때 마음이 쉽게 열리기 때문입니다.",
     "흔들림 없는 일관성이 느껴질 때 관계의 온기가 오래 이어지기 때문입니다.",
-    "실속과 다정함이 균형을 이룰 때 마음이 한결 편해지기 때문입니다."
+    "실속과 다정함이 균형을 이룰 때 마음이 한결 편해지기 때문입니다.",
+    "서로의 속도를 존중하며 대화할 때 마음이 천천히 가까워지기 때문입니다.",
+    "꾸밈없는 태도 속에서 오래 갈 믿음의 결이 보이기 때문입니다.",
+    "서두르지 않는 대화 호흡이 맞물릴 때 속마음이 자연스럽게 열리기 때문입니다.",
+    "생활 리듬이 안정된 분과 함께할 때 일상의 피로가 덜어지기 때문입니다.",
+    "약속을 가볍게 보지 않는 태도가 신뢰의 바탕이 되기 때문입니다.",
+    "무리 없이 일상을 나눌 수 있을 때 관계가 오래 유지되기 때문입니다.",
+    "실질적인 생활 감각과 따뜻한 말투가 맞물릴 때 마음이 편해지기 때문입니다.",
+    "가볍게 넘기지 않는 태도가 곁에 있을 때 안심이 되기 때문입니다.",
+    "서로의 일상을 존중하며 대화할 때 거리감이 줄어들기 때문입니다.",
+    "진정성 있는 반응이 이어질 때 마음이 차분히 자리 잡기 때문입니다."
   ];
 
-  const PLACE_NAMES_60 = [
-    "조용한 동네 카페 창가 자리",
-    "독서 모임이나 소규모 스터디 공간",
-    "지인 몇 명이 함께하는 편한 식사 자리",
-    "주말 낮 동네 산책길과 근처 찻집",
-    "원데이 클래스나 공방 체험 자리",
-    "한적한 전시장이나 책방 주변 카페"
+  const PLACES_60 = [
+    { place: "조용한 동네 카페 창가 자리", why: "소음이 덜해 첫인상보다 대화의 깊이와 속내를 차분히 살피기 좋기 때문입니다." },
+    { place: "독서 모임이나 소규모 스터디 공간", why: "관심사와 생각의 결이 자연스럽게 드러나 속이 알찬 분을 알아보기 쉽기 때문입니다." },
+    { place: "지인 몇 명이 함께하는 편한 식사 자리", why: "격식 없는 분위기 속에서 주변 인연의 숨은 진국을 차분히 확인할 수 있기 때문입니다." },
+    { place: "주말 낮 동네 산책길과 근처 찻집", why: "나란히 걸으며 긴장을 풀고 부담 없이 일상을 나누기에 알맞기 때문입니다." },
+    { place: "원데이 클래스나 공방 체험 자리", why: "손을 움직이며 함께하는 과정에서 상대의 성실함과 태도가 선명히 보이기 때문입니다." },
+    { place: "한적한 전시장이나 책방 주변 카페", why: "여유로운 공기 속에서 서로의 가치관과 생활 감각을 무리 없이 나누기 좋기 때문입니다." }
   ];
 
-  const PLACE_WHY_60 = [
-    "소음이 덜해 첫인상보다 대화의 깊이와 속내를 차분히 살피기 좋기 때문입니다.",
-    "관심사와 생각의 결이 자연스럽게 드러나 속이 알찬 분을 알아보기 쉽기 때문입니다.",
-    "격식 없는 분위기 속에서 주변 인연의 숨은 진국을 차분히 확인할 수 있기 때문입니다.",
-    "나란히 걸으며 긴장을 풀고 부담 없이 일상을 나누기에 알맞기 때문입니다.",
-    "손을 움직이며 함께하는 과정에서 상대의 성실함과 태도가 선명히 보이기 때문입니다.",
-    "여유로운 공기 속에서 서로의 가치관과 생활 감각을 무리 없이 나누기 좋기 때문입니다."
-  ];
-
-  const MSG_A_60 = [
+  const MSG_A_BASE = [
     ["오늘 하루 무리하지 않으셨는지 궁금해졌어요. 편하실 때 가볍게 답장 주시면 좋겠어요.", "곁에 있는 분들 생각하다가 문득 떠올라서 편하게 안부 전하게 돼요.", "다음에 날 맞을 때 조용한 자리에서 차 한잔하면서 편하게 이야기 나누면 좋겠어요."],
     ["오늘 나눈 대화가 오래 남아서 인사 전하게 돼요. 천천히 답장 주셔도 괜찮아요.", "바쁜 와중에도 틈 내서 안부 물어보게 돼요. 요즘 마음은 좀 편하신가요?", "무리 없는 날에 가볍게 산책하거나 차 마시면서 편하게 이야기 나누면 좋겠어요."],
     ["요즘 관심 있는 이야기가 비슷해서 반가웠어요. 편하실 때 편하게 연락 주시면 좋겠어요.", "하루 마무리 잘하고 계신가요? 부담 없을 때 근황 들려주시면 반가울 것 같아요.", "날씨 좋은 날 편한 차림으로 가볍게 한 끼 나누면서 이야기 나누면 좋겠어요."]
   ];
 
-  const MSG_B_60 = [
+  const MSG_B_BASE = [
     ["요즘 어떻게 지내시는지 궁금해졌어요. 바쁜 일 끝나고 한숨 돌릴 때 편하실 때 답장 주시면 좋겠어요.", "오늘 대화하면서 마음이 참 편했어요. 다음에 날 맞을 때 또 편하게 이야기 나누면 좋겠어요.", "주변에 마음이 통하는 사람이 많지 않은데, 편하게 안부 나누면 반가울 것 같아요."],
     ["오늘 하루도 수고 많으셨어요. 여유 생길 때 가볍게 인사 전해 주시면 좋겠어요.", "갑자기 안부가 궁금해서 안부 남겨 보게 돼요. 요즘 푹 쉬고 계신가요?", "편한 날에 산책길 걷다가 조용한 카페에서 차 한잔 같이 하면 좋겠어요."],
     ["말을 아끼지 않고 편하게 대해 주셔서 고마웠어요. 천천히 답장 주셔도 괜찮아요.", "요즘 생활 리듬은 어떠신가요? 무리하지 않고 잘 지내셨으면 좋겠어요.", "다음에 시간 맞을 때 부담 없는 자리에서 가볍게 얼굴 뵈면 반가울 것 같아요."]
   ];
 
-  const AVOID_A_60 = [
+  const AVOID_A_ITEMS = [
     "첫 만남부터 관계의 결론을 성급히 끌어내려 하며 상대의 마음을 재촉하는 행동",
     "답장이 늦어진다고 연달아 메시지를 보내며 마음을 조급하게 확인하는 태도",
     "겉모습이나 첫인상만으로 선을 그어, 주변에 있는 속이 꽉 찬 인연을 스쳐 보내는 습관",
-    "내 생활 리듬과 편안한 기준을 뒤로 미루고 무리하게 맞추려다 지치는 행동"
+    "내 생활 리듬과 편안한 기준을 뒤로 미루고 무리하게 맞추려다 지치는 행동",
+    "상대의 말투를 단정 지으며 오해를 키우다 대화의 여백을 닫아 버리는 태도",
+    "여유 없이 속도를 재촉하며 상대의 답변을 서둘러 끌어내려 하는 행동"
   ];
 
-  const AVOID_B_60 = [
+  const AVOID_B_ITEMS = [
     "상대의 짧은 말투나 첫인상만으로 속단해, 곁에 있는 속이 꽉 찬 인연을 놓치는 태도",
     "기분이 흔들리거나 피곤할 때 감정을 앞세워 상대의 반응을 성급히 단정 짓는 행동",
     "답장 속도가 느리다는 이유로 혼자 불안해하며 대화의 여유를 참지 못하는 습관",
-    "나에게 맞지 않는 무리한 기준을 억지로 맞추려다 스스로 지치게 되는 행동"
+    "나에게 맞지 않는 무리한 기준을 억지로 맞추려다 스스로 지치게 되는 행동",
+    "첫인상에서 조금 낯설다는 이유로 속깊은 진심을 확인할 기회를 넘기는 행동",
+    "상대의 생활 호흡을 살피지 않고 내 일정만 앞세워 만남을 재촉하는 태도"
   ];
 
   const PREVIEW_HINTS_A = [
@@ -546,6 +561,7 @@
     "내 일상의 균형을 지키며 대화를 이어갈 때 자연스러운 호감이 자라는 흐름입니다. 결제 후 5개 섹션과 한 장 요약 PDF를 확인하실 수 있습니다."
   ];
 
+  // 사전 A(홀수 월) 및 사전 B(짝수 월) 60갑자(0..59, 무오 포함) 전수 데이터 구축
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
@@ -556,67 +572,53 @@
     const gFull = CHEONGAN[gIdx] + JIJI[jIdx];
     const oh = OHANG_BY_GAN[gIdx] || "토(土)";
 
-    const paT = PARTNER_TRAITS_60[(idx * 3 + gIdx) % PARTNER_TRAITS_60.length];
-    const paW = PARTNER_WHY_60[(idx * 5 + jIdx) % PARTNER_WHY_60.length];
-    const plaA = PLACE_NAMES_60[(idx * 7 + gIdx) % PLACE_NAMES_60.length];
-    const plaAW = PLACE_WHY_60[(idx * 11 + jIdx) % PLACE_WHY_60.length];
-    const ma = MSG_A_60[(idx + gIdx) % MSG_A_60.length];
+    const paT = PARTNER_TRAITS_20[(idx * 3 + gIdx) % PARTNER_TRAITS_20.length];
+    const paW = PARTNER_REASONS_20[(idx * 5 + jIdx + 1) % PARTNER_REASONS_20.length];
+    const plaA = PLACES_60[(idx * 7 + gIdx) % PLACES_60.length];
+    const ma = MSG_A_BASE[(idx + gIdx) % MSG_A_BASE.length];
+    const avoidsA = [0, 1, 2, 3].map(function (k) {
+      return AVOID_A_ITEMS[(idx + k * 2) % AVOID_A_ITEMS.length];
+    });
 
     DICT_A_60[gShort] = {
       index: idx,
       soft: "명리학의 " + gFull + "(" + oh + ") 결을 보면, 말끝에 다정한 온기를 한 번 더 실어 줄 때 주변 관계가 한결 부드럽게 열립니다.",
       eye: "주변을 돌아보면 생활 수준과 현실 감각이 맞는 남자가 이미 곁에 있을 수 있으며, 겉보기에 무난해 보여도 끝까지 결말이 좋은 인연인지 살펴보시고 전혀 아니라고 생각했던 분이 속이 꽉 찬 그분일 수 있으니 놓치지 마세요.",
       partner: "어울리는 상대는 " + paT + "입니다. " + paW,
-      place: "편한 만남 장소로는 " + plaA + "를 권해 드립니다. " + plaAW,
-      msgs: [
-        ma[0] + " (" + CHEONGAN_KR[gIdx] + " 기운을 담아 안부 전하기)",
-        ma[1] + " (" + JIJI_KR[jIdx] + " 호흡으로 편하게 건네기)",
-        ma[2] + " (" + plaA + "에서 자연스럽게 이어가기)"
-      ],
-      avoids: [
-        "첫 만남부터 관계의 결론을 성급히 끌어내려 하며 상대의 마음을 재촉하는 행동 (" + CHEONGAN_KR[gIdx] + " 결 조급함)",
-        "답장이 늦어진다고 연달아 메시지를 보내며 마음을 조급하게 확인하는 태도 (" + JIJI_KR[jIdx] + " 호흡 서두름)",
-        AVOID_A_60[2],
-        AVOID_A_60[3]
-      ],
+      place: "편한 만남 장소로는 " + plaA.place + "를 권해 드립니다. " + plaA.why,
+      msgs: [ma[0], ma[1], ma[2]],
+      avoids: avoidsA,
       sumEnergy: "한 줄 요약: 다정한 표현을 늘리고 곁에 있는 속 깊은 인연을 차분히 살피는 것이 핵심입니다.",
-      sumMatch: "한 줄 요약: " + plaA + "에서 호흡이 맞는 상대와 부담 없이 대화해 보세요.",
+      sumMatch: "한 줄 요약: " + plaA.place + "에서 호흡이 맞는 상대와 부담 없이 대화해 보세요.",
       sumStance: "한 줄 요약: 꾸준한 답장과 자연스러운 대화 여백을 함께 살피며 속도를 맞추세요.",
       sumAction: "한 줄 요약: 편한 안부 한마디로 대화를 열고 성급한 단정과 조급함은 피하세요.",
       sheetEnergy: "말끝에 다정한 온기를 더하고 곁에 숨어 있는 속 꽉 찬 인연을 차분히 확인해 보세요.",
-      sheetMatch: paT + "와 " + plaA + "에서 자연스럽게 호흡을 맞춰 보세요.",
+      sheetMatch: paT + "와 " + plaA.place + "에서 자연스럽게 호흡을 맞춰 보세요.",
       sheetStance: "답장 흐름이 고르게 이어질 때 한 걸음 다가가고 여백이 길어질 때는 서두르지 마세요."
     };
 
-    const pbT = PARTNER_TRAITS_60[(idx * 5 + jIdx + 1) % PARTNER_TRAITS_60.length];
-    const pbW = PARTNER_WHY_60[(idx * 7 + gIdx + 2) % PARTNER_WHY_60.length];
-    const plb = PLACE_NAMES_60[(idx * 3 + jIdx + 2) % PLACE_NAMES_60.length];
-    const plbW = PLACE_WHY_60[(idx * 13 + gIdx + 1) % PLACE_WHY_60.length];
-    const mb = MSG_B_60[(idx + jIdx) % MSG_B_60.length];
+    const pbT = PARTNER_TRAITS_20[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_20.length];
+    const pbW = PARTNER_REASONS_20[(idx * 11 + gIdx + 4) % PARTNER_REASONS_20.length];
+    const plb = PLACES_60[(idx * 3 + jIdx + 2) % PLACES_60.length];
+    const mb = MSG_B_BASE[(idx + jIdx) % MSG_B_BASE.length];
+    const avoidsB = [0, 1, 2, 3].map(function (k) {
+      return AVOID_B_ITEMS[(idx + 1 + k * 2) % AVOID_B_ITEMS.length];
+    });
 
     DICT_B_60[gShort] = {
       index: idx,
       soft: "명리학에서 " + gFull + "(" + oh + ")의 흐름을 읽을 때, 서두르는 말투 대신 다정한 호흡을 고르면 마음이 오가는 길목이 한결 넓어집니다.",
       eye: "곁을 살펴보면 내 일상의 기준과 맞물리는 남자 중 겉보기와 달리 결말이 단단한 인연이 숨어 있을 수 있으니, 처음엔 거리가 느껴졌던 분이 속이 알찬 인연일 수 있다는 점을 기억하고 차분히 확인해 보세요.",
       partner: "잘 맞는 상대는 " + pbT + "입니다. " + pbW,
-      place: "권하는 만남 장소는 " + plb + "입니다. " + plbW,
-      msgs: [
-        mb[0] + " (" + CHEONGAN_KR[gIdx] + " 결로 차분히 묻기)",
-        mb[1] + " (" + JIJI_KR[jIdx] + " 결로 부드럽게 건네기)",
-        mb[2] + " (" + plb + "에서 편하게 만나기)"
-      ],
-      avoids: [
-        "상대의 짧은 말투나 첫인상만으로 속단해, 곁에 있는 속이 꽉 찬 인연을 놓치는 태도 (" + JIJI_KR[jIdx] + " 결 섣부름)",
-        "기분이 흔들리거나 피곤할 때 감정을 앞세워 상대의 반응을 성급히 단정 짓는 행동 (" + CHEONGAN_KR[gIdx] + " 결 감정 앞섬)",
-        AVOID_B_60[2],
-        AVOID_B_60[3]
-      ],
+      place: "권하는 만남 장소는 " + plb.place + "입니다. " + plb.why,
+      msgs: [mb[0], mb[1], mb[2]],
+      avoids: avoidsB,
       sumEnergy: "한 줄 요약: 부드러운 대화 호흡과 주변의 속이 꽉 찬 인연을 살피는 눈이 중요합니다.",
-      sumMatch: "한 줄 요약: " + plb + "에서 현실 감각이 통하는 분과 차분히 마주해 보세요.",
+      sumMatch: "한 줄 요약: " + plb.place + "에서 현실 감각이 통하는 분과 차분히 마주해 보세요.",
       sumStance: "한 줄 요약: 서로 먼저 안부를 묻고 대화가 자연스럽게 이어질 때 한 걸음 가까이 다가가세요.",
       sumAction: "한 줄 요약: 따뜻한 한마디로 마음을 전하고 첫인상 단정이나 재촉은 피하세요.",
       sheetEnergy: "서두르지 않는 다정한 말투로 대화를 열고 겉모습 너머의 진국 인연을 눈여겨보세요.",
-      sheetMatch: pbT + "와 " + plb + "에서 부담 없이 이야기를 나누어 보세요.",
+      sheetMatch: pbT + "와 " + plb.place + "에서 부담 없이 이야기를 나누어 보세요.",
       sheetStance: "자연스러운 대화 흐름과 꾸준한 호응이 보일 때 다가가고 망설임이 길 때는 지켜보세요."
     };
   }
@@ -778,7 +780,7 @@
     const idx = dictRef.index;
     const dJiFull = JIJI[dayCycle % 12];
     const upcomingWolun = UPCOMING_WOLUN_POOL[(idx + seed) % UPCOMING_WOLUN_POOL.length];
-    const hc = HAP_CHUNG_CATALOG[(idx + seed) % HAP_CHUNG_CATALOG.length];
+    const hc = HAP_CHUNG_NATURAL[(idx + seed) % HAP_CHUNG_NATURAL.length];
     const mode = (seed + idx) % 3;
 
     if (mode === 0) {
@@ -795,14 +797,15 @@
       }
       if (!targetDt) {
         targetDt = new Date(y + 1, 0, 5);
-        jeolgiName = "소한";
+        jeolgi_name = "소한";
       }
       const prevDt = new Date(targetDt.getFullYear(), targetDt.getMonth(), targetDt.getDate() - 1);
       const pStr = formatFullDateWithWeekday(prevDt);
       const tStr = formatFullDateWithWeekday(targetDt);
       const reason =
-        "다가오는 " + jeolgiName + " 절기(" + tStr + ")와 월운(" + upcomingWolun +
-        ")이 맞물리면서 일주 지지 " + dJiFull + "가 " + hc.desc + " 국면으로 넘어가기 때문입니다. " +
+        "다가오는 " + jeolgiName + " 절기(" + tStr + ")와 월운(" + upcoming_wolun +
+        ")이 맞물리면서 일주 지지 " + dJiFull + "가 " + hc.j1 + "·" + hc.j2 +
+        "와 함께 " + hc.phrase + "이기 때문입니다. " +
         "오행이 다른 일주와 같은 날짜가 잡히더라도 각 일주 오행(" + dayOhang +
         ")이 새 절기 기운을 받아들이는 결이 다르므로 관계의 체감은 다르게 나타납니다.";
       return {
@@ -821,11 +824,11 @@
       const openDt = new Date(nextY, nextM0, 6);
       const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
       const pStr = formatFullDateWithWeekday(prevDt);
-      const oStr = formatFullDateWithWeekday(open_dt);
+      const oStr = formatFullDateWithWeekday(openDt);
       const reason =
-        "다가오는 월운(" + upcomingWolun + ") 전환 경계(" + oStr +
-        ")에 맞춰 일주 지지 " + dJiFull + "와 상대 지지(" + hc.j1 + "/" + hc.j2 +
-        ")가 " + hc.desc + " 국면을 이루기 때문입니다. " +
+        "다가오는 월운(" + upcoming_wolun + ") 전환 경계(" + oStr +
+        ")에 맞춰 일주 지지 " + dJiFull + "가 " + hc.j1 + "·" + hc.j2 +
+        "와 " + hc.phrase + "이기 때문입니다. " +
         "서로 다른 오행이라도 같은 월운 전환 경계일(" + oStr + ")을 함께 맞이할 수 있으며, " +
         dayOhang + " 기운이 그 변화를 어떻게 품는지에 따라 대화의 온도가 달라집니다.";
       return {
@@ -840,11 +843,11 @@
 
     const openDt = new Date(y, m0, curD + hc.days);
     const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
-    const pStr = formatFullDateWithWeekday(prev_dt);
-    const oStr = formatFullDateWithWeekday(open_dt);
+    const pStr = formatFullDateWithWeekday(prevDt);
+    const oStr = formatFullDateWithWeekday(openDt);
     const reason =
-      "다가오는 월운(" + upcomingWolun + ") 흐름 속에서 일주 지지 " + dJiFull +
-      "가 " + hc.j1 + "·" + hc.j2 + "와 " + hc.desc + " 시점이 " + oStr + " 전후와 맞물리기 때문입니다. " +
+      "다가오는 월운(" + upcoming_wolun + ") 흐름 속에서 일주 지지 " + dJiFull +
+      "가 " + hc.j1 + "·" + hc.j2 + "와 함께 " + hc.phrase + "가 " + oStr + " 전후와 맞물리기 때문입니다. " +
       "오행이 다른 경우에도 같은 날짜(" + oStr + ")가 잡히는 것은 해당 지지 합충 국면이 겹치는 시점이기 때문이며, " +
       dayOhang + " 기운에 따라 관계의 흐름은 다르게 이어집니다.";
     return {
@@ -902,7 +905,6 @@
       return;
     }
 
-    // 기존 결과를 먼저 비워 이전 결과 잔상을 방지
     clearDetailedDOM();
 
     const parts = dateStr.split("-").map(Number);
