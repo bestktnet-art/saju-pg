@@ -467,7 +467,7 @@
     "コツコツとした実行力がある方をそばに感じると、心がふっと緩みやすいためです。",
     "言葉だけでなく行動で信頼を示してくれる方と一緒だと、すれ違いが減りやすいためです。",
     "日常の基準が合う方と向き合うことで、無理なく会話がつながりやすいためです。",
-    "華やかさよりも内面の誠実さが噛み合うと、関係の歩幅が長く続きやすいためです。",
+    "華やかさよりも内面の誠実さが噛み合うと、関係の歩幅が長く続くためです。",
     "急いで結論を迫らない方と過ごすことで、本音が少しずつ見えてきやすいためです。",
     "現実感覚と気配りが両立していると、そばにいて心強いためです。",
     "言葉の重みをわかる方と一緒だと、信頼が着実に育ちやすいためです。",
@@ -477,7 +477,7 @@
     "互いのペースを尊重して話すと、距離がゆっくり縮まりやすいためです。",
     "飾らない姿勢の中に、長く続く信頼の糸口が見えやすいためです。",
     "急がない会話のリズムが合うと、本音が自然にこぼれやすいためです。",
-    "生活リズムが整った方と一緒だと、日常の疲れが和らぎやすいためです。",
+    "生活リズムが整った方と一緒だと、日常の疲れが和らぐためです。",
     "約束を軽く扱わない姿勢が、信頼の土台になるためです。",
     "無理なく日常を分かち合えると、関係が保ちやすいためです。",
     "着実な生活感覚と優しい言葉遣いが重なると、心が落ち着きやすいためです。",
@@ -632,6 +632,7 @@
   let isPaying = false;
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
+  let cachedPaidReportBySig = {};
 
   function escapeHtml(str) {
     return String(str || "")
@@ -700,9 +701,6 @@
 
   function lockForRepurchase(messageText) {
     isReportUnlocked = false;
-    try {
-      sessionStorage.removeItem("saju_love_jp_verified_payment");
-    } catch (e) {}
     clearDetailedDOM();
     syncPaidBanner();
     syncFreePreviewVisibility();
@@ -711,7 +709,9 @@
     document.getElementById("downloadArea").style.display = "none";
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
-    alert(messageText || "入力内容が変更されたため、新しい鑑定をご覧いただくには再決済（¥2,000）が必要です。");
+    if (messageText) {
+      alert(messageText);
+    }
   }
 
   function setActionButtonLabel(unlocked) {
@@ -740,20 +740,11 @@
     return y + "年" + m + "月" + d + "日(" + w + ")";
   }
 
-  function getNameSeed(name) {
-    let total = 0;
-    const str = String(name || "");
-    for (let i = 0; i < str.length; i++) {
-      total += str.charCodeAt(i) * (i + 5);
-    }
-    return total;
-  }
-
-  function buildTimingPlanJp(ganjiShort, dayOhang, dayCycle, seed) {
+  function buildTimingPlanJp(ganjiShort, dayOhang, dayCycle, fixedSeed) {
     const dictRef = DICT_A_JP[ganjiShort] || DICT_A_JP["갑자"];
     const idx = dictRef.index;
     const dJiFull = JIJI_JP[dayCycle % 12];
-    const win = TIMING_CANDIDATES_JP[(idx * 3 + seed) % TIMING_CANDIDATES_JP.length];
+    const win = TIMING_CANDIDATES_JP[(idx * 3 + fixedSeed) % TIMING_CANDIDATES_JP.length];
     const openDt = new Date(win.y, win.m - 1, win.d);
     const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
     const pStr = formatFullDateJp(prevDt);
@@ -779,6 +770,11 @@
     const dateStr = document.getElementById("birthDate").value;
     const hourVal = document.getElementById("birthHour").value;
     const isHourUnknown = (hourVal === "unknown");
+
+    if (!rawNameInput && !dateStr) {
+      alert("お名前（またはニックネーム）と生年月日をご入力ください。");
+      return;
+    }
 
     if (!rawNameInput) {
       alert("お名前（またはニックネーム）をご入力ください。");
@@ -813,6 +809,13 @@
 
     const name = rawNameInput;
     const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal);
+
+    if (cachedPaidReportBySig[nextSig]) {
+      currentReportData = Object.assign({}, cachedPaidReportBySig[nextSig], { name: name });
+      renderReportToDOM(currentReportData, true);
+      unlockReportUI(true);
+      return;
+    }
 
     clearDetailedDOM();
 
@@ -866,11 +869,10 @@
 
     const genderOffset = (genderCode === "M") ? 1 : 0;
     const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
-    const nameSeed = getNameSeed(name);
-    const personalSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13 + nameSeed;
+    const fixedSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13;
 
-    const timingPlan = buildTimingPlanJp(ganjiShort, dayOhang, dayCycle, personalSeed);
-    const previewSummaryLine = PREVIEW_HINTS_JP[(personalSeed + rec.index) % PREVIEW_HINTS_JP.length];
+    const timingPlan = buildTimingPlanJp(ganjiShort, dayOhang, dayCycle, fixedSeed);
+    const previewSummaryLine = PREVIEW_HINTS_JP[(fixedSeed + rec.index) % PREVIEW_HINTS_JP.length];
 
     const summaryEnergy = rec.sumEnergy;
     const detailEnergy = rec.soft + " " + rec.eye;
@@ -926,15 +928,10 @@
       sessionStorage.setItem("saju_love_jp_report_data", JSON.stringify(currentReportData));
     } catch (e) {}
 
-    if (isReportUnlocked && paidCustomerSignature) {
-      if (nextSig === paidCustomerSignature) {
-        renderReportToDOM(currentReportData, true);
-        unlockReportUI(true);
-        return;
-      }
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
       renderReportToDOM(currentReportData, false);
       document.getElementById("resultSection").style.display = "block";
-      lockForRepurchase("お名前・生年月日・性別・生まれた時間のいずれかが変更されたため、新しい鑑定を無料で開くことはできません。変更内容をご確認のうえ再決済（¥2,000）をお願いいたします。");
+      lockForRepurchase("ご入力内容が変更されたため、新しい鑑定を無料で開くことはできません。元の入力に戻すと開きますが、別の内容でご覧になる場合は再決済（¥2,000）をお願いいたします。");
       document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -1501,6 +1498,8 @@
     const cashType = document.getElementById("cashReceiptType").value;
     const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
 
+    cachedPaidReportBySig[buyerSig] = JSON.parse(JSON.stringify(currentReportData));
+
     try {
       sessionStorage.setItem("saju_love_jp_report_data", JSON.stringify(currentReportData));
       sessionStorage.setItem("saju_love_jp_verified_payment", JSON.stringify({
@@ -1540,6 +1539,7 @@
         currentReportData.dateStr,
         currentReportData.hourVal
       );
+      cachedPaidReportBySig[paidCustomerSignature] = JSON.parse(JSON.stringify(currentReportData));
       renderReportToDOM(currentReportData, true);
     }
     syncPaidBanner();
