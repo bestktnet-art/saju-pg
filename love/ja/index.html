@@ -416,7 +416,7 @@
   const JIJI_KR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
   const CHEONGAN_JP = ["甲(こう)", "乙(おつ)", "丙(へい)", "丁(てい)", "戊(ぼ)", "己(き)", "庚(こう)", "辛(しん)", "壬(じん)", "癸(き)"];
   const JIJI_JP = ["子(ね)", "丑(うし)", "寅(とら)", "卯(う)", "辰(たつ)", "巳(み)", "午(うま)", "未(ひつじ)", "申(さる)", "酉(とり)", "戌(いぬ)", "亥(い)"];
-  const DDI_JP = ["子年(ねずみ)", "丑年(うし)", "寅年(とら)", "卯年(うさぎ)", "辰年(たつ)", "巳年(へび)", "午年(うま)", "未年(ひつじ)", "申年(さる)", "酉年(とり)", "戌年(いぬ)", "亥年(い)"];
+  const ETO_JP = ["子年(ねずみ)", "丑年(うし)", "寅年(とら)", "卯年(うさぎ)", "辰年(たつ)", "巳年(へび)", "午年(うま)", "未年(ひつじ)", "申年(さる)", "酉年(とり)", "戌年(いぬ)", "亥年(い)"];
   const WEEKDAY_JP = ["日", "月", "火", "水", "木", "金", "土"];
 
   const OHANG_JP = {
@@ -430,14 +430,14 @@
   const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
 
   const TIMING_CANDIDATES_JP = [
-    { y: 2027, m: 3, d: 6, phrase: "日支が卯と酉の冲（卯酉冲）を経て呼吸が整う頃合い" },
-    { y: 2027, m: 3, d: 18, phrase: "日支が卯と戌の六合（卯戌六合）で噛み合い温もりが広がる頃合い" },
-    { y: 2027, m: 4, d: 5, phrase: "日支が辰と戌の冲（辰戌冲）の結び目がほどけ落ち着く頃合い" },
-    { y: 2027, m: 4, d: 17, phrase: "日支が辰と酉の六合（辰酉六合）で歩調が合う頃合い" },
-    { y: 2027, m: 5, d: 5, phrase: "日支が巳と亥の冲（巳亥冲）を過ぎて流れが整う頃合い" },
-    { y: 2027, m: 5, d: 19, phrase: "日支が巳と申の六合（巳申六合）で息が合う頃合い" },
-    { y: 2027, m: 6, d: 6, phrase: "日支が子と午の冲（子午冲）を抜け合いの流れへ移る頃合い" },
-    { y: 2027, m: 6, d: 18, phrase: "日支が午と未の六合（午未六合）で調和が生まれる頃合い" }
+    { y: 2027, m: 3, d: 6, phrase: "日支が卯と酉の冲を経て呼吸が整う頃合い" },
+    { y: 2027, m: 3, d: 18, phrase: "日支が卯と戌の六合で噛み合い温もりが広がる頃合い" },
+    { y: 2027, m: 4, d: 5, phrase: "日支が辰と戌の冲の結び目がほどけ落ち着く頃合い" },
+    { y: 2027, m: 4, d: 17, phrase: "日支が辰と酉の六合で歩調が合う頃合い" },
+    { y: 2027, m: 5, d: 5, phrase: "日支が巳と亥の冲を過ぎて流れが整う頃合い" },
+    { y: 2027, m: 5, d: 19, phrase: "日支が巳と申の六合で息が合う頃合い" },
+    { y: 2027, m: 6, d: 6, phrase: "日支が子と午の冲を抜け合いの流れへ移る頃合い" },
+    { y: 2027, m: 6, d: 18, phrase: "日支が午と未の六合で調和が生まれる頃合い" }
   ];
 
   const PARTNER_TRAITS_JP = [
@@ -478,11 +478,11 @@
     "飾らない姿勢の中に、長く続く信頼の糸口が見えやすいためです。",
     "急がない会話のリズムが合うと、本音が自然にこぼれやすいためです。",
     "生活リズムが整った方と一緒だと、日常の疲れが和らぎやすいためです。",
-    "約束を軽く扱わない姿勢が、信頼の土台になりやすいためです。",
+    "約束を軽く扱わない姿勢が、信頼の土台になるためです。",
     "無理なく日常を分かち合えると、関係が保ちやすいためです。",
     "着実な生活感覚と優しい言葉遣いが重なると、心が落ち着きやすいためです。",
-    "軽々しく流さない姿勢がそばにあると、安心につながりやすいためです。",
-    "互いの暮らしを尊重して話すと、よそよそしさが薄れやすいためです。",
+    "軽々しく流さない姿勢がそばにあると、安心につながるためです。",
+    "互いの暮らしを尊重して話すと、よそよそしさが薄れるためです。",
     "誠実なやり取りが重なると、気持ちが穏やかに定まりやすいためです。"
   ];
 
@@ -507,7 +507,7 @@
     ["気さくに接してくださりありがとうございます。お返事はゆっくりで構いません。", "最近の生活リズムはいかがですか？無理せず過ごせていたらうれしいです。", "また時間が合うときに、負担のない場でお顔を合わせられたらうれしいです。"]
   ];
 
-  const AVOID_JP_POOL = [
+  const AVOID_A_60_POOL = [
     "初対面から関係の結論を急いで引き出そうとし、相手の気持ちを急かす行動",
     "返信が少し遅れただけで何度も連絡を重ね、気持ちを焦って確かめようとする姿勢",
     "第一印象だけで線を引いてしまい、身近にある中身の確かな縁を見逃す癖",
@@ -516,7 +516,31 @@
     "ゆとりなくテンポを急かし、相手の返事を慌てて求めようとする行動",
     "自分だけの推測で相手の気持ちを決めつけ、やり取りを止めてしまう癖",
     "最初の印象が少し慣れないという理由で、丁寧なやり取りの機会を逃す行動",
-    "相手の生活ペースを確かめず、自分の予定ばかりを優先して約束を急かす姿勢"
+    "相手の生活ペースを確かめず、自分の予定ばかりを優先して約束を急かす姿勢",
+    "話の途中で答えを先取りしてしまい、相手の言葉が落ち着く前に遮る癖",
+    "気分の波が大きい日に感情をそのままぶつけ、穏やかな対話の糸口を途切れさせる行動",
+    "周囲の意見に振り回されて自分の本音を隠してしまい、距離感を掴みづらくする態度",
+    "相手からの反応を待つ余裕を持てず、自分から結論を急いでしまう行動",
+    "些細な言い違いを気にして心を閉ざし、歩み寄るきっかけを手放す姿勢",
+    "相手の日常の余裕を察せず、自分のペースだけでやり取りを進めようとする癖"
+  ];
+
+  const AVOID_B_60_POOL = [
+    "相手の短い言葉や最初の印象だけで決めつけ、身近にある誠実な縁を逃す姿勢",
+    "気分の揺れや疲れが溜まった日に感情を優先し、相手の反応を早合点する行動",
+    "返信のテンポが少しゆっくりだという理由で不安になり、会話の余白を待てない癖",
+    "自分に無理な基準を当てはめて背伸びを続け、気持ちがすり減ってしまう行動",
+    "最初の印象に少し距離を感じただけで、落ち着いたやり取りの機会を見送る態度",
+    "相手の暮らしのペースを確かめず、自分の都合ばかりで返事を急かす行動",
+    "出会いの早い段階から答えを急ぎ、相手が心を開く時間を奪ってしまう癖",
+    "連絡の間隔が空いたときに思い込みを膨らませ、自ら連絡を閉ざしてしまう行動",
+    "日常の落ち着きを失ったまま約束を重ね、無理をしてしまう姿勢",
+    "相手の本音が見えにくい時期に焦って結論を求め、空気を硬くしてしまう行動",
+    "ちょっとした言い回しの違いに敏感になりすぎ、相手の誠実さに気づけない態度",
+    "自分のペースを守れず相手に合わせすぎてしまい、後から疲れを抱え込む行動",
+    "気になる点があるとすぐ白黒をつけたくなり、関係が育つ余地を狭める行動",
+    "相手の落ち着きを測らずに急ぎ足になり、距離感を崩してしまう姿勢",
+    "自分の疲れや焦りを抱えたまま返事を急ぎ、穏やかなやり取りを乱す癖"
   ];
 
   const PREVIEW_HINTS_JP = [
@@ -540,14 +564,14 @@
     const plaA = PLACES_JP[(idx * 7 + gIdx) % PLACES_JP.length];
     const ma = MSG_A_JP[(idx + gIdx) % MSG_A_JP.length];
     const avoidsA = [
-      AVOID_JP_POOL[(idx + 0) % AVOID_JP_POOL.length],
-      AVOID_JP_POOL[(idx + 2) % AVOID_JP_POOL.length],
-      AVOID_JP_POOL[(idx + 5) % AVOID_JP_POOL.length]
+      AVOID_A_60_POOL[(idx * 3 + 0) % AVOID_A_60_POOL.length],
+      AVOID_A_60_POOL[(idx * 3 + 1) % AVOID_A_60_POOL.length],
+      AVOID_A_60_POOL[(idx * 3 + 2) % AVOID_A_60_POOL.length]
     ];
 
     DICT_A_JP[gShort] = {
       index: idx,
-      soft: gFull + "（" + oh + "）の気配を見ると、言葉の終わりにやさしい温もりをひとこと添えることで、周囲とのやり取りがやわらぎやすくなります。",
+      soft: gFull + "（" + oh + "）の気配を見ると、言葉の終わりにやさしい温もりをひとこと添えることで、周囲とのやり取りがやわらぎやすくなります。気持ちを整えずに急ぐとすれ違いが起きやすいので、一呼吸おいてから言葉を届けてみてください。",
       eye: "身の回りを見渡すと、生活感覚や日常の基準が合う男性がすでに近くにいらっしゃる場合があります。最初の印象が控えめに見えても、最後まで穏やかに歩めるご縁かを見極め、思い込みで候補から外してしまわないよう大切になさってください。",
       partner: "相性が合いやすいお相手は、" + paT + "です。" + paW,
       place: "気楽にお話ししやすい出会いの場としては、" + plaA.place + "がおすすめです。" + plaA.why,
@@ -567,14 +591,14 @@
     const plb = PLACES_JP[(idx * 3 + jIdx + 2) % PLACES_JP.length];
     const mb = MSG_B_JP[(idx + jIdx) % MSG_B_JP.length];
     const avoidsB = [
-      AVOID_JP_POOL[(idx + 1) % AVOID_JP_POOL.length],
-      AVOID_JP_POOL[(idx + 3) % AVOID_JP_POOL.length],
-      AVOID_JP_POOL[(idx + 6) % AVOID_JP_POOL.length]
+      AVOID_B_60_POOL[(idx * 3 + 0) % AVOID_B_60_POOL.length],
+      AVOID_B_60_POOL[(idx * 3 + 1) % AVOID_B_60_POOL.length],
+      AVOID_B_60_POOL[(idx * 3 + 2) % AVOID_B_60_POOL.length]
     ];
 
     DICT_B_JP[gShort] = {
       index: idx,
-      soft: gFull + "（" + oh + "）の流れを読み解くと、急ぐ口調よりも穏やかな呼吸を選ぶことで、心を通わせる道が広がりやすくなります。",
+      soft: gFull + "（" + oh + "）の流れを読み解くと、急ぐ口調よりも穏やかな呼吸を選ぶことで、心を通わせる道が広がりやすくなります。焦りや疲れを抱えたままやり取りを急ぐと本音が伝わりにくくなるため、落ち着ける状態を保ちましょう。",
       eye: "周囲に目を向けると、日々の暮らしの感覚と重なる男性の中に、見た目以上に芯のしっかりしたご縁が潜んでいることがあります。最初は少し距離を感じた方の中にも、誠実な魅力が隠れている場合があるので落ち着いて確かめてみてください。",
       partner: "馴染みやすいお相手は、" + pbT + "です。" + pbW,
       place: "おすすめの出会いの場は、" + plb.place + "です。" + plb.why,
@@ -649,12 +673,13 @@
     previewBox.style.display = isReportUnlocked ? "none" : "block";
   }
 
-  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
     const cleanName = String(name || "").trim().replace(/\s+/g, " ");
     const cleanGender = genderCode === "M" ? "M" : "F";
     const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
     const cleanDate = String(dateStr || "").trim();
-    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate;
+    const cleanHour = String(hourVal || "unknown").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
   }
 
   function clearDetailedDOM() {
@@ -673,35 +698,20 @@
     document.getElementById("sheetAvoids").innerHTML = "";
   }
 
-  function resetToInitialScreen() {
-    currentReportData = null;
+  function lockForRepurchase(messageText) {
     isReportUnlocked = false;
-    paidCustomerSignature = "";
-
     try {
-      sessionStorage.removeItem("saju_love_jp_report_data");
       sessionStorage.removeItem("saju_love_jp_verified_payment");
     } catch (e) {}
-
-    document.getElementById("userName").value = "";
-    document.getElementById("gender").value = "F";
-    document.getElementById("calendarType").value = "solar";
-    document.getElementById("birthDate").value = "";
-    document.getElementById("birthHour").value = "unknown";
-
     clearDetailedDOM();
     syncPaidBanner();
     syncFreePreviewVisibility();
-    document.getElementById("restrictedBox").style.display = "none";
-    document.getElementById("normalReportWrap").style.display = "block";
     document.getElementById("lockedContent").classList.remove("unlocked");
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
-    document.getElementById("resultSection").style.display = "none";
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    alert(messageText || "入力内容が変更されたため、新しい鑑定をご覧いただくには再決済（¥2,000）が必要です。");
   }
 
   function setActionButtonLabel(unlocked) {
@@ -770,13 +780,17 @@
     const hourVal = document.getElementById("birthHour").value;
     const isHourUnknown = (hourVal === "unknown");
 
+    if (!rawNameInput) {
+      alert("お名前（またはニックネーム）をご入力ください。");
+      return;
+    }
+
     if (!dateStr) {
-      alert("生年月日を入力してください。");
+      alert("生年月日をご入力ください。");
       return;
     }
 
     if (isRestrictedUnder18(dateStr)) {
-      const nameForRestricted = rawNameInput || "お客様";
       currentReportData = null;
       isReportUnlocked = false;
       paidCustomerSignature = "";
@@ -785,7 +799,7 @@
       syncFreePreviewVisibility();
       document.getElementById("matchBadgeArea").innerHTML =
         '<div class="tag-match">ご利用制限のご案内</div>';
-      document.getElementById("userSummaryTitle").innerText = nameForRestricted + "様（" + gender + "）";
+      document.getElementById("userSummaryTitle").innerText = rawNameInput + "様（" + gender + "）";
       document.getElementById("sajuMetaText").innerText = "生年月日: " + calendarLabel + " " + dateStr + " · 17歳以下詳細鑑定制限";
       document.getElementById("restrictedBox").style.display = "block";
       document.getElementById("normalReportWrap").style.display = "none";
@@ -797,13 +811,8 @@
     document.getElementById("restrictedBox").style.display = "none";
     document.getElementById("normalReportWrap").style.display = "block";
 
-    const name = rawNameInput || "お客様";
-    const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr);
-
-    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
-      resetToInitialScreen();
-      return;
-    }
+    const name = rawNameInput;
+    const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal);
 
     clearDetailedDOM();
 
@@ -837,7 +846,7 @@
     const dGan = dayCycle % 10;
     const dJi = dayCycle % 12;
 
-    const etoYear = DDI_JP[yJi];
+    const etoYear = ETO_JP[yJi];
     const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
     const dayGanJi = CHEONGAN_JP[dGan] + JIJI_JP[dJi];
     const birthMonthGanJi = CHEONGAN_JP[mGan] + JIJI_JP[mJi];
@@ -917,9 +926,16 @@
       sessionStorage.setItem("saju_love_jp_report_data", JSON.stringify(currentReportData));
     } catch (e) {}
 
-    if (isReportUnlocked && paidCustomerSignature === nextSig) {
-      renderReportToDOM(currentReportData, true);
-      unlockReportUI(true);
+    if (isReportUnlocked && paidCustomerSignature) {
+      if (nextSig === paidCustomerSignature) {
+        renderReportToDOM(currentReportData, true);
+        unlockReportUI(true);
+        return;
+      }
+      renderReportToDOM(currentReportData, false);
+      document.getElementById("resultSection").style.display = "block";
+      lockForRepurchase("お名前・生年月日・性別・生まれた時間のいずれかが変更されたため、新しい鑑定を無料で開くことはできません。変更内容をご確認のうえ再決済（¥2,000）をお願いいたします。");
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
@@ -1479,7 +1495,8 @@
       currentReportData.name,
       currentReportData.genderCode,
       currentReportData.calendarType,
-      currentReportData.dateStr
+      currentReportData.dateStr,
+      currentReportData.hourVal
     );
     const cashType = document.getElementById("cashReceiptType").value;
     const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
@@ -1520,7 +1537,8 @@
         currentReportData.name,
         resolvedGenderCode,
         currentReportData.calendarType,
-        currentReportData.dateStr
+        currentReportData.dateStr,
+        currentReportData.hourVal
       );
       renderReportToDOM(currentReportData, true);
     }
@@ -1554,7 +1572,7 @@
     } else {
       titleEl.innerText = "プライバシーポリシー ((주) 바이트빈)";
       bodyEl.innerText =
-        "1. 取得する情報\n鑑定提供、決済処理およびお問い合わせ対応のため、お名前（ニック네임）、性別、生年月日、生まれた時間（任意）、注文情報、領収書申請情報、連絡先・メールアドレス等を取得する場合があります。\n\n" +
+        "1. 取得する情報\n鑑定提供、決済処理およびお問い合わせ対応のため、お名前（ニックネーム）、性別、生年月日、生まれた時間（任意）、注文情報、領収書申請情報、連絡先・メールアドレス等を取得する場合があります。\n\n" +
         "2. 利用目的\n鑑定レポートの作成・提供、決済確認・返金対応、領収書発行・取引確認、お問い合わせ対応および品質維持のため。\n\n" +
         "3. 業務委託について\n当社は円滑な決済処理のため、以下の通り決済関連業務を委託しています。\n· 委託先: (주)코리아포트원（ポートワン）および契約決済代行業社\n· 委託内容: クレジットカード、口座振替、仮想口座、かんたん決済の処理および精算連携\n\n" +
         "4. 保有および利用期間\nサービス提供目的の達成または関係法令に基づく取引記録保持期間の終了後、対象情報は適切に削除・管理します。\n\n" +
