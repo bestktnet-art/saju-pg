@@ -23,7 +23,6 @@
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
 
-  /* 결과 영역 */
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
   .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
@@ -37,7 +36,6 @@
   .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
   .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
 
-  /* 미리보기 힌트 및 상세 풀이 영역 */
   .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
   .locked-content { padding: 18px; background: #fff; }
   .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
@@ -48,7 +46,6 @@
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
 
-  /* 추천 문구 & 피해야 할 행동 목록 */
   .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
   .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
   .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
@@ -58,7 +55,6 @@
   .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
   .avoid-list li { margin-bottom: 6px; line-height: 1.6; }
 
-  /* 한 장 요약 카드 */
   .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
   .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
   .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
@@ -79,13 +75,11 @@
   .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
   .btn-pay:hover { background: #cc2944; }
 
-  /* PDF 다운로드 영역 */
   .download-area { display: none; margin-top: 18px; }
   .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
   .btn-pdf:hover { background: #3f2b52; }
   .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
 
-  /* 同意 체크 및 하단 고지/사업자 정보 */
   .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
@@ -108,7 +102,6 @@
   .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
   .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
 
-  /* 결제 모달 & 약관 모달 */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
   .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
@@ -139,7 +132,6 @@
     <div class="header-scope">상세 풀이 19,900원 · 5개 섹션 + 한 장 요약 PDF 포함</div>
   </div>
 
-  <!-- 생년월일 및 태어난 시 입력 -->
   <div class="section" id="inputSection">
     <div class="row-2">
       <div class="field">
@@ -191,27 +183,23 @@
     <button type="button" class="btn-primary" id="previewBtn">연애운 미리보기</button>
   </div>
 
-  <!-- 결과 및 맛보기 + 잠금 -->
   <div class="section" id="resultSection">
     <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 연애운 상세 풀이가 열렸습니다.</div>
     <div id="matchBadgeArea"></div>
     <strong id="userSummaryTitle" style="font-size:17px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
 
-    <!-- 만 17세 이하 이용 제한 안내 -->
     <div class="restricted-box" id="restrictedBox">
       <h3>만 17세 이하 사주 풀이 불가 안내</h3>
       <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 연애운 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
     </div>
 
     <div id="normalReportWrap">
-      <!-- 무료 미리보기 영역 (결제 완료 후 숨김) -->
       <div class="preview-card" id="freePreviewBox">
         <h3 id="coreFlowTitle">[무료 맛보기] 지금의 연애 기운 힌트</h3>
         <p id="previewSummaryLine"></p>
       </div>
 
-      <!-- 5개 섹션 힌트 + (결제 후) 상세 풀이 -->
       <div class="locked-wrapper">
         <div class="locked-content" id="lockedContent">
           <h4>1. 지금의 연애 기운과 흐름</h4>
@@ -244,7 +232,6 @@
             <div class="msg-list" id="recommendedMessagesList"></div>
             <ul class="avoid-list" id="avoidActionsList"></ul>
 
-            <!-- 한 장 요약 카드 -->
             <div class="one-sheet-card" id="oneSheetSummaryCard">
               <div class="one-sheet-title" id="oneSheetTitle">연애운 한 장 요약</div>
               <div class="one-sheet-row" id="sheetEnergy"></div>
@@ -264,7 +251,6 @@
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 
-      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
       <div class="download-area" id="downloadArea">
         <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
@@ -273,7 +259,6 @@
       </div>
     </div>
 
-    <!-- 서비스 이용 및 환불 유의사항 -->
     <div class="notice-box">
       <strong>이용 및 환불 안내</strong>
       · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
@@ -284,7 +269,6 @@
     </div>
   </div>
 
-  <!-- 하단 사업자 정보 (Footer) -->
   <footer class="footer" id="siteFooter">
     <div>
       <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
@@ -299,7 +283,6 @@
   </footer>
 </div>
 
-<!-- 결제창 모달 -->
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>안전 결제</h3>
@@ -321,7 +304,6 @@
       <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
     </div>
 
-    <!-- 신용카드 선택 화면 -->
     <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
       <strong>신용카드 결제 정보 입력</strong>
       <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
@@ -349,7 +331,6 @@
       </div>
     </div>
 
-    <!-- 간편결제 선택 화면 -->
     <div class="sub-pay-panel" id="easyPayPanel">
       <strong>간편결제 수단 선택</strong>
       <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
@@ -368,7 +349,6 @@
       <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
     </div>
 
-    <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 루틴 -->
     <div class="sub-pay-panel" id="bankTransferPanel">
       <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
 
@@ -420,7 +400,6 @@
   </div>
 </div>
 
-<!-- 약관/개인정보 모달 -->
 <div class="modal-backdrop" id="policyModal">
   <div class="modal">
     <h3 id="policyTitle">안내</h3>
@@ -766,7 +745,7 @@
         targetDt = new Date(y + 1, 1, 4);
       }
       const prevDt = new Date(targetDt.getFullYear(), targetDt.getMonth(), targetDt.getDate() - 1);
-      const pStr = formatFullDateWithWeekday(prev_dt);
+      const pStr = formatFullDateWithWeekday(prevDt);
       const tStr = formatFullDateWithWeekday(target_dt);
       const reason =
         "입춘 절기 전환 경계(" + tStr + ")를 기점으로 계절의 기운이 새로 바뀌면서 " +
@@ -1396,14 +1375,6 @@
           "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
       }
     }
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   function updateVirtualAccountPreview() {
