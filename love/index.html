@@ -746,7 +746,7 @@
       }
       const prevDt = new Date(targetDt.getFullYear(), targetDt.getMonth(), targetDt.getDate() - 1);
       const pStr = formatFullDateWithWeekday(prevDt);
-      const tStr = formatFullDateWithWeekday(target_dt);
+      const tStr = formatFullDateWithWeekday(targetDt);
       const reason =
         "입춘 절기 전환 경계(" + tStr + ")를 기점으로 계절의 기운이 새로 바뀌면서 " +
         ganjiShort + "일주(" + dayOhang + ")와 절기 월운(" + monthGanJi + ")의 대인 호흡도 그날부터 달라지기 때문입니다. " +
@@ -767,8 +767,8 @@
       const nextM0 = (m0 === 11) ? 0 : (m0 + 1);
       const openDt = new Date(nextY, nextM0, 6);
       const prevDt = new Date(open_dt.getFullYear(), open_dt.getMonth(), open_dt.getDate() - 1);
-      const pStr = formatFullDateWithWeekday(prev_dt);
-      const oStr = formatFullDateWithWeekday(open_dt);
+      const pStr = formatFullDateWithWeekday(prevDt);
+      const oStr = formatFullDateWithWeekday(openDt);
       const reason =
         "절기 기준 월운이 " + monthGanJi + "에서 다음 달 월운으로 넘어가는 경계(" + oStr +
         ")에 맞춰 " + ganjiShort + "일주(" + dayOhang + ")의 대인 호흡이 전환되기 때문입니다. " +
@@ -786,7 +786,7 @@
 
     const openDt = new Date(y, m0, curD + hc.days);
     const prevDt = new Date(open_dt.getFullYear(), open_dt.getMonth(), open_dt.getDate() - 1);
-    const pStr = formatFullDateWithWeekday(prev_dt);
+    const pStr = formatFullDateWithWeekday(prevDt);
     const oStr = formatFullDateWithWeekday(open_dt);
     const reason =
       ganjiShort + "일주와 절기 월운(" + monthGanJi + ")의 지지 합충 흐름에서 " + hc.desc + " 시점이 " + oStr + " 전후와 맞물리기 때문입니다. " +
