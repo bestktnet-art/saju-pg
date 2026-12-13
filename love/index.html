@@ -85,7 +85,7 @@
   .btn-pdf:hover { background: #3f2b52; }
   .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
 
-  /* 同意 체크 및 하단 고지/사업자 정보 */
+  /* 동의 체크 및 하단 고지/사업자 정보 */
   .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
@@ -108,7 +108,7 @@
   .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
   .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
 
-  /* 決済モーダル & 規約モーダル */
+  /* 결제 모달 & 약관 모달 */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
   .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
@@ -135,7 +135,7 @@
 <div class="wrap">
   <div class="header">
     <h1>나와 잘 맞는 인연, 언제쯤 다가올까?</h1>
-    <p>60갑자 일주와 생년월일 흐름으로 인연이 열리는 날짜 근거, 곁에서 살펴볼 인연의 결, 편한 만남의 장과 한마디를 풀어드립니다.</p>
+    <p>홀수 월 사전 A · 짝수 월 사전 B와 60갑자 일주 흐름으로 인연이 열리는 날짜 근거, 곁에서 살펴볼 인연의 결, 편한 만남의 장과 한마디를 풀어드립니다.</p>
     <div class="header-scope">상세 풀이 19,900원 · 5개 섹션 + 한 장 요약 PDF 포함</div>
   </div>
 
@@ -191,7 +191,7 @@
     <button type="button" class="btn-primary" id="previewBtn">연애운 미리보기</button>
   </div>
 
-  <!-- 結果 및 맛보기 + 잠금 -->
+  <!-- 결과 및 맛보기 + 잠금 -->
   <div class="section" id="resultSection">
     <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 연애운 상세 풀이가 열렸습니다.</div>
     <div id="matchBadgeArea"></div>
@@ -448,84 +448,111 @@
     8: "수(水)", 9: "수(水)"
   };
 
-  const PERSON_ARCHETYPES = [
+  // 월별 절기 시작일(양력 기준): 1월 소한(5), 2월 입춘(4), 3월 경칩(6), 4월 청명(5), 5월 입하(5), 6월 망종(6),
+  // 7월 소서(7), 8월 입추(7), 9월 백로(8), 10월 한로(8), 11월 입동(7), 12월 대설(7)
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+
+  const DICT_A_PARTNERS = [
     { partner: "말과 행동이 일관되고 현실 감각이 단단한 실속형 남자", why: "꾸준한 실천력이 있는 분을 곁에서 보면 마음이 쉽게 놓이기 때문입니다." },
-    { partner: "약속을 끝까지 지키고 성실하게 일상을 이어 가는 남자", why: "말보다 행동으로 신뢰를 증명하는 분과 함께할 때 오해가 줄어들기 때문입니다." },
+    { partner: "남의 사정을 앞세우기보다 약속을 끝까지 지키는 성실한 남자", why: "말보다 행동으로 신뢰를 증명하는 분과 함께할 때 오해가 줄어들기 때문입니다." },
     { partner: "생활의 균형이 맞고 대화를 차분히 이어 가는 남자", why: "일상의 기준이 맞는 분과 마주해야 감정 소모 없이 대화가 이어지기 때문입니다." },
-    { partner: "겉치레 없이 담백하며 자기 자리를 묵묵히 지키는 남자", why: "화려함보다 속깊은 성실함이 맞물릴 때 관계의 호흡이 오래 가기 때문입니다." },
-    { partner: "상대의 이야기를 끝까지 듣고 조급하지 않게 반응하는 남자", why: "성급하게 몰아붙이지 않는 분과 함께할 때 진심이 천천히 드러나기 때문입니다." },
-    { partner: "현실적인 리듬과 따뜻한 배려를 함께 지닌 남자", why: "현실 감각과 배려심이 함께 살아 있을 때 곁에 두기 든든하기 때문입니다." }
+    { partner: "겉치레 없이 담백하며 자기 자리를 묵묵히 지키는 남자", why: "화려함보다 속깊은 성실함이 맞물릴 때 관계의 호흡이 오래 가기 때문입니다." }
   ];
 
-  const PLACES_AND_REASONS = [
+  const DICT_B_PARTNERS = [
+    { partner: "상대의 이야기를 끝까지 듣고 조급하지 않게 반응하는 남자", why: "성급하게 몰아붙이지 않는 분과 함께할 때 진심이 천천히 드러나기 때문입니다." },
+    { partner: "현실적인 리듬과 따뜻한 배려를 함께 지닌 남자", why: "현실 감각과 배려심이 함께 살아 있을 때 곁에 두기 든든하기 때문입니다." },
+    { partner: "작은 약속도 가볍게 넘기지 않고 차분히 챙기는 남자", why: "말의 무게를 아는 분과 함께할 때 믿음이 단단히 쌓이기 때문입니다." },
+    { partner: "일상의 온도가 일정하고 대화가 부드러운 남자", why: "편안한 호흡으로 다가오는 분과 마주할 때 마음이 쉽게 열리기 때문입니다." }
+  ];
+
+  const DICT_A_PLACES = [
     { place: "조용한 동네 카페 창가 자리", why: "소음이 덜해 첫인상보다 대화의 깊이와 속내를 차분히 살피기 좋기 때문입니다." },
-    { place: "주말 낮 동네 산책길과 근처 찻집", why: "나란히 걸으며 긴장을 풀고 부담 없이 일상을 나누기에 알맞기 때문입니다." },
     { place: "독서 모임이나 소규모 스터디 공간", why: "관심사와 생각의 결이 자연스럽게 드러나 속이 알찬 분을 알아보기 쉽기 때문입니다." },
+    { place: "지인 몇 명이 함께하는 편한 식사 자리", why: "격식 없는 분위기 속에서 주변 인연의 숨은 진국을 차분히 확인할 수 있기 때문입니다." }
+  ];
+
+  const DICT_B_PLACES = [
+    { place: "주말 낮 동네 산책길과 근처 찻집", why: "나란히 걸으며 긴장을 풀고 부담 없이 일상을 나누기에 알맞기 때문입니다." },
     { place: "원데이 클래스나 공방 체험 자리", why: "손을 움직이며 함께하는 과정에서 상대의 성실함과 태도가 선명히 보이기 때문입니다." },
-    { place: "지인 몇 명이 함께하는 편한 식사 자리", why: "격식 없는 분위기 속에서 주변 인연의 숨은 진국을 차분히 확인할 수 있기 때문입니다." },
     { place: "한적한 전시장이나 책방 주변 카페", why: "여유로운 공기 속에서 서로의 가치관과 생활 감각을 무리 없이 나누기 좋기 때문입니다." }
   ];
 
-  const SOFT_TONES = [
-    "표현의 결을 다정하게 고르면",
-    "말끝에 부드러운 온기를 더하면",
-    "반응의 속도를 한 박자 다정하게 맞추면",
-    "속마음을 건네는 어조를 따뜻하게 다듬으면",
-    "불쑥 나오는 차가운 말투 대신 다정한 결을 살리면",
-    "기준을 전할 때 따뜻한 여백을 한 줄 더하면"
+  const DICT_A_MSGS = [
+    ["오늘 하루 무리하지 않았어? 편할 때 가볍게 답장 줘.", "곁에 있는 사람들 생각하다가 네가 문득 떠올라서 편하게 안부 남겨 봐.", "다음에 날 맞을 때 조용한 자리에서 차 한잔하면서 편하게 얘기하자."],
+    ["오늘 나눈 대화가 오래 남아서 인사해. 천천히 답장 줘도 돼.", "바쁜 와중에도 틈 내서 안부 물어봐. 요즘 마음은 좀 편해?", "무리 없는 날에 가볍게 산책하거나 차 마시면서 편하게 얘기 나눌까?"],
+    ["요즘 관심 있는 이야기가 비슷해서 반가웠어. 편할 때 편하게 연락 줘.", "하루 마무리 잘하고 있어? 부담 없을 때 근황 들려주면 좋겠어.", "날씨 좋은 날 편한 차림으로 가볍게 한 끼 나누면서 이야기하자."]
   ];
 
-  const EYE_LEVEL_STORIES = [
-    "주변을 돌아보면 생활 수준과 현실 감각이 맞는 남자가 이미 곁에 있을 수 있습니다. 겉보기에 무난해 보여도 끝까지 결말이 좋은 인연인지 살펴보시고, 전혀 아니라고 생각했던 분이 속이 꽉 찬 그분일 수 있으니 놓치지 마세요.",
-    "내 학업·직업·가정 환경과 크게 어긋나지 않는 주변 남자를 눈여겨보세요. 첫눈에 띄지 않았더라도 속이 알찬 분일 수 있고, 곁에 머물던 이가 의외로 결말이 좋은 인연일 수 있으니 가볍게 넘기지 마세요.",
-    "멀리서 찾기 전에 주변에서 함께할 때 마음이 편한 남자를 다시 보세요. 겉모습과 달리 속이 꽉 찬 분이 숨어 있을 수 있으니 선입견을 내려놓고 차분히 확인해 보시는 것이 좋습니다.",
-    "자기 수준과 현실 리듬이 맞물리는 주변 남자 가운데 진국 같은 인연이 있는지 살펴보세요. 처음엔 후보조차 아니라고 여겼던 분이 속이 깊은 그분일 수 있으니 소중한 인연을 놓치지 마세요.",
-    "주변에 이미 와 있는 남자들 중 시간이 갈수록 결말이 좋은 인연이 있는지 돌아보세요. 겉보기엔 평범해 보여도 속이 꽉 찬 분일 수 있으니 차분한 눈으로 지켜보시기 바랍니다.",
-    "현실적인 삶의 틀이 통하는 주변 남자를 눈여겨보되 첫인상만으로 단정 짓지 마세요. 전혀 아니라고 여겼던 사람이 속이 알찬 분일 수 있으니 대화의 깊이를 꼭 확인해 보세요."
+  const DICT_B_MSGS = [
+    ["요즘 어떻게 지내? 바쁜 일 끝나고 한숨 돌릴 때 편하게 답장 줘.", "오늘 대화하면서 마음이 참 편했어. 다음에 날 맞을 때 또 얘기하자.", "주변에 마음이 통하는 사람이 많지 않은데, 편하게 안부 나누면 좋겠어."],
+    ["오늘 하루도 수고 많았어. 여유 생길 때 가볍게 인사 남겨 줘.", "갑자기 안부가 궁금해서 톡 남겨 봐. 요즘 푹 쉬고 있어?", "편한 날에 산책길 걷다가 조용한 카페에서 차 한잔 같이 할래?"],
+    ["말을 아끼지 않고 편하게 대해 줘서 고마웠어. 천천히 답장 줘.", "요즘 생활 리듬은 어때? 무리하지 않고 잘 지냈으면 좋겠어.", "다음에 시간 맞을 때 부담 없는 자리에서 가볍게 얼굴 보자."]
   ];
 
   const HAP_CHUNG_PAIRS = [
-    { desc: "자수(子)와 오화(午)가 자오충(子午沖)을 풀고 합세 흐름으로 넘어가는", days: 11 },
-    { desc: "축토(丑)와 미토(未)가 축미충(丑未沖)을 지나 조화 국면으로 이어지는", days: 13 },
+    { desc: "자수(子)와 오화(午)가 자오충(子午沖)을 지나 합세 흐름으로 넘어가는", days: 11 },
+    { desc: "축토(丑)와 미토(未)가 축미충(丑未沖)을 풀고 조화 국면으로 이어지는", days: 13 },
     { desc: "인목(寅)과 신금(申)이 인신충(寅申沖)의 긴장을 풀고 균형을 잡는", days: 15 },
     { desc: "묘목(卯)과 유금(酉)이 묘유충(卯酉沖)을 넘어 호흡이 맞춰지는", days: 17 },
     { desc: "진토(辰)와 술토(戌)가 진술충(辰戌沖)의 매듭을 풀고 안정되는", days: 19 },
     { desc: "사화(巳)와 해수(亥)가 사해충(巳亥沖)을 지나 흐름이 정돈되는", days: 21 }
   ];
 
-  // 60갑자 전수 고유 레코드 생성
-  const SIXTY_GANJI_DB = (function () {
-    const db = {};
+  // 사전 A(홀수 월) 및 사전 B(짝수 월) 60갑자 개별 데이터 구축
+  const DICT_A_60 = {};
+  const DICT_B_60 = {};
+
+  (function buildBothDictionaries() {
     for (let idx = 0; idx < 60; idx++) {
       const gIdx = idx % 10;
       const jIdx = idx % 12;
       const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
       const gFull = CHEONGAN[gIdx] + JIJI[jIdx];
-      const ohang = OHANG_BY_GAN[gIdx] || "토(土)";
-      const tone = SOFT_TONES[(idx * 3 + gIdx) % SOFT_TONES.length];
-      const eye = EYE_LEVEL_STORIES[(idx * 5 + jIdx) % EYE_LEVEL_STORIES.length];
-      const arch = PERSON_ARCHETYPES[(idx * 7 + gIdx) % PERSON_ARCHETYPES.length];
-      const plc = PLACES_AND_REASONS[(idx * 11 + jIdx) % PLACES_AND_REASONS.length];
-      const hc = HAP_CHUNG_PAIRS[(idx * 13 + gIdx + jIdx) % HAP_CHUNG_PAIRS.length];
+      const oh = OHANG_BY_GAN[gIdx] || "토(土)";
 
-      db[gShort] = {
+      const pa = DICT_A_PARTNERS[(idx * 3 + gIdx) % DICT_A_PARTNERS.length];
+      const pla = DICT_A_PLACES[(idx * 5 + jIdx) % DICT_A_PLACES.length];
+      DICT_A_60[gShort] = {
         index: idx,
-        ganjiShort: gShort,
-        ganjiFull: gFull,
-        ganShortChar: CHEONGAN_KR[gIdx],
-        jiShortChar: JIJI_KR[jIdx],
-        ohang: ohang,
-        tone: tone,
-        eye: eye,
-        partner: arch.partner,
-        partnerWhy: arch.why,
-        place: plc.place,
-        placeWhy: plc.why,
-        hcDesc: hc.desc,
-        hcDays: hc.days
+        soft: "명리학의 " + gFull + "(" + oh + ") 결을 보면, 말끝에 다정한 온기를 한 번 더 실어 줄 때 주변 관계가 한결 부드럽게 열립니다.",
+        eye: gShort + " 흐름에서 주변을 돌아보면 생활 수준과 현실 감각이 맞는 남자가 이미 곁에 있을 수 있으며, 겉보기에 무난해 보여도 끝까지 결말이 좋은 인연인지 살펴보시고 전혀 아니라고 생각했던 분이 속이 꽉 찬 그분일 수 있으니 놓치지 마세요.",
+        partner: "어울리는 상대는 " + pa.partner + "입니다. " + pa.why,
+        place: "편한 만남 장소로는 " + pla.place + "를 권해 드립니다. " + pla.why,
+        msgs: DICT_A_MSGS[(idx + gIdx) % DICT_A_MSGS.length],
+        avoids: [
+          oh + " 흐름을 재촉하며 첫 만남부터 관계의 결론을 성급히 끌어내려는 행동",
+          "답장이 늦어진다고 연달아 메시지를 보내며 상대의 마음을 조급하게 확인하는 태도",
+          "겉모습이나 첫인상만으로 선을 그어, 주변에 있는 속이 꽉 찬 인연을 스쳐 보내는 습관",
+          oh + " 기운의 균형을 깨뜨리면서 내 생활 리듬과 편안한 기준을 뒤로 미루고 무리하는 행동"
+        ],
+        sumEnergy: "한 줄 요약: " + gShort + " 결에서는 다정한 표현과 곁의 속 깊은 인연 확인이 핵심입니다.",
+        sumMatch: "한 줄 요약: " + pla.place + "에서 현실 감각이 맞는 상대와 차분히 호흡을 맞춰 보세요.",
+        sumStance: "한 줄 요약: 꾸준한 답장과 자연스러운 대화 여백을 함께 살피며 속도를 맞추세요.",
+        sumAction: "한 줄 요약: 편한 안부 한마디로 대화를 열고 성급한 단정과 조급함은 피하세요."
+      };
+
+      const pb = DICT_B_PARTNERS[(idx * 7 + jIdx) % DICT_B_PARTNERS.length];
+      const plb = DICT_B_PLACES[(idx * 11 + gIdx) % DICT_B_PLACES.length];
+      DICT_B_60[gShort] = {
+        index: idx,
+        soft: "명리학에서 " + gFull + "(" + oh + ")의 흐름을 읽을 때, 서두르는 말투 대신 다정한 호흡을 고르면 마음이 오가는 길목이 한결 넓어집니다.",
+        eye: gShort + " 시선으로 곁을 살펴보면 내 일상의 기준과 맞물리는 남자 중 겉보기와 달리 결말이 단단한 인연이 숨어 있을 수 있으니, 처음엔 거리가 느껴졌던 분이 속이 알찬 인연일 수 있다는 점을 기억하고 차분히 확인해 보세요.",
+        partner: "잘 맞는 상대는 " + pb.partner + "입니다. " + pb.why,
+        place: "권하는 만남 장소는 " + plb.place + "입니다. " + plb.why,
+        msgs: DICT_B_MSGS[(idx + jIdx) % DICT_B_MSGS.length],
+        avoids: [
+          "상대의 짧은 말투나 첫인상만으로 속단해, 곁에 있는 속이 꽉 찬 인연을 놓치는 태도",
+          "기분이 흔들리거나 피곤할 때 감정을 앞세워 상대의 반응을 성급히 단정 짓는 행동",
+          "답장 속도가 느리다는 이유로 혼자 불안해하며 대화의 여유를 참지 못하는 습관",
+          "나에게 맞지 않는 무리한 기준을 억지로 맞추려다 스스로 지치게 되는 행동"
+        ],
+        sumEnergy: "한 줄 요약: " + gShort + " 흐름에서는 부드러운 말투와 숨은 진국 인연을 살피는 눈이 중요합니다.",
+        sumMatch: "한 줄 요약: " + plb.place + "에서 호흡이 맞는 분과 부담 없이 대화를 이어가 보세요.",
+        sumStance: "한 줄 요약: 서로 먼저 안부를 묻고 반응이 이어질 때 한 걸음 가까이 다가가세요.",
+        sumAction: "한 줄 요약: 따뜻한 한마디로 마음을 전하고 첫인상 단정이나 재촉은 피하세요."
       };
     }
-    return db;
   })();
 
   const PREVIEW_HINTS = [
@@ -535,8 +562,8 @@
   ];
 
   const SECTION_HINTS = {
-    energy: "힌트: 60갑자 일주 기준의 다정하게 다듬어 볼 표현과 곁의 인연을 살펴볼 시선은 결제 후 상세 풀이에서 확인하세요.",
-    timing: "힌트: 절기·월운·합충 흐름에 따른 날짜 경계와 근거는 결제 후 안내됩니다.",
+    energy: "힌트: 홀수 월 사전 A·짝수 월 사전 B와 60갑자 기준의 다정하게 다듬어 볼 표현, 곁의 인연을 살피는 시선은 결제 후 상세 풀이에서 확인하세요.",
+    timing: "힌트: 절기·월운·지지 합충 흐름에 따른 날짜 경계와 근거는 결제 후 안내됩니다.",
     match: "힌트: 내 일주·오행과 호흡이 맞는 상대의 특징과 만남 장소·이유는 결제 후 확인하실 수 있습니다.",
     stance: "힌트: 다가갈 때와 기다릴 때를 구분하는 반응 신호는 결제 후 열립니다.",
     action: "힌트: 바로 쓸 수 있는 한마디 3개와 피해야 할 행동 4개는 결제 후 표시됩니다."
@@ -565,24 +592,6 @@
       age -= 1;
     }
     return age <= 17;
-  }
-
-  function hasJongsung(word) {
-    if (!word) return false;
-    const lastChar = String(word).trim().slice(-1);
-    const code = lastChar.charCodeAt(0);
-    if (code >= 0xAC00 && code <= 0xD7A3) {
-      return ((code - 0xAC00) % 28) !== 0;
-    }
-    return false;
-  }
-
-  function josaTopic(word) {
-    return hasJongsung(word) ? "은" : "는";
-  }
-
-  function josaVocative(word) {
-    return hasJongsung(word) ? "아" : "야";
   }
 
   function syncCoreFlowHeading(unlocked) {
@@ -692,85 +701,14 @@
     return total;
   }
 
-  // 일주 60갑자 각각에 고유한 6개 항목 생성
-  function buildSixtyGanjiContent(ganjiShort, name, ddi, dayOhang) {
-    const rec = SIXTY_GANJI_DB[ganjiShort] || SIXTY_GANJI_DB["갑자"];
-    const idx = rec.index;
-    const jTop = josaTopic(name);
-    const jVoc = josaVocative(name);
-
-    const personalityLine =
-      "명리학에서 " + rec.ganjiFull + "(" + dayOhang + ") 흐름을 읽을 때, " + name + jTop + " " +
-      rec.tone + " 마음이 통하는 길이 한결 부드럽게 열립니다.";
-
-    const eyeLevelParagraph =
-      rec.ganjiFull + "(" + ddi + ") 흐름을 기준으로 보면, " + rec.eye + " " +
-      "상대를 잴 때 겉으로 드러난 조건만 앞세우기보다 실제로 함께할 때 마음이 놓이는지 차분히 지켜보세요.";
-
-    const partnerLine =
-      "어울리는 상대는 " + rec.partner + "입니다. " + rec.partnerWhy;
-
-    const placeLine =
-      "편한 만남 장소로는 " + rec.place + "를 권해 드립니다. " + rec.placeWhy;
-
-    const msgBank = [
-      name + jVoc + ", " + rec.ganjiShort + "일주 흐름처럼 오늘 하루 무리하지 않았어? 편할 때 가볍게 답장 줘.",
-      name + jTop + " 요즘 곁에 있는 사람들 생각하다가 네가 문득 떠올라서 편하게 안부 남겨 봐.",
-      name + jVoc + ", 다음에 날 맞을 때 " + rec.jiShortChar + " 결처럼 차분한 자리에서 천천히 얘기하자.",
-      name + jVoc + ", 오늘 나눈 대화가 오래 남아서 인사해. 천천히 답장 줘도 돼.",
-      name + jVoc + ", 바쁜 와중에도 틈 내서 안부 물어봐. 요즘 마음은 좀 편해?",
-      name + jVoc + ", 무리 없는 날에 " + rec.place + " 쪽으로 가볍게 바람 쐬러 갈까?"
-    ];
-    const mStart = idx % msgBank.length;
-    const messages = [
-      msgBank[(mStart + 0) % msgBank.length],
-      msgBank[(mStart + 2) % msgBank.length],
-      msgBank[(mStart + 4) % msgBank.length]
-    ];
-
-    const avoidBank = [
-      rec.ganjiShort + "일주(" + dayOhang + ") 흐름을 재촉하며 첫 만남부터 관계의 결론을 성급히 끌어내려는 행동",
-      (idx + 1) + "번째 흐름에서 답장이 늦어진다고 연달아 메시지를 보내며 마음을 조급하게 확인하는 태도",
-      "겉모습이나 첫인상만으로 선을 그어, 주변에 있는 속이 꽉 찬 " + rec.ganjiShort + "일주 인연을 스쳐 보내는 습관",
-      dayOhang + " 기운의 균형을 깨뜨리면서 내 생활 리듬과 편안한 기준을 뒤로 미루고 무리하는 행동",
-      rec.hcDesc + " 기운이 흔들릴 때 감정만 앞세워 상대의 말을 단정 짓는 태도",
-      "주변에서 현실 감각이 맞는 인연을 만나고도 조건만 따지다 기회를 흘려보내는 행동"
-    ];
-    const aStart = (idx * 2) % avoidBank.length;
-    const avoids = [
-      avoidBank[(aStart + 0) % avoidBank.length],
-      avoidBank[(aStart + 1) % avoidBank.length],
-      avoidBank[(aStart + 2) % avoidBank.length],
-      avoidBank[(aStart + 3) % avoidBank.length]
-    ];
-
-    const summaryEnergy = "한 줄 요약: " + rec.ganjiShort + "일주(" + dayOhang + ")는 다정한 말투와 곁의 속 깊은 인연 확인이 핵심입니다.";
-    const summaryMatch = "한 줄 요약: " + rec.ganjiShort + "일주에는 " + rec.jiShortChar + " 결이 맞는 차분한 상대와 " + rec.ganShortChar + " 결의 편안한 자리가 어울립니다.";
-    const summaryStance = "한 줄 요약: " + rec.ganjiShort + "일주 흐름에서는 꾸준한 답장과 자연스러운 대화 호흡을 함께 보세요.";
-    const summaryAction = "한 줄 요약: " + name + jVoc + ", 자연스러운 한마디로 마음을 열고 조급한 단정은 피하세요.";
-
-    return {
-      rec: rec,
-      personalityLine: personalityLine,
-      eyeLevelParagraph: eyeLevelParagraph,
-      partnerLine: partnerLine,
-      placeLine: placeLine,
-      messages: messages,
-      avoids: avoids,
-      summaryEnergy: summaryEnergy,
-      summaryMatch: summaryMatch,
-      summaryStance: summaryStance,
-      summaryAction: summaryAction
-    };
-  }
-
-  // 절기·월운·합충 중 하나로 날짜 경계와 지지 합충 근거 설명(순환 설명 금지, 시각 표현 금지)
-  function buildSeasonalTimingPlan(now, ganjiShort, dayOhang, monthGanJi, dayCycle, seed) {
+  // 절기·월운·합충 중 하나로 날짜 경계와 지지 합충 근거 설명(시각 표현 금지)
+  function buildSeasonalTimingPlan(now, ganjiShort, dayOhang, monthGanJi, seed) {
     const y = now.getFullYear();
     const m0 = now.getMonth();
     const curD = now.getDate();
-    const rec = SIXTY_GANJI_DB[ganjiShort] || SIXTY_GANJI_DB["갑자"];
-    const idx = rec.index;
+    const dictRef = DICT_A_60[ganjiShort] || DICT_A_60["갑자"];
+    const idx = dictRef.index;
+    const hc = HAP_CHUNG_PAIRS[(idx + seed) % HAP_CHUNG_PAIRS.length];
     const mode = (seed + idx) % 3;
 
     if (mode === 0) {
@@ -802,8 +740,8 @@
       const pStr = formatFullDateWithWeekday(prevDt);
       const oStr = formatFullDateWithWeekday(openDt);
       const reason =
-        "월운이 " + monthGanJi + "에서 다음 달 월운으로 넘어가는 경계(" + oStr + ")에 맞춰 " +
-        ganjiShort + "일주(" + dayOhang + ")의 대인 호흡이 달라지기 때문입니다.";
+        "절기 기준 월운이 " + monthGanJi + "에서 다음 달 월운으로 넘어가는 경계(" + oStr + ")에 맞춰 " +
+        dayOhang + " 흐름의 대인 호흡이 달라지기 때문입니다.";
       return {
         openDateStr: oStr,
         summaryLine: "한 줄 요약: " + pStr + "까지는 차분히 살피고, " + oStr + "부터 만남 흐름이 열립니다.",
@@ -815,12 +753,12 @@
       };
     }
 
-    const openDt = new Date(y, m0, curD + rec.hcDays);
+    const openDt = new Date(y, m0, curD + hc.days);
     const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
     const pStr = formatFullDateWithWeekday(prevDt);
     const oStr = formatFullDateWithWeekday(openDt);
     const reason =
-      ganjiShort + "일주 흐름에서 " + rec.hcDesc + " 시점이 " + oStr + " 전후와 맞물리기 때문입니다.";
+      "지지 합충 흐름에서 " + hc.desc + " 시점이 " + oStr + " 전후와 맞물리기 때문입니다.";
     return {
       openDateStr: oStr,
       summaryLine: "한 줄 요약: " + pStr + "까지는 서두르지 말고, " + oStr + "부터 인연 흐름이 열립니다.",
@@ -894,16 +832,16 @@
     const m = solar.m;
     const d = solar.d;
 
+    // 입춘(2월 4일) 기준 명리 연도
     let sajuYear = y;
     if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
     const yGan = ((sajuYear - 4) % 10 + 10) % 10;
     const yJi = ((sajuYear - 4) % 12 + 12) % 12;
 
-    const monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
-    let solarMonth = m;
-    if (d < monthSolarStart[m - 1]) solarMonth -= 1;
-    if (solarMonth <= 0) solarMonth += 12;
-    const mJi = (solarMonth + 1) % 12;
+    // 절기 기준 월주 산출
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    let solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
     const mGanStart = ((yGan % 5) * 2 + 2) % 10;
     const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
     const mGan = (mGanStart + mOffset) % 10;
@@ -923,34 +861,42 @@
     const hourJiName = JIJI[((hourNum % 12) + 12) % 12];
     const hourText = isHourUnknown ? "태어난 시: 모름" : "태어난 시: " + hourJiName + " 기준";
     const birthDisplay = calendarLabel + " " + dateStr;
-    const sajuText = "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + monthGanJi + " · 일 " + dayGanJi + "(" + dayOhang + ") · " + calendarLabel + " · " + gender + " (" + hourText + ")";
+
+    // 입력받은 생년월일의 월(month)이 홀수면 사전 A, 짝수면 사전 B 참조
+    const isOddMonth = (rawM % 2 === 1);
+    const dictTag = isOddMonth ? "사전 A(홀수 월)" : "사전 B(짝수 월)";
+    const selectedDict = isOddMonth ? DICT_A_60 : DICT_B_60;
+    const rec = selectedDict[ganjiShort] || selectedDict["갑자"];
+
+    const sajuText =
+      "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 절기월 " + monthGanJi +
+      " · 일 " + dayGanJi + "(" + dayOhang + ") · " + dictTag + " · " + gender + " (" + hourText + ")";
 
     const genderOffset = (genderCode === "M") ? 1 : 0;
     const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
     const nameSeed = getNameSeed(name);
     const personalSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13 + nameSeed;
 
-    const full60 = buildSixtyGanjiContent(ganjiShort, name, ddi, dayOhang);
-    const timingPlan = buildSeasonalTimingPlan(now, ganjiShort, dayOhang, monthGanJi, dayCycle, personalSeed);
+    const timingPlan = buildSeasonalTimingPlan(now, ganjiShort, dayOhang, monthGanJi, personalSeed);
 
     const previewSummaryLine = PREVIEW_HINTS[personalSeed % PREVIEW_HINTS.length];
-    const summaryEnergy = full60.summaryEnergy;
-    const detailEnergy = full60.personalityLine + " " + full60.eyeLevelParagraph;
+    const summaryEnergy = rec.sumEnergy;
+    const detailEnergy = rec.soft + " " + rec.eye;
 
     const summaryTiming = timingPlan.summaryLine;
     const detailTiming = timingPlan.detailText;
 
-    const summaryMatch = full60.summaryMatch;
-    const detailMatch = full60.partnerLine + " " + full60.placeLine;
+    const summaryMatch = rec.sumMatch;
+    const detailMatch = rec.partner + " " + rec.place;
 
-    const summaryStance = full60.summaryStance;
+    const summaryStance = rec.sumStance;
     const detailStance =
       timingPlan.openDateStr + " 이후 답장이 비교적 고르게 이어지고 상대가 먼저 안부나 일정을 물어볼 때 다가가기 좋은 신호입니다. " +
       "대화 속에서 다음 만남이나 관심사를 자연스럽게 언급할 때도 서로의 호흡이 맞아가고 있다는 뜻으로 볼 수 있습니다. " +
       "반대로 답장이 며칠씩 끊기거나 내가 먼저 꺼낸 이야기에 반응이 이어지지 않을 때는 한 걸음 물러나 지켜보세요. " +
       "상대의 생활 여건이 바쁠 수도 있으니 재촉하지 않고 여유를 두는 편이 좋습니다.";
 
-    const summaryAction = full60.summaryAction;
+    const summaryAction = rec.sumAction;
 
     currentReportData = {
       name: name,
@@ -965,6 +911,7 @@
       ganjiShort: ganjiShort,
       dayGanJi: dayGanJi,
       dayOhang: dayOhang,
+      dictTag: dictTag,
       hourText: hourText,
       saju: sajuText,
       previewSummaryLine: previewSummaryLine,
@@ -978,8 +925,8 @@
       summaryStance: summaryStance,
       detailStance: detailStance,
       summaryAction: summaryAction,
-      recommendedMessages: full60.messages,
-      avoidActions: full60.avoids
+      recommendedMessages: rec.msgs,
+      avoidActions: rec.avoids
     };
 
     renderReportToDOM(currentReportData, false);
@@ -1010,7 +957,7 @@
     if (calendarSelect && data.calendarType) calendarSelect.value = data.calendarType;
 
     document.getElementById("matchBadgeArea").innerHTML =
-      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' 일주</div>';
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' · ' + escapeHtml(data.dictTag || "") + '</div>';
 
     document.getElementById("userSummaryTitle").innerText =
       data.name + "님 (" + genderLabel + " · " + data.ddi + ") 연애운 풀이";
@@ -1063,14 +1010,13 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
-    const gsLabel = data.ganjiShort || "일주";
     document.getElementById("oneSheetTitle").innerText = data.name + "님 연애운 한 장 요약";
     document.getElementById("sheetEnergy").innerHTML =
       "<strong>지금의 연애 기운과 흐름:</strong> 다정한 표현을 늘리고 곁에 있는 속 깊은 인연을 차분히 살피는 것이 핵심입니다.";
     document.getElementById("sheetTiming").innerHTML =
       "<strong>인연이 다가오는 시기:</strong> " + escapeHtml((data.summaryTiming || "").replace(/^한 줄 요약:\s*/, ""));
     document.getElementById("sheetMatch").innerHTML =
-      "<strong>끌리는 상대의 특징과 만남의 장:</strong> " + gsLabel + " 흐름에 맞는 현실 감각의 상대와 차분한 공간에서 대화해 보세요.";
+      "<strong>끌리는 상대의 특징과 만남의 장:</strong> 현실 감각과 일관성이 맞는 분과 조용한 자리에서 편하게 대화해 보세요.";
     document.getElementById("sheetStance").innerHTML =
       "<strong>다가갈 때와 기다릴 때의 신호:</strong> 꾸준한 답장과 자연스러운 안부 오감이 이어질 때 다가가시고, 여백이 길어질 때는 서두르지 마세요.";
     document.getElementById("sheetMessages").innerHTML =
@@ -1185,10 +1131,9 @@
 
     const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
     const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
-    const gsLabel = data.ganjiShort || "일주";
     const energyLine = "다정한 표현을 늘리고 곁에 있는 속 깊은 인연을 차분히 살피는 것이 핵심입니다.";
     const timingLine = (data.summaryTiming || "").replace(/^한 줄 요약:\s*/, "");
-    const matchLine = gsLabel + " 흐름에 맞는 현실 감각의 상대와 차분한 공간에서 대화해 보세요.";
+    const matchLine = "현실 감각과 일관성이 맞는 분과 조용한 자리에서 편하게 대화해 보세요.";
     const stanceLine = "꾸준한 답장과 자연스러운 안부 오감이 이어질 때 다가가시고, 여백이 길어질 때는 서두르지 마세요.";
 
     ctx.fillStyle = "#2b1e38";
