@@ -561,7 +561,7 @@
     "내 일상의 균형을 지키며 대화를 이어갈 때 자연스러운 호감이 자라는 흐름입니다. 결제 후 5개 섹션과 한 장 요약 PDF를 확인하실 수 있습니다."
   ];
 
-  // 사전 A(홀수 월) 및 사전 B(짝수 월) 60갑자(0..59, 무오 포함) 전수 데이터 구축
+  // 홀수 월(사전 A) · 짝수 월(사전 B) 60갑자(0..59, 무오 포함) 전수 데이터 구축
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
@@ -797,7 +797,7 @@
       }
       if (!targetDt) {
         targetDt = new Date(y + 1, 0, 5);
-        jeolgi_name = "소한";
+        jeolgiName = "소한";
       }
       const prevDt = new Date(targetDt.getFullYear(), targetDt.getMonth(), targetDt.getDate() - 1);
       const pStr = formatFullDateWithWeekday(prevDt);
