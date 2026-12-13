@@ -438,83 +438,27 @@
   const DDI_NAME = ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"];
   const WEEKDAY_KR = ["일", "월", "화", "수", "목", "금", "토"];
 
-  const PERSONALITY_SOFT_LINES = [
-    "명리학의 흐름으로 보면 말끝이나 반응의 결을 조금만 다정하게 다듬어도 주변과의 온도가 부드럽게 달라질 수 있습니다.",
-    "사주의 기운 결을 살피면 평소 표현 방식을 조금만 따뜻하게 조율해도 마음을 나누는 속도가 한결 편안해집니다.",
-    "명리의 호흡으로 읽으면 감정 표현의 결을 다정한 쪽으로 살짝만 기울여도 관계의 여백이 훨씬 너그러워집니다."
-  ];
-
-  const EYE_LEVEL_NUANCES = [
-    "이미 곁에 자리 잡은 사람 중에 첫인상과 달리 끝까지 든든한 결을 지닌 인연이 있는지 살펴보시고, 예상 밖의 인물이 속이 알찬 분일 수 있으니 스쳐 보내지 마세요.",
-    "주변에서 현실적인 생활 감각과 삶의 균형이 맞물리는 사람을 눈여겨보시고, 처음엔 거리가 멀게 느껴졌던 이가 속이 깊은 인연일 수 있으니 열린 눈으로 확인해 보세요.",
-    "지금 곁에 있는 사람 가운데 겉모습이나 첫눈의 인상에 가려진 진국 같은 인연이 숨어 있는지 살펴보시고, 뜻밖의 사람이 속이 단단한 분일 수 있으니 놓치지 말고 지켜보세요."
-  ];
+  const OHANG_BY_GAN = {
+    0: "목(木)", 1: "목(木)",
+    2: "화(火)", 3: "화(火)",
+    4: "토(土)", 5: "토(土)",
+    6: "금(金)", 7: "금(金)",
+    8: "수(水)", 9: "수(水)"
+  };
 
   const PREVIEW_HINTS = [
-    "편안한 일상의 결을 살려 자연스럽게 대화할 때 호감이 쌓이기 쉬운 흐름입니다. 인연이 다가오는 날짜와 주변에서 살펴볼 인연의 결은 결제 후 상세 풀이에서 확인하세요.",
+    "편안한 일상의 결을 살려 대화할 때 호감이 쌓이기 쉬운 흐름입니다. 인연이 다가오는 날짜와 곁에서 살펴볼 인연의 결은 결제 후 상세 풀이에서 확인하세요.",
     "마음의 여유가 생길수록 나다운 매력이 부드럽게 전해지는 시기입니다. 다가오는 날짜 경계와 편한 만남의 장은 결제 후 열립니다.",
     "서두르지 않고 대화의 호흡을 맞출 때 좋은 인연의 실마리가 잡히기 쉽습니다. 구체적인 날짜와 말문 틔우는 한마디는 결제 후 확인하실 수 있습니다."
   ];
 
   const SECTION_HINTS = {
-    energy: "힌트: 지금의 연애 기운과 다정하게 다듬어 볼 호흡, 주변 인연 확인 포인트는 결제 후 상세 풀이에서 확인하세요.",
+    energy: "힌트: 지금의 연애 기운과 다정하게 다듬어 볼 표현, 곁의 인연을 살펴볼 시선은 결제 후 상세 풀이에서 확인하세요.",
     timing: "힌트: 인연이 다가오는 날짜 경계는 결제 후 안내됩니다.",
-    match: "힌트: 현실적 균형이 맞물리는 상대의 특징과 편한 만남의 장은 결제 후 확인하실 수 있습니다.",
+    match: "힌트: 내 오행과 호흡이 맞는 상대의 특징과 편한 만남의 장은 결제 후 확인하실 수 있습니다.",
     stance: "힌트: 다가갈 때와 기다릴 때를 구분하는 반응 신호는 결제 후 열립니다.",
     action: "힌트: 바로 쓸 수 있는 한마디 3개와 피해야 할 행동 4개는 결제 후 표시됩니다."
   };
-
-  const MATCH_PROFILES = [
-    {
-      summary: "한 줄 요약: 현실적인 생활 균형과 다정한 대화 호흡을 갖춘 상대와, 동네 카페·취미 모임·소규모 자리에서 편하게 마주하기 좋습니다.",
-      body: "내 삶의 리듬과 현실 감각이 자연스럽게 어우러지는 주변 사람을 살펴보면 의외로 든든한 인연이 가까이 있을 수 있습니다. 대화를 급하게 몰아붙이지 않고 상대의 말을 끝까지 들어 주는 차분한 결을 지닌 분이라면 부담 없이 마음을 나누기 쉽습니다. 일상 속에서 취미나 관심사가 겹치는 모임, 조용한 동네 카페나 서점, 지인 몇 명이 함께하는 가벼운 식사 자리에서 자연스럽게 대화가 이어집니다. 격식을 차리기보다 편안한 분위기에서 이야기를 나눌 때 서로의 장점이 잘 드러납니다. 겉모습의 틀에 가두지 말고 차근차근 대화를 넓혀 보세요."
-    },
-    {
-      summary: "한 줄 요약: 삶의 발걸음과 성실함이 맞물리는 상대와, 산책 코스·클래스·소규모 모임에서 자연스럽게 가까워지기 좋습니다.",
-      body: "지금 흐름에서 눈여겨볼 사람은 과장하지 않고 담백하게 대화를 이어가면서도 자신의 자리에서 성실하게 살아가는 분입니다. 이미 곁에 있는 사람 가운데 첫인상과 달리 끝까지 믿음직한 결을 품은 분이 있는지 살펴보는 것도 좋은 방법입니다. 원데이 클래스나 취미 수업, 햇살이 잘 드는 카페나 산책길, 소수의 지인이 모이는 자리처럼 대화가 오가기 편한 공간이 잘 맞습니다. 처음부터 많은 조건을 따지기보다 가벼운 안부와 공통 관심사로 대화를 열어 보세요. 편한 공기가 쌓일수록 속이 단단한 인연의 모습이 보입니다."
-    },
-    {
-      summary: "한 줄 요약: 일상의 온도와 진정성을 나눌 수 있는 상대와, 독서·전시·소규모 교류 자리에서 차분히 인연을 맺기 좋습니다.",
-      body: "어울리기 좋은 인연은 겉으로 드러나는 화려함보다 함께할 때 마음이 놓이고 일상의 균형이 맞는 분에게서 찾아보기 쉽습니다. 처음엔 전혀 아니라고 생각했던 사람 중에서도 이야기를 나눠 보면 속이 꽉 차 있고 배려심이 깊은 분이 있을 수 있으니 열린 마음으로 지켜보세요. 전시회나 책방, 조용한 차 모임이나 소규모 취미 모임처럼 차분히 대화할 수 있는 장소에서 좋은 인연의 실마리가 보입니다. 성급한 판단 대신 잔잔한 대화 속에서 마음이 통하는 지점을 확인해 보세요."
-    },
-    {
-      summary: "한 줄 요약: 편안한 호흡과 성실한 태도를 지닌 상대와, 편안한 식사 자리·취미 공간·일상 속 모임에서 만나기 좋습니다.",
-      body: "나와 결이 맞는 상대는 함께 있을 때 긴장하지 않고 나답게 숨 쉴 수 있게 해 주며, 현실적인 생활 호흡이 크게 어긋나지 않는 분입니다. 곁에 이미 다가와 있는 사람 중에 시간이 갈수록 결말이 좋은 인연이 있는지 살펴보시고, 예상 밖의 인연도 놓치지 말고 들여다보세요. 좋아하는 메뉴가 있는 식당이나 카페, 동호회나 소규모 모임 등 자연스럽게 얼굴을 마주하고 웃을 수 있는 자리가 어울립니다. 꾸밈없는 다정한 말투로 대화를 이어갈 때 좋은 흐름이 열립니다."
-    }
-  ];
-
-  const RECOMMENDED_MESSAGES_POOL = [
-    [
-      "안녕하세요! 요즘 관심 있는 이야기가 비슷해서 편하게 인사드려요.",
-      "오늘 대화 나누면서 마음이 참 편했어요. 다음에 날 맞을 때 차 한잔 어떠세요?",
-      "이번 주나 다음 주 중 편하실 때 가볍게 식사나 카페에서 이야기 나누면 좋겠어요."
-    ],
-    [
-      "잠깐 이야기 나눴는데 인상이 참 좋으셔서 인사 남겨 봐요. 오늘 하루 잘 보내셨나요?",
-      "말씀하신 부분 덕분에 생각이 많이 정리됐어요. 편하실 때 천천히 답장 주세요.",
-      "근처에 분위기 좋은 카페가 있던데, 서로 날 맞을 때 같이 가 보실래요?"
-    ],
-    [
-      "먼저 말 걸어 주셔서 고마웠어요. 편한 날에 가볍게 안부 이어 가면 좋겠어요.",
-      "오늘 나눈 대화가 참 자연스러워서 기분이 좋았어요. 다음에 또 이야기 나눠요.",
-      "무리 없는 날로 한 번쯤 가볍게 만나서 편하게 이야기 나누면 좋겠습니다."
-    ]
-  ];
-
-  const AVOID_ACTIONS_POOL = [
-    [
-      "첫 만남이나 초반 대화에서 연애 감정이나 결론을 성급히 재촉하는 행동",
-      "답장을 기다리지 못하고 연달아 메시지를 보내며 마음을 확인하려는 태도",
-      "상대의 짧은 반응이나 말투를 혼자서 지나치게 확대 해석해 불안해하는 습관",
-      "내 생활 리듬과 편안한 기준을 뒤로 미룬 채 무리해서 맞추려는 행동"
-    ],
-    [
-      "상대의 마음을 시험하려고 일부러 차갑게 굴거나 애매한 신호를 보내는 행동",
-      "아직 깊어지지 않은 단계에서 무거운 고민이나 상처를 한꺼번에 털어놓는 것",
-      "피곤하거나 마음이 예민할 때 즉흥적으로 연락하거나 약속을 잡는 행동",
-      "흐름이 천천히 갈 때 조급한 마음에 극단적으로 단정 짓는 태도"
-    ]
-  ];
 
   const PAYMENT_AMOUNT = 19900;
   const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
@@ -648,22 +592,177 @@
     return total;
   }
 
-  function buildEnergyProfile(seed) {
-    const softLine = PERSONALITY_SOFT_LINES[seed % PERSONALITY_SOFT_LINES.length];
-    const eyeLine = EYE_LEVEL_NUANCES[(seed + 1) % EYE_LEVEL_NUANCES.length];
-    const extraByMode = [
-      "지금의 연애 흐름에서는 화려한 조건을 앞세우기보다 일상의 템포가 맞물리는 주변 사람을 차분히 돌아보는 것이 좋습니다. 억지로 분위기를 띄우기보다 진심이 담긴 다정한 말투가 오히려 오래 남는 시기입니다. 나다운 리듬을 지키면서 곁에 스치는 인연의 속뜻을 살펴보세요.",
-      "현재의 흐름에서는 서둘러 결론을 내리기보다 함께 이야기할 때 마음이 놓이고 부담이 없는지가 중요하게 작용합니다. 처음엔 거리가 멀게 느껴졌던 사람 중에서도 뜻밖의 진국을 발견할 수 있으니 마음을 닫아 두지 마세요. 차분한 호흡을 유지하며 인연의 흐름을 지켜보세요.",
-      "지금은 머릿속으로 여러 상황을 앞서 재기보다, 내 생활의 균형과 마음의 여백을 챙길 때 기운이 맑아지는 시기입니다. 곁에 있는 사람 가운데 결말이 좋은 인연이 있는지 살펴보시고, 성급함 대신 여유를 두어 보세요. 차분한 일상이 좋은 만남의 토대가 됩니다."
+  function buildPersonalitySoftLine(name, ddi, dayOhang, seed) {
+    if (dayOhang === "목(木)") {
+      const pool = [
+        name + "님의 " + dayOhang + " 기운과 " + ddi + "의 뻗어 나가는 결을 살려, 말끝에 부드러운 온기를 조금만 더해 보셔도 주변 분위기가 한결 포근해집니다.",
+        "명리 흐름으로 볼 때 " + dayOhang + " 기운을 품은 " + name + "님은 표현의 결을 조금만 다정하게 다듬어도 마음이 통하는 속도가 훨씬 부드러워집니다."
+      ];
+      return pool[seed % pool.length];
+    }
+    if (dayOhang === "화(火)") {
+      const pool = [
+        dayOhang + "의 따뜻한 결을 지닌 " + name + "님은 감정 표현의 강약을 살짝만 다정하게 조절해도 주변 사람들과 호흡이 한결 편안해집니다.",
+        "명리학의 흐름으로 보면 " + ddi + " · " + dayOhang + " 기운의 " + name + "님은 말투에 여백과 다정함을 조금만 더할수록 관계의 온기가 오래 머뭅니다."
+      ];
+      return pool[seed % pool.length];
+    }
+    if (dayOhang === "토(土)") {
+      const pool = [
+        dayOhang + "의 묵직한 결을 가진 " + name + "님은 마음을 표현할 때 다정한 한마디를 곁들이는 것만으로도 곁에 있는 이들이 훨씬 편해집니다.",
+        "명리 흐름에서 " + dayOhang + " 기운이 살아 있는 " + name + "님은 속마음을 건네는 방식을 조금만 부드럽게 다듬어도 인연의 문턱이 낮아집니다."
+      ];
+      return pool[seed % pool.length];
+    }
+    if (dayOhang === "금(金)") {
+      const pool = [
+        "단정한 " + dayOhang + " 기운이 흐르는 " + name + "님은 기준을 전할 때 다정한 결을 한 겹만 덧대어도 대화가 훨씬 부드럽게 이어집니다.",
+        "명리학의 시선으로 보면 " + ddi + " · " + dayOhang + " 기운의 " + name + "님은 표현의 모서리를 다정한 쪽으로 살짝만 다듬어도 친근감이 깊어집니다."
+      ];
+      return pool[seed % pool.length];
+    }
+    const pool = [
+      "흐르는 " + dayOhang + " 기운을 지닌 " + name + "님은 속내를 꺼낼 때 다정한 표현을 조금만 더 보태어도 마음이 오가는 속도가 자연스러워집니다.",
+      "명리 흐름으로 볼 때 " + dayOhang + " 기운의 " + name + "님은 평소 반응의 결을 부드럽게 다듬는 것만으로도 관계의 긴장이 한결 풀립니다."
     ];
-    const extraParagraph = extraByMode[seed % extraByMode.length];
+    return pool[seed % pool.length];
+  }
 
+  function buildEyeLevelParagraph(name, ddi, dayOhang, seed) {
+    const byOhang = {
+      "목(木)": [
+        dayOhang + " 기운이 자라나는 " + name + "님은 내 일상의 결이 맞는 주변 인물부터 차분히 살펴보셔야 합니다. 이미 곁에 스쳐 간 사람 중 겉보기와 달리 끝까지 믿음직한 결말을 만드는 인연이 있는지 돌아보시고, 처음엔 거리가 멀게 느껴졌던 이가 속이 알찬 분일 수 있으니 놓치지 말고 지켜보세요.",
+        "생활의 성장 리듬이 중요한 " + dayOhang + " 기운의 " + name + "님은 눈높이의 조건만 앞세우기보다 현실적인 균형이 맞는 주변 사람을 눈여겨보시는 것이 좋습니다. 뜻밖의 인물이 속이 꽉 찬 진국일 수 있으니 첫인상만으로 단정 짓지 말고 대화의 깊이를 확인해 보세요."
+      ],
+      "화(火)": [
+        dayOhang + " 기운의 " + name + "님은 현실적인 생활 감각과 삶의 균형이 맞물리는 주변 사람을 눈여겨보셔야 합니다. 곁에 이미 다가와 있는 분 중에 겉모습과 다른 단단한 속내를 지닌 인연이 있는지 살펴보시고, 전혀 아니라고 여겼던 상대가 속이 깊은 사람일 수 있으니 스쳐 보내지 마세요.",
+        "마음의 온기가 살아 있는 " + dayOhang + " 기운의 " + name + "님은 주변에서 내 생활 리듬과 어긋나지 않는 분을 연인 후보로 넓혀 보시는 것이 좋습니다. 겉으로 드러난 인상보다 시간이 갈수록 결말이 좋은 인연이 숨어 있을 수 있으니 열린 시선으로 확인해 보세요."
+      ],
+      "토(土)": [
+        "현실적 안정감을 소중히 여기는 " + dayOhang + " 기운의 " + name + "님은 주변에서 생활의 발걸음이 맞는 분을 꼼꼼히 살펴보셔야 합니다. 이미 곁에 자리 잡은 사람 가운데 겉보기와 달리 끝까지 듬직한 인연이 있는지 확인해 보시고, 예상 밖의 인물이 속이 꽉 찬 분일 수 있으니 놓치지 마세요.",
+        dayOhang + " 기운이 중심을 잡는 " + name + "님은 주변에 있는 현실적인 결의 인연들을 다시 바라볼 때 좋은 실마리가 열립니다. 처음엔 눈에 띄지 않았던 사람이 속이 알찬 분일 수 있으니 성급히 선을 긋지 말고 차분히 지켜보세요."
+      ],
+      "금(金)": [
+        "기준이 분명한 " + dayOhang + " 기운의 " + name + "님은 내 생활 수준과 현실 감각이 크게 어긋나지 않는 주변 인물을 눈여겨보셔야 합니다. 곁에 이미 와 있는 분 중에 겉모습과 다른 따뜻한 속내로 결말이 좋은 인연이 있는지 살펴보시고, 뜻밖의 사람이 속이 단단한 분일 수 있으니 잘 챙겨 보세요.",
+        dayOhang + " 기운을 지닌 " + name + "님은 주변에서 함께할 때 일상의 틀이 안정되는 분을 열린 눈으로 살펴보시는 것이 좋습니다. 전혀 아니라고 생각했던 인연이 속이 꽉 찬 분일 수 있으니 첫인상만으로 닫아 두지 말고 대화해 보세요."
+      ],
+      "수(水)": [
+        "정서적 결이 깊은 " + dayOhang + " 기운의 " + name + "님은 주변에서 현실적인 호흡이 맞는 사람을 차분히 살펴보셔야 합니다. 이미 곁에 있는 분 중에 겉보기와 달리 시간이 지날수록 결말이 좋은 인연이 있는지 확인해 보시고, 예상 밖의 사람이 속이 알찬 분일 수 있으니 놓치지 마세요.",
+        dayOhang + " 기운이 흐르는 " + name + "님은 곁에 스치는 사람 중 내 삶과 균형을 이루는 분을 세심하게 살펴보시는 것이 좋습니다. 처음엔 거리가 느껴졌던 상대가 속이 알찬 진국일 수 있으니 열린 마음으로 확인해 보세요."
+      ]
+    };
+    const pool = byOhang[dayOhang] || byOhang["토(土)"];
+    return pool[(seed + ddi.length) % pool.length];
+  }
+
+  function buildEnergyProfile(name, ddi, dayOhang, seed) {
+    const softLine = buildPersonalitySoftLine(name, ddi, dayOhang, seed);
+    const eyeLine = buildEyeLevelParagraph(name, ddi, dayOhang, seed);
+    const followBySeed = [
+      "지금 흐름에서는 억지로 분위기를 띄우기보다 진심이 담긴 다정한 말투가 오히려 오래 남습니다. 나다운 일상의 리듬을 지키면서 곁에 자리 잡은 인연의 속뜻을 차분히 살펴보세요.",
+      "서둘러 결론을 내리기보다 함께 이야기할 때 마음이 놓이고 부담이 없는지가 중요하게 작용합니다. 겉인상보다 대화의 깊이를 확인해 보시면 좋은 흐름이 열립니다.",
+      "내 생활의 균형과 마음의 여백을 챙길 때 기운이 맑아지는 시기입니다. 성급함 대신 여유를 두고 주변 인연의 단단한 속내를 지켜보세요."
+    ];
     return {
       summary: "한 줄 요약: " + softLine + " " + eyeLine,
-      body: softLine + " " + eyeLine + " " + extraParagraph
+      body: softLine + " " + eyeLine + " " + followBySeed[seed % followBySeed.length]
     };
   }
 
+  function buildMatchProfileByOhang(dayOhang, seed) {
+    const map = {
+      "목(木)": {
+        summary: "한 줄 요약: 목(木) 기운과 호흡이 맞는 성실한 상대와, 동네 산책길·원데이 클래스·소규모 모임에서 자연스럽게 가까워지기 좋습니다.",
+        body: "목(木) 기운을 지닌 분에게는 급하게 재촉하지 않고 함께 성장할 수 있는 성실한 결의 상대가 잘 맞습니다. 현실적인 생활 균형이 맞는 주변 인물 중에서 겉인상보다 속깊은 태도를 지닌 분을 살펴보시면 좋습니다. 동네 산책로, 원데이 클래스, 관심사가 겹치는 소규모 모임처럼 움직임과 대화가 자연스럽게 어우러지는 자리에서 인연의 실마리가 보입니다. 조건만 앞세우기보다 함께 있을 때 호흡이 편한지 차분히 느껴 보세요. 일상 속 작은 교류가 쌓일수록 좋은 인연으로 이어지기 쉽습니다."
+      },
+      "화(火)": {
+        summary: "한 줄 요약: 화(火) 기운의 온기를 받아 줄 진중한 상대와, 햇살 드는 카페·작은 전시·소규모 자리에서 편하게 만나기 좋습니다.",
+        body: "화(火) 기운을 품은 분에게는 감정의 기복을 차분히 받아 주고 일상의 안정감을 더해 주는 진중한 상대가 어울립니다. 주변에서 현실적인 삶의 균형이 맞는 분을 눈여겨보시고, 처음엔 다르게 보였던 인연의 속깊음도 확인해 보세요. 햇살이 잘 드는 카페, 작은 전시 공간, 마음이 맞는 지인들과의 소규모 자리처럼 과하지 않은 분위기에서 대화가 잘 통합니다. 들뜬 기대 대신 편안한 온도를 살피며 다가가 보세요. 자연스러운 대화가 이어질 때 관계의 결이 깊어집니다."
+      },
+      "토(土)": {
+        summary: "한 줄 요약: 토(土) 기운과 믿음직한 호흡을 이룰 상대와, 조용한 카페·독서 모임·편한 식사 자리에서 만나기 좋습니다.",
+        body: "토(土) 기운을 지닌 분에게는 말이 앞서기보다 행동이 꾸준하고 현실 감각이 안정된 상대가 잘 맞습니다. 이미 곁에 있는 사람 중에 겉보기와 달리 결말이 든든한 인연이 있는지 살펴보시고, 뜻밖의 인물이 속이 꽉 찬 분일 수 있으니 놓치지 마세요. 조용한 동네 카페, 독서나 취미 모임, 익숙한 식사 자리처럼 차분히 대화할 수 있는 공간이 어울립니다. 겉으로 보이는 조건보다 함께할 때 마음이 놓이는지 살펴보세요. 천천히 쌓이는 신뢰가 좋은 인연의 힘이 됩니다."
+      },
+      "금(金)": {
+        summary: "한 줄 요약: 금(金) 기운과 결이 통하는 다정한 상대와, 서점·공방·소규모 모임에서 차분히 인연을 맺기 좋습니다.",
+        body: "금(金) 기운을 가진 분에게는 단정한 예의와 따뜻한 배려를 함께 갖춘 상대가 좋은 균형을 만들어 줍니다. 주변에서 현실적인 생활 기준이 맞는 분을 눈여겨보시고, 첫인상과 다른 속깊은 인연이 있는지 열린 눈으로 확인해 보세요. 책방이나 공방, 차 한잔을 나누는 조용한 자리나 소규모 모임처럼 대화가 오가기 편한 장소에서 자연스럽게 마음이 통합니다. 너무 일찍 결론을 내리기보다 차분한 대화 속에서 서로의 결을 확인해 보세요. 편안한 여백이 좋은 관계로 이어집니다."
+      },
+      "수(水)": {
+        summary: "한 줄 요약: 수(水) 기운과 조화를 이루는 따뜻한 상대와, 조용한 카페·산책·소규모 자리에서 편하게 가까워지기 좋습니다.",
+        body: "수(水) 기운이 흐르는 분에게는 마음을 다독여 주고 현실의 발걸음을 안정적으로 맞춰 줄 수 있는 상대가 어울립니다. 곁에 자리 잡은 사람 중에 겉보기와 달리 끝까지 믿음직한 인연이 있는지 살펴보시고, 예상 밖의 사람이 속이 알찬 분일 수 있으니 스쳐 보내지 마세요. 조용한 카페, 강변이나 공원 산책길, 부담 없는 소규모 모임에서 마음이 편하게 열립니다. 혼자만의 생각으로 앞서가기보다 직접 나눈 대화의 온도를 믿어 보세요. 잔잔한 신뢰가 쌓일수록 좋은 인연이 가까워집니다."
+      }
+    };
+    const base = map[dayOhang] || map["토(土)"];
+    if (seed % 2 === 1) {
+      return {
+        summary: base.summary,
+        body: base.body + " 주변 인연의 속내를 차분히 살필수록 나에게 맞는 인연의 윤곽이 더 선명해집니다."
+      };
+    }
+    return base;
+  }
+
+  function buildMessagesBySaju(name, ddi, dayOhang, seed) {
+    let pool;
+    if (dayOhang === "목(木)") {
+      pool = [
+        name + "입니다. 요즘 봄볕처럼 기분 좋은 일들이 이어져서 먼저 편하게 인사드려요.",
+        "오늘 " + ddi + " 리듬대로 차분히 지내다 보니 문득 안부가 궁금해졌어요. 편하실 때 답장 주세요.",
+        "요즘 관심 있는 이야기가 잘 통할 것 같아서, 다음 편한 날에 가볍게 차 한잔 어떠세요?"
+      ];
+    } else if (dayOhang === "화(火)") {
+      pool = [
+        "안녕하세요, " + name + "이에요. 오늘 대화 나눈 뒤로 기분이 참 따뜻해져서 인사 남겨요.",
+        "바쁜 날이지만 잠깐 숨 고르다가 " + ddi + " 기분처럼 밝은 안부 전하고 싶었어요.",
+        "서로 편한 날이 맞을 때, 가벼운 차나 식사 자리에서 천천히 이야기 이어 가면 좋겠어요."
+      ];
+    } else if (dayOhang === "토(土)") {
+      pool = [
+        "안녕하세요, " + name + "입니다. 무리 없는 하루 보내고 계신지 궁금해서 조용히 인사드려요.",
+        "차분히 이야기 나눌 수 있어서 마음이 참 편했어요. 편한 날에 가볍게 또 뵈어요.",
+        "다음 편한 날에 부담 없는 자리에서 차 한잔 나누며 천천히 이야기해 보면 좋겠습니다."
+      ];
+    } else if (dayOhang === "금(金)") {
+      pool = [
+        "안녕하세요, " + name + "입니다. 오늘 나눈 이야기가 정갈하고 좋아서 편하게 인사드려요.",
+        "생각이 정리되는 대화를 나눌 수 있어 좋았어요. 편하실 때 천천히 답장 주세요.",
+        "서로 일정이 맞는 날, 조용한 곳에서 가볍게 차 한잔 함께하시면 좋겠어요."
+      ];
+    } else {
+      pool = [
+        "안녕하세요, " + name + "이에요. 요즘 마음이 차분해지는 순간이 많아서 편하게 안부 여쭤봐요.",
+        "자연스럽게 이어지는 대화가 참 좋았어요. 부담 없을 때 편하게 연락 주세요.",
+        "다음 편한 날에 산책이나 가벼운 차 자리에서 천천히 이야기 나누면 좋겠어요."
+      ];
+    }
+    const rot = seed % pool.length;
+    return [pool[(rot + 0) % pool.length], pool[(rot + 1) % pool.length], pool[(rot + 2) % pool.length]];
+  }
+
+  function buildAvoidsBySaju(ddi, dayOhang, seed) {
+    const setA = [
+      ddi + " · " + dayOhang + " 흐름을 재촉하며 첫 만남부터 관계의 결론을 성급히 끌어내려 하는 행동",
+      "답장이 늦어진다고 연달아 메시지를 보내며 상대의 마음을 조급하게 확인하려는 태도",
+      "겉모습이나 짧은 반응만으로 속단하거나, 반대로 속이 알찬 주변 인연을 스쳐 보내는 습관",
+      dayOhang + " 기운의 균형을 깨뜨리면서 내 생활 리듬과 편안한 기준을 뒤로 미루고 무리하는 행동"
+    ];
+    const setB = [
+      "상대의 겉인상만 보고 성급히 선을 그어, 곁에 있는 " + dayOhang + " · " + ddi + " 결의 인연을 놓치는 태도",
+      "기분이 흔들리거나 피곤할 때 감정을 앞세워 상대의 반응을 단정 짓는 행동",
+      "답장 속도가 느리다는 이유로 혼자 불안해하며 대화의 여백을 참지 못하는 것",
+      "나에게 맞지 않는 무리한 기준을 억지로 맞추려다 스스로 지치게 되는 행동"
+    ];
+    const chosen = (seed % 2 === 1) ? setB : setA;
+    const rot = seed % chosen.length;
+    return [
+      chosen[(rot + 0) % chosen.length],
+      chosen[(rot + 1) % chosen.length],
+      chosen[(rot + 2) % chosen.length],
+      chosen[(rot + 3) % chosen.length]
+    ];
+  }
+
+  // 시각·시간대 표현 없이 날짜(연·월·일·요일) 경계로만 시기 제시
   function buildDateOnlyTimingPlan(now, flowType, seed) {
     const y = now.getFullYear();
     const m0 = now.getMonth();
@@ -838,11 +937,12 @@
     const now = new Date();
     const ddi = DDI_NAME[yJi];
     const dayGanJi = CHEONGAN[dGan] + JIJI[dJi];
+    const dayOhang = OHANG_BY_GAN[dGan] || "토(土)";
     const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
     const hourJiName = JIJI[((hourNum % 12) + 12) % 12];
     const hourText = isHourUnknown ? "태어난 시: 모름" : "태어난 시: " + hourJiName + " 기준";
     const birthDisplay = calendarLabel + " " + dateStr;
-    const sajuText = "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + CHEONGAN[mGan] + JIJI[mJi] + " · 일 " + dayGanJi + " · " + calendarLabel + " · " + gender + " (" + hourText + ")";
+    const sajuText = "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + CHEONGAN[mGan] + JIJI[mJi] + " · 일 " + dayGanJi + "(" + dayOhang + ") · " + calendarLabel + " · " + gender + " (" + hourText + ")";
 
     const genderOffset = (genderCode === "M") ? 1 : 0;
     const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
@@ -853,12 +953,12 @@
     const flowType = (flowMode === 0) ? "approach" : (flowMode === 1 ? "half_year" : "near_wait");
 
     const previewSummaryLine = PREVIEW_HINTS[personalSeed % PREVIEW_HINTS.length];
-    const energyProfile = buildEnergyProfile(personalSeed);
-    const matchProfile = MATCH_PROFILES[(personalSeed + 2) % MATCH_PROFILES.length];
+    const energyProfile = buildEnergyProfile(name, ddi, dayOhang, personalSeed);
+    const matchProfile = buildMatchProfileByOhang(dayOhang, personalSeed);
     const timingPlan = buildDateOnlyTimingPlan(now, flowType, personalSeed);
     const stancePlan = buildDateOnlyStancePlan(flowType, timingPlan);
-    const recommendedMessages = RECOMMENDED_MESSAGES_POOL[personalSeed % RECOMMENDED_MESSAGES_POOL.length];
-    const avoidActions = AVOID_ACTIONS_POOL[personalSeed % AVOID_ACTIONS_POOL.length];
+    const recommendedMessages = buildMessagesBySaju(name, ddi, dayOhang, personalSeed);
+    const avoidActions = buildAvoidsBySaju(ddi, dayOhang, personalSeed);
 
     const summaryEnergy = energyProfile.summary;
     const detailEnergy = energyProfile.body;
@@ -872,7 +972,7 @@
     const summaryStance = stancePlan.summaryLine;
     const detailStance = stancePlan.detailText;
 
-    const summaryAction = "한 줄 요약: 다정한 인사로 대화를 열고, 성급한 재촉이나 과한 해석은 피하세요.";
+    const summaryAction = "한 줄 요약: " + name + "님만의 다정한 인사로 대화를 열고, 성급한 재촉이나 섣부른 단정은 피하세요.";
 
     currentReportData = {
       name: name,
@@ -885,6 +985,7 @@
       hourVal: hourVal,
       ddi: ddi,
       dayGanJi: dayGanJi,
+      dayOhang: dayOhang,
       hourText: hourText,
       saju: sajuText,
       flowType: flowType,
