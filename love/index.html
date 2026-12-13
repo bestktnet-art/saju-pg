@@ -561,7 +561,6 @@
     "내 일상의 균형을 지키며 대화를 이어갈 때 자연스러운 호감이 자라는 흐름입니다. 결제 후 5개 섹션과 한 장 요약 PDF를 확인하실 수 있습니다."
   ];
 
-  // 홀수 월(사전 A) · 짝수 월(사전 B) 60갑자(0..59, 무오 포함) 전수 데이터 구축
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
@@ -803,7 +802,7 @@
       const pStr = formatFullDateWithWeekday(prevDt);
       const tStr = formatFullDateWithWeekday(targetDt);
       const reason =
-        "다가오는 " + jeolgiName + " 절기(" + tStr + ")와 월운(" + upcoming_wolun +
+        "다가오는 " + jeolgiName + " 절기(" + tStr + ")와 월운(" + upcomingWolun +
         ")이 맞물리면서 일주 지지 " + dJiFull + "가 " + hc.j1 + "·" + hc.j2 +
         "와 함께 " + hc.phrase + "이기 때문입니다. " +
         "오행이 다른 일주와 같은 날짜가 잡히더라도 각 일주 오행(" + dayOhang +
@@ -826,7 +825,7 @@
       const pStr = formatFullDateWithWeekday(prevDt);
       const oStr = formatFullDateWithWeekday(openDt);
       const reason =
-        "다가오는 월운(" + upcoming_wolun + ") 전환 경계(" + oStr +
+        "다가오는 월운(" + upcomingWolun + ") 전환 경계(" + oStr +
         ")에 맞춰 일주 지지 " + dJiFull + "가 " + hc.j1 + "·" + hc.j2 +
         "와 " + hc.phrase + "이기 때문입니다. " +
         "서로 다른 오행이라도 같은 월운 전환 경계일(" + oStr + ")을 함께 맞이할 수 있으며, " +
@@ -846,7 +845,7 @@
     const pStr = formatFullDateWithWeekday(prevDt);
     const oStr = formatFullDateWithWeekday(openDt);
     const reason =
-      "다가오는 월운(" + upcoming_wolun + ") 흐름 속에서 일주 지지 " + dJiFull +
+      "다가오는 월운(" + upcomingWolun + ") 흐름 속에서 일주 지지 " + dJiFull +
       "가 " + hc.j1 + "·" + hc.j2 + "와 함께 " + hc.phrase + "가 " + oStr + " 전후와 맞물리기 때문입니다. " +
       "오행이 다른 경우에도 같은 날짜(" + oStr + ")가 잡히는 것은 해당 지지 합충 국면이 겹치는 시점이기 때문이며, " +
       dayOhang + " 기운에 따라 관계의 흐름은 다르게 이어집니다.";
