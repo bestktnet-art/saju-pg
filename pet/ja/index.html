@@ -458,9 +458,17 @@
     "水": "ネイビー"
   };
 
+  const OHANG_REASON_JP = {
+    "木": "伸びやかな成長と穏やかな活力を引き出すため",
+    "火": "あたたかいぬくもりと前向きな空気を巡らせるため",
+    "土": "落ち着いた安心感と生活の土台を整えるため",
+    "金": "すっと澄んだ心地よさと心地よいメリハリを添えるため",
+    "水": "やわらかな情緒のめぐりと静かな安らぎを支えるため"
+  };
+
   const PREVIEW_HINTS_JP = [
     "生まれ年の干支と五行の流れから、今の過ごし方のヒントをお届けします。詳しい流れやラッキーカラー、ひと言メッセージは詳細鑑定でご覧いただけます。",
-    "年齢と干支が重なる現在のリズムをそっとご案内します。飼い主さんとの相性や環境づくりの工夫は、詳細鑑定でお確かめください。",
+    "年齢と干支が重なる現在のリズムをそっとご案内します。飼い主さんとの相性やラッキーカラーのアイテムは、詳細鑑定でお確かめください。",
     "今の穏やかな時間に向けたヒントです。気をつけたい日付の目安や避けたい行動、1枚まとめPDFは詳細鑑定で表示されます。"
   ];
 
@@ -468,7 +476,7 @@
     personality: "ヒント：干支と五行の流れから見る性格や今のペースは、詳細鑑定でご案内します。",
     env: "ヒント：フードやおやつの目安、遊び方や休ませ方の工夫は、詳細鑑定でご覧いただけます。",
     health: "ヒント：体調面で気をつけたい日付の目安と日常のチェックポイントは、詳細鑑定でお伝えします。",
-    bond: "ヒント：飼い主さんとの干支・五行の相性とラッキーカラーは、詳細鑑定で表示されます。",
+    bond: "ヒント：飼い主さんとの干支・五行の相性とラッキーカラーのアイテムは、詳細鑑定で表示されます。",
     action: "ヒント：すぐ使えるひと言3つと避けたい行動4つは、詳細鑑定で開きます。"
   };
 
@@ -567,7 +575,8 @@
     return "おとな期（" + age + "歳）";
   }
 
-  function buildLuckyColorJp(petOh, ownerOh, species) {
+  // 犬・猫それぞれの種類に合うアイテム3〜4個と五行ごとの理由を生成
+  function buildLuckyColorItemsJp(petOh, ownerOh, species) {
     const generates = {
       "木": "火",
       "火": "土",
@@ -585,22 +594,47 @@
     }
 
     const colorName = OHANG_COLOR_JP[targetOh] || "マスタード";
-    let itemName = "ブランケット";
+    const baseReason = OHANG_REASON_JP[targetOh] || "穏やかな調和を整えるため";
+
     if (species === "dog") {
-      if (targetOh === "金" || targetOh === "木") itemName = "リード";
-      else if (targetOh === "土") itemName = "ブランケット";
-      else itemName = "おもちゃ";
-    } else {
-      if (targetOh === "火" || targetOh === "木") itemName = "おもちゃ";
-      else if (targetOh === "金") itemName = "フードボウル";
-      else itemName = "ブランケット";
+      const dogPool = [
+        { item: "服", reason: colorName + "の服は、" + targetOh + "の五行に合わせて" + baseReason + "に取り入れやすいアイテムです。" },
+        { item: "帽子", reason: colorName + "の帽子は、お出かけ先で" + targetOh + "の穏やかなリズムを保つために役立ちます。" },
+        { item: "リボン・スカーフ", reason: colorName + "のリボン・スカーフは、首元から" + targetOh + "の心地よさを添えるためにぴったりです。" },
+        { item: "首輪・リード", reason: colorName + "の首輪・リードは、お散歩の歩幅を" + targetOh + "の流れに合わせるために心強い相棒になります。" },
+        { item: "おもちゃ", reason: colorName + "のおもちゃは、遊び時間に" + targetOh + "の軽やかなめぐりを生むために取り入れやすいです。" }
+      ];
+      const count = (targetOh === "土" || targetOh === "水") ? 4 : 3;
+      const offset = (targetOh.charCodeAt(0) + (ownerOh ? ownerOh.charCodeAt(0) : 0)) % dogPool.length;
+      const chosen = [];
+      for (let i = 0; i < count; i++) {
+        chosen.push(dogPool[(offset + i) % dogPool.length]);
+      }
+      return {
+        targetOh: targetOh,
+        colorName: colorName,
+        items: chosen,
+        itemNamesText: chosen.map(function (x) { return x.item; }).join("・")
+      };
     }
 
+    const catPool = [
+      { item: "リボン首輪", reason: colorName + "のリボン首輪は、" + targetOh + "の五行に合わせて" + baseReason + "に寄り添うアイテムです。" },
+      { item: "おもちゃ", reason: colorName + "のおもちゃは、無理のない遊びの中で" + targetOh + "の心地よい刺激をつくるために向いています。" },
+      { item: "食器", reason: colorName + "の食器は、毎日の食事時間に" + targetOh + "の落ち着いた安心感を添えるために役立ちます。" },
+      { item: "寝床のブランケット", reason: colorName + "の寝床のブランケットは、休む時間に" + targetOh + "の安らぎを包むために心地よい選択です。" }
+    ];
+    const count = (targetOh === "土" || targetOh === "水") ? 4 : 3;
+    const offset = (targetOh.charCodeAt(0) + (ownerOh ? ownerOh.charCodeAt(0) : 0)) % catPool.length;
+    const chosen = [];
+    for (let j = 0; j < count; j++) {
+      chosen.push(catPool[(offset + j) % catPool.length]);
+    }
     return {
       targetOh: targetOh,
       colorName: colorName,
-      itemName: itemName,
-      summarySentence: colorName + "カラーの" + itemName + "で" + targetOh + "の調和を取り入れると過ごしやすくなります。"
+      items: chosen,
+      itemNamesText: chosen.map(function (x) { return x.item; }).join("・")
     };
   }
 
@@ -612,34 +646,33 @@
       "金": "水",
       "水": "木"
     };
+    let relationSentence = "";
     if (petOh === ownerOh) {
-      return (
-        petName + "さんと飼い主さんは同じ" + petOh + "の流れが重なりやすく、似た安心感を共有しやすい関係です。" +
-        colorPlan.colorName + "カラーの" + colorPlan.itemName + "をそばに置くと、" +
-        colorPlan.targetOh + "の落ち着いた空気を整える助けになります。"
-      );
-    }
-    if (generates[ownerOh] === petOh) {
-      return (
+      relationSentence =
+        petName + "さんと飼い主さんは同じ" + petOh + "の流れが重なりやすく、似た安心感を共有しやすい関係です。";
+    } else if (generates[ownerOh] === petOh) {
+      relationSentence =
         "飼い主さんの" + ownerOh + "の流れが、" + petName + "さんの" + petOh +
-        "の流れをやさしく支える関係で、丁寧な関わりほど安心感が広がりやすくなります。" +
-        colorPlan.colorName + "カラーの" + colorPlan.itemName + "を取り入れると、" +
-        colorPlan.targetOh + "の穏やかなリズムが保ちやすくなります。"
-      );
-    }
-    if (generates[petOh] === ownerOh) {
-      return (
+        "の流れをやさしく支える関係で、丁寧な関わりほど安心感が広がりやすくなります。";
+    } else if (generates[petOh] === ownerOh) {
+      relationSentence =
         petName + "さんの" + petOh + "の流れが、飼い主さんの" + ownerOh +
-        "の流れをあたたかく後押しする関係で、日々の暮らしにやわらかな活気をもたらします。" +
-        colorPlan.colorName + "カラーの" + colorPlan.itemName + "を添えると、" +
-        colorPlan.targetOh + "のバランスが整いやすくなります。"
-      );
+        "の流れをあたたかく後押しする関係で、日々の暮らしにやわらかな活気をもたらします。";
+    } else {
+      relationSentence =
+        "飼い主さんの" + ownerOh + "と" + petName + "さんの" + petOh +
+        "が向き合う流れで、お互いのペースを尊重しながら少しずつ呼吸を合わせていくことが大切です。";
     }
+
+    const reasonLines = (colorPlan.items || []).map(function (entry) {
+      return entry.reason;
+    }).join(" ");
+
     return (
-      "飼い主さんの" + ownerOh + "と" + petName + "さんの" + petOh +
-      "が向き合う流れで、お互いのペースを尊重しながら少しずつ呼吸を合わせていくことが大切です。" +
-      colorPlan.colorName + "カラーの" + colorPlan.itemName + "を活用すると、" +
-      colorPlan.targetOh + "の流れを活かして穏やかにやり取りしやすくなります。"
+      relationSentence +
+      " ラッキーカラーは「" + colorPlan.colorName + "」で、" +
+      colorPlan.itemNamesText + "の" + colorPlan.items.length + "つに取り入れるのがおすすめです。 " +
+      reasonLines
     );
   }
 
@@ -826,8 +859,8 @@
     const seed = getSeedFromInputs(draftData);
     const cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 10 + (seed % 7));
     const afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
-    const cautionEndStr = formatJpFullDateWithWeekday(cautionEndDt);
-    const afterStartStr = formatJpFullDateWithWeekday(afterStartDt);
+    const cautionEndStr = formatFullDateWithWeekday(cautionEndDt);
+    const afterStartStr = formatFullDateWithWeekday(afterStartDt);
 
     const ohangFlowDesc = OHANG_FLOW_JP[petZodiac.ohang] || OHANG_FLOW_JP["土"];
     const breedLinkSentence = (selectedBreed && selectedBreed !== "その他" && selectedBreed !== "ミックス")
@@ -876,13 +909,13 @@
       "こちらの時期案内は占術や傾向をもとにした読み物であり、病気の有無や健康状態を断定するものではありません。" +
       "食欲の低下や元気がない様子、普段と異なる仕草が続く場合は、早めに動物病院へご相談くださいね。";
 
-    const colorPlan = buildLuckyColorJp(petZodiac.ohang, ownerOhang || petZodiac.ohang, species);
+    const colorPlan = buildLuckyColorItemsJp(petZodiac.ohang, ownerOhang || petZodiac.ohang, species);
     const bondText = (ownerEto && ownerOhang)
       ? ("飼い主さん（" + ownerEto + "・" + ownerOhang + "）と" + petName + "さん（" + petZodiac.eto + "・" + petZodiac.ohang + "）の相性を見ると、" + describeOhangBondJp(petName, petZodiac.ohang, ownerOhang, colorPlan))
-      : ("飼い主さんと" + petName + "さん（" + petZodiac.eto + "・" + petZodiac.ohang + "）の流れを見ると、" + petZodiac.ohang + "の穏やかなリズムを大切にすることで心が通いやすくなります。" + colorPlan.summarySentence);
+      : ("飼い主さんと" + petName + "さん（" + petZodiac.eto + "・" + petZodiac.ohang + "）の流れを見ると、" + petZodiac.ohang + "の穏やかなリズムを大切にすることで心が通いやすくなります。" + describeOhangBondJp(petName, petZodiac.ohang, petZodiac.ohang, colorPlan));
 
     const summaryBond =
-      "ひとことまとめ：" + petName + "さんと飼い主さんの流れを活かし、" + colorPlan.summarySentence;
+      "ひとことまとめ：" + petName + "さんと飼い主さんの流れを活かし、「" + colorPlan.colorName + "」を" + colorPlan.itemNamesText + "に取り入れるのがおすすめです。";
 
     const detailBond =
       bondText + " " +
@@ -985,6 +1018,11 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
+    const cPlan = data.colorPlan || { colorName: "マスタード", itemNamesText: "", items: [] };
+    const colorItemListHtml = (Array.isArray(cPlan.items) ? cPlan.items : []).map(function (entry) {
+      return "<li><strong>" + escapeHtml(entry.item) + "（" + escapeHtml(cPlan.colorName) + "）：</strong>" + escapeHtml(entry.reason) + "</li>";
+    }).join("");
+
     document.getElementById("oneSheetTitle").innerText =
       data.petName + "さん（" + data.resolvedBreed + "）＆ " + data.ownerName + "さん 1枚まとめ";
     document.getElementById("sheetPersonality").innerHTML =
@@ -994,7 +1032,9 @@
     document.getElementById("sheetHealth").innerHTML =
       "<strong>3. 体調の流れと気をつけたい時期：</strong>" + escapeHtml((data.summaryHealth || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetBond").innerHTML =
-      "<strong>4. 飼い主さんとの相性とラッキーカラー：</strong>" + escapeHtml((data.summaryBond || "").replace(/^ひとことまとめ：/, ""));
+      "<strong>4. 飼い主さんとの相性とラッキーカラー（" + escapeHtml(cPlan.colorName) + "）：</strong>" +
+      escapeHtml((data.summaryBond || "").replace(/^ひとことまとめ：/, "")) +
+      (colorItemListHtml ? ('<ul class="one-sheet-sublist">' + colorItemListHtml + "</ul>") : "");
     document.getElementById("sheetMessages").innerHTML =
       "<strong>5. すぐ使えるひと言（3つ）：</strong>" +
       '<ul class="one-sheet-sublist">' +
@@ -1090,80 +1130,84 @@
     ctx.strokeRect(48, 48, width - 96, height - 96);
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 31px " + fontFamily;
-    ctx.fillText((data.petName || "うちの子") + "さん（" + (data.resolvedBreed || "") + "）＆ " + (data.ownerName || "飼い主さん") + " 1枚まとめ", 88, 104);
+    ctx.font = "bold 30px " + fontFamily;
+    ctx.fillText((data.petName || "うちの子") + "さん（" + (data.resolvedBreed || "") + "）＆ " + (data.ownerName || "飼い主さん") + " 1枚まとめ", 88, 102);
 
     ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 18.5px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 140, width - 176, 26);
+    ctx.font = "bold 18px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 136, width - 176, 25);
 
     ctx.strokeStyle = "#e6dff0";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
+    ctx.moveTo(88, y + 5);
+    ctx.lineTo(width - 88, y + 5);
     ctx.stroke();
-    y += 24;
+    y += 22;
 
     const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
     const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const cPlan = data.colorPlan || { colorName: "マスタード", items: [] };
     const persLine = (data.summaryPersonality || "").replace(/^ひとことまとめ：/, "");
     const envLine = (data.summaryEnv || "").replace(/^ひとことまとめ：/, "");
     const healthLine = (data.summaryHealth || "").replace(/^ひとことまとめ：/, "");
-    const bondLine = (data.summaryBond || "").replace(/^ひとことまとめ：/, "");
+    const bondSummaryLine = (data.summaryBond || "").replace(/^ひとことまとめ：/, "");
+    const bondItemsLine = (cPlan.items || []).map(function (it) {
+      return "・" + it.item + "（" + cPlan.colorName + "）：" + it.reason;
+    }).join(" ");
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 23px " + fontFamily;
+    ctx.font = "bold 22px " + fontFamily;
     ctx.fillText("1. 性格と今の流れ", 88, y);
-    y += 28;
+    y += 26;
     ctx.fillStyle = "#222222";
-    ctx.font = "19.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 26.5) + 7;
+    ctx.font = "18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 24.5) + 6;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 23px " + fontFamily;
+    ctx.font = "bold 22px " + fontFamily;
     ctx.fillText("2. 環境・遊びの工夫", 88, y);
-    y += 28;
+    y += 26;
     ctx.fillStyle = "#222222";
-    ctx.font = "19.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 26.5) + 7;
+    ctx.font = "18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 24.5) + 6;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 23px " + fontFamily;
+    ctx.font = "bold 22px " + fontFamily;
     ctx.fillText("3. 体調の流れと気をつけたい時期", 88, y);
-    y += 28;
+    y += 26;
     ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 19.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 26.5) + 7;
+    ctx.font = "bold 18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 24.5) + 6;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 23px " + fontFamily;
+    ctx.font = "bold 22px " + fontFamily;
     ctx.fillText("4. 飼い主さんとの相性とラッキーカラー", 88, y);
-    y += 28;
+    y += 26;
     ctx.fillStyle = "#222222";
-    ctx.font = "19.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, bondLine, 88, y, width - 176, 26.5) + 9;
+    ctx.font = "18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, bondSummaryLine + " " + bondItemsLine, 88, y, width - 176, 24.5) + 8;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 23px " + fontFamily;
+    ctx.font = "bold 22px " + fontFamily;
     ctx.fillText("5. すぐ使えるひと言（3つ）", 88, y);
-    y += 28;
+    y += 26;
     ctx.fillStyle = "#222222";
-    ctx.font = "19.5px " + fontFamily;
+    ctx.font = "18.5px " + fontFamily;
     for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 26) + 3;
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 24.5) + 2;
     }
-    y += 5;
+    y += 4;
 
     ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 23px " + fontFamily;
+    ctx.font = "bold 22px " + fontFamily;
     ctx.fillText("避けたい行動（4つ）", 88, y);
-    y += 28;
+    y += 26;
     ctx.fillStyle = "#222222";
-    ctx.font = "19.5px " + fontFamily;
+    ctx.font = "18.5px " + fontFamily;
     for (let j = 0; j < Math.min(4, avoids.length); j++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 26) + 3;
+      if (y > height - 70) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 24.5) + 2;
     }
 
     return canvas;
@@ -1371,6 +1415,13 @@
     } else {
       cardPanel.style.display = "block";
     }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
   }
 
   function openPayModal() {
