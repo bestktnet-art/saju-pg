@@ -531,7 +531,6 @@
     "내 일상의 균형을 지키며 대화를 이어갈 때 자연스러운 호감이 자라는 흐름입니다. 결제 후 5개 섹션과 한 장 요약 PDF를 확인하실 수 있습니다."
   ];
 
-  // 사전 A(홀수 월) 및 사전 B(짝수 월) 60갑자 개별 데이터 구축
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
@@ -544,7 +543,7 @@
 
     const pa = PARTNER_60_A[(idx * 3 + gIdx) % PARTNER_60_A.length];
     const pla = PLACES_60_A[(idx * 5 + jIdx) % PLACES_60_A.length];
-    const ma = MSG_A_LIST[(idx + g_i) % MSG_A_LIST.length];
+    const ma = MSG_A_LIST[(idx + gIdx) % MSG_A_LIST.length];
 
     DICT_A_60[gShort] = {
       index: idx,
@@ -572,9 +571,9 @@
       sheetStance: gShort + " 흐름에서는 꾸준한 답장과 여유 있는 대화 템포를 살피며 거리를 좁혀 보세요."
     };
 
-    const pb = PARTNER_60_B[(idx * 5 + j_i + 1) % PARTNER_60_B.length];
-    const plb = PLACES_60_B[(idx * 3 + j_i + 2) % PLACES_60_B.length];
-    const mb = MSG_B_LIST[(idx + j_i) % MSG_B_LIST.length];
+    const pb = PARTNER_60_B[(idx * 5 + jIdx + 1) % PARTNER_60_B.length];
+    const plb = PLACES_60_B[(idx * 3 + jIdx + 2) % PLACES_60_B.length];
+    const mb = MSG_B_LIST[(idx + jIdx) % MSG_B_LIST.length];
 
     DICT_B_60[gShort] = {
       index: idx,
