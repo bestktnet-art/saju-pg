@@ -247,7 +247,7 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <p>19,900원 결제하시면 연애운 전체 상세 풀이와 한 장 요약 PDF를 드립니다</p>
-        <span>포함 범위: ① 지금의 연애 기운과 흐름 ② 인연이 다가오는 시기 ③ 끌리는 상대의 특징과 만남의 장 ④ 다가갈 때와 기다릴 때의 신호 ⑤ 바로 쓸 수 있는 한마디(3개) 및 피해야 할 행동(4개) + 한 장 요약 PDF</span>
+        <span>포함 범위: ① 지금의 연애 기운과 흐름 ② 인연이 다가오는 시기 ③ 끌리는 상대의 특징과 만남의 장 ④ 다가갈 때와 기다릴 때의 신호 ⑤ 바로 쓸 수 있는 한마디(3개) 및 피해야 할 행동(3개) + 한 장 요약 PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 
@@ -289,7 +289,7 @@
     <div class="order-summary">
       <div><strong>상품명:</strong> 연애운 정밀 사주 풀이 (디지털 리포트 + 한 장 요약 PDF)</div>
       <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
-      <div><strong>구성:</strong> 연애 기운 · 인연 시기 · 상대 특징과 만남의 장 · 신호 기준 · 한마디 3개 &amp; 피할 행동 4개</div>
+      <div><strong>구성:</strong> 연애 기운 · 인연 시기 · 상대 특징과 만남의 장 · 신호 기준 · 한마디 3개 &amp; 피할 행동 3개</div>
       <div id="modalBuyerInfo"></div>
     </div>
 
@@ -429,39 +429,26 @@
 
   const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
 
-  const UPCOMING_JEOLGI_LIST = [
-    { m: 1, d: 5, name: "소한" },
-    { m: 2, d: 4, name: "입춘" },
-    { m: 3, d: 6, name: "경칩" },
-    { m: 4, d: 5, name: "청명" },
-    { m: 5, d: 5, name: "입하" },
-    { m: 6, d: 6, name: "망종" },
-    { m: 7, d: 7, name: "소서" },
-    { m: 8, d: 7, name: "입추" },
-    { m: 9, d: 8, name: "백로" },
-    { m: 10, d: 8, name: "한로" },
-    { m: 11, d: 7, name: "입동" },
-    { m: 12, d: 7, name: "대설" }
-  ];
+  const SOLAR_MONTH_WOLUN = {
+    1: "정(丁)축(丑)",
+    2: "무(戊)인(寅)",
+    3: "기(己)묘(卯)",
+    4: "경(庚)진(辰)",
+    5: "신(辛)사(巳)",
+    6: "임(壬)오(午)",
+    7: "계(癸)미(未)",
+    8: "갑(甲)신(申)",
+    9: "을(乙)유(酉)",
+    10: "병(丙)술(戌)",
+    11: "정(丁)해(亥)",
+    12: "무(戊)자(子)"
+  };
 
-  const UPCOMING_WOLUN_POOL = [
-    "병(丙)자(子)", "정(丁)축(丑)", "무(戊)인(寅)", "기(己)묘(卯)",
-    "경(庚)진(辰)", "신(辛)사(巳)", "임(壬)오(午)", "계(癸)미(未)"
-  ];
-
-  const HAP_CHUNG_NATURAL = [
-    { j1: "자(子)", j2: "오(午)", phrase: "자오충(子午沖)이 풀리며 합세 흐름으로 넘어가는 때", days: 11 },
-    { j1: "축(丑)", j2: "미(未)", phrase: "축미충(丑未沖)의 긴장이 가라앉고 조화로 이어지는 때", days: 13 },
-    { j1: "인(寅)", j2: "신(申)", phrase: "인신충(寅申沖)의 팽팽함이 풀리며 균형을 잡는 때", days: 15 },
-    { j1: "묘(卯)", j2: "유(酉)", phrase: "묘유충(卯酉沖)을 지나 호흡이 맞춰지는 때", days: 17 },
-    { j1: "진(辰)", j2: "술(戌)", phrase: "진술충(辰戌沖)의 매듭이 풀리며 안정되는 때", days: 19 },
-    { j1: "사(巳)", j2: "해(亥)", phrase: "사해충(巳亥沖)을 지나 흐름이 정돈되는 때", days: 21 },
-    { j1: "자(子)", j2: "축(丑)", phrase: "자수(子)와 축토(丑)가 자축육합(子丑六合)으로 묶이며 안정되는 때", days: 12 },
-    { j1: "인(寅)", j2: "해(亥)", phrase: "인목(寅)과 해수(亥)가 인해육합(寅亥六合)으로 이어지며 호흡이 열리는 때", days: 14 },
-    { j1: "묘(卯)", j2: "술(戌)", phrase: "묘목(卯)과 술토(戌)가 묘술육합(卯戌六合)으로 맞물리며 온기가 도는 때", days: 16 },
-    { j1: "진(辰)", j2: "유(酉)", phrase: "진토(辰)와 유금(酉)이 진유육합(辰酉六合)으로 짝을 이루는 때", days: 18 },
-    { j1: "사(巳)", j2: "신(申)", phrase: "사화(巳)와 신금(申)이 사신육합(巳申六合)으로 호흡을 맞추는 때", days: 20 },
-    { j1: "오(午)", j2: "미(未)", phrase: "오화(午)와 미토(未)가 오미육합(午未六合)으로 조화를 이루는 때", days: 22 }
+  const MID_LONG_WINDOWS = [
+    { date: new Date(2027, 2, 6), wolun: "기(己)묘(卯)", phrase: "일주 지지가 묘목(卯)과 유금(酉)이 묘유충(卯酉沖)을 지나 호흡이 맞춰지는 시점" },
+    { date: new Date(2027, 3, 5), wolun: "경(庚)진(辰)", phrase: "일주 지지가 진토(辰)와 술토(戌)가 진술충(辰戌沖)의 매듭을 풀고 안정되는 시점" },
+    { date: new Date(2027, 4, 5), wolun: "신(辛)사(巳)", phrase: "일주 지지가 사화(巳)와 해수(亥)가 사해충(巳亥沖)을 지나 흐름이 정돈되는 시점" },
+    { date: new Date(2027, 5, 6), wolun: "임(壬)오(午)", phrase: "일주 지지가 자수(子)와 오화(午)가 자오충(子午沖)을 풀고 합세로 이어지는 시점" }
   ];
 
   const PARTNER_TRAITS_20 = [
@@ -531,33 +518,39 @@
     ["말을 아끼지 않고 편하게 대해 주셔서 고마웠어요. 천천히 답장 주셔도 괜찮아요.", "요즘 생활 리듬은 어떠신가요? 무리하지 않고 잘 지내셨으면 좋겠어요.", "다음에 시간 맞을 때 부담 없는 자리에서 가볍게 얼굴 뵈면 반가울 것 같아요."]
   ];
 
-  const AVOID_A_ITEMS = [
+  const AVOID_A_POOL = [
     "첫 만남부터 관계의 결론을 성급히 끌어내려 하며 상대의 마음을 재촉하는 행동",
     "답장이 늦어진다고 연달아 메시지를 보내며 마음을 조급하게 확인하는 태도",
     "겉모습이나 첫인상만으로 선을 그어, 주변에 있는 속이 꽉 찬 인연을 스쳐 보내는 습관",
     "내 생활 리듬과 편안한 기준을 뒤로 미루고 무리하게 맞추려다 지치는 행동",
     "상대의 말투를 단정 지으며 오해를 키우다 대화의 여백을 닫아 버리는 태도",
-    "여유 없이 속도를 재촉하며 상대의 답변을 서둘러 끌어내려 하는 행동"
+    "여유 없이 속도를 재촉하며 상대의 답변을 서둘러 끌어내려 하는 행동",
+    "혼자만의 추측으로 상대의 속마음을 미리 단정 짓고 연락을 멈추는 습관",
+    "첫인상에서 조금 낯설다는 이유로 속깊은 진심을 확인할 기회를 넘기는 행동",
+    "상대의 생활 호흡을 살피지 않고 내 일정만 앞세워 만남을 재촉하는 태도"
   ];
 
-  const AVOID_B_ITEMS = [
+  const AVOID_B_POOL = [
     "상대의 짧은 말투나 첫인상만으로 속단해, 곁에 있는 속이 꽉 찬 인연을 놓치는 태도",
     "기분이 흔들리거나 피곤할 때 감정을 앞세워 상대의 반응을 성급히 단정 짓는 행동",
     "답장 속도가 느리다는 이유로 혼자 불안해하며 대화의 여유를 참지 못하는 습관",
     "나에게 맞지 않는 무리한 기준을 억지로 맞추려다 스스로 지치게 되는 행동",
     "첫인상에서 조금 낯설다는 이유로 속깊은 진심을 확인할 기회를 넘기는 행동",
-    "상대의 생활 호흡을 살피지 않고 내 일정만 앞세워 만남을 재촉하는 태도"
+    "상대의 생활 호흡을 살피지 않고 내 일정만 앞세워 만남을 재촉하는 태도",
+    "첫 만남부터 관계의 결론을 성급히 끌어내려 하며 상대의 마음을 재촉하는 행동",
+    "답장이 늦어진다고 연달아 메시지를 보내며 마음을 조급하게 확인하는 태도",
+    "겉모습이나 첫인상만으로 선을 그어, 주변에 있는 속이 꽉 찬 인연을 스쳐 보내는 습관"
   ];
 
   const PREVIEW_HINTS_A = [
-    "편안한 일상의 결을 살려 대화할 때 호감이 쌓이기 쉬운 흐름입니다. 인연이 열리는 날짜와 곁에서 살펴볼 인연의 결은 결제 후 상세 풀이에서 확인하세요.",
-    "마음의 여유가 생길수록 나다운 매력이 부드럽게 전해지는 시기입니다. 다가오는 날짜 경계와 편한 만남의 장은 결제 후 열립니다.",
-    "서두르지 않고 대화의 호흡을 맞출 때 좋은 인연의 실마리가 잡히기 쉽습니다. 구체적인 날짜와 말문 틔우는 한마디는 결제 후 확인하실 수 있습니다."
+    "편안한 일상의 결을 살려 대화할 때 호감이 쌓이기 쉬운 흐름입니다. 인연이 열리는 시기와 곁에서 살펴볼 인연의 결은 결제 후 상세 풀이에서 확인하세요.",
+    "마음의 여유가 생길수록 나다운 매력이 부드럽게 전해지는 시기입니다. 다가오는 절기 전환 흐름과 편한 만남의 장은 결제 후 열립니다.",
+    "서두르지 않고 대화의 호흡을 맞출 때 좋은 인연의 실마리가 잡히기 쉽습니다. 구체적인 시기와 말문 틔우는 한마디는 결제 후 확인하실 수 있습니다."
   ];
 
   const PREVIEW_HINTS_B = [
-    "주변에서 생활 호흡이 맞는 분을 차분히 살펴볼 때 인연의 단서가 보이기 쉬운 흐름입니다. 구체적인 날짜 근거와 만남 장소는 결제 후 확인하세요.",
-    "첫인상 너머의 속깊은 결을 천천히 확인할 때 좋은 관계의 물꼬가 트이는 시기입니다. 상세 풀이에서 날짜와 맞춤 문구를 확인해 보세요.",
+    "주변에서 생활 호흡이 맞는 분을 차분히 살펴볼 때 인연의 단서가 보이기 쉬운 흐름입니다. 구체적인 시기와 만남 장소는 결제 후 확인하세요.",
+    "첫인상 너머의 속깊은 결을 천천히 확인할 때 좋은 관계의 물꼬가 트이는 시기입니다. 상세 풀이에서 시기와 맞춤 문구를 확인해 보세요.",
     "내 일상의 균형을 지키며 대화를 이어갈 때 자연스러운 호감이 자라는 흐름입니다. 결제 후 5개 섹션과 한 장 요약 PDF를 확인하실 수 있습니다."
   ];
 
@@ -575,9 +568,11 @@
     const paW = PARTNER_REASONS_20[(idx * 5 + jIdx + 1) % PARTNER_REASONS_20.length];
     const plaA = PLACES_60[(idx * 7 + gIdx) % PLACES_60.length];
     const ma = MSG_A_BASE[(idx + gIdx) % MSG_A_BASE.length];
-    const avoidsA = [0, 1, 2, 3].map(function (k) {
-      return AVOID_A_ITEMS[(idx + k * 2) % AVOID_A_ITEMS.length];
-    });
+    const avoidsA = [
+      AVOID_A_POOL[(idx + 0) % AVOID_A_POOL.length],
+      AVOID_A_POOL[(idx + 2) % AVOID_A_POOL.length],
+      AVOID_A_POOL[(idx + 5) % AVOID_A_POOL.length]
+    ];
 
     DICT_A_60[gShort] = {
       index: idx,
@@ -600,9 +595,11 @@
     const pbW = PARTNER_REASONS_20[(idx * 11 + gIdx + 4) % PARTNER_REASONS_20.length];
     const plb = PLACES_60[(idx * 3 + jIdx + 2) % PLACES_60.length];
     const mb = MSG_B_BASE[(idx + jIdx) % MSG_B_BASE.length];
-    const avoidsB = [0, 1, 2, 3].map(function (k) {
-      return AVOID_B_ITEMS[(idx + 1 + k * 2) % AVOID_B_ITEMS.length];
-    });
+    const avoidsB = [
+      AVOID_B_POOL[(idx + 1) % AVOID_B_POOL.length],
+      AVOID_B_POOL[(idx + 3) % AVOID_B_POOL.length],
+      AVOID_B_POOL[(idx + 6) % AVOID_B_POOL.length]
+    ];
 
     DICT_B_60[gShort] = {
       index: idx,
@@ -624,10 +621,10 @@
 
   const SECTION_HINTS = {
     energy: "힌트: 생년월일 월별 흐름과 60갑자 기준의 다정하게 다듬어 볼 표현, 곁의 인연을 살피는 시선은 결제 후 상세 풀이에서 확인하세요.",
-    timing: "힌트: 다가오는 절기·월운과 일주 지지 합충 연결에 따른 날짜 근거는 결제 후 안내됩니다.",
+    timing: "힌트: 절기 전환과 지지 합충 흐름에 따른 다가오는 인연 시기는 결제 후 안내됩니다.",
     match: "힌트: 내 일주·오행과 호흡이 맞는 상대의 특징과 만남 장소·이유는 결제 후 확인하실 수 있습니다.",
     stance: "힌트: 다가갈 때와 기다릴 때를 구분하는 반응 신호는 결제 후 열립니다.",
-    action: "힌트: 바로 쓸 수 있는 한마디 3개와 피해야 할 행동 4개는 결제 후 표시됩니다."
+    action: "힌트: 바로 쓸 수 있는 한마디 3개와 피해야 할 행동 3개는 결제 후 표시됩니다."
   };
 
   const PAYMENT_AMOUNT = 19900;
@@ -771,91 +768,24 @@
     return total;
   }
 
-  function buildSeasonalTimingPlan(now, ganjiShort, dayOhang, dayCycle, seed) {
-    const y = now.getFullYear();
-    const m0 = now.getMonth();
-    const curD = now.getDate();
+  function buildSeasonalTimingPlan(ganjiShort, dayOhang, dayCycle, seed) {
     const dictRef = DICT_A_60[ganjiShort] || DICT_A_60["갑자"];
     const idx = dictRef.index;
     const dJiFull = JIJI[dayCycle % 12];
-    const upcomingWolun = UPCOMING_WOLUN_POOL[(idx + seed) % UPCOMING_WOLUN_POOL.length];
-    const hc = HAP_CHUNG_NATURAL[(idx + seed) % HAP_CHUNG_NATURAL.length];
-    const mode = (seed + idx) % 3;
-
-    if (mode === 0) {
-      let targetDt = null;
-      let jeolgiName = "입춘";
-      for (let k = 0; k < UPCOMING_JEOLGI_LIST.length; k++) {
-        const jItem = UPCOMING_JEOLGI_LIST[k];
-        const cand = new Date(y, jItem.m - 1, jItem.d);
-        if (cand > now) {
-          targetDt = cand;
-          jeolgiName = jItem.name;
-          break;
-        }
-      }
-      if (!targetDt) {
-        targetDt = new Date(y + 1, 0, 5);
-        jeolgiName = "소한";
-      }
-      const prevDt = new Date(targetDt.getFullYear(), targetDt.getMonth(), targetDt.getDate() - 1);
-      const pStr = formatFullDateWithWeekday(prevDt);
-      const tStr = formatFullDateWithWeekday(targetDt);
-      const reason =
-        "다가오는 " + jeolgiName + " 절기(" + tStr + ")와 월운(" + upcomingWolun +
-        ")이 맞물리면서 일주 지지 " + dJiFull + "가 " + hc.j1 + "·" + hc.j2 +
-        "와 함께 " + hc.phrase + "이기 때문입니다. " +
-        "오행이 다른 일주와 같은 날짜가 잡히더라도 각 일주 오행(" + dayOhang +
-        ")이 새 절기 기운을 받아들이는 결이 다르므로 관계의 체감은 다르게 나타납니다.";
-      return {
-        openDateStr: tStr,
-        summaryLine: "한 줄 요약: " + jeolgiName + " 절기 전환을 기점으로 " + tStr + "부터 새로운 인연 흐름이 열립니다.",
-        detailText:
-          pStr + "까지는 흐름을 다듬고, " + tStr + "부터 새 인연 흐름이 열립니다. " +
-          reason + " " +
-          pStr + "까지는 성급히 결론을 내리기보다 내 생활의 균형을 맞추며 곁의 인연을 차분히 살펴보세요."
-      };
-    }
-
-    if (mode === 1) {
-      const nextY = (m0 === 11) ? (y + 1) : y;
-      const nextM0 = (m0 === 11) ? 0 : (m0 + 1);
-      const openDt = new Date(nextY, nextM0, 6);
-      const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
-      const pStr = formatFullDateWithWeekday(prevDt);
-      const oStr = formatFullDateWithWeekday(openDt);
-      const reason =
-        "다가오는 월운(" + upcomingWolun + ") 전환 경계(" + oStr +
-        ")에 맞춰 일주 지지 " + dJiFull + "가 " + hc.j1 + "·" + hc.j2 +
-        "와 " + hc.phrase + "이기 때문입니다. " +
-        "서로 다른 오행이라도 같은 월운 전환 경계일(" + oStr + ")을 함께 맞이할 수 있으며, " +
-        dayOhang + " 기운이 그 변화를 어떻게 품는지에 따라 대화의 온도가 달라집니다.";
-      return {
-        openDateStr: oStr,
-        summaryLine: "한 줄 요약: 다가오는 월운이 바뀌는 " + oStr + "부터 인연과 대화의 물꼬가 트입니다.",
-        detailText:
-          pStr + "까지는 차분히 살피고, " + oStr + "부터 만남 흐름이 열립니다. " +
-          reason + " " +
-          pStr + "까지는 주변에서 속이 꽉 찬 인연이 있는지 살펴보며 마음을 서두르지 마세요."
-      };
-    }
-
-    const openDt = new Date(y, m0, curD + hc.days);
+    const win = MID_LONG_WINDOWS[(idx + seed) % MID_LONG_WINDOWS.length];
+    const openDt = win.date;
     const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
     const pStr = formatFullDateWithWeekday(prevDt);
     const oStr = formatFullDateWithWeekday(openDt);
-    const reason =
-      "다가오는 월운(" + upcomingWolun + ") 흐름 속에서 일주 지지 " + dJiFull +
-      "가 " + hc.j1 + "·" + hc.j2 + "와 함께 " + hc.phrase + "가 " + oStr + " 전후와 맞물리기 때문입니다. " +
-      "오행이 다른 경우에도 같은 날짜(" + oStr + ")가 잡히는 것은 해당 지지 합충 국면이 겹치는 시점이기 때문이며, " +
-      dayOhang + " 기운에 따라 관계의 흐름은 다르게 이어집니다.";
+
     return {
       openDateStr: oStr,
-      summaryLine: "한 줄 요약: 지지 합충 흐름이 정돈되는 " + oStr + "부터 인연의 흐름이 열립니다.",
+      summaryLine: "한 줄 요약: " + oStr + " 전후부터 새로운 인연 흐름이 열립니다.",
       detailText:
-        pStr + "까지는 서두르지 말고, " + oStr + "부터 인연 흐름이 열립니다. " +
-        reason + " " +
-        pStr + "까지는 겉모습이나 첫인상에만 기대지 말고 곁에 있는 사람의 진심을 차분히 살펴보세요."
+        pStr + "까지는 일상의 리듬을 차분히 정돈하고, " + oStr + " 전후부터 만남 흐름이 열립니다. " +
+        "절기 전환과 맞물려 " + win.phrase + "이기 때문입니다. " +
+        "같은 시기라도 각 일주의 " + dayOhang + " 기운과 " + dJiFull +
+        "의 결에 따라 다가오는 체감은 다르게 나타납니다."
     };
   }
 
@@ -936,7 +866,6 @@
     const dGan = dayCycle % 10;
     const dJi = dayCycle % 12;
 
-    const now = new Date();
     const ddi = DDI_NAME[yJi];
     const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
     const dayGanJi = CHEONGAN[dGan] + JIJI[dJi];
@@ -960,7 +889,7 @@
     const nameSeed = getNameSeed(name);
     const personalSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13 + nameSeed;
 
-    const timingPlan = buildSeasonalTimingPlan(now, ganjiShort, dayOhang, dayCycle, personalSeed);
+    const timingPlan = buildSeasonalTimingPlan(ganjiShort, dayOhang, dayCycle, personalSeed);
     const hintPool = isOddMonth ? PREVIEW_HINTS_A : PREVIEW_HINTS_B;
     const previewSummaryLine = hintPool[(personalSeed + rec.index) % hintPool.length];
 
@@ -975,10 +904,9 @@
 
     const summaryStance = rec.sumStance;
     const detailStance =
-      timingPlan.openDateStr + " 이후 답장이 비교적 고르게 이어지고 상대가 먼저 안부나 일정을 물어볼 때 다가가기 좋은 신호입니다. " +
+      timingPlan.openDateStr + " 전후부터 답장이 비교적 고르게 이어지고 상대가 먼저 안부나 일정을 물어볼 때 다가가기 좋은 신호입니다. " +
       "대화 속에서 다음 만남이나 관심사를 자연스럽게 언급할 때도 서로의 호흡이 맞아가고 있다는 뜻으로 볼 수 있습니다. " +
-      "반대로 답장이 며칠씩 끊기거나 내가 먼저 꺼낸 이야기에 반응이 이어지지 않을 때는 한 걸음 물러나 지켜보세요. " +
-      "상대의 생활 여건이 바쁠 수도 있으니 조급해하지 않고 여유를 두는 편이 좋습니다.";
+      "반대로 답장이 며칠씩 끊기거나 내가 먼저 꺼낸 이야기에 반응이 이어지지 않을 때는 한 걸음 물러나 지켜보세요.";
 
     const summaryAction = rec.sumAction;
 
@@ -1116,7 +1044,7 @@
       msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
       "</ul>";
     document.getElementById("sheetAvoids").innerHTML =
-      "<strong>피해야 할 행동 4개:</strong>" +
+      "<strong>피해야 할 행동 3개:</strong>" +
       '<ul class="one-sheet-sublist">' +
       avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
       "</ul>";
@@ -1272,11 +1200,11 @@
 
     ctx.fillStyle = "#2b1e38";
     ctx.font = "bold 23.5px " + fontFamily;
-    ctx.fillText("피해야 할 행동 (4개)", 88, y);
+    ctx.fillText("피해야 할 행동 (3개)", 88, y);
     y += 28;
     ctx.fillStyle = "#222222";
     ctx.font = "19.5px " + fontFamily;
-    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+    for (let j = 0; j < Math.min(3, avoids.length); j++) {
       if (y > height - 80) break;
       y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 26) + 3;
     }
