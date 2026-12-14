@@ -3,73 +3,1699 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment Confirmation - Reconnection Reading</title>
+<title>Will a Reconnection Find Its Way Back?</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 32px 16px; color: #222; }
-  .box { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); text-align: center; }
-  h1 { margin: 0 0 10px; font-size: 20px; color: #2b1e38; }
-  p { margin: 0 0 18px; font-size: 14px; line-height: 1.65; color: #555; }
-  .btn { display: inline-block; padding: 13px 22px; background: #5b2c83; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; border: none; cursor: pointer; font-size: 15px; }
-  .err { color: #c92a42; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: 700; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 15.5px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13px; line-height: 1.65; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.65; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 14.5px; font-weight: 700; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12px; color: #555; margin-bottom: 14px; line-height: 1.65; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 11.5px; font-weight: 700; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
-<div class="box">
-  <h1 id="statusTitle">Checking your payment...</h1>
-  <p id="statusDesc">Please wait a moment. You will be taken to your full reading once verified.</p>
-  <button type="button" class="btn" id="goBackBtn" style="display:none;">Go to Full Reading</button>
+
+<div class="wrap">
+  <div class="header">
+    <h1>Will a Reconnection Find Its Way Back?</h1>
+    <p>Looking at your birth month rhythm and personal daily cycle, see when reconnection momentum builds, what kind of steady bond fits best, and how to reach out calmly.</p>
+    <div class="header-scope">Full Reading $20 · 5 Sections + One-Page Summary PDF</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">Name or Nickname (up to 30 chars)</label>
+        <input type="text" id="userName" maxlength="30" placeholder="e.g., Alex or Sam" value="Alex">
+      </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option value="F" selected>Female</option>
+          <option value="M">Male</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">Calendar</label>
+        <select id="calendarType">
+          <option value="solar" selected>Solar</option>
+          <option value="lunar">Lunar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">Birth Date</label>
+        <input type="date" id="birthDate" value="1990-02-22">
+      </div>
+      <div class="field">
+        <label for="birthHour">Time of Day</label>
+        <select id="birthHour">
+          <option value="unknown" selected>Not Sure / Skip</option>
+          <option value="0">Late Night</option>
+          <option value="1">Early Morning</option>
+          <option value="2">Before Dawn</option>
+          <option value="3">Early Sunrise</option>
+          <option value="4">Morning Start</option>
+          <option value="5">Mid-Morning</option>
+          <option value="6">Midday</option>
+          <option value="7">Early Afternoon</option>
+          <option value="8">Late Afternoon</option>
+          <option value="9">Early Evening</option>
+          <option value="10">Evening</option>
+          <option value="11">Night</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ Births before the spring solar term or Lunar New Year follow the prior zodiac year. Nicknames are capped at 30 characters, and detailed readings are restricted for users aged 17 or younger.</div>
+
+    <button type="button" class="btn-primary" id="previewBtn">Preview Reconnection Reading</button>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">Payment completed. Your full reconnection reading is now unlocked.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <div class="restricted-box" id="restrictedBox">
+      <h3>Age Restriction Notice (17 &amp; Under)</h3>
+      <p>Detailed reconnection readings are not available for users aged 17 or younger. Please verify your birth date.</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">[Free Preview] Current Reconnection Hint</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. Current Reconnection Energy &amp; Flow</h4>
+          <div class="one-line-summary" id="summaryEnergy"></div>
+          <div class="unlocked-details" id="detailEnergyWrap">
+            <p id="detailEnergy"></p>
+          </div>
+
+          <h4>2. When Reconnection Momentum Builds</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4>3. Partner Traits That Fit &amp; Places to Talk</h4>
+          <div class="one-line-summary" id="summaryMatch"></div>
+          <div class="unlocked-details" id="detailMatchWrap">
+            <p id="detailMatch"></p>
+          </div>
+
+          <h4>4. Signals to Step Closer vs. Hold Back</h4>
+          <div class="one-line-summary" id="summaryStance"></div>
+          <div class="unlocked-details" id="detailStanceWrap">
+            <p id="detailStance"></p>
+          </div>
+
+          <h4>5. Messages You Can Send &amp; Habits to Avoid</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">Reconnection One-Page Summary</div>
+              <div class="one-sheet-row" id="sheetEnergy"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetMatch"></div>
+              <div class="one-sheet-row" id="sheetStance"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>Unlock the full reconnection reading and One-Page Summary PDF for $20</p>
+        <span>Includes: ① Current reconnection flow ② Timing window &amp; seasonal basis ③ Partner traits &amp; meeting spaces ④ Signals to step forward or pause ⑤ 3 starter messages &amp; 3 habits to avoid + One-Page Summary PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ Generates a One-Page Summary PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>Service &amp; Refund Policy</strong>
+      · Payment options: Credit/debit card, bank transfer, virtual account, and supported express payment flows.<br>
+      · Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
+      · This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
+      · Readings are for reflective and cultural guidance based on traditional metaphysics and do not replace medical, legal, or financial advice.<br>
+      · Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>ByteBean Co., Ltd. ((주) 바이트빈)</strong> | Representative: Hwang Chul-woo<br>
+      Business Registration No.: 371-03-04592 | Mail-Order Report: In preparation<br>
+      Address: 101, 1F Raemian Gangnam Hills Sangga, 101 Jagok-ro, Gangnam-gu, Seoul<br>
+      Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">Terms of Service</button>
+      <button type="button" id="openPrivacyBtn">Privacy Policy</button>
+    </div>
+  </footer>
 </div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>Checkout</h3>
+    <div class="order-summary">
+      <div><strong>Item:</strong> Reconnection Reading (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Amount:</strong> $20</div>
+      <div><strong>Included:</strong> Flow · Timing · Traits &amp; Places · Signals · 3 Messages &amp; 3 Habits to Avoid</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ Test Checkout Note: Use test card <strong>0000-0000-0000-0000</strong> (16 digits) and test PIN prefix <strong>00</strong>. (Simulation prior to live gateway activation.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="Card">Card</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="Bank Transfer">Bank Transfer</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="Virtual Account">Virtual Account</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="Express Pay">Express Pay</button>
+    </div>
+
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>Card Details</strong>
+      <label class="sub-label" for="cardIssuerSelect">Card Issuer</label>
+      <select id="cardIssuerSelect">
+        <option value="KB Card" selected>KB Card</option>
+        <option value="Shinhan Card">Shinhan Card</option>
+        <option value="BC Card">BC Card</option>
+        <option value="Samsung Card">Samsung Card</option>
+        <option value="Hyundai Card">Hyundai Card</option>
+        <option value="Lotte Card">Lotte Card</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">Card Number (Test: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">Expiry (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">PIN First 2 Digits (Test: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>Express Payment</strong>
+      <label class="sub-label" for="easyPayProviderSelect">Select Provider</label>
+      <select id="easyPayProviderSelect">
+        <option value="Naver Pay" selected>Naver Pay</option>
+        <option value="Kakao Pay">Kakao Pay</option>
+        <option value="Toss Pay">Toss Pay</option>
+        <option value="Mobile Wallet">Mobile Wallet</option>
+        <option value="Payco">Payco</option>
+      </select>
+      <div class="easy-pay-note">
+        · Simulates an express payment flow.<br>
+        · Live express payment activation depends on gateway channel approval.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">PIN First 2 Digits (Test: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">Bank &amp; Receipt Details</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">Virtual Account Bank</label>
+        <select id="virtualBankSelect">
+          <option value="KB Kookmin Bank" selected>KB Kookmin Bank</option>
+          <option value="Shinhan Bank">Shinhan Bank</option>
+          <option value="NH NongHyup Bank">NH NongHyup Bank</option>
+          <option value="Woori Bank">Woori Bank</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          Test Virtual Account: KB Kookmin Bank 990-839202-04-142885 (ByteBean Co., Ltd.)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>Settlement Account:</strong> KB Kookmin Bank 839202-04-142885</div>
+        <div><strong>Account Holder:</strong> ByteBean Co., Ltd.</div>
+        <div><strong>Amount Due:</strong> $20</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">Receipt Option</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>Personal Receipt</option>
+        <option value="EXPENSE">Business Expense Receipt</option>
+        <option value="NONE">None</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">Receipt Reference (Phone or Business No.)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="e.g., 010-0000-0000">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">PIN First 2 Digits (Test: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">Notice</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
-  const EXPECTED_AMOUNT = 20;
-  const params = new URLSearchParams(window.location.search);
-  const rawAmount = params.get("amount");
-  const amount = rawAmount ? Number(rawAmount) : EXPECTED_AMOUNT;
-  const orderId = (params.get("orderId") || "").trim() || ("ORDER_" + Date.now());
+  const CHEONGAN_KR = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const JIJI_KR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  const DAY_FLOW_NAMES_EN = [
+    "Wood Wave 1", "Wood Wave 2", "Fire Spark 1", "Fire Spark 2",
+    "Earth Anchor 1", "Earth Anchor 2", "Metal Clarity 1", "Metal Clarity 2",
+    "Water Current 1", "Water Current 2", "Steady Tide 1", "Steady Tide 2",
+    "Fresh Dawn 1", "Fresh Dawn 2", "Warm Hearth 1", "Warm Hearth 2",
+    "Quiet Ridge 1", "Quiet Ridge 2", "Bright Edge 1", "Bright Edge 2",
+    "Deep Spring 1", "Deep Spring 2", "Open Meadow 1", "Open Meadow 2",
+    "Kind Ember 1", "Kind Ember 2", "Solid Ground 1", "Solid Ground 2",
+    "Clear Bell 1", "Clear Bell 2", "Gentle Rain 1", "Gentle Rain 2",
+    "Green Shoots 1", "Green Shoots 2", "Soft Glow 1", "Soft Glow 2",
+    "Calm Stone 1", "Calm Stone 2", "Crisp Breeze 1", "Crisp Breeze 2",
+    "Still Pond 1", "Still Pond 2", "Steady Root 1", "Steady Root 2",
+    "Sunlit Path 1", "Sunlit Path 2", "Firm Harbor 1", "Firm Harbor 2",
+    "Silver Stream 1", "Silver Stream 2", "Growing Branch 1", "Growing Branch 2",
+    "Lantern Light 1", "Lantern Light 2", "Patient Soil 1", "Patient Soil 2",
+    "True North 1", "True North 2", "Soft Horizon 1", "Soft Horizon 2"
+  ];
+  const ZODIAC_FRIENDLY_EN = [
+    "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
+    "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"
+  ];
+  const TIME_WINDOW_LABELS_EN = [
+    "Late Night", "Early Morning", "Before Dawn", "Early Sunrise",
+    "Morning Start", "Mid-Morning", "Midday", "Early Afternoon",
+    "Late Afternoon", "Early Evening", "Evening", "Night"
+  ];
+  const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-  const titleEl = document.getElementById("statusTitle");
-  const descEl = document.getElementById("statusDesc");
-  const btn = document.getElementById("goBackBtn");
+  const OHANG_EN = {
+    0: "Wood", 1: "Wood",
+    2: "Fire", 3: "Fire",
+    4: "Earth", 5: "Earth",
+    6: "Metal", 7: "Metal",
+    8: "Water", 9: "Water"
+  };
 
-  let pendingOrder = null;
-  try {
-    const raw = sessionStorage.getItem("saju_pending_order");
-    if (raw) pendingOrder = JSON.parse(raw);
-  } catch (e) {}
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
 
-  const resolvedOrderId = (pendingOrder && pendingOrder.orderId) ? pendingOrder.orderId : orderId;
-  const resolvedAmount = (pendingOrder && pendingOrder.amount) ? Number(pendingOrder.amount) : amount;
+  const TIMING_CANDIDATES_EN = [
+    { y: 2027, m: 3, d: 6, phrase: "shifting seasonal energy moves past old tension into a steadier rhythm" },
+    { y: 2027, m: 3, d: 18, phrase: "spring momentum settles into a warmer, more natural pace" },
+    { y: 2027, m: 4, d: 5, phrase: "early-spring friction eases and everyday footing feels clearer" },
+    { y: 2027, m: 4, d: 17, phrase: "mid-spring balance supports calmer, more direct conversations" },
+    { y: 2027, m: 5, d: 5, phrase: "early-summer warmth helps old distance feel less stiff" },
+    { y: 2027, m: 5, d: 19, phrase: "steady late-spring energy makes genuine follow-through easier to spot" },
+    { y: 2027, m: 6, d: 6, phrase: "early-summer shifts open room for honest, low-pressure talks" },
+    { y: 2027, m: 6, d: 18, phrase: "mid-year balance brings steadier emotional clarity" }
+  ];
 
-  btn.addEventListener("click", function () {
-    window.location.href = "index.html";
-  });
+  const PARTNER_TRAITS_FEMALE_VIEW = [
+    "a man whose words and actions stay consistent and whose everyday judgment feels grounded",
+    "a man who keeps small promises reliably and shows up steadily in daily life",
+    "a man who listens without rushing and leaves room for calm conversation",
+    "a man practical in follow-through whose daily routine feels steady and unhurried",
+    "a man with clear everyday standards and thoughtful care for how others feel",
+    "a man who treats small commitments seriously and takes steady responsibility",
+    "a man with a calm, gentle tone who puts you at ease when talking",
+    "a man who reads situations carefully and avoids jumping to hasty judgments",
+    "a man whose daily rhythm stays even and who values honest follow-through",
+    "a man who pairs sensible everyday habits with genuine warmth"
+  ];
 
-  if (Math.abs(resolvedAmount - EXPECTED_AMOUNT) > 0.001) {
-    titleEl.innerText = "Please check the payment amount";
-    titleEl.classList.add("err");
-    descEl.innerText = "The payment amount does not match the expected $20 total. Please return to the previous page and check again.";
-    btn.style.display = "inline-block";
-    return;
+  const PARTNER_TRAITS_MALE_VIEW = [
+    "a woman whose words and actions stay consistent and whose everyday judgment feels grounded",
+    "a woman who keeps small promises reliably and shows up steadily in daily life",
+    "a woman who listens without rushing and leaves room for calm conversation",
+    "a woman practical in follow-through whose daily routine feels steady and unhurried",
+    "a woman with clear everyday standards and thoughtful care for how others feel",
+    "a woman who treats small commitments seriously and takes steady responsibility",
+    "a woman with a calm, gentle tone who puts you at ease when talking",
+    "a woman who reads situations carefully and avoids jumping to hasty judgments",
+    "a woman whose daily rhythm stays even and who values honest follow-through",
+    "a woman who pairs sensible everyday habits with genuine warmth"
+  ];
+
+  const PARTNER_REASONS_EN = [
+    "Reconnections tend to stall when old tensions repeat, whereas steady follow-through helps guard against mixed signals.",
+    "Trust rebuilds more easily when actions match words instead of relying on promises alone.",
+    "Shared everyday habits make it easier to talk openly without emotional strain.",
+    "Quiet consistency carries more weight than grand gestures when rebuilding a bond.",
+    "Giving space instead of forcing quick closure lets real intentions surface naturally.",
+    "Practical steadiness paired with care helps keep a second chance from feeling fragile.",
+    "Respecting the weight of words lowers misunderstandings during sensitive talks.",
+    "A calm, unhurried approach makes it easier to talk without defensiveness.",
+    "Evenness over time helps warm feelings settle rather than flare up and fade.",
+    "Balancing grounded habits with warmth keeps both sides feeling comfortable."
+  ];
+
+  const PLACES_EN = [
+    { place: "a quiet corner table at a neighborhood cafe", why: "Less background noise makes it easier to talk calmly and listen beneath surface impressions." },
+    { place: "a small book club or low-key study group", why: "Shared topics and how someone thinks show up naturally without heavy pressure." },
+    { place: "a relaxed meal with a couple of trusted friends", why: "An informal setting lets you notice quiet sincerity that might get missed in tense one-on-one talks." },
+    { place: "a daytime neighborhood walk followed by tea nearby", why: "Walking side by side takes the edge off and makes everyday check-ins feel natural." },
+    { place: "a hands-on workshop or craft class", why: "Working on something side by side reveals patience and care in how someone acts." },
+    { place: "a calm gallery or bookshop cafe with open seating", why: "A slower pace gives room to see how your values and daily rhythms fit right now." }
+  ];
+
+  const MSG_A_POOL = [
+    "Hey, I was thinking about you today - no rush at all, just wanted to send a warm hello when you have a quiet moment.",
+    "A topic we used to enjoy came up recently and reminded me of you; hope your week has been treating you kindly.",
+    "If timing feels easy sometime soon, I'd be glad to catch up over tea without any pressure.",
+    "Hope you're finding some calm space between busy days - how has life felt on your end lately?",
+    "Our past talks came to mind today; take all the time you need if you feel like writing back.",
+    "Whenever a relaxed afternoon opens up, a low-key chat over coffee or a short walk could be nice.",
+    "Just wanted to check in gently and hope you've been taking care of yourself through the week.",
+    "Saw something today that echoed an old conversation of ours - wishing you a steady, peaceful week.",
+    "No need to rush a reply at all; I just hoped things have felt a little lighter for you lately."
+  ];
+
+  const MSG_B_POOL = [
+    "Hope things have felt steady for you lately - reply whenever suits your schedule, no hurry at all.",
+    "Easy, honest conversations came to mind today; I'd be glad to talk again when the timing feels natural.",
+    "There aren't many people you can share a candid check-in with, so I wanted to leave a warm note.",
+    "Hope today treated you gently - no rush back, just sending a calm hello.",
+    "A quiet thought of you crossed my mind today; have you been getting real rest lately?",
+    "On an unhurried day, catching up somewhere calm and simple would be really nice.",
+    "I appreciate how straightforward talking with you used to feel - write back whenever feels right.",
+    "How has your everyday rhythm felt lately? Hope you haven't been stretching yourself too thin.",
+    "Whenever schedules line up comfortably, a low-pressure catch-up could be nice if you're open to it."
+  ];
+
+  const AVOID_A_POOL = [
+    "Pressuring the other person for a final answer right after reopening contact.",
+    "Sending repeated messages when a reply takes longer than you hoped.",
+    "Judging solely by surface impressions and missing genuine sincerity underneath.",
+    "Pushing aside your own daily pace and comfort just to match their timetable.",
+    "Assuming what a short reply means and closing off room for calm dialogue.",
+    "Rushing the conversation tempo and urging an immediate decision.",
+    "Relying on guesswork about how they feel and shutting the door too early.",
+    "Walking away over initial awkwardness before giving a steady conversation a chance.",
+    "Putting your own urgency ahead of their everyday bandwidth when suggesting a catch-up.",
+    "Interrupting or predicting their side before thoughts have room to settle.",
+    "Letting heavy mood swings set the tone on tiring days and breaking an easy flow.",
+    "Hiding your real boundaries out of outside pressure and blurring where you stand."
+  ];
+
+  const AVOID_B_POOL = [
+    "Drawing conclusions from brief wording alone and overlooking steady sincerity.",
+    "Letting fatigue or mood swings push a hasty read on how they responded.",
+    "Growing anxious over a slower reply tempo and losing patience for natural space.",
+    "Holding yourself to strained standards just to keep pace and wearing yourself down.",
+    "Dismissing a reconnect over early stiffness before seeing if a calm talk works.",
+    "Pushing for quick answers around your own timing without checking theirs.",
+    "Asking for big commitments early and crowding out time to rebuild trust.",
+    "Building worst-case stories during quiet stretches and pulling away abruptly.",
+    "Stacking plans while your own routine feels off-balance and overextending.",
+    "Demanding clarity when feelings are still unsettled and making the mood tense.",
+    "Over-reading small shifts in wording and missing consistent care.",
+    "Over-accommodating at your own expense and carrying quiet resentment later."
+  ];
+
+  const PREVIEW_HINTS_A = [
+    "Keeping your own daily rhythm calm makes a gentle check-in land more easily. Full timing and deeper clues unlock after checkout.",
+    "Giving room before asking for answers helps old tension soften naturally. Key dates and meeting ideas are inside the full reading.",
+    "An unhurried pace keeps honest conversation open without crowding either side. Unlock the full reading for dates and starter messages."
+  ];
+
+  const PREVIEW_HINTS_B = [
+    "Looking closely at everyday reliability matters more than rushing quick replies. Specific timing and deeper clues open after checkout.",
+    "Letting a steady routine guide your timing helps keep expectations grounded. Key dates and calm spaces are inside the full reading.",
+    "A light, honest touch works better than pushing for instant clarity. Unlock the full reading for full details and starter messages."
+  ];
+
+  const DICT_A_EN = {};
+  const DICT_B_EN = {};
+
+  for (let idx = 0; idx < 60; idx++) {
+    const gIdx = idx % 10;
+    const jIdx = idx % 12;
+    const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
+    const flowName = DAY_FLOW_NAMES_EN[idx];
+    const oh = OHANG_EN[gIdx] || "Earth";
+    const article = (oh === "Earth") ? "an " : "a ";
+
+    const paF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_FEMALE_VIEW.length];
+    const paM = PARTNER_TRAITS_MALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_MALE_VIEW.length];
+    const paW = PARTNER_REASONS_EN[(idx * 5 + jIdx + 1) % PARTNER_REASONS_EN.length];
+    const plaA = PLACES_EN[(idx * 7 + gIdx) % PLACES_EN.length];
+    const msgsA = [
+      MSG_A_POOL[(idx * 3 + 0) % MSG_A_POOL.length],
+      MSG_A_POOL[(idx * 3 + 1) % MSG_A_POOL.length],
+      MSG_A_POOL[(idx * 3 + 2) % MSG_A_POOL.length]
+    ];
+    const avoidsA = [
+      AVOID_A_POOL[(idx * 3 + 0) % AVOID_A_POOL.length],
+      AVOID_A_POOL[(idx * 3 + 1) % AVOID_A_POOL.length],
+      AVOID_A_POOL[(idx * 3 + 2) % AVOID_A_POOL.length]
+    ];
+
+    DICT_A_EN[gShort] = {
+      index: idx,
+      flowName: flowName,
+      previewA: PREVIEW_HINTS_A[(idx + gIdx) % PREVIEW_HINTS_A.length],
+      previewB: PREVIEW_HINTS_B[(idx + jIdx) % PREVIEW_HINTS_B.length],
+      soft: "Under the " + flowName + " (" + article + oh + " tone), adding a gentle, low-pressure close helps keep messages easy to read. Reconnections often stall when old impatience shows up before either side can speak plainly.",
+      eyeFemale: "Pay attention to people already in your daily circle whose everyday habits and practical sense match yours. Someone who seemed understated at first may carry steady sincerity worth noticing rather than brushing past.",
+      eyeMale: "Pay attention to people already in your daily circle whose everyday habits and practical sense match yours. Someone who seemed understated at first may carry steady sincerity worth noticing rather than brushing past.",
+      partnerFemale: "A steadier fit is " + paF + ". " + paW,
+      partnerMale: "A steadier fit is " + paM + ". " + paW,
+      place: "A comfortable place to talk is " + plaA.place + ". " + plaA.why,
+      msgs: msgsA,
+      avoids: avoidsA,
+      sumEnergy: "Summary: Keep your tone unhurried and notice steady sincerity close by.",
+      sumMatch: "Summary: Talk without pressure at " + plaA.place + " with someone whose pace fits yours.",
+      sumStance: "Summary: Step closer when replies stay even, and pause when space stretches out.",
+      sumAction: "Summary: Open with a light note and skip rushing conclusions or chasing fast replies.",
+      sheetEnergy: "Keep messages warm and unhurried while noticing steady sincerity close by.",
+      sheetMatchFemale: "Connect over a calm talk at " + plaA.place + " with " + paF + ".",
+      sheetMatchMale: "Connect over a calm talk at " + plaA.place + " with " + paM + ".",
+      sheetStance: "Move forward when replies stay steady; give room when quiet stretches last."
+    };
+
+    const pbF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_FEMALE_VIEW.length];
+    const pbM = PARTNER_TRAITS_MALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_MALE_VIEW.length];
+    const pbW = PARTNER_REASONS_EN[(idx * 11 + gIdx + 4) % PARTNER_REASONS_EN.length];
+    const plb = PLACES_EN[(idx * 3 + jIdx + 2) % PLACES_EN.length];
+    const msgsB = [
+      MSG_B_POOL[(idx * 3 + 0) % MSG_B_POOL.length],
+      MSG_B_POOL[(idx * 3 + 1) % MSG_B_POOL.length],
+      MSG_B_POOL[(idx * 3 + 2) % MSG_B_POOL.length]
+    ];
+    const avoidsB = [
+      AVOID_B_POOL[(idx * 3 + 0) % AVOID_B_POOL.length],
+      AVOID_B_POOL[(idx * 3 + 1) % AVOID_B_POOL.length],
+      AVOID_B_POOL[(idx * 3 + 2) % AVOID_B_POOL.length]
+    ];
+
+    DICT_B_EN[gShort] = {
+      index: idx,
+      flowName: flowName,
+      previewA: PREVIEW_HINTS_A[(idx + jIdx + 1) % PREVIEW_HINTS_A.length],
+      previewB: PREVIEW_HINTS_B[(idx + gIdx + 1) % PREVIEW_HINTS_B.length],
+      soft: "Following the " + flowName + " (" + article + oh + " tone), a calm pace creates more room for honest exchange than pushing for quick answers. Strain often grows when tired moods push a hasty read on a short reply.",
+      eyeFemale: "Look around your everyday routines for someone whose daily pace matches yours. Someone who felt distant or understated at first may hold quiet dependability that shows up over calm, consistent contact.",
+      eyeMale: "Look around your everyday routines for someone whose daily pace matches yours. Someone who felt distant or understated at first may hold quiet dependability that shows up over calm, consistent contact.",
+      partnerFemale: "A natural fit is " + pbF + ". " + pbW,
+      partnerMale: "A natural fit is " + pbM + ". " + pbW,
+      place: "A helpful setting to meet is " + plb.place + ". " + plb.why,
+      msgs: msgsB,
+      avoids: avoidsB,
+      sumEnergy: "Summary: Protect a calm pace and look past first impressions toward dependable character.",
+      sumMatch: "Summary: Meet at " + plb.place + " where grounded habits and real talk come naturally.",
+      sumStance: "Summary: Reopen contact gently and take a step closer when mutual warmth continues.",
+      sumAction: "Summary: Send a simple, grounded note and avoid hasty assumptions or nudging for answers.",
+      sheetEnergy: "Choose a calm tone and watch for quiet dependability beneath first impressions.",
+      sheetMatchFemale: "Have an easy conversation at " + plb.place + " with " + pbF + ".",
+      sheetMatchMale: "Have an easy conversation at " + plb.place + " with " + pbM + ".",
+      sheetStance: "Step forward when warmth is mutual; hold steady when hesitation lingers."
+    };
   }
 
-  try {
-    sessionStorage.setItem("saju_verified_payment", JSON.stringify({
-      ok: true,
-      amount: resolvedAmount,
-      orderId: resolvedOrderId,
-      provider: "PORTONE_FLOW",
-      verifiedAt: Date.now()
-    }));
-    sessionStorage.removeItem("saju_pending_order");
-  } catch (e) {}
+  const SECTION_HINTS_EN = {
+    energy: "Hint: Full notes on your monthly rhythm, calm tone, and everyday reliability unlock after checkout.",
+    timing: "Hint: Reconnection dates and seasonal shift notes unlock after checkout.",
+    match: "Hint: Fitting traits and comfortable meeting places unlock after checkout.",
+    stance: "Hint: Signals for stepping closer vs. holding back unlock after checkout.",
+    action: "Hint: 3 starter messages and 3 habits to avoid unlock after checkout."
+  };
 
-  titleEl.innerText = "Payment confirmed";
-  descEl.innerText = "Your $20 payment has been verified and your full reconnection reading is ready. Redirecting to the reading page...";
-  btn.style.display = "inline-block";
+  const PAYMENT_AMOUNT = 20;
+  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
+  const TEST_PW_PREFIX = "00";
+  const MAX_NAME_LEN = 30;
 
-  setTimeout(function () {
-    window.location.href = "index.html";
-  }, 1200);
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "Card";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+  let cachedPaidReportBySig = {};
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isRestrictedUnder18(dateStr) {
+    if (!dateStr) return false;
+    const parts = String(dateStr).split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age <= 17;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "Current Reconnection Energy & Flow" : "[Free Preview] Current Reconnection Hint";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    const cleanHour = String(hourVal || "unknown").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailEnergy").innerText = "";
+    document.getElementById("detailTiming").innerText = "";
+    document.getElementById("detailMatch").innerText = "";
+    document.getElementById("detailStance").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetEnergy").innerHTML = "";
+    document.getElementById("sheetTiming").innerHTML = "";
+    document.getElementById("sheetMatch").innerHTML = "";
+    document.getElementById("sheetStance").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function lockForRepurchase(messageText) {
+    isReportUnlocked = false;
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    if (messageText) {
+      alert(messageText);
+    }
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "View Reconnection Reading" : "Preview Reconnection Reading";
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function formatFullDateEn(dateObj) {
+    const mShort = dateObj.toLocaleString("en-US", { month: "short" });
+    const d = dateObj.getDate();
+    const y = dateObj.getFullYear();
+    const w = WEEKDAY_EN[dateObj.getDay()];
+    return mShort + " " + d + ", " + y + " (" + w + ")";
+  }
+
+  function buildTimingPlanEn(ganjiShort, dayOhang, dayCycle, fixedSeed) {
+    const dictRef = DICT_A_EN[ganjiShort] || DICT_A_EN["갑자"];
+    const idx = dictRef.index;
+    const win = TIMING_CANDIDATES_EN[(idx * 3 + fixedSeed) % TIMING_CANDIDATES_EN.length];
+    const openDt = new Date(win.y, win.m - 1, win.d);
+    const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
+    const pStr = formatFullDateEn(prevDt);
+    const oStr = formatFullDateEn(openDt);
+
+    return {
+      openDateStr: oStr,
+      summaryLine: "Summary: Reconnection momentum opens around " + oStr + ".",
+      detailText:
+        "Keep your everyday routine calm through " + pStr + ", with clearer reconnection momentum opening around " + oStr + ". " +
+        "Around that window, " + win.phrase + ". " +
+        "Even on the same date, a " + dayOhang + "-leaning rhythm and a " + dictRef.flowName +
+        " feel the shift in their own way."
+    };
+  }
+
+  function runPreview() {
+    const rawNameInput = (document.getElementById("userName").value || "").trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "Male" : "Female";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const calendarLabel = calendarType === "lunar" ? "Lunar" : "Solar";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    if (!rawNameInput && !dateStr) {
+      alert("Please enter a name or nickname and select a birth date.");
+      return;
+    }
+
+    if (!rawNameInput) {
+      alert("Please enter a name or nickname before previewing.");
+      return;
+    }
+
+    if (rawNameInput.length > MAX_NAME_LEN) {
+      alert("Please keep your name or nickname to 30 characters or fewer.");
+      return;
+    }
+
+    if (!dateStr) {
+      alert("Please select a birth date before previewing.");
+      return;
+    }
+
+    if (isRestrictedUnder18(dateStr)) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">Age Restriction</div>';
+      document.getElementById("userSummaryTitle").innerText = rawNameInput + " (" + gender + ")";
+      document.getElementById("sajuMetaText").innerText = "Birth Date: " + calendarLabel + " " + dateStr + " · Restricted for 17 & under";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const name = rawNameInput;
+    const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal);
+
+    if (cachedPaidReportBySig[nextSig]) {
+      currentReportData = Object.assign({}, cachedPaidReportBySig[nextSig], { name: name });
+      renderReportToDOM(currentReportData, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    clearDetailedDOM();
+
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const zodiac = ZODIAC_FRIENDLY_EN[yJi];
+    const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
+    const dayOhang = OHANG_EN[dGan] || "Earth";
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourLabel = isHourUnknown ? "Time: Not Set" : "Time: " + TIME_WINDOW_LABELS_EN[((hourNum % 12) + 12) % 12];
+    const birthDisplay = calendarLabel + " " + dateStr;
+
+    const isOddMonth = (rawM % 2 === 1);
+    const selectedDict = isOddMonth ? DICT_A_EN : DICT_B_EN;
+    const rec = selectedDict[ganjiShort] || selectedDict["갑자"];
+
+    const monthSign = ZODIAC_FRIENDLY_EN[mJi];
+    const sajuText =
+      zodiac + " Year · " + monthSign + " Month · " + rec.flowName +
+      " (" + dayOhang + ") · " + gender + " (" + hourLabel + ")";
+
+    const genderOffset = (genderCode === "M") ? 1 : 0;
+    const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
+    const fixedSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13;
+
+    const timingPlan = buildTimingPlanEn(ganjiShort, dayOhang, dayCycle, fixedSeed);
+    const previewSummaryLine = isOddMonth ? rec.previewA : rec.previewB;
+
+    const partnerPart = (genderCode === "M") ? rec.partnerMale : rec.partnerFemale;
+    const eyePart = (genderCode === "M") ? rec.eyeMale : rec.eyeFemale;
+    const sheetMatchPart = (genderCode === "M") ? rec.sheetMatchMale : rec.sheetMatchFemale;
+
+    const summaryEnergy = rec.sumEnergy;
+    const detailEnergy = rec.soft + " " + eyePart;
+
+    const summaryTiming = timingPlan.summaryLine;
+    const detailTiming = timingPlan.detailText;
+
+    const summaryMatch = rec.sumMatch;
+    const detailMatch = partnerPart + " " + rec.place;
+
+    const summaryStance = rec.sumStance;
+    const detailStance =
+      "Around " + timingPlan.openDateStr + ", a steadier back-and-forth and easy check-ins from their side are good signs to take a small step closer. " +
+      "Bringing up future plans or shared interests naturally is another sign that comfort is building. " +
+      "When replies stretch out for days or conversations feel strained, step back and let things settle without forcing a push.";
+
+    const summaryAction = rec.sumAction;
+
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      zodiac: zodiac,
+      ganjiShort: ganjiShort,
+      flowName: rec.flowName,
+      dayOhang: dayOhang,
+      hourText: hourLabel,
+      saju: sajuText,
+      previewSummaryLine: previewSummaryLine,
+      summaryEnergy: summaryEnergy,
+      detailEnergy: detailEnergy,
+      summaryTiming: summaryTiming,
+      detailTiming: detailTiming,
+      timingDisplay: timingPlan.openDateStr,
+      summaryMatch: summaryMatch,
+      detailMatch: detailMatch,
+      summaryStance: summaryStance,
+      detailStance: detailStance,
+      summaryAction: summaryAction,
+      sheetEnergyText: rec.sheetEnergy,
+      sheetMatchText: sheetMatchPart,
+      sheetStanceText: rec.sheetStance,
+      recommendedMessages: rec.msgs,
+      avoidActions: rec.avoids
+    };
+
+    try {
+      sessionStorage.setItem("saju_reunion_usa_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      renderReportToDOM(currentReportData, false);
+      document.getElementById("resultSection").style.display = "block";
+      lockForRepurchase("Your name, birth date, gender, or time of day changed after payment. Return to your original inputs to reopen that reading, or complete a new $20 checkout for updated details.");
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    renderReportToDOM(currentReportData, false);
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "Male" : "Female");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "Male" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) genderSelect.value = resolvedGenderCode;
+    const calendarSelect = document.getElementById("calendarType");
+    if (calendarSelect && data.calendarType) calendarSelect.value = data.calendarType;
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.zodiac || "") + ' · ' + escapeHtml(data.flowName || "") + '</div>';
+
+    document.getElementById("userSummaryTitle").innerText =
+      data.name + " (" + genderLabel + " · " + (data.zodiac || "") + ") Reconnection Reading";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryEnergy").innerText = SECTION_HINTS_EN.energy;
+      document.getElementById("summaryTiming").innerText = SECTION_HINTS_EN.timing;
+      document.getElementById("summaryMatch").innerText = SECTION_HINTS_EN.match;
+      document.getElementById("summaryStance").innerText = SECTION_HINTS_EN.stance;
+      document.getElementById("summaryAction").innerText = SECTION_HINTS_EN.action;
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("summaryMatch").innerText = data.summaryMatch;
+    document.getElementById("summaryStance").innerText = data.summaryStance;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailEnergy").innerText = data.detailEnergy;
+    document.getElementById("detailTiming").innerText = data.detailTiming;
+    document.getElementById("detailMatch").innerText = data.detailMatch;
+    document.getElementById("detailStance").innerText = data.detailStance;
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">Copy</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText = data.name + " - Reconnection One-Page Summary";
+    document.getElementById("sheetEnergy").innerHTML =
+      "<strong>Current Flow:</strong> " + escapeHtml(data.sheetEnergyText || "");
+    document.getElementById("sheetTiming").innerHTML =
+      "<strong>Timing Window:</strong> " + escapeHtml((data.summaryTiming || "").replace(/^Summary:\s*/, ""));
+    document.getElementById("sheetMatch").innerHTML =
+      "<strong>Partner Fit &amp; Setting:</strong> " + escapeHtml(data.sheetMatchText || "");
+    document.getElementById("sheetStance").innerHTML =
+      "<strong>When to Step In vs. Pause:</strong> " + escapeHtml(data.sheetStanceText || "");
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>3 Starter Messages:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>3 Habits to Avoid:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "Copied";
+      setTimeout(function () { btnEl.innerText = prev || "Copy"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line ? (line + " " + words[i]) : words[i];
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        ctx.fillText(line, x, curY);
+        line = words[i];
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderReunionSummaryCardToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "Arial, 'Helvetica Neue', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 32px " + fontFamily;
+    ctx.fillText((data.name || "Guest") + " - Reconnection Summary", 88, 106);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 18.5px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 144, width - 176, 26);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 26;
+
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const energyLine = data.sheetEnergyText || "";
+    const timingLine = (data.summaryTiming || "").replace(/^Summary:\s*/, "");
+    const matchLine = data.sheetMatchText || "";
+    const stanceLine = data.sheetStanceText || "";
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("1. Current Reconnection Flow", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, energyLine, 88, y, width - 176, 26) + 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("2. Timing Window", 88, y);
+    y += 28;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 19px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 26) + 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("3. Partner Fit & Setting", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, matchLine, 88, y, width - 176, 26) + 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("4. Stepping In vs. Pausing", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 26) + 10;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("5. Starter Messages (3)", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 25) + 4;
+    }
+    y += 6;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("Habits to Avoid (3)", 88, y);
+    y += 28;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    for (let j = 0; j < Math.min(3, avoids.length); j++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 25) + 4;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadReunionOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("Complete checkout first to download the One-Page Summary PDF.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || "reconnection").replace(/[^a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_Reconnection_Summary.pdf";
+
+    try {
+      const canvas = renderReunionSummaryCardToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          " KB) generated and download started.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML =
+          "Could not generate the PDF file. Please try again in Safari or Chrome.";
+      }
+    }
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB Kookmin Bank";
+    const bankPrefixMap = {
+      "KB Kookmin Bank": "990",
+      "Shinhan Bank": "880",
+      "NH NongHyup Bank": "770",
+      "Woori Bank": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "Test Virtual Account: " + bankName + " " + prefix + "-839202-04-142885 (ByteBean Co., Ltd.)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "Virtual Account & Receipt Details";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "Bank Transfer & Receipt Details";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("Please run the reconnection preview first.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("Detailed readings are not available for users aged 17 or younger.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "Male" : "Female");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "Applicant: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "Card";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("Please run the reconnection preview first.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("Detailed readings are not available for users aged 17 or younger.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("Please confirm the digital delivery and refund terms.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("Enter the 2-digit test PIN prefix (00).");
+        return;
+      }
+      extraInfo = "Express Pay (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("Enter the 2-digit test PIN prefix (00).");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("The test PIN prefix is 00. Please enter 00.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "Processing...";
+
+    const orderId = "REUNION_USA_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    cachedPaidReportBySig[buyerSig] = JSON.parse(JSON.stringify(currentReportData));
+
+    try {
+      sessionStorage.setItem("saju_reunion_usa_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_reunion_usa_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("Payment completed. Your full reconnection reading is now unlocked.");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "Pay Now";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "Male" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr,
+        currentReportData.hourVal
+      );
+      cachedPaidReportBySig[paidCustomerSignature] = JSON.parse(JSON.stringify(currentReportData));
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
+      bodyEl.innerText =
+        "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online metaphysics and relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable One-Page Summary PDF. Detailed readings are restricted for users aged 17 or younger.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance rooted in traditional metaphysics and do not replace medical, legal, or financial advice.\n\n" +
+        "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be restricted under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
+        "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "Privacy Policy (ByteBean Co., Ltd.)";
+      bodyEl.innerText =
+        "1. Information Collected\nTo deliver readings, process payments, and respond to inquiries, we may collect name or nickname, gender, birth date, optional time of day, order details, receipt references, and contact details.\n\n" +
+        "2. Purpose of Use\nGenerating and delivering readings, verifying payments and refunds, issuing receipts, and maintaining service reliability.\n\n" +
+        "3. Payment Processing Delegation\nTo support payment processing, payment handling and settlement integration may be delegated to contracted payment gateway partners.\n\n" +
+        "4. Retention & Deletion\nInformation is retained only as needed for service delivery or statutory record-keeping periods and deleted securely thereafter.\n\n" +
+        "5. Contact\nPrivacy inquiries for ByteBean Co., Ltd.: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadReunionOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_reunion_usa_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_reunion_usa_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !isRestrictedUnder18(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "Male" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("Error restoring payment state:", e);
+    }
+  });
 })();
 </script>
 </body>
