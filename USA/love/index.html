@@ -277,117 +277,117 @@
 
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
-    <h3>안전 결제</h3>
+    <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>상품명:</strong> 연애운 정밀 풀이 (디지털 리포트 + 한 장 요약 PDF)</div>
-      <div><strong>결제금액:</strong> $20 (VAT 포함)</div>
-      <div><strong>구성:</strong> 연애 기운 · 인연 시기 · 상대 특징과 만남의 장 · 신호 기준 · 한마디 3개 &amp; 피할 행동 3개</div>
+      <div><strong>Item:</strong> Love Reading Full Report (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Amount:</strong> $20</div>
+      <div><strong>Included:</strong> Current Flow · Timing Window · Partner Traits &amp; Spots · Signals · 3 Messages &amp; 3 Habits to Avoid</div>
       <div id="modalBuyerInfo"></div>
     </div>
 
     <div class="test-hint">
-      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
+      Test Checkout Note: Use test card <strong>0000-0000-0000-0000</strong> (16 digits) and test PIN prefix <strong>00</strong>. (Simulation prior to live gateway activation.)
     </div>
 
     <div class="pay-methods">
-      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
-      <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
-      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
-      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
+      <button type="button" class="pay-method active" data-method="CARD" data-label="Card">Card</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="Bank Transfer">Bank Transfer</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="Virtual Account">Virtual Account</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="Express Pay">Express Pay</button>
     </div>
 
     <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
-      <strong>신용카드 결제 정보 입력</strong>
-      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <strong>Card Details</strong>
+      <label class="sub-label" for="cardIssuerSelect">Card Issuer</label>
       <select id="cardIssuerSelect">
-        <option value="KB국민카드" selected>KB국민카드</option>
-        <option value="신한카드">신한카드</option>
-        <option value="BC카드">BC카드</option>
-        <option value="삼성카드">삼성카드</option>
-        <option value="현대카드">현대카드</option>
-        <option value="롯데카드">롯데카드</option>
+        <option value="KB Card" selected>KB Card</option>
+        <option value="Shinhan Card">Shinhan Card</option>
+        <option value="BC Card">BC Card</option>
+        <option value="Samsung Card">Samsung Card</option>
+        <option value="Hyundai Card">Hyundai Card</option>
+        <option value="Lotte Card">Lotte Card</option>
       </select>
 
-      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <label class="sub-label" for="cardNumberInput">Card Number (Test: 0000-0000-0000-0000)</label>
       <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
 
       <div class="card-grid-2">
         <div>
-          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <label class="sub-label" for="cardExpiryInput">Expiry (MM/YY)</label>
           <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
         </div>
         <div>
-          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <label class="sub-label" for="cardPwInput">PIN First 2 Digits (Test: 00)</label>
           <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
         </div>
       </div>
     </div>
 
     <div class="sub-pay-panel" id="easyPayPanel">
-      <strong>간편결제 수단 선택</strong>
-      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <strong>Express Payment</strong>
+      <label class="sub-label" for="easyPayProviderSelect">Select Provider</label>
       <select id="easyPayProviderSelect">
-        <option value="네이버페이" selected>네이버페이</option>
-        <option value="카카오페이">카카오페이</option>
-        <option value="토스페이">토스페이</option>
-        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
-        <option value="페이코">페이코</option>
+        <option value="Naver Pay" selected>Naver Pay</option>
+        <option value="Kakao Pay">Kakao Pay</option>
+        <option value="Toss Pay">Toss Pay</option>
+        <option value="Mobile Wallet">Mobile Wallet</option>
+        <option value="Payco">Payco</option>
       </select>
       <div class="easy-pay-note">
-        · 네이버페이, 카카오페이, 토스페이 등 이용 비중이 높은 간편결제 화면 흐름을 시뮬레이션합니다.<br>
-        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+        - Simulates an express payment flow.<br>
+        - Live express payment activation depends on gateway channel approval.
       </div>
-      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <label class="sub-label" for="easyPayPwInput">PIN First 2 Digits (Test: 00)</label>
       <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
     </div>
 
     <div class="sub-pay-panel" id="bankTransferPanel">
-      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+      <strong id="bankPanelTitle">Bank &amp; Receipt Details</strong>
 
       <div id="virtualAccountSelectWrap">
-        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <label class="sub-label" for="virtualBankSelect">Virtual Account Bank</label>
         <select id="virtualBankSelect">
-          <option value="KB국민은행" selected>KB국민은행</option>
-          <option value="신한은행">신한은행</option>
-          <option value="NH농협은행">NH농협은행</option>
-          <option value="우리은행">우리은행</option>
+          <option value="KB Kookmin Bank" selected>KB Kookmin Bank</option>
+          <option value="Shinhan Bank">Shinhan Bank</option>
+          <option value="NH NongHyup Bank">NH NongHyup Bank</option>
+          <option value="Woori Bank">Woori Bank</option>
         </select>
         <div class="virtual-acct-badge" id="generatedVirtualAccount">
-          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+          Test Virtual Account: KB Kookmin Bank 990-839202-04-142885 (ByteBean Co., Ltd.)
         </div>
       </div>
 
       <div class="bank-box">
-        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
-        <div><strong>예금주:</strong> (주)바이트빈</div>
-        <div><strong>입금액:</strong> $20</div>
+        <div><strong>Settlement Account:</strong> KB Kookmin Bank 839202-04-142885</div>
+        <div><strong>Account Holder:</strong> ByteBean Co., Ltd.</div>
+        <div><strong>Amount Due:</strong> $20</div>
       </div>
 
-      <label class="sub-label" for="cashReceiptType">현금영수증 발급 신청</label>
+      <label class="sub-label" for="cashReceiptType">Receipt Option</label>
       <select id="cashReceiptType">
-        <option value="DEDUCTION" selected>소득공제용 (개인)</option>
-        <option value="EXPENSE">지출증빙용 (사업자)</option>
-        <option value="NONE">미발급</option>
+        <option value="DEDUCTION" selected>Personal Receipt</option>
+        <option value="EXPENSE">Business Expense Receipt</option>
+        <option value="NONE">None</option>
       </select>
 
       <div id="cashReceiptNumberWrap">
-        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
-        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
+        <label class="sub-label" for="cashReceiptNumber">Receipt Reference (Phone or Business No.)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="e.g., 010-0000-0000">
       </div>
 
-      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <label class="sub-label" for="cashPwInput">PIN First 2 Digits (Test: 00)</label>
       <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
     </div>
 
     <div class="consent-box">
       <label>
         <input type="checkbox" id="payConsentCheck" checked>
-        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
+        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
       </label>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
-      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
+      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Pay Now</button>
     </div>
   </div>
 </div>
@@ -516,7 +516,7 @@
   const MSG_B_POOL = [
     "Was wondering how your week has been going - reply whenever suits your schedule, no rush.",
     "Talking with you felt really easy; I'd be glad to catch up again when the timing lines up.",
-    "It's rare to find someone so easy to talk with, so I wanted to send a warm hello.",
+    "It's rare to find such an easygoing check-in, so I wanted to send a warm hello.",
     "Hope today went well for you - no need to rush back, just sending a quick note.",
     "A thought of you crossed my mind today; have you been getting enough rest lately?",
     "On an unhurried day, meeting at a quiet neighborhood cafe would be really nice.",
@@ -581,6 +581,12 @@
     "Protecting your peace of mind makes it easier to recognize genuine mutual interest."
   ];
 
+  function indefiniteArticleFor(nounPhrase) {
+    const firstWord = String(nounPhrase || "").trim().split(/\s+/)[0].toLowerCase();
+    if (/^(a|e|i|o|u)/.test(firstWord)) return "an ";
+    return "a ";
+  }
+
   const DICT_A_60 = {};
   const DICT_B_60 = {};
 
@@ -590,12 +596,14 @@
     const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
     const rhythmName = DAY_RHYTHM_NAMES[idx];
     const elem = ELEMENT_NAMES[gIdx] || "Earth";
-    const article = (elem === "Earth") ? "an " : "a ";
+    const elemArticle = indefiniteArticleFor(elem);
 
     const paF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_FEMALE_VIEW.length];
     const paM = PARTNER_TRAITS_MALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_MALE_VIEW.length];
     const paW = PARTNER_REASONS_EN[(idx * 5 + jIdx + 1) % PARTNER_REASONS_EN.length];
     const plaA = PLACES_EN[(idx * 7 + gIdx) % PLACES_EN.length];
+    const placeArticleA = indefiniteArticleFor(plaA.place);
+
     const msgsA = [
       MSG_A_POOL[(idx * 3 + 0) % MSG_A_POOL.length],
       MSG_A_POOL[(idx * 3 + 1) % MSG_A_POOL.length],
@@ -610,7 +618,7 @@
     DICT_A_60[gShort] = {
       index: idx,
       rhythmName: rhythmName,
-      soft: "With your " + rhythmName + " (" + article + elem + " tone) pattern, adding a warm, low-pressure close to your messages helps new connections open up comfortably.",
+      soft: "On your " + rhythmName + " (" + elemArticle + elem + " tone) rhythm, adding a warm, low-pressure close to your messages helps new connections open up comfortably.",
       eyeFemale: "Look around your everyday circle—a man whose practical sense and daily pace align with yours may already be nearby, even if he seemed understated at first glance.",
       eyeMale: "Look around your everyday circle—a woman whose practical sense and daily pace align with yours may already be nearby, even if she seemed understated at first glance.",
       partnerFemale: "A great fit for you is " + paF + ". " + paW,
@@ -623,8 +631,8 @@
       sumStance: "Summary: Step closer when replies stay even, and pause when space stretches out.",
       sumAction: "Summary: Open with a light hello and avoid rushing labels or chasing fast replies.",
       sheetEnergy: "Add warm, unhurried phrasing and look closely at steady people already nearby.",
-      sheetMatchFemale: "Connect at " + plaA.place + " with " + paF + ".",
-      sheetMatchMale: "Connect at " + plaA.place + " with " + paM + ".",
+      sheetMatchFemale: "Meet " + paF + " at " + placeArticleA + plaA.place + ".",
+      sheetMatchMale: "Meet " + paM + " at " + placeArticleA + plaA.place + ".",
       sheetStance: "Move closer when reply rhythms stay steady; give room when quiet stretches last."
     };
 
@@ -632,6 +640,8 @@
     const pbM = PARTNER_TRAITS_MALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_MALE_VIEW.length];
     const pbW = PARTNER_REASONS_EN[(idx * 11 + gIdx + 4) % PARTNER_REASONS_EN.length];
     const plb = PLACES_EN[(idx * 3 + jIdx + 2) % PLACES_EN.length];
+    const placeArticleB = indefiniteArticleFor(plb.place);
+
     const msgsB = [
       MSG_B_POOL[(idx * 3 + 0) % MSG_B_POOL.length],
       MSG_B_POOL[(idx * 3 + 1) % MSG_B_POOL.length],
@@ -646,7 +656,7 @@
     DICT_B_60[gShort] = {
       index: idx,
       rhythmName: rhythmName,
-      soft: "Reading your " + rhythmName + " (" + article + elem + " tone) flow, choosing a calm, unhurried rhythm over rushing words creates far more room for genuine chemistry.",
+      soft: "Following your " + rhythmName + " (" + elemArticle + elem + " tone) pattern, choosing a calm, unhurried rhythm over rushing words creates far more room for genuine chemistry.",
       eyeFemale: "Pay attention to men who share your everyday standards—someone who felt quiet or reserved at first may hold the dependable warmth you actually want.",
       eyeMale: "Pay attention to women who share your everyday standards—someone who felt quiet or reserved at first may hold the dependable warmth you actually want.",
       partnerFemale: "A natural match for you is " + pbF + ". " + pbW,
@@ -659,8 +669,8 @@
       sumStance: "Summary: Take a step closer when mutual check-ins and easy conversation continue.",
       sumAction: "Summary: Send a warm, simple message and skip hasty assumptions or nudging.",
       sheetEnergy: "Use an unhurried tone and watch for quiet reliability beneath first impressions.",
-      sheetMatchFemale: "Have an easy chat at " + plb.place + " with " + pbF + ".",
-      sheetMatchMale: "Have an easy chat at " + plb.place + " with " + pbM + ".",
+      sheetMatchFemale: "Have an easy chat with " + pbF + " at " + placeArticleB + plb.place + ".",
+      sheetMatchMale: "Have an easy chat with " + pbM + " at " + placeArticleB + plb.place + ".",
       sheetStance: "Step forward when warmth is mutual; hold steady when hesitation lingers."
     };
   }
@@ -674,13 +684,13 @@
   };
 
   const PAYMENT_AMOUNT = 20;
-  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const TEST_PW_PREFIX = "00";
   const MAX_NAME_LEN = 30;
 
   let currentReportData = null;
   let selectedPayMethod = "CARD";
-  let selectedPayLabel = "신용카드";
+  let selectedPayLabel = "Card";
   let isPaying = false;
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
@@ -835,6 +845,7 @@
     const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
     const pStr = formatFullDateEn(prevDt);
     const oStr = formatFullDateEn(openDt);
+    const elemArticle = indefiniteArticleFor(elemName);
 
     return {
       openDateStr: oStr,
@@ -842,7 +853,7 @@
       detailText:
         "Keep your everyday routine calm through " + pStr + ", with new connection momentum opening around " + oStr + ". " +
         "Around that window, " + win.phrase + ". " +
-        "Even on the same date, a " + elemName + "-leaning rhythm and a " + dictRef.rhythmName +
+        "Even on the same date, " + elemArticle + elemName + "-leaning rhythm and a " + dictRef.rhythmName +
         " feel the shift in their own way."
     };
   }
@@ -1415,15 +1426,15 @@
     const bankEl = document.getElementById("virtualBankSelect");
     const badgeEl = document.getElementById("generatedVirtualAccount");
     if (!bankEl || !badgeEl) return;
-    const bankName = bankEl.value || "KB국민은행";
+    const bankName = bankEl.value || "KB Kookmin Bank";
     const bankPrefixMap = {
-      "KB국민은행": "990",
-      "신한은행": "880",
-      "NH농협은행": "770",
-      "우리은행": "660"
+      "KB Kookmin Bank": "990",
+      "Shinhan Bank": "880",
+      "NH NongHyup Bank": "770",
+      "Woori Bank": "660"
     };
     const prefix = bankPrefixMap[bankName] || "990";
-    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+    badgeEl.innerText = "Test Virtual Account: " + bankName + " " + prefix + "-839202-04-142885 (ByteBean Co., Ltd.)";
   }
 
   function syncPaymentPanels() {
@@ -1442,13 +1453,13 @@
     } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
       bankPanel.style.display = "block";
       virtualWrap.style.display = "block";
-      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      bankTitle.innerText = "Virtual Account & Receipt Details";
       updateVirtualAccountPreview();
       syncCashReceiptInputVisibility();
     } else if (selectedPayMethod === "TRANSFER") {
       bankPanel.style.display = "block";
       virtualWrap.style.display = "none";
-      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      bankTitle.innerText = "Bank Transfer & Receipt Details";
       syncCashReceiptInputVisibility();
     } else {
       cardPanel.style.display = "block";
@@ -1474,7 +1485,7 @@
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "Male" : "Female");
     const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
     document.getElementById("modalBuyerInfo").innerText =
-      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+      "Applicant: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
     syncPaymentPanels();
     document.getElementById("payModal").style.display = "flex";
   }
@@ -1489,7 +1500,7 @@
     });
     el.classList.add("active");
     selectedPayMethod = el.getAttribute("data-method") || "CARD";
-    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    selectedPayLabel = el.getAttribute("data-label") || "Card";
     syncPaymentPanels();
   }
 
@@ -1504,7 +1515,7 @@
       return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
-      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      alert("Please confirm the digital delivery and refund terms.");
       return;
     }
 
@@ -1517,7 +1528,7 @@
       const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
-        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
         return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
@@ -1525,14 +1536,14 @@
       pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
-        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        alert("Enter the 2-digit test PIN prefix (00).");
         return;
       }
-      extraInfo = "간편결제 (" + provider + ")";
+      extraInfo = "Express Pay (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
-        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        alert("Enter the 2-digit test PIN prefix (00).");
         return;
       }
       if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
@@ -1543,14 +1554,14 @@
     }
 
     if (pwVal !== TEST_PW_PREFIX) {
-      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      alert("The test PIN prefix is 00. Please enter 00.");
       return;
     }
 
     isPaying = true;
     const confirmBtn = document.getElementById("confirmPayBtn");
     confirmBtn.disabled = true;
-    confirmBtn.innerText = "결제 처리 중...";
+    confirmBtn.innerText = "Processing...";
 
     const orderId = "LOVE_EN_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
     const buyerSig = normalizeIdentitySignature(
@@ -1589,7 +1600,7 @@
 
     isPaying = false;
     confirmBtn.disabled = false;
-    confirmBtn.innerText = "결제하기";
+    confirmBtn.innerText = "Pay Now";
   }
 
   function unlockReportUI(shouldScrollTop) {
