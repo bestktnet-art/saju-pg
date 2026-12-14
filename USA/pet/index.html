@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is Your Pet Feeling Right Now?</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .block-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .block-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 12px; }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 11px 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: 700; line-height: 1.6; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.65; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 14.5px; font-weight: 700; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12px; color: #555; margin-bottom: 14px; line-height: 1.65; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 11.5px; font-weight: 700; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-2 { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>What Is Your Pet Feeling Right Now?</h1>
+    <p>Explore your pet's personality rhythm, daily care and play tips, wellness windows, and bond with you—made to share and enjoy.</p>
+    <div class="header-scope">Full Reading $20 · 5 Sections + One-Page Summary PDF</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="block-card">
+      <div class="block-title">Pet Details</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="animalSpecies">Type</label>
+          <select id="animalSpecies">
+            <option value="cat" selected>Cat</option>
+            <option value="dog">Dog</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="petGender">Sex</label>
+          <select id="petGender">
+            <option value="F" selected>Female</option>
+            <option value="M">Male</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="petName">Pet Name</label>
+          <input type="text" id="petName" maxlength="30" placeholder="e.g., Milo or Luna" value="Luna">
+        </div>
+        <div class="field">
+          <label for="petBreed">Breed</label>
+          <select id="petBreed"></select>
+        </div>
+      </div>
+
+      <div class="field" id="customBreedWrap" style="display:none;">
+        <label for="customBreedInput">Custom Breed</label>
+        <input type="text" id="customBreedInput" maxlength="30" placeholder="e.g., Mixed Breed, Shiba">
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="petBirthDate">Birth Date (Optional)</label>
+          <input type="date" id="petBirthDate" value="">
+        </div>
+        <div class="field">
+          <label for="petAge">Age (Years)</label>
+          <input type="number" id="petAge" min="0" max="35" step="1" placeholder="e.g., 8" value="8">
+        </div>
+      </div>
+      <div class="helper-note">If you do not know the exact birth date, enter the age in years. We estimate the birth year and cycle rhythm from the age.</div>
+    </div>
+
+    <div class="block-card">
+      <div class="block-title">Owner Details</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="ownerName">Owner Name or Nickname</label>
+          <input type="text" id="ownerName" maxlength="30" placeholder="e.g., Jordan" value="Jordan">
+        </div>
+        <div class="field">
+          <label for="ownerBirthDate">Owner Birth Date</label>
+          <input type="date" id="ownerBirthDate" value="1994-01-01">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="previewBtn">Preview Pet Reading</button>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">Payment completed. Your full pet reading is now unlocked.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
+    <div class="meta-line" id="petMetaText"></div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">[Free Preview] Pet Mood &amp; Rhythm Hint</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. Personality &amp; Current Rhythm</h4>
+          <div class="one-line-summary" id="summaryPersonality"></div>
+          <div class="unlocked-details" id="detailPersonalityWrap">
+            <p id="detailPersonality"></p>
+          </div>
+
+          <h4>2. Environment &amp; Play Tips</h4>
+          <div class="one-line-summary" id="summaryEnv"></div>
+          <div class="unlocked-details" id="detailEnvWrap">
+            <p id="detailEnv"></p>
+          </div>
+
+          <h4>3. Wellness Flow &amp; Dates to Watch</h4>
+          <div class="one-line-summary" id="summaryHealth"></div>
+          <div class="unlocked-details" id="detailHealthWrap">
+            <p id="detailHealth"></p>
+          </div>
+
+          <h4>4. Bond With You &amp; Lucky Color Items</h4>
+          <div class="one-line-summary" id="summaryBond"></div>
+          <div class="unlocked-details" id="detailBondWrap">
+            <p id="detailBond"></p>
+          </div>
+
+          <h4>5. Sweet Notes to Say &amp; Habits to Avoid</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">Pet Reading One-Page Summary</div>
+              <div class="one-sheet-row" id="sheetPersonality"></div>
+              <div class="one-sheet-row" id="sheetEnv"></div>
+              <div class="one-sheet-row" id="sheetHealth"></div>
+              <div class="one-sheet-row" id="sheetBond"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>Unlock the full pet reading and One-Page Summary PDF for $20</p>
+        <span>Includes: 1) Personality and current rhythm 2) Environment and play tips 3) Wellness flow and dates to watch 4) Bond with you and 3-4 lucky color items 5) 3 sweet notes and 4 habits to avoid + One-Page Summary PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          Generates a One-Page Summary PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>Service &amp; Refund Policy</strong>
+      - Payment options: Card, bank transfer, virtual account, and supported express payment flows.<br>
+      - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
+      - This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
+      - Readings are reflective and lighthearted guidance and do not replace veterinary diagnosis, medical treatment, legal, or financial advice.<br>
+      - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>ByteBean Co., Ltd. ((주) 바이트빈)</strong> | Representative: Hwang Chul-woo<br>
+      Business Registration No.: 371-03-04592 | Mail-Order Report: In preparation<br>
+      Address: 101, 1F Raemian Gangnam Hills Sangga, 101 Jagok-ro, Gangnam-gu, Seoul<br>
+      Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">Terms of Service</button>
+      <button type="button" id="openPrivacyBtn">Privacy Policy</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>Secure Checkout</h3>
+    <div class="order-summary">
+      <div><strong>Item:</strong> Pet Reading Full Report (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Amount:</strong> $20</div>
+      <div><strong>Included:</strong> Personality &amp; Rhythm · Care &amp; Play · Wellness Dates · Bond &amp; Lucky Items · 3 Notes &amp; 4 Habits to Avoid</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      Test Checkout Note: Use test card <strong>0000-0000-0000-0000</strong> (16 digits) and test PIN prefix <strong>00</strong>. (Simulation prior to live gateway activation.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="Card">Card</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="Bank Transfer">Bank Transfer</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="Virtual Account">Virtual Account</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="Express Pay">Express Pay</button>
+    </div>
+
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>Card Details</strong>
+      <label class="sub-label" for="cardIssuerSelect">Card Issuer</label>
+      <select id="cardIssuerSelect">
+        <option value="KB Card" selected>KB Card</option>
+        <option value="Shinhan Card">Shinhan Card</option>
+        <option value="BC Card">BC Card</option>
+        <option value="Samsung Card">Samsung Card</option>
+        <option value="Hyundai Card">Hyundai Card</option>
+        <option value="Lotte Card">Lotte Card</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">Card Number (Test: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">Expiry (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">PIN First 2 Digits (Test: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>Express Payment</strong>
+      <label class="sub-label" for="easyPayProviderSelect">Select Provider</label>
+      <select id="easyPayProviderSelect">
+        <option value="Naver Pay" selected>Naver Pay</option>
+        <option value="Kakao Pay">Kakao Pay</option>
+        <option value="Toss Pay">Toss Pay</option>
+        <option value="Mobile Wallet">Mobile Wallet</option>
+        <option value="Payco">Payco</option>
+      </select>
+      <div class="easy-pay-note">
+        - Simulates an express payment flow.<br>
+        - Live express payment activation depends on gateway channel approval.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">PIN First 2 Digits (Test: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">Bank &amp; Receipt Details</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">Virtual Account Bank</label>
+        <select id="virtualBankSelect">
+          <option value="KB Kookmin Bank" selected>KB Kookmin Bank</option>
+          <option value="Shinhan Bank">Shinhan Bank</option>
+          <option value="NH NongHyup Bank">NH NongHyup Bank</option>
+          <option value="Woori Bank">Woori Bank</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          Test Virtual Account: KB Kookmin Bank 990-839202-04-142885 (ByteBean Co., Ltd.)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>Settlement Account:</strong> KB Kookmin Bank 839202-04-142885</div>
+        <div><strong>Account Holder:</strong> ByteBean Co., Ltd.</div>
+        <div><strong>Amount Due:</strong> $20</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">Receipt Option</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>Personal Receipt</option>
+        <option value="EXPENSE">Business Expense Receipt</option>
+        <option value="NONE">None</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">Receipt Reference (Phone or Business No.)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="e.g., 010-0000-0000">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">PIN First 2 Digits (Test: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">Notice</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const ZODIAC_NAMES = [
+    "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
+    "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"
+  ];
+  const ELEMENT_NAMES = [
+    "Water", "Earth", "Wood", "Wood", "Earth", "Fire",
+    "Fire", "Earth", "Metal", "Metal", "Earth", "Water"
+  ];
+  const RHYTHM_NAMES = [
+    "Wood Spark 1", "Wood Spark 2", "Fire Glow 1", "Fire Glow 2",
+    "Earth Anchor 1", "Earth Anchor 2", "Metal Edge 1", "Metal Edge 2",
+    "Water Current 1", "Water Current 2", "Steady Tide 1", "Steady Tide 2",
+    "Morning Leaf 1", "Morning Leaf 2", "Warm Hearth 1", "Warm Hearth 2",
+    "Quiet Ridge 1", "Quiet Ridge 2", "Clear Bell 1", "Clear Bell 2",
+    "Deep Spring 1", "Deep Spring 2", "Open Meadow 1", "Open Meadow 2",
+    "Kind Ember 1", "Kind Ember 2", "Solid Ground 1", "Solid Ground 2",
+    "Bright Mirror 1", "Bright Mirror 2", "Gentle Rain 1", "Gentle Rain 2",
+    "Green Branch 1", "Green Branch 2", "Sunlit Path 1", "Sunlit Path 2",
+    "Calm Stone 1", "Calm Stone 2", "Crisp Breeze 1", "Crisp Breeze 2",
+    "Still Lake 1", "Still Lake 2", "Steady Root 1", "Steady Root 2",
+    "Lantern Light 1", "Lantern Light 2", "Firm Harbor 1", "Firm Harbor 2",
+    "Silver Stream 1", "Silver Stream 2", "Fresh Bloom 1", "Fresh Bloom 2",
+    "Evening Torch 1", "Evening Torch 2", "Patient Soil 1", "Patient Soil 2",
+    "True North 1", "True North 2", "Soft Horizon 1", "Soft Horizon 2"
+  ];
+
+  const DOG_BREEDS = [
+    "Poodle", "French Bulldog", "Chihuahua", "German Shepherd",
+    "Pomeranian", "Golden Retriever", "Bichon Frise", "Shih Tzu",
+    "Mixed Breed", "Other"
+  ];
+  const CAT_BREEDS = [
+    "Russian Blue", "Domestic Shorthair", "Munchkin", "Scottish Fold",
+    "Ragdoll", "Bengal", "Persian", "Mixed Breed", "Other"
+  ];
+
+  const ELEMENT_FLOW = {
+    "Water": "a calm, perceptive Water rhythm that picks up on room energy and emotional warmth quickly",
+    "Earth": "a steady, grounded Earth rhythm that values familiar routines and a settled home base",
+    "Wood": "an active, curious Wood rhythm that thrives on movement, exploration, and natural momentum",
+    "Fire": "a lively, expressive Fire rhythm that brings warm energy and playful reactions",
+    "Metal": "a clear, structured Metal rhythm that feels most at ease when daily habits are neat and predictable"
+  };
+
+  const BREED_TEMPERAMENT = {
+    "Poodle": { adj: "bright and lively", link: "Playful energy and a steady rhythm make quick, cheerful responses stand out." },
+    "French Bulldog": { adj: "affectionate and easygoing", link: "Close company and a calm pace bring out warm, relaxed moments." },
+    "Chihuahua": { adj: "spirited and clear-minded", link: "Even at a small size, clear likes and dislikes show up right away." },
+    "German Shepherd": { adj: "focused and attentive", link: "A grounded routine helps steady focus and calm confidence grow." },
+    "Pomeranian": { adj: "perky and spirited", link: "Upbeat movement and lively energy respond quickly to moods around them." },
+    "Golden Retriever": { adj: "warm and patient", link: "An open, friendly flow makes matching routines with you feel natural." },
+    "Bichon Frise": { adj: "cheerful and playful", link: "Bright energy shines during light games and everyday moments together." },
+    "Shih Tzu": { adj: "laid-back and gentle", link: "Taking unhurried breaks keeps their balance smooth and easy." },
+    "Russian Blue": { adj: "quiet and observant", link: "They take time to watch first and open up warmly once trust settles." },
+    "Domestic Shorthair": { adj: "alert and adaptable", link: "Sharp awareness helps them notice changes in sounds, spaces, and daily flow." },
+    "Munchkin": { adj: "curious and charming", link: "Lighthearted energy turns even short indoor routes into fun play." },
+    "Scottish Fold": { adj: "gentle and quiet-loving", link: "A soft, unhurried corner helps them settle in and relax." },
+    "Ragdoll": { adj: "sweet and relaxed", link: "Warm, gentle energy helps them unwind easily when held or resting nearby." },
+    "Bengal": { adj: "active and adventurous", link: "High energy makes interactive play especially engaging." },
+    "Persian": { adj: "calm and low-key", link: "A quiet space free of sudden commotion helps them stay content." },
+    "Mixed Breed": { adj: "flexible and adaptable", link: "A balanced mix of traits helps them adjust smoothly to everyday life." },
+    "Other": { adj: "distinctive in pace", link: "They follow a personal rhythm that shines best with patient care." }
+  };
+
+  const ELEMENT_COLOR = {
+    "Wood": "Teal",
+    "Fire": "Coral",
+    "Earth": "Mustard",
+    "Metal": "Silver Gray",
+    "Water": "Navy"
+  };
+
+  const PREVIEW_HINTS = [
+    "Here is a quick peek at your pet's current rhythm and care focus. Dates to watch, lucky color items, and sweet notes unlock after checkout.",
+    "Age and birth cycle shape how your pet settles into daily routines. Full care tips, lucky color items, and a One-Page Summary PDF are inside the full reading.",
+    "See how your pet's current mood and your rhythm with them line up. Unlock the full reading for dates to watch, lucky items, and habits to avoid."
+  ];
+
+  const SECTION_HINTS = {
+    personality: "Hint: Personality traits, current rhythm, and age-stage care notes unlock after checkout.",
+    env: "Hint: Feeding, rest, and play tips tailored to your pet unlock after checkout.",
+    health: "Hint: Dates to stay mindful and wellness check points unlock after checkout.",
+    bond: "Hint: Your bond rhythm plus 3-4 lucky color items unlock after checkout.",
+    action: "Hint: 3 sweet notes to say and 4 habits to avoid unlock after checkout."
+  };
+
+  const PAYMENT_AMOUNT = 20;
+  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
+  const TEST_PW_PREFIX = "00";
+  const MAX_NAME_LEN = 30;
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "Card";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function indefiniteArticleFor(nounPhrase) {
+    const firstWord = String(nounPhrase || "").trim().split(/\s+/)[0].toLowerCase();
+    if (/^(a|e|i|o|u)/.test(firstWord)) return "an ";
+    return "a ";
+  }
+
+  function syncBreedOptions(species, selectedBreed) {
+    const selectEl = document.getElementById("petBreed");
+    if (!selectEl) return;
+    const list = species === "dog" ? DOG_BREEDS : CAT_BREEDS;
+    selectEl.innerHTML = list.map(function (b) {
+      return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+    }).join("");
+    if (selectedBreed && list.indexOf(selectedBreed) !== -1) {
+      selectEl.value = selectedBreed;
+    } else {
+      selectEl.value = list[0];
+    }
+    syncCustomBreedVisibility();
+  }
+
+  function syncCustomBreedVisibility() {
+    const breedSelect = document.getElementById("petBreed");
+    const wrap = document.getElementById("customBreedWrap");
+    if (!breedSelect || !wrap) return;
+    wrap.style.display = (breedSelect.value === "Other") ? "block" : "none";
+  }
+
+  function deriveAgeFromBirthDate(dateStr) {
+    if (!dateStr) return null;
+    const parts = String(dateStr).split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return Math.max(0, age);
+  }
+
+  function getCycleInfo(year, seedOffset) {
+    const safeYear = Number.isFinite(Number(year)) ? Number(year) : 2018;
+    const idx = ((safeYear - 4) % 12 + 12) % 12;
+    const rIdx = (((safeYear * 3 + (seedOffset || 0)) % 60) + 60) % 60;
+    return {
+      idx: idx,
+      zodiac: ZODIAC_NAMES[idx],
+      element: ELEMENT_NAMES[idx],
+      rhythmName: RHYTHM_NAMES[rIdx]
+    };
+  }
+
+  function getAgeStageLabel(age) {
+    const numAge = Number.isFinite(Number(age)) ? Number(age) : 1;
+    if (numAge <= 1) return "Young (" + numAge + " yr)";
+    if (numAge >= 7) return "Senior (" + numAge + " yrs)";
+    return "Adult (" + numAge + " yrs)";
+  }
+
+  function formatFullDateEn(dateObj) {
+    const mShort = dateObj.toLocaleString("en-US", { month: "short" });
+    const d = dateObj.getDate();
+    const y = dateObj.getFullYear();
+    const w = WEEKDAY_EN[dateObj.getDay()];
+    return mShort + " " + d + ", " + y + " (" + w + ")";
+  }
+
+  function calcHealthDates(now, petElement, age, seed) {
+    const spanDays = 7 + ((seed + petElement.length * 3 + (age >= 7 ? 4 : 0)) % 14);
+    const cautionEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + spanDays);
+    const afterStart = new Date(cautionEnd.getFullYear(), cautionEnd.getMonth(), cautionEnd.getDate() + 1);
+    return {
+      cautionEndStr: formatFullDateEn(cautionEnd),
+      afterStartStr: formatFullDateEn(afterStart)
+    };
+  }
+
+  function buildColorItemsPrescription(petElement, ownerElement, species, seed) {
+    const safePetEl = ELEMENT_COLOR[petElement] ? petElement : "Earth";
+    const safeOwnerEl = ELEMENT_COLOR[ownerElement] ? ownerElement : safePetEl;
+    const supports = { "Wood": "Fire", "Fire": "Earth", "Earth": "Metal", "Metal": "Water", "Water": "Wood" };
+
+    let targetEl = safePetEl;
+    if (supports[safeOwnerEl] === safePetEl) {
+      targetEl = safePetEl;
+    } else if (supports[safePetEl] === safeOwnerEl) {
+      targetEl = safeOwnerEl;
+    }
+
+    const colorName = ELEMENT_COLOR[targetEl] || "Mustard";
+
+    const pool = species === "dog"
+      ? [
+          { item: "leash or collar", reason: "A " + colorName + " leash or collar adds a bright accent on daily walks and keeps your eye on them." },
+          { item: "play toy", reason: "A " + colorName + " toy makes fetch or tug time lively and fun." },
+          { item: "resting blanket", reason: "A " + colorName + " blanket gives a cozy, familiar spot to unwind after outings." },
+          { item: "food or water bowl", reason: "A " + colorName + " bowl makes mealtime corners look neat and inviting." }
+        ]
+      : [
+          { item: "breakaway collar", reason: "A " + colorName + " breakaway collar adds a gentle pop of color without weighing them down." },
+          { item: "wand or chase toy", reason: "A " + colorName + " toy makes short play sessions engaging on their own terms." },
+          { item: "cozy blanket", reason: "A " + colorName + " blanket offers a soft, quiet spot to curl up and rest." },
+          { item: "food or water bowl", reason: "A " + colorName + " bowl keeps feeding spots tidy and easy to spot." }
+        ];
+
+    const count = (seed % 2 === 0) ? 4 : 3;
+    const offset = seed % pool.length;
+    const chosen = [];
+    for (let i = 0; i < count; i++) {
+      chosen.push(pool[(offset + i) % pool.length]);
+    }
+
+    return {
+      targetEl: targetEl,
+      colorName: colorName,
+      items: chosen,
+      itemNamesText: chosen.map(function (x) { return x.item; }).join(", ")
+    };
+  }
+
+  function describeBondRelation(petName, petElement, ownerElement, colorPlan) {
+    const supports = { "Wood": "Fire", "Fire": "Earth", "Earth": "Metal", "Metal": "Water", "Water": "Wood" };
+    let baseRel = "";
+    if (petElement === ownerElement) {
+      baseRel = "Sharing a similar " + petElement + " pace gives you an easy understanding, while balancing together time and quiet solo rest keeps things smooth.";
+    } else if (supports[ownerElement] === petElement) {
+      baseRel = "Your " + ownerElement + " energy naturally supports " + petName + "'s " + petElement + " rhythm, so steady care helps them feel secure.";
+    } else if (supports[petElement] === ownerElement) {
+      baseRel = petName + "'s " + petElement + " energy brings fresh warmth to your " + ownerElement + " rhythm, adding lively moments to your day.";
+    } else {
+      baseRel = "Pairing " + ownerElement + " and " + petElement + " rhythms works best when you match each other's speed without rushing.";
+    }
+
+    const itemReasons = (colorPlan.items || []).map(function (entry) { return entry.reason; }).join(" ");
+    return (
+      baseRel + " Try " + colorPlan.colorName + " as your lucky color across " + colorPlan.itemNamesText +
+      " (" + colorPlan.items.length + " items). " + itemReasons
+    );
+  }
+
+  function buildTailoredMessages(petName, species, age, resolvedBreed, petZodiac) {
+    if (age >= 7) {
+      return [
+        "Thanks for resting close by today, " + petName + "—seeing you comfortable makes my whole day.",
+        "I appreciate how you take things at your own pace, " + resolvedBreed + "; we'll keep things gentle and easy.",
+        "Curl up somewhere cozy whenever you're ready, and come over whenever you feel like it."
+      ];
+    }
+    if (species === "dog") {
+      return [
+        "Hey " + petName + ", thanks for bringing that " + petZodiac + " spark into my day every single time.",
+        "Watching you light up on walks and playtime always helps me shake off a long day.",
+        "Settle in by your favorite spot and rest up—we'll have another fun outing before long."
+      ];
+    }
+    return [
+      "Thanks for keeping the room warm and quiet with me today, " + petName + ".",
+      "Take all the space and nap time you want—no pressure at all.",
+      "Whenever you feel like coming over for a gentle scratch, I'm right here."
+    ];
+  }
+
+  function buildTailoredAvoids(species, age, seed) {
+    const fourthItem = age >= 7
+      ? "Brushing off shifts in appetite, water intake, weight, or litter/bathroom habits instead of checking in with a vet."
+      : "Ignoring changes in appetite, energy, or bathroom habits when something seems slightly off.";
+
+    if (seed % 2 === 0) {
+      return [
+        "Making loud noises or sudden movements when your pet seems tired or on edge.",
+        "Insisting on holding or playing right through nap or quiet downtime.",
+        "Switching foods abruptly or overdoing treats outside daily portions.",
+        fourthItem
+      ];
+    }
+    const paceAvoid = species === "dog"
+      ? "Pushing a fast pace on walks or play when your dog looks worn out."
+      : "Reaching into quiet hiding spots when your cat wants calm space.";
+
+    return [
+      paceAvoid,
+      "Speaking sharply or rushing interactions when you feel stressed or hurried.",
+      "Overfeeding rich extras or treats and throwing off their daily balance.",
+      fourthItem
+    ];
+  }
+
+  function getSeedFromInputs(data) {
+    const str = [
+      data.species, data.petName, data.petGenderCode, data.resolvedBreed,
+      String(data.age), String(data.birthYear), data.petBirthDate,
+      data.ownerName, data.ownerBirthDate
+    ].join("|");
+    let total = 0;
+    for (let i = 0; i < str.length; i++) {
+      total += str.charCodeAt(i) * (i + 7);
+    }
+    return total;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "Personality & Current Rhythm" : "[Free Preview] Pet Mood & Rhythm Hint";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailPersonality").innerText = "";
+    document.getElementById("detailEnv").innerText = "";
+    document.getElementById("detailHealth").innerText = "";
+    document.getElementById("detailBond").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetPersonality").innerHTML = "";
+    document.getElementById("sheetEnv").innerHTML = "";
+    document.getElementById("sheetHealth").innerHTML = "";
+    document.getElementById("sheetBond").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function clearPreviousResultOnEmptyInput(messageText) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem("saju_pet_en_report_data");
+      sessionStorage.removeItem("saju_pet_en_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("petMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    document.getElementById("previewBtn").innerText = "Preview Pet Reading";
+    syncCoreFlowHeading(false);
+    if (messageText) {
+      alert(messageText);
+    }
+  }
+
+  function runPreview() {
+    const species = document.getElementById("animalSpecies").value === "dog" ? "dog" : "cat";
+    const speciesLabel = species === "dog" ? "Dog" : "Cat";
+    const petGenderCode = document.getElementById("petGender").value === "M" ? "M" : "F";
+    const petGenderLabel = petGenderCode === "M" ? "Male" : "Female";
+    const petName = (document.getElementById("petName").value || "").trim();
+    const selectedBreed = document.getElementById("petBreed").value || (species === "dog" ? DOG_BREEDS[0] : CAT_BREEDS[0]);
+    const customBreed = (document.getElementById("customBreedInput").value || "").trim();
+    const resolvedBreed = (selectedBreed === "Other") ? customBreed : selectedBreed;
+    const petBirthDate = document.getElementById("petBirthDate").value;
+    const rawAgeInput = document.getElementById("petAge").value;
+    const ownerName = (document.getElementById("ownerName").value || "").trim();
+    const ownerBirthDate = document.getElementById("ownerBirthDate").value;
+
+    if (!petName) {
+      clearPreviousResultOnEmptyInput("Please enter your pet's name before previewing.");
+      return;
+    }
+    if (selectedBreed === "Other" && !resolvedBreed) {
+      clearPreviousResultOnEmptyInput("Please enter a custom breed name before previewing.");
+      return;
+    }
+
+    let age = null;
+    if (rawAgeInput !== "" && !isNaN(Number(rawAgeInput))) {
+      age = Math.max(0, Math.min(35, parseInt(rawAgeInput, 10)));
+    } else if (petBirthDate) {
+      age = deriveAgeFromBirthDate(petBirthDate);
+    }
+
+    if (age === null && !petBirthDate) {
+      clearPreviousResultOnEmptyInput("Please enter your pet's age or birth date before previewing.");
+      return;
+    }
+    if (!ownerName) {
+      clearPreviousResultOnEmptyInput("Please enter your name or nickname before previewing.");
+      return;
+    }
+    if (!ownerBirthDate) {
+      clearPreviousResultOnEmptyInput("Please enter your birth date before previewing.");
+      return;
+    }
+
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const resolvedAge = (age !== null) ? age : 1;
+    const isEstimatedYear = !petBirthDate;
+    const parsedBirthYear = petBirthDate ? parseInt(String(petBirthDate).split("-")[0], 10) : NaN;
+    const birthYear = Number.isFinite(parsedBirthYear) ? parsedBirthYear : (curYear - resolvedAge);
+
+    const seedBase = petName.length + resolvedAge * 3 + ownerName.length * 5;
+    const petCycle = getCycleInfo(birthYear, seedBase);
+    const stageLabel = getAgeStageLabel(resolvedAge);
+    const yearPrefix = isEstimatedYear ? ("Est. " + birthYear) : String(birthYear);
+
+    let ownerZodiac = "";
+    let ownerElement = petCycle.element;
+    let ownerInfoText = ownerName;
+    if (ownerBirthDate) {
+      const oy = parseInt(String(ownerBirthDate).split("-")[0], 10);
+      if (Number.isFinite(oy)) {
+        const oz = getCycleInfo(oy, ownerName.length);
+        ownerZodiac = oz.zodiac;
+        ownerElement = oz.element;
+        ownerInfoText = ownerName + " (" + oy + " · " + oz.zodiac + " · " + oz.element + ")";
+      }
+    }
+
+    const metaLine =
+      yearPrefix + " · " + petCycle.zodiac + " · " + petCycle.element +
+      " · " + stageLabel + " · " + petGenderLabel + " · " + resolvedBreed +
+      " / Owner: " + ownerInfoText;
+
+    const draftData = {
+      species: species,
+      speciesLabel: speciesLabel,
+      petName: petName,
+      petGenderCode: petGenderCode,
+      petGenderLabel: petGenderLabel,
+      selectedBreed: selectedBreed,
+      customBreed: customBreed,
+      resolvedBreed: resolvedBreed,
+      petBirthDate: petBirthDate,
+      age: resolvedAge,
+      isEstimatedYear: isEstimatedYear,
+      yearPrefix: yearPrefix,
+      stageLabel: stageLabel,
+      birthYear: birthYear,
+      petZodiac: petCycle.zodiac,
+      petElement: petCycle.element,
+      rhythmName: petCycle.rhythmName,
+      ownerName: ownerName,
+      ownerBirthDate: ownerBirthDate,
+      ownerZodiac: ownerZodiac,
+      ownerElement: ownerElement,
+      metaLine: metaLine
+    };
+
+    const pairSig = JSON.stringify(draftData);
+    if (isReportUnlocked && paidCustomerSignature && pairSig !== paidCustomerSignature) {
+      isReportUnlocked = false;
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("lockedContent").classList.remove("unlocked");
+      document.getElementById("paywallOverlay").style.display = "block";
+      document.getElementById("downloadArea").style.display = "none";
+      document.getElementById("previewBtn").innerText = "Preview Pet Reading";
+      syncCoreFlowHeading(false);
+    }
+
+    const seed = getSeedFromInputs(draftData);
+    const healthDates = calcHealthDates(now, petCycle.element, resolvedAge, seed);
+    const elementDesc = ELEMENT_FLOW[petCycle.element] || ELEMENT_FLOW["Earth"];
+    const elementArticle = indefiniteArticleFor(elementDesc);
+    const breedProfile = BREED_TEMPERAMENT[selectedBreed] || BREED_TEMPERAMENT["Other"];
+
+    const summaryPersonality =
+      "Summary: " + yearPrefix + " " + petCycle.zodiac + " " + petName +
+      " has a " + breedProfile.adj + " streak and is settling into a " + stageLabel + " rhythm.";
+
+    const detailPersonality =
+      petName + " (" + yearPrefix + ", " + petCycle.zodiac + ") blends a " + breedProfile.adj +
+      " personality with " + elementArticle + elementDesc + ". " + breedProfile.link + " " +
+      "In the " + stageLabel + " stage, keeping daily activity and quiet rest balanced helps " +
+      petName + " stay relaxed and confident.";
+
+    const treatFreq = (seed % 2 === 0) ? "2 times a week" : "3 times a week";
+    const feedPrescription = species === "cat"
+      ? "Feed measured meals suited to age and weight, keep occasional plain cooked chicken or white fish to " + treatFreq + ", and keep treats within 10% of daily calories without salt or seasoning."
+      : "Feed measured meals suited to age and activity level, keep occasional plain cooked beef or chicken to " + treatFreq + ", and keep treats within 10% of daily calories without bones or rich seasonings.";
+
+    const restAndPlayPrescription = species === "cat"
+      ? "Set up a quiet resting spot off high-stress walkways, do short floor play sessions a couple of times a day without forcing high jumps, and watch for extra hiding or grooming shifts as a sign they want quiet rest."
+      : "Keep a cozy bed away from drafts, pair gentle daily walks with short scent games, avoid overdoing strenuous jumps, and let your dog rest when you notice extra yawning or lip-licking.";
+
+    const seniorCareNote = resolvedAge >= 7
+      ? "Since " + petName + " is in the senior stage, tracking weight, water intake, and bathroom habits regularly is extra helpful. "
+      : "Keeping a steady eye on meal interest, water intake, and post-play recovery helps spot small shifts early. ";
+
+    const summaryEnv =
+      "Summary: Keep treats to " + treatFreq + " and match play and rest to a " + stageLabel + " routine.";
+    const detailEnv = feedPrescription + " " + restAndPlayPrescription + " " + seniorCareNote;
+
+    const summaryHealth =
+      "Summary: Stay extra mindful through " + healthDates.cautionEndStr + ", with smoother momentum from " + healthDates.afterStartStr + ".";
+    const detailHealth =
+      "Stay extra mindful through " + healthDates.cautionEndStr + ", with smoother daily momentum opening from " + healthDates.afterStartStr + ". " +
+      "Around a " + petCycle.element + " rhythm and " + stageLabel + " stage, pay steady attention to everyday comfort and routine changes. " +
+      "These dates are general guideposts rather than medical advice, so check with a veterinarian if you notice lasting changes in appetite, energy, or digestion.";
+
+    const colorPlan = buildColorItemsPrescription(petCycle.element, ownerElement, species, seed);
+    const bondText = describeBondRelation(petName, petCycle.element, ownerElement, colorPlan);
+
+    const summaryBond =
+      "Summary: Lucky color is " + colorPlan.colorName + " across " + colorPlan.itemNamesText +
+      " (" + colorPlan.items.length + " items) for " + petName + " and " + ownerName + ".";
+    const detailBond =
+      bondText + " Giving " + petName + " room to approach when ready and stepping back when they want space helps your bond grow naturally.";
+
+    const summaryAction =
+      "Summary: 3 sweet notes for " + petName + " and 4 everyday habits to avoid.";
+    const msgs = buildTailoredMessages(petName, species, resolvedAge, resolvedBreed, petCycle.zodiac);
+    const avoids = buildTailoredAvoids(species, resolvedAge, seed);
+
+    currentReportData = Object.assign({}, draftData, {
+      pairSig: pairSig,
+      colorPlan: colorPlan,
+      previewHint: PREVIEW_HINTS[seed % PREVIEW_HINTS.length],
+      summaryPersonality: summaryPersonality,
+      detailPersonality: detailPersonality,
+      summaryEnv: summaryEnv,
+      detailEnv: detailEnv,
+      summaryHealth: summaryHealth,
+      detailHealth: detailHealth,
+      summaryBond: summaryBond,
+      detailBond: detailBond,
+      summaryAction: summaryAction,
+      recommendedMessages: msgs,
+      avoidActions: avoids
+    });
+
+    renderReportToDOM(currentReportData, false);
+    try {
+      sessionStorage.setItem("saju_pet_en_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("previewBtn").innerText = "Preview Pet Reading";
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.yearPrefix) + ' · ' + escapeHtml(data.petZodiac) + ' · ' + escapeHtml(data.resolvedBreed) + '</div>';
+
+    document.getElementById("userSummaryTitle").innerText =
+      data.petName + " (" + data.resolvedBreed + ") & " + data.ownerName + " Pet Reading";
+    document.getElementById("petMetaText").innerText = data.metaLine;
+    document.getElementById("previewSummaryLine").innerText = data.previewHint;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryPersonality").innerText = SECTION_HINTS.personality;
+      document.getElementById("summaryEnv").innerText = SECTION_HINTS.env;
+      document.getElementById("summaryHealth").innerText = SECTION_HINTS.health;
+      document.getElementById("summaryBond").innerText = SECTION_HINTS.bond;
+      document.getElementById("summaryAction").innerText = SECTION_HINTS.action;
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("summaryPersonality").innerText = data.summaryPersonality;
+    document.getElementById("summaryEnv").innerText = data.summaryEnv;
+    document.getElementById("summaryHealth").innerText = data.summaryHealth;
+    document.getElementById("summaryBond").innerText = data.summaryBond;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailPersonality").innerText = data.detailPersonality;
+    document.getElementById("detailEnv").innerText = data.detailEnv;
+    document.getElementById("detailHealth").innerText = data.detailHealth;
+    document.getElementById("detailBond").innerText = data.detailBond;
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">Copy</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    const cPlan = data.colorPlan || { colorName: "Mustard", itemNamesText: "", items: [] };
+    const colorItemsHtml = (Array.isArray(cPlan.items) ? cPlan.items : []).map(function (entry) {
+      return "<li><strong>" + escapeHtml(entry.item) + ":</strong> " + escapeHtml(entry.reason) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText =
+      data.petName + " (" + data.resolvedBreed + ") & " + data.ownerName + " - One-Page Summary";
+    document.getElementById("sheetPersonality").innerHTML =
+      "<strong>1. Personality &amp; Rhythm:</strong> " + escapeHtml((data.summaryPersonality || "").replace(/^Summary:\s*/, ""));
+    document.getElementById("sheetEnv").innerHTML =
+      "<strong>2. Care &amp; Play:</strong> " + escapeHtml((data.summaryEnv || "").replace(/^Summary:\s*/, ""));
+    document.getElementById("sheetHealth").innerHTML =
+      "<strong>3. Wellness Dates:</strong> " + escapeHtml((data.summaryHealth || "").replace(/^Summary:\s*/, ""));
+    document.getElementById("sheetBond").innerHTML =
+      "<strong>4. Bond &amp; Lucky Color (" + escapeHtml(cPlan.colorName) + " · " + String((cPlan.items || []).length) + " items):</strong> " +
+      escapeHtml((data.summaryBond || "").replace(/^Summary:\s*/, "")) +
+      (colorItemsHtml ? ('<ul class="one-sheet-sublist">' + colorItemsHtml + "</ul>") : "");
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>5. Sweet Notes (3):</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>Habits to Avoid (4):</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "Copied";
+      setTimeout(function () { btnEl.innerText = prev || "Copy"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line ? (line + " " + words[i]) : words[i];
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        ctx.fillText(line, x, curY);
+        line = words[i];
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderPetSummaryCardToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "Arial, 'Helvetica Neue', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 32px " + fontFamily;
+    ctx.fillText((data.petName || "Pet") + " (" + (data.resolvedBreed || "") + ") Summary", 88, 106);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 18px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 144, width - 176, 25);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 24;
+
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    const cPlan = data.colorPlan || { colorName: "Mustard", items: [] };
+
+    const persLine = (data.summaryPersonality || "").replace(/^Summary:\s*/, "");
+    const envLine = (data.summaryEnv || "").replace(/^Summary:\s*/, "");
+    const healthLine = (data.summaryHealth || "").replace(/^Summary:\s*/, "");
+    const bondSummaryLine = (data.summaryBond || "").replace(/^Summary:\s*/, "");
+    const bondReasonsLine = (cPlan.items || []).map(function (it) { return it.reason; }).join(" ");
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 21.5px " + fontFamily;
+    ctx.fillText("1. Personality & Rhythm", 88, y);
+    y += 27;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 25) + 6;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 21.5px " + fontFamily;
+    ctx.fillText("2. Care & Play", 88, y);
+    y += 27;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 25) + 6;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 21.5px " + fontFamily;
+    ctx.fillText("3. Wellness Dates", 88, y);
+    y += 27;
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 25) + 6;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 21.5px " + fontFamily;
+    ctx.fillText("4. Bond & Lucky Color Items", 88, y);
+    y += 27;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, bondSummaryLine + " " + bondReasonsLine, 88, y, width - 176, 25) + 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 21.5px " + fontFamily;
+    ctx.fillText("5. Sweet Notes (3)", 88, y);
+    y += 27;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18px " + fontFamily;
+    for (let i = 0; i < Math.min(3, msgs.length); i++) {
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 24) + 3;
+    }
+    y += 5;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 21.5px " + fontFamily;
+    ctx.fillText("Habits to Avoid (4)", 88, y);
+    y += 27;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18px " + fontFamily;
+    for (let j = 0; j < Math.min(4, avoids.length); j++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 24) + 3;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj1).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj2).length;
+
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj3).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj4Header).length +
+      jpegBytes.length +
+      encoder.encode(obj4Footer).length;
+
+    offsets.push(runningOffset);
+    runningOffset +=
+      encoder.encode(obj5Header).length +
+      contentBytes.length +
+      encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadPetOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("Complete checkout first to download the One-Page Summary PDF.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.petName || "pet_reading").replace(/[^a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_Pet_Reading_Summary.pdf";
+
+    try {
+      const canvas = renderPetSummaryCardToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          " KB) generated and download started.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML =
+          "Could not generate the PDF file. Please try again in Safari or Chrome.";
+      }
+    }
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB Kookmin Bank";
+    const bankPrefixMap = {
+      "KB Kookmin Bank": "990",
+      "Shinhan Bank": "880",
+      "NH NongHyup Bank": "770",
+      "Woori Bank": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "Test Virtual Account: " + bankName + " " + prefix + "-839202-04-142885 (ByteBean Co., Ltd.)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "Virtual Account & Receipt Details";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "Bank Transfer & Receipt Details";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.petName) {
+      alert("Please preview your pet reading first.");
+      return;
+    }
+    document.getElementById("modalBuyerInfo").innerText =
+      "Applicant: " + currentReportData.ownerName + " (" + currentReportData.petName + " · " + currentReportData.speciesLabel + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "Card";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.petName) {
+      alert("Please preview your pet reading first.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("Please confirm the digital delivery and refund terms.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("Enter the 2-digit test PIN prefix (00).");
+        return;
+      }
+      extraInfo = "Express Pay (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("Enter the 2-digit test PIN prefix (00).");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("The test PIN prefix is 00. Please enter 00.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "Processing...";
+
+    const orderId = "PET_EN_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = currentReportData.pairSig || "";
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem("saju_pet_en_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_pet_en_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("Payment completed. Your full pet reading is now unlocked.");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "Pay Now";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      paidCustomerSignature = currentReportData.pairSig || "";
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    document.getElementById("previewBtn").innerText = "View Pet Reading";
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
+      bodyEl.innerText =
+        "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online pet reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted pet and owner details, readings are displayed on screen along with a downloadable One-Page Summary PDF.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace veterinary diagnosis, medical treatment, legal, or financial advice.\n\n" +
+        "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
+        "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "Privacy Policy (ByteBean Co., Ltd.)";
+      bodyEl.innerText =
+        "1. Information Collected\nTo deliver readings, process payments, and respond to inquiries, we may collect pet details (type, sex, name, breed, birth date or age), owner details (name or nickname, birth date), order details, receipt references, and contact details.\n\n" +
+        "2. Purpose of Use\nGenerating and delivering readings, verifying payments and refunds, issuing receipts, and maintaining service reliability.\n\n" +
+        "3. Payment Processing Delegation\nTo support payment processing, payment handling and settlement integration may be delegated to contracted payment gateway partners.\n\n" +
+        "4. Retention & Deletion\nInformation is retained only as needed for service delivery or statutory record-keeping periods and deleted securely thereafter.\n\n" +
+        "5. Contact\nPrivacy inquiries for ByteBean Co., Ltd.: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    const speciesSelect = document.getElementById("animalSpecies");
+    const initialSpecies = (speciesSelect && speciesSelect.value === "dog") ? "dog" : "cat";
+    syncBreedOptions(initialSpecies, initialSpecies === "cat" ? "Russian Blue" : null);
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    syncCoreFlowHeading(false);
+
+    document.getElementById("animalSpecies").addEventListener("change", function () {
+      syncBreedOptions(this.value, null);
+    });
+    document.getElementById("petBreed").addEventListener("change", syncCustomBreedVisibility);
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadPetOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_pet_en_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_pet_en_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.petName &&
+          savedReport.colorPlan &&
+          Array.isArray(savedReport.colorPlan.items) &&
+          savedReport.colorPlan.items.length >= 3
+        ) {
+          currentReportData = savedReport;
+          const sp = savedReport.species === "dog" ? "dog" : "cat";
+          document.getElementById("animalSpecies").value = sp;
+          syncBreedOptions(sp, savedReport.selectedBreed || null);
+          document.getElementById("petGender").value = savedReport.petGenderCode || "F";
+          document.getElementById("petName").value = savedReport.petName || "";
+          document.getElementById("customBreedInput").value = savedReport.customBreed || "";
+          document.getElementById("petBirthDate").value = savedReport.petBirthDate || "";
+          document.getElementById("petAge").value = (savedReport.age !== null && savedReport.age !== undefined) ? String(savedReport.age) : "";
+          document.getElementById("ownerName").value = savedReport.ownerName || "";
+          document.getElementById("ownerBirthDate").value = savedReport.ownerBirthDate || "";
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("Error restoring payment state:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
