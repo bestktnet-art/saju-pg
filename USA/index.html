@@ -17,7 +17,7 @@
   .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #444; }
   .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
   .btn-primary:hover { background: #471f69; }
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
@@ -116,8 +116,7 @@
   .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
 
   @media (max-width: 520px) {
-    .row-3 { grid-template-columns: 1fr 1fr; }
-    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .row-2, .row-3 { grid-template-columns: 1fr; }
     .card-grid-2 { grid-template-columns: 1fr; }
     .msg-item { flex-direction: column; align-items: flex-start; }
   }
@@ -148,13 +147,6 @@
     </div>
 
     <div class="row-3">
-      <div class="field calendar-field">
-        <label for="calendarType">Calendar</label>
-        <select id="calendarType">
-          <option value="solar" selected>Solar</option>
-          <option value="lunar">Lunar</option>
-        </select>
-      </div>
       <div class="field">
         <label for="birthDate">Birth Date</label>
         <input type="date" id="birthDate" value="1990-02-22">
@@ -163,22 +155,22 @@
         <label for="birthHour">Time of Day</label>
         <select id="birthHour">
           <option value="unknown" selected>Not Sure / Skip</option>
-          <option value="0">Late Night</option>
-          <option value="1">Early Morning</option>
-          <option value="2">Before Dawn</option>
-          <option value="3">Early Sunrise</option>
-          <option value="4">Morning Start</option>
-          <option value="5">Mid-Morning</option>
-          <option value="6">Midday</option>
-          <option value="7">Early Afternoon</option>
-          <option value="8">Late Afternoon</option>
-          <option value="9">Early Evening</option>
-          <option value="10">Evening</option>
-          <option value="11">Night</option>
+          <option value="0">11pm-1am</option>
+          <option value="1">1am-3am</option>
+          <option value="2">3am-5am</option>
+          <option value="3">5am-7am</option>
+          <option value="4">7am-9am</option>
+          <option value="5">9am-11am</option>
+          <option value="6">11am-1pm</option>
+          <option value="7">1pm-3pm</option>
+          <option value="8">3pm-5pm</option>
+          <option value="9">5pm-7pm</option>
+          <option value="10">7pm-9pm</option>
+          <option value="11">9pm-11pm</option>
         </select>
       </div>
     </div>
-    <div class="helper-note">Births before the spring solar term or Lunar New Year follow the prior zodiac year. Nicknames are capped at 30 characters, and detailed readings are restricted for users aged 17 or younger.</div>
+    <div class="helper-note">Nicknames are capped at 30 characters. Detailed readings are restricted for users aged 17 or younger.</div>
 
     <button type="button" class="btn-primary" id="previewBtn">Preview Reconnection Reading</button>
   </div>
@@ -264,7 +256,7 @@
       - Payment options: Credit/debit card, bank transfer, virtual account, and supported express payment flows.<br>
       - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
       - This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
-      - Readings are for reflective and cultural guidance based on traditional metaphysics and do not replace medical, legal, or financial advice.<br>
+      - Readings are for reflective guidance and do not replace medical, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
   </div>
@@ -435,10 +427,10 @@
     "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
     "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"
   ];
-  const TIME_WINDOW_LABELS_EN = [
-    "Late Night", "Early Morning", "Before Dawn", "Early Sunrise",
-    "Morning Start", "Mid-Morning", "Midday", "Early Afternoon",
-    "Late Afternoon", "Early Evening", "Evening", "Night"
+  const CLOCK_TIME_LABELS_EN = [
+    "11pm-1am", "1am-3am", "3am-5am", "5am-7am",
+    "7am-9am", "9am-11am", "11am-1pm", "1pm-3pm",
+    "3pm-5pm", "5pm-7pm", "7pm-9pm", "9pm-11pm"
   ];
   const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -449,8 +441,6 @@
     6: "Metal", 7: "Metal",
     8: "Water", 9: "Water"
   };
-
-  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
 
   const TIMING_CANDIDATES_EN = [
     { y: 2027, m: 3, d: 6, phrase: "shifting seasonal energy moves past old tension into a steadier rhythm" },
@@ -566,15 +556,21 @@
   ];
 
   const PREVIEW_HINTS_A = [
-    "Keeping your own daily rhythm calm makes a gentle check-in land more easily. Full timing and deeper clues unlock after checkout.",
-    "Giving room before asking for answers helps old tension soften naturally. Key dates and meeting ideas are inside the full reading.",
-    "An unhurried pace keeps honest conversation open without crowding either side. Unlock the full reading for dates and starter messages."
+    "Keeping your own daily rhythm calm makes a gentle check-in land more easily.",
+    "Giving room before asking for answers helps old tension soften naturally.",
+    "An unhurried pace keeps honest conversation open without crowding either side.",
+    "Starting with a light, low-pressure note keeps old worries from taking over.",
+    "Letting small moments settle before reading into silence protects your peace.",
+    "A steady routine helps you see whether a second chance feels truly grounded."
   ];
 
   const PREVIEW_HINTS_B = [
-    "Looking closely at everyday reliability matters more than rushing quick replies. Specific timing and deeper clues open after checkout.",
-    "Letting a steady routine guide your timing helps keep expectations grounded. Key dates and calm spaces are inside the full reading.",
-    "A light, honest touch works better than pushing for instant clarity. Unlock the full reading for full details and starter messages."
+    "Looking closely at everyday reliability matters more than chasing quick replies.",
+    "Letting a steady routine guide your timing helps keep expectations grounded.",
+    "A light, honest touch works better than pushing for instant clarity.",
+    "Giving space when replies slow down keeps a reconnect from turning tense.",
+    "Noticing how someone follows through in daily life shows what can last.",
+    "Staying comfortable in your own pace makes honest talks easier on both sides."
   ];
 
   const DICT_A_EN = {};
@@ -606,11 +602,10 @@
     DICT_A_EN[gShort] = {
       index: idx,
       flowName: flowName,
-      previewA: PREVIEW_HINTS_A[(idx + gIdx) % PREVIEW_HINTS_A.length],
-      previewB: PREVIEW_HINTS_B[(idx + jIdx) % PREVIEW_HINTS_B.length],
+      previewA: PREVIEW_HINTS_A[(idx + gIdx + jIdx) % PREVIEW_HINTS_A.length],
+      previewB: PREVIEW_HINTS_B[(idx + gIdx * 2 + jIdx) % PREVIEW_HINTS_B.length],
       soft: "Under the " + flowName + " (" + article + oh + " tone), adding a gentle, low-pressure close helps keep messages easy to read. Reconnections often stall when old impatience shows up before either side can speak plainly.",
-      eyeFemale: "Pay attention to people already in your daily circle whose everyday habits and practical sense match yours. Someone who seemed understated at first may carry steady sincerity worth noticing rather than brushing past.",
-      eyeMale: "Pay attention to people already in your daily circle whose everyday habits and practical sense match yours. Someone who seemed understated at first may carry steady sincerity worth noticing rather than brushing past.",
+      eye: "Pay attention to people already in your daily circle whose everyday habits and practical sense match yours. Someone who seemed understated at first may carry steady sincerity worth noticing rather than brushing past.",
       partnerFemale: "A steadier fit is " + paF + ". " + paW,
       partnerMale: "A steadier fit is " + paM + ". " + paW,
       place: "A comfortable place to talk is " + plaA.place + ". " + plaA.why,
@@ -644,11 +639,10 @@
     DICT_B_EN[gShort] = {
       index: idx,
       flowName: flowName,
-      previewA: PREVIEW_HINTS_A[(idx + jIdx + 1) % PREVIEW_HINTS_A.length],
-      previewB: PREVIEW_HINTS_B[(idx + gIdx + 1) % PREVIEW_HINTS_B.length],
+      previewA: PREVIEW_HINTS_A[(idx + jIdx * 2 + gIdx) % PREVIEW_HINTS_A.length],
+      previewB: PREVIEW_HINTS_B[(idx + jIdx + gIdx * 2) % PREVIEW_HINTS_B.length],
       soft: "Following the " + flowName + " (" + article + oh + " tone), a calm pace creates more room for honest exchange than pushing for quick answers. Strain often grows when tired moods push a hasty read on a short reply.",
-      eyeFemale: "Look around your everyday routines for someone whose daily pace matches yours. Someone who felt distant or understated at first may hold quiet dependability that shows up over calm, consistent contact.",
-      eyeMale: "Look around your everyday routines for someone whose daily pace matches yours. Someone who felt distant or understated at first may hold quiet dependability that shows up over calm, consistent contact.",
+      eye: "Look around your everyday routines for someone whose daily pace matches yours. Someone who felt distant or understated at first may hold quiet dependability that shows up over calm, consistent contact.",
       partnerFemale: "A natural fit is " + pbF + ". " + pbW,
       partnerMale: "A natural fit is " + pbM + ". " + pbW,
       place: "A helpful setting to meet is " + plb.place + ". " + plb.why,
@@ -708,6 +702,17 @@
     return age <= 17;
   }
 
+  function isValidCalendarDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
   function syncCoreFlowHeading(unlocked) {
     const heading = document.getElementById("coreFlowTitle");
     if (!heading) return;
@@ -726,13 +731,12 @@
     previewBox.style.display = isReportUnlocked ? "none" : "block";
   }
 
-  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
+  function normalizeIdentitySignature(name, genderCode, dateStr, hourVal) {
     const cleanName = String(name || "").trim().replace(/\s+/g, " ");
     const cleanGender = genderCode === "M" ? "M" : "F";
-    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
     const cleanDate = String(dateStr || "").trim();
     const cleanHour = String(hourVal || "unknown").trim();
-    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+    return cleanName + "|" + cleanGender + "|" + cleanDate + "|" + cleanHour;
   }
 
   function clearDetailedDOM() {
@@ -749,6 +753,34 @@
     document.getElementById("sheetStance").innerHTML = "";
     document.getElementById("sheetMessages").innerHTML = "";
     document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function clearPreviousResultOnInvalidInput(messageText) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem("saju_reunion_usa_report_data");
+      sessionStorage.removeItem("saju_reunion_usa_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("sajuMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    if (messageText) {
+      alert(messageText);
+    }
   }
 
   function lockForRepurchase(messageText) {
@@ -770,18 +802,6 @@
     const btn = document.getElementById("previewBtn");
     if (!btn) return;
     btn.innerText = unlocked ? "View Reconnection Reading" : "Preview Reconnection Reading";
-  }
-
-  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
-    const baseUtc = Date.UTC(lunarYear, 0, 1);
-    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
-    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
-    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
-    return {
-      y: solarDate.getUTCFullYear(),
-      m: solarDate.getUTCMonth() + 1,
-      d: solarDate.getUTCDate()
-    };
   }
 
   function formatFullDateEn(dateObj) {
@@ -816,29 +836,27 @@
     const rawNameInput = (document.getElementById("userName").value || "").trim();
     const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
     const gender = genderCode === "M" ? "Male" : "Female";
-    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
-    const calendarLabel = calendarType === "lunar" ? "Lunar" : "Solar";
     const dateStr = document.getElementById("birthDate").value;
     const hourVal = document.getElementById("birthHour").value;
     const isHourUnknown = (hourVal === "unknown");
 
     if (!rawNameInput && !dateStr) {
-      alert("Please enter a name or nickname and select a birth date.");
+      clearPreviousResultOnInvalidInput("Please enter a name or nickname and select a valid birth date.");
       return;
     }
 
     if (!rawNameInput) {
-      alert("Please enter a name or nickname before previewing.");
+      clearPreviousResultOnInvalidInput("Please enter a name or nickname before previewing.");
       return;
     }
 
     if (rawNameInput.length > MAX_NAME_LEN) {
-      alert("Please keep your name or nickname to 30 characters or fewer.");
+      clearPreviousResultOnInvalidInput("Please keep your name or nickname to 30 characters or fewer.");
       return;
     }
 
-    if (!dateStr) {
-      alert("Please select a birth date before previewing.");
+    if (!dateStr || !isValidCalendarDate(dateStr)) {
+      clearPreviousResultOnInvalidInput("Please enter a valid birth date before previewing.");
       return;
     }
 
@@ -852,7 +870,7 @@
       document.getElementById("matchBadgeArea").innerHTML =
         '<div class="tag-match">Age Restriction</div>';
       document.getElementById("userSummaryTitle").innerText = rawNameInput + " (" + gender + ")";
-      document.getElementById("sajuMetaText").innerText = "Birth Date: " + calendarLabel + " " + dateStr + " · Restricted for 17 & under";
+      document.getElementById("sajuMetaText").innerText = "Birth Date: " + dateStr + " · Restricted for 17 & under";
       document.getElementById("restrictedBox").style.display = "block";
       document.getElementById("normalReportWrap").style.display = "none";
       document.getElementById("resultSection").style.display = "block";
@@ -864,7 +882,7 @@
     document.getElementById("normalReportWrap").style.display = "block";
 
     const name = rawNameInput;
-    const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal);
+    const nextSig = normalizeIdentitySignature(name, genderCode, dateStr, hourVal);
 
     if (cachedPaidReportBySig[nextSig]) {
       currentReportData = Object.assign({}, cachedPaidReportBySig[nextSig], { name: name });
@@ -876,29 +894,13 @@
     clearDetailedDOM();
 
     const parts = dateStr.split("-").map(Number);
-    const rawY = parts[0];
-    const rawM = parts[1];
-    const rawD = parts[2];
+    const y = parts[0];
+    const m = parts[1];
+    const d = parts[2];
 
-    const solar = (calendarType === "lunar")
-      ? approximateSolarFromLunar(rawY, rawM, rawD)
-      : { y: rawY, m: rawM, d: rawD };
-
-    const y = solar.y;
-    const m = solar.m;
-    const d = solar.d;
-
-    let sajuYear = y;
-    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
-    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
-    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
-
-    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
-    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
-    const mJi = solarMonth % 12;
-    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
-    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
-    const mGan = (mGanStart + mOffset) % 10;
+    let cycleYear = y;
+    if (m === 1 || (m === 2 && d < 4)) cycleYear -= 1;
+    const yJi = ((cycleYear - 4) % 12 + 12) % 12;
 
     const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
     const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
@@ -909,16 +911,15 @@
     const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
     const dayOhang = OHANG_EN[dGan] || "Earth";
     const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
-    const hourLabel = isHourUnknown ? "Time: Not Set" : "Time: " + TIME_WINDOW_LABELS_EN[((hourNum % 12) + 12) % 12];
-    const birthDisplay = calendarLabel + " " + dateStr;
+    const hourLabel = isHourUnknown ? "Time: Not Set" : "Time: " + CLOCK_TIME_LABELS_EN[((hourNum % 12) + 12) % 12];
 
-    const isOddMonth = (rawM % 2 === 1);
+    const isOddMonth = (m % 2 === 1);
     const selectedDict = isOddMonth ? DICT_A_EN : DICT_B_EN;
     const rec = selectedDict[ganjiShort] || selectedDict["갑자"];
 
-    const monthSign = ZODIAC_FRIENDLY_EN[mJi];
+    const monthLabel = ZODIAC_FRIENDLY_EN[(m + 1) % 12];
     const sajuText =
-      zodiac + " Year · " + monthSign + " Month · " + rec.flowName +
+      zodiac + " Year · " + monthLabel + " Cycle · " + rec.flowName +
       " (" + dayOhang + ") · " + gender + " (" + hourLabel + ")";
 
     const genderOffset = (genderCode === "M") ? 1 : 0;
@@ -929,11 +930,10 @@
     const previewSummaryLine = isOddMonth ? rec.previewA : rec.previewB;
 
     const partnerPart = (genderCode === "M") ? rec.partnerMale : rec.partnerFemale;
-    const eyePart = (genderCode === "M") ? rec.eyeMale : rec.eyeFemale;
     const sheetMatchPart = (genderCode === "M") ? rec.sheetMatchMale : rec.sheetMatchFemale;
 
     const summaryEnergy = rec.sumEnergy;
-    const detailEnergy = rec.soft + " " + eyePart;
+    const detailEnergy = rec.soft + " " + rec.eye;
 
     const summaryTiming = timingPlan.summaryLine;
     const detailTiming = timingPlan.detailText;
@@ -953,10 +953,8 @@
       name: name,
       genderCode: genderCode,
       gender: gender,
-      calendarType: calendarType,
-      calendarLabel: calendarLabel,
       dateStr: dateStr,
-      birthDisplay: birthDisplay,
+      birthDisplay: dateStr,
       hourVal: hourVal,
       zodiac: zodiac,
       ganjiShort: ganjiShort,
@@ -1013,8 +1011,6 @@
     const resolvedGenderCode = data.genderCode || (genderLabel === "Male" ? "M" : "F");
     const genderSelect = document.getElementById("gender");
     if (genderSelect) genderSelect.value = resolvedGenderCode;
-    const calendarSelect = document.getElementById("calendarType");
-    if (calendarSelect && data.calendarType) calendarSelect.value = data.calendarType;
 
     document.getElementById("matchBadgeArea").innerHTML =
       '<div class="tag-match">' + escapeHtml(data.zodiac || "") + ' · ' + escapeHtml(data.flowName || "") + '</div>';
@@ -1542,7 +1538,6 @@
     const buyerSig = normalizeIdentitySignature(
       currentReportData.name,
       currentReportData.genderCode,
-      currentReportData.calendarType,
       currentReportData.dateStr,
       currentReportData.hourVal
     );
@@ -1586,7 +1581,6 @@
       paidCustomerSignature = normalizeIdentitySignature(
         currentReportData.name,
         resolvedGenderCode,
-        currentReportData.calendarType,
         currentReportData.dateStr,
         currentReportData.hourVal
       );
@@ -1616,9 +1610,9 @@
     if (type === "terms") {
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
-        "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online metaphysics and relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable One-Page Summary PDF. Detailed readings are restricted for users aged 17 or younger.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance rooted in traditional metaphysics and do not replace medical, legal, or financial advice.\n\n" +
-        "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be restricted under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
+        "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable One-Page Summary PDF. Detailed readings are restricted for users aged 17 or younger.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
+        "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
         "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
       titleEl.innerText = "Privacy Policy (ByteBean Co., Ltd.)";
@@ -1674,6 +1668,7 @@
           Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
           savedReport &&
           savedReport.name &&
+          isValidCalendarDate(savedReport.dateStr) &&
           !isRestrictedUnder18(savedReport.dateStr)
         ) {
           currentReportData = savedReport;
@@ -1683,7 +1678,6 @@
           } else if (savedReport.gender) {
             document.getElementById("gender").value = savedReport.gender === "Male" ? "M" : "F";
           }
-          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
           if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
           if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
 
