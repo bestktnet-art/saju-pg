@@ -24,6 +24,7 @@
   .btn-primary:hover { background: #471f69; }
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; }
 
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
@@ -193,6 +194,7 @@
     </div>
 
     <button type="button" class="btn-primary" id="previewBtn">Preview Pet Reading</button>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
   </div>
 
   <div class="section" id="resultSection">
@@ -526,10 +528,29 @@
       .replace(/"/g, "&quot;");
   }
 
-  function indefiniteArticleFor(nounPhrase) {
-    const firstWord = String(nounPhrase || "").trim().split(/\s+/)[0].toLowerCase();
+  function articleBefore(wordOrPhrase) {
+    const cleaned = String(wordOrPhrase || "").trim().replace(/^(a|an)\s+/i, "");
+    const firstWord = cleaned.split(/\s+/)[0].toLowerCase();
     if (/^(a|e|i|o|u)/.test(firstWord)) return "an ";
     return "a ";
+  }
+
+  function formatArticleNoun(articleAndPhrase) {
+    const raw = String(articleAndPhrase || "").trim();
+    const cleaned = raw.replace(/^(a|an)\s+/i, "");
+    return articleBefore(cleaned) + cleaned;
+  }
+
+  function setValidationAlert(message) {
+    const box = document.getElementById("validationAlertBox");
+    if (!box) return;
+    if (!message) {
+      box.style.display = "none";
+      box.innerText = "";
+      return;
+    }
+    box.innerText = message;
+    box.style.display = "block";
   }
 
   function syncBreedOptions(species, selectedBreed) {
@@ -783,13 +804,15 @@
     document.getElementById("resultSection").style.display = "none";
     document.getElementById("previewBtn").innerText = "Preview Pet Reading";
     syncCoreFlowHeading(false);
+    setValidationAlert(messageText || "");
     if (messageText) {
       alert(messageText);
     }
   }
 
   function runPreview() {
-    const species = document.getElementById("animalSpecies").value === "dog" ? "dog" : "cat";
+    const speciesSelect = document.getElementById("animalSpecies");
+    const species = (speciesSelect && speciesSelect.value === "dog") ? "dog" : "cat";
     const speciesLabel = species === "dog" ? "Dog" : "Cat";
     const petGenderCode = document.getElementById("petGender").value === "M" ? "M" : "F";
     const petGenderLabel = petGenderCode === "M" ? "Male" : "Female";
@@ -804,6 +827,10 @@
 
     if (!petName) {
       clearPreviousResultOnEmptyInput("Please enter your pet's name before previewing.");
+      return;
+    }
+    if (petName.length > MAX_NAME_LEN || ownerName.length > MAX_NAME_LEN) {
+      clearPreviousResultOnEmptyInput("Please keep names or nicknames to 30 characters or fewer.");
       return;
     }
     if (selectedBreed === "Other" && !resolvedBreed) {
@@ -831,6 +858,8 @@
       return;
     }
 
+    setValidationAlert("");
+
     const now = new Date();
     const curYear = now.getFullYear();
     const resolvedAge = (age !== null) ? age : 1;
@@ -857,7 +886,7 @@
     }
 
     const metaLine =
-      yearPrefix + " · " + petCycle.zodiac + " · " + petCycle.element +
+      speciesLabel + " · " + yearPrefix + " · " + petCycle.zodiac + " · " + petCycle.element +
       " · " + stageLabel + " · " + petGenderLabel + " · " + resolvedBreed +
       " / Owner: " + ownerInfoText;
 
@@ -902,17 +931,18 @@
     const seed = getSeedFromInputs(draftData);
     const healthDates = calcHealthDates(now, petCycle.element, resolvedAge, seed);
     const elementDesc = ELEMENT_FLOW[petCycle.element] || ELEMENT_FLOW["Earth"];
-    const elementArticle = indefiniteArticleFor(elementDesc);
+    const formattedElementPhrase = formatArticleNoun(elementDesc);
+    const formattedStagePhrase = formatArticleNoun(stageLabel);
     const breedProfile = BREED_TEMPERAMENT[selectedBreed] || BREED_TEMPERAMENT["Other"];
 
     const summaryPersonality =
-      "Summary: " + yearPrefix + " " + petCycle.zodiac + " " + petName +
-      " has a " + breedProfile.adj + " streak and is settling into a " + stageLabel + " rhythm.";
+      "Summary: " + yearPrefix + " " + petCycle.zodiac + " " + speciesLabel + " " + petName +
+      " has a " + breedProfile.adj + " streak and is settling into " + formattedStagePhrase + " rhythm.";
 
     const detailPersonality =
-      petName + " (" + yearPrefix + ", " + petCycle.zodiac + ") blends a " + breedProfile.adj +
-      " personality with " + elementArticle + elementDesc + ". " + breedProfile.link + " " +
-      "In the " + stageLabel + " stage, keeping daily activity and quiet rest balanced helps " +
+      petName + " (" + speciesLabel + " · " + yearPrefix + ", " + petCycle.zodiac + ") blends a " + breedProfile.adj +
+      " personality with " + formattedElementPhrase + ". " + breedProfile.link + " " +
+      "In " + formattedStagePhrase + " stage, keeping daily activity and quiet rest balanced helps " +
       petName + " stay relaxed and confident.";
 
     const treatFreq = (seed % 2 === 0) ? "2 times a week" : "3 times a week";
@@ -929,14 +959,14 @@
       : "Keeping a steady eye on meal interest, water intake, and post-play recovery helps spot small shifts early. ";
 
     const summaryEnv =
-      "Summary: Keep treats to " + treatFreq + " and match play and rest to a " + stageLabel + " routine.";
+      "Summary: Keep treats to " + treatFreq + " and match play and rest to " + formattedStagePhrase + " routine.";
     const detailEnv = feedPrescription + " " + restAndPlayPrescription + " " + seniorCareNote;
 
     const summaryHealth =
       "Summary: Stay extra mindful through " + healthDates.cautionEndStr + ", with smoother momentum from " + healthDates.afterStartStr + ".";
     const detailHealth =
       "Stay extra mindful through " + healthDates.cautionEndStr + ", with smoother daily momentum opening from " + healthDates.afterStartStr + ". " +
-      "Around a " + petCycle.element + " rhythm and " + stageLabel + " stage, pay steady attention to everyday comfort and routine changes. " +
+      "Around a " + petCycle.element + " rhythm and " + formattedStagePhrase + " stage, pay steady attention to everyday comfort and routine changes. " +
       "These dates are general guideposts rather than medical advice, so check with a veterinarian if you notice lasting changes in appetite, energy, or digestion.";
 
     const colorPlan = buildColorItemsPrescription(petCycle.element, ownerElement, species, seed);
@@ -989,11 +1019,12 @@
   }
 
   function renderReportToDOM(data, includeFullDetails) {
+    const badgeSpecies = data.species === "dog" ? "Dog" : "Cat";
     document.getElementById("matchBadgeArea").innerHTML =
-      '<div class="tag-match">' + escapeHtml(data.yearPrefix) + ' · ' + escapeHtml(data.petZodiac) + ' · ' + escapeHtml(data.resolvedBreed) + '</div>';
+      '<div class="tag-match">' + escapeHtml(badgeSpecies) + ' · ' + escapeHtml(data.yearPrefix) + ' · ' + escapeHtml(data.petZodiac) + ' · ' + escapeHtml(data.resolvedBreed) + '</div>';
 
     document.getElementById("userSummaryTitle").innerText =
-      data.petName + " (" + data.resolvedBreed + ") & " + data.ownerName + " Pet Reading";
+      data.petName + " (" + badgeSpecies + " · " + data.resolvedBreed + ") & " + data.ownerName + " Pet Reading";
     document.getElementById("petMetaText").innerText = data.metaLine;
     document.getElementById("previewSummaryLine").innerText = data.previewHint;
 
@@ -1049,7 +1080,7 @@
     }).join("");
 
     document.getElementById("oneSheetTitle").innerText =
-      data.petName + " (" + data.resolvedBreed + ") & " + data.ownerName + " - One-Page Summary";
+      data.petName + " (" + badgeSpecies + " · " + data.resolvedBreed + ") & " + data.ownerName + " - One-Page Summary";
     document.getElementById("sheetPersonality").innerHTML =
       "<strong>1. Personality &amp; Rhythm:</strong> " + escapeHtml((data.summaryPersonality || "").replace(/^Summary:\s*/, ""));
     document.getElementById("sheetEnv").innerHTML =
@@ -1147,9 +1178,10 @@
     ctx.lineWidth = 6;
     ctx.strokeRect(48, 48, width - 96, height - 96);
 
+    const badgeSpecies = data.species === "dog" ? "Dog" : "Cat";
     ctx.fillStyle = "#2b1e38";
     ctx.font = "bold 32px " + fontFamily;
-    ctx.fillText((data.petName || "Pet") + " (" + (data.resolvedBreed || "") + ") Summary", 88, 106);
+    ctx.fillText((data.petName || "Pet") + " (" + badgeSpecies + " · " + (data.resolvedBreed || "") + ") Summary", 88, 106);
 
     ctx.fillStyle = "#5b2c83";
     ctx.font = "bold 18px " + fontFamily;
