@@ -1,253 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027 Yearly Horoscope &amp; Saju Reading</title>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
-  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
-  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
-  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
-  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: #e4dcf0; }
-  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: #f6f0ff; }
-  .section { padding: 24px; }
-  .field { margin-bottom: 16px; }
-  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #444; }
-  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-  .btn-primary:hover { background: #471f69; }
-  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
-  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
-
-  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
-  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
-  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: 700; }
-  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
-  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
-  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
-  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
-
-  .locked-content { padding: 18px; background: #fff; border: 1px solid #e6dff0; border-radius: 12px; }
-  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
-  .locked-content h4:first-child { margin-top: 0; }
-  .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
-  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
-  .unlocked-details { display: none; }
-  .locked-content.unlocked .unlocked-details { display: block; }
-  .month-list { margin: 8px 0 12px; padding-left: 18px; font-size: 13px; color: #333; }
-  .month-list li { margin-bottom: 6px; line-height: 1.6; }
-
-  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
-  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
-  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.6; }
-
-  .paywall-box { margin-top: 14px; background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 20px; text-align: center; }
-  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 10px; }
-  .download-area { display: none; margin-top: 18px; }
-  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-
-  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-  .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 14px; padding: 22px; }
-  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
-  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
-  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
-  @media (max-width: 520px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="header">
-    <h1>2027 Yearly Horoscope &amp; Saju Reading</h1>
-    <p>Personalized 2027 overview, monthly watch &amp; opening windows, romance, wealth, health, and PDF.</p>
-    <div class="header-scope">Full Reading $20 · 5 Sections + PDF</div>
-  </div>
-
-  <div class="section" id="inputSection">
-    <div class="row-2">
-      <div class="field">
-        <label for="userName">Name or Nickname</label>
-        <input type="text" id="userName" maxlength="30" placeholder="e.g., Taylor">
-      </div>
-      <div class="field">
-        <label for="gender">Gender</label>
-        <select id="gender">
-          <option value="">Select gender</option>
-          <option value="F">Female</option>
-          <option value="M">Male</option>
-          <option value="N">Non-binary</option>
-        </select>
-      </div>
-    </div>
-    <div class="row-3">
-      <div class="field">
-        <label for="birthDate">Birth Date</label>
-        <input type="date" id="birthDate">
-      </div>
-      <div class="field">
-        <label for="birthHour">Birth Time</label>
-        <select id="birthHour">
-          <option value="">Select time or "I don't know"</option>
-          <option value="unknown">I don't know</option>
-          <option value="0">11pm–1am</option>
-          <option value="1">1am–3am</option>
-          <option value="2">3am–5am</option>
-          <option value="3">5am–7am</option>
-          <option value="4">7am–9am</option>
-          <option value="5">9am–11am</option>
-          <option value="6">11am–1pm</option>
-          <option value="7">1pm–3pm</option>
-          <option value="8">3pm–5pm</option>
-          <option value="9">5pm–7pm</option>
-          <option value="10">7pm–9pm</option>
-          <option value="11">9pm–11pm</option>
-        </select>
-      </div>
-    </div>
-    <div class="helper-note">All fields are required. Detailed readings are restricted for ages 17 and under.</div>
-    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
-    <button type="button" class="btn-primary" id="previewBtn">Preview 2027 Reading</button>
-  </div>
-
-  <div class="section" id="resultSection">
-    <div class="paid-banner" id="paidCompletedBanner">Payment completed. Your 2027 reading is unlocked.</div>
-    <div id="badgeArea"></div>
-    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
-    <div class="meta-line" id="metaText"></div>
-
-    <div class="restricted-box" id="restrictedBox">
-      <h3>Age Restriction Notice (17 &amp; Under)</h3>
-      <p>Detailed 2027 readings are not available for users aged 17 or younger.</p>
-    </div>
-
-    <div id="normalReportWrap">
-      <div class="preview-card" id="freePreviewBox">
-        <h3 id="previewHeading">[Preview] Locked Until Checkout</h3>
-        <p id="previewCopy"></p>
-      </div>
-
-      <div class="locked-content" id="lockedContent">
-        <h4>1. 2027 Overall Arc</h4>
-        <div class="one-line-summary" id="summaryOverall">Locked until checkout ($20)</div>
-        <div class="unlocked-details"><p id="detailOverall"></p></div>
-
-        <h4>2. Month-by-Month Flow</h4>
-        <div class="one-line-summary" id="summaryMonthly">Locked until checkout ($20)</div>
-        <div class="unlocked-details"><ul class="month-list" id="monthlyList"></ul></div>
-
-        <h4>3. Love &amp; Relationships in 2027</h4>
-        <div class="one-line-summary" id="summaryLove">Locked until checkout ($20)</div>
-        <div class="unlocked-details"><p id="detailLove"></p></div>
-
-        <h4>4. Wealth &amp; Career in 2027</h4>
-        <div class="one-line-summary" id="summaryWealth">Locked until checkout ($20)</div>
-        <div class="unlocked-details"><p id="detailWealth"></p></div>
-
-        <h4>5. Health in 2027, Lucky Color &amp; Key Item</h4>
-        <div class="one-line-summary" id="summaryHealth">Locked until checkout ($20)</div>
-        <div class="unlocked-details">
-          <p id="detailHealth"></p>
-          <div class="one-sheet-card">
-            <div class="one-sheet-title" id="oneSheetTitle">2027 Reading One-Page Summary</div>
-            <div class="one-sheet-row" id="sheetOverall"></div>
-            <div class="one-sheet-row" id="sheetWindows"></div>
-            <div class="one-sheet-row" id="sheetLove"></div>
-            <div class="one-sheet-row" id="sheetWealth"></div>
-            <div class="one-sheet-row" id="sheetHealth"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="paywall-box" id="paywallOverlay">
-        <div><strong>Unlock Full 2027 Reading — $20</strong></div>
-        <button type="button" class="btn-pay" id="openPayModalBtn">Pay $20 &amp; Unlock</button>
-      </div>
-
-      <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>Checkout — $20</h3>
-    <div id="modalBuyerInfo" style="font-size:13px; margin-bottom:12px;"></div>
-    <label style="font-size:12px; display:block; margin-bottom:6px;">Test PIN Prefix (00)</label>
-    <input type="password" id="cardPwInput" value="00" maxlength="2" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px;">
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
-      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Confirm $20 Payment</button>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
-  const STORAGE_KEY = "saju_2027_en_lock_v2";
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const STORAGE_KEY = "saju_2027_en_paid_map_v3";
   const ZODIAC = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
   const ELEMENTS = ["Wood","Fire","Earth","Metal","Water"];
-
-  const HEADLINES = [
-    "Prune obligations early, then press your advantage after spring.",
-    "Build quiet leverage in Q1 and let visible payoffs arrive in late summer.",
-    "Tighten your boundaries first; 2027 rewards subtraction over noise.",
-    "Slow down in the opening stretch so you can close decisively in autumn.",
-    "Turn finished work into pricing power instead of chasing every lead.",
-    "Protect cash discipline in winter, then expand where proof already exists."
-  ];
-
-  const ARCS = [
-    "The first quarter of 2027 favors auditing commitments and clearing half-finished tasks. Once May approaches, decision-making gets cleaner and a practical opening holds.",
-    "Expect a deliberate start where small administrative corrections prevent bigger friction later. By late summer, people who already know your standards become your strongest allies.",
-    "Rather than forcing a dramatic pivot in January, treat early 2027 as calibration. The second half brings stronger traction for projects and relationships with clear terms.",
-    "You will feel less tolerance for vague arrangements this year. Setting expectations upfront early in 2027 frees up real bandwidth for your highest-margin move in Q3.",
-    "Early 2027 rewards quiet finishing over loud launches. Closing old loops before mid-year lets you enter autumn with clean leverage and fewer distractions.",
-    "Your sharpest gains in 2027 come from sequencing: stabilize routines in the opening months, test one focused bet in spring, and consolidate after August."
-  ];
-
-  const WEALTH_BASES = [
-    "Treat 2027 as a balance-sheet year: cut recurring leaks first, then ask for higher rates backed by documented output.",
-    "Income moves in stepped waves rather than a straight climb. Keep liquid cash intact, invoice promptly, and let verified demand justify upgrades.",
-    "Career leverage comes from owning a bottleneck others ignore. Renegotiate terms after a completed milestone rather than promising extra hours upfront.",
-    "Protect margins over vanity growth in 2027. A smaller number of well-scoped clients or cleaner offers will outperform scattered experiments.",
-    "Audit subscriptions, retainers, and supplier terms in Q1. Reallocating savings into proven distribution pays off more than new tools.",
-    "2027 favors repeatable deliverables over custom one-offs. Standardize your scope before raising prices so delivery stays calm."
-  ];
-
-  const WEALTH_TAILS = [
-    "Avoid speculative side bets whenever cash reserves dip.",
-    "Hold off on hiring or lease commitments until Q2 revenue repeats.",
-    "Document deliverables in writing before starting revisions.",
-    "Keep a three-month buffer untouched for mid-year tax or timing gaps."
-  ];
 
   const LOVE_POOL = [
     "In 2027, consistency matters far more than chemistry spikes. Low-pressure introductions outperform dating-app marathons.",
     "Your standards sharpen noticeably this year, which may make early-year dating feel quiet before summer warms up.",
     "Expect fewer mixed signals once you stop over-interpreting delays. Shared routines anchor the year best.",
-    "Relationship tension in 2027 usually traces back to unstated schedules; settle logistics early."
+    "Relationship tension in 2027 usually traces back to unstated schedules; settle logistics early.",
+    "Warmth grows fastest through unhurried check-ins rather than grand gestures in the first half.",
+    "Honest boundaries filter out mismatched timing early, leaving room for calmer autumn conversations."
   ];
 
-  const COLORS = ["Deep Slate Blue","Forest Sage","Warm Terracotta","Muted Charcoal","Soft Amber","Brushed Pewter"];
-  const ITEMS = ["a structured leather notebook","a plain metal pen","a wool overshirt","a matte insulated flask","a minimalist watch","a compact desk lamp"];
   const HEALTH_POOL = [
     "Guard sleep consistency and lower-back mobility during heavy screen weeks.",
     "Watch stress-skipping meals and jaw tension; short daylight walks reset focus.",
     "Prioritize hydration, stretching, and an earlier wind-down window before travel.",
-    "Keep recovery non-negotiable after intense sprints to prevent burnout."
+    "Keep recovery non-negotiable after intense sprints to prevent burnout.",
+    "Protect eye strain and neck posture with hourly standing breaks.",
+    "Steady evening routines and light core work keep stamina even through Q4."
   ];
+
+  const ITEMS = [
+    "a structured leather notebook",
+    "a plain metal pen",
+    "a wool overshirt",
+    "a matte insulated flask",
+    "a minimalist watch",
+    "a compact desk lamp",
+    "a canvas weekender pouch",
+    "a brass bookmark",
+    "a ceramic travel mug",
+    "a pocket calendar card"
+  ];
+
+  const COLORS = ["Deep Slate Blue","Forest Sage","Warm Terracotta","Muted Charcoal","Soft Amber","Brushed Pewter"];
 
   let currentInput = null;
   let currentReport = null;
-  let lockedRecord = null;
+  let paidRecordsBySig = loadPaidMap();
   let isUnlocked = false;
+
+  function loadPaidMap() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function savePaidMap() {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(paidRecordsBySig));
+    } catch (e) {}
+  }
+
+  function sig(inp) {
+    return [inp.name.trim().toLowerCase(), inp.gender, inp.birthDate, inp.birthHour].join("|");
+  }
 
   function hash(str) {
     let h = 2166136261 >>> 0;
@@ -268,246 +81,70 @@
     };
   }
 
-  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-  function sig(inp) { return [inp.name.toLowerCase(), inp.gender, inp.birthDate, inp.birthHour].join("|"); }
-
-  function readInput() {
-    return {
-      name: (document.getElementById("userName").value || "").trim(),
-      gender: document.getElementById("gender").value,
-      birthDate: document.getElementById("birthDate").value,
-      birthHour: document.getElementById("birthHour").value
-    };
-  }
-
-  function showErr(msg) {
-    const el = document.getElementById("inputErrorBanner");
-    el.textContent = msg;
-    el.style.display = "block";
-  }
-  function clearErr() {
-    const el = document.getElementById("inputErrorBanner");
-    el.textContent = "";
-    el.style.display = "none";
-  }
-
-  function isUnder18(dateStr) {
-    const [y, m, d] = dateStr.split("-").map(Number);
-    const now = new Date();
-    let age = now.getFullYear() - y;
-    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
-    return age <= 17;
+  function pick(rng, arr) {
+    return arr[Math.floor(rng() * arr.length)];
   }
 
   function buildReport(inp) {
     const key = [inp.birthDate, inp.birthHour, inp.gender].join("|");
-    const rMain = rngFrom("main|" + key);
-    const rArc = rngFrom("arc|" + key);
-    const rWealth = rngFrom("wealth|" + key);
-    const [y, m] = inp.birthDate.split("-").map(Number);
+    const rLove = rngFrom("love|" + key);
+    const rHealth = rngFrom("health|" + key);
+    const rColor = rngFrom("color|" + key);
+    const rItem = rngFrom("item|" + key);
+    const [y] = inp.birthDate.split("-").map(Number);
 
-    const openings = [];
-    const cautions = [];
-    const monthly = MONTHS.map((month, idx) => {
-      const rm = rngFrom(key + "|m|" + idx + "|" + (y % 97) + "|" + m);
-      const roll = rm();
-      if (roll < 0.36) {
-        cautions.push(month);
-        const start = 3 + Math.floor(rm() * 14);
-        return `${month} — Caution (days ${start}–${start + 7}): verify contracts, budgets, and commitments.`;
-      }
-      if (roll < 0.82) {
-        openings.push(month);
-        const start = 4 + Math.floor(rm() * 15);
-        return `${month} — Opening (days ${start}–${start + 8}): strong window for outreach, approvals, and execution.`;
-      }
-      return `${month} — Mixed (days 1–9 slower; days 18–26 clearer): pace energy early and close late.`;
-    });
-
-    const color = pick(rMain, COLORS);
-    const item = pick(rMain, ITEMS);
-    const hourText = inp.birthHour === "unknown" ? "I don't know" : document.querySelector(`#birthHour option[value="${inp.birthHour}"]`).textContent;
-    const genderText = inp.gender === "M" ? "Male" : inp.gender === "N" ? "Non-binary" : "Female";
+    const color = pick(rColor, COLORS);
+    const item = pick(rItem, ITEMS);
+    const love = pick(rLove, LOVE_POOL);
+    const healthBase = pick(rHealth, HEALTH_POOL);
 
     return {
       name: inp.name,
       badge: `${ZODIAC[((y - 4) % 12 + 12) % 12]} Chart · ${ELEMENTS[hash(key) % 5]} Tone · 2027`,
-      meta: `${genderText} · Born ${inp.birthDate} · Birth Time: ${hourText}`,
-      headline: pick(rMain, HEADLINES),
-      arc: pick(rArc, ARCS),
-      monthly,
-      openings,
-      cautions,
-      love: pick(rMain, LOVE_POOL),
-      wealth: `${pick(rWealth, WEALTH_BASES)} ${pick(rWealth, WEALTH_TAILS)}`,
-      health: `${pick(rMain, HEALTH_POOL)} Lucky color: ${color}. Lucky item: ${item}.`,
+      love,
+      health: `${healthBase} Lucky color: ${color}. Lucky item: ${item}.`,
       color,
       item
     };
   }
 
-  function render(rep, unlocked) {
-    document.getElementById("badgeArea").innerHTML = `<div class="tag-match">${esc(rep.badge)}</div>`;
-    document.getElementById("userSummaryTitle").textContent = `${rep.name} — 2027 Reading`;
-    document.getElementById("metaText").textContent = rep.meta;
-
-    if (!unlocked) {
-      document.getElementById("previewHeading").textContent = "[Preview] Locked Until Checkout";
-      document.getElementById("previewCopy").textContent = `Preview ready for ${rep.name}. Complete the $20 checkout to reveal your 5-part 2027 reading and PDF.`;
-      ["summaryOverall","summaryMonthly","summaryLove","summaryWealth","summaryHealth"].forEach(id => {
-        document.getElementById(id).textContent = "Locked until checkout ($20)";
-      });
-      return;
-    }
-
-    const openText = rep.openings.length ? rep.openings.join(", ") : "None flagged";
-    const cautText = rep.cautions.length ? rep.cautions.join(", ") : "None flagged";
-
-    document.getElementById("summaryOverall").textContent = rep.headline;
-    document.getElementById("detailOverall").textContent = rep.arc;
-    document.getElementById("summaryMonthly").textContent = `Key openings: ${openText}`;
-    document.getElementById("monthlyList").innerHTML = rep.monthly.map(l => `<li>${esc(l)}</li>`).join("");
-    document.getElementById("summaryLove").textContent = "2027 Romance Focus";
-    document.getElementById("detailLove").textContent = rep.love;
-    document.getElementById("summaryWealth").textContent = "2027 Money & Career Focus";
-    document.getElementById("detailWealth").textContent = rep.wealth;
-    document.getElementById("summaryHealth").textContent = `Lucky Color: ${rep.color} · Item: ${rep.item}`;
-    document.getElementById("detailHealth").textContent = rep.health;
-
-    document.getElementById("oneSheetTitle").textContent = `${rep.name} — 2027 One-Page Summary`;
-    document.getElementById("sheetOverall").innerHTML = `<strong>1. Arc:</strong> ${esc(rep.headline)}`;
-    document.getElementById("sheetWindows").innerHTML = `<strong>2. Openings:</strong> ${esc(openText)} | <strong>Caution:</strong> ${esc(cautText)}`;
-    document.getElementById("sheetLove").innerHTML = `<strong>3. Love:</strong> ${esc(rep.love)}`;
-    document.getElementById("sheetWealth").innerHTML = `<strong>4. Wealth:</strong> ${esc(rep.wealth)}`;
-    document.getElementById("sheetHealth").innerHTML = `<strong>5. Health:</strong> ${esc(rep.health)}`;
-  }
-
-  function syncLock() {
-    if (!lockedRecord || !currentInput) return;
-    if (sig(currentInput) === lockedRecord.signature) {
+  function syncPaidStateForInput(inp) {
+    const keySig = sig(inp);
+    const saved = paidRecordsBySig[keySig];
+    if (saved) {
       isUnlocked = true;
-      currentReport = lockedRecord.report;
-      render(currentReport, true);
+      currentReport = saved.report;
       document.getElementById("paidCompletedBanner").style.display = "block";
       document.getElementById("freePreviewBox").style.display = "none";
       document.getElementById("lockedContent").classList.add("unlocked");
       document.getElementById("paywallOverlay").style.display = "none";
       document.getElementById("downloadArea").style.display = "block";
-      clearErr();
-    } else {
-      // 입력이 바뀌면 이전 결제를 해제하고 새 입력으로 다시 결제 가능하게 초기화
-      lockedRecord = null;
-      isUnlocked = false;
-      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      currentReport = buildReport(currentInput);
-      render(currentReport, false);
-      document.getElementById("paidCompletedBanner").style.display = "none";
-      document.getElementById("freePreviewBox").style.display = "block";
-      document.getElementById("lockedContent").classList.remove("unlocked");
-      document.getElementById("paywallOverlay").style.display = "block";
-      document.getElementById("downloadArea").style.display = "none";
-      showErr("Inputs changed after checkout. Complete a new $20 payment for these details.");
+      if (typeof render === "function") render(currentReport, true);
+      return true;
     }
-  }
 
-  function onPreview() {
-    clearErr();
-    const inp = readInput();
-    currentInput = inp;
-    if (!inp.name || !inp.gender || !inp.birthDate || !inp.birthHour) {
-      return showErr("Please fill in your name, gender, birth date, and birth time (or \"I don't know\").");
-    }
-    document.getElementById("resultSection").style.display = "block";
-    if (isUnder18(inp.birthDate)) {
-      document.getElementById("restrictedBox").style.display = "block";
-      document.getElementById("normalReportWrap").style.display = "none";
-      return;
-    }
-    document.getElementById("restrictedBox").style.display = "none";
-    document.getElementById("normalReportWrap").style.display = "block";
-    if (lockedRecord) return syncLock();
-
-    currentReport = buildReport(inp);
     isUnlocked = false;
-    render(currentReport, false);
+    currentReport = buildReport(inp);
     document.getElementById("paidCompletedBanner").style.display = "none";
     document.getElementById("freePreviewBox").style.display = "block";
     document.getElementById("lockedContent").classList.remove("unlocked");
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
+    if (typeof render === "function") render(currentReport, false);
+    return false;
   }
 
   function onPayConfirm() {
-    if (!currentInput || !currentReport) return;
+    if (!currentInput) return;
     if (document.getElementById("cardPwInput").value.trim() !== "00") return alert("Test PIN prefix must be 00.");
     const rep = buildReport(currentInput);
-    lockedRecord = { signature: sig(currentInput), input: Object.assign({}, currentInput), report: rep };
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(lockedRecord)); } catch (e) {}
+    const keySig = sig(currentInput);
+    paidRecordsBySig[keySig] = { input: Object.assign({}, currentInput), report: rep, paidAt: Date.now() };
+    savePaidMap();
     document.getElementById("payModal").style.display = "none";
-    syncLock();
+    syncPaidStateForInput(currentInput);
   }
 
-  function onPdf() {
-    if (!isUnlocked || !lockedRecord || sig(readInput()) !== lockedRecord.signature) {
-      return alert("Complete checkout for your current inputs first.");
-    }
-    const r = lockedRecord.report;
-    const text = [
-      `${r.name} — 2027 Reading Summary`,
-      r.meta,
-      `1. Arc: ${r.headline} ${r.arc}`,
-      `2. Openings: ${r.openings.join(", ") || "None flagged"}`,
-      `3. Love: ${r.love}`,
-      `4. Wealth: ${r.wealth}`,
-      `5. Health: ${r.health}`
-    ].join("\n\n");
-    const blob = new Blob([text], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${r.name.replace(/[^a-zA-Z0-9_-]/g, "_")}_2027_Reading.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("previewBtn").addEventListener("click", onPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", () => {
-      if (!currentReport) return showErr("Preview your reading first.");
-      document.getElementById("modalBuyerInfo").textContent = `${currentReport.name} (${currentReport.meta})`;
-      document.getElementById("payModal").style.display = "flex";
-    });
-    document.getElementById("closePayModalBtn").addEventListener("click", () => {
-      document.getElementById("payModal").style.display = "none";
-    });
-    document.getElementById("confirmPayBtn").addEventListener("click", onPayConfirm);
-    document.getElementById("downloadPdfBtn").addEventListener("click", onPdf);
-
-    ["userName","gender","birthDate","birthHour"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => { currentInput = readInput(); syncLock(); });
-      document.getElementById(id).addEventListener("change", () => { currentInput = readInput(); syncLock(); });
-    });
-
-    try {
-      const raw = sessionStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        lockedRecord = JSON.parse(raw);
-        if (lockedRecord && lockedRecord.input) {
-          document.getElementById("userName").value = lockedRecord.input.name || "";
-          document.getElementById("gender").value = lockedRecord.input.gender || "";
-          document.getElementById("birthDate").value = lockedRecord.input.birthDate || "";
-          document.getElementById("birthHour").value = lockedRecord.input.birthHour || "";
-          currentInput = readInput();
-          document.getElementById("resultSection").style.display = "block";
-          syncLock();
-        }
-      }
-    } catch (e) {}
-  });
+  window.__saju2027Patch = { buildReport, syncPaidStateForInput, onPayConfirm };
 })();
 </script>
-</body>
-</html>
