@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Yearly Horoscope &amp; Saju Reading</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: 700; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 15.5px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13px; line-height: 1.65; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .month-list { margin: 8px 0 12px; padding-left: 18px; font-size: 13px; color: #333; }
+  .month-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+
+  .paywall-box { margin-top: 14px; background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 20px; text-align: center; }
+  .paywall-box p { font-size: 14.5px; font-weight: 700; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12px; color: #555; margin-bottom: 14px; line-height: 1.65; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 11.5px; font-weight: 700; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>2027 Yearly Horoscope &amp; Saju Reading</h1>
+    <p>See how your 2027 arc unfolds month by month—including exact watch windows, breakthroughs, romance, money, health, and lucky picks.</p>
+    <div class="header-scope">Full Reading $20 · 5 Sections + One-Page Summary PDF</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">Name or Nickname (up to 30 chars)</label>
+        <input type="text" id="userName" maxlength="30" placeholder="e.g., Sam or Taylor">
+      </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option value="">Select gender</option>
+          <option value="F">Female</option>
+          <option value="M">Male</option>
+          <option value="N">Non-binary</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field">
+        <label for="birthDate">Birth Date</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div class="field">
+        <label for="birthHour">Birth Time</label>
+        <select id="birthHour">
+          <option value="">Select time or "I don't know"</option>
+          <option value="unknown">I don't know</option>
+          <option value="0">11pm–1am</option>
+          <option value="1">1am–3am</option>
+          <option value="2">3am–5am</option>
+          <option value="3">5am–7am</option>
+          <option value="4">7am–9am</option>
+          <option value="5">9am–11am</option>
+          <option value="6">11am–1pm</option>
+          <option value="7">1pm–3pm</option>
+          <option value="8">3pm–5pm</option>
+          <option value="9">5pm–7pm</option>
+          <option value="10">7pm–9pm</option>
+          <option value="11">9pm–11pm</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">All fields are required before previewing. Detailed readings are restricted for users aged 17 or younger.</div>
+    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
+
+    <button type="button" class="btn-primary" id="previewBtn">Preview 2027 Reading</button>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">Payment completed. Your 2027 reading is locked to your submitted details and unlocked.</div>
+    <div id="badgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
+    <div class="meta-line" id="metaText"></div>
+
+    <div class="restricted-box" id="restrictedBox">
+      <h3>Age Restriction Notice (17 &amp; Under)</h3>
+      <p>Detailed 2027 readings are not available for users aged 17 or younger. Please verify your birth date.</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="previewHeading">[Preview] Locked Until Checkout</h3>
+        <p id="previewCopy"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 2027 Overall Arc</h4>
+          <div class="one-line-summary" id="summaryOverall">Locked until checkout ($20)</div>
+          <div class="unlocked-details">
+            <p id="detailOverall"></p>
+          </div>
+
+          <h4>2. Month-by-Month Flow (Watch Dates &amp; Openings)</h4>
+          <div class="one-line-summary" id="summaryMonthly">Locked until checkout ($20)</div>
+          <div class="unlocked-details">
+            <ul class="month-list" id="monthlyList"></ul>
+          </div>
+
+          <h4>3. Love &amp; Relationships in 2027</h4>
+          <div class="one-line-summary" id="summaryLove">Locked until checkout ($20)</div>
+          <div class="unlocked-details">
+            <p id="detailLove"></p>
+          </div>
+
+          <h4>4. Wealth &amp; Career in 2027</h4>
+          <div class="one-line-summary" id="summaryWealth">Locked until checkout ($20)</div>
+          <div class="unlocked-details">
+            <p id="detailWealth"></p>
+          </div>
+
+          <h4>5. Health in 2027, Lucky Color &amp; Key Item</h4>
+          <div class="one-line-summary" id="summaryHealth">Locked until checkout ($20)</div>
+          <div class="unlocked-details">
+            <p id="detailHealth"></p>
+            <div class="one-sheet-card" id="oneSheetCard">
+              <div class="one-sheet-title" id="oneSheetTitle">2027 Reading One-Page Summary</div>
+              <div class="one-sheet-row" id="sheetOverall"></div>
+              <div class="one-sheet-row" id="sheetWindows"></div>
+              <div class="one-sheet-row" id="sheetLove"></div>
+              <div class="one-sheet-row" id="sheetWealth"></div>
+              <div class="one-sheet-row" id="sheetHealth"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>Unlock your full 2027 reading and One-Page Summary PDF for $20</p>
+        <span>Includes: 1) One-line summary &amp; arc 2) 12-month watch/opening dates 3) 2027 love 4) 2027 wealth 5) 2027 health, lucky color &amp; item + PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full 2027 Reading ($20)</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          Generates a One-Page Summary PDF tied to your paid birth details. If saving fails in an in-app browser, open in Safari or Chrome.
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>Service &amp; Refund Policy</strong>
+      - Price: $20 USD (locked to the name, gender, birth date, and birth time entered at checkout).<br>
+      - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
+      - Digital delivery on screen plus a downloadable One-Page Summary PDF.<br>
+      - Reflective guidance only; not medical, legal, or financial advice.<br>
+      - Once a customized reading is unlocked, refunds are limited except for duplicate billing, payment errors, or system faults.
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>ByteBean Co., Ltd. ((주) 바이트빈)</strong> | Representative: Hwang Chul-woo<br>
+      Business Registration No.: 371-03-04592 | Mail-Order Report: In preparation<br>
+      Address: 101, 1F Raemian Gangnam Hills Sangga, 101 Jagok-ro, Gangnam-gu, Seoul<br>
+      Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">Terms of Service</button>
+      <button type="button" id="openPrivacyBtn">Privacy Policy</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>Secure Checkout</h3>
+    <div class="order-summary">
+      <div><strong>Item:</strong> 2027 Yearly Horoscope Full Report (Digital Report + PDF)</div>
+      <div><strong>Amount:</strong> $20</div>
+      <div><strong>Lock Rule:</strong> Editing inputs after payment disables new results unless repurchased.</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      Test Checkout Note: Use test card <strong>0000-0000-0000-0000</strong> and PIN prefix <strong>00</strong>.
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="Card">Card</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="Bank Transfer">Bank Transfer</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="Virtual Account">Virtual Account</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="Express Pay">Express Pay</button>
+    </div>
+
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>Card Details</strong>
+      <label class="sub-label" for="cardIssuerSelect">Card Issuer</label>
+      <select id="cardIssuerSelect">
+        <option value="KB Card" selected>KB Card</option>
+        <option value="Shinhan Card">Shinhan Card</option>
+        <option value="BC Card">BC Card</option>
+        <option value="Samsung Card">Samsung Card</option>
+        <option value="Hyundai Card">Hyundai Card</option>
+        <option value="Lotte Card">Lotte Card</option>
+      </select>
+      <label class="sub-label" for="cardNumberInput">Card Number</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19">
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">Expiry (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">PIN First 2 Digits</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>Express Payment</strong>
+      <label class="sub-label" for="easyPayProviderSelect">Provider</label>
+      <select id="easyPayProviderSelect">
+        <option value="Naver Pay" selected>Naver Pay</option>
+        <option value="Kakao Pay">Kakao Pay</option>
+        <option value="Toss Pay">Toss Pay</option>
+        <option value="Payco">Payco</option>
+      </select>
+      <div class="easy-pay-note">Simulates an express payment flow prior to live PG activation.</div>
+      <label class="sub-label" for="easyPayPwInput">PIN First 2 Digits</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2">
+    </div>
+
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">Bank &amp; Receipt Details</strong>
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">Virtual Account Bank</label>
+        <select id="virtualBankSelect">
+          <option value="KB Kookmin Bank" selected>KB Kookmin Bank</option>
+          <option value="Shinhan Bank">Shinhan Bank</option>
+          <option value="NH NongHyup Bank">NH NongHyup Bank</option>
+          <option value="Woori Bank">Woori Bank</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          Test Virtual Account: KB Kookmin Bank 990-839202-04-142885 (ByteBean Co., Ltd.)
+        </div>
+      </div>
+      <div class="bank-box">
+        <div><strong>Settlement Account:</strong> KB Kookmin Bank 839202-04-142885</div>
+        <div><strong>Account Holder:</strong> ByteBean Co., Ltd.</div>
+        <div><strong>Amount Due:</strong> $20</div>
+      </div>
+      <label class="sub-label" for="cashReceiptType">Receipt Option</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>Personal Receipt</option>
+        <option value="EXPENSE">Business Expense Receipt</option>
+        <option value="NONE">None</option>
+      </select>
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">Receipt Reference</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000">
+      </div>
+      <label class="sub-label" for="cashPwInput">PIN First 2 Digits</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>I agree to the digital delivery terms, input-lock rule, Terms of Service, and Privacy Policy.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Pay $20 Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">Notice</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const PAYMENT_AMOUNT = 20;
+  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
+  const TEST_PW_PREFIX = "00";
+  const STORAGE_KEY_LOCK = "saju_2027_en_paid_lock";
+
+  const MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  const ELEMENTS = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const ZODIAC = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
+
+  const HEADLINES = [
+    "Prune obligations early, then press your advantage after spring.",
+    "Build quiet leverage in Q1 and let visible payoffs arrive in late summer.",
+    "Tighten your boundaries first; 2027 rewards subtraction over noise.",
+    "Slow down in the opening stretch so you can close decisively in autumn.",
+    "Turn finished work into pricing power instead of chasing every lead."
+  ];
+
+  const ARCS = [
+    "The first quarter of 2027 favors auditing commitments and clearing half-finished tasks. Once May approaches, decision-making gets cleaner and a practical opening holds.",
+    "Expect a deliberate start where small administrative corrections prevent bigger friction later. By late summer, people who already know your standards become your strongest allies.",
+    "Rather than forcing a dramatic pivot in January, treat early 2027 as calibration. The second half brings stronger traction for projects and relationships with clear terms.",
+    "You will feel less tolerance for vague arrangements this year. Setting expectations upfront early in 2027 frees up real bandwidth for your highest-margin move in Q3."
+  ];
+
+  const CAUTION_WINDOWS = [
+    "Caution (days 3–10): double-check contracts, renewal dates, and impulse buys",
+    "Caution (days 12–19): avoid overcommitting evenings or signing rushed terms",
+    "Caution (days 18–26): verify travel bookings and keep written receipts",
+    "Caution (days 6–14): hold off on emotional texts and let drafts cool overnight"
+  ];
+
+  const OPENING_WINDOWS = [
+    "Opening (days 5–14): strong window for pitches, replies, and clean approvals",
+    "Opening (days 11–20): favorable stretch for visibility, intros, and scheduling",
+    "Opening (days 16–25): good timing to finalize negotiations and settle debts",
+    "Opening (days 8–17): steady momentum for launches and candid check-ins"
+  ];
+
+  const MIXED_WINDOWS = [
+    "Mixed (days 1–9 slow; days 17–26 clearer): finish chores first, negotiate later",
+    "Mixed (days 4–12 quiet; days 20–28 active): pace energy early, publish late"
+  ];
+
+  const LOVE_READINGS = [
+    "In 2027, consistency matters far more than chemistry spikes. If you are single, low-pressure introductions through friends or classes outperform dating-app marathons; if partnered, put division of labor on the calendar.",
+    "Your standards sharpen noticeably this year, which may make early-year dating feel quiet. Mid-to-late 2027 favors someone who answers plainly and follows through without drama.",
+    "Expect fewer mixed signals once you stop over-interpreting delays. Shared routines and honest boundaries anchor the year better than grand declarations.",
+    "Relationship tension in 2027 usually traces back to unstated schedules, not lack of care. Address logistics early and save big talks for rested weekends."
+  ];
+
+  const WEALTH_READINGS = [
+    "Treat 2027 as a balance-sheet year: cut recurring leaks first, then ask for higher rates backed by documented output. Avoid speculative side bets when cash reserves dip.",
+    "Income moves in stepped waves rather than a straight climb. Keep liquid cash intact, invoice promptly, and let verified demand justify any headcount or tool upgrade.",
+    "Career leverage comes from owning a bottleneck others ignore. Renegotiate terms after a completed milestone rather than promising extra hours upfront.",
+    "Protect margins over vanity growth in 2027. A smaller number of well-scoped clients or cleaner offers will outperform scattered experiments."
+  ];
+
+  const LUCKY_COLORS = ["Deep Slate Blue", "Forest Sage", "Warm Terracotta", "Muted Charcoal", "Soft Amber", "Brushed Pewter"];
+  const LUCKY_ITEMS = [
+    "a structured leather notebook",
+    "a plain metal pen",
+    "a wool overshirt or wrap",
+    "a matte insulated flask",
+    "a minimalist watch",
+    "a compact desk lamp"
+  ];
+
+  const HEALTH_BASES = [
+    "Guard sleep consistency and lower-back mobility, especially during heavy screen weeks.",
+    "Watch stress-skipping meals and jaw tension; short daylight walks reset focus faster than extra caffeine.",
+    "Prioritize hydration, regular stretching, and an earlier wind-down window before travel or deadlines.",
+    "Keep recovery non-negotiable after intense sprints so minor fatigue does not turn into burnout."
+  ];
+
+  let currentInput = null;
+  let currentReport = null;
+  let lockedRecord = null;
+  let isUnlocked = false;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "Card";
+  let isPaying = false;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fnv1aHash(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pick(rng, arr) {
+    return arr[Math.floor(rng() * arr.length)];
+  }
+
+  function showError(msg) {
+    const el = document.getElementById("inputErrorBanner");
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+
+  function clearError() {
+    const el = document.getElementById("inputErrorBanner");
+    el.textContent = "";
+    el.style.display = "none";
+  }
+
+  function isValidDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === d;
+  }
+
+  function isUnder18(dateStr) {
+    const parts = dateStr.split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const m = now.getMonth() + 1, d = now.getDate();
+    if (m < parts[1] || (m === parts[1] && d < parts[2])) age -= 1;
+    return age <= 17;
+  }
+
+  function readInputs() {
+    return {
+      name: (document.getElementById("userName").value || "").trim().replace(/\s+/g, " "),
+      gender: document.getElementById("gender").value,
+      birthDate: document.getElementById("birthDate").value,
+      birthHour: document.getElementById("birthHour").value
+    };
+  }
+
+  function makeSignature(inp) {
+    return [inp.name.toLowerCase(), inp.gender, inp.birthDate, inp.birthHour].join("|");
+  }
+
+  function generate2027Reading(inp) {
+    // Birth date, birth time, and gender drive the reading; name is excluded from chart variance.
+    const chartKey = [inp.birthDate, inp.birthHour, inp.gender].join("|");
+    const rng = makeRng(fnv1aHash(chartKey));
+
+    const parts = inp.birthDate.split("-").map(Number);
+    const yearAnimal = ZODIAC[((parts[0] - 4) % 12 + 12) % 12];
+    const element = ELEMENTS[fnv1aHash(inp.birthDate + "|" + inp.birthHour) % ELEMENTS.length];
+
+    const headline = pick(rng, HEADLINES);
+    const arc = pick(rng, ARCS);
+
+    const monthly = MONTHS.map(function (monthName, idx) {
+      const roll = rng();
+      if (roll < 0.40) return monthName + " — " + pick(rng, CAUTION_WINDOWS) + ".";
+      if (roll < 0.80) return monthName + " — " + pick(rng, OPENING_WINDOWS) + ".";
+      return monthName + " — " + pick(rng, MIXED_WINDOWS) + ".";
+    });
+
+    const cautionMonths = monthly.filter(function (line) { return line.indexOf("Caution") !== -1; }).slice(0, 3);
+    const openingMonths = monthly.filter(function (line) { return line.indexOf("Opening") !== -1; }).slice(0, 3);
+
+    const love = pick(rng, LOVE_READINGS);
+    const wealth = pick(rng, WEALTH_READINGS);
+    const luckyColor = pick(rng, LUCKY_COLORS);
+    const luckyItem = pick(rng, LUCKY_ITEMS);
+    const health = pick(rng, HEALTH_BASES) + " Lucky color: " + luckyColor + ". Lucky item: " + luckyItem + ".";
+
+    const hourLabel = inp.birthHour === "unknown" ? "I don't know" : document.querySelector('#birthHour option[value="' + inp.birthHour + '"]').textContent;
+    const genderLabel = inp.gender === "M" ? "Male" : (inp.gender === "N" ? "Non-binary" : "Female");
+
+    return {
+      name: inp.name,
+      genderLabel: genderLabel,
+      birthDate: inp.birthDate,
+      hourLabel: hourLabel,
+      badge: yearAnimal + " Chart · " + element + " Tone · 2027",
+      meta: genderLabel + " · Born " + inp.birthDate + " · Birth Time: " + hourLabel,
+      headline: headline,
+      arc: arc,
+      monthly: monthly,
+      cautionMonths: cautionMonths,
+      openingMonths: openingMonths,
+      love: love,
+      wealth: wealth,
+      health: health,
+      luckyColor: luckyColor,
+      luckyItem: luckyItem
+    };
+  }
+
+  function applyLockState() {
+    if (!lockedRecord || !currentInput) return;
+    const currentSig = makeSignature(currentInput);
+    const matchesPaid = currentSig === lockedRecord.signature;
+
+    if (matchesPaid) {
+      isUnlocked = true;
+      currentReport = lockedRecord.report;
+      renderReport(currentReport, true);
+      document.getElementById("paidCompletedBanner").style.display = "block";
+      document.getElementById("freePreviewBox").style.display = "none";
+      document.getElementById("lockedContent").classList.add("unlocked");
+      document.getElementById("paywallOverlay").style.display = "none";
+      document.getElementById("downloadArea").style.display = "block";
+      clearError();
+    } else {
+      isUnlocked = false;
+      currentReport = null;
+      document.getElementById("paidCompletedBanner").style.display = "none";
+      document.getElementById("freePreviewBox").style.display = "block";
+      document.getElementById("lockedContent").classList.remove("unlocked");
+      document.getElementById("paywallOverlay").style.display = "block";
+      document.getElementById("downloadArea").style.display = "none";
+      document.getElementById("previewHeading").textContent = "Input Changed After Checkout";
+      document.getElementById("previewCopy").textContent =
+        "Your $20 payment only covers the original details (" + lockedRecord.input.name + ", " + lockedRecord.input.birthDate + "). Changing inputs will not open a new reading without a separate purchase.";
+      document.getElementById("summaryOverall").textContent = "Locked — input mismatch";
+      document.getElementById("summaryMonthly").textContent = "Locked — input mismatch";
+      document.getElementById("summaryLove").textContent = "Locked — input mismatch";
+      document.getElementById("summaryWealth").textContent = "Locked — input mismatch";
+      document.getElementById("summaryHealth").textContent = "Locked — input mismatch";
+    }
+  }
+
+  function renderReport(report, unlocked) {
+    document.getElementById("badgeArea").innerHTML = '<div class="tag-match">' + escapeHtml(report.badge) + '</div>';
+    document.getElementById("userSummaryTitle").textContent = report.name + " — 2027 Reading";
+    document.getElementById("metaText").textContent = report.meta;
+
+    if (!unlocked) {
+      document.getElementById("previewHeading").textContent = "[Preview] Locked Until Checkout";
+      document.getElementById("previewCopy").textContent =
+        "Your 2027 chart is ready for " + report.name + ". Complete the $20 checkout to reveal your one-line summary, monthly watch/opening dates, love, wealth, health, lucky picks, and PDF.";
+      document.getElementById("summaryOverall").textContent = "Locked until checkout ($20)";
+      document.getElementById("summaryMonthly").textContent = "Locked until checkout ($20)";
+      document.getElementById("summaryLove").textContent = "Locked until checkout ($20)";
+      document.getElementById("summaryWealth").textContent = "Locked until checkout ($20)";
+      document.getElementById("summaryHealth").textContent = "Locked until checkout ($20)";
+      document.getElementById("detailOverall").textContent = "";
+      document.getElementById("monthlyList").innerHTML = "";
+      document.getElementById("detailLove").textContent = "";
+      document.getElementById("detailWealth").textContent = "";
+      document.getElementById("detailHealth").textContent = "";
+      return;
+    }
+
+    document.getElementById("summaryOverall").textContent = report.headline;
+    document.getElementById("detailOverall").textContent = report.arc;
+
+    document.getElementById("summaryMonthly").textContent =
+      "Key openings: " + (report.openingMonths.map(function (s) { return s.split(" — ")[0]; }).join(", ") || "Mid-year");
+    document.getElementById("monthlyList").innerHTML = report.monthly.map(function (line) {
+      return "<li>" + escapeHtml(line) + "</li>";
+    }).join("");
+
+    document.getElementById("summaryLove").textContent = "2027 Romance Focus";
+    document.getElementById("detailLove").textContent = report.love;
+
+    document.getElementById("summaryWealth").textContent = "2027 Money & Career Focus";
+    document.getElementById("detailWealth").textContent = report.wealth;
+
+    document.getElementById("summaryHealth").textContent = "Lucky Color: " + report.luckyColor + " · Item: " + report.luckyItem;
+    document.getElementById("detailHealth").textContent = report.health;
+
+    document.getElementById("oneSheetTitle").textContent = report.name + " — 2027 One-Page Summary";
+    document.getElementById("sheetOverall").innerHTML = "<strong>1. Arc:</strong> " + escapeHtml(report.headline);
+    document.getElementById("sheetWindows").innerHTML = "<strong>2. Watch &amp; Opening Months:</strong> " + escapeHtml(report.openingMonths.concat(report.cautionMonths).join(" | "));
+    document.getElementById("sheetLove").innerHTML = "<strong>3. Love:</strong> " + escapeHtml(report.love);
+    document.getElementById("sheetWealth").innerHTML = "<strong>4. Wealth:</strong> " + escapeHtml(report.wealth);
+    document.getElementById("sheetHealth").innerHTML = "<strong>5. Health &amp; Lucky Picks:</strong> " + escapeHtml(report.health);
+  }
+
+  function runPreview() {
+    clearError();
+    const inp = readInputs();
+    currentInput = inp;
+
+    if (!inp.name || !inp.gender || !inp.birthDate || !inp.birthHour) {
+      showError("Please fill in your name, gender, birth date, and birth time (or choose \"I don't know\").");
+      return;
+    }
+    if (!isValidDate(inp.birthDate)) {
+      showError("Please enter a valid birth date.");
+      return;
+    }
+
+    document.getElementById("resultSection").style.display = "block";
+
+    if (isUnder18(inp.birthDate)) {
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("paidCompletedBanner").style.display = "none";
+      document.getElementById("userSummaryTitle").textContent = inp.name;
+      document.getElementById("metaText").textContent = "Birth Date: " + inp.birthDate + " · Restricted for 17 & under";
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    if (lockedRecord) {
+      applyLockState();
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    currentReport = generate2027Reading(inp);
+    isUnlocked = false;
+    document.getElementById("paidCompletedBanner").style.display = "none";
+    document.getElementById("freePreviewBox").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    renderReport(currentReport, false);
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function handleInputChange() {
+    currentInput = readInputs();
+    if (lockedRecord) {
+      applyLockState();
+    }
+  }
+
+  function openPayModal() {
+    if (!currentInput || !currentReport) {
+      showError("Please preview your 2027 reading before checkout.");
+      return;
+    }
+    if (lockedRecord && makeSignature(currentInput) !== lockedRecord.signature) {
+      showError("This checkout is locked to your original paid details. Refresh or start a new session to purchase for a different person.");
+      return;
+    }
+    document.getElementById("modalBuyerInfo").textContent =
+      "Applicant: " + currentReport.name + " (" + currentReport.meta + ")";
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) { m.classList.remove("active"); });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "Card";
+
+    document.getElementById("cardTestPanel").style.display = selectedPayMethod === "CARD" ? "block" : "none";
+    document.getElementById("easyPayPanel").style.display = selectedPayMethod === "EASY_PAY" ? "block" : "none";
+    document.getElementById("bankTransferPanel").style.display =
+      (selectedPayMethod === "TRANSFER" || selectedPayMethod === "VIRTUAL_ACCOUNT") ? "block" : "none";
+    document.getElementById("virtualAccountSelectWrap").style.display =
+      selectedPayMethod === "VIRTUAL_ACCOUNT" ? "block" : "none";
+  }
+
+  function requestPayment() {
+    if (isPaying || !currentInput || !currentReport) return;
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("Please confirm the digital delivery and input-lock terms.");
+      return;
+    }
+
+    let pw = "";
+    if (selectedPayMethod === "CARD") pw = document.getElementById("cardPwInput").value.trim();
+    else if (selectedPayMethod === "EASY_PAY") pw = document.getElementById("easyPayPwInput").value.trim();
+    else pw = document.getElementById("cashPwInput").value.trim();
+
+    if (pw !== TEST_PW_PREFIX) {
+      alert("Test PIN prefix must be 00.");
+      return;
+    }
+
+    isPaying = true;
+    const btn = document.getElementById("confirmPayBtn");
+    btn.disabled = true;
+    btn.textContent = "Processing...";
+
+    const sig = makeSignature(currentInput);
+    lockedRecord = {
+      signature: sig,
+      input: Object.assign({}, currentInput),
+      report: generate2027Reading(currentInput),
+      amount: PAYMENT_AMOUNT,
+      method: selectedPayLabel,
+      paidAt: Date.now()
+    };
+
+    try {
+      sessionStorage.setItem(STORAGE_KEY_LOCK, JSON.stringify(lockedRecord));
+    } catch (e) {}
+
+    closePayModal();
+    applyLockState();
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    isPaying = false;
+    btn.disabled = false;
+    btn.textContent = "Pay $20 Now";
+  }
+
+  function drawWrapped(ctx, text, x, y, maxW, lh) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    let line = "", curY = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, curY);
+        line = words[i];
+        curY += lh;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lh;
+    }
+    return curY;
+  }
+
+  function downloadPdf() {
+    if (!isUnlocked || !lockedRecord || makeSignature(readInputs()) !== lockedRecord.signature) {
+      alert("Your reading is locked. Restore your original paid inputs to download this PDF.");
+      return;
+    }
+    const r = lockedRecord.report;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1240;
+    canvas.height = 1754;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 32px Arial, sans-serif";
+    ctx.fillText(r.name + " — 2027 Reading Summary", 88, 108);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 19px Arial, sans-serif";
+    let y = drawWrapped(ctx, r.meta, 88, 148, 1064, 28) + 12;
+
+    const blocks = [
+      ["1. 2027 Overall Arc", r.headline + " " + r.arc],
+      ["2. Key Windows", r.openingMonths.concat(r.cautionMonths).join(" | ")],
+      ["3. Love 2027", r.love],
+      ["4. Wealth 2027", r.wealth],
+      ["5. Health & Lucky Picks", r.health]
+    ];
+
+    blocks.forEach(function (b) {
+      ctx.fillStyle = "#2b1e38";
+      ctx.font = "bold 22px Arial, sans-serif";
+      y = drawWrapped(ctx, b[0], 88, y, 1064, 30);
+      ctx.fillStyle = "#222222";
+      ctx.font = "19px Arial, sans-serif";
+      y = drawWrapped(ctx, b[1], 88, y, 1064, 27) + 14;
+    });
+
+    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    const bin = atob(jpegDataUrl.split(",")[1]);
+    const jpegBytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) jpegBytes[i] = bin.charCodeAt(i);
+
+    const enc = new TextEncoder();
+    const imgStream = "q\n547 0 0 774 24 34 cm\n/Im1 Do\nQ\n";
+    const imgBytes = enc.encode(imgStream);
+    const parts = [
+      enc.encode("%PDF-1.4\n"),
+      enc.encode("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"),
+      enc.encode("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"),
+      enc.encode("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"),
+      enc.encode("4 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n"),
+      jpegBytes,
+      enc.encode("\nendstream\nendobj\n"),
+      enc.encode("5 0 obj\n<< /Length " + imgBytes.length + " >>\nstream\n"),
+      imgBytes,
+      enc.encode("\nendstream\nendobj\n")
+    ];
+
+    const offsets = [0];
+    let pos = 0;
+    [0, 1, 2, 3, 4].forEach(function (idx) {
+      offsets.push(pos);
+      pos += parts[idx].length;
+      if (idx === 3) pos += parts[5].length + parts[6].length;
+      if (idx === 4) pos += parts[7].length + parts[8].length + parts[9].length;
+    });
+
+    let xref = "xref\n0 6\n0000000000 65535 f \n";
+    for (let i = 1; i <= 5; i++) xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    xref += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + pos + "\n%%EOF";
+    parts.push(enc.encode(xref));
+
+    const total = parts.reduce(function (s, p) { return s + p.length; }, 0);
+    const pdf = new Uint8Array(total);
+    let o = 0;
+    parts.forEach(function (p) { pdf.set(p, o); o += p.length; });
+
+    const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = r.name.replace(/[^a-zA-Z0-9_-]/g, "_") + "_2027_Reading.pdf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadPdf);
+    document.getElementById("closePolicyModalBtn").addEventListener("click", function () {
+      document.getElementById("policyModal").style.display = "none";
+    });
+    document.getElementById("openTermsBtn").addEventListener("click", function () {
+      document.getElementById("policyTitle").textContent = "Terms of Service";
+      document.getElementById("policyBody").textContent = "2027 readings are digital reports locked to paid inputs. Settlement: " + DEPOSIT_BANK_INFO;
+      document.getElementById("policyModal").style.display = "flex";
+    });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () {
+      document.getElementById("policyTitle").textContent = "Privacy Policy";
+      document.getElementById("policyBody").textContent = "Birth details are used only to compute your reading and verify checkout state.";
+      document.getElementById("policyModal").style.display = "flex";
+    });
+
+    ["userName", "gender", "birthDate", "birthHour"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", handleInputChange);
+      document.getElementById(id).addEventListener("change", handleInputChange);
+    });
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () { selectMethod(el); });
+    });
+
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY_LOCK);
+      if (saved) {
+        lockedRecord = JSON.parse(saved);
+        if (lockedRecord && lockedRecord.input) {
+          document.getElementById("userName").value = lockedRecord.input.name || "";
+          document.getElementById("gender").value = lockedRecord.input.gender || "";
+          document.getElementById("birthDate").value = lockedRecord.input.birthDate || "";
+          document.getElementById("birthHour").value = lockedRecord.input.birthHour || "";
+          currentInput = readInputs();
+          document.getElementById("resultSection").style.display = "block";
+          applyLockState();
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
