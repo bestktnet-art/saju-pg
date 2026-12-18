@@ -214,7 +214,7 @@
 
 <script>
 (function () {
-  const STORAGE_KEY = "saju_2027_en_paid_map_v3";
+  const STORAGE_KEY = "saju_2027_en_paid_map_v4";
   const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const ZODIAC = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
@@ -227,6 +227,15 @@
     "Slow down in the opening stretch so you can close decisively in autumn.",
     "Turn finished work into pricing power instead of chasing every lead.",
     "Protect cash discipline in winter, then expand where proof already exists."
+  ];
+
+  const ARC_OPENERS = [
+    "In 2027, the smartest move is clearing old commitments before taking on new weight.",
+    "Early 2027 sets a measured tone where quiet pruning beats loud announcements.",
+    "Expect your sharpest leverage this year to arrive after spring routines settle.",
+    "This year favors clean boundaries first, then decisive follow-through in the second half.",
+    "Rather than forcing an instant pivot, 2027 rewards turning finished work into proof.",
+    "A steadier calendar in 2027 gives you room to negotiate from strength instead of urgency."
   ];
 
   const ARCS = [
@@ -272,7 +281,11 @@
     "Steady evening routines and light core work keep stamina even through Q4."
   ];
 
-  const COLORS = ["Deep Slate Blue","Forest Sage","Warm Terracotta","Muted Charcoal","Soft Amber","Brushed Pewter"];
+  const COLORS = [
+    "Deep Slate Blue","Forest Sage","Warm Terracotta","Muted Charcoal","Soft Amber","Brushed Pewter",
+    "Indigo Ink","Olive Moss","Dusty Rose","Sandstone","Cobalt Mist","Copper Clay"
+  ];
+
   const ITEMS = [
     "a structured leather notebook",
     "a plain metal pen",
@@ -364,11 +377,12 @@
   function buildReport(inp) {
     const key = [inp.birthDate, inp.birthHour, inp.gender].join("|");
     const rMain = rngFrom("main|" + key);
+    const rArcOpen = rngFrom("arcOpen|" + key + "|" + inp.birthDate);
     const rArc = rngFrom("arc|" + key);
     const rLove = rngFrom("love|" + key);
     const rWealth = rngFrom("wealth|" + key);
     const rHealth = rngFrom("health|" + key);
-    const rColor = rngFrom("color|" + key);
+    const rColor = rngFrom("color|" + key + "|" + inp.birthHour);
     const rItem = rngFrom("item|" + key);
     const [y, m] = inp.birthDate.split("-").map(Number);
 
@@ -392,6 +406,8 @@
 
     const color = pick(rColor, COLORS);
     const item = pick(rItem, ITEMS);
+    const opener = pick(rArcOpen, ARC_OPENERS);
+    const arcBody = pick(rArc, ARCS);
     const hourText = inp.birthHour === "unknown" ? "I don't know" : document.querySelector(`#birthHour option[value="${inp.birthHour}"]`).textContent;
     const genderText = inp.gender === "M" ? "Male" : inp.gender === "N" ? "Non-binary" : "Female";
 
@@ -400,7 +416,7 @@
       badge: `${ZODIAC[((y - 4) % 12 + 12) % 12]} Chart · ${ELEMENTS[hash(key) % 5]} Tone · 2027`,
       meta: `${genderText} · Born ${inp.birthDate} · Birth Time: ${hourText}`,
       headline: pick(rMain, HEADLINES),
-      arc: pick(rArc, ARCS),
+      arc: `${opener} ${arcBody}`,
       monthly,
       openings,
       cautions,
