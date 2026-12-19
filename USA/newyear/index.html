@@ -214,7 +214,7 @@
 
 <script>
 (function () {
-  const STORAGE_KEY = "saju_2027_en_paid_map_v5";
+  const STORAGE_KEY = "saju_2027_en_paid_map_v6";
   const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const ZODIAC = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
@@ -284,28 +284,48 @@
   ];
 
   const MONTH_CAUTION_ACTIONS = [
-    "double-check contracts, auto-renewals, and small recurring charges before signing off",
-    "avoid impulse purchases or rushed vendor switches when schedules feel tight",
-    "confirm travel dates, invoices, and written terms twice so minor errors do not snowball",
-    "hold off on big commitments and keep an extra buffer day between key deadlines",
-    "review payment milestones and delivery scope in writing before starting new work",
-    "pause emotionally charged replies overnight and protect your cash reserve"
+    "audit recurring subscriptions and verify renewal terms before auto-debit",
+    "double-check travel itineraries, hotel holds, and flight change fees",
+    "review contract deliverables and scope boundaries before signing off",
+    "pause impulse shopping and wait 48 hours on non-essential upgrades",
+    "confirm tax set-asides and invoice due dates with your bookkeeper",
+    "avoid rushing group decisions while schedules are still shifting",
+    "inspect vendor quotes for hidden shipping or setup charges",
+    "keep meetings concise and protect your afternoon focus block",
+    "verify licensing, permissions, and compliance checklists early",
+    "hold off on lending money or co-signing informal IOUs",
+    "back up files, test links, and double-check recipient addresses",
+    "pace year-end spending and avoid overbooking back-to-back events"
   ];
 
   const MONTH_OPENING_ACTIONS = [
-    "ideal window to send proposals, follow up on warm leads, and ask for clear decisions",
-    "strong stretch for visibility, networking introductions, and scheduling key reviews",
-    "favorable timing to negotiate rates, close pending agreements, and launch refined offers",
-    "good momentum for job outreach, client renewals, and finishing high-leverage projects",
-    "clear window to simplify workflows, pitch upgrades, and collect overdue confirmations",
-    "supportive stretch for collaborative projects, pricing updates, and long-term planning"
+    "strong window to pitch new priorities and lock in Q1 targets",
+    "favorable stretch for referrals, warm intros, and clean approvals",
+    "prime timing to negotiate rates, renewals, or project scopes",
+    "supportive momentum for publishing, launching, or presenting work",
+    "open lane to expand partnerships and test a focused offer",
+    "steady push for client check-ins, upsells, and team alignment",
+    "high-leverage period for travel-linked deals and visible demos",
+    "ideal stretch to close pending orders and collect overdue balances",
+    "strong opening for strategic hiring, mentoring, or course prep",
+    "good runway to refine pricing tiers and showcase case studies",
+    "productive window to bundle services and lock in retainer terms",
+    "clear closing stretch to settle accounts and plan next year's slate"
   ];
 
   const MONTH_MIXED_ACTIONS = [
-    "finish admin cleanup early, then push negotiations or launches into the clearer late window",
-    "pace spending and energy in the first stretch, reserving major outreach for the second half",
-    "audit what is already working early on before committing new time or budget later",
-    "keep meetings light early, then lock in key agreements once momentum stabilizes"
+    "clear old inbox items early, then negotiate once terms settle",
+    "trim low-margin tasks first, then schedule key outreach later",
+    "fix operational bottlenecks early before committing ad spend",
+    "gather feedback in week one, then finalize revisions in week three",
+    "reconcile receipts early and reserve big calls for late month",
+    "audit metrics first, then expand only the top-performing channel",
+    "handle routine maintenance early and save bold pitches for later",
+    "align stakeholders quietly first, then announce updates late month",
+    "organize documentation early before opening new client slots",
+    "test small pilots early, then commit budget after proof lands",
+    "wrap lingering support tickets early and negotiate renewals late",
+    "close open loops in the first half and map Q1 goals in the second"
   ];
 
   const HEALTH_POOL = [
@@ -380,6 +400,17 @@
   }
 
   function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function pickUnique(rng, pool, usedSet, fallbackIdx) {
+    const start = Math.floor(rng() * pool.length);
+    for (let offset = 0; offset < pool.length; offset++) {
+      const candidate = pool[(start + offset) % pool.length];
+      if (!usedSet.has(candidate)) {
+        usedSet.add(candidate);
+        return candidate;
+      }
+    }
+    return pool[fallbackIdx % pool.length];
+  }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   function readInput() {
@@ -426,6 +457,7 @@
 
     const openings = [];
     const cautions = [];
+    const usedActions = new Set();
     const monthly = MONTHS.map((month, idx) => {
       const rm = rngFrom(`${key}|m|${idx}|${y}|${m}|${d}`);
       const roll = rm();
@@ -433,20 +465,20 @@
         cautions.push(month);
         const start = 2 + Math.floor(rm() * 14);
         const end = Math.min(28, start + 6 + Math.floor(rm() * 4));
-        const action = pick(rm, MONTH_CAUTION_ACTIONS);
+        const action = pickUnique(rm, MONTH_CAUTION_ACTIONS, usedActions, idx);
         return `${month} (days ${start}–${end}) — Caution: ${action}.`;
       }
       if (roll < 0.80) {
         openings.push(month);
         const start = 3 + Math.floor(rm() * 14);
         const end = Math.min(28, start + 6 + Math.floor(rm() * 5));
-        const action = pick(rm, MONTH_OPENING_ACTIONS);
+        const action = pickUnique(rm, MONTH_OPENING_ACTIONS, usedActions, idx);
         return `${month} (days ${start}–${end}) — Opening: ${action}.`;
       }
       const slowEnd = 7 + Math.floor(rm() * 5);
       const clearStart = 16 + Math.floor(rm() * 5);
       const clearEnd = Math.min(28, clearStart + 6 + Math.floor(rm() * 3));
-      const action = pick(rm, MONTH_MIXED_ACTIONS);
+      const action = pickUnique(rm, MONTH_MIXED_ACTIONS, usedActions, idx);
       return `${month} (days 1–${slowEnd} slower; days ${clearStart}–${clearEnd} clearer) — Mixed: ${action}.`;
     });
 
