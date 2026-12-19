@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>みんなの相性占い</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 14px; font-size: 11.5px; color: #f6f0ff; font-weight: 600; }
+  .section { padding: 24px; }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .count-badge { font-size: 13px; font-weight: 700; color: #3b1d54; background: #f4eef9; padding: 6px 12px; border-radius: 8px; }
+  .roster-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-add { background: #5b2c83; color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .btn-add:hover { background: #471f69; }
+  .btn-add:disabled { background: #b5a6c4; cursor: not-allowed; }
+  .btn-remove { background: #fff; color: #8c1d32; border: 1px solid #e3b4be; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-remove:hover { background: #fff5f7; }
+  .btn-remove:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .member-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .member-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .member-title { font-size: 13.5px; font-weight: 800; color: #3b1d54; }
+  .member-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #444; }
+  .field input, .field select { width: 100%; padding: 10px 11px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 14.5px; background: #fff; }
+  .helper-note { font-size: 11.5px; color: #666; margin: 6px 0 12px; line-height: 1.55; }
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; }
+
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 8px; font-weight: 700; line-height: 1.6; }
+  .score-scale-bar { font-size: 12px; color: #3b1d54; background: #f4eef9; border: 1px solid #e2d7ee; border-radius: 8px; padding: 8px 10px; margin: 0 0 16px; line-height: 1.55; font-weight: 600; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .trait-list { margin: 8px 0 12px; padding-left: 18px; color: #222; font-size: 13px; }
+  .trait-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  .sub-heading { font-size: 13px; font-weight: 800; color: #3b1d54; margin: 12px 0 6px; }
+  .advice-list { margin: 6px 0 12px; padding-left: 18px; color: #333; font-size: 13px; }
+  .advice-list li { margin-bottom: 6px; line-height: 1.65; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 14.5px; font-weight: 700; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12px; color: #555; margin-bottom: 14px; line-height: 1.65; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 11.5px; font-weight: 700; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .member-grid { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>みんなの相性占い</h1>
+    <p>仲の良い友だち同士、職場の仲間、いつもの集まり（3〜6名）のテンポがどう噛み合うか、3年以上続くか、何が妨げになるか、みんなのつながりを保つ実践法までチェックできます。</p>
+    <div class="header-scope" id="headerPriceBadge">3名 ¥2,000・4名 ¥2,500・5名 ¥3,000・6名 ¥3,500</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="toolbar-row">
+      <div class="count-badge" id="groupCountBadge">メンバー：3名・料金：¥2,000</div>
+      <div class="roster-actions">
+        <button type="button" class="btn-add" id="addMemberBtn">＋メンバー追加</button>
+      </div>
+    </div>
+
+    <div id="membersContainer"></div>
+
+    <div class="helper-note">ご本人を含め、友だちや同僚を2〜5名足して合計3〜6名にしてください。ニックネームでも大丈夫です（各30文字以内）。名前／ニックネーム・性別・生まれ年だけの入力でOKです。</div>
+    <div class="helper-note" id="rosterLockNotice" style="display:none;">お支払いが完了しました。お支払い完了後は、人数やメンバー情報を変更できません。</div>
+    <button type="button" class="btn-primary" id="previewBtn">グループ相性をプレビュー（¥2,000）</button>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">お支払いが完了しました。グループ相性の詳細がすべて表示されています。</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
+    <div class="meta-line" id="groupMetaText"></div>
+    <div class="score-scale-bar" id="scoreScaleBar">90〜100点 最高 ・ 80〜89点 高め ・ 70〜79点 やや高め ・ 60〜69点 標準 ・ 59点以下 低め</div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">【無料プレビュー】グループのリズムのヒント</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. グループの調和スコアと3年以上の見通し</h4>
+          <div class="one-line-summary" id="summaryOutlook"></div>
+          <div class="unlocked-details" id="detailOutlookWrap">
+            <p id="detailOutlook"></p>
+          </div>
+
+          <h4>2. メンバーそれぞれのスタイルをひと目で</h4>
+          <div class="one-line-summary" id="summaryTraits"></div>
+          <div class="unlocked-details" id="detailTraitsWrap">
+            <ul class="trait-list" id="memberTraitsList"></ul>
+          </div>
+
+          <h4>3. 3年以上続けるための工夫と難しくなる理由</h4>
+          <div class="one-line-summary" id="summarySustainability"></div>
+          <div class="unlocked-details" id="detailSustainabilityWrap">
+            <div class="sub-heading">グループを長続きさせる3つの方法</div>
+            <ol class="advice-list" id="keepGoingList"></ol>
+            <div class="sub-heading">グループの継続が難しくなりがちな理由</div>
+            <p id="detailHardReasons"></p>
+          </div>
+
+          <h4>4. つながりを保つ実践的な習慣</h4>
+          <div class="one-line-summary" id="summaryMaintenance"></div>
+          <div class="unlocked-details" id="detailMaintenanceWrap">
+            <ol class="advice-list" id="maintainTipsList"></ol>
+          </div>
+
+          <h4>5. 気まずさを和らげるひと言と避けたい習慣</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="advice-list" id="avoidActionsList"></ul>
+
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">グループ相性 1枚まとめ</div>
+              <div class="one-sheet-row" id="sheetMembers"></div>
+              <div class="one-sheet-row" id="sheetScoreScale"></div>
+              <div class="one-sheet-row" id="sheetOutlook"></div>
+              <div class="one-sheet-row" id="sheetTraits"></div>
+              <div class="one-sheet-row" id="sheetKeepGoing"></div>
+              <div class="one-sheet-row" id="sheetHardReasons"></div>
+              <div class="one-sheet-row" id="sheetMaintain"></div>
+              <div class="one-sheet-row" id="sheetPhrases"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p id="paywallHeadline">グループ相性の全編と1枚まとめPDFのロックを解除 — ¥2,000</p>
+        <span>収録内容：1) グループの調和スコアと3年以上の見通し 2) メンバーごとのひとことスタイル 3) 長続きさせる3つの方法＋難しくなる理由 4) つながりを保つ実践的な習慣3つ 5) 気まずさを和らげるひと言3つ＋避けたい習慣＋1枚まとめPDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">全編を見る（¥2,000）</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">1枚まとめPDFをダウンロード</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          メンバー全員の名前、グループのスコア、スコアの目盛りをまとめた1枚PDFを生成します。アプリ内ブラウザでは保存しづらい場合があるので、SafariやChromeで開いてダウンロードフォルダをご確認ください。
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>サービス・返金について</strong>
+      - 人数別料金：3名 ¥2,000、4名 ¥2,500、5名 ¥3,000、6名 ¥3,500（1名追加ごとに＋¥500）。<br>
+      - お支払い方法：クレジットカード、銀行振込、仮想口座振込、スマホ決済に対応しています。<br>
+      - 本サービスは画面上で読むデジタル鑑定とダウンロードできる1枚まとめPDFをお届けするもので、現物の配送はありません。<br>
+      - 鑑定は会話のきっかけとしての参考情報であり、専門のカウンセリングや法律・金融の助言に代わるものではありません。<br>
+      - オーダーメイドの鑑定を閲覧・受け取りになる前はキャンセルのご相談を承ります。閲覧・提供後は、関連する消費者法制に基づき返金が制限される場合がありますが、二重決済・決済エラー・システム障害の場合はこの限りではありません。
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>바이트빈（ByteBean）</strong> | 代表：황철우<br>
+      事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
+      所在地：서울특별시 강남구 자곡로 101, 1층 101호(자곡동, 래미안강남힐즈 상가)<br>
+      メール：bytebean.contact@gmail.com | 電話：010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>安全なお支払い</h3>
+    <div class="order-summary">
+      <div><strong>商品：</strong>グループ相性の詳細鑑定（デジタルレポート＋1枚まとめPDF）</div>
+      <div id="modalAmountLine"><strong>お支払い金額：</strong>¥2,000</div>
+      <div id="modalMembersLine"><strong>人数：</strong>3名</div>
+      <div><strong>含まれる内容：</strong>グループのスコアと3年以上の見通し・メンバーのスタイル・長続きのコツ3つと注意点・維持の習慣3つ・ひと言3つと避けたい習慣</div>
+    </div>
+
+    <div class="test-hint">
+      テスト決済のご案内：テスト用カード <strong>0000-0000-0000-0000</strong>（16桁）とテスト用暗証番号の先頭 <strong>00</strong> をご入力ください。（実際の決済連携前のテスト画面です）
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="銀行振込">銀行振込</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="仮想口座振込">仮想口座振込</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="スマホ決済">スマホ決済</button>
+    </div>
+
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>カード情報</strong>
+      <label class="sub-label" for="cardIssuerSelect">カードブランド選択</label>
+      <select id="cardIssuerSelect">
+        <option value="JCB" selected>JCB</option>
+        <option value="VISA">VISA</option>
+        <option value="Mastercard">Mastercard</option>
+        <option value="American Express">American Express</option>
+        <option value="Diners Club">Diners Club</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">カード番号 16桁（テスト：0000-0000-0000-0000）</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">暗証番号の先頭2桁（テスト：00）</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>スマホ決済</strong>
+      <label class="sub-label" for="easyPayProviderSelect">サービスを選択</label>
+      <select id="easyPayProviderSelect">
+        <option value="PayPay" selected>PayPay</option>
+        <option value="Apple Pay">Apple Pay</option>
+        <option value="Google Pay">Google Pay</option>
+        <option value="楽天ペイ">楽天ペイ</option>
+      </select>
+      <div class="easy-pay-note">
+        ・このグループ相性鑑定のスマホ決済の流れをシミュレーションします。<br>
+        ・実際のスマホ決済の利用は、決済代行会社のチャネル承認によって異なります。
+      </div>
+      <label class="sub-label" for="easyPayPwInput">暗証番号の先頭2桁（テスト：00）</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">銀行・お振込情報</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">仮想口座の銀行</label>
+        <select id="virtualBankSelect">
+          <option value="みずほ銀行" selected>みずほ銀行</option>
+          <option value="三井住友銀行">三井住友銀行</option>
+          <option value="三菱UFJ銀行">三菱UFJ銀行</option>
+          <option value="ゆうちょ銀行">ゆうちょ銀行</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          テスト仮想口座：みずほ銀行 990-0041-2026-8801（바이트빈）
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>販売者：</strong>바이트빈（ByteBean）</div>
+        <div id="bankDueLine"><strong>お支払い金額：</strong>¥2,000</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">領収書の発行</label>
+      <select id="cashReceiptType">
+        <option value="PERSONAL" selected>個人用（所得税の控除）</option>
+        <option value="BUSINESS">事業者用（経費精算）</option>
+        <option value="NONE">発行しない</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">領収書の連絡先（メールまたは電話番号）</label>
+        <input type="text" id="cashReceiptNumber" value="090-0000-0000" placeholder="例：090-1234-5678 またはメール">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">暗証番号の先頭2桁（テスト：00）</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタル提供の条件・返金のご案内・利用規約・プライバシーポリシーを確認しました。</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">お支払いへ（¥2,000）</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const MIN_MEMBERS = 3;
+  const MAX_MEMBERS = 6;
+  const MAX_NAME_LEN = 30;
+  const TEST_PW_PREFIX = "00";
+  const SCORE_SCALE_TEXT = "90〜100点 最高 ・ 80〜89点 高め ・ 70〜79点 やや高め ・ 60〜69点 標準 ・ 59点以下 低め";
+  const PREVIEW_TITLE = "【無料プレビュー】グループのリズムのヒント";
+  const UNLOCKED_TITLE = "グループの調和スコアと3年以上の見通し";
+  const SESSION_PAYMENT_KEY = "saju_group_ja_verified_payment";
+  const SESSION_REPORT_KEY = "saju_group_ja_report_data";
+  const ORDER_ID_PREFIX = "GROUP_JA_";
+  const PDF_FILE_NAME = "みんなの相性占い_1枚まとめ.pdf";
+
+  const DEFAULT_ROSTER = [
+    { name: "ハル", gender: "F", birthYear: "1991" },
+    { name: "ミナ", gender: "F", birthYear: "1994" },
+    { name: "ソラ", gender: "M", birthYear: "1988" }
+  ];
+
+  const EXTRA_PRESETS = [
+    { name: "レン", gender: "M", birthYear: "1992" },
+    { name: "ユイ", gender: "F", birthYear: "1995" },
+    { name: "アオイ", gender: "F", birthYear: "1989" }
+  ];
+
+  const ADVICE_POOLS = {
+    previews: [
+      "このグループは、気軽な会話の中でお互いのペースを合わせていく力があります。忙しい週が過ぎたあとに、さりげない近況確認が交わされているか見てみましょう。",
+      "それぞれの毎日が違っても、共通の話題が自然に続くタイプです。決め事を急がず、もう一度聞いてみる習慣が力になります。",
+      "グループの温かさは、会話のテンポによく表れます。静かなメンバーにも順番が回るよう、そっと気を配ると良いでしょう。",
+      "一緒に過ごす時間が楽しいぶん、お互いの事情を話す言葉が増えると、関係はさらに強くなります。",
+      "約束の決め方がこのグループの空気を左右します。相手が無理なく参加できる日を先に聞いてみると長続きします。",
+      "仲良くなるほど冗談の線引きも柔らかくなっていくタイプです。率直さと気遣いのバランスを見てみましょう。",
+      "このグループは一人のリードで進むより、複数の声が混ざるときに輝きます。最近誰がどんな話をしたか思い出してみましょう。",
+      "小さな集まりほど、言わなかったモヤモヤがたまりやすいです。ときには先に近況を尋ねる勇気が大きな力になります。",
+      "生活のリズムが違っても、集まる理由がはっきりしていれば続いていきやすい組み合わせです。",
+      "このグループの良さは気楽さです。その気楽さが当たり前にならないよう、ときどき感謝を言葉にしてみましょう。",
+      "一緒に計画を立てるとき、意見の違いがかえって良いアイデアに変わるグループです。結論を急がないでください。",
+      "時間が経つほど、思い出よりも今の近況が大切になるグループです。最近どうしているか、お互いに聞いてみましょう。"
+    ],
+    outlookYes: [
+      "小さな近況確認をコツコツ続け、仕事や暮らしの季節による距離の変化を、相手を責める気持ちで受け止めなければ、3年以上は十分に現実的です。",
+      "グループの安定した土台に、さりげない気遣いが加わり、忙しい時期にも誰も見過ごされていると感じなければ、3年以上も実現できます。",
+      "お互いの生活が変わっても、定期的な連絡と集まりの枠を守り続ければ、このグループは3年以上心地よく続いていけます。",
+      "感情の波より、変わらない関心が前に出るとき、このグループは何年たってもお互いの頼れる居場所になります。",
+      "それぞれの居場所を保ちながら、グループの時間を大切にできれば、3年以上安定した関係が続きます。",
+      "衝突が起きたときも率直に話し合い、相手の事情を理解しようとする姿勢があれば、3年以上十分に続けられます。",
+      "意味のあるきっかけと定期的な近況確認を一緒に大切にすれば、長い年月がたってもこのグループならではの温かさが保たれます。",
+      "人に甘えることと一人で立つことを、一緒に学んでいければ、このグループは3年以上さらに深まっていきます。",
+      "小さな約束を大切にし、モヤモヤを長くため込まなければ、3年以上心地よい関係が続いていくでしょう。",
+      "このグループがそれぞれの暮らしの良い休息になっているなら、時間がたっても自然に3年以上続く可能性が高いです。"
+    ],
+    outlookNo: [
+      "このグループを3年以上安定して続けるのは、ほっておいてもうまくいきません。忙しい日々や優先順位の変化が人々を別々の方向へ引っ張るため、意識的な努力が要ります。",
+      "このグループを3年以上続けるのは楽ではありません。引っ越しや仕事の変化、外の優先事項によって、定期的な連絡は簡単に細くなってしまうので、意識して守る必要があります。",
+      "時間がたつほどそれぞれの生活が忙しくなり、集まりの優先順位は下がりやすくなります。ときどき寂しさがつのるので、意識して関心を分かち合う必要があります。",
+      "お互いの関心ごとや生活のリズムがずれていく時期を越えるには、誰かが先に近況を尋ねる手間を引き受ける必要があります。そのままにすると連絡が途絶えがちです。",
+      "このグループは気楽さに頼るより、お互いを気遣おうとする努力があってこそ長続きします。計画を先延ばしにすると、いつの間にか会う機会が減っていきます。",
+      "外での変化や新しい関係が生まれるにつれ、グループの居場所が揺らぐことがあります。こまめに気持ちを分かち合わなければ、距離が広がりやすくなります。",
+      "3年以上続けるには、言えなかったモヤモヤをためないよう率直な対話が必要です。意思疎通を怠ると、グループは静かに遠ざかっていきます。",
+      "最初の高まりが落ち着く時期に、お互いを見つめ直す努力がなければ、このグループは自然と散り散りになりやすいです。",
+      "それぞれの生活が忙しくなるほど、予定を合わせるのは難しくなります。小さな集まりでも作ろうとする意志がなければ3年を越えるのは難しいです。",
+      "このグループの関係が長く続くには、衝突を避けるより、お互いの違いを受け入れる練習が必要です。そうでなければ小さな誤解が距離につながります。"
+    ],
+    headlineYes: [
+      "落ち着いて気を配り、率直な近況確認を続ければ3年以上も十分に現実的です。",
+      "お互いへの変わらない関心があれば、3年以上心地よく続けていけます。",
+      "小さな約束を守る努力が、3年以上の関係を支えてくれます。",
+      "事情を理解し思いやることができれば、時間がたっても強い絆のグループになります。",
+      "自由に会いつつ近況を忘れなければ、長く一緒にいられます。",
+      "真心のこもった会話が積み重なれば、3年以上の関係が自然に育ちます。",
+      "お互いのペースを尊重できれば、3年以上安定して続けられます。",
+      "こまめな連絡と集まりの枠があれば、3年以上も十分に可能です。"
+    ],
+    headlineNo: [
+      "このグループを3年以上続けるには、意識的な努力が必要です。",
+      "小さな関心をこまめに分かち合わなければ、関係はゆっくり遠ざかります。",
+      "忙しい毎日の中でも、集まりのきずなを手放さない努力が大切です。",
+      "お互いの変化を理解しようとする対話がなければ、3年を越えるのは難しいです。",
+      "今の気楽さだけに頼らず、関係を育てようとする努力が必要です。",
+      "優先順位が変わる時期にこそ近況を気遣うことで、3年以上続けられます。",
+      "言えなかったモヤモヤがたまらないよう、丁寧な意思疎通が必要です。",
+      "長く続けるには、定期的に集まるきっかけを意識して作る必要があります。"
+    ],
+    keepGoing: [
+      "予定や意見がぶつかったときは、勝ち負けより相手の都合と気持ちをまず考えてみましょう。",
+      "チャットや集まりでいつも静かな人の声にも気を配り、意見を聞いてあげると、誰も取り残された気持ちになりません。",
+      "集まりの予定は柔軟にしておき、一度欠席しても輪から外れたように感じないようにしましょう。",
+      "日程や話題を決めるときは、相手の余裕と気持ちを優先しましょう。",
+      "一部の声だけで全てを決めないよう、会話は誰にでも開いておきましょう。",
+      "小さな約束を守ることが、大きな約束よりお互いの信頼を育てます。遅れそうなときも、まず連絡する習慣をつけましょう。",
+      "忙しい時期には、それぞれの事情を短くても共有しておくと、モヤモヤがたまりません。",
+      "新しく加わった人がいるときは、先に声をかけて居場所を作ってあげましょう。",
+      "全員が楽しい日ばかりを求めるのではなく、誰かがつらい日には静かに寄り添うのも良い方法です。",
+      "定期的な集まりが難しくなったら、短い通話やひと言メッセージで温かさをつなぎましょう。",
+      "決まったことはもう一度確認し、お互いの理解が食い違わないようにしましょう。",
+      "グループのルールは厳しくしすぎず、でもみんなが無理なく守れる線で決めてみましょう。"
+    ],
+    hardReasons: [
+      "引っ越しや転職、新しいパートナーや外での付き合いが増えると、普段来る顔ぶれは変わっていきます。また、内緒話や言えないすれ違いがたまると、場の空気が静かに冷めていきます。",
+      "新しい街への引っ越し、仕事や家族の負担の増加、外の人間関係や新しい輪の広がりは、気負わない一緒の時間を作らなくなると、定期的なつながりを緩めてしまいます。",
+      "お互いの生活のペースが変わって連絡の回数が減り、そのまま気まずくなってしまうと、かえって集まりが止まることがあります。",
+      "いつも同じ人が計画を担うとその人が疲れ、ほかのメンバーもだんだん受け身になって約束が途切れやすくなります。",
+      "決め事や費用のことなど実務的な問題が決まらないまま残ると、小さな不便が積み重なり、グループの熱が冷めることがあります。",
+      "それぞれの家族や仕事が優先される時期には、特別なきっかけがないと定例の集まりが自然と後回しになりがちです。",
+      "短いチャットは誤解を生みやすく、言葉の調子や返事の速さをめぐるモヤモヤがグループ全体の空気を沈めることがあります。",
+      "グループの中で近い仲とそうでない仲の差が生まれると、距離を感じた人がだんだん居場所を失い、参加率が下がることがあります。",
+      "久しぶりに会った席で過去の話ばかりになると、今の暮らしや新しい関心ごとがつながらず、距離が生まれやすくなります。",
+      "健康や生活環境の変化で参加しにくくなったメンバーが出たとき、別の参加の形を用意しないと縁が途切れやすくなります。"
+    ],
+    maintainTips: [
+      "月に一度は全員が集まる約束か通話を入れましょう。コーヒー一杯やランチ、短いビデオ通話でも十分です。",
+      "全員の予定がたまたま空く日を待つより、2週間ほど先に簡単な定例の時間帯を決めておきましょう。",
+      "忙しいときは短くても正直に近況を共有し、いまグループがどんな状況かを知らせてあげましょう。",
+      "気軽な食事や散歩、短いグループ通話など、簡単で負担の少ない集まりにして、誰でも「行こう」と言いやすくしましょう。",
+      "集まりを単なる習慣として扱うのではなく、お互いの実際の日々の忙しさを気にかけ合いましょう。",
+      "約束の日を決めるときは、一人に負担が偏らないよう、声をかける役割を交代しながら進めましょう。",
+      "記念日や誕生日など、小さなきっかけにもひと言お祝いを添えると、つながりが長く続きます。",
+      "集まりの写真や短い動画を共有して、その日の思い出を残しておきましょう。",
+      "久しぶりに会ったときは、まずこの間の変化を聞き、過去の話だけに留まらないようにしましょう。",
+      "集まりの費用や役割分担などの実務的な話は、前もって決めておくと気まずさが減ります。",
+      "誰かが欠席した席では、その人の近況をみんなで気にかけ、次の集まりで気まずくならないようにしましょう。",
+      "3か月に一度くらいは、グループの方向性や新しくやってみたいことを一緒に話し合ってみましょう。"
+    ],
+    phrases: [
+      "返事は全然急がなくて大丈夫。一週間が落ち着いたら、そのとき話そう。",
+      "決める前に、あなたがどう思うかぜひ聞きたいな。",
+      "今回来られなくても、次回もあなたの席はちゃんとあるよ。",
+      "あなたの考えを置いていきたくなくて。あなたにとって一番楽なのはどれ？",
+      "今月が忙しいのはよく分かるよ。また来月の定例の集まりで会おう。",
+      "気軽に、でも率直に話して、すれ違いが生まれないようにしよう。",
+      "最近どうしてる？忙しいのは分かってるけど、気になって連絡したよ。",
+      "今度の集まりは僕が準備するから、あなたは気楽に来てね。",
+      "さっきの言い方で気を悪くさせていたらごめんね。どう思ったか聞かせて。",
+      "久しぶりに顔を見られてうれしかった。次はぜひみんなで集まろう。",
+      "あなたの意見はこのグループの大きな力になるよ。気軽に話してね。",
+      "つらいことがあったら一人で抱えなくていいよ。一緒に考えよう。"
+    ],
+    avoids: [
+      "一部だけで固まったり内緒話をしたりして、他のメンバーを外に置くこと",
+      "返事が遅いことや予定を断ることを、関心がない証拠だと決めつけること",
+      "外でのもめごとや古いわだかまりを解消しないまま、グループの会話に持ち込み続けること",
+      "出席について硬いルールを押し付け、入りにくい雰囲気にすること",
+      "予定を決めるときに、あるメンバーを後回しにしたり蚊帳の外に置いたりすること",
+      "少し聞くこともせず、全員が同じ考えだと思い込むこと",
+      "外での摩擦や強い責める言葉をグループの会話に持ち込むこと",
+      "何か月も連絡を取らずに、気まずくなるほど距離を広げてしまうこと",
+      "相手の事情を聞かずに、集まりの費用や日程を一方的に決めること",
+      "集まりの席でスマートフォンばかり見たり、別の話をして参加を怠ること",
+      "他のメンバーの話を外に漏らしたり、冗談として広めたりすること",
+      "計画や連絡を一人に押し付け、感謝を伝えないこと"
+    ],
+    closing: [
+      "この鑑定はグループ全員で一緒に読むものなので、落ち着いたペースを分かち合い、お互いを気遣うことで関係が健やかに保たれます。",
+      "みんなの事情は同じではないので、確かめ合い思いやる言葉が交わされるとき、結果はより健やかに実現します。",
+      "結論を急がず、お互いの話に耳を傾ける姿勢が、このグループの一番の財産になります。",
+      "それぞれの生活を尊重しながら、小さなつながりを保っていくことが長続きの秘けつです。",
+      "結果は参考資料です。グループで気軽に読み合い、お互いを知るきっかけにしてみてください。",
+      "誰も取り残さないよう気を配る心が、このグループを長く支えてくれます。"
+    ]
+  };
+
+  // 生まれ年（birthYear）だけで決まる12種類の固有プロフィール（どの組み合わせに入れても同じ年は常に同じ説明）
+  const MEMBER_PROFILES = [
+    {
+      strength: "温かみがあり、グループの日常的な雰囲気を親しみやすくしてくれます",
+      caution: "ただし、波風を立てまいと小さな違和感を我慢して、疲れてしまうことがあります"
+    },
+    {
+      strength: "実用的な細部に気づき、アイデアを具体的な計画に変えていきます",
+      caution: "ただし、忙しいときは言葉がやや事務的に聞こえることがあります"
+    },
+    {
+      strength: "話を丁寧に聞き、人の気持ちの微妙な変化によく気づきます",
+      caution: "ただし、場の空気がどちらに傾いているか分からないとき、長く黙り込んでしまうことがあります"
+    },
+    {
+      strength: "着実なエネルギーを加え、グループを前へ進めてくれます",
+      caution: "ただし、周りがすぐには合わせられない速さで物事を進めたがることがあります"
+    },
+    {
+      strength: "軸をしっかり保ち、落ち着いたバランスの良い視点を添えます",
+      caution: "ただし、自分の仕事に集中しているときは少し距離を感じさせることがあります"
+    },
+    {
+      strength: "人と人をつなぎ、誰もが居場所だと感じられるようにしてくれます",
+      caution: "ただし、約束を引き受けすぎて後から負担に感じてしまうことがあります"
+    },
+    {
+      strength: "新しいアイデアと活気を吹き込み、グループに爽やかな風を起こします",
+      caution: "ただし、興が乗ると周りのペースを見落とすことがあります"
+    },
+    {
+      strength: "細やかに気を配り、グループの小さな部分まで見逃しません",
+      caution: "ただし、気にすることが多すぎて疲れてしまうことがあります"
+    },
+    {
+      strength: "率直でさわやかな言葉で、グループの空気を明快に整えます",
+      caution: "ただし、ストレートな表現が誰かにはきつく響くことがあります"
+    },
+    {
+      strength: "安定感のある態度で、グループが揺らぐときも軸を保ってくれます",
+      caution: "ただし、変化を試みるときは慎重になりすぎて決断が遅れることがあります"
+    },
+    {
+      strength: "楽天的な態度で、グループに笑いと余裕を添えます",
+      caution: "ただし、大切なことを軽く流して後で慌てることがあります"
+    },
+    {
+      strength: "責任感をもって任されたことを最後までやり遂げ、グループの信頼を築きます",
+      caution: "ただし、一人で抱え込んで他のメンバーの参加を逃すことがあります"
+    }
+  ];
+
+  let rosterState = DEFAULT_ROSTER.map(function (m) { return Object.assign({}, m); });
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "クレジットカード";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidRosterSignature = "";
+
+  function hasVerifiedPayment() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_PAYMENT_KEY);
+      if (!raw) return false;
+      const obj = JSON.parse(raw);
+      return !!(obj && obj.ok === true);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isRosterFrozen() {
+    return isReportUnlocked || hasVerifiedPayment();
+  }
+
+  function syncRosterLockUI() {
+    const locked = isRosterFrozen();
+    const addBtn = document.getElementById("addMemberBtn");
+    if (addBtn) addBtn.disabled = locked || rosterState.length >= MAX_MEMBERS;
+    const notice = document.getElementById("rosterLockNotice");
+    if (notice) notice.style.display = locked ? "block" : "none";
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatNumber(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function formatPrice(amount) {
+    return "¥" + formatNumber(amount);
+  }
+
+  function calcPriceForCount(count) {
+    const n = Math.max(MIN_MEMBERS, Math.min(MAX_MEMBERS, Number(count) || MIN_MEMBERS));
+    return 2000 + (n - MIN_MEMBERS) * 500;
+  }
+
+  function syncPriceUI() {
+    const count = rosterState.length;
+    const price = calcPriceForCount(count);
+    const badge = document.getElementById("groupCountBadge");
+    if (badge) badge.innerText = "メンバー：" + count + "名・料金：" + formatPrice(price);
+
+    const previewBtn = document.getElementById("previewBtn");
+    if (previewBtn) previewBtn.innerText = "グループ相性をプレビュー（" + formatPrice(price) + "）";
+
+    const payHeadline = document.getElementById("paywallHeadline");
+    if (payHeadline) payHeadline.innerText = "グループ相性の全編と1枚まとめPDFのロックを解除 — " + formatPrice(price);
+
+    const openPayBtn = document.getElementById("openPayModalBtn");
+    if (openPayBtn) openPayBtn.innerText = "全編を見る（" + formatPrice(price) + "）";
+
+    const confirmPayBtn = document.getElementById("confirmPayBtn");
+    if (confirmPayBtn) confirmPayBtn.innerText = "お支払いへ（" + formatPrice(price) + "）";
+
+    const modalAmountLine = document.getElementById("modalAmountLine");
+    if (modalAmountLine) modalAmountLine.innerHTML = "<strong>お支払い金額：</strong>" + formatPrice(price);
+
+    const bankDueLine = document.getElementById("bankDueLine");
+    if (bankDueLine) bankDueLine.innerHTML = "<strong>お支払い金額：</strong>" + formatPrice(price);
+  }
+
+  function setValidationAlert(msg) {
+    const el = document.getElementById("validationAlertBox");
+    if (!el) return;
+    if (!msg) {
+      el.style.display = "none";
+      el.innerText = "";
+      return;
+    }
+    el.innerText = msg;
+    el.style.display = "block";
+  }
+
+  function renderRosterCards() {
+    const container = document.getElementById("membersContainer");
+    if (!container) return;
+
+    container.innerHTML = rosterState.map(function (m, idx) {
+      const locked = isRosterFrozen();
+      const label = idx === 0 ? "1番目（ご本人）" : (idx + 1) + "番目";
+      const canRemove = rosterState.length > MIN_MEMBERS;
+      const showRemove = canRemove || locked;
+      return (
+        '<div class="member-card" data-index="' + idx + '">' +
+          '<div class="member-head">' +
+            '<span class="member-title">' + escapeHtml(label) + '</span>' +
+            (showRemove
+              ? '<button type="button" class="btn-remove" data-remove-idx="' + idx + '"' + ((!canRemove || locked) ? ' disabled' : '') + '>削除</button>'
+              : '') +
+          '</div>' +
+          '<div class="member-grid">' +
+            '<div class="field">' +
+              '<label for="memberName_' + idx + '">名前／ニックネーム（最大30文字）</label>' +
+              '<input type="text" id="memberName_' + idx + '" maxlength="30" placeholder="ニックネーム可" value="' + escapeHtml(m.name) + '"' + (locked ? ' disabled' : '') + '>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="memberGender_' + idx + '">性別</label>' +
+              '<select id="memberGender_' + idx + '"' + (locked ? ' disabled' : '') + '>' +
+                '<option value="F"' + (m.gender === "F" ? " selected" : "") + '>女性</option>' +
+                '<option value="M"' + (m.gender === "M" ? " selected" : "") + '>男性</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="memberYear_' + idx + '">生まれ年</label>' +
+              '<input type="number" id="memberYear_' + idx + '" min="1920" max="2026" step="1" placeholder="例：1992" value="' + escapeHtml(m.birthYear) + '"' + (locked ? ' disabled' : '') + '>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    rosterState.forEach(function (_, idx) {
+      const nameEl = document.getElementById("memberName_" + idx);
+      const genEl = document.getElementById("memberGender_" + idx);
+      const yrEl = document.getElementById("memberYear_" + idx);
+
+      if (nameEl) {
+        nameEl.addEventListener("input", function () {
+          if (isRosterFrozen()) return;
+          rosterState[idx].name = nameEl.value;
+          handleRosterInputChange();
+        });
+      }
+      if (genEl) {
+        genEl.addEventListener("change", function () {
+          if (isRosterFrozen()) return;
+          rosterState[idx].gender = genEl.value === "M" ? "M" : "F";
+          handleRosterInputChange();
+        });
+      }
+      if (yrEl) {
+        yrEl.addEventListener("input", function () {
+          if (isRosterFrozen()) return;
+          rosterState[idx].birthYear = yrEl.value;
+          handleRosterInputChange();
+        });
+      }
+    });
+
+    container.querySelectorAll(".btn-remove").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (isRosterFrozen()) return;
+        if (rosterState.length <= MIN_MEMBERS) return;
+        const rIdx = Number(btn.getAttribute("data-remove-idx"));
+        rosterState.splice(rIdx, 1);
+        syncPriceUI();
+        renderRosterCards();
+        handleRosterInputChange();
+      });
+    });
+
+    syncRosterLockUI();
+  }
+
+  function buildSignatureFromMembers(members) {
+    return String(members.length) + "::" + members.map(function (m) {
+      return [
+        String(m.name || "").trim().replace(/\s+/g, " "),
+        m.gender === "M" ? "M" : "F",
+        String(m.birthYear || "").trim()
+      ].join("|");
+    }).join(";");
+  }
+
+  function clearResultScreen(hideSection) {
+    currentReportData = null;
+    clearDetailedDOM();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("groupMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("paidCompletedBanner").style.display = "none";
+    document.getElementById("freePreviewBox").style.display = "block";
+    document.getElementById("coreFlowTitle").innerText = PREVIEW_TITLE;
+    if (hideSection) {
+      document.getElementById("resultSection").style.display = "none";
+    }
+  }
+
+  function lockUnlockedReportDueToChange() {
+    isReportUnlocked = false;
+    paidRosterSignature = "";
+    try {
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+    clearResultScreen(true);
+    renderRosterCards();
+    setValidationAlert("お支払い後に人数やメンバー情報が変更されました。もう一度プレビューを押し、変更後のグループでお支払いを完了してください。");
+  }
+
+  function handleRosterInputChange() {
+    if (isRosterFrozen()) return;
+    if (isReportUnlocked && paidRosterSignature) {
+      const nowSig = buildSignatureFromMembers(rosterState);
+      if (nowSig !== paidRosterSignature) {
+        lockUnlockedReportDueToChange();
+      }
+    }
+  }
+
+  function addMember() {
+    if (isRosterFrozen()) return;
+    if (rosterState.length >= MAX_MEMBERS) return;
+    const preset = EXTRA_PRESETS[(rosterState.length - MIN_MEMBERS) % EXTRA_PRESETS.length];
+    rosterState.push({
+      name: preset.name,
+      gender: preset.gender,
+      birthYear: preset.birthYear
+    });
+    syncPriceUI();
+    renderRosterCards();
+    handleRosterInputChange();
+  }
+
+  function validateRoster() {
+    if (rosterState.length < MIN_MEMBERS || rosterState.length > MAX_MEMBERS) {
+      return "グループの人数は3〜6名で入力してください。";
+    }
+    for (let i = 0; i < rosterState.length; i++) {
+      const personLabel = i === 0 ? "1番目（ご本人）" : (i + 1) + "番目";
+      const m = rosterState[i];
+      const trimmedName = String(m.name || "").trim();
+      const rawYear = String(m.birthYear || "").trim();
+
+      if (!trimmedName) {
+        return "入力漏れ：" + personLabel + "の名前／ニックネームを入力してください。";
+      }
+      if (trimmedName.length > MAX_NAME_LEN) {
+        return personLabel + "の名前／ニックネームは30文字以内で入力してください。";
+      }
+      if (m.gender !== "F" && m.gender !== "M") {
+        return "入力漏れ：" + personLabel + "の性別を選択してください。";
+      }
+      if (!rawYear) {
+        return "入力漏れ：" + personLabel + "の生まれ年を入力してください。";
+      }
+      const yrNum = Number(rawYear);
+      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920 || yrNum > 2026) {
+        return "入力エラー：" + personLabel + "の生まれ年は4桁の数字（1920〜2026）で入力してください。";
+      }
+    }
+    return "";
+  }
+
+  function computeGroupScore(members) {
+    // 性別の組み合わせに関係なく、同じ生まれ年・同じ人数なら同じスコアになるよう性別はスコアに反映しません。
+    let yearSum = 0;
+    let yearXor = 0;
+    for (let i = 0; i < members.length; i++) {
+      const y = members[i].birthYear;
+      yearSum += y;
+      yearXor = (yearXor ^ (y * (i + 3))) & 0x7fffffff;
+    }
+    const n = members.length;
+    const raw = ((yearSum * 13 + yearXor * 17 + n * 29) % 58 + 58) % 58;
+    return 40 + raw; // 40..97
+  }
+
+  function buildComboKey(members) {
+    const years = members.map(function (m) { return Number(m.birthYear); }).sort(function (a, b) { return a - b; });
+    return years.length + ":" + years.join(",");
+  }
+
+  function hashString(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85ebca6b) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xc2b2ae35) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+
+  function createRng(seed) {
+    let t = seed >>> 0;
+    return function () {
+      t = (t + 0x6d2b79f5) >>> 0;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pickMany(pool, count, seed) {
+    const arr = pool.slice();
+    const rng = createRng(seed);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr.slice(0, Math.min(count, arr.length));
+  }
+
+  function pickOne(pool, seed) {
+    const rng = createRng(seed);
+    return pool[Math.floor(rng() * pool.length) % pool.length];
+  }
+
+  function getMemberProfile(birthYear) {
+    const y = Number(birthYear) || 0;
+    const idx = ((y % 12) + 12) % 12;
+    return MEMBER_PROFILES[idx % MEMBER_PROFILES.length];
+  }
+
+  function runPreview() {
+    const errMsg = validateRoster();
+    if (errMsg) {
+      clearResultScreen(true);
+      setValidationAlert(errMsg);
+      alert(errMsg);
+      return;
+    }
+
+    setValidationAlert("");
+
+    if (isReportUnlocked && hasVerifiedPayment()) {
+      document.getElementById("resultSection").style.display = "block";
+      unlockReportUI(false);
+      return;
+    }
+
+    const normalizedMembers = rosterState.map(function (m) {
+      return {
+        name: String(m.name || "").trim().replace(/\s+/g, " "),
+        gender: m.gender === "M" ? "M" : "F",
+        genderLabel: m.gender === "M" ? "男性" : "女性",
+        birthYear: parseInt(String(m.birthYear || "").trim(), 10)
+      };
+    });
+
+    const sig = buildSignatureFromMembers(normalizedMembers);
+    if (isReportUnlocked && paidRosterSignature && sig !== paidRosterSignature) {
+      lockUnlockedReportDueToChange();
+      return;
+    }
+
+    const comboKey = buildComboKey(normalizedMembers);
+    const comboSeed = hashString(comboKey);
+
+    const score = computeGroupScore(normalizedMembers);
+    const price = calcPriceForCount(normalizedMembers.length);
+    const isSustainable3Plus = (score >= 62) ? ((comboSeed % 5) !== 0) : ((comboSeed % 4) === 0);
+
+    const memberTraitLines = normalizedMembers.map(function (m) {
+      const prof = getMemberProfile(m.birthYear);
+      return m.name + "（" + m.birthYear + "年生・" + m.genderLabel + "）— " + prof.strength + "。" + prof.caution + "。";
+    });
+
+    const P = ADVICE_POOLS;
+    const seedOf = function (tag) { return hashString(comboKey + "|" + tag); };
+    const keepThree = pickMany(P.keepGoing, 3, seedOf("keepGoing"));
+    const hardReason = pickOne(P.hardReasons, seedOf("hardReasons#2"));
+    const maintainThree = pickMany(P.maintainTips, 3, seedOf("maintainTips"));
+    const phrasesThree = pickMany(P.phrases, 3, seedOf("phrases"));
+    const avoidedHabits = pickMany(P.avoids, 4, seedOf("avoids"));
+    const previewLine = pickOne(P.previews, seedOf("previews2"));
+    const outlookSentence = isSustainable3Plus ? pickOne(P.outlookYes, seedOf("outlookYes")) : pickOne(P.outlookNo, seedOf("outlookNo"));
+    const headlineSentence = isSustainable3Plus ? pickOne(P.headlineYes, seedOf("headlineYes")) : pickOne(P.headlineNo, seedOf("headlineNo"));
+    const closingSentence = pickOne(P.closing, seedOf("closing"));
+
+    const outlookHeadline = "まとめ：スコア " + score + "点 — " + headlineSentence;
+    const outlookDetail =
+      "グループの調和スコア：" + score + "点（" + SCORE_SCALE_TEXT + "）。" +
+      outlookSentence + closingSentence;
+
+    const namesJoined = normalizedMembers.map(function (m) { return m.name; }).join("、");
+    const metaText =
+      normalizedMembers.length + "名（" + namesJoined + "）・" + formatPrice(price);
+
+    currentReportData = {
+      sig: sig,
+      members: normalizedMembers,
+      price: price,
+      score: score,
+      isSustainable3Plus: isSustainable3Plus,
+      previewLine: previewLine,
+      metaText: metaText,
+      summaryOutlook: outlookHeadline,
+      detailOutlook: outlookDetail,
+      summaryTraits: "まとめ：メンバー" + normalizedMembers.length + "名全員のひとこと強みと、さりげない注意点です。",
+      memberTraitLines: memberTraitLines,
+      summarySustainability: "まとめ：グループを長続きさせる3つの方法と、継続が難しくなりがちな主な理由です。",
+      keepThree: keepThree,
+      hardReasons: hardReason,
+      summaryMaintenance: "まとめ：月に一度の全員の近況確認など、つながりを保つ実践的な習慣3つです。",
+      maintainThree: maintainThree,
+      summaryAction: "まとめ：気まずさを和らげるひと言3つと、避けたい習慣4つです。",
+      phrasesThree: phrasesThree,
+      avoidedHabits: avoidedHabits
+    };
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    renderReportToDOM(currentReportData, false);
+    isReportUnlocked = false;
+    document.getElementById("paidCompletedBanner").style.display = "none";
+    document.getElementById("freePreviewBox").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("coreFlowTitle").innerText = PREVIEW_TITLE;
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailOutlook").innerText = "";
+    document.getElementById("memberTraitsList").innerHTML = "";
+    document.getElementById("keepGoingList").innerHTML = "";
+    document.getElementById("detailHardReasons").innerText = "";
+    document.getElementById("maintainTipsList").innerHTML = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetMembers").innerHTML = "";
+    document.getElementById("sheetScoreScale").innerHTML = "";
+    document.getElementById("sheetOutlook").innerHTML = "";
+    document.getElementById("sheetTraits").innerHTML = "";
+    document.getElementById("sheetKeepGoing").innerHTML = "";
+    document.getElementById("sheetHardReasons").innerHTML = "";
+    document.getElementById("sheetMaintain").innerHTML = "";
+    document.getElementById("sheetPhrases").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(String(data.members.length)) + '名・' + escapeHtml(formatPrice(data.price)) + '</div>';
+    document.getElementById("userSummaryTitle").innerText =
+      "みんなの相性占い（" + data.members.map(function (m) { return m.name; }).join("、") + "）";
+    document.getElementById("groupMetaText").innerText = data.metaText;
+    document.getElementById("scoreScaleBar").innerText = SCORE_SCALE_TEXT;
+    document.getElementById("previewSummaryLine").innerText = data.previewLine;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryOutlook").innerText = "ヒント：グループのスコアと3年以上の見通しは、お支払い後に表示されます。";
+      document.getElementById("summaryTraits").innerText = "ヒント：メンバーごとのひとことスタイルは、お支払い後に表示されます。";
+      document.getElementById("summarySustainability").innerText = "ヒント：長続きさせる3つの方法と難しくなる理由は、お支払い後に表示されます。";
+      document.getElementById("summaryMaintenance").innerText = "ヒント：つながりを保つ実践的な習慣3つは、お支払い後に表示されます。";
+      document.getElementById("summaryAction").innerText = "ヒント：気まずさを和らげるひと言3つと避けたい習慣4つは、お支払い後に表示されます。";
+      clearDetailedDOM();
+      return;
+    }
+
+    document.getElementById("summaryOutlook").innerText = data.summaryOutlook;
+    document.getElementById("detailOutlook").innerText = data.detailOutlook;
+
+    document.getElementById("summaryTraits").innerText = data.summaryTraits;
+    document.getElementById("memberTraitsList").innerHTML = (data.memberTraitLines || []).map(function (line) {
+      return "<li>" + escapeHtml(line) + "</li>";
+    }).join("");
+
+    document.getElementById("summarySustainability").innerText = data.summarySustainability;
+    document.getElementById("keepGoingList").innerHTML = (data.keepThree || []).map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+    document.getElementById("detailHardReasons").innerText = data.hardReasons || "";
+
+    document.getElementById("summaryMaintenance").innerText = data.summaryMaintenance;
+    document.getElementById("maintainTipsList").innerHTML = (data.maintainThree || []).map(function (tip) {
+      return "<li>" + escapeHtml(tip) + "</li>";
+    }).join("");
+
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+    const phrases = data.phrasesThree || [];
+    document.getElementById("recommendedMessagesList").innerHTML = phrases.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">コピー</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    document.querySelectorAll("#recommendedMessagesList .btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(phrases[i] || "", btn);
+      });
+    });
+
+    document.getElementById("avoidActionsList").innerHTML = (data.avoidedHabits || []).map(function (av) {
+      return "<li>" + escapeHtml(av) + "</li>";
+    }).join("");
+
+    const namesOnly = data.members.map(function (m) { return m.name + "（" + m.birthYear + "年生）"; }).join("、");
+    document.getElementById("oneSheetTitle").innerText = "グループ相性 1枚まとめ";
+    document.getElementById("sheetMembers").innerHTML = "<strong>メンバー：</strong>" + escapeHtml(namesOnly);
+    document.getElementById("sheetScoreScale").innerHTML =
+      "<strong>グループスコア：</strong>" + escapeHtml(String(data.score)) + "点・<strong>目安：</strong>" + escapeHtml(SCORE_SCALE_TEXT);
+    document.getElementById("sheetOutlook").innerHTML = "<strong>3年以上の見通し：</strong>" + escapeHtml(data.detailOutlook || "");
+    document.getElementById("sheetTraits").innerHTML =
+      "<strong>メンバーのスタイル：</strong><ul class=\"one-sheet-sublist\">" +
+      (data.memberTraitLines || []).map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetKeepGoing").innerHTML =
+      "<strong>長続きさせる3つの方法：</strong><ul class=\"one-sheet-sublist\">" +
+      (data.keepThree || []).map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetHardReasons").innerHTML = "<strong>継続が難しくなりがちな理由：</strong>" + escapeHtml(data.hardReasons || "");
+    document.getElementById("sheetMaintain").innerHTML =
+      "<strong>維持の習慣3つ：</strong><ul class=\"one-sheet-sublist\">" +
+      (data.maintainThree || []).map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetPhrases").innerHTML =
+      "<strong>使えるひと言3つ：</strong><ul class=\"one-sheet-sublist\">" +
+      phrases.map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>避けたい習慣：</strong><ul class=\"one-sheet-sublist\">" +
+      (data.avoidedHabits || []).map(function (x) { return "<li>" + escapeHtml(x) + "</li>"; }).join("") +
+      "</ul>";
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restore = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "コピーしました";
+      setTimeout(function () { btnEl.innerText = prev || "コピー"; }, 1400);
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restore).catch(function () { fallbackCopy(text, restore); });
+    } else {
+      fallbackCopy(text, restore);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const str = String(text || "");
+    let line = "";
+    let curY = y;
+
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        continue;
+      }
+      const testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderGroupSummaryToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+
+    const fontFamily = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 32px " + fontFamily;
+    ctx.fillText("みんなの相性占い — スコア：" + data.score + "点", 88, 104);
+
+    const memberNamesStr = "メンバー：" + data.members.map(function (m) {
+      return m.name + "（" + m.birthYear + "年生）";
+    }).join("、");
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 19px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, memberNamesStr, 88, 144, width - 176, 27);
+
+    ctx.fillStyle = "#3b1d54";
+    ctx.font = "bold 17px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, "目安：" + SCORE_SCALE_TEXT, 88, y, width - 176, 25);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 6);
+    ctx.lineTo(width - 88, y + 6);
+    ctx.stroke();
+    y += 28;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("1. 3年以上の見通し", 88, y);
+    y += 29;
+    ctx.fillStyle = "#222222";
+    ctx.font = "19px " + fontFamily;
+    y = drawWrappedCanvasText(ctx, data.detailOutlook || "", 88, y, width - 176, 27) + 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("2. メンバーのスタイル", 88, y);
+    y += 29;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    for (let i = 0; i < (data.memberTraitLines || []).length; i++) {
+      y = drawWrappedCanvasText(ctx, "• " + data.memberTraitLines[i], 104, y, width - 192, 26) + 3;
+    }
+    y += 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("3. 長続きさせる法と難しい理由", 88, y);
+    y += 29;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    for (let j = 0; j < (data.keepThree || []).length; j++) {
+      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + data.keepThree[j], 104, y, width - 192, 26) + 3;
+    }
+    y = drawWrappedCanvasText(ctx, "難しい点：" + (data.hardReasons || ""), 88, y + 2, width - 176, 27) + 8;
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 22px " + fontFamily;
+    ctx.fillText("4. つながりを保つ実践的な習慣", 88, y);
+    y += 29;
+    ctx.fillStyle = "#222222";
+    ctx.font = "18.5px " + fontFamily;
+    for (let k = 0; k < (data.maintainThree || []).length; k++) {
+      if (y > height - 80) break;
+      y = drawWrappedCanvasText(ctx, (k + 1) + ". " + data.maintainThree[k], 104, y, width - 192, 26) + 3;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    return bytes;
+  }
+
+  function buildPdfFromJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header = "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadGroupOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("1枚まとめPDFをダウンロードするには、先にお支払いを完了してください。");
+      return;
+    }
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const fileName = PDF_FILE_NAME;
+    try {
+      const canvas = renderGroupSummaryToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+      if (statusEl) {
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB）を生成し、ダウンロードを開始しました。";
+      }
+    } catch (e) {
+      if (statusEl) statusEl.innerText = "PDFファイルを作成できませんでした。SafariやChromeで再度お試しください。";
+    }
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "みずほ銀行";
+    const prefixMap = {
+      "みずほ銀行": "990",
+      "三井住友銀行": "880",
+      "三菱UFJ銀行": "770",
+      "ゆうちょ銀行": "660"
+    };
+    const prefix = prefixMap[bankName] || "990";
+    badgeEl.innerText = "テスト仮想口座：" + bankName + " " + prefix + "-0041-2026-8801（바이트빈）";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "仮想口座・領収書情報";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "銀行振込・領収書情報";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    const errMsg = validateRoster();
+    if (errMsg || !currentReportData) {
+      alert(errMsg || "先にグループ相性をプレビューしてください。");
+      return;
+    }
+    const nowSig = buildSignatureFromMembers(rosterState);
+    if (nowSig !== currentReportData.sig) {
+      alert("プレビュー後にグループ情報が変更されました。グループ相性のプレビューをもう一度押してください。");
+      return;
+    }
+
+    syncPriceUI();
+    const namesSummary = currentReportData.members.map(function (m) { return m.name; }).join("、");
+    document.getElementById("modalMembersLine").innerHTML =
+      "<strong>メンバー（" + currentReportData.members.length + "名）：</strong>" + escapeHtml(namesSummary);
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) { m.classList.remove("active"); });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    const errMsg = validateRoster();
+    if (errMsg || !currentReportData) {
+      alert(errMsg || "先にグループ相性をプレビューしてください。");
+      return;
+    }
+    const nowSig = buildSignatureFromMembers(rosterState);
+    if (nowSig !== currentReportData.sig) {
+      lockUnlockedReportDueToChange();
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("デジタル提供および返金の条件に同意してください。");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("16桁のカード番号、有効期限、暗証番号の先頭2桁（テスト 00）を入力してください。");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("暗証番号の先頭2桁（テスト 00）を入力してください。");
+        return;
+      }
+      extraInfo = "スマホ決済 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("暗証番号の先頭2桁（テスト 00）を入力してください。");
+        return;
+      }
+      extraInfo = selectedPayMethod === "VIRTUAL_ACCOUNT"
+        ? document.getElementById("generatedVirtualAccount").innerText
+        : "銀行振込";
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("テスト用暗証番号の先頭は 00 です。00 を入力してください。");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "処理中...";
+
+    const dueAmount = calcPriceForCount(currentReportData.members.length);
+    const orderId = ORDER_ID_PREFIX + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(currentReportData));
+      sessionStorage.setItem(SESSION_PAYMENT_KEY, JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: dueAmount,
+        memberCount: currentReportData.members.length,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        signature: currentReportData.sig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    unlockReportUI(true);
+    alert("お支払いが完了しました（" + formatPrice(dueAmount) + "）。グループ相性の詳細がすべて表示されました。");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    syncPriceUI();
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    if (!currentReportData) return;
+    isReportUnlocked = true;
+    paidRosterSignature = currentReportData.sig;
+    renderReportToDOM(currentReportData, true);
+    document.getElementById("paidCompletedBanner").style.display = "block";
+    document.getElementById("freePreviewBox").style.display = "none";
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    document.getElementById("coreFlowTitle").innerText = UNLOCKED_TITLE;
+    renderRosterCards();
+
+    if (shouldScrollTop) {
+      const resEl = document.getElementById("resultSection");
+      if (resEl) resEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約（바이트빈）";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、바이트빈（ByteBean、以下「当社」）が提供するグループ相性鑑定サービスの利用条件を定めるものです。\n\n" +
+        "第2条（サービスおよび料金）\n1. グループ相性鑑定は3〜6名を対象とし、料金は3名 ¥2,000、4名 ¥2,500、5名 ¥3,000、6名 ¥3,500です。画面上の結果とダウンロードできる1枚まとめPDFをお届けします。\n2. 鑑定は会話のきっかけとしての参考情報であり、専門のカウンセリングや法律・金融の助言に代わるものではありません。\n\n" +
+        "第3条（キャンセル・返金）\nオーダーメイドのデジタル鑑定を閲覧する前はキャンセルのご相談を承ります。閲覧・提供後は、関連する消費者法制に基づき返金が制限される場合がありますが、二重決済・決済エラー・システム障害の場合はこの限りではありません。\n\n" +
+        "第4条（お問い合わせ）\n바이트빈（ByteBean）・bytebean.contact@gmail.com・010-9878-9918";
+    } else {
+      titleEl.innerText = "プライバシーポリシー（바이트빈）";
+      bodyEl.innerText =
+        "1. 収集する情報\n鑑定の作成とお問い合わせ対応に必要な範囲で、メンバーの名前またはニックネーム、性別、生まれ年、ご注文情報、領収書の連絡先、サポートの連絡先を収集します。\n\n" +
+        "2. 利用目的と保管期間\n収集した情報は、鑑定の提供、決済確認、利用者サポートのために使用し、サービス提供または法令上の記録保存に必要な期間だけ保管します。\n\n" +
+        "3. お問い合わせ\n바이트빈（ByteBean）・bytebean.contact@gmail.com・010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    syncPriceUI();
+    renderRosterCards();
+    clearDetailedDOM();
+
+    document.getElementById("addMemberBtn").addEventListener("click", addMember);
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadGroupOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () { selectMethod(el); });
+    });
+
+    try {
+      const payRaw = sessionStorage.getItem(SESSION_PAYMENT_KEY);
+      const repRaw = sessionStorage.getItem(SESSION_REPORT_KEY);
+      if (payRaw && repRaw) {
+        const payObj = JSON.parse(payRaw);
+        const repObj = JSON.parse(repRaw);
+        if (
+          payObj && payObj.ok === true &&
+          repObj && Array.isArray(repObj.members) &&
+          repObj.members.length >= MIN_MEMBERS && repObj.members.length <= MAX_MEMBERS &&
+          Number(payObj.amount) === calcPriceForCount(repObj.members.length)
+        ) {
+          rosterState = repObj.members.map(function (m) {
+            return { name: m.name, gender: m.gender, birthYear: String(m.birthYear) };
+          });
+          currentReportData = repObj;
+          syncPriceUI();
+          renderRosterCards();
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
