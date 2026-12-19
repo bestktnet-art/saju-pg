@@ -40,7 +40,7 @@
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
   .month-list { margin: 8px 0 12px; padding-left: 18px; font-size: 13px; color: #333; }
-  .month-list li { margin-bottom: 6px; line-height: 1.6; }
+  .month-list li { margin-bottom: 7px; line-height: 1.58; }
 
   .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
   .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
@@ -214,7 +214,7 @@
 
 <script>
 (function () {
-  const STORAGE_KEY = "saju_2027_en_paid_map_v4";
+  const STORAGE_KEY = "saju_2027_en_paid_map_v5";
   const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const ZODIAC = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
@@ -256,20 +256,56 @@
     "Honest boundaries filter out mismatched timing early, leaving room for calmer autumn conversations."
   ];
 
-  const WEALTH_BASES = [
-    "Treat 2027 as a balance-sheet year: cut recurring leaks first, then ask for higher rates backed by documented output.",
-    "Income moves in stepped waves rather than a straight climb. Keep liquid cash intact, invoice promptly, and let verified demand justify upgrades.",
-    "Career leverage comes from owning a bottleneck others ignore. Renegotiate terms after a completed milestone rather than promising extra hours upfront.",
-    "Protect margins over vanity growth in 2027. A smaller number of well-scoped clients or cleaner offers will outperform scattered experiments.",
-    "Audit subscriptions, retainers, and supplier terms in Q1. Reallocating savings into proven distribution pays off more than new tools.",
-    "2027 favors repeatable deliverables over custom one-offs. Standardize your scope before raising prices so delivery stays calm."
+  const WEALTH_CORE = [
+    "Treat 2027 as a margin-first year: trim recurring leaks before adding new software or fixed costs.",
+    "Cash flow arrives in stepped waves rather than a flat climb, so keep reserves liquid between payouts.",
+    "Your strongest financial edge in 2027 comes from simplifying offers and closing lingering receivables.",
+    "Avoid chasing noisy side bets; steady reinvestment into your highest-converting channel compounds faster.",
+    "Q1–Q2 rewards auditing contracts, pricing tiers, and billing cycles before autumn volume picks up.",
+    "Document proof of results early—2027 pays premiums for verifiable outcomes over broad promises."
   ];
 
-  const WEALTH_TAILS = [
-    "Avoid speculative side bets whenever cash reserves dip.",
-    "Hold off on hiring or lease commitments until Q2 revenue repeats.",
-    "Document deliverables in writing before starting revisions.",
-    "Keep a three-month buffer untouched for mid-year tax or timing gaps."
+  const WEALTH_EMPLOYEE = [
+    "For employees: track measurable wins monthly so you enter mid-year or annual reviews with hard numbers, not vague effort.",
+    "For employees: volunteer to fix one recurring team bottleneck—visible ownership positions you for stronger pay bands or better scope.",
+    "For employees: lock in role expectations in writing before absorbing extra duties after reorganizations.",
+    "For employees: compare total compensation (bonus, flexibility, commute cost) rather than headline base salary alone.",
+    "For employees: invest time in one portable skill that directly cuts manual work for your department.",
+    "For employees: automate routine reporting early in the quarter so you free up capacity for higher-visibility projects."
+  ];
+
+  const WEALTH_BUSINESS = [
+    "For business owners & freelancers: standardize your core package, collect deposits upfront, and drop low-margin custom requests.",
+    "For business owners & freelancers: review vendor renewals 30 days early and test a modest price lift on your top-performing offer.",
+    "For business owners & freelancers: separate tax and reserve accounts so seasonal dips never interrupt marketing or fulfillment.",
+    "For business owners & freelancers: prioritize repeat buyers and referral loops over expensive cold ad experiments.",
+    "For business owners & freelancers: write clear revision limits into every scope so scope creep does not quietly erase profits.",
+    "For business owners & freelancers: cut underperforming SKUs or retainers by summer and double down on what already sells cleanly."
+  ];
+
+  const MONTH_CAUTION_ACTIONS = [
+    "double-check contracts, auto-renewals, and small recurring charges before signing off",
+    "avoid impulse purchases or rushed vendor switches when schedules feel tight",
+    "confirm travel dates, invoices, and written terms twice so minor errors do not snowball",
+    "hold off on big commitments and keep an extra buffer day between key deadlines",
+    "review payment milestones and delivery scope in writing before starting new work",
+    "pause emotionally charged replies overnight and protect your cash reserve"
+  ];
+
+  const MONTH_OPENING_ACTIONS = [
+    "ideal window to send proposals, follow up on warm leads, and ask for clear decisions",
+    "strong stretch for visibility, networking introductions, and scheduling key reviews",
+    "favorable timing to negotiate rates, close pending agreements, and launch refined offers",
+    "good momentum for job outreach, client renewals, and finishing high-leverage projects",
+    "clear window to simplify workflows, pitch upgrades, and collect overdue confirmations",
+    "supportive stretch for collaborative projects, pricing updates, and long-term planning"
+  ];
+
+  const MONTH_MIXED_ACTIONS = [
+    "finish admin cleanup early, then push negotiations or launches into the clearer late window",
+    "pace spending and energy in the first stretch, reserving major outreach for the second half",
+    "audit what is already working early on before committing new time or budget later",
+    "keep meetings light early, then lock in key agreements once momentum stabilizes"
   ];
 
   const HEALTH_POOL = [
@@ -380,34 +416,45 @@
     const rArcOpen = rngFrom("arcOpen|" + key + "|" + inp.birthDate);
     const rArc = rngFrom("arc|" + key);
     const rLove = rngFrom("love|" + key);
-    const rWealth = rngFrom("wealth|" + key);
+    const rWCore = rngFrom("wCore|" + key);
+    const rWEmp = rngFrom("wEmp|" + key + "|" + inp.birthDate);
+    const rWBiz = rngFrom("wBiz|" + key + "|" + inp.birthHour);
     const rHealth = rngFrom("health|" + key);
     const rColor = rngFrom("color|" + key + "|" + inp.birthHour);
     const rItem = rngFrom("item|" + key);
-    const [y, m] = inp.birthDate.split("-").map(Number);
+    const [y, m, d] = inp.birthDate.split("-").map(Number);
 
     const openings = [];
     const cautions = [];
     const monthly = MONTHS.map((month, idx) => {
-      const rm = rngFrom(key + "|m|" + idx + "|" + (y % 97) + "|" + m);
+      const rm = rngFrom(`${key}|m|${idx}|${y}|${m}|${d}`);
       const roll = rm();
-      if (roll < 0.36) {
+      if (roll < 0.35) {
         cautions.push(month);
-        const start = 3 + Math.floor(rm() * 14);
-        return `${month} — Caution (days ${start}–${start + 7}): verify contracts, budgets, and commitments.`;
+        const start = 2 + Math.floor(rm() * 14);
+        const end = Math.min(28, start + 6 + Math.floor(rm() * 4));
+        const action = pick(rm, MONTH_CAUTION_ACTIONS);
+        return `${month} (days ${start}–${end}) — Caution: ${action}.`;
       }
-      if (roll < 0.82) {
+      if (roll < 0.80) {
         openings.push(month);
-        const start = 4 + Math.floor(rm() * 15);
-        return `${month} — Opening (days ${start}–${start + 8}): strong window for outreach, approvals, and execution.`;
+        const start = 3 + Math.floor(rm() * 14);
+        const end = Math.min(28, start + 6 + Math.floor(rm() * 5));
+        const action = pick(rm, MONTH_OPENING_ACTIONS);
+        return `${month} (days ${start}–${end}) — Opening: ${action}.`;
       }
-      return `${month} — Mixed (days 1–9 slower; days 18–26 clearer): pace energy early and close late.`;
+      const slowEnd = 7 + Math.floor(rm() * 5);
+      const clearStart = 16 + Math.floor(rm() * 5);
+      const clearEnd = Math.min(28, clearStart + 6 + Math.floor(rm() * 3));
+      const action = pick(rm, MONTH_MIXED_ACTIONS);
+      return `${month} (days 1–${slowEnd} slower; days ${clearStart}–${clearEnd} clearer) — Mixed: ${action}.`;
     });
 
     const color = pick(rColor, COLORS);
     const item = pick(rItem, ITEMS);
     const opener = pick(rArcOpen, ARC_OPENERS);
     const arcBody = pick(rArc, ARCS);
+    const wealthText = `${pick(rWCore, WEALTH_CORE)} ${pick(rWEmp, WEALTH_EMPLOYEE)} ${pick(rWBiz, WEALTH_BUSINESS)}`;
     const hourText = inp.birthHour === "unknown" ? "I don't know" : document.querySelector(`#birthHour option[value="${inp.birthHour}"]`).textContent;
     const genderText = inp.gender === "M" ? "Male" : inp.gender === "N" ? "Non-binary" : "Female";
 
@@ -421,7 +468,7 @@
       openings,
       cautions,
       love: pick(rLove, LOVE_POOL),
-      wealth: `${pick(rWealth, WEALTH_BASES)} ${pick(rWealth, WEALTH_TAILS)}`,
+      wealth: wealthText,
       health: `${pick(rHealth, HEALTH_POOL)} Lucky color: ${color}. Lucky item: ${item}.`,
       color,
       item
@@ -451,7 +498,7 @@
     document.getElementById("monthlyList").innerHTML = rep.monthly.map(l => `<li>${esc(l)}</li>`).join("");
     document.getElementById("summaryLove").textContent = "2027 Romance Focus";
     document.getElementById("detailLove").textContent = rep.love;
-    document.getElementById("summaryWealth").textContent = "2027 Money & Career Focus";
+    document.getElementById("summaryWealth").textContent = "2027 Money & Career Focus (Employees & Business Owners)";
     document.getElementById("detailWealth").textContent = rep.wealth;
     document.getElementById("summaryHealth").textContent = `Lucky Color: ${rep.color} · Item: ${rep.item}`;
     document.getElementById("detailHealth").textContent = rep.health;
@@ -520,21 +567,138 @@
     syncPaidStateForInput(currentInput);
   }
 
+  function drawWrapped(ctx, text, x, y, maxW, lh) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    let line = "", curY = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? `${line} ${words[i]}` : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, curY);
+        line = words[i];
+        curY += lh;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lh;
+    }
+    return curY;
+  }
+
+  function buildRealPdfFromJpeg(jpegBytes, imgW, imgH) {
+    const pageW = 595, pageH = 842, margin = 20;
+    const scale = Math.min((pageW - margin * 2) / imgW, (pageH - margin * 2) / imgH);
+    const drawW = (imgW * scale).toFixed(2);
+    const drawH = (imgH * scale).toFixed(2);
+    const drawX = (margin + (pageW - margin * 2 - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (pageH - margin * 2 - Number(drawH)) / 2).toFixed(2);
+
+    const enc = new TextEncoder();
+    const contentStream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im1 Do\nQ\n`;
+    const contentBytes = enc.encode(contentStream);
+
+    const header = enc.encode("%PDF-1.4\n");
+    const o1 = enc.encode("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    const o2 = enc.encode("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+    const o3 = enc.encode(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+    const o4Head = enc.encode(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+    const o4Tail = enc.encode("\nendstream\nendobj\n");
+    const o5Head = enc.encode(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+    const o5Tail = enc.encode("\nendstream\nendobj\n");
+
+    const chunks = [header, o1, o2, o3, o4Head, jpegBytes, o4Tail, o5Head, contentBytes, o5Tail];
+    const offsets = [0];
+    let pos = header.length;
+
+    offsets.push(pos); pos += o1.length;
+    offsets.push(pos); pos += o2.length;
+    offsets.push(pos); pos += o3.length;
+    offsets.push(pos); pos += o4Head.length + jpegBytes.length + o4Tail.length;
+    offsets.push(pos); pos += o5Head.length + contentBytes.length + o5Tail.length;
+
+    let xref = `xref\n0 6\n0000000000 65535 f \n`;
+    for (let i = 1; i <= 5; i++) {
+      xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    }
+    xref += `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${pos}\n%%EOF`;
+    chunks.push(enc.encode(xref));
+
+    const totalLen = chunks.reduce((sum, arr) => sum + arr.length, 0);
+    const out = new Uint8Array(totalLen);
+    let offset = 0;
+    for (const c of chunks) {
+      out.set(c, offset);
+      offset += c.length;
+    }
+    return out;
+  }
+
   function onPdf() {
     const inp = readInput();
     const saved = paidRecordsBySig[sig(inp)];
     if (!isUnlocked || !saved) return alert("Complete checkout for your current inputs first.");
     const r = saved.report;
-    const text = [
-      `${r.name} — 2027 Reading Summary`,
-      r.meta,
-      `1. Arc: ${r.headline} ${r.arc}`,
-      `2. Openings: ${r.openings.join(", ") || "None flagged"}`,
-      `3. Love: ${r.love}`,
-      `4. Wealth: ${r.wealth}`,
-      `5. Health: ${r.health}`
-    ].join("\n\n");
-    const blob = new Blob([text], { type: "application/pdf" });
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1240;
+    canvas.height = 1754;
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 30px Arial, sans-serif";
+    ctx.fillText(`${r.name} — 2027 Yearly Horoscope Summary`, 78, 96);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 17px Arial, sans-serif";
+    let y = drawWrapped(ctx, `${r.badge} | ${r.meta}`, 78, 132, 1084, 24) + 10;
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(78, y); ctx.lineTo(1162, y); ctx.stroke();
+    y += 26;
+
+    const drawSection = (title, body, fontSize, lineH) => {
+      ctx.fillStyle = "#2b1e38";
+      ctx.font = "bold 20px Arial, sans-serif";
+      ctx.fillText(title, 78, y);
+      y += 26;
+      ctx.fillStyle = "#222222";
+      ctx.font = `${fontSize}px Arial, sans-serif`;
+      y = drawWrapped(ctx, body, 78, y, 1084, lineH) + 12;
+    };
+
+    drawSection("1. 2027 Overall Arc", `${r.headline} ${r.arc}`, 16, 23);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 20px Arial, sans-serif";
+    ctx.fillText("2. Month-by-Month Windows", 78, y);
+    y += 24;
+    ctx.fillStyle = "#222222";
+    ctx.font = "14.5px Arial, sans-serif";
+    for (const line of r.monthly) {
+      y = drawWrapped(ctx, `• ${line}`, 84, y, 1072, 20) + 3;
+    }
+    y += 10;
+
+    drawSection("3. Love & Relationships in 2027", r.love, 16, 23);
+    drawSection("4. Wealth & Career (Employees & Business Owners)", r.wealth, 15.5, 22);
+    drawSection("5. Health in 2027, Lucky Color & Key Item", r.health, 16, 23);
+
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    const binStr = atob(dataUrl.split(",")[1]);
+    const jpegBytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) jpegBytes[i] = binStr.charCodeAt(i);
+
+    const pdfBytes = buildRealPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
+    const blob = new Blob([pdfBytes], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -542,7 +706,7 @@
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
 
   window.addEventListener("DOMContentLoaded", () => {
