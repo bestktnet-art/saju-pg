@@ -483,7 +483,7 @@
     "Bengal": { adj: "active and adventurous", link: "High energy makes interactive play especially engaging." },
     "Persian": { adj: "calm and low-key", link: "A quiet space free of sudden commotion helps them stay content." },
     "Mixed Breed": { adj: "flexible and adaptable", link: "A balanced mix of traits helps them adjust smoothly to everyday life." },
-    "Other": { adj: "distinctive in pace", link: "They follow a personal rhythm that shines best with patient care." }
+    "Other": { adj: "distinctive", link: "They follow a personal rhythm that shines best with patient care." }
   };
 
   const ELEMENT_COLOR = {
@@ -531,7 +531,9 @@
   function articleBefore(wordOrPhrase) {
     const cleaned = String(wordOrPhrase || "").trim().replace(/^(a|an)\s+/i, "");
     const firstWord = cleaned.split(/\s+/)[0].toLowerCase();
-    if (/^(a|e|i|o|u)/.test(firstWord)) return "an ";
+    if (/^(hour|honest|honor|honour|heir|herb)/.test(firstWord)) return "an ";
+    if (/^(uni|use|usu|user|usur|euro|one|once|ewe|ubiq|ukulele|utop)/.test(firstWord)) return "a ";
+    if (/^[aeiou]/.test(firstWord)) return "an ";
     return "a ";
   }
 
@@ -684,7 +686,7 @@
 
     const itemReasons = (colorPlan.items || []).map(function (entry) { return entry.reason; }).join(" ");
     return (
-      baseRel + " Try " + colorPlan.colorName + " as your lucky color across " + colorPlan.itemNamesText +
+      baseRel + " Try " + colorPlan.colorName + " as your lucky color for " + colorPlan.itemNamesText +
       " (" + colorPlan.items.length + " items). " + itemReasons
     );
   }
@@ -932,15 +934,15 @@
     const healthDates = calcHealthDates(now, petCycle.element, resolvedAge, seed);
     const elementDesc = ELEMENT_FLOW[petCycle.element] || ELEMENT_FLOW["Earth"];
     const formattedElementPhrase = formatArticleNoun(elementDesc);
-    const formattedStagePhrase = formatArticleNoun(stageLabel);
+    const formattedStagePhrase = formatArticleNoun(stageLabel.charAt(0).toLowerCase() + stageLabel.slice(1));
     const breedProfile = BREED_TEMPERAMENT[selectedBreed] || BREED_TEMPERAMENT["Other"];
 
     const summaryPersonality =
-      "Summary: " + yearPrefix + " " + petCycle.zodiac + " " + speciesLabel + " " + petName +
-      " has a " + breedProfile.adj + " streak and is settling into " + formattedStagePhrase + " rhythm.";
+      "Summary: " + petName + " the " + speciesLabel + " (" + yearPrefix + ", Year of the " + petCycle.zodiac + ")" +
+      " has " + articleBefore(breedProfile.adj) + breedProfile.adj + " streak and is settling into " + formattedStagePhrase + " rhythm.";
 
     const detailPersonality =
-      petName + " (" + speciesLabel + " · " + yearPrefix + ", " + petCycle.zodiac + ") blends a " + breedProfile.adj +
+      petName + " (" + speciesLabel + " · " + yearPrefix + ", Year of the " + petCycle.zodiac + ") blends " + articleBefore(breedProfile.adj) + breedProfile.adj +
       " personality with " + formattedElementPhrase + ". " + breedProfile.link + " " +
       "In " + formattedStagePhrase + " stage, keeping daily activity and quiet rest balanced helps " +
       petName + " stay relaxed and confident.";
@@ -966,14 +968,14 @@
       "Summary: Stay extra mindful through " + healthDates.cautionEndStr + ", with smoother momentum from " + healthDates.afterStartStr + ".";
     const detailHealth =
       "Stay extra mindful through " + healthDates.cautionEndStr + ", with smoother daily momentum opening from " + healthDates.afterStartStr + ". " +
-      "Around a " + petCycle.element + " rhythm and " + formattedStagePhrase + " stage, pay steady attention to everyday comfort and routine changes. " +
+      "Around " + articleBefore(petCycle.element) + petCycle.element + " rhythm and " + formattedStagePhrase + " stage, pay steady attention to everyday comfort and routine changes. " +
       "These dates are general guideposts rather than medical advice, so check with a veterinarian if you notice lasting changes in appetite, energy, or digestion.";
 
     const colorPlan = buildColorItemsPrescription(petCycle.element, ownerElement, species, seed);
     const bondText = describeBondRelation(petName, petCycle.element, ownerElement, colorPlan);
 
     const summaryBond =
-      "Summary: Lucky color is " + colorPlan.colorName + " across " + colorPlan.itemNamesText +
+      "Summary: Lucky color is " + colorPlan.colorName + " for " + colorPlan.itemNamesText +
       " (" + colorPlan.items.length + " items) for " + petName + " and " + ownerName + ".";
     const detailBond =
       bondText + " Giving " + petName + " room to approach when ready and stepping back when they want space helps your bond grow naturally.";

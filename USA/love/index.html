@@ -583,7 +583,9 @@
 
   function indefiniteArticleFor(nounPhrase) {
     const firstWord = String(nounPhrase || "").trim().split(/\s+/)[0].toLowerCase();
-    if (/^(a|e|i|o|u)/.test(firstWord)) return "an ";
+    if (/^(hour|honest|honor|honour|heir|herb)/.test(firstWord)) return "an ";
+    if (/^(uni|use|usu|user|usur|euro|one|once|ewe|ubiq|ukulele|utop)/.test(firstWord)) return "a ";
+    if (/^[aeiou]/.test(firstWord)) return "an ";
     return "a ";
   }
 
@@ -602,7 +604,6 @@
     const paM = PARTNER_TRAITS_MALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_MALE_VIEW.length];
     const paW = PARTNER_REASONS_EN[(idx * 5 + jIdx + 1) % PARTNER_REASONS_EN.length];
     const plaA = PLACES_EN[(idx * 7 + gIdx) % PLACES_EN.length];
-    const placeArticleA = indefiniteArticleFor(plaA.place);
 
     const msgsA = [
       MSG_A_POOL[(idx * 3 + 0) % MSG_A_POOL.length],
@@ -627,12 +628,12 @@
       msgs: msgsA,
       avoids: avoidsA,
       sumEnergy: "Summary: Keep your tone warm and notice steady sincerity close to your daily life.",
-      sumMatch: "Summary: Talk without pressure at " + plaA.place + " with someone who shares your pace.",
+      sumMatch: "Summary: Talk without pressure with someone who shares your pace at " + plaA.place + ".",
       sumStance: "Summary: Step closer when replies stay even, and pause when space stretches out.",
       sumAction: "Summary: Open with a light hello and avoid rushing labels or chasing fast replies.",
       sheetEnergy: "Add warm, unhurried phrasing and look closely at steady people already nearby.",
-      sheetMatchFemale: "Meet " + paF + " at " + placeArticleA + plaA.place + ".",
-      sheetMatchMale: "Meet " + paM + " at " + placeArticleA + plaA.place + ".",
+      sheetMatchFemale: "A great fit for you is " + paF + ". Meet at " + plaA.place + ".",
+      sheetMatchMale: "A great fit for you is " + paM + ". Meet at " + plaA.place + ".",
       sheetStance: "Move closer when reply rhythms stay steady; give room when quiet stretches last."
     };
 
@@ -640,7 +641,6 @@
     const pbM = PARTNER_TRAITS_MALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_MALE_VIEW.length];
     const pbW = PARTNER_REASONS_EN[(idx * 11 + gIdx + 4) % PARTNER_REASONS_EN.length];
     const plb = PLACES_EN[(idx * 3 + jIdx + 2) % PLACES_EN.length];
-    const placeArticleB = indefiniteArticleFor(plb.place);
 
     const msgsB = [
       MSG_B_POOL[(idx * 3 + 0) % MSG_B_POOL.length],
@@ -669,8 +669,8 @@
       sumStance: "Summary: Take a step closer when mutual check-ins and easy conversation continue.",
       sumAction: "Summary: Send a warm, simple message and skip hasty assumptions or nudging.",
       sheetEnergy: "Use an unhurried tone and watch for quiet reliability beneath first impressions.",
-      sheetMatchFemale: "Have an easy chat with " + pbF + " at " + placeArticleB + plb.place + ".",
-      sheetMatchMale: "Have an easy chat with " + pbM + " at " + placeArticleB + plb.place + ".",
+      sheetMatchFemale: "A natural match for you is " + pbF + ". Have an easy chat at " + plb.place + ".",
+      sheetMatchMale: "A natural match for you is " + pbM + ". Have an easy chat at " + plb.place + ".",
       sheetStance: "Step forward when warmth is mutual; hold steady when hesitation lingers."
     };
   }
@@ -853,7 +853,7 @@
       detailText:
         "Keep your everyday routine calm through " + pStr + ", with new connection momentum opening around " + oStr + ". " +
         "Around that window, " + win.phrase + ". " +
-        "Even on the same date, " + elemArticle + elemName + "-leaning rhythm and a " + dictRef.rhythmName +
+        "Even on the same date, " + elemArticle + elemName + "-leaning rhythm and " + indefiniteArticleFor(dictRef.rhythmName) + dictRef.rhythmName +
         " feel the shift in their own way."
     };
   }

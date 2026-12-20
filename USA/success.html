@@ -44,7 +44,7 @@
     window.location.href = "index.html";
   });
 
-  if (Math.abs(resolvedAmount - EXPECTED_AMOUNT) > 0.001) {
+  if (!isFinite(resolvedAmount) || Math.abs(resolvedAmount - EXPECTED_AMOUNT) > 0.001) {
     titleEl.innerText = "Please check the payment amount";
     titleEl.classList.add("err");
     descEl.innerText = "The payment amount does not match the expected $20 total. Please return to the previous page and check again.";

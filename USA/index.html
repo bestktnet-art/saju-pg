@@ -573,6 +573,14 @@
     "Staying comfortable in your own pace makes honest talks easier on both sides."
   ];
 
+  function indefiniteArticleFor(wordOrPhrase) {
+    const firstWord = String(wordOrPhrase || "").trim().split(/\s+/)[0].toLowerCase();
+    if (/^(hour|honest|honor|honour|heir|herb)/.test(firstWord)) return "an ";
+    if (/^(uni|use|usu|user|usur|euro|one|once|ewe|ubiq|ukulele|utop)/.test(firstWord)) return "a ";
+    if (/^[aeiou]/.test(firstWord)) return "an ";
+    return "a ";
+  }
+
   const DICT_A_EN = {};
   const DICT_B_EN = {};
 
@@ -582,7 +590,7 @@
     const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
     const flowName = DAY_FLOW_NAMES_EN[idx];
     const oh = OHANG_EN[gIdx] || "Earth";
-    const article = (oh === "Earth") ? "an " : "a ";
+    const article = indefiniteArticleFor(oh);
 
     const paF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_FEMALE_VIEW.length];
     const paM = PARTNER_TRAITS_MALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_MALE_VIEW.length];
@@ -612,12 +620,12 @@
       msgs: msgsA,
       avoids: avoidsA,
       sumEnergy: "Summary: Keep your tone unhurried and notice steady sincerity close by.",
-      sumMatch: "Summary: Talk without pressure at " + plaA.place + " with someone whose pace fits yours.",
+      sumMatch: "Summary: Talk without pressure with someone whose pace fits yours at " + plaA.place + ".",
       sumStance: "Summary: Step closer when replies stay even, and pause when space stretches out.",
       sumAction: "Summary: Open with a light note and skip rushing conclusions or chasing fast replies.",
       sheetEnergy: "Keep messages warm and unhurried while noticing steady sincerity close by.",
-      sheetMatchFemale: "Connect over a calm talk at " + plaA.place + " with " + paF + ".",
-      sheetMatchMale: "Connect over a calm talk at " + plaA.place + " with " + paM + ".",
+      sheetMatchFemale: "A steadier fit is " + paF + ". Connect over a calm talk at " + plaA.place + ".",
+      sheetMatchMale: "A steadier fit is " + paM + ". Connect over a calm talk at " + plaA.place + ".",
       sheetStance: "Move forward when replies stay steady; give room when quiet stretches last."
     };
 
@@ -653,8 +661,8 @@
       sumStance: "Summary: Reopen contact gently and take a step closer when mutual warmth continues.",
       sumAction: "Summary: Send a simple, grounded note and avoid hasty assumptions or nudging for answers.",
       sheetEnergy: "Choose a calm tone and watch for quiet dependability beneath first impressions.",
-      sheetMatchFemale: "Have an easy conversation at " + plb.place + " with " + pbF + ".",
-      sheetMatchMale: "Have an easy conversation at " + plb.place + " with " + pbM + ".",
+      sheetMatchFemale: "A natural fit is " + pbF + ". Have an easy conversation at " + plb.place + ".",
+      sheetMatchMale: "A natural fit is " + pbM + ". Have an easy conversation at " + plb.place + ".",
       sheetStance: "Step forward when warmth is mutual; hold steady when hesitation lingers."
     };
   }
@@ -827,7 +835,7 @@
       detailText:
         "Keep your everyday routine calm through " + pStr + ", with clearer reconnection momentum opening around " + oStr + ". " +
         "Around that window, " + win.phrase + ". " +
-        "Even on the same date, a " + dayOhang + "-leaning rhythm and a " + dictRef.flowName +
+        "Even on the same date, " + indefiniteArticleFor(dayOhang) + dayOhang + "-leaning rhythm and " + indefiniteArticleFor(dictRef.flowName) + dictRef.flowName +
         " feel the shift in their own way."
     };
   }
