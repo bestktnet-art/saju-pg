@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내게 맞는 집은 어디일까? | 주거지 풍수 풀이</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  .helper-note strong { color: #3b1d54; }
+  .validation-alert { display: none; margin-top: 12px; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; line-height: 1.55; }
+
+  /* 결과 영역 */
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .relock-notice { display: none; background: #fff8e6; border: 1px solid #e6c36a; color: #7a5200; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-bottom: 14px; line-height: 1.55; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; line-height: 1.6; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+
+  /* 미리보기 잠금 영역 */
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; position: relative; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+
+  .lock-veil { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: absolute; inset: 0; z-index: 3; padding: 24px; text-align: center; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.58) 35%, rgba(255,255,255,0.86) 100%); }
+  .locked-content.unlocked .lock-veil { display: none; }
+  .lock-veil .lock-icon { font-size: 34px; line-height: 1; }
+  .lock-veil .lock-msg { font-size: 14px; font-weight: 800; color: #3b1d54; background: #f4eef9; border: 1px solid #d9c8ea; padding: 10px 14px; border-radius: 10px; line-height: 1.5; }
+  .lock-veil .lock-sub { font-size: 12px; color: #5b2c83; font-weight: 700; }
+  .secret-body { transition: filter 0.2s ease; }
+  .locked-content:not(.unlocked) .secret-body { filter: blur(7px); opacity: 0.55; pointer-events: none; user-select: none; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .oheng-bars { margin: 10px 0 12px; display: flex; flex-direction: column; gap: 6px; }
+  .oheng-row { display: grid; grid-template-columns: 58px 1fr 44px; align-items: center; gap: 8px; font-size: 12.5px; }
+  .oheng-name { font-weight: 800; color: #3b1d54; }
+  .oheng-track { height: 12px; background: #f0ecf5; border-radius: 999px; overflow: hidden; }
+  .oheng-fill { display: block; height: 100%; border-radius: 999px; }
+  .oheng-0 { background: #2f9e44; }
+  .oheng-1 { background: #e8590c; }
+  .oheng-2 { background: #c49a2c; }
+  .oheng-3 { background: #868e96; }
+  .oheng-4 { background: #1c7ed6; }
+  .oheng-val { text-align: right; font-weight: 700; color: #444; }
+
+  .tip-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .tip-list li { margin-bottom: 6px; line-height: 1.65; }
+  .cautions-list { margin: 8px 0 12px; padding-left: 18px; color: #444; font-size: 13px; }
+  .cautions-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  /* 한 장 요약 카드 */
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 13px; color: #666; margin-bottom: 14px; line-height: 1.55; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  /* PDF 다운로드 영역 */
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  /* 동의 체크 및 결제 패널 */
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  /* 결제 모달 & 약관 모달 */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.7; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>내게 맞는 집은 어디일까?</h1>
+    <p>닉네임과 생년월일만 입력하면, 사주 오행으로 보는 나에게 편안한 주거지 다섯 가지를 살펴봅니다.</p>
+  </div>
+
+  <!-- 닉네임 · 성별 · 생년월일 · 태어난 시간 입력 -->
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">닉네임 (실명 불필요)</label>
+        <input type="text" id="userName" maxlength="20" placeholder="예: 하늘바람" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gender">성별</label>
+        <select id="gender">
+          <option value="F">여성</option>
+          <option value="M">남성</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">양력 / 음력</label>
+        <select id="calendarType">
+          <option value="solar" selected>양력</option>
+          <option value="lunar">음력</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">생년월일</label>
+        <input type="date" id="birthDate" value="">
+      </div>
+      <div class="field">
+        <label for="birthHour">태어난 시간</label>
+        <select id="birthHour">
+          <option value="unknown" selected>모름 (시간 미상)</option>
+          <option value="0">자시 (23:30~01:29)</option>
+          <option value="1">축시 (01:30~03:29)</option>
+          <option value="2">인시 (03:30~05:29)</option>
+          <option value="3">묘시 (05:30~07:29)</option>
+          <option value="4">진시 (07:30~09:29)</option>
+          <option value="5">사시 (09:30~11:29)</option>
+          <option value="6">오시 (11:30~13:29)</option>
+          <option value="7">미시 (13:30~15:29)</option>
+          <option value="8">신시 (15:30~17:29)</option>
+          <option value="9">유시 (17:30~19:29)</option>
+          <option value="10">술시 (19:30~21:29)</option>
+          <option value="11">해시 (21:30~23:29)</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">
+      ※ <strong>닉네임이면 돼요. 실명은 필요 없어요.</strong> 입력하신 내용은 이 화면 안에서 풀이에만 사용되고 따로 저장·전송되지 않습니다.<br>
+      ※ 1~2월 초순(입춘 전) 출생자는 명리 기준으로 전년도 생년이 적용됩니다. 음력 생일은 양력으로 환산해 계산합니다(1900~2050년). 만 17세 이하(남녀 모두)는 상세 풀이가 제한됩니다.
+    </div>
+
+    <div class="validation-alert" id="validationAlert" role="alert"></div>
+
+    <button type="button" class="btn-primary" id="previewBtn">주거지 풍수 미리보기</button>
+  </div>
+
+  <!-- 결과 및 무료 맛보기 + 잠금 -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 다섯 가지 주거지 풀이와 실천 팁이 모두 열렸습니다.</div>
+    <div class="relock-notice" id="relockNotice" role="status">입력 정보가 바뀌어 풀이가 다시 잠겼습니다. 변경된 정보로 「주거지 풍수 미리보기」를 다시 확인해 주세요.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <!-- 만 17세 이하 이용 제한 안내 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>만 17세 이하 풀이 불가 안내</h3>
+      <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 주거지 풍수 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <!-- 무료 맛보기 영역 -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">[무료 맛보기] 주거지 풍수 핵심 흐름 요약</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- 잠금 영역: 결제 전에는 핵심 답과 이유를 DOM에 넣지 않고 흐림 처리 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <div class="lock-veil" id="lockVeil" aria-hidden="true">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-msg">다섯 가지 주거지 답과 구체적 이유는<br>결제 후 공개됩니다</div>
+            <div class="lock-sub">주택 형태 · 방향 · 층 · 생활 환경 · 자가/임대</div>
+          </div>
+
+          <div class="secret-body" id="secretBody">
+            <h4>1. 어떤 집이 어울릴까 — 주택 형태</h4>
+            <div class="one-line-summary" id="summaryHouseType">결제 후 공개되는 주택 형태 판정과 이유입니다.</div>
+            <div class="unlocked-details" id="detailHouseTypeWrap">
+              <p id="detailHouseType"></p>
+            </div>
+
+            <h4>2. 집이 향할 방향</h4>
+            <div class="one-line-summary" id="summaryDirection">결제 후 공개되는 추천 방향과 이유입니다.</div>
+            <div class="unlocked-details" id="detailDirectionWrap">
+              <p id="detailDirection"></p>
+            </div>
+
+            <h4>3. 몇 층이 좋을까 — 추천 층</h4>
+            <div class="one-line-summary" id="summaryFloor">결제 후 공개되는 추천 층과 이유입니다.</div>
+            <div class="unlocked-details" id="detailFloorWrap">
+              <p id="detailFloor"></p>
+            </div>
+
+            <h4>4. 어떤 환경에서 살까 — 생활 환경</h4>
+            <div class="one-line-summary" id="summaryEnvironment">결제 후 공개되는 생활 환경 판정과 이유입니다.</div>
+            <div class="unlocked-details" id="detailEnvironmentWrap">
+              <p id="detailEnvironment"></p>
+            </div>
+
+            <h4>5. 자가 vs 임대</h4>
+            <div class="one-line-summary" id="summaryOwnership">결제 후 공개되는 자가·임대 판정과 이유입니다.</div>
+            <div class="unlocked-details" id="detailOwnershipWrap">
+              <p id="detailOwnership"></p>
+            </div>
+
+            <div class="unlocked-details" id="paidExtraSection">
+              <h4>6. 명리·오행 근거 자세히 보기</h4>
+              <div class="oheng-bars" id="ohengBars"></div>
+              <p id="detailOheng"></p>
+
+              <h4>7. 지금 살고 있는 집에서 바꾸면 좋은 것</h4>
+              <ul class="tip-list" id="homeTipsList"></ul>
+
+              <h4>8. 이 집을 고를 때 참고할 점</h4>
+              <ul class="cautions-list" id="cautionsList"></ul>
+
+              <!-- 한 장 요약 카드 -->
+              <div class="one-sheet-card" id="oneSheetSummaryCard">
+                <div class="one-sheet-title" id="oneSheetTitle">주거지 풍수 한 장 요약</div>
+                <div class="one-sheet-row" id="sheetHouseType"></div>
+                <div class="one-sheet-row" id="sheetDirection"></div>
+                <div class="one-sheet-row" id="sheetFloor"></div>
+                <div class="one-sheet-row" id="sheetEnvironment"></div>
+                <div class="one-sheet-row" id="sheetOwnership"></div>
+                <div class="one-sheet-row" id="sheetTips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>결제를 하시면 다섯 가지 주거지 풀이와 이유, 지금 집에서 바꿀 점, 한 장 요약 PDF를 드립니다</p>
+        <span>주택 형태 · 방향 · 층 · 생활 환경 · 자가/임대 전체 열람 + 명리·오행 근거 + 실천 팁</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 전체 풀이 보기</button>
+      </div>
+
+      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 입력 폼과 푸터를 제외한 결과 한 장 요약 PDF(.pdf)가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- 서비스 이용 및 환불 유의사항 -->
+    <div class="notice-box">
+      <strong>이용 및 환불 안내</strong>
+      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
+      · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주 오행·풍수지리 참고 리포트 화면 및 한 장 요약 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 풍수지리 풀이는 전통 명리·오행 참고 및 마음 돌봄 콘텐츠이며, 전문적인 의료·법률·투자·부동산 계약 판단을 대체하지 않습니다.<br>
+      · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.<br>
+      · 닉네임(실명 아님)·성별·생년월일·출생시간은 풀이 계산을 위해서만 사용되며, 실명이나 주소는 수집하지 않습니다.
+    </div>
+  </div>
+
+  <!-- 하단 사업자 정보 (Footer) -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
+      사업자등록번호: 371-03-04592 | 통신판매업 신고번호: 신고 준비 중<br>
+      사업장 소재지: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      고객문의: bytebean.contact@gmail.com | 연락처: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">이용약관</button>
+      <button type="button" id="openPrivacyBtn">개인정보처리방침</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 결제창 모달 -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>안전 결제</h3>
+    <div class="order-summary">
+      <div><strong>상품명:</strong> 주거지 풍수 정밀 풀이 (디지털 리포트)</div>
+      <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
+    </div>
+
+    <!-- 신용카드 선택 화면 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>신용카드 결제 정보 입력</strong>
+      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <select id="cardIssuerSelect">
+        <option value="KB국민카드" selected>KB국민카드</option>
+        <option value="신한카드">신한카드</option>
+        <option value="BC카드">BC카드</option>
+        <option value="삼성카드">삼성카드</option>
+        <option value="현대카드">현대카드</option>
+        <option value="롯데카드">롯데카드</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- 간편결제 선택 화면 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>간편결제 수단 선택</strong>
+      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <select id="easyPayProviderSelect">
+        <option value="네이버페이" selected>네이버페이</option>
+        <option value="카카오페이">카카오페이</option>
+        <option value="토스페이">토스페이</option>
+        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
+        <option value="페이코">페이코</option>
+      </select>
+      <div class="easy-pay-note">
+        · 네이버페이, 카카오페이, 토스페이 등 간편결제 화면 흐름을 시뮬레이션합니다.<br>
+        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <select id="virtualBankSelect">
+          <option value="KB국민은행" selected>KB국민은행</option>
+          <option value="신한은행">신한은행</option>
+          <option value="NH농협은행">NH농협은행</option>
+          <option value="우리은행">우리은행</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
+        <div><strong>예금주:</strong> (주)바이트빈</div>
+        <div><strong>입금액:</strong> 19,900원</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">현금영수증 발급 신청</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>소득공제용 (개인)</option>
+        <option value="EXPENSE">지출증빙용 (사업자)</option>
+        <option value="NONE">미발급</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 약관/개인정보 모달 -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">안내</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 풍수지리 풀이 엔진 프로토타입 (테스트용)
+var CHEONGAN_SHORT = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var JIJI = ["자(子)","축(丑)","인(寅)","묘(卯)","진(辰)","사(巳)","오(午)","미(未)","신(申)","유(酉)","술(戌)","해(亥)"];
+var JIJI_SHORT = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var DDI_NAME = ["쥐띠","소띠","호랑이띠","토끼띠","용띠","뱀띠","말띠","양띠","원숭이띠","닭띠","개띠","돼지띠"];
+var ELEM_KO = ["목","화","토","금","수"];
+var ELEM_HJ = ["木","火","土","金","水"];
+var ELEM_TRAIT = ["성장·시작·유연함","활기·열정·표현","안정·중재·대지","결단·정리·질서","지혜·유연·휴식"];
+var ELEM_COLOR = ["푸른색·초록색","붉은색·주황색","황토색·베이지색","흰색·은색·회색","검은색·파란색"];
+var ELEM_SEASON = ["봄","여름","환절기","가을","겨울"];
+var ELEM_DIR_LABEL = ["동쪽","남쪽","중앙(남서쪽)","서쪽","북쪽"];
+var STEM_ELEM = [0,0,1,1,2,2,3,3,4,4];
+var BRANCH_HIDDEN = [
+  [{e:4,w:100}],
+  [{e:2,w:60},{e:4,w:30},{e:3,w:10}],
+  [{e:0,w:60},{e:1,w:30},{e:2,w:10}],
+  [{e:0,w:100}],
+  [{e:2,w:60},{e:0,w:30},{e:4,w:10}],
+  [{e:1,w:60},{e:3,w:30},{e:2,w:10}],
+  [{e:1,w:70},{e:2,w:30}],
+  [{e:2,w:60},{e:1,w:30},{e:0,w:10}],
+  [{e:3,w:60},{e:4,w:30},{e:2,w:10}],
+  [{e:3,w:100}],
+  [{e:2,w:60},{e:3,w:30},{e:1,w:10}],
+  [{e:4,w:70},{e:0,w:30}]
+];
+
+function produces(i) { return (i + 1) % 5; }
+function producedBy(i) { return (i + 4) % 5; }
+function controls(i) { return (i + 2) % 5; }
+function controlledBy(i) { return (i + 3) % 5; }
+
+function hasBatchim(str) {
+  var s = String(str || "").trim();
+  if (!s) return false;
+  var c = s.charCodeAt(s.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return false;
+  return ((c - 0xAC00) % 28) !== 0;
+}
+function hJosa(word, kind) {
+  var s = String(word || "").trim();
+  if (!s) return "";
+  var hasB = hasBatchim(s);
+  if (kind === "이") return s + (hasB ? "이" : "가");
+  if (kind === "을") return s + (hasB ? "을" : "를");
+  if (kind === "은") return s + (hasB ? "은" : "는");
+  if (kind === "으로") return s + (hasB ? "으로" : "로");
+  if (kind === "과") return s + (hasB ? "과" : "와");
+  return s;
+}
+function E(i, kind) {
+  var base = ELEM_KO[i];
+  var suf = kind ? hJosa(base, kind).slice(base.length) : "";
+  return base + "(" + ELEM_HJ[i] + ")" + suf;
+}
+function EJ(i) { return ELEM_KO[i] + "(" + ELEM_HJ[i] + ")"; }
+
+var LUNAR_YEAR_MIN = 1900;
+var LUNAR_YEAR_MAX = 2050;
+var LUNAR_BASE_UTC = Date.UTC(1900, 0, 31); // 음력 1900-01-01 = 양력 1900-01-31
+var LUNAR_DATA = [0x830084bd,0x82c404ae,0x82c60a57,0x82fe554d,0xc2c40d26,0x82c60d95,0x83014655,0x82c4056a,0xc2c609ad,0x8300255d,0x82c404ae,0x83006a5b,0xc2c40a4d,0x82c40d25,0x83005da9,0x82c60b55,0xc2c4056a,0x83002ada,0x82c6095d,0x830074bb,0xc2c4049b,0x82c40a4b,0x83005b4b,0x82c406a9,0xc2c40ad4,0x83024bb5,0x82c402b6,0x82c6095b,0xc3002537,0x82c40497,0x82fe6656,0x82c40e4a,0xc2c60ea5,0x830156a9,0x82c605b5,0x82c402b6,0xc30138ae,0x82c4092e,0x83017c8d,0x82c40c95,0xc2c40d4a,0x83016d8a,0x82c60b69,0x82c6056d,0xc301425b,0x82c4025d,0x82c4092d,0x83002d2b,0xc2c40a95,0x83007d55,0x82c40b4a,0x82c60b55,0xc3015555,0x82c604db,0x82c4025b,0x83013857,0xc2c4052b,0x83008a9b,0x82c40695,0x82c406aa,0xc3006aea,0x82c60ab5,0x82c404b6,0x83004aae,0xc2c60a57,0x82c40527,0x82fe3726,0x82c60d95,0xc30076b5,0x82c4056a,0x82c609ad,0x830054dd,0xc2c404ae,0x82c40a4e,0x83004d4d,0x82c40d25,0xc3008d59,0x82c40b54,0x82c60d6a,0x8301695a,0xc2c6095b,0x82c4049b,0x83004a9b,0x82c40a4b,0xc300ab27,0x82c406a5,0x82c406d4,0x83026b75,0xc2c402b6,0x82c6095b,0x830054b7,0x82c40497,0xc2c4064b,0x82fe374a,0x82c60ea5,0x830086d9,0xc2c605ad,0x82c402b6,0x8300596e,0x82c4092e,0xc2c40c96,0x83004e95,0x82c40d4a,0x82c60da5,0xc3002755,0x82c4056c,0x83027abb,0x82c4025d,0xc2c4092d,0x83005cab,0x82c40a95,0x82c40b4a,0xc3013b4a,0x82c60b55,0x8300955d,0x82c404ba,0xc2c60a5b,0x83005557,0x82c4052b,0x82c40a95,0xc3004b95,0x82c406aa,0x82c60ad5,0x830026b5,0xc2c404b6,0x83006a6e,0x82c60a57,0x82c40527,0xc2fe56a6,0x82c60d93,0x82c405aa,0x83003b6a,0xc2c6096d,0x8300b4af,0x82c404ae,0x82c40a4d,0xc3016d0d,0x82c40d25,0x82c40d52,0x83005dd4,0xc2c60b6a,0x82c6096d,0x8300255b,0x82c4049b,0xc3007a57,0x82c40a4b,0x82c40b25,0x83015b25,0xc2c406d4,0x82c60ada,0x830138b6];
+function lunarYearDays(v) { return (v >> 17) & 0x1FF; }
+function lunarLeapMonth(v) { return (v >> 12) & 0xF; }
+function lunarLeapDays(v) { return ((v >> 16) & 1) ? 30 : 29; }
+function lunarMonthDays(v, m) { return ((v >> (12 - m)) & 1) ? 30 : 29; }
+function solarFromLunar(lunarYear, lunarMonth, lunarDay) {
+  if (!(lunarYear >= LUNAR_YEAR_MIN && lunarYear <= LUNAR_YEAR_MAX)) return null;
+  if (!(lunarMonth >= 1 && lunarMonth <= 12) || !(lunarDay >= 1 && lunarDay <= 30)) return null;
+  var v = LUNAR_DATA[lunarYear - LUNAR_YEAR_MIN];
+  if (lunarDay > lunarMonthDays(v, lunarMonth)) return null;
+  var days = 0;
+  for (var yy = LUNAR_YEAR_MIN; yy < lunarYear; yy++) days += lunarYearDays(LUNAR_DATA[yy - LUNAR_YEAR_MIN]);
+  for (var mm = 1; mm < lunarMonth; mm++) days += lunarMonthDays(v, mm);
+  var lp = lunarLeapMonth(v);
+  if (lp > 0 && lp < lunarMonth) days += lunarLeapDays(v);
+  days += (lunarDay - 1);
+  var dt = new Date(LUNAR_BASE_UTC + days * 86400000);
+  return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+}
+
+var DIR_ANSWER = [
+  { name: "동향", detail: "창이 동쪽을 향하는 집" },
+  { name: "남향", detail: "창이 남쪽을 향하는 집" },
+  { name: "남향", detail: "정남향을 기본으로 남서쪽 창을 함께 살린 집" },
+  { name: "서향", detail: "창이 서쪽을 향하는 집" },
+  { name: "북향", detail: "창이 북쪽을 향하는 집" }
+];
+var FLOOR_ANSWER = [
+  { name: "중층", range: "3~5층, 단독주택이라면 2~3층" },
+  { name: "고층", range: "6층 이상의 탁 트인 층" },
+  { name: "저층", range: "1~3층의 땅에 가까운 층" },
+  { name: "중층", range: "4~7층" },
+  { name: "저층", range: "1~2층의 낮은 층" }
+];
+var ENV_ANSWER = [
+  { name: "산촌", detail: "산과 숲이 가까운 곳" },
+  { name: "도시", detail: "교통·편의시설이 모인 도심 주거지" },
+  { name: "농촌", detail: "들판과 텃밭이 있는 곳(도시 근교 농촌 포함)" },
+  { name: "자연인 생활", detail: "필요한 것만 남기고 자연 속에서 단출하게 사는 삶" },
+  { name: "어촌", detail: "바다·강·호수 등 물가" }
+];
+
+var TIPS_BY_ELEM = [
+  [
+    "동쪽 창가에 키 큰 화분(행운목·산세베리아 등)을 두고 햇빛을 받게 해 주세요.",
+    "커튼을 밝은 린넨이나 연한 초록 계열로 바꾸면 목(木) 기운이 부드럽게 들어옵니다.",
+    "책상·소파를 동쪽을 등지거나 바라보게 배치하고, 현관 동쪽 통로는 비워 두세요.",
+    "베란다나 주방 창가에 허브·새싹 채소 한두 개를 키워 보세요."
+  ],
+  [
+    "남쪽 창을 가리던 커튼·가구를 치워 볕이 거실 깊이까지 들도록 해 주세요.",
+    "전구를 3000K의 따뜻한 빛으로 바꾸고, 현관과 거실에 조명을 한 개씩 더 밝히세요.",
+    "쿠션·러그·액자 중 한두 곳에 주홍·오렌지 같은 따뜻한 색을 포인트로 두세요.",
+    "어둡고 눅눅한 곳(베란다 구석·욕실)을 환기하고 밝게 정리하세요."
+  ],
+  [
+    "거실 한가운데(집의 중앙)는 비워 두고, 큰 가구는 벽 쪽으로 붙여 동선을 안정시키세요.",
+    "도자기 화분·황토색·베이지 소품으로 흙의 결을 한두 가지 더해 주세요.",
+    "현관에 흙빛 매트를 두고, 운동화·우산은 바구니에 정리해 통로를 막지 마세요.",
+    "부엌·식탁을 깔끔하게 유지하고 텃밭·허브 화분 자리를 만들어 보세요."
+  ],
+  [
+    "서쪽 창과 서쪽 벽면의 안 쓰는 물건·잡동사니를 정리하고 환기를 자주 해 주세요.",
+    "흰색·회색·금속 재질 소품(트레이·화병·조명)을 한두 개 두면 금(金) 기운이 정돈됩니다.",
+    "창문을 닦고 공기청정기 필터를 점검해 공기를 맑게 유지하세요.",
+    "서랍·옷장을 한 칸씩 정리해 '필요한 것만 남기기'를 실천해 보세요."
+  ],
+  [
+    "북쪽에 작은 물그릇·어항·가습기를 두고 물을 자주 갈아 주세요.",
+    "짙은 커튼을 밝은 색으로 바꾸고, 침실은 조용하고 어두운 북쪽 자리에 두세요.",
+    "물 새는 수도꼭지·결로·곰팡이를 점검해 습기가 머물지 않게 하세요.",
+    "욕실·세면대를 깨끗하게 유지하고, 쌓인 설거지를 오래 두지 마세요."
+  ]
+];
+var REDUCE_BY_ELEM = [
+  "반대로 목(木) 기운이 과해지지 않도록 화분·나무 소품을 지나치게 늘리지 말고 동쪽 통로의 적재를 정리하세요.",
+  "붉은색 소품과 강한 조명은 과하지 않게 조절하고, 남쪽 창의 직사광은 커튼으로 부드럽게 걸러 주세요.",
+  "흙색·도자기 소품을 너무 쌓지 말고, 집 중앙에 물건을 오래 쌓아 두지 마세요.",
+  "흰색·금속 소품을 과하게 늘리지 말고, 서쪽 창가의 날카로운 물건은 정리해 두세요.",
+  "어항·물 소품을 지나치게 늘리지 말고, 북쪽 창가의 습기와 결로를 관리하세요."
+];
+var ENV_PLACE_TIP = [
+  "가까운 산·숲·공원",
+  "사람이 활기차게 오가는 시장·번화가",
+  "텃밭·농원·근교 들판",
+  "사람이 적은 자연 속 산책로",
+  "바다·강·호수 산책로"
+];
+
+function computeReport(input) {
+  var name = String(input.name || "").trim();
+  var genderCode = input.genderCode === "M" ? "M" : "F";
+  var gender = genderCode === "M" ? "남성" : "여성";
+  var calendarType = input.calendarType === "lunar" ? "lunar" : "solar";
+  var calendarLabel = calendarType === "lunar" ? "음력" : "양력";
+  var dateStr = input.dateStr;
+  var hourVal = input.hourVal;
+
+  var parts = String(dateStr).split("-").map(Number);
+  var rawY = parts[0], rawM = parts[1], rawD = parts[2];
+  var lunarConverted = null;
+  if (calendarType === "lunar") {
+    lunarConverted = solarFromLunar(rawY, rawM, rawD);
+    if (!lunarConverted) lunarConverted = { y: rawY, m: rawM, d: rawD };
+  }
+  var solar = calendarType === "lunar" ? { y: lunarConverted.y, m: lunarConverted.m, d: lunarConverted.d } : { y: rawY, m: rawM, d: rawD };
+  var y = solar.y, m = solar.m, d = solar.d;
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  // 생년월일 표시 문자열은 오행 상세 등에서 쓰이므로 다른 문자열보다 먼저 만든다.
+  var birthDisplay = (calendarType === "lunar" && lunarConverted)
+    ? ("음력 " + dateStr + " (양력 " + lunarConverted.y + "-" + pad2(lunarConverted.m) + "-" + pad2(lunarConverted.d) + " 환산)")
+    : (calendarLabel + " " + dateStr);
+
+  var sajuYear = y;
+  if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+  var yGan = ((sajuYear - 4) % 10 + 10) % 10;
+  var yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+  var monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+  var solarMonth = m;
+  if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+  if (solarMonth <= 0) solarMonth += 12;
+  var mJi = solarMonth % 12;
+  var mGanStart = ((yGan % 5) * 2 + 2) % 10;
+  var mOffset = (mJi - 2 + 12) % 12;
+  var mGan = (mGanStart + mOffset) % 10;
+
+  var diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+  var dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+  var dGan = dayCycle % 10;
+  var dJi = dayCycle % 12;
+
+  var hourNum = null;
+  var hGan = null, hJi = null;
+  var hourUnknown = (hourVal === "unknown" || hourVal === "" || hourVal === null || hourVal === undefined);
+  if (!hourUnknown) {
+    hourNum = parseInt(hourVal, 10);
+    if (isNaN(hourNum) || hourNum < 0 || hourNum > 11) { hourNum = null; hourUnknown = true; }
+  }
+  if (hourNum !== null) {
+    hJi = hourNum % 12;
+    hGan = ((dGan % 5) * 2 + hourNum) % 10;
+  }
+
+  var W = [0, 0, 0, 0, 0];
+  function addStem(g, wgt) { W[STEM_ELEM[g]] += wgt; }
+  function addBranch(j, wgt) {
+    var hid = BRANCH_HIDDEN[j];
+    for (var k = 0; k < hid.length; k++) W[hid[k].e] += wgt * hid[k].w / 100;
+  }
+  addStem(yGan, 100); addBranch(yJi, 100);
+  addStem(mGan, 100); addBranch(mJi, 180);
+  addStem(dGan, 100); addBranch(dJi, 100);
+  if (hGan !== null) { addStem(hGan, 100); addBranch(hJi, 100); }
+  var totalW = W[0] + W[1] + W[2] + W[3] + W[4];
+  var pct = W.map(function (v) { return Math.round(v / totalW * 100); });
+  var pctSum = pct[0] + pct[1] + pct[2] + pct[3] + pct[4];
+  if (pctSum !== 100) {
+    var mi = 0;
+    for (var q = 1; q < 5; q++) if (W[q] > W[mi]) mi = q;
+    pct[mi] += (100 - pctSum);
+  }
+
+  var dm = STEM_ELEM[dGan];
+  var isYang = (dGan % 2 === 0);
+  var dmYY = isYang ? "양" : "음";
+  var dmLabel = CHEONGAN_SHORT[dGan] + ELEM_HJ[dm] + "(" + dmYY + ELEM_KO[dm] + ")";
+
+  var bi = dm, ins = producedBy(dm), sik = produces(dm), jae = controls(dm), gwan = controlledBy(dm);
+  var supportW = W[bi] + W[ins];
+  var drainW = W[sik] + W[jae] + W[gwan];
+  var ratio = supportW / (supportW + drainW);
+  var monthMain = BRANCH_HIDDEN[mJi][0].e;
+  var deukryeongTxt = "";
+  if (monthMain === dm) { ratio += 0.05; deukryeongTxt = "월지 " + JIJI[mJi] + "의 계절 기운이 일간과 같은 편이라 득령(得令)으로 봅니다."; }
+  else if (monthMain === ins) { ratio += 0.04; deukryeongTxt = "월지 " + JIJI[mJi] + "이 일간을 생하는 기운이라 득령(得令)에 가깝습니다."; }
+  else if (monthMain === sik || monthMain === jae || monthMain === gwan) { ratio -= 0.03; deukryeongTxt = "월지 " + JIJI[mJi] + "의 계절 기운이 일간을 소모·제어하는 쪽이라 월령의 도움은 약한 편입니다."; }
+  ratio = Math.max(0.05, Math.min(0.95, ratio));
+  var ratioPct = Math.round(ratio * 100);
+  var cls = ratio >= 0.53 ? "신강" : (ratio <= 0.43 ? "신약" : "중화");
+
+  // 용신
+  var yong, yongMode;
+  if (cls === "신강") {
+    if (pct[ins] > pct[bi] && pct[ins] >= 16) {
+      yong = jae;
+      yongMode = "신강하면서 인성 " + E(ins, "이") + " 비겁보다 많아, 재성 " + E(jae, "으로") + " 인성을 눌러 균형을 잡습니다.";
+    } else if (pct[gwan] >= 10) {
+      yong = gwan;
+      yongMode = "신강하면서 비겁 " + E(bi, "이") + " 넘쳐, 관성 " + E(gwan, "으로") + " 기운을 절제해 균형을 잡습니다.";
+    } else {
+      yong = sik;
+      yongMode = "신강한 기운을 식상 " + E(sik, "으로") + " 밖에 펼쳐 설기(泄氣)해 균형을 잡습니다.";
+    }
+  } else if (cls === "신약") {
+    if (pct[ins] >= pct[bi] && pct[ins] > 0) {
+      yong = ins;
+      yongMode = "일간이 약해 인성 " + E(ins, "으로") + " 일간을 생해 주어 뿌리를 보강합니다.";
+    } else {
+      yong = bi;
+      yongMode = "일간이 약해 같은 기운인 비겁 " + E(bi, "으로") + " 힘을 보태 균형을 잡습니다.";
+    }
+  } else {
+    // 중화: 가장 부족한 오행 보완
+    var minE = 0;
+    for (var z = 1; z < 5; z++) if (pct[z] < pct[minE]) minE = z;
+    yong = minE;
+    yongMode = "오행이 비교적 고른 중화 구조로, 가장 부족한 " + E(minE) + " 기운을 보충해 균형을 다듬습니다.";
+  }
+  var hi;
+  if (cls === "신약") hi = (yong === ins) ? bi : ins;
+  else hi = producedBy(yong);
+  // 기신은 반드시 용신·희신과 다른 오행이어야 한다(희신=기신 모순 방지).
+  var gi = -1;
+  if (cls === "신강") {
+    var giCands = [];
+    if (bi !== yong && bi !== hi) giCands.push(bi);
+    if (ins !== yong && ins !== hi) giCands.push(ins);
+    if (giCands.length === 0) {
+      for (var gc = 0; gc < 5; gc++) if (gc !== yong && gc !== hi) giCands.push(gc);
+    }
+    gi = giCands[0];
+    for (var gk = 1; gk < giCands.length; gk++) {
+      if (pct[giCands[gk]] > pct[gi]) gi = giCands[gk];
+    }
+  } else {
+    gi = controlledBy(yong);
+  }
+  if (gi === hi || gi === yong) {
+    var bestGi = -1;
+    for (var gb = 0; gb < 5; gb++) {
+      if (gb === yong || gb === hi) continue;
+      if (bestGi < 0 || pct[gb] > pct[bestGi]) bestGi = gb;
+    }
+    gi = bestGi;
+  }
+
+  // ---- 1) 주택 형태 ----
+  var houseType, houseBase;
+  if (yong === 0) {
+    houseType = "단독주택";
+    houseBase = "용신인 " + E(0, "은") + " 땅에서 위로 자라나는 성장의 기운입니다. 마당·정원이나 베란다 텃밭처럼 나무와 풀을 직접 키울 수 있는 단독주택이 " + E(0, "을") + " 살리기에 가장 좋습니다.";
+  } else if (yong === 2) {
+    houseType = "단독주택";
+    houseBase = "용신인 " + E(2, "은") + " 대지·안정의 기운입니다. 땅에 직접 닿아 텃밭과 마당을 둘 수 있는 단독주택(또는 저층 연립주택)이 " + E(2, "을") + " 보완하기에 좋습니다.";
+  } else if (yong === 1) {
+    if (isYang) {
+      houseType = "단독주택";
+      houseBase = "용신인 " + E(1, "은") + " 따뜻함과 확산의 기운이고, 일간이 양간이라 기운을 밖으로 펼치는 힘이 있습니다. 햇볕을 마음껏 받는 마당 있는 단독주택이 " + E(1, "을") + " 살리기 좋습니다.";
+    } else {
+      houseType = "아파트";
+      houseBase = "용신인 " + E(1, "은") + " 따뜻함과 채광의 기운이고, 일간이 음간이라 안정된 공간에서 빛을 오래 머금는 편이 맞습니다. 남향 큰 창으로 볕이 깊이 드는 아파트가 " + E(1, "을") + " 살리기 좋습니다.";
+    }
+  } else if (yong === 3) {
+    houseType = "아파트";
+    houseBase = "용신인 " + E(3, "은") + " 단단한 골조·질서·정리의 기운입니다. 구조가 반듯하고 보안·관리가 잘 되는 아파트가 " + E(3, "을") + " 살리기 좋습니다.";
+  } else {
+    houseType = "아파트";
+    houseBase = "용신인 " + E(4, "은") + " 흐름·유연·관리의 기운입니다. 난방·배관·관리 시스템이 잘 갖춰진 아파트가 " + E(4, "을") + " 편안하게 받쳐 줍니다.";
+  }
+  var houseStrengthNote;
+  if (cls === "신강") {
+    houseStrengthNote = "일간 " + dmLabel + "의 기운이 강한 편(" + ratioPct + "%)이라 " + (houseType === "단독주택" ? "독립된 공간에서 기운을 펼치는 것이 잘 맞습니다." : "세대 간 간섭이 적고 조용한 동·호수를 고르면 좋습니다.");
+  } else if (cls === "신약") {
+    if (houseType === "단독주택") {
+      houseStrengthNote = "일간 " + dmLabel + "의 기운이 약한 편(" + ratioPct + "%)이라 단독주택이라면 보안과 단열을 챙기고, 마당은 너무 넓지 않은 아늑한 규모가 회복에 도움이 됩니다.";
+    } else {
+      houseStrengthNote = "일간 " + dmLabel + "의 기운이 약한 편(" + ratioPct + "%)이라 관리·보안·단열이 잘 되는 아파트 구조에서 쉬는 것이 회복에 도움이 됩니다.";
+    }
+  } else {
+    houseStrengthNote = "일간 " + dmLabel + "의 기운이 고른 중화(" + ratioPct + "%)라 어느 형태든 채광과 동선이 좋은 쪽을 고르면 무난합니다.";
+  }
+  var houseReason = houseBase + " " + houseStrengthNote + " (" + yongMode + ")";
+
+  // ---- 2) 방향 ----
+  var dir = DIR_ANSWER[yong];
+  var dirReason = "용신이 " + E(yong) + "인 만큼, 방위로는 " + ELEM_DIR_LABEL[yong] + "에 해당하는 " + dir.name + "이 가장 잘 맞습니다. " + dir.detail + "이 " + name + "님의 기운을 받기 좋습니다.";
+  if (yong === 2) dirReason += " 토(土)는 중앙의 기운이라 정남향을 기본으로 하고, 남서쪽(곤방) 창을 함께 살리면 좋습니다.";
+  dirReason += " 희신인 " + E(hi, "은") + " " + ELEM_DIR_LABEL[hi] + " 방위이므로, 거실 보조 창이나 커튼·조명으로 곁들이면 더 안정됩니다.";
+  dirReason += " 기신인 " + E(gi) + "의 방위인 " + ELEM_DIR_LABEL[gi] + "은 창을 막기보다 커튼·블라인드로 볕의 강도를 부드럽게 조절하는 정도가 좋습니다.";
+
+  // ---- 3) 층 ----
+  var fl = FLOOR_ANSWER[yong];
+  var floorBase;
+  if (yong === 0) floorBase = "목(木)은 뿌리를 내린 뒤 위로 자라나는 기운입니다. 너무 높지도 낮지도 않은 중층(3~5층)에서 채광과 바람을 고루 받을 때 균형이 좋습니다.";
+  else if (yong === 1) floorBase = "화(火)는 위로 오르는 기운이라 고층(6층 이상)에서 볕과 바람을 막힘없이 받는 것이 좋습니다. 소음과 강한 바람은 커튼으로 부드럽게 조절하세요.";
+  else if (yong === 2) floorBase = "토(土)는 낮고 평평한 대지의 기운이라 저층(1~3층)에서 땅의 기운을 가까이하는 편이 좋습니다.";
+  else if (yong === 3) floorBase = "금(金)은 수렴·정돈의 기운이라 중층(4~7층)에서 주변을 안정적으로 내려다보며 정리된 공간을 유지하기 좋습니다.";
+  else floorBase = "수(水)는 낮은 곳으로 흐르는 기운이라 저층(1~2층)이 어울립니다. 다만 습기와 환기를 신경 써 주세요.";
+  var floorStrengthNote;
+  if (fl.name === "고층") {
+    if (cls === "신강") floorStrengthNote = "기운이 강한 편이니 탁 트인 높은 층에서 기운을 시원하게 펼쳐 보세요.";
+    else if (cls === "신약") floorStrengthNote = "다만 기운이 약한 편이니 고층 중에서도 너무 높지 않은 6~8층 정도가 회복에 좋습니다.";
+    else floorStrengthNote = "6~10층 정도에서 채광과 소음 조건이 좋은 층을 고르세요.";
+  } else if (fl.name === "저층") {
+    if (cls === "신강") floorStrengthNote = "다만 기운이 강한 편이니 저층 중에서도 3~4층 정도로 살짝 높여 보세요.";
+    else if (cls === "신약") floorStrengthNote = "특히 1~2층의 낮은 쪽이 회복에 편합니다.";
+    else floorStrengthNote = "1~3층 중에서 채광과 소음 조건이 좋은 층을 고르세요.";
+  } else {
+    if (cls === "신강") floorStrengthNote = "같은 중층에서도 조금 높은 쪽(5~7층)을 골라도 좋습니다.";
+    else if (cls === "신약") floorStrengthNote = "같은 중층에서도 조금 낮은 쪽(3~4층)이 회복에 편합니다.";
+    else floorStrengthNote = "채광·소음 조건이 좋은 중간 층을 고르세요.";
+  }
+  var floorReason = floorBase + " " + floorStrengthNote + " 추천 층은 " + fl.name + " · " + fl.range + "입니다.";
+
+  // ---- 4) 환경 ----
+  var env = ENV_ANSWER[yong];
+  var envBase;
+  if (yong === 0) envBase = "목(木)은 숲과 나무의 기운이라, 산자락·공원·숲이 가까운 산촌(또는 숲세권)이 기운을 살립니다.";
+  else if (yong === 1) envBase = "화(火)는 사람·불빛·활기의 기운이라, 교통과 편의시설이 모인 도시 주거지가 맞습니다. 다만 집 안은 조용히 정돈해 두세요.";
+  else if (yong === 2) envBase = "토(土)는 흙·곡식·대지의 기운이라, 텃밭을 가꿀 수 있는 농촌(도시 근교 농촌 포함)이 어울립니다.";
+  else if (yong === 3) envBase = "금(金)은 덜어내고 핵심만 남기는 결단·절제의 기운입니다. 사람과 불빛이 많은 도심보다, 필요한 것만 남기고 자연 속에서 단출하게 사는 자연인 생활이 균형을 돕습니다. 도시를 떠나기 어렵다면 도심 외곽의 조용한 주거지를 고르고 집 안을 미니멀하게 정리해 보세요.";
+  else envBase = "수(水)는 물과 흐름의 기운이라, 바다·강·호수가 가까운 어촌(물가)이 마음을 맑게 합니다.";
+  var envStrengthNote;
+  if (cls === "신강") envStrengthNote = "활동량이 있는 " + env.name + " 쪽이 넘치는 기운을 순환시키는 데 도움이 됩니다.";
+  else if (cls === "신약") {
+    if (yong === 1) envStrengthNote = "도시 생활이 부담된다면 집 안을 조용하고 차분하게 정돈하고, 주말에는 가까운 공원에서 쉬어 주세요.";
+    else if (yong === 3) envStrengthNote = "조용하고 단출한 환경이라 약한 기운을 아끼고 회복하기에 잘 맞습니다.";
+    else envStrengthNote = "조용하고 회복하기 좋은 " + env.name + " 쪽에서 에너지를 아끼는 생활이 잘 맞습니다.";
+  } else envStrengthNote = "생활 여건이 허락하는 범위에서 " + env.name + "의 기운을 가까이해 보세요.";
+  var envReason = envBase + " " + envStrengthNote;
+
+  // ---- 5) 자가 / 임대 ----
+  var jaePct = pct[jae];
+  var ownScore = 0;
+  var ownFactors = [];
+  if (jaePct >= 22) { ownScore += 2; ownFactors.push("재성 " + E(jae) + "이 " + jaePct + "%로 뚜렷하고"); }
+  else if (jaePct >= 12) { ownScore += 1; ownFactors.push("재성 " + E(jae) + "이 " + jaePct + "%로 보통이고"); }
+  else { ownScore -= 1; ownFactors.push("재성 " + E(jae) + "이 " + jaePct + "%로 적은 편이고"); }
+  if (cls === "신강") { ownScore += 2; ownFactors.push("일간 기운이 강하며"); }
+  else if (cls === "중화") { ownScore += 1; ownFactors.push("일간 기운이 고르며"); }
+  else { ownScore -= 2; ownFactors.push("일간 기운이 약한 편이며"); }
+  if (yong === 2) ownScore += 1;
+  if (gi === 2) ownScore -= 1;
+  if (pct[2] >= 20) ownScore += 1;
+
+  var ownership, ownReason;
+  if (ownScore >= 2) {
+    ownership = "자가";
+    var whyOwn = [];
+    whyOwn.push("재성 " + E(jae, "이") + " " + jaePct + "%로 " + (jaePct >= 22 ? "뚜렷하고" : "보통이고"));
+    whyOwn.push("일간 기운이 " + (cls === "신강" ? "강한 편(" + ratioPct + "%)이라" : "고른 중화(" + ratioPct + "%)라"));
+    whyOwn.push("집이라는 묵직한 터를 감당할 힘이 있습니다.");
+    if (pct[2] >= 20) whyOwn.push("토(土) 기운도 " + pct[2] + "%로 넉넉해 터의 기운이 받쳐 줍니다.");
+    if (yong === 2) whyOwn.push("토(土)가 용신이라 땅을 가질 때 안정감이 커집니다.");
+    whyOwn.push("그래서 자가가 어울립니다. 무리한 대출보다 감당 가능한 범위에서 마련하는 것이 원칙입니다.");
+    ownReason = whyOwn.join(" ");
+  } else {
+    ownership = "임대";
+    var whyRent = [];
+    if (cls === "신약") whyRent.push("일간 " + dmLabel + "의 기운이 약한 편(" + ratioPct + "%)이라 묵직한 소유보다 몸을 부드럽게 옮길 수 있는 임대(전세·월세)가 부담을 덜어 줍니다.");
+    else if (jaePct < 12) whyRent.push("재성 " + E(jae, "이") + " " + jaePct + "%로 적은 편이라 소유에 집착하기보다 유연하게 거주지를 옮기는 편이 편안합니다.");
+    else if (gi === 2) whyRent.push("토(土)가 기신이라 땅에 얽매이기보다 임대가 유리합니다.");
+    else whyRent.push("지금 사주 구조에서는 임대(전세·월세)로 유연함을 지키는 편이 좋습니다.");
+    if (jaePct >= 20 && cls !== "신강") whyRent.push("재성 " + E(jae, "이") + " " + jaePct + "%로 많아 보여도 일간이 감당하기에 벅찰 수 있으니(재다신약), 수익률과 상환 계획을 먼저 계산하세요.");
+    whyRent.push("임대라도 원하는 방향·층·채광을 갖춘 집을 고르면 같은 풍수 효과를 누릴 수 있습니다.");
+    ownReason = whyRent.join(" ");
+  }
+
+  // ---- 팁 ----
+  var tips = [];
+  var elemTips = TIPS_BY_ELEM[yong];
+  for (var t = 0; t < 3; t++) tips.push(elemTips[t]);
+  tips.push("방향: " + (yong === 2 ? "집 중앙(거실 한가운데)을 비우고, 남서쪽 창을 밝게 유지하세요." : "거실·침실의 큰 창을 " + ELEM_DIR_LABEL[yong] + "으로 열고, 그쪽 벽면은 가구로 꽉 막지 말고 비워 두세요."));
+  tips.push("과함 줄이기: " + REDUCE_BY_ELEM[gi]);
+  tips.push(elemTips[3]);
+  if (cls === "신강") tips.push("기운이 넘치는 편이니 수납과 정리로 공간을 비워 기운이 순환하게 해 주세요. 큰 가구는 줄이고 통로를 넓게 두면 좋습니다.");
+  else if (cls === "신약") tips.push("기운이 약한 편이니 침실에 부드러운 조명과 따뜻한 담요를 두어 회복 공간으로 꾸미고, 거실에는 편하게 기댈 의자를 두세요.");
+  else tips.push("기운이 고른 편이니 한쪽에 치우치지 않게 화분·조명·도자기·금속·물그릇을 골고루 조금씩 두세요.");
+  tips.push("주말에는 " + ENV_PLACE_TIP[yong] + "에서 1~2시간 보내 " + E(yong) + " 기운을 보충해 주세요.");
+
+  // ---- 참고할 점 ----
+  var cautions = [
+    "예산·통근·가족 구성이 풍수보다 먼저입니다. 풍수는 선택지를 비교할 때 참고하는 기준으로 써 주세요.",
+    "같은 " + dir.name + "이라도 앞 건물·창 크기·차양에 따라 볕의 양이 달라집니다. 실제 채광과 통풍을 직접 확인한 뒤 정하세요.",
+    env.name + " 생활이나 " + ownership + " 마련이 지금 여건상 어렵다면, 집 안의 소품·조명·정리로 같은 기운을 보완할 수 있습니다.",
+    "층과 소유 방식은 소음·습기·관리비·대출 등 실제 생활 조건을 함께 보고 결정하세요.",
+    "이 풀이는 전통 명리·풍수 참고 콘텐츠이며, 의료·법률·투자·부동산 계약 판단을 대신하지 않습니다."
+  ];
+
+  // ---- 오행 상세 ----
+  var ohengDetail =
+    name + "님의 사주는 " + birthDisplay + " " +
+    (hourUnknown ? "시각 미상(삼주 기준)" : JIJI[hJi] + " 시 기준") + "으로, " +
+    "연주 " + CHEONGAN_SHORT[yGan] + JIJI_SHORT[yJi] + " · 월주 " + CHEONGAN_SHORT[mGan] + JIJI_SHORT[mJi] +
+    " · 일주 " + CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi] +
+    (hourUnknown ? "" : " · 시주 " + CHEONGAN_SHORT[hGan] + JIJI_SHORT[hJi]) + "입니다. " +
+    "일간은 " + dmLabel + "이고, 오행 분포는 목 " + pct[0] + "% · 화 " + pct[1] + "% · 토 " + pct[2] + "% · 금 " + pct[3] + "% · 수 " + pct[4] + "%입니다. " +
+    "일간을 돕는 기운(비겁·인성)이 " + ratioPct + "%로 " + cls + "에 해당합니다. " + deukryeongTxt + " " +
+    "그래서 용신은 " + E(yong) + "이고, " + yongMode + " 희신은 " + E(hi) + ", 기신은 " + E(gi) + "입니다. " +
+    "요약하면 " + E(yong) + " 기운을 가까이하고 " + E(gi) + " 기운은 과하지 않게 조절할 때 주거 환경이 가장 편안해집니다.";
+
+  // ---- 미리보기 문장 ----
+  var previewLine =
+    name + "님(" + gender + " · " + DDI_NAME[yJi] + " · " + CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi] + "일주)의 사주 오행을 바탕으로 " +
+    "다섯 가지 주거지 질문 — 주택 형태 · 방향 · 층 · 생활 환경 · 자가/임대 — 의 답과 이유를 풀이했습니다. " +
+    "구체적인 답과 오행 근거, 지금 집에서 바꾸면 좋은 점은 아래 잠금 영역에서 확인하실 수 있습니다.";
+
+  var hText = hourUnknown ? "시각 미상(삼주 기준)" : JIJI[hJi] + " 시주";
+  var sajuText = "연 " + CHEONGAN_SHORT[yGan] + JIJI_SHORT[yJi] + " · 월 " + CHEONGAN_SHORT[mGan] + JIJI_SHORT[mJi] +
+    " · 일 " + CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi] + (hourUnknown ? "" : " · 시 " + CHEONGAN_SHORT[hGan] + JIJI_SHORT[hJi]) +
+    " · " + birthDisplay + " · 성별 " + gender + " (" + hText + ")";
+
+  return {
+    name: name, genderCode: genderCode, gender: gender, calendarType: calendarType, calendarLabel: calendarLabel,
+    dateStr: dateStr, hourVal: hourUnknown ? "unknown" : String(hourNum),
+    birthDisplay: birthDisplay, solarDate: y + "-" + pad2(m) + "-" + pad2(d),
+    ddi: DDI_NAME[yJi], dayGanJi: CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi], hourText: hText,
+    saju: sajuText, dm: dm, dmLabel: dmLabel, isYang: isYang,
+    elemPct: pct, ratioPct: ratioPct, strengthClass: cls, deukryeongTxt: deukryeongTxt,
+    yong: yong, hi: hi, gi: gi, yongMode: yongMode,
+    previewLine: previewLine, ohengDetail: ohengDetail,
+    answers: {
+      houseType: { label: "주택 형태", answer: houseType, summary: houseType + " — " + (houseType === "단독주택" ? "땅과 마당이 있는 집" : "관리·구조가 잘 된 공동주택"), reason: houseReason },
+      direction: { label: "집이 향할 방향", answer: dir.name, summary: dir.name + " — " + dir.detail, reason: dirReason },
+      floor: { label: "추천 층", answer: fl.name, summary: fl.name + " — " + fl.range, reason: floorReason },
+      environment: { label: "생활 환경", answer: env.name, summary: env.name + " — " + env.detail, reason: envReason },
+      ownership: { label: "자가 / 임대", answer: ownership, summary: ownership + " — " + (ownership === "자가" ? "터를 다지며 소유하는 쪽" : "유연하게 옮길 수 있는 쪽"), reason: ownReason }
+    },
+    tips: tips, cautions: cautions,
+    tipSummary: tips.slice(0, 3)
+  };
+}
+
+  // ======================= 화면·상태·결제 로직 =======================
+  var PAYMENT_AMOUNT = 19900;
+  var DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  var TEST_PW_PREFIX = "00";
+  var STORAGE_REPORT = "fengshui_ko_report_data";
+  var STORAGE_PAYMENT = "fengshui_ko_verified_payment";
+
+  var currentReportData = null;
+  var lastRenderedSignature = "";
+  var selectedPayMethod = "CARD";
+  var selectedPayLabel = "신용카드";
+  var isPaying = false;
+  var isReportUnlocked = false;
+  var paidCustomerSignature = "";
+
+  function $(id) { return document.getElementById(id); }
+
+  function safeScroll(el, opts) {
+    try {
+      if (el && typeof el.scrollIntoView === "function") el.scrollIntoView(opts || { behavior: "smooth", block: "start" });
+    } catch (e) {}
+  }
+
+  function isRestrictedUnder18(dateStr) {
+    if (!dateStr) return false;
+    var parts = String(dateStr).split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    var now = new Date();
+    var age = now.getFullYear() - parts[0];
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+    return age <= 17;
+  }
+
+  function readFormIdentity() {
+    return {
+      name: String($("userName").value || "").trim(),
+      genderCode: $("gender").value === "M" ? "M" : "F",
+      calendarType: $("calendarType").value === "lunar" ? "lunar" : "solar",
+      dateStr: String($("birthDate").value || "").trim(),
+      hourVal: $("birthHour").value ? String($("birthHour").value) : "unknown"
+    };
+  }
+
+  function normalizeIdentitySignature(id) {
+    var cleanName = String(id.name || "").trim().replace(/\s+/g, " ");
+    var cleanGender = id.genderCode === "M" ? "M" : "F";
+    var cleanCal = id.calendarType === "lunar" ? "lunar" : "solar";
+    var cleanDate = String(id.dateStr || "").trim();
+    var cleanHour = (id.hourVal === undefined || id.hourVal === null || id.hourVal === "") ? "unknown" : String(id.hourVal);
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    var heading = $("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "주거지 풍수 핵심 흐름" : "[무료 맛보기] 주거지 풍수 핵심 흐름 요약";
+  }
+
+  function syncPaidBanner() {
+    var banner = $("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function setActionButtonLabel(unlocked) {
+    var btn = $("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "주거지 풍수 확인하기" : "주거지 풍수 미리보기";
+  }
+
+  function showValidation(message, focusEl) {
+    var box = $("validationAlert");
+    box.innerText = message;
+    box.style.display = "block";
+    if (focusEl && typeof focusEl.focus === "function") { try { focusEl.focus(); } catch (e) {} }
+    safeScroll(box, { behavior: "smooth", block: "center" });
+  }
+
+  function hideValidation() {
+    var box = $("validationAlert");
+    box.innerText = "";
+    box.style.display = "none";
+  }
+
+  function clearStorage() {
+    try {
+      sessionStorage.removeItem(STORAGE_REPORT);
+      sessionStorage.removeItem(STORAGE_PAYMENT);
+    } catch (e) {}
+  }
+
+  function placeholderSummary() {
+    return {
+      summaryHouseType: "결제 후 공개되는 주택 형태 판정과 이유입니다.",
+      summaryDirection: "결제 후 공개되는 추천 방향과 이유입니다.",
+      summaryFloor: "결제 후 공개되는 추천 층과 이유입니다.",
+      summaryEnvironment: "결제 후 공개되는 생활 환경 판정과 이유입니다.",
+      summaryOwnership: "결제 후 공개되는 자가·임대 판정과 이유입니다."
+    };
+  }
+
+  function clearDetailedDOM() {
+    var ph = placeholderSummary();
+    Object.keys(ph).forEach(function (id) { $(id).innerText = ph[id]; });
+    $("detailHouseType").innerText = "";
+    $("detailDirection").innerText = "";
+    $("detailFloor").innerText = "";
+    $("detailEnvironment").innerText = "";
+    $("detailOwnership").innerText = "";
+    $("detailOheng").innerText = "";
+    $("ohengBars").innerHTML = "";
+    $("homeTipsList").innerHTML = "";
+    $("cautionsList").innerHTML = "";
+    $("oneSheetTitle").innerText = "주거지 풍수 한 장 요약";
+    $("sheetHouseType").innerHTML = "";
+    $("sheetDirection").innerHTML = "";
+    $("sheetFloor").innerHTML = "";
+    $("sheetEnvironment").innerHTML = "";
+    $("sheetOwnership").innerHTML = "";
+    $("sheetTips").innerHTML = "";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    var genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
+
+    $("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' 일주 풍수지리 매칭 결과</div>';
+
+    $("userSummaryTitle").innerText =
+      data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 주거지 풍수 풀이";
+    $("sajuMetaText").innerText = data.saju;
+    // 결제 완료 후에는 미리보기 안내 문구 대신 결제 완료 안내를 보여 준다.
+    $("previewSummaryLine").innerText = includeFullDetails
+      ? "결제가 완료되어 다섯 가지 주거지 풀이와 오행 근거, 실천 팁, 한 장 요약 PDF가 모두 열렸습니다. 아래에서 확인해 주세요."
+      : data.previewLine;
+    var lockVeilEl = $("lockVeil");
+    if (lockVeilEl) lockVeilEl.style.display = includeFullDetails ? "none" : "";
+
+    if (!includeFullDetails) {
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    var ans = data.answers;
+    $("summaryHouseType").innerText = "답: " + ans.houseType.summary;
+    $("summaryDirection").innerText = "답: " + ans.direction.summary;
+    $("summaryFloor").innerText = "답: " + ans.floor.summary;
+    $("summaryEnvironment").innerText = "답: " + ans.environment.summary;
+    $("summaryOwnership").innerText = "답: " + ans.ownership.summary;
+
+    $("detailHouseType").innerText = ans.houseType.reason;
+    $("detailDirection").innerText = ans.direction.reason;
+    $("detailFloor").innerText = ans.floor.reason;
+    $("detailEnvironment").innerText = ans.environment.reason;
+    $("detailOwnership").innerText = ans.ownership.reason;
+
+    var barsHtml = "";
+    for (var e = 0; e < 5; e++) {
+      barsHtml +=
+        '<div class="oheng-row">' +
+          '<span class="oheng-name">' + escapeHtml(ELEM_KO[e] + "(" + ELEM_HJ[e] + ")") + '</span>' +
+          '<span class="oheng-track"><span class="oheng-fill oheng-' + e + '" style="width:' + data.elemPct[e] + '%"></span></span>' +
+          '<span class="oheng-val">' + data.elemPct[e] + '%</span>' +
+        '</div>';
+    }
+    $("ohengBars").innerHTML = barsHtml;
+    $("detailOheng").innerText = data.ohengDetail;
+
+    $("homeTipsList").innerHTML = (data.tips || []).map(function (t) {
+      return "<li>" + escapeHtml(t) + "</li>";
+    }).join("");
+
+    $("cautionsList").innerHTML = (data.cautions || []).map(function (c) {
+      return "<li>" + escapeHtml(c) + "</li>";
+    }).join("");
+
+    $("oneSheetTitle").innerText = data.name + "님 주거지 풍수 한 장 요약";
+    $("sheetHouseType").innerHTML = "<strong>주택 형태:</strong> " + escapeHtml(ans.houseType.summary);
+    $("sheetDirection").innerHTML = "<strong>집이 향할 방향:</strong> " + escapeHtml(ans.direction.summary);
+    $("sheetFloor").innerHTML = "<strong>추천 층:</strong> " + escapeHtml(ans.floor.summary);
+    $("sheetEnvironment").innerHTML = "<strong>생활 환경:</strong> " + escapeHtml(ans.environment.summary);
+    $("sheetOwnership").innerHTML = "<strong>자가 / 임대:</strong> " + escapeHtml(ans.ownership.summary);
+    $("sheetTips").innerHTML = "<strong>지금 집에서 바꾸면 좋은 것:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      (data.tips || []).slice(0, 6).map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function applyLockedUI() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    syncPaidBanner();
+    var lockVeilEl = $("lockVeil");
+    if (lockVeilEl) lockVeilEl.style.display = "";
+    $("lockedContent").classList.remove("unlocked");
+    $("paywallOverlay").style.display = "block";
+    $("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+  }
+
+  function runPreview() {
+    var id = readFormIdentity();
+    hideValidation();
+
+    var errors = [];
+    if (!id.name) errors.push("닉네임을 입력해 주세요. 실명은 필요 없어요.");
+    if (!id.dateStr) errors.push("생년월일을 입력해 주세요.");
+    if (errors.length > 0) {
+      currentReportData = null;
+      lastRenderedSignature = "";
+      applyLockedUI();
+      $("resultSection").style.display = "none";
+      showValidation(errors.join(" "), !id.name ? $("userName") : $("birthDate"));
+      return;
+    }
+
+    var yNum = Number(id.dateStr.split("-")[0]);
+    var nowCheck = new Date();
+    if (!yNum || yNum < 1900 || yNum > nowCheck.getFullYear() || (yNum === nowCheck.getFullYear() && id.dateStr > (nowCheck.getFullYear() + "-" + String(nowCheck.getMonth() + 1).padStart(2, "0") + "-" + String(nowCheck.getDate()).padStart(2, "0")))) {
+      currentReportData = null;
+      lastRenderedSignature = "";
+      applyLockedUI();
+      $("resultSection").style.display = "none";
+      showValidation("생년월일을 1900년 이후 오늘 이전 날짜로 입력해 주세요.", $("birthDate"));
+      return;
+    }
+
+    var solarFromLunarCheck = null;
+    if (id.calendarType === "lunar") {
+      var dp = id.dateStr.split("-").map(Number);
+      solarFromLunarCheck = solarFromLunar(dp[0], dp[1], dp[2]);
+      if (!solarFromLunarCheck) {
+        currentReportData = null;
+        lastRenderedSignature = "";
+        applyLockedUI();
+        $("resultSection").style.display = "none";
+        showValidation("음력 날짜를 확인해 주세요. 존재하지 않는 음력 날짜이거나 지원 범위(1900~2050년)를 벗어났습니다.", $("birthDate"));
+        return;
+      }
+    }
+    var ageCheckDate = solarFromLunarCheck
+      ? (solarFromLunarCheck.y + "-" + String(solarFromLunarCheck.m).padStart(2, "0") + "-" + String(solarFromLunarCheck.d).padStart(2, "0"))
+      : id.dateStr;
+
+    if (isRestrictedUnder18(ageCheckDate)) {
+      currentReportData = null;
+      lastRenderedSignature = "";
+      applyLockedUI();
+      clearDetailedDOM();
+      $("matchBadgeArea").innerHTML = '<div class="tag-match">이용 제한 안내</div>';
+      $("userSummaryTitle").innerText = id.name + "님 (" + (id.genderCode === "M" ? "남성" : "여성") + ")";
+      $("sajuMetaText").innerText = "생년월일: " + (id.calendarType === "lunar" ? "음력 " : "양력 ") + id.dateStr + " · 만 17세 이하 풀이 불가";
+      $("restrictedBox").style.display = "block";
+      $("normalReportWrap").style.display = "none";
+      $("resultSection").style.display = "block";
+      safeScroll($("resultSection"), { behavior: "smooth", block: "start" });
+      return;
+    }
+    $("restrictedBox").style.display = "none";
+    $("normalReportWrap").style.display = "block";
+
+    var sig = normalizeIdentitySignature(id);
+
+    // 결제 완료 상태이고 입력값이 결제 당시와 완전히 같을 때만 열어 준다.
+    if (isReportUnlocked && paidCustomerSignature && sig === paidCustomerSignature && currentReportData && lastRenderedSignature === sig) {
+      renderReportToDOM(currentReportData, true);
+      $("resultSection").style.display = "block";
+      unlockReportUI(false);
+      return;
+    }
+
+    // 결제 후 입력이 바뀌었으면 반드시 다시 잠근다.
+    if (isReportUnlocked && sig !== paidCustomerSignature) {
+      lockAfterInputChange(true);
+    }
+
+    var report = computeReport(id);
+    currentReportData = report;
+    lastRenderedSignature = sig;
+
+    renderReportToDOM(report, false);
+    applyLockedUI();
+    $("relockNotice").style.display = "none";
+    $("resultSection").style.display = "block";
+    safeScroll($("resultSection"), { behavior: "smooth", block: "start" });
+  }
+
+  // 결제 후 입력값(닉네임·성별·생년월일·태어난 시간·양력음력)이 하나라도 바뀌면 즉시 재잠금
+  function lockAfterInputChange(wasUnlocked) {
+    var prevPreviewLine = currentReportData ? currentReportData.previewLine : "";
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    currentReportData = null;
+    lastRenderedSignature = "";
+    clearStorage();
+    clearDetailedDOM();
+    var lockVeilEl = $("lockVeil");
+    if (lockVeilEl) lockVeilEl.style.display = "";
+    $("lockedContent").classList.remove("unlocked");
+    $("downloadArea").style.display = "none";
+    $("paidCompletedBanner").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    if (wasUnlocked) {
+      $("paywallOverlay").style.display = "block";
+      $("relockNotice").style.display = "block";
+      $("resultSection").style.display = "block";
+      $("matchBadgeArea").innerHTML = '<div class="tag-match">입력 변경 · 다시 잠김</div>';
+      $("userSummaryTitle").innerText = "입력 정보가 바뀌어 풀이가 다시 잠겼습니다";
+      $("sajuMetaText").innerText = "변경된 정보로 「주거지 풍수 미리보기」를 다시 확인해 주세요.";
+      $("previewSummaryLine").innerText = prevPreviewLine || "입력하신 정보가 바뀌어 이전 결제 풀이가 닫혔습니다. 변경된 정보로 미리보기를 다시 확인한 뒤, 필요하면 다시 결제해 주세요.";
+      safeScroll($("relockNotice"), { behavior: "smooth", block: "center" });
+    } else {
+      $("relockNotice").style.display = "none";
+      $("paywallOverlay").style.display = "block";
+      $("resultSection").style.display = "none";
+      hideValidation();
+    }
+  }
+
+  function onIdentityFieldChanged() {
+    var id = readFormIdentity();
+    var sig = normalizeIdentitySignature(id);
+    if (isReportUnlocked) {
+      if (sig !== paidCustomerSignature) lockAfterInputChange(true);
+      return;
+    }
+    if (currentReportData && lastRenderedSignature && sig !== lastRenderedSignature) {
+      lockAfterInputChange(false);
+      showValidation("입력 정보가 변경되었습니다. 변경된 정보로 「주거지 풍수 미리보기」를 다시 눌러 주세요.", null);
+      var box = $("validationAlert");
+      box.style.background = "#fff8e6";
+      box.style.borderColor = "#e6c36a";
+      box.style.color = "#7a5200";
+    }
+  }
+
+  function clearValidationStyle() {
+    var box = $("validationAlert");
+    box.style.background = "";
+    box.style.borderColor = "";
+    box.style.color = "";
+  }
+
+  // ---------- 결제 ----------
+  function updateVirtualAccountPreview() {
+    var bank = $("virtualBankSelect").value;
+    $("generatedVirtualAccount").innerText =
+      "테스트 가상계좌: " + bank + " 990-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    var cardPanel = $("cardTestPanel");
+    var easyPanel = $("easyPayPanel");
+    var bankPanel = $("bankTransferPanel");
+    var virtualWrap = $("virtualAccountSelectWrap");
+    var bankTitle = $("bankPanelTitle");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "CARD") {
+      cardPanel.style.display = "block";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+    } else {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    var typeSelect = $("cashReceiptType");
+    var numWrap = $("cashReceiptNumberWrap");
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 주거지 풍수 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.solarDate || currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 상세 풀이가 제공되지 않습니다.");
+      return;
+    }
+    var genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
+    var birthInfo = currentReportData.birthDisplay || (currentReportData.calendarLabel + " " + currentReportData.dateStr);
+    $("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    $("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    $("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) { m.classList.remove("active"); });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 주거지 풍수 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.solarDate || currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 상세 풀이가 제공되지 않습니다.");
+      return;
+    }
+    // 폼 값이 결제 대상 리포트와 다르면 결제 진행 불가
+    var nowId = readFormIdentity();
+    if (normalizeIdentitySignature(nowId) !== normalizeIdentitySignature(currentReportData)) {
+      closePayModal();
+      lockAfterInputChange(false);
+      showValidation("입력 정보가 변경되었습니다. 변경된 정보로 미리보기를 다시 확인해 주세요.", null);
+      return;
+    }
+    if (!$("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      return;
+    }
+
+    var pwVal = "";
+    var extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = ($("cardPwInput").value || "").trim();
+      var issuer = $("cardIssuerSelect").value;
+      var cardNo = ($("cardNumberInput").value || "").trim();
+      var expiry = ($("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = ($("easyPayPwInput").value || "").trim();
+      var provider = $("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = ($("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") extraInfo = $("generatedVirtualAccount").innerText;
+      else extraInfo = DEPOSIT_BANK_INFO;
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      return;
+    }
+
+    isPaying = true;
+    var confirmBtn = $("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    var orderId = "FENGSHUI_KO_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    var buyerSig = normalizeIdentitySignature(currentReportData);
+
+    var cashType = $("cashReceiptType").value;
+    var cashNumber = ($("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem(STORAGE_REPORT, JSON.stringify(currentReportData));
+      sessionStorage.setItem(STORAGE_PAYMENT, JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) renderReportToDOM(currentReportData, true);
+    unlockReportUI(true);
+    alert("결제가 완료되었습니다.");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      paidCustomerSignature = normalizeIdentitySignature(currentReportData);
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    $("relockNotice").style.display = "none";
+    $("resultSection").style.display = "block";
+    $("lockedContent").classList.add("unlocked");
+    $("paywallOverlay").style.display = "none";
+    $("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+    if (shouldScrollTop) safeScroll($("resultSection"), { behavior: "smooth", block: "start" });
+  }
+
+  // ---------- PDF (한 장 요약) ----------
+  function dataUrlToUint8Array(dataUrl) {
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    var drawW = (imgWidth * scale).toFixed(2);
+    var drawH = (imgHeight * scale).toFixed(2);
+    var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    var contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+    var encoder = new TextEncoder();
+    var contentBytes = encoder.encode(contentStreamStr);
+
+    var headerStr = "%PDF-1.4\n";
+    var obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    var obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    var obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    var obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    var obj4Footer = "\nendstream\nendobj\n";
+    var obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    var obj5Footer = "\nendstream\nendobj\n";
+
+    var partArrays = [
+      encoder.encode(headerStr), encoder.encode(obj1), encoder.encode(obj2), encoder.encode(obj3),
+      encoder.encode(obj4Header), jpegBytes, encoder.encode(obj4Footer),
+      encoder.encode(obj5Header), contentBytes, encoder.encode(obj5Footer)
+    ];
+
+    var offsets = [0];
+    var runningOffset = encoder.encode(headerStr).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
+
+    var xrefOffset = runningOffset;
+    var tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (var idx = 1; idx <= 5; idx++) tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    var totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    var merged = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var k = 0; k < partArrays.length; k++) { merged.set(partArrays[k], pos); pos += partArrays[k].length; }
+    return merged;
+  }
+
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    var str = String(text || "");
+    var line = "";
+    var curY = y;
+    var linesDrawn = 0;
+    var limit = maxLines || 999;
+
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        linesDrawn += 1;
+        if (linesDrawn >= limit) return curY;
+        continue;
+      }
+      var testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
+        linesDrawn += 1;
+        if (linesDrawn >= limit) return curY;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderSummaryCardToCanvas(data) {
+    var width = 1240;
+    var height = 1754;
+    var canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+    var fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 40px " + fontFamily;
+    ctx.fillText((data.name || "의뢰인") + "님 주거지 풍수 한 장 요약", 88, 118);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 22px " + fontFamily;
+    var y = drawWrappedCanvasText(ctx, data.saju || "", 88, 162, width - 176, 30, 2);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 4);
+    ctx.lineTo(width - 88, y + 4);
+    ctx.stroke();
+    y += 40;
+
+    var ans = data.answers;
+    var rows = [
+      ["1. 주택 형태", ans.houseType],
+      ["2. 집이 향할 방향", ans.direction],
+      ["3. 추천 층", ans.floor],
+      ["4. 생활 환경", ans.environment],
+      ["5. 자가 / 임대", ans.ownership]
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      if (y > height - 520) break;
+      ctx.fillStyle = "#2b1e38";
+      ctx.font = "bold 26px " + fontFamily;
+      ctx.fillText(rows[r][0], 88, y);
+      y += 34;
+      ctx.fillStyle = "#3b1d54";
+      ctx.font = "bold 24px " + fontFamily;
+      y = drawWrappedCanvasText(ctx, rows[r][1].summary, 100, y, width - 200, 32, 2);
+      ctx.fillStyle = "#333333";
+      ctx.font = "21px " + fontFamily;
+      y = drawWrappedCanvasText(ctx, rows[r][1].reason, 100, y + 2, width - 200, 29, 2) + 14;
+    }
+
+    y += 4;
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 26px " + fontFamily;
+    ctx.fillText("6. 지금 집에서 바꾸면 좋은 것", 88, y);
+    y += 34;
+    ctx.fillStyle = "#222222";
+    ctx.font = "21px " + fontFamily;
+    var tips = (data.tips || []).slice(0, 7);
+    for (var t = 0; t < tips.length; t++) {
+      if (y > height - 110) break;
+      y = drawWrappedCanvasText(ctx, (t + 1) + ". " + tips[t], 100, y, width - 200, 29, 2) + 4;
+    }
+
+    y = Math.min(y + 8, height - 78);
+    ctx.fillStyle = "#666666";
+    ctx.font = "18px " + fontFamily;
+    ctx.fillText("※ 전통 명리·오행·풍수 참고 콘텐츠이며 실제 주거 선택은 생활 여건과 예산을 우선해 주세요.", 88, y);
+
+    return canvas;
+  }
+
+  function downloadOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      return;
+    }
+    var statusEl = $("mobileSaveStatus");
+    var safeName = String(currentReportData.name || "풍수지리").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    var fileName = safeName + "_주거지풍수_한장요약.pdf";
+
+    try {
+      var canvas = renderSummaryCardToCanvas(currentReportData);
+      var jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      var jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      var pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      var blob = new Blob([pdfBytes], { type: "application/pdf" });
+      var blobUrl = URL.createObjectURL(blob);
+
+      var link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      var ua = navigator.userAgent || "";
+      var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () { try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {} }, 250);
+      }
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
+      }
+    } catch (err) {
+      if (statusEl) statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
+    }
+  }
+
+  // ---------- 약관/개인정보 ----------
+  function openPolicyModal(type) {
+    var titleEl = $("policyTitle");
+    var bodyEl = $("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·풍수지리 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 닉네임(실명 아님)·성별·생년월일·출생시간을 바탕으로 사주 오행·풍수지리 분석 및 주거지 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 풍수지리 풀이는 전통 명리·오행 기반 참고 정보이며 전문적인 의료·법률·투자·부동산 계약 판단을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n주거지 풍수 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 닉네임(실명 아님), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다. 실명과 주소는 수집하지 않습니다.\n\n" +
+        "2. 이용 목적\n사주 오행·풍수지리 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    $("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    $("policyModal").style.display = "none";
+  }
+
+  // ---------- 초기화 & 복원 ----------
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    $("previewBtn").addEventListener("click", function () { clearValidationStyle(); runPreview(); });
+    $("openPayModalBtn").addEventListener("click", openPayModal);
+    $("closePayModalBtn").addEventListener("click", closePayModal);
+    $("confirmPayBtn").addEventListener("click", requestPayment);
+    $("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    $("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    $("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
+    $("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    $("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    $("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () { selectMethod(el); });
+    });
+
+    // 입력값이 바뀌면(결제 후라면 즉시 재잠금)
+    ["userName", "gender", "calendarType", "birthDate", "birthHour"].forEach(function (id) {
+      var el = $(id);
+      el.addEventListener("input", onIdentityFieldChanged);
+      el.addEventListener("change", onIdentityFieldChanged);
+    });
+
+    try {
+      var verifiedPaymentRaw = sessionStorage.getItem(STORAGE_PAYMENT);
+      var savedReportRaw = sessionStorage.getItem(STORAGE_REPORT);
+      if (verifiedPaymentRaw && savedReportRaw) {
+        var verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        var savedReport = JSON.parse(savedReportRaw);
+        if (
+          verifiedPayment && verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport && savedReport.name &&
+          !isRestrictedUnder18(savedReport.dateStr)
+        ) {
+          var sig = normalizeIdentitySignature(savedReport);
+          if (verifiedPayment.buyerSignature === sig) {
+            currentReportData = savedReport;
+            lastRenderedSignature = sig;
+            $("userName").value = savedReport.name;
+            $("gender").value = savedReport.genderCode || "F";
+            $("calendarType").value = savedReport.calendarType || "solar";
+            $("birthDate").value = savedReport.dateStr || "";
+            $("birthHour").value = savedReport.hourVal || "unknown";
+            renderReportToDOM(savedReport, true);
+            $("resultSection").style.display = "block";
+            unlockReportUI(false);
+          }
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

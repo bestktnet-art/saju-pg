@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 돈은 어디로 모이고, 언제 들어올까? — 재물운 풀이</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.6; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.7; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ▼ 재물운·건강운 페이지 추가 스타일 (기존 팔레트·모양 유지) */
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; }
+  .relock-notice { display: none; background: #fff8e6; border: 1px solid #f0d58a; color: #7a5600; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
+  .flow-timeline { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .flow-row { border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; background: #faf8fc; font-size: 13px; line-height: 1.6; color: #333; }
+  .flow-row .flow-when { display: block; font-weight: 800; color: #3b1d54; margin-bottom: 2px; }
+  .flow-row.is-good { border-color: #a9d7b3; background: #f4fbf6; }
+  .flow-row.is-caution { border-color: #f0d58a; background: #fffbf0; }
+  .balance-bar { display: flex; gap: 6px; margin: 8px 0 4px; flex-wrap: wrap; }
+  .balance-chip { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: #f4eef9; color: #3b1d54; border: 1px solid #e2d7ee; }
+  .balance-chip.is-strong { background: #fff1f3; border-color: #f3c2cb; color: #8c1d32; }
+  .balance-chip.is-weak { background: #eef4ff; border-color: #c9d8f5; color: #2b4a8c; }
+  .tip-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .tip-list li { margin-bottom: 6px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>내 돈은 어디로 모이고, 언제 들어올까?</h1>
+    <p>닉네임과 생년월일만으로 오행·재성(정재·편재)·식상 흐름을 살펴보는 재물운 풀이입니다. 실명은 필요 없어요.</p>
+    <div class="header-scope">재물운 · 오행·재성 흐름 리포트</div>
+  </div>
+
+  <!-- 닉네임 · 성별 · 생년월일 · 태어난 시간 입력 -->
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">닉네임 (실명 아니어도 돼요)</label>
+        <input type="text" id="userName" placeholder="예: 하늘" maxlength="20" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gender">성별</label>
+        <select id="gender">
+          <option value="F">여성</option>
+          <option value="M">남성</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">양력 / 음력</label>
+        <select id="calendarType">
+          <option value="solar" selected>양력</option>
+          <option value="lunar">음력</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">생년월일</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div class="field">
+        <label for="birthHour">태어난 시간</label>
+        <select id="birthHour">
+          <option value="unknown" selected>모름 (시간 미상)</option>
+          <option value="0">자시 (23:30~01:29)</option>
+          <option value="1">축시 (01:30~03:29)</option>
+          <option value="2">인시 (03:30~05:29)</option>
+          <option value="3">묘시 (05:30~07:29)</option>
+          <option value="4">진시 (07:30~09:29)</option>
+          <option value="5">사시 (09:30~11:29)</option>
+          <option value="6">오시 (11:30~13:29)</option>
+          <option value="7">미시 (13:30~15:29)</option>
+          <option value="8">신시 (15:30~17:29)</option>
+          <option value="9">유시 (17:30~19:29)</option>
+          <option value="10">술시 (19:30~21:29)</option>
+          <option value="11">해시 (21:30~23:29)</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ 닉네임만 있으면 됩니다. 실명은 받지 않아요. 태어난 시간을 모르면 '모름'을 선택해 주세요(삼주 기준으로 풀이). 1~2월 초순(입춘 전) 출생자는 명리 연도 기준 전년도 띠가 적용됩니다. 만 17세 이하(남녀 모두)는 풀이가 제한됩니다.</div>
+
+    <button type="button" class="btn-primary" id="previewBtn">재물운 미리보기</button>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
+  </div>
+
+  <!-- 결과 및 무료 맛보기 + 잠금 -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 재물운 상세 풀이가 열렸습니다.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+    <div class="relock-notice" id="relockNotice" role="alert"></div>
+
+    <!-- 만 17세 이하 이용 제한 안내 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>만 17세 이하 사주 풀이 불가 안내</h3>
+      <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 사주 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <!-- 무료 맛보기 영역 -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">[무료 맛보기] 재물운 핵심 흐름 요약</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- 잠금 영역 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 타고난 재물 그릇</h4>
+          <div class="one-line-summary" id="summaryVessel"></div>
+          <div class="unlocked-details" id="detailVesselWrap">
+            <p id="detailVessel"></p>
+            <div class="balance-bar" id="ohangChips"></div>
+          </div>
+
+          <h4>2. 돈이 모이는 방식 (식상·재성 흐름)</h4>
+          <div class="one-line-summary" id="summaryFlow"></div>
+          <div class="unlocked-details" id="detailFlowWrap">
+            <p id="detailFlow"></p>
+          </div>
+
+          <h4>3. 주의할 소비·투자 패턴</h4>
+          <div class="one-line-summary" id="summaryCaution"></div>
+          <div class="unlocked-details" id="detailCautionWrap">
+            <p id="cautionIntro" style="font-size:13.5px;color:#555;"></p>
+            <ul class="avoid-list" id="cautionList"></ul>
+          </div>
+
+          <h4>4. 시기별 재물 흐름 (2027~2028)</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTimingYear"></p>
+            <div class="flow-timeline" id="timingTimeline"></div>
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4>5. 실천 팁과 한 장 요약</h4>
+          <div class="one-line-summary" id="summaryTips"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <ul class="tip-list" id="tipList"></ul>
+
+            <!-- 한 장 요약 카드 -->
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">재물운 한 장 요약</div>
+              <div class="one-sheet-row" id="sheetVessel"></div>
+              <div class="one-sheet-row" id="sheetFlow"></div>
+              <div class="one-sheet-row" id="sheetCaution"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetTips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>결제를 하시면 상세한 재물운 풀이와 한 장 요약 PDF를 드립니다</p>
+        <span>타고난 재물 그릇 · 돈이 모이는 방식(식상·재성) · 주의할 소비·투자 패턴 4가지 · 2027~2028 시기별 재물 흐름 · 실천 팁 4가지 전체 열람</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
+      </div>
+
+      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 입력 폼과 푸터를 제외한 재물운 한 장 요약 PDF(.pdf)가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- 서비스 이용 및 환불 유의사항 -->
+    <div class="notice-box">
+      <strong>이용 및 환불 안내</strong>
+      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
+      · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 한 장 요약 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 재물운 풀이는 전통 명리의 오행·재성(정재·편재)·식상 흐름을 참고로 한 콘텐츠이며, 특정 금융상품이나 투자를 권유하지 않습니다. 투자에는 원금 손실 위험이 있고, 결정과 책임은 본인에게 있습니다. 전문적인 세무·법률·투자 판단을 대체하지 않습니다.<br>
+      · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
+    </div>
+  </div>
+
+  <!-- 하단 사업자 정보 (Footer) -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
+      사업자등록번호: 371-03-04592 | 통신판매업 신고번호: 신고 준비 중<br>
+      사업장 소재지: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      고객문의: bytebean.contact@gmail.com | 연락처: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">이용약관</button>
+      <button type="button" id="openPrivacyBtn">개인정보처리방침</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 결제창 모달 -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>안전 결제</h3>
+    <div class="order-summary">
+      <div><strong>상품명:</strong> 재물운 정밀 사주 풀이 (디지털 리포트)</div>
+      <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
+    </div>
+
+    <!-- 신용카드 선택 화면 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>신용카드 결제 정보 입력</strong>
+      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <select id="cardIssuerSelect">
+        <option value="KB국민카드" selected>KB국민카드</option>
+        <option value="신한카드">신한카드</option>
+        <option value="BC카드">BC카드</option>
+        <option value="삼성카드">삼성카드</option>
+        <option value="현대카드">현대카드</option>
+        <option value="롯데카드">롯데카드</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- 간편결제 선택 화면 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>간편결제 수단 선택</strong>
+      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <select id="easyPayProviderSelect">
+        <option value="네이버페이" selected>네이버페이</option>
+        <option value="카카오페이">카카오페이</option>
+        <option value="토스페이">토스페이</option>
+        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
+        <option value="페이코">페이코</option>
+      </select>
+      <div class="easy-pay-note">
+        · 네이버페이, 카카오페이, 토스페이 등 2030세대 이용 비중이 높은 간편결제 화면 흐름을 시뮬레이션합니다.<br>
+        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 무통장입금(가상계좌) 및 계좌이체 + 현금영수증 루틴 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <select id="virtualBankSelect">
+          <option value="KB국민은행" selected>KB국민은행</option>
+          <option value="신한은행">신한은행</option>
+          <option value="NH농협은행">NH농협은행</option>
+          <option value="우리은행">우리은행</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
+        <div><strong>예금주:</strong> (주)바이트빈</div>
+        <div><strong>입금액:</strong> 19,900원</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">현금영수증 발급 신청</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>소득공제용 (개인)</option>
+        <option value="EXPENSE">지출증빙용 (사업자)</option>
+        <option value="NONE">미발급</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 010-0000-0000 또는 사업자번호">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 약관/개인정보 모달 -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">안내</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
+  const CHEONGAN_KR = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const JIJI = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
+  const JIJI_KR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  const GAN_HANJA = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const JI_HANJA = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  const DDI_NAME = ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"];
+
+  const OHANG_ORDER = ["목", "화", "토", "금", "수"];
+  const OHANG_KR = { 목: "목(木)", 화: "화(火)", 토: "토(土)", 금: "금(金)", 수: "수(水)" };
+  const OHANG_BY_GAN = ["목", "목", "화", "화", "토", "토", "금", "금", "수", "수"];
+  const OHANG_BY_JI = ["수", "토", "목", "목", "토", "화", "화", "토", "금", "금", "토", "수"];
+  const JI_MAIN_GAN = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  const SAENG = { 목: "화", 화: "토", 토: "금", 금: "수", 수: "목" };
+  const GEUK = { 목: "토", 화: "금", 토: "수", 금: "목", 수: "화" };
+  const SAENG_BY = { 목: "수", 화: "목", 토: "화", 금: "토", 수: "금" };
+  const GEUK_BY = { 목: "금", 화: "수", 토: "목", 금: "화", 수: "토" };
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+
+  const SESSION_REPORT_KEY = "saju_wealth_report_data";
+  const SESSION_PAYMENT_KEY = "saju_wealth_verified_payment";
+  const PAYMENT_AMOUNT = 19900;
+  const ORDER_PREFIX = "WEALTH_KO_";
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const TEST_PW_PREFIX = "00";
+
+  /* ============================ 무료 맛보기 문구 ============================ */
+  const PREVIEW_OPENERS = [
+    "{name}님({gender}), {ddi} · {dayGanJi} 일주({hourShort})의 오행과 재성 흐름을 보면 돈을 다루는 결을 짚어 볼 부분이 또렷합니다.",
+    "{name}님({gender})의 {ddi} 기운과 {dayGanJi} 일주({hourShort})는 재물이 들어오고 머무는 방식에 나름의 규칙이 있는 사주입니다.",
+    "{name}님({gender})의 {ddi} · {dayGanJi} 일주({hourShort})를 오행으로 풀면, 돈이 모이는 통로와 새기 쉬운 곳을 함께 살펴볼 수 있습니다.",
+    "{name}님({gender})의 {dayGanJi} 일주({hourShort})와 {ddi} 기운을 보면, 재물운은 타고난 그릇과 쓰는 습관이 함께 움직이는 구조입니다."
+  ];
+  const PREVIEW_DETAILS = [
+    "[무료 맛보기]에서는 분위기만 안내합니다. 타고난 재물 그릇, 돈이 모이는 방식(식상·재성), 주의할 소비·투자 패턴, 2027~2028년 시기별 재물 흐름, 실천 팁은 결제 후 상세 풀이에서 확인하실 수 있습니다.",
+    "[무료 맛보기]입니다. 돈이 모이는 통로와 새는 곳, 시기별 흐름의 핵심 결과는 결제 후 상세 풀이와 한 장 요약 PDF에서 확인하실 수 있습니다.",
+    "[무료 맛보기]에서는 사주 정보와 방향만 보여 드립니다. 재성(정재·편재)과 식상 흐름에 따른 구체적인 재물 풀이는 결제 후 열립니다."
+  ];
+
+  /* ============================ 무료 미리보기에서 보여 주는 힌트(핵심 숨김) ============================ */
+  const SECTION_HINTS = {
+    vessel: "힌트: 일간의 오행과 신강·신약, 정재·편재의 자리로 보는 '타고난 재물 그릇'은 결제 후 상세 풀이에서 확인하실 수 있습니다.",
+    flow: "힌트: 식상(식신·상관)과 재성(정재·편재)의 흐름에 따른 '돈이 모이는 방식'은 결제 후 확인하실 수 있습니다.",
+    caution: "힌트: 생년월일의 오행·재성 구성에 맞춘 주의 소비·투자 패턴 4가지는 결제 후 표시됩니다.",
+    timing: "힌트: 2027~2028년 월별 오행 흐름에서 재물이 결실되는 달과 지출을 조심할 달은 결제 후 안내됩니다.",
+    tips: "힌트: 오행과 재성 유형에 맞춘 실천 팁 4가지와 한 장 요약 PDF는 결제 후 확인하실 수 있습니다."
+  };
+
+  /* ============================ 재물운 콘텐츠 사전 ============================ */
+  const GAN_PERSONA = {
+    목: "일간이 목(木)인 분은 씨앗을 키우듯 돈을 '자라게' 하는 결입니다. 당장의 이익보다 시간이 지나며 커지는 자산(실력·콘텐츠·단골)에 강하고, 성장이 눈에 보이지 않으면 마음이 급해지는 면이 있습니다.",
+    화: "일간이 화(火)인 분은 사람을 모으고 분위기를 밝히는 힘으로 돈이 따라오는 결입니다. 인정과 표현이 재물의 연료가 되며, 기분이 오르면 지갑도 함께 열리는 편입니다.",
+    토: "일간이 토(土)인 분은 중심을 잡고 신뢰를 쌓아 돈을 '보관'하는 결입니다. 느려 보여도 한번 자리 잡으면 오래가는 자산을 만들며, 사람과의 약속이 곧 신용이 됩니다.",
+    금: "일간이 금(金)인 분은 규칙과 결단으로 돈을 정리하는 결입니다. 계산이 빠르고 손해 보는 거래를 잘 참지 못하며, 원칙을 세우면 누구보다 깔끔하게 모읍니다.",
+    수: "일간이 수(水)인 분은 흐름을 읽고 유연하게 돈을 움직이는 결입니다. 정보와 사람 사이를 오가며 기회를 찾는 감각이 좋고, 환경이 막히면 다른 길로 우회하는 지혜가 있습니다."
+  };
+
+  const VESSEL_NAME = {
+    정재형: "차곡차곡 지키는 저축형 그릇",
+    편재형: "넓게 굴리는 유동형 그릇",
+    정편균형: "안정과 기회를 함께 담는 균형형 그릇",
+    무재: "흐름을 타고 들어오는 통로형 그릇"
+  };
+
+  const STRENGTH_VESSEL = {
+    신강: "일간의 힘이 단단해(신강) 큰돈을 감당하고 밀어붙일 체력이 있는 대신, 고집대로 밀면 지출도 같이 커지기 쉬우니 '쓸 돈'과 '남길 돈'을 미리 나누어 두는 것이 좋습니다.",
+    중화: "일간과 주변 기운의 균형이 고르게 잡혀(중화) 수입과 지출의 균형을 스스로 되찾기 쉬운 편입니다.",
+    신약: "일간의 힘이 다소 여린 편(신약)이라 큰 지출이나 무리한 확장 앞에서는 한 번 숨을 고르고, 내 체력을 아껴 주는 구조를 곁들일 때 재물이 오래갑니다."
+  };
+
+  const WEALTH_COUNT_TEXT = {
+    정재형: "정재가 편재보다 많아 '한 우물에서 정기적으로 들어오는 돈'에 강한 구조입니다. 꾸준한 월급·계약·정기 수입처럼 예측 가능한 돈이 이 분의 재물을 가장 잘 키웁니다.",
+    편재형: "편재가 정재보다 많아 '한 곳에 묶이지 않고 기회를 따라 움직이는 돈'에 강한 구조입니다. 사업·부업·프로젝트처럼 변동이 있더라도 크게 벌릴 수 있는 창구가 잘 맞습니다.",
+    정편균형: "정재와 편재가 고르게 놓여 있어 '든든한 기본 수입 위에 기회 수입을 얹는' 구조가 가장 잘 맞습니다. 한쪽에만 기대지 않을 때 재물이 안정적으로 불어납니다.",
+    무재: "재성(정재·편재)이 뚜렷하게 드러나지 않는 무재 사주로 보입니다. 이 경우 돈은 '직접 좇는 대상'이 아니라 '내가 잘하는 일과 신뢰를 쌓은 결과'로 따라오는 구조여서, 재물의 열쇠는 식상(표현·기술)과 인성(실력·자격)에 있습니다."
+  };
+
+  const SHISANG_TEXT = {
+    식신형: "식신이 살아 있어 '꾸준히 만들고 다듬는 힘'이 재성을 키우는 식상생재(食傷生財) 흐름입니다. 기술·콘텐츠·서비스처럼 시간이 쌓일수록 값어치가 오르는 일에서 돈이 만들어집니다.",
+    상관형: "상관이 앞서 있어 '재치·기획·표현'으로 판로를 여는 힘이 강합니다. 남들이 못 보는 각도를 짚어 아이디어를 돈으로 바꾸는 감각이 좋지만, 말이 앞서면 관계 비용이 생기기 쉬우니 '돈이 되는 아이디어'만 골라 실행하는 것이 관건입니다.",
+    식상혼합: "식신과 상관이 함께 있어 '만드는 힘'과 '알리는 힘'을 모두 갖춘 식상생재 흐름입니다. 조용히 완성도를 높이는 일과 사람들 앞에 보여 주는 일을 번갈아 하면 재성이 자연스럽게 불어납니다.",
+    식상없음: "식상을 통해 재성을 키우는 흐름(식상생재)은 약한 편입니다. 대신 일간과 재성이 직접 맞닿아 있어, 내가 직접 몸으로 뛰는 일이나 신뢰를 바탕으로 한 거래에서 재물이 움직입니다. 간접적인 투자·위탁보다 내가 통제할 수 있는 일에 집중할수록 유리합니다."
+  };
+
+  const SHISANG_SHORT = {
+    식신형: "꾸준히 만드는 식신생재",
+    상관형: "기획과 표현으로 여는 식상생재",
+    식상혼합: "만들기와 알리기가 함께 있는 식상생재",
+    식상없음: "직접 뛰는 힘으로 움직이는 흐름"
+  };
+
+  const MONEY_WAY = {
+    정재형: "돈이 모이는 방식은 '반복되는 구조'입니다. 월급·정기 구독·임대·재구매처럼 매달 같은 자리에서 들어오는 수입을 하나 더 만드는 것이 이 사주에 가장 잘 맞는 부의 공식입니다.",
+    편재형: "돈이 모이는 방식은 '넓게 뿌리고 골라 거두기'입니다. 씨앗을 여러 곳에 뿌리되 한 곳에 전 재산을 거는 것은 피하고, 잘 되는 한두 갈래에 힘을 실어 키우는 방식이 맞습니다.",
+    정편균형: "돈이 모이는 방식은 '두 다리'입니다. 생활을 받쳐 주는 안정 수입 하나와, 기회가 보일 때 들어오는 추가 수입 하나 — 두 갈래를 나란히 두면 한쪽이 흔들려도 재물이 무너지지 않습니다.",
+    무재: "돈이 모이는 방식은 '사람과 실력의 통로'입니다. 내 이름이 오르는 일(식상)과 자격·경험(인성)을 쌓으면 기회가 사람을 통해 들어옵니다. 거래처·단골·지인의 소개가 곧 재물의 길이 되므로 신뢰를 쌓는 일이 우선입니다."
+  };
+
+  const MONEY_WAY_SHORT = {
+    정재형: "반복 수입을 늘리는 방식",
+    편재형: "넓게 뿌리고 골라 거두는 방식",
+    정편균형: "안정 수입과 기회 수입, 두 갈래",
+    무재: "사람과 실력을 통한 통로"
+  };
+
+  const STRENGTH_FLOW = {
+    신강: "게다가 일간이 신강해 재성을 직접 끌어당기는 힘이 있으니, 주도권을 쥐고 직접 벌이를 키우는 편이 잘 맞습니다.",
+    중화: "일간의 균형이 고르게 잡혀 있어, 벌이의 속도와 지출의 리듬을 스스로 조절하기 쉬운 편입니다.",
+    신약: "다만 일간이 신약해 재성의 무게가 버거울 수 있으니, 혼자 다 감당하기보다 동업·직원·자동화·매니지먼트처럼 '내 체력을 나누어 주는 장치'를 곁들일 때 오히려 오래 벌 수 있습니다."
+  };
+
+  const PITFALL_WEALTHTYPE = {
+    정재형: "안정 수입만 믿고 비상금을 밖에 두지 않는 것 — 정재형은 '매달 들어오는 돈'이 끊길 수 있다는 점을 잊기 쉽습니다. 생활비 6개월 치 비상금을 따로 떼어 두세요.",
+    편재형: "기회가 보이면 한 곳에 큰 금액을 몰아넣는 것 — 편재형은 '크게 베팅'에 마음이 기울기 쉽습니다. 한 종목·한 사업에 총자산의 30% 이상을 넣지 않기로 선을 그어 두세요.",
+    정편균형: "수입이 늘면 소비도 같이 늘리는 것 — 정재와 편재가 함께 있으면 여유가 생길 때마다 생활 수준이 따라 올라가기 쉽습니다. 수입이 늘어도 저축 비율은 먼저 떼어 두고 쓰세요.",
+    무재: "돈 관리를 '나중 일'로 미루는 것 — 무재 사주는 통장이 하나로 섞여도 별생각이 없기 쉬워, 새는 곳이 생겨도 알아차리기 어렵습니다. 수입·지출을 한 장에 적는 장부부터 시작하세요."
+  };
+
+  const PITFALL_SHISANG = {
+    식신형: "좋아하는 일에 시간은 쏟고 가격은 낮게 잡는 것 — 식신형은 결과물이 아까워 값을 제대로 못 붙이기 쉽습니다. 재료와 시간을 계산한 최소 가격을 정해 두고 거기에 맞춰 청구하세요.",
+    상관형: "아이디어는 많은데 실행을 벌여 놓고 절반을 멈추는 것 — 상관형은 새 프로젝트가 눈에 밟히면 진행 중인 일을 미루기 쉽습니다. 새로 시작하기 전에 진행 중인 일을 먼저 하나 접거나 끝내세요.",
+    식상혼합: "만드는 데 몰두해 알리는 것을 놓치는 것 — 만들기와 알리기 중 한쪽으로 쏠리기 쉽습니다. 만든 결과물은 만들자마자 한 번은 꼭 알리고 반응을 적어 두세요.",
+    식상없음: "수익 구조 없이 몸으로만 뛰는 것 — 식상이 약하면 체력이 곧 매출이라 지치면 수입도 같이 멈춥니다. 일한 만큼 쌓이는 자산(단골, 기록, 자격)을 하나씩 남겨 두세요."
+  };
+
+  const PITFALL_STRENGTH = {
+    신강: "컨디션이 좋을 때를 기준으로 지출과 일정을 잡는 것 — 신강한 분은 '나는 괜찮다'며 무리한 큰 결제를 밀어붙이기 쉽습니다. 큰 지출은 하루 자고 결정하세요.",
+    중화: "균형이 맞는다는 안심에 점검을 건너뛰는 것 — 수입과 지출이 맞아떨어질 때일수록 세부 내역을 보지 않게 됩니다. 한 달에 한 번, 고정 지출 목록만 다시 확인하세요.",
+    신약: "남의 추천이나 분위기에 따라 큰 금액을 따라 붙는 것 — 신약한 분은 주변이나 분위기에 이끌려 '같이' 투자·결제하기 쉽습니다. 결정 전에 최소 3일은 혼자 생각하는 시간을 두세요."
+  };
+
+  const PITFALL_ME = {
+    목: "수익이 나기 전에 '키우는 단계'에서 계속 투자만 하는 것 — 목은 성장의 그림이 그려지면 지출을 멈추지 못하기 쉽습니다. 단계별 목표 금액을 정하고, 그 단계를 넘기면 사람과 함께 점검하세요.",
+    화: "기분 좋을 때의 '보상 소비'와 사람 때문에 쓰는 인정 비용 — 화는 기분과 관계에 지갑이 열리기 쉽습니다. 외식·선물·모임 지출에 월 한도를 정해 두세요.",
+    토: "익숙하다는 이유로 오래된 계약·상품을 그대로 유지하는 것 — 토는 한번 정한 것을 바꾸기 어려워 수수료만 새는 낡은 약정을 방치하기 쉽습니다. 1년 이상 갱신하지 않은 고정 지출을 목록으로 만들어 점검하세요.",
+    금: "손해를 인정하지 못하고 만회하려 다시 베팅하는 것 — 금은 원칙이 강해 손실을 깔끔히 정리하지 못하고 '한 번 더' 하기 쉽습니다. 손절 기준을 사기 전에 적어 두세요.",
+    수: "정보에만 기대어 확인 없이 따라 하는 투자·결제 — 수는 귀가 얇아 소문과 정보를 사실처럼 받아들이기 쉽습니다. 결정 전에 공식 안내문과 약관을 직접 확인하세요."
+  };
+
+  const CAUTION_SHORT = {
+    정재형: "비상금 없이 안정 수입만 믿는 것",
+    편재형: "한 곳에 몰아넣는 베팅",
+    정편균형: "수입이 늘면 같이 늘어나는 소비",
+    무재: "장부 없이 흘려보내는 돈"
+  };
+
+  const ROLE_WORD = {
+    비겁: "지출과 경쟁이 늘기 쉬운 자리",
+    식상: "새로 만들고 시작하는 힘이 오르는 자리",
+    재성: "돈이 오가는 문이 열리는 자리",
+    관성: "규칙·계약·책임이 커지는 자리",
+    인성: "배움과 준비가 자산이 되는 자리"
+  };
+
+  const TIPS_BY_ME = {
+    목: "종잣돈은 '키우는 돈'으로 부르고, 3개월마다 한 번씩 수익이 났는지 확인하세요. 성장이 눈에 보이면 목의 재물운이 오래갑니다.",
+    화: "외식·모임·선물을 묶어 '관계 예산'을 따로 만들고, 그 안에서 쓰세요. 화의 재물은 사람을 통해 들어오니 사람 쓰는 돈을 통제하는 것이 핵심입니다.",
+    토: "수입이 들어오는 날 바로 '생활비 통장 → 비상금 통장 → 굴리는 통장' 순서로 자동이체를 걸어 두세요. 토는 한번 자리 잡은 구조가 오래갑니다.",
+    금: "고정 지출 목록을 분기마다 정리해 쓰지 않는 구독·약정을 끊으세요. 금은 깔끔하게 덜어낼 때 저축이 빨라집니다.",
+    수: "돈이 나가는 결제 전에는 하루(24시간) 장바구니에 두었다가 다시 결정하세요. 수는 흐름을 타되, 한 템포 늦추면 새는 돈을 잘 막습니다."
+  };
+
+  const TIPS_BY_WEALTHTYPE = {
+    정재형: "수입의 10%를 수입일 바로 자동이체로 먼저 떼어 두고, 남은 돈으로 생활하세요(선저축 후지출).",
+    편재형: "투자·사업 자금은 총자산의 30%를 넘기지 않기로 선을 긋고, 나머지는 안정 계좌에 두세요.",
+    정편균형: "통장을 '생활 / 비상금 / 굴리는 돈' 세 개로 나누고, 안정 수입으로 생활비와 비상금을, 기회 수입으로 굴리는 돈을 채우세요.",
+    무재: "한 달 수입과 지출을 한 장에 적는 장부를 만드세요. 숫자가 보이면 무재의 빈 곳을 스스로 메우게 됩니다."
+  };
+
+  const TIPS_BY_STRENGTH = {
+    신강: "큰 지출·투자 결정은 하루 자고 하세요. 신강한 분일수록 '내가 결정했으니 괜찮다'는 생각이 지출을 키웁니다.",
+    중화: "매달 말에 고정 지출 목록만 다시 확인하세요. 균형이 좋을수록 점검을 건너뛰기 쉽습니다.",
+    신약: "한 번에 크게 벌이기보다 수입원을 두세 갈래로 나누고, 동업·자동화·위탁처럼 나를 대신할 구조를 하나 만드세요."
+  };
+
+  const TIPS_BY_SHISANG = {
+    식신형: "내 손으로 만드는 결과물의 최소 가격을 정하고, 한 달에 한 번은 가격을 점검하세요.",
+    상관형: "아이디어 노트를 '지금 할 것 / 나중에 할 것'으로 나누고, 새 아이디어가 떠올라도 지금 하는 일 하나를 끝내기 전에는 시작하지 마세요.",
+    식상혼합: "만든 것은 반드시 한 번 알리고, 반응을 적어 남기세요. 만들기와 알리기를 번갈아 하면 재성이 붙습니다.",
+    식상없음: "내가 통제할 수 있는 일(내 가게·내 콘텐츠·내 기술)에 집중하고, 남의 말만 듣고 따라 하는 투자는 줄이세요."
+  };
+
+  /* ============================ 상태 ============================ */
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "신용카드";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  /* ============================ 공통 함수 ============================ */
+  function escapeHtml(str) {
+    return String(str === undefined || str === null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "")
+      .replace(/\{name\}/g, vars.name || "")
+      .replace(/\{gender\}/g, vars.gender || "")
+      .replace(/\{ddi\}/g, vars.ddi || "")
+      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
+      .replace(/\{hourShort\}/g, vars.hourShort || "");
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function isRestrictedUnder18(dateStr) {
+    if (!dateStr) return false;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age <= 17;
+  }
+
+  function tenGod(dayGan, targetGan) {
+    const me = OHANG_BY_GAN[dayGan];
+    const tg = OHANG_BY_GAN[targetGan];
+    const same = (dayGan % 2) === (targetGan % 2);
+    if (tg === me) return same ? "비견" : "겁재";
+    if (SAENG[me] === tg) return same ? "식신" : "상관";
+    if (GEUK[me] === tg) return same ? "편재" : "정재";
+    if (SAENG_BY[me] === tg) return same ? "편인" : "정인";
+    if (GEUK_BY[me] === tg) return same ? "편관" : "정관";
+    return "";
+  }
+
+  function elemRole(me, e) {
+    if (e === me) return "비겁";
+    if (e === SAENG[me]) return "식상";
+    if (e === GEUK[me]) return "재성";
+    if (e === GEUK_BY[me]) return "관성";
+    return "인성";
+  }
+
+  function computeSaju(dateStr, calendarType, hourVal) {
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const isHourUnknown = (hourVal === "unknown" || hourVal === "" || hourVal === undefined || hourVal === null);
+    let hourNum = 6;
+    if (!isHourUnknown) {
+      hourNum = parseInt(hourVal, 10);
+      if (isNaN(hourNum)) hourNum = 6;
+      hourNum = ((hourNum % 12) + 12) % 12;
+    }
+    const hGan = ((dGan % 5) * 2 + hourNum) % 10;
+
+    const stems = isHourUnknown ? [yGan, mGan, dGan] : [yGan, mGan, dGan, hGan];
+    const jis = isHourUnknown ? [yJi, mJi, dJi] : [yJi, mJi, dJi, hourNum];
+
+    const counts = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
+    const gods = { 비견: 0, 겁재: 0, 식신: 0, 상관: 0, 편재: 0, 정재: 0, 편관: 0, 정관: 0, 편인: 0, 정인: 0 };
+    for (let i = 0; i < stems.length; i++) {
+      counts[OHANG_BY_GAN[stems[i]]] += 1;
+      gods[tenGod(dGan, stems[i])] += 1;
+    }
+    for (let j = 0; j < jis.length; j++) {
+      counts[OHANG_BY_JI[jis[j]]] += 1;
+      gods[tenGod(dGan, JI_MAIN_GAN[jis[j]])] += 1;
+    }
+
+    const me = OHANG_BY_GAN[dGan];
+    const support = counts[me] + counts[SAENG_BY[me]];
+    const drain = counts[SAENG[me]] + counts[GEUK[me]] + counts[GEUK_BY[me]];
+    const strength = support > drain ? "신강" : (drain > support ? "신약" : "중화");
+
+    const jj = gods["정재"];
+    const pj = gods["편재"];
+    const ss = gods["식신"];
+    const sg = gods["상관"];
+    const jaeTotal = jj + pj;
+
+    let wealthType;
+    if (jaeTotal === 0) wealthType = "무재";
+    else if (pj > jj) wealthType = "편재형";
+    else if (jj > pj) wealthType = "정재형";
+    else wealthType = "정편균형";
+
+    let shisangType;
+    if (ss + sg === 0) shisangType = "식상없음";
+    else if (sg > ss) shisangType = "상관형";
+    else if (ss > sg) shisangType = "식신형";
+    else shisangType = "식상혼합";
+
+    return {
+      y: y, m: m, d: d,
+      yGan: yGan, yJi: yJi, mGan: mGan, mJi: mJi, dGan: dGan, dJi: dJi,
+      hGan: hGan, hourNum: hourNum, isHourUnknown: isHourUnknown,
+      stems: stems, jis: jis,
+      counts: counts, gods: gods, me: me, strength: strength,
+      support: support, drain: drain,
+      jj: jj, pj: pj, ss: ss, sg: sg, jaeTotal: jaeTotal,
+      wealthType: wealthType, shisangType: shisangType,
+      letters: stems.length + jis.length,
+      ddi: DDI_NAME[yJi],
+      dayGanJi: CHEONGAN[dGan] + JIJI[dJi],
+      dayGanJiShort: CHEONGAN_KR[dGan] + JIJI_KR[dJi]
+    };
+  }
+
+  function monthPillar(year, month) {
+    const yGan = ((year - 4) % 10 + 10) % 10;
+    const mJi = month % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (month >= 2) ? (month - 2) : (month + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    return { gan: mGan, ji: mJi };
+  }
+
+  function pickSpaced(sorted, count, accept, excludeAbs) {
+    const picked = [];
+    const blocked = (excludeAbs || []).slice();
+    const usedAbs = [];
+    for (let i = 0; i < sorted.length && picked.length < count; i++) {
+      const m = sorted[i];
+      if (!accept(m)) continue;
+      const abs = m.year * 12 + m.month;
+      if (blocked.indexOf(abs) !== -1) continue;
+      let tooClose = false;
+      for (let k = 0; k < usedAbs.length; k++) {
+        if (Math.abs(usedAbs[k] - abs) < 2) { tooClose = true; break; }
+      }
+      if (tooClose) continue;
+      picked.push(m);
+      usedAbs.push(abs);
+    }
+    // 간격 조건 때문에 부족하면 남은 후보(제외 목록은 빼고)로 채웁니다.
+    if (picked.length < count) {
+      for (let i = 0; i < sorted.length && picked.length < count; i++) {
+        const m = sorted[i];
+        if (!accept(m)) continue;
+        if (picked.indexOf(m) !== -1) continue;
+        const abs = m.year * 12 + m.month;
+        if (blocked.indexOf(abs) !== -1) continue;
+        picked.push(m);
+      }
+    }
+    picked.sort(function (a, b) { return (a.year - b.year) || (a.month - b.month); });
+    return picked;
+  }
+
+  function buildTimingPlan(saju) {
+    const me = saju.me;
+    const months = [];
+    for (let yy = 2027; yy <= 2028; yy++) {
+      for (let mm = 1; mm <= 12; mm++) {
+        const mp = monthPillar(yy, mm);
+        const e1 = OHANG_BY_GAN[mp.gan];
+        const e2 = OHANG_BY_JI[mp.ji];
+        const r1 = elemRole(me, e1);
+        const r2 = elemRole(me, e2);
+        let score = 0;
+        [r1, r2].forEach(function (r) {
+          if (r === "재성") score += 2;
+          else if (r === "식상") score += 1;
+          else if (r === "비겁") score -= 1;
+          else if (r === "관성") score -= 0.5;
+          else if (r === "인성") score += 0.5;
+        });
+        months.push({ year: yy, month: mm, gan: mp.gan, ji: mp.ji, e1: e1, e2: e2, r1: r1, r2: r2, score: score });
+      }
+    }
+
+    const goodSorted = months.slice().sort(function (a, b) {
+      return (b.score - a.score) || (a.year - b.year) || (a.month - b.month);
+    });
+    const good = pickSpaced(goodSorted, 3, function (m) { return m.score >= 1.5; }, []);
+    const goodAbs = good.map(function (m) { return m.year * 12 + m.month; });
+
+    const cautionSorted = months.slice().sort(function (a, b) {
+      return (a.score - b.score) || (a.year - b.year) || (a.month - b.month);
+    });
+    const caution = pickSpaced(cautionSorted, 2, function (m) { return m.score <= -0.5; }, goodAbs);
+
+    const MONTH_CTX = [
+      "연초라 새 결제를 미루고 장부부터 정리하기 좋은 달",
+      "설 연휴 뒤 지출이 풀리기 쉬운 달",
+      "새 계획을 세우되 큰 지출은 미루기 좋은 달",
+      "상반기 수입 흐름을 점검하기 좋은 달",
+      "가정 행사·선물 지출이 늘기 쉬운 달",
+      "중간 결산으로 수입과 지출을 맞춰 보기 좋은 달",
+      "여름 휴가철 지출이 몰리기 쉬운 달",
+      "말복 무렵 지친 흐름을 정리하기 좋은 달",
+      "추석 준비와 인사 지출이 늘기 쉬운 달",
+      "연말 계획을 미리 세워 두기 좋은 달",
+      "카드 결제일과 고정 지출을 점검하기 좋은 달",
+      "한 해 장부를 마감하고 내년 예산을 세우기 좋은 달"
+    ];
+    function rowFor(m) {
+      const label = m.year + "년 " + m.month + "월 (" + CHEONGAN_KR[m.gan] + JIJI_KR[m.ji] + "월)";
+      const yearTag = (m.year === 2027) ? "정미년" : "무신년";
+      const ctx = yearTag + " " + m.month + "월(" + CHEONGAN_KR[m.gan] + JIJI_KR[m.ji] + "월)은 " + MONTH_CTX[m.month - 1] + "입니다. ";
+      if (m.score >= 1.5) {
+        const hasJae = (m.r1 === "재성" || m.r2 === "재성");
+        const hasSik = (m.r1 === "식상" || m.r2 === "식상");
+        let text;
+        if (hasJae && hasSik) text = ctx + "식상과 재성이 함께 실리는 달이라, 만들고 알린 일이 소득으로 바뀌기 좋습니다. 들어온 돈은 먼저 저축·상환으로 묶어 두세요.";
+        else if (hasJae) text = ctx + "재성이 힘을 받는 달이니, 수입이 보이는 만큼 지출을 정리하고 불리는 데 집중하세요.";
+        else text = ctx + "식상이 힘을 받아 새로 시작하거나 알리는 일이 잘 풀리니, 수익으로 이어질 씨앗을 심기 좋습니다.";
+        return { kind: "good", label: label, when: m.year + "년 " + m.month + "월", text: text, sortKey: m.year * 12 + m.month };
+      }
+      const hasBi = (m.r1 === "비겁" || m.r2 === "비겁");
+      const hasGwan = (m.r1 === "관성" || m.r2 === "관성");
+      let text;
+      if (hasBi && hasGwan) text = ctx + "비겁과 관성이 함께 실리는 달이라, 지출과 책임이 동시에 늘기 쉽습니다. 큰 결제·충동 투자는 미루고 계약서를 꼼꼼히 확인하세요.";
+      else if (hasBi) text = ctx + "비겁이 실리는 달이라, 경쟁·동업·지인 거래로 돈이 새기 쉬운 때입니다. 보증과 큰 결제는 미루고 고정 지출을 점검하세요.";
+      else text = ctx + "관성이 실리는 달이라, 규칙·계약·의무가 커지기 쉬운 때입니다. 서류와 약정을 확인하고 무리한 확장은 잠시 멈추세요.";
+      return { kind: "caution", label: label, when: m.year + "년 " + m.month + "월", text: text, sortKey: m.year * 12 + m.month };
+    }
+
+    const goodRows = good.map(rowFor);
+    const cautionRows = caution.map(rowFor);
+    const allRows = goodRows.concat(cautionRows).sort(function (a, b) {
+      return a.sortKey - b.sortKey;
+    });
+
+    function yearReading(year) {
+      const yGan = ((year - 4) % 10 + 10) % 10;
+      const yJi = ((year - 4) % 12 + 12) % 12;
+      const e1 = OHANG_BY_GAN[yGan];
+      const e2 = OHANG_BY_JI[yJi];
+      const r1 = elemRole(me, e1);
+      const r2 = elemRole(me, e2);
+      const roles = [r1, r2];
+      const has = function (r) { return roles.indexOf(r) !== -1; };
+      const is27 = (year === 2027);
+      let s;
+      if (is27) {
+        s = "2027년 정미(丁未)년은 화(火)·토(土)의 해입니다. 천간 정(丁)화는 " + OHANG_KR[me] + " 일간에게 " + ROLE_WORD[r1] + "로, 지지 미(未)토는 " + ROLE_WORD[r2] + "로 들어와 2027년의 재물 흐름을 만듭니다. ";
+      } else {
+        s = "2028년 무신(戊申)년은 토(土)·금(金)의 해입니다. 천간 무(戊)토는 " + OHANG_KR[me] + " 일간에게 " + ROLE_WORD[r1] + "로, 지지 신(申)금은 " + ROLE_WORD[r2] + "로 들어와 2028년의 재물 흐름을 만듭니다. ";
+      }
+      const adv = [];
+      if (is27) {
+        if (has("재성")) adv.push("2027년에는 재성이 실리는 기운이 들어와 수입이 눈에 보이기 쉬우니, 들어온 돈은 먼저 저축·상환으로 묶어 두세요.");
+        if (has("식상")) adv.push("올해 식상 기운은 새로 만들고 알리는 일의 추진력이 되니, 상반기에 기획과 홍보에 힘을 실어 보세요.");
+        if (has("비겁")) adv.push("2027년에는 비겁 기운이 함께해 지출과 경쟁이 늘 수 있으니, 보증·동업·큰 결제는 서두르지 마세요.");
+        if (has("관성")) adv.push("정미년에는 관성 기운이 계약·규칙·책임을 키우니, 서류와 약정을 꼼꼼히 확인하세요.");
+        if (has("인성")) adv.push("2027년은 인성 기운으로 배움·자격·준비가 자산이 되니, 기술과 공부에 시간을 쓰기 좋습니다.");
+      } else {
+        if (has("재성")) adv.push("2028년에는 재성 흐름을 타고 들어오는 돈을 굴리기 좋으니, 수익이 난 달에는 다음 목표로 재투자·상환 계획을 세워 보세요.");
+        if (has("식상")) adv.push("무신년의 식상 기운은 알리던 일을 결실로 바꾸는 힘이 되니, 하반기에 결과를 점검하고 다음 시도를 준비하세요.");
+        if (has("비겁")) adv.push("2028년에는 비겁 기운이 동업·경쟁 구도를 자극할 수 있으니, 지인 거래는 조건을 문서로 남기세요.");
+        if (has("관성")) adv.push("무신년에는 관성 기운이 책임과 절차를 무겁게 하니, 새 계약은 연초에 검토하고 무리한 확장은 늦추세요.");
+        if (has("인성")) adv.push("2028년은 인성 기운으로 자격·준비가 결실을 돕는 해이니, 공부한 것을 실제 수익 구조에 연결해 보세요.");
+      }
+      s += adv.join(" ");
+      return s;
+    }
+
+    return {
+      rows: allRows,
+      goodRows: goodRows,
+      cautionRows: cautionRows,
+      yearText: yearReading(2027) + " " + yearReading(2028),
+      sheetTiming: goodRows.map(function (r) { return r.when; }).join("·") + " 결실 / " +
+        cautionRows.map(function (r) { return r.when; }).join("·") + " 지출 주의",
+      pdfTiming: allRows.map(function (r) {
+        return r.label + " — " + (r.kind === "good" ? "기회 구간: " : "주의 구간: ") + r.text;
+      }),
+      summaryTiming: "한 줄 요약: " + goodRows.map(function (r) { return r.when; }).join("·") +
+        "에 재물이 결실되는 흐름이고, " + cautionRows.map(function (r) { return r.when; }).join("·") + "은 지출 관리가 먼저입니다."
+    };
+  }
+
+  function buildWealthReport(name, genderCode, gender, calendarType, calendarLabel, dateStr, hourVal) {
+    const saju = computeSaju(dateStr, calendarType, hourVal);
+    const me = saju.me;
+    const strength = saju.strength;
+    const wealthType = saju.wealthType;
+    const shisangType = saju.shisangType;
+    const jj = saju.jj, pj = saju.pj, ss = saju.ss, sg = saju.sg;
+
+    const hourText = saju.isHourUnknown
+      ? "태어난 시: 모름(삼주 기준 풀이)"
+      : "태어난 시: " + JIJI[saju.hourNum] + " 기준";
+    const hourShort = saju.isHourUnknown ? "시각 미상" : (JIJI[saju.hourNum] + " 시주");
+    const birthDisplay = calendarLabel + " " + dateStr;
+
+    const sajuText = "연 " + CHEONGAN[saju.yGan] + JIJI[saju.yJi] +
+      " · 월 " + CHEONGAN[saju.mGan] + JIJI[saju.mJi] +
+      " · 일 " + saju.dayGanJi +
+      " · 일간 " + OHANG_KR[me] +
+      " · " + calendarLabel + " · 성별 " + gender + " (" + hourText + ")";
+
+    const countsLine = "목 " + saju.counts["목"] + " · 화 " + saju.counts["화"] + " · 토 " + saju.counts["토"] +
+      " · 금 " + saju.counts["금"] + " · 수 " + saju.counts["수"];
+
+    const tplVars = {
+      name: name, gender: gender, ddi: saju.ddi, dayGanJi: saju.dayGanJi, hourShort: hourShort
+    };
+    const openerIdx = (saju.yJi + saju.m + saju.d + (saju.isHourUnknown ? 2 : saju.hourNum) + (genderCode === "M" ? 1 : 0)) % PREVIEW_OPENERS.length;
+    const detailIdx = (saju.dGan + saju.mJi + saju.dJi + (saju.isHourUnknown ? 1 : saju.hourNum)) % PREVIEW_DETAILS.length;
+    const previewSummaryLine = applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " + PREVIEW_DETAILS[detailIdx];
+
+    /* 1. 타고난 재물 그릇 */
+    const vesselExtra = saju.jaeTotal >= 3
+      ? " 다만 재성이 여러 자리(정재 " + jj + "개·편재 " + pj + "개)라 관리할 창구가 많은 만큼, 통장과 장부를 '생활비·비상금·굴리는 돈'으로 나누어 두면 새는 곳을 막기 쉽습니다."
+      : (saju.jaeTotal === 1 ? " 재성이 한 자리에 놓여 한 갈래에서 꾸준히 불어나게 하는 힘이 있습니다." : "");
+    const detailVessel =
+      GAN_PERSONA[me] + " " +
+      "사주 " + saju.letters + "글자 중 일간을 돕는 기운(비겁·인성)이 " + saju.support + "개, 소모하는 기운(식상·재성·관성)이 " + saju.drain + "개로 " + strength + " 성향이 보입니다. " +
+      "오행 분포는 " + countsLine + "입니다. " +
+      STRENGTH_VESSEL[strength] + " " +
+      WEALTH_COUNT_TEXT[wealthType] + vesselExtra;
+    const summaryVessel = "한 줄 요약: " + OHANG_KR[me] + " 일간(" + strength + "), 정재 " + jj + "개·편재 " + pj + "개 → " + VESSEL_NAME[wealthType] + ".";
+
+    const maxCount = Math.max(saju.counts["목"], saju.counts["화"], saju.counts["토"], saju.counts["금"], saju.counts["수"]);
+    const ohangChips = OHANG_ORDER.map(function (el, idx) {
+      const c = saju.counts[el];
+      let cls = "balance-chip";
+      if (c === maxCount && maxCount > 0) cls += " is-strong";
+      else if (c === 0) cls += " is-weak";
+      return { el: el, count: c, cls: cls, text: OHANG_KR[el] + " " + c };
+    });
+
+    /* 2. 돈이 모이는 방식 */
+    const detailFlow =
+      SHISANG_TEXT[shisangType] + " " +
+      "식신 " + ss + "개·상관 " + sg + "개가 정재 " + jj + "개·편재 " + pj + "개로 이어지는 흐름을 보면, " +
+      MONEY_WAY[wealthType] + " " +
+      STRENGTH_FLOW[strength];
+    const summaryFlow = "한 줄 요약: " + SHISANG_SHORT[shisangType] + " → " + MONEY_WAY_SHORT[wealthType] + ".";
+
+    /* 3. 주의할 소비·투자 패턴 */
+    const cautions = [
+      PITFALL_WEALTHTYPE[wealthType],
+      PITFALL_SHISANG[shisangType],
+      PITFALL_STRENGTH[strength],
+      PITFALL_ME[me]
+    ];
+    const summaryCaution = "한 줄 요약: 가장 먼저 조심할 패턴은 「" + CAUTION_SHORT[wealthType] + "」입니다. 아래에 4가지 패턴과 대안을 정리했습니다.";
+    const cautionIntro = "재물 흐름에서 특히 조심할 소비·투자 패턴 4가지와, 바로 바꿔 볼 대안입니다.";
+
+    /* 4. 시기별 재물 흐름 */
+    const timing = buildTimingPlan(saju);
+
+    /* 5. 실천 팁 */
+    const tips = [
+      TIPS_BY_ME[me],
+      TIPS_BY_WEALTHTYPE[wealthType],
+      TIPS_BY_STRENGTH[strength],
+      TIPS_BY_SHISANG[shisangType]
+    ];
+    const summaryTips = "한 줄 요약: 오늘부터 바로 실천할 팁 4가지 중 첫 번째는 「" + tips[0] + "」입니다. 나머지 3가지는 아래 상세에 정리했습니다.";
+    const sheetTips = tips.map(function (t, i) { return (i + 1) + ") " + t; }).join(" ");
+
+    return {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      hourText: hourText,
+      ddi: saju.ddi,
+      dayGanJi: saju.dayGanJi,
+      me: me,
+      strength: strength,
+      wealthType: wealthType,
+      shisangType: shisangType,
+      jj: jj, pj: pj, ss: ss, sg: sg,
+      countsLine: countsLine,
+      saju: sajuText,
+      previewSummaryLine: previewSummaryLine,
+
+      summaryVessel: summaryVessel,
+      detailVessel: detailVessel,
+      ohangChips: ohangChips,
+      sheetVessel: "<strong>재물 그릇:</strong> " + OHANG_KR[me] + " 일간 · " + strength + " · 정재 " + jj + "·편재 " + pj + " → " + VESSEL_NAME[wealthType],
+      pdfVessel: OHANG_KR[me] + " 일간(" + strength + ") · 정재 " + jj + "·편재 " + pj + " → " + VESSEL_NAME[wealthType] + ". " + WEALTH_COUNT_TEXT[wealthType],
+
+      summaryFlow: summaryFlow,
+      detailFlow: detailFlow,
+      sheetFlow: "<strong>돈이 모이는 방식:</strong> " + SHISANG_SHORT[shisangType] + " · " + MONEY_WAY_SHORT[wealthType],
+      pdfFlow: SHISANG_SHORT[shisangType] + " · " + MONEY_WAY_SHORT[wealthType] + ". " + MONEY_WAY[wealthType],
+
+      summaryCaution: summaryCaution,
+      cautionIntro: cautionIntro,
+      cautions: cautions,
+      sheetCaution: "<strong>주의할 소비·투자 패턴 4가지:</strong>" +
+        '<ul class="one-sheet-sublist">' + cautions.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>",
+      pdfCaution: cautions,
+
+      summaryTiming: timing.summaryTiming,
+      detailTimingYear: timing.yearText,
+      timingRows: timing.rows,
+      detailTiming: "시기별 재물 흐름은 2027년 정미년과 2028년 무신년 각각의 세운(해) 흐름을 먼저 짚고, 월운(달)의 오행이 내 사주의 재성·식상과 맞물리는지를 기준으로 정리했습니다. 초록색은 재물이 결실되기 좋은 달, 노란색은 지출과 무리한 확장을 조심할 달입니다.",
+      sheetTiming: "<strong>시기별 재물 흐름:</strong> " + timing.sheetTiming,
+      pdfTiming: timing.pdfTiming,
+      sheetTimingShort: timing.sheetTiming,
+
+      summaryTips: summaryTips,
+      tips: tips,
+      sheetTips: "<strong>실천 팁 4가지:</strong>" +
+        '<ul class="one-sheet-sublist">' + tips.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") + "</ul>",
+      pdfTips: tips
+    };
+  }
+
+  /* ============================ 화면 반영 ============================ */
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = value;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    setText("coreFlowTitle", unlocked ? "재물운 핵심 흐름" : "[무료 맛보기] 재물운 핵심 흐름 요약");
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "재물운 확인하기" : "재물운 미리보기";
+  }
+
+  function showValidation(message) {
+    const box = document.getElementById("validationAlertBox");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function showRelockNotice(message) {
+    const box = document.getElementById("relockNotice");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function clearDetailedDOM() {
+    setText("detailVessel", "");
+    setText("detailFlow", "");
+    setText("cautionIntro", "");
+    setText("detailTimingYear", "");
+    setText("detailTiming", "");
+
+    const chipsEl = document.getElementById("ohangChips");
+    if (chipsEl) chipsEl.innerHTML = "";
+    const cautionEl = document.getElementById("cautionList");
+    if (cautionEl) cautionEl.innerHTML = "";
+    const timelineEl = document.getElementById("timingTimeline");
+    if (timelineEl) timelineEl.innerHTML = "";
+    const tipEl = document.getElementById("tipList");
+    if (tipEl) tipEl.innerHTML = "";
+
+    setText("oneSheetTitle", "");
+    const sheetIds = ["sheetVessel", "sheetFlow", "sheetCaution", "sheetTiming", "sheetTips"];
+    for (let i = 0; i < sheetIds.length; i++) {
+      const el = document.getElementById(sheetIds[i]);
+      if (el) el.innerHTML = "";
+    }
+  }
+
+  function applyHintSummaries() {
+    setText("summaryVessel", SECTION_HINTS.vessel);
+    setText("summaryFlow", SECTION_HINTS.flow);
+    setText("summaryCaution", SECTION_HINTS.caution);
+    setText("summaryTiming", SECTION_HINTS.timing);
+    setText("summaryTips", SECTION_HINTS.tips);
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "남성" ? "M" : "F");
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' · ' + escapeHtml(OHANG_KR[data.me]) + ' 일간</div>';
+
+    setText("userSummaryTitle", data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 재물운 풀이");
+    setText("sajuMetaText", data.saju);
+    setText("previewSummaryLine", includeFullDetails
+      ? "결제가 완료되어 재물운 상세 풀이와 실천 팁, 한 장 요약 PDF가 모두 열렸습니다. 아래에서 확인해 주세요."
+      : data.previewSummaryLine);
+
+    if (!includeFullDetails) {
+      applyHintSummaries();
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    setText("summaryVessel", data.summaryVessel);
+    setText("summaryFlow", data.summaryFlow);
+    setText("summaryCaution", data.summaryCaution);
+    setText("summaryTiming", data.summaryTiming);
+    setText("summaryTips", data.summaryTips);
+
+    setText("detailVessel", data.detailVessel);
+    setText("detailFlow", data.detailFlow);
+    setText("cautionIntro", data.cautionIntro);
+    setText("detailTimingYear", data.detailTimingYear);
+    setText("detailTiming", data.detailTiming);
+
+    const chipsEl = document.getElementById("ohangChips");
+    if (chipsEl) {
+      chipsEl.innerHTML = (data.ohangChips || []).map(function (c) {
+        return '<span class="' + c.cls + '">' + escapeHtml(c.text) + '</span>';
+      }).join("");
+    }
+
+    const cautionEl = document.getElementById("cautionList");
+    if (cautionEl) {
+      cautionEl.innerHTML = (data.cautions || []).map(function (c) {
+        return "<li>" + escapeHtml(c) + "</li>";
+      }).join("");
+    }
+
+    const timelineEl = document.getElementById("timingTimeline");
+    if (timelineEl) {
+      timelineEl.innerHTML = (data.timingRows || []).map(function (r) {
+        return '<div class="flow-row ' + (r.kind === "good" ? "is-good" : "is-caution") + '">' +
+          '<span class="flow-when">' + escapeHtml(r.label) + ' · ' + (r.kind === "good" ? "기회 구간" : "주의 구간") + '</span>' +
+          escapeHtml(r.text) +
+          '</div>';
+      }).join("");
+    }
+
+    const tipEl = document.getElementById("tipList");
+    if (tipEl) {
+      tipEl.innerHTML = (data.tips || []).map(function (t) {
+        return "<li>" + escapeHtml(t) + "</li>";
+      }).join("");
+    }
+
+    setText("oneSheetTitle", data.name + "님 재물운 한 장 요약");
+    const sheetVesselEl = document.getElementById("sheetVessel");
+    if (sheetVesselEl) sheetVesselEl.innerHTML = data.sheetVessel;
+    const sheetFlowEl = document.getElementById("sheetFlow");
+    if (sheetFlowEl) sheetFlowEl.innerHTML = data.sheetFlow;
+    const sheetCautionEl = document.getElementById("sheetCaution");
+    if (sheetCautionEl) sheetCautionEl.innerHTML = data.sheetCaution;
+    const sheetTimingEl = document.getElementById("sheetTiming");
+    if (sheetTimingEl) sheetTimingEl.innerHTML = data.sheetTiming;
+    const sheetTipsEl = document.getElementById("sheetTips");
+    if (sheetTipsEl) sheetTipsEl.innerHTML = data.sheetTips;
+
+    syncCoreFlowHeading(true);
+  }
+
+  /* ============================ 입력 시그니처 / 재잠금 ============================ */
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    const cleanHour = (hourVal === undefined || hourVal === null || hourVal === "") ? "unknown" : String(hourVal);
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function readInputs() {
+    const rawName = (document.getElementById("userName").value || "").trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const dateStr = document.getElementById("birthDate").value || "";
+    const hourVal = document.getElementById("birthHour").value || "unknown";
+    return {
+      rawName: rawName,
+      name: rawName || "의뢰인",
+      genderCode: genderCode,
+      gender: genderCode === "M" ? "남성" : "여성",
+      calendarType: calendarType,
+      calendarLabel: calendarType === "lunar" ? "음력" : "양력",
+      dateStr: dateStr,
+      hourVal: hourVal
+    };
+  }
+
+  function currentInputSignature() {
+    const inp = readInputs();
+    return normalizeIdentitySignature(inp.name, inp.genderCode, inp.calendarType, inp.dateStr, inp.hourVal);
+  }
+
+  function lockReportDueToInputChange() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try { sessionStorage.removeItem(SESSION_PAYMENT_KEY); } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    const lockedEl = document.getElementById("lockedContent");
+    if (lockedEl) lockedEl.classList.remove("unlocked");
+    const paywallEl = document.getElementById("paywallOverlay");
+    if (paywallEl) paywallEl.style.display = "block";
+    const downloadEl = document.getElementById("downloadArea");
+    if (downloadEl) downloadEl.style.display = "none";
+    syncPaidBanner();
+    syncCoreFlowHeading(false);
+    setActionButtonLabel(false);
+    if (currentReportData && currentReportData.previewSummaryLine) {
+      setText("previewSummaryLine", currentReportData.previewSummaryLine);
+    }
+    showRelockNotice("입력 정보가 바뀌어 결제가 다시 잠겼습니다. 새 정보로 미리보기를 다시 확인한 뒤 결제를 완료해 주세요.");
+  }
+
+  function handleIdentityInputChange() {
+    if (!isReportUnlocked || !paidCustomerSignature) return;
+    if (currentInputSignature() !== paidCustomerSignature) {
+      lockReportDueToInputChange();
+    }
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem(SESSION_REPORT_KEY);
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+
+    document.getElementById("userName").value = "";
+    document.getElementById("gender").value = "F";
+    document.getElementById("calendarType").value = "solar";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("birthHour").value = "unknown";
+
+    clearDetailedDOM();
+    applyHintSummaries();
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showRelockNotice("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ============================ 미리보기 실행 ============================ */
+  function runPreview() {
+    const inp = readInputs();
+    const dateStr = inp.dateStr;
+
+    // 빈 입력 안내 (필수: 닉네임, 생년월일)
+    const missing = [];
+    if (!inp.rawName) missing.push("닉네임");
+    if (!dateStr) missing.push("생년월일");
+    if (missing.length > 0) {
+      let msg = "필수 입력이 비어 있습니다 — " + missing.join(", ") + " 칸을 채워 주세요.";
+      if (!inp.rawName) msg += " 닉네임이면 충분하고 실명은 필요 없어요.";
+      if (!dateStr) msg += " 생년월일을 선택하면 풀이를 시작합니다.";
+      showValidation(msg);
+      return;
+    }
+    showValidation("");
+
+    if (isRestrictedUnder18(dateStr)) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      applyHintSummaries();
+      syncPaidBanner();
+      document.getElementById("relockNotice").style.display = "none";
+      document.getElementById("matchBadgeArea").innerHTML = '<div class="tag-match">이용 제한 안내</div>';
+      setText("userSummaryTitle", inp.name + "님 (" + inp.gender + ")");
+      setText("sajuMetaText", "생년월일: " + inp.calendarLabel + " " + dateStr + " · 만 17세 이하 풀이 제한");
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const nextSig = normalizeIdentitySignature(inp.name, inp.genderCode, inp.calendarType, dateStr, inp.hourVal);
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      lockReportDueToInputChange();
+    }
+
+    const data = buildWealthReport(inp.name, inp.genderCode, inp.gender, inp.calendarType, inp.calendarLabel, dateStr, inp.hourVal);
+    currentReportData = data;
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(data));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature === nextSig) {
+      renderReportToDOM(data, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    isReportUnlocked = false;
+    renderReportToDOM(data, false);
+    syncPaidBanner();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    document.getElementById("relockNotice").style.display = "none";
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ============================ PDF (한 장 요약) ============================ */
+  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const str = String(text || "");
+    let line = "";
+    let curY = y;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === "\n") {
+        ctx.fillText(line, x, curY);
+        line = "";
+        curY += lineHeight;
+        continue;
+      }
+      const testLine = line + ch;
+      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+        ctx.fillText(line, x, curY);
+        line = ch;
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line !== "") {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function renderSummaryCardToCanvas(data) {
+    const width = 1240;
+    const height = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+
+    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = "#5b2c83";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    const cardTitleEl = document.getElementById("oneSheetTitle");
+    const titleText = (cardTitleEl && cardTitleEl.innerText)
+      ? cardTitleEl.innerText
+      : ((data.name || "의뢰인") + "님 재물운 한 장 요약");
+
+    ctx.fillStyle = "#2b1e38";
+    ctx.font = "bold 40px " + fontFamily;
+    ctx.fillText(titleText, 88, 122);
+
+    ctx.fillStyle = "#5b2c83";
+    ctx.font = "bold 24px " + fontFamily;
+    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 168, width - 176, 34);
+
+    ctx.strokeStyle = "#e6dff0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(88, y + 8);
+    ctx.lineTo(width - 88, y + 8);
+    ctx.stroke();
+    y += 42;
+
+    function sectionHeading(num, text) {
+      ctx.fillStyle = "#2b1e38";
+      ctx.font = "bold 28px " + fontFamily;
+      ctx.fillText(num + ". " + text, 88, y);
+      y += 38;
+    }
+    function bodyLine(text, color, font, indent) {
+      ctx.fillStyle = color || "#222222";
+      ctx.font = font || ("25px " + fontFamily);
+      y = drawWrappedCanvasText(ctx, text, indent || 88, y, width - (indent || 88) - 88, 36) + 16;
+    }
+
+    sectionHeading(1, "타고난 재물 그릇");
+    bodyLine(data.pdfVessel, "#222222", "25px " + fontFamily, 88);
+
+    sectionHeading(2, "돈이 모이는 방식 (식상·재성 흐름)");
+    bodyLine(data.pdfFlow, "#222222", "25px " + fontFamily, 88);
+
+    sectionHeading(3, "주의할 소비·투자 패턴 (4가지)");
+    ctx.font = "24px " + fontFamily;
+    const cautions = Array.isArray(data.pdfCaution) ? data.pdfCaution : [];
+    for (let i = 0; i < Math.min(4, cautions.length); i++) {
+      if (y > height - 620) break;
+      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + cautions[i], 104, y, width - 192, 34) + 6;
+    }
+    y += 14;
+
+    sectionHeading(4, "시기별 재물 흐름 (2027~2028)");
+    ctx.font = "23px " + fontFamily;
+    const timingRows = Array.isArray(data.pdfTiming) ? data.pdfTiming : [];
+    for (let j = 0; j < timingRows.length; j++) {
+      if (y > height - 330) break;
+      y = drawWrappedCanvasText(ctx, "• " + timingRows[j], 104, y, width - 192, 33) + 4;
+    }
+    y += 14;
+
+    sectionHeading(5, "실천 팁 (4가지)");
+    ctx.font = "24px " + fontFamily;
+    const tips = Array.isArray(data.pdfTips) ? data.pdfTips : [];
+    for (let k = 0; k < Math.min(4, tips.length); k++) {
+      if (y > height - 110) break;
+      y = drawWrappedCanvasText(ctx, (k + 1) + ". " + tips[k], 104, y, width - 192, 34) + 6;
+    }
+
+    return canvas;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+    const drawW = (imgWidth * scale).toFixed(2);
+    const drawH = (imgHeight * scale).toFixed(2);
+    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+
+    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+
+    const encoder = new TextEncoder();
+    const contentBytes = encoder.encode(contentStreamStr);
+
+    const headerStr = "%PDF-1.4\n";
+    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+    const obj3 =
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
+    const obj4Header =
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
+    const obj4Footer = "\nendstream\nendobj\n";
+    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
+    const obj5Footer = "\nendstream\nendobj\n";
+
+    const partArrays = [
+      encoder.encode(headerStr),
+      encoder.encode(obj1),
+      encoder.encode(obj2),
+      encoder.encode(obj3),
+      encoder.encode(obj4Header),
+      jpegBytes,
+      encoder.encode(obj4Footer),
+      encoder.encode(obj5Header),
+      contentBytes,
+      encoder.encode(obj5Footer)
+    ];
+
+    const offsets = [0];
+    let runningOffset = encoder.encode(headerStr).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
+    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
+    offsets.push(runningOffset);
+    runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
+
+    const xrefOffset = runningOffset;
+    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
+    for (let idx = 1; idx <= 5; idx++) {
+      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    partArrays.push(encoder.encode(tailStr));
+
+    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < partArrays.length; k++) {
+      merged.set(partArrays[k], pos);
+      pos += partArrays[k].length;
+    }
+    return merged;
+  }
+
+  function downloadOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || "재물운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_재물운_한장요약.pdf";
+
+    try {
+      const canvas = renderSummaryCardToCanvas(currentReportData);
+      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
+      }
+    }
+  }
+
+  /* ============================ 결제 모달 ============================ */
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = { "KB국민은행": "990", "신한은행": "880", "NH농협은행": "770", "우리은행": "660" };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 재물운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying) return;
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 재물운 미리보기를 조회해 주세요.");
+      return;
+    }
+    if (isRestrictedUnder18(currentReportData.dateStr)) {
+      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      return;
+    }
+
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    const orderId = ORDER_PREFIX + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(currentReportData));
+      sessionStorage.setItem(SESSION_PAYMENT_KEY, JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("결제가 완료되었습니다.");
+
+    isPaying = false;
+    confirmBtn.disabled = false;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    showRelockNotice("");
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "남성" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr,
+        currentReportData.hourVal
+      );
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ============================ 약관 / 개인정보 ============================ */
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 닉네임·생년월일 및 선택 정보를 바탕으로 사주 분석 및 재물운 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 재물운 풀이는 전통 명리·데이터 기반 참고 정보이며, 특정 금융상품이나 투자를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있으며 전문적인 세무·법률·투자 자문을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n사주 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 닉네임(이름), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다. 실명은 수집하지 않습니다.\n\n" +
+        "2. 이용 목적\n사주·운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  /* ============================ 초기화 ============================ */
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    applyHintSummaries();
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showValidation("");
+    showRelockNotice("");
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    const identityIds = ["userName", "gender", "calendarType", "birthDate", "birthHour"];
+    identityIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", handleIdentityInputChange);
+      el.addEventListener("change", handleIdentityInputChange);
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem(SESSION_PAYMENT_KEY);
+      const savedReportRaw = sessionStorage.getItem(SESSION_REPORT_KEY);
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+        const savedSig = savedReport ? normalizeIdentitySignature(
+          savedReport.name, savedReport.genderCode, savedReport.calendarType, savedReport.dateStr, savedReport.hourVal
+        ) : "";
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !isRestrictedUnder18(savedReport.dateStr) &&
+          (!verifiedPayment.buyerSignature || verifiedPayment.buyerSignature === savedSig)
+        ) {
+          currentReportData = savedReport;
+          document.getElementById("userName").value = savedReport.name;
+          document.getElementById("gender").value = savedReport.genderCode || (savedReport.gender === "남성" ? "M" : "F");
+          document.getElementById("calendarType").value = savedReport.calendarType || "solar";
+          document.getElementById("birthDate").value = savedReport.dateStr || "";
+          document.getElementById("birthHour").value = savedReport.hourVal || "unknown";
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
