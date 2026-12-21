@@ -52,15 +52,24 @@
   .download-area { display: none; margin-top: 18px; }
   .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
+  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+  .paypal-section { margin-top: 12px; }
+  #paypal-button-container { min-height: 48px; margin-top: 4px; }
+  #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #5b2c83; background: #f4eef9; border: 1px solid #e0d2ef; border-radius: 8px; padding: 10px 12px; }
+  #paypal-status:empty { display: none; }
+  #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
+
   .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
   .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
   .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
 
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-  .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 14px; padding: 22px; }
+  .modal { background: #fff; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
   .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
   .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
-  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
   @media (max-width: 520px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -184,6 +193,7 @@
       <strong>ByteBean Co., Ltd. ((주) 바이트빈)</strong> | Representative: Hwang Chul-woo<br>
       Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
     </div>
+    <div style="margin-top:8px;">Payments are processed securely through PayPal Checkout (PayPal account or debit/credit card via PayPal). Digital content is delivered immediately after payment is captured.</div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">Terms of Service</button>
       <button type="button" id="openPrivacyBtn">Privacy Policy</button>
@@ -195,11 +205,19 @@
   <div class="modal">
     <h3>Checkout — $20</h3>
     <div id="modalBuyerInfo" style="font-size:13px; margin-bottom:12px;"></div>
-    <label style="font-size:12px; display:block; margin-bottom:6px;">Test PIN Prefix (00)</label>
-    <input type="password" id="cardPwInput" value="00" maxlength="2" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px;">
+    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+      </label>
+    </div>
+    <div class="paypal-section">
+      <div id="paypal-button-container"></div>
+      <div id="paypal-status" role="status" aria-live="polite"></div>
+    </div>
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
-      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Confirm $20 Payment</button>
     </div>
   </div>
 </div>
@@ -217,7 +235,10 @@
 <script>
 (function () {
   const STORAGE_KEY = "saju_2027_en_paid_map_v7";
-  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
+  const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
+  const PAYPAL_CURRENCY = "USD";
+  const PAYPAL_AMOUNT = "20.00";
+  const PAYPAL_DESCRIPTION = "2027 Yearly Horoscope & Saju Reading (Digital Report + Souvenir PDF)";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const ZODIAC = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
   const ELEMENTS = ["Wood","Fire","Earth","Metal","Water"];
@@ -440,6 +461,8 @@
   let paidRecordsBySig = loadPaidMap();
   let isUnlocked = false;
   let isPaying = false;
+  let paypalSdkPromise = null;
+  let paypalButtonsRendered = false;
 
   function loadPaidMap() {
     try {
@@ -525,14 +548,6 @@
     }
     return "";
   }
-  function releasePayButton() {
-    const btn = document.getElementById("confirmPayBtn");
-    if (btn) {
-      btn.disabled = false;
-      btn.innerText = "Confirm $20 Payment";
-    }
-  }
-
   function readInput() {
     return {
       name: (document.getElementById("userName").value || "").trim(),
@@ -1337,52 +1352,208 @@
     syncPaidStateForInput(inp);
   }
 
-  function onPayConfirm() {
-    if (isPaying || isUnlocked) return;
-    const confirmBtn = document.getElementById("confirmPayBtn");
-    if (confirmBtn) confirmBtn.disabled = true;
-    isPaying = true;
-    if (!currentInput || !currentReport) {
-      isPaying = false;
-      releasePayButton();
-      return;
-    }
-    if (getBirthDateInputError(currentInput.birthDate) || isRestrictedUnder17(currentInput.birthDate)) {
-      isPaying = false;
-      releasePayButton();
-      return;
-    }
-    const liveInpForPay = readInput();
+  function setPayPalStatus(message, isError) {
+    const statusEl = document.getElementById("paypal-status");
+    if (!statusEl) return;
+    statusEl.innerText = message || "";
+    statusEl.className = isError ? "paypal-status paypal-status-error" : "paypal-status";
+  }
+
+  function getPaymentGuardError() {
+    if (isPaying) return "Your payment is already being processed. Please wait a moment.";
+    if (isUnlocked) return "This reading is already unlocked.";
+    if (!currentInput || !currentReport) return "Please run the 2027 preview first.";
+    if (getBirthDateInputError(currentInput.birthDate) || isRestrictedUnder17(currentInput.birthDate)) return "Detailed readings are not available for users under age 17.";
     const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
     const liveSelectError = getSelectValidationError();
-    if (liveNameError || liveSelectError) {
-      const liveErr = liveNameError || liveSelectError;
-      showErr(liveErr);
-      alert(liveErr);
+    if (liveNameError || liveSelectError) return liveNameError || liveSelectError;
+    const liveInp = readInput();
+    if (!liveInp.gender || !liveInp.birthDate || !liveInp.birthHour) return "Please fill in your name, gender, birth date, and birth time (or \"I don't know\").";
+    if (!hasNameLetter(liveInp.name)) return NAME_LETTER_ERROR;
+    if (sig(liveInp) !== sig(currentInput)) return "Your inputs have changed. Please preview again before paying.";
+    const consentEl = document.getElementById("payConsentCheck");
+    if (consentEl && !consentEl.checked) return "Please confirm the digital delivery and refund terms.";
+    return "";
+  }
+
+  function loadPayPalSdk() {
+    if (window.paypal && typeof window.paypal.Buttons === "function") {
+      return Promise.resolve(window.paypal);
+    }
+    if (paypalSdkPromise) return paypalSdkPromise;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      return Promise.reject(new Error("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons."));
+    }
+    paypalSdkPromise = new Promise(function (resolve, reject) {
+      const existing = document.getElementById("paypal-sdk-script");
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === "function") {
+          resolve(window.paypal);
+          return;
+        }
+        existing.addEventListener("load", function () {
+          if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+          else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+        });
+        existing.addEventListener("error", function () {
+          paypalSdkPromise = null;
+          reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.async = true;
+      script.onload = function () {
+        if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+        else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+      };
+      script.onerror = function () {
+        paypalSdkPromise = null;
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (e) {}
+        reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+      };
+      document.body.appendChild(script);
+    });
+    return paypalSdkPromise;
+  }
+
+  function completeNewyearPayPalPayment(orderData, details) {
+    if (details && details.status && String(details.status).toUpperCase() !== "COMPLETED") {
       isPaying = false;
-      releasePayButton();
+      setPayPalStatus("PayPal did not complete the payment (status: " + details.status + "). Your reading remains locked.", true);
       return;
     }
-    if (!hasNameLetter(liveInpForPay.name)) {
-      showErr(NAME_LETTER_ERROR);
+    try {
+      const unit = details && details.purchase_units && details.purchase_units[0];
+      const capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+      const capturedAmount = capture && capture.amount;
+      if (capturedAmount && (String(capturedAmount.currency_code) !== PAYPAL_CURRENCY || Number(capturedAmount.value) !== Number(PAYPAL_AMOUNT))) {
+        isPaying = false;
+        setPayPalStatus("The captured PayPal amount did not match " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ". Your reading remains locked; please contact support.", true);
+        return;
+      }
+    } catch (e) {}
+    if (!currentInput || !currentReport) {
       isPaying = false;
-      releasePayButton();
+      setPayPalStatus("Your reading session has expired. Please run the preview again to reopen your reading.", true);
       return;
     }
-    if (document.getElementById("cardPwInput").value.trim() !== "00") {
-      alert("Test PIN prefix must be 00.");
-      isPaying = false;
-      releasePayButton();
-      return;
-    }
+    const paypalOrderId = (details && details.id) ? String(details.id) : ((orderData && orderData.orderID) ? String(orderData.orderID) : ("PAYPAL_" + Date.now()));
+    let payerName = "";
+    try {
+      if (details && details.payer && details.payer.name) {
+        payerName = [details.payer.name.given_name, details.payer.name.surname].filter(Boolean).join(" ");
+      }
+    } catch (e) {}
     const rep = buildReport(currentInput);
-    paidRecordsBySig[sig(currentInput)] = { input: Object.assign({}, currentInput), report: rep, paidAt: Date.now() };
+    paidRecordsBySig[sig(currentInput)] = {
+      input: Object.assign({}, currentInput),
+      report: rep,
+      paidAt: Date.now(),
+      method: "PAYPAL",
+      currency: PAYPAL_CURRENCY,
+      paypalAmount: PAYPAL_AMOUNT,
+      paypalOrderId: paypalOrderId,
+      paypalStatus: details && details.status ? details.status : "COMPLETED",
+      payerName: payerName
+    };
     savePaidMap();
     document.getElementById("payModal").style.display = "none";
     document.getElementById("resultSection").style.display = "block";
     syncPaidStateForInput(currentInput);
     isPaying = false;
-    if (confirmBtn) confirmBtn.disabled = true;
+    alert("Payment completed ($20). Your full 2027 reading is now unlocked.");
+  }
+
+  function setupPayPalCheckout() {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      container.innerHTML = "";
+      paypalButtonsRendered = false;
+      setPayPalStatus("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons.", false);
+      return;
+    }
+    setPayPalStatus("Loading PayPal checkout...", false);
+    loadPayPalSdk().then(function () {
+      if (isUnlocked) return;
+      if (paypalButtonsRendered) {
+        setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ".", false);
+        return;
+      }
+      container.innerHTML = "";
+      const buttons = window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "paypal" },
+        onClick: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            alert(guardError);
+            setPayPalStatus(guardError, true);
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
+          return (actions && typeof actions.resolve === "function") ? actions.resolve() : true;
+        },
+        createOrder: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            setPayPalStatus(guardError, true);
+            throw new Error(guardError);
+          }
+          isPaying = true;
+          setPayPalStatus("Opening PayPal checkout...", false);
+          const orderRequest = {
+            purchase_units: [{
+              description: PAYPAL_DESCRIPTION,
+              amount: { currency_code: PAYPAL_CURRENCY, value: PAYPAL_AMOUNT }
+            }]
+          };
+          const orderPromise = actions.order.create(orderRequest);
+          if (orderPromise && typeof orderPromise.catch === "function") {
+            return orderPromise.catch(function (err) {
+              isPaying = false;
+              throw err;
+            });
+          }
+          return orderPromise;
+        },
+        onApprove: function (data, actions) {
+          setPayPalStatus("Confirming your payment with PayPal...", false);
+          return actions.order.capture().then(function (details) {
+            completeNewyearPayPalPayment(data, details);
+          }, function (err) {
+            isPaying = false;
+            setPayPalStatus("PayPal payment could not be captured: " + (err && err.message ? err.message : "Please try again."), true);
+          });
+        },
+        onCancel: function () {
+          isPaying = false;
+          setPayPalStatus("PayPal checkout was canceled. Your reading is still locked; you can try again whenever you are ready.", false);
+        },
+        onError: function (err) {
+          isPaying = false;
+          setPayPalStatus("PayPal payment failed: " + (err && err.message ? err.message : "Please try again."), true);
+        }
+      });
+      const renderResult = buttons.render("#paypal-button-container");
+      if (renderResult && typeof renderResult.catch === "function") {
+        renderResult.catch(function (err) {
+          paypalButtonsRendered = false;
+          isPaying = false;
+          setPayPalStatus("PayPal buttons could not be displayed: " + (err && err.message ? err.message : "Please try again."), true);
+        });
+      }
+      paypalButtonsRendered = true;
+      setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ".", false);
+    }).catch(function (err) {
+      paypalButtonsRendered = false;
+      setPayPalStatus(err && err.message ? err.message : "Failed to load the PayPal JS SDK. Please try again.", true);
+    });
   }
 
   /* ==================== 기념품 PDF 생성기 (표지 1페이지 + 상세 본문 다중 페이지) ==================== */
@@ -2026,33 +2197,45 @@
         document.getElementById("payModal").style.display = "none";
         return showErr(NAME_LETTER_ERROR);
       }
-      if (!currentReport) return showErr("Preview your reading first.");
-      document.getElementById("modalBuyerInfo").textContent = `${currentReport.name} (${currentReport.meta})`;
-      if (!isUnlocked) {
-        const confirmBtn = document.getElementById("confirmPayBtn");
-        if (confirmBtn) {
-          confirmBtn.disabled = false;
-          confirmBtn.innerText = "Confirm $20 Payment";
-        }
+      const liveDateError = getBirthDateInputError(liveInpForPay.birthDate);
+      if (liveDateError) {
+        document.getElementById("payModal").style.display = "none";
+        return showErr(liveDateError);
       }
+      if (isRestrictedUnder17(liveInpForPay.birthDate)) {
+        document.getElementById("payModal").style.display = "none";
+        return showErr("Detailed readings are not available for users under age 17.");
+      }
+      if (!currentReport || !currentInput || sig(liveInpForPay) !== sig(currentInput)) {
+        return showErr("Preview your reading first.");
+      }
+      document.getElementById("modalBuyerInfo").textContent = `${currentReport.name} (${currentReport.meta})`;
+      isPaying = false;
       document.getElementById("payModal").style.display = "flex";
+      setupPayPalCheckout();
     });
     document.getElementById("closePayModalBtn").addEventListener("click", () => {
       document.getElementById("payModal").style.display = "none";
     });
-    document.getElementById("confirmPayBtn").addEventListener("click", onPayConfirm);
     document.getElementById("downloadPdfBtn").addEventListener("click", onPdf);
     document.getElementById("closePolicyModalBtn").addEventListener("click", () => {
       document.getElementById("policyModal").style.display = "none";
     });
     document.getElementById("openTermsBtn").addEventListener("click", () => {
       document.getElementById("policyTitle").textContent = "Terms of Service";
-      document.getElementById("policyBody").textContent = "2027 readings are digital reports locked to paid inputs. Settlement: " + DEPOSIT_BANK_INFO;
+      document.getElementById("policyBody").textContent =
+        "1. Service\n2027 Yearly Horoscope & Saju Reading is a digital report (on-screen reading plus a downloadable Souvenir PDF) provided by ByteBean Co., Ltd.\n\n" +
+        "2. Pricing & Payment\nFull reading: $20 (USD). Payment is processed directly through PayPal Checkout in USD; you can pay with a PayPal account or a debit/credit card via PayPal. The full reading and Souvenir PDF unlock immediately after PayPal captures the payment.\n\n" +
+        "3. Cancellations & Refunds\nBefore accessing a customized digital reading, cancellation inquiries are welcome at bytebean.contact@gmail.com. Once the customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.\n\n" +
+        "4. Contact\nByteBean Co., Ltd. · bytebean.contact@gmail.com · 010-9878-9918";
       document.getElementById("policyModal").style.display = "flex";
     });
     document.getElementById("openPrivacyBtn").addEventListener("click", () => {
       document.getElementById("policyTitle").textContent = "Privacy Policy";
-      document.getElementById("policyBody").textContent = "Birth details are used only to compute your reading and verify checkout state.";
+      document.getElementById("policyBody").textContent =
+        "1. Information Collected\nWe collect your name or nickname, gender, birth date, birth time, and order details such as the PayPal order ID and payer name needed to verify payment and deliver the reading.\n\n" +
+        "2. Purpose & Retention\nBirth details are used only to compute your reading and verify checkout state, and are retained only as long as needed for service or statutory record-keeping periods.\n\n" +
+        "3. Contact\nByteBean Co., Ltd. · bytebean.contact@gmail.com · 010-9878-9918";
       document.getElementById("policyModal").style.display = "flex";
     });
 
@@ -2066,10 +2249,8 @@
       document.getElementById("downloadArea").style.display = "none";
       document.getElementById("paidCompletedBanner").style.display = "none";
       document.getElementById("freePreviewBox").style.display = "block";
-      const confirmBtn = document.getElementById("confirmPayBtn");
-      if (confirmBtn) confirmBtn.disabled = false;
     }
-    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "cardPwInput"];
+    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "payConsentCheck"];
     const relockControls = [];
     relockControlIds.forEach(id => {
       const el = document.getElementById(id);

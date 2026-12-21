@@ -95,6 +95,12 @@
   .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
   .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
   .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
+  .paypal-section { margin-top: 12px; }
+  #paypal-button-container { min-height: 48px; margin-top: 4px; }
+  #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #5b2c83; background: #f4eef9; border: 1px solid #e0d2ef; border-radius: 8px; padding: 10px 12px; }
+  #paypal-status:empty { display: none; }
+  #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
 
   .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
   .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
@@ -256,8 +262,8 @@
 
     <div class="notice-box">
       <strong>Service &amp; Refund Policy</strong>
-      - Payment options: Credit/debit card, bank transfer, virtual account, and supported express payment flows.<br>
-      - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
+      - Payment: PayPal Checkout — pay with a PayPal account or a debit/credit card supported by PayPal (USD $20.00, one-time payment).<br>
+      - Digital delivery: Immediately after PayPal captures your $20.00 USD payment, the full reading and the Souvenir PDF unlock on screen and by download.<br>
       - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
       - Readings are for reflective guidance and do not replace medical, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
@@ -288,99 +294,7 @@
       <div id="modalBuyerInfo"></div>
     </div>
 
-    <div class="test-hint">
-      Test Checkout Note: Use test card <strong>0000-0000-0000-0000</strong> (16 digits) and test PIN prefix <strong>00</strong>. (Simulation prior to live gateway activation.)
-    </div>
-
-    <div class="pay-methods">
-      <button type="button" class="pay-method active" data-method="CARD" data-label="Card">Card</button>
-      <button type="button" class="pay-method" data-method="TRANSFER" data-label="Bank Transfer">Bank Transfer</button>
-      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="Virtual Account">Virtual Account</button>
-      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="Express Pay">Express Pay</button>
-    </div>
-
-    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
-      <strong>Card Details</strong>
-      <label class="sub-label" for="cardIssuerSelect">Card Issuer</label>
-      <select id="cardIssuerSelect">
-        <option value="KB Card" selected>KB Card</option>
-        <option value="Shinhan Card">Shinhan Card</option>
-        <option value="BC Card">BC Card</option>
-        <option value="Samsung Card">Samsung Card</option>
-        <option value="Hyundai Card">Hyundai Card</option>
-        <option value="Lotte Card">Lotte Card</option>
-      </select>
-
-      <label class="sub-label" for="cardNumberInput">Card Number (Test: 0000-0000-0000-0000)</label>
-      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
-
-      <div class="card-grid-2">
-        <div>
-          <label class="sub-label" for="cardExpiryInput">Expiry (MM/YY)</label>
-          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
-        </div>
-        <div>
-          <label class="sub-label" for="cardPwInput">PIN First 2 Digits (Test: 00)</label>
-          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-pay-panel" id="easyPayPanel">
-      <strong>Express Payment</strong>
-      <label class="sub-label" for="easyPayProviderSelect">Select Provider</label>
-      <select id="easyPayProviderSelect">
-        <option value="Naver Pay" selected>Naver Pay</option>
-        <option value="Kakao Pay">Kakao Pay</option>
-        <option value="Toss Pay">Toss Pay</option>
-        <option value="Mobile Wallet">Mobile Wallet</option>
-        <option value="Payco">Payco</option>
-      </select>
-      <div class="easy-pay-note">
-        - Simulates an express payment flow.<br>
-        - Live express payment activation depends on gateway channel approval.
-      </div>
-      <label class="sub-label" for="easyPayPwInput">PIN First 2 Digits (Test: 00)</label>
-      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
-    </div>
-
-    <div class="sub-pay-panel" id="bankTransferPanel">
-      <strong id="bankPanelTitle">Bank &amp; Receipt Details</strong>
-
-      <div id="virtualAccountSelectWrap">
-        <label class="sub-label" for="virtualBankSelect">Virtual Account Bank</label>
-        <select id="virtualBankSelect">
-          <option value="KB Kookmin Bank" selected>KB Kookmin Bank</option>
-          <option value="Shinhan Bank">Shinhan Bank</option>
-          <option value="NH NongHyup Bank">NH NongHyup Bank</option>
-          <option value="Woori Bank">Woori Bank</option>
-        </select>
-        <div class="virtual-acct-badge" id="generatedVirtualAccount">
-          Test Virtual Account: KB Kookmin Bank 990-839202-04-142885 (ByteBean Co., Ltd.)
-        </div>
-      </div>
-
-      <div class="bank-box">
-        <div><strong>Settlement Account:</strong> KB Kookmin Bank 839202-04-142885</div>
-        <div><strong>Account Holder:</strong> ByteBean Co., Ltd.</div>
-        <div><strong>Amount Due:</strong> $20</div>
-      </div>
-
-      <label class="sub-label" for="cashReceiptType">Receipt Option</label>
-      <select id="cashReceiptType">
-        <option value="DEDUCTION" selected>Personal Receipt</option>
-        <option value="EXPENSE">Business Expense Receipt</option>
-        <option value="NONE">None</option>
-      </select>
-
-      <div id="cashReceiptNumberWrap">
-        <label class="sub-label" for="cashReceiptNumber">Receipt Reference (Phone or Business No.)</label>
-        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="e.g., 010-0000-0000">
-      </div>
-
-      <label class="sub-label" for="cashPwInput">PIN First 2 Digits (Test: 00)</label>
-      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
-    </div>
+    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
 
     <div class="consent-box">
       <label>
@@ -388,9 +302,14 @@
         <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
       </label>
     </div>
+
+    <div class="paypal-section">
+      <div id="paypal-button-container"></div>
+      <div id="paypal-status" role="status" aria-live="polite"></div>
+    </div>
+
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
-      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Pay Now</button>
     </div>
   </div>
 </div>
@@ -1090,17 +1009,19 @@
   }
 
   const PAYMENT_AMOUNT = 20;
-  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
-  const TEST_PW_PREFIX = "00";
+  const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
+  const PAYPAL_CURRENCY = "USD";
+  const PAYPAL_AMOUNT = "20.00";
+  const PAYPAL_DESCRIPTION = "Reconnection Reading (Digital Report + Souvenir PDF)";
   const MAX_NAME_LEN = 20;
 
   let currentReportData = null;
-  let selectedPayMethod = "CARD";
-  let selectedPayLabel = "Card";
   let isPaying = false;
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
   let cachedPaidReportBySig = {};
+  let paypalSdkPromise = null;
+  let paypalButtonsRendered = false;
 
   function escapeHtml(str) {
     return String(str || "")
@@ -1430,14 +1351,6 @@
     }
     return "";
   }
-  function releasePayButton() {
-    const btn = document.getElementById("confirmPayBtn");
-    if (btn) {
-      btn.disabled = false;
-      btn.innerText = "Pay Now";
-    }
-  }
-
   function getLivePreviewMismatchMessage() {
     if (!currentReportData) return "";
     const liveName = (document.getElementById("userName").value || "").trim();
@@ -2862,55 +2775,223 @@
     }
   }
 
-  function updateVirtualAccountPreview() {
-    const bankEl = document.getElementById("virtualBankSelect");
-    const badgeEl = document.getElementById("generatedVirtualAccount");
-    if (!bankEl || !badgeEl) return;
-    const bankName = bankEl.value || "KB Kookmin Bank";
-    const bankPrefixMap = {
-      "KB Kookmin Bank": "990",
-      "Shinhan Bank": "880",
-      "NH NongHyup Bank": "770",
-      "Woori Bank": "660"
-    };
-    const prefix = bankPrefixMap[bankName] || "990";
-    badgeEl.innerText = "Test Virtual Account: " + bankName + " " + prefix + "-839202-04-142885 (ByteBean Co., Ltd.)";
+  function setPayPalStatus(message, isError) {
+    const statusEl = document.getElementById("paypal-status");
+    if (!statusEl) return;
+    statusEl.innerText = message || "";
+    statusEl.className = isError ? "paypal-status paypal-status-error" : "paypal-status";
   }
 
-  function syncPaymentPanels() {
-    const cardPanel = document.getElementById("cardTestPanel");
-    const easyPanel = document.getElementById("easyPayPanel");
-    const bankPanel = document.getElementById("bankTransferPanel");
-    const bankTitle = document.getElementById("bankPanelTitle");
-    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+  function getPaymentGuardError() {
+    if (isPaying) return "Your payment is already being processed. Please wait a moment.";
+    if (isReportUnlocked) return "This reading is already unlocked.";
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) return liveNameError;
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) return liveSelectError;
+    if (!currentReportData || !currentReportData.name) return "Please run the reconnection preview first.";
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) return previewMismatch;
+    if (isRestrictedUnder17(currentReportData.dateStr)) return "Detailed readings are not available for users under age 17.";
+    const consentEl = document.getElementById("payConsentCheck");
+    if (consentEl && !consentEl.checked) return "Please confirm the digital delivery and refund terms.";
+    return "";
+  }
 
-    cardPanel.style.display = "none";
-    easyPanel.style.display = "none";
-    bankPanel.style.display = "none";
-
-    if (selectedPayMethod === "EASY_PAY") {
-      easyPanel.style.display = "block";
-    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
-      bankPanel.style.display = "block";
-      virtualWrap.style.display = "block";
-      bankTitle.innerText = "Virtual Account & Receipt Details";
-      updateVirtualAccountPreview();
-      syncCashReceiptInputVisibility();
-    } else if (selectedPayMethod === "TRANSFER") {
-      bankPanel.style.display = "block";
-      virtualWrap.style.display = "none";
-      bankTitle.innerText = "Bank Transfer & Receipt Details";
-      syncCashReceiptInputVisibility();
-    } else {
-      cardPanel.style.display = "block";
+  function loadPayPalSdk() {
+    if (window.paypal && typeof window.paypal.Buttons === "function") {
+      return Promise.resolve(window.paypal);
     }
+    if (paypalSdkPromise) return paypalSdkPromise;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      return Promise.reject(new Error("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons."));
+    }
+    paypalSdkPromise = new Promise(function (resolve, reject) {
+      const existing = document.getElementById("paypal-sdk-script");
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === "function") {
+          resolve(window.paypal);
+          return;
+        }
+        existing.addEventListener("load", function () {
+          if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+          else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+        });
+        existing.addEventListener("error", function () {
+          paypalSdkPromise = null;
+          reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.async = true;
+      script.onload = function () {
+        if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+        else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+      };
+      script.onerror = function () {
+        paypalSdkPromise = null;
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (e) {}
+        reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+      };
+      document.body.appendChild(script);
+    });
+    return paypalSdkPromise;
   }
 
-  function syncCashReceiptInputVisibility() {
-    const typeSelect = document.getElementById("cashReceiptType");
-    const numWrap = document.getElementById("cashReceiptNumberWrap");
-    if (!typeSelect || !numWrap) return;
-    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  function completePayPalPayment(orderData, details) {
+    if (details && details.status && String(details.status).toUpperCase() !== "COMPLETED") {
+      isPaying = false;
+      setPayPalStatus("PayPal did not complete the payment (status: " + details.status + "). Your reading remains locked.", true);
+      return;
+    }
+    try {
+      const unit = details && details.purchase_units && details.purchase_units[0];
+      const capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+      const capturedAmount = capture && capture.amount;
+      if (capturedAmount && (String(capturedAmount.currency_code) !== PAYPAL_CURRENCY || Number(capturedAmount.value) !== Number(PAYPAL_AMOUNT))) {
+        isPaying = false;
+        setPayPalStatus("The captured PayPal amount did not match " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ". Your reading remains locked; please contact support.", true);
+        return;
+      }
+    } catch (e) {}
+    if (!currentReportData || !currentReportData.name) {
+      isPaying = false;
+      setPayPalStatus("Your reading session has expired. Please run the preview again to reopen your reading.", true);
+      return;
+    }
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+    const paypalOrderId = (details && details.id) ? String(details.id) : ((orderData && orderData.orderID) ? String(orderData.orderID) : ("PAYPAL_" + Date.now()));
+    let payerName = "";
+    try {
+      if (details && details.payer && details.payer.name) {
+        payerName = [details.payer.name.given_name, details.payer.name.surname].filter(Boolean).join(" ");
+      }
+    } catch (e) {}
+
+    cachedPaidReportBySig[buyerSig] = JSON.parse(JSON.stringify(currentReportData));
+
+    try {
+      sessionStorage.setItem("saju_reunion_usa_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_reunion_usa_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: paypalOrderId,
+        amount: PAYMENT_AMOUNT,
+        currency: PAYPAL_CURRENCY,
+        paypalAmount: PAYPAL_AMOUNT,
+        method: "PAYPAL",
+        methodLabel: "PayPal",
+        paypalOrderId: paypalOrderId,
+        paypalStatus: details && details.status ? details.status : "COMPLETED",
+        payerName: payerName,
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    isPaying = false;
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("Payment completed. Your full reconnection reading is now unlocked.");
+  }
+
+  function setupPayPalCheckout() {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      container.innerHTML = "";
+      paypalButtonsRendered = false;
+      setPayPalStatus("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons.", false);
+      return;
+    }
+    setPayPalStatus("Loading PayPal checkout...", false);
+    loadPayPalSdk().then(function (paypal) {
+      if (isReportUnlocked) return;
+      if (paypalButtonsRendered) {
+        setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ".", false);
+        return;
+      }
+      container.innerHTML = "";
+      const buttons = window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "paypal" },
+        onClick: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            alert(guardError);
+            setPayPalStatus(guardError, true);
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
+          return (actions && typeof actions.resolve === "function") ? actions.resolve() : true;
+        },
+        createOrder: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            setPayPalStatus(guardError, true);
+            throw new Error(guardError);
+          }
+          isPaying = true;
+          setPayPalStatus("Opening PayPal checkout...", false);
+          const orderRequest = {
+            purchase_units: [{
+              description: PAYPAL_DESCRIPTION,
+              amount: { currency_code: PAYPAL_CURRENCY, value: PAYPAL_AMOUNT }
+            }]
+          };
+          const orderPromise = actions.order.create(orderRequest);
+          if (orderPromise && typeof orderPromise.catch === "function") {
+            return orderPromise.catch(function (err) {
+              isPaying = false;
+              throw err;
+            });
+          }
+          return orderPromise;
+        },
+        onApprove: function (data, actions) {
+          setPayPalStatus("Confirming your payment with PayPal...", false);
+          return actions.order.capture().then(function (details) {
+            completePayPalPayment(data, details);
+          }, function (err) {
+            isPaying = false;
+            setPayPalStatus("PayPal payment could not be captured: " + (err && err.message ? err.message : "Please try again."), true);
+          });
+        },
+        onCancel: function () {
+          isPaying = false;
+          setPayPalStatus("PayPal checkout was canceled. Your reading is still locked; you can try again whenever you are ready.", false);
+        },
+        onError: function (err) {
+          isPaying = false;
+          setPayPalStatus("PayPal payment failed: " + (err && err.message ? err.message : "Please try again."), true);
+        }
+      });
+      const renderResult = buttons.render('#paypal-button-container');
+      if (renderResult && typeof renderResult.catch === "function") {
+        renderResult.catch(function (err) {
+          paypalButtonsRendered = false;
+          isPaying = false;
+          setPayPalStatus("PayPal buttons could not be displayed: " + (err && err.message ? err.message : "Please try again."), true);
+        });
+      }
+      paypalButtonsRendered = true;
+      setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ".", false);
+    }).catch(function (err) {
+      paypalButtonsRendered = false;
+      setPayPalStatus(err && err.message ? err.message : "Failed to load the PayPal JS SDK. Please try again.", true);
+    });
   }
 
   function openPayModal() {
@@ -2942,156 +3023,12 @@
     const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
     document.getElementById("modalBuyerInfo").innerText =
       "Applicant: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
-    syncPaymentPanels();
-    if (!isReportUnlocked) {
-      const confirmBtn = document.getElementById("confirmPayBtn");
-      if (confirmBtn) {
-        confirmBtn.disabled = false;
-        confirmBtn.innerText = "Pay Now";
-      }
-    }
     document.getElementById("payModal").style.display = "flex";
+    setupPayPalCheckout();
   }
 
   function closePayModal() {
     document.getElementById("payModal").style.display = "none";
-  }
-
-  function selectMethod(el) {
-    document.querySelectorAll(".pay-method").forEach(function (m) {
-      m.classList.remove("active");
-    });
-    el.classList.add("active");
-    selectedPayMethod = el.getAttribute("data-method") || "CARD";
-    selectedPayLabel = el.getAttribute("data-label") || "Card";
-    syncPaymentPanels();
-  }
-
-  function requestPayment() {
-    if (isPaying || isReportUnlocked) return;
-    const confirmBtn = document.getElementById("confirmPayBtn");
-    if (confirmBtn) confirmBtn.disabled = true;
-    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
-    if (liveNameError) {
-      clearPreviousResultOnInvalidInput(liveNameError);
-      document.getElementById("payModal").style.display = "none";
-      releasePayButton();
-      return;
-    }
-    const liveSelectError = getSelectValidationError();
-    if (liveSelectError) {
-      clearPreviousResultOnInvalidInput(liveSelectError);
-      document.getElementById("payModal").style.display = "none";
-      releasePayButton();
-      return;
-    }
-    const previewMismatch = getLivePreviewMismatchMessage();
-    if (previewMismatch) {
-      alert(previewMismatch);
-      releasePayButton();
-      return;
-    }
-    if (!currentReportData || !currentReportData.name) {
-      alert("Please run the reconnection preview first.");
-      releasePayButton();
-      return;
-    }
-    if (isRestrictedUnder17(currentReportData.dateStr)) {
-      alert("Detailed readings are not available for users under age 17.");
-      releasePayButton();
-      return;
-    }
-    if (!document.getElementById("payConsentCheck").checked) {
-      alert("Please confirm the digital delivery and refund terms.");
-      releasePayButton();
-      return;
-    }
-
-    let pwVal = "";
-    let extraInfo = "";
-
-    if (selectedPayMethod === "CARD") {
-      pwVal = (document.getElementById("cardPwInput").value || "").trim();
-      const issuer = document.getElementById("cardIssuerSelect").value;
-      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
-      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
-      if (!cardNo || !expiry || !pwVal) {
-        alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
-        releasePayButton();
-        return;
-      }
-      extraInfo = issuer + " (" + cardNo + ")";
-    } else if (selectedPayMethod === "EASY_PAY") {
-      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
-      const provider = document.getElementById("easyPayProviderSelect").value;
-      if (!pwVal) {
-        alert("Enter the 2-digit test PIN prefix (00).");
-        releasePayButton();
-        return;
-      }
-      extraInfo = "Express Pay (" + provider + ")";
-    } else {
-      pwVal = (document.getElementById("cashPwInput").value || "").trim();
-      if (!pwVal) {
-        alert("Enter the 2-digit test PIN prefix (00).");
-        releasePayButton();
-        return;
-      }
-      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
-        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
-      } else {
-        extraInfo = DEPOSIT_BANK_INFO;
-      }
-    }
-
-    if (pwVal !== TEST_PW_PREFIX) {
-      alert("The test PIN prefix is 00. Please enter 00.");
-      releasePayButton();
-      return;
-    }
-
-    isPaying = true;
-    confirmBtn.disabled = true;
-    confirmBtn.innerText = "Processing...";
-
-    const orderId = "REUNION_USA_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-    const buyerSig = normalizeIdentitySignature(
-      currentReportData.name,
-      currentReportData.genderCode,
-      currentReportData.dateStr,
-      currentReportData.hourVal
-    );
-    const cashType = document.getElementById("cashReceiptType").value;
-    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
-
-    cachedPaidReportBySig[buyerSig] = JSON.parse(JSON.stringify(currentReportData));
-
-    try {
-      sessionStorage.setItem("saju_reunion_usa_report_data", JSON.stringify(currentReportData));
-      sessionStorage.setItem("saju_reunion_usa_verified_payment", JSON.stringify({
-        ok: true,
-        orderId: orderId,
-        amount: PAYMENT_AMOUNT,
-        method: selectedPayMethod,
-        methodLabel: selectedPayLabel,
-        extraInfo: extraInfo,
-        depositAccount: DEPOSIT_BANK_INFO,
-        cashReceipt: { type: cashType, number: cashNumber },
-        buyerSignature: buyerSig,
-        paidAt: Date.now()
-      }));
-    } catch (e) {}
-
-    closePayModal();
-    if (currentReportData) {
-      renderReportToDOM(currentReportData, true);
-    }
-    unlockReportUI(true);
-    alert("Payment completed. Your full reconnection reading is now unlocked.");
-
-    isPaying = false;
-    confirmBtn.disabled = true;
-    confirmBtn.innerText = "Pay Now";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -3131,15 +3068,15 @@
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
         "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable Souvenir PDF. Detailed readings are restricted for users under age 17.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable Souvenir PDF. Detailed readings are restricted for users under age 17.\n2. Payment is processed through PayPal Checkout (PayPal account, or debit/credit card supported by PayPal) at USD $20.00. The digital content is delivered immediately upon PayPal capture of the payment.\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
         "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
         "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
       titleEl.innerText = "Privacy Policy (ByteBean Co., Ltd.)";
       bodyEl.innerText =
-        "1. Information Collected\nTo deliver readings, process payments, and respond to inquiries, we may collect name or nickname, gender, birth date, optional time of day, order details, receipt references, and contact details.\n\n" +
-        "2. Purpose of Use\nGenerating and delivering readings, verifying payments and refunds, issuing receipts, and maintaining service reliability.\n\n" +
-        "3. Payment Processing Delegation\nTo support payment processing, payment handling and settlement integration may be delegated to contracted payment gateway partners.\n\n" +
+        "1. Information Collected\nTo deliver readings, process payments, and respond to inquiries, we may collect name or nickname, gender, birth date, optional time of day, order details, PayPal order details, and contact details.\n\n" +
+        "2. Purpose of Use\nGenerating and delivering readings, confirming payments and handling refunds, and maintaining service reliability.\n\n" +
+        "3. Payment Processing\nPayment is processed by PayPal Checkout. PayPal handles payment card and PayPal account information under its own privacy policy; the Company receives only the PayPal order ID, payment status, payer name, and amount needed to confirm the purchase.\n\n" +
         "4. Retention & Deletion\nInformation is retained only as needed for service delivery or statutory record-keeping periods and deleted securely thereafter.\n\n" +
         "5. Contact\nPrivacy inquiries for ByteBean Co., Ltd.: bytebean.contact@gmail.com / 010-9878-9918";
     }
@@ -3160,20 +3097,12 @@
     document.getElementById("previewBtn").addEventListener("click", runPreview);
     document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
-    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
-    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
-    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadReunionOnePagePdf);
     document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
     document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
 
-    document.querySelectorAll(".pay-method").forEach(function (el) {
-      el.addEventListener("click", function () {
-        selectMethod(el);
-      });
-    });
-    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "payConsentCheck"];
     const relockControls = [];
     relockControlIds.forEach(function (id) {
       const el = document.getElementById(id);

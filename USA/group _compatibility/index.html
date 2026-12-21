@@ -98,16 +98,12 @@
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
-  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12px; color: #333; line-height: 1.65; }
-  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
-  .sub-pay-panel label.sub-label { display: block; font-size: 11.5px; font-weight: 700; color: #444; margin: 8px 0 4px; }
-  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
-    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
-  }
-  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
-  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
-  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
+  .paypal-section { margin-top: 12px; }
+  #paypal-button-container { min-height: 48px; margin-top: 4px; }
+  #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #5b2c83; background: #f4eef9; border: 1px solid #e0d2ef; border-radius: 8px; padding: 10px 12px; }
+  #paypal-status:empty { display: none; }
+  #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
 
   .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
   .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
@@ -120,9 +116,6 @@
   .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
   .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
-  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; }
-  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
   .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
   .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
   .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14.5px; }
@@ -131,7 +124,6 @@
 
   @media (max-width: 520px) {
     .member-grid { grid-template-columns: 1fr; }
-    .card-grid-2 { grid-template-columns: 1fr; }
     .msg-item { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -141,7 +133,7 @@
 <div class="wrap">
   <div class="header">
     <h1>Group Compatibility Reading</h1>
-    <p>For close friends, coworkers, or regular hangouts of 3 to 6 people—see how your group's pace fits together, whether it holds up over 3+ years, what can get in the way, and practical ways to keep everyone connected.</p>
+    <p>For close friends, coworkers, or regular hangouts of 3 to 6 people—see how your group's pace fits together, whether it holds up for 3+ years, what can get in the way, and practical ways to keep everyone connected.</p>
     <div class="header-scope" id="headerPriceBadge">3 People $25 · 4 People $30 · 5 People $35 · 6 People $40</div>
   </div>
 
@@ -187,7 +179,7 @@
             <ul class="trait-list" id="memberTraitsList"></ul>
           </div>
 
-          <h4>3. Ways to Keep Going Over 3+ Years &amp; Why It Can Be Hard</h4>
+          <h4>3. Ways to Keep Going for 3+ Years &amp; Why It Can Be Hard</h4>
           <div class="one-line-summary" id="summarySustainability"></div>
           <div class="unlocked-details" id="detailSustainabilityWrap">
             <div class="sub-heading">3 Ways to Keep the Group Going Strong</div>
@@ -242,7 +234,8 @@
     <div class="notice-box">
       <strong>Service &amp; Refund Policy</strong>
       - Pricing by group size: 3 people $25, 4 people $30, 5 people $35, 6 people $40.<br>
-      - Payment options: Card, bank transfer, virtual account, and supported express payment flows.<br>
+      - Payment: Secure direct checkout through PayPal (pay with a PayPal account, or a debit/credit card via PayPal).<br>
+      - Digital delivery: Your full reading and the Souvenir PDF unlock immediately after PayPal captures the payment.<br>
       - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
       - Readings are reflective conversation starters and do not replace professional counseling, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
@@ -256,6 +249,7 @@
       Address: 101, 1F Raemian Gangnam Hills Sangga, 101 Jagok-ro, Gangnam-gu, Seoul<br>
       Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
     </div>
+    <div style="margin-top:8px;">Payments are processed securely through PayPal Checkout (PayPal account or debit/credit card via PayPal). Digital content is delivered immediately after payment is captured.</div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">Terms of Service</button>
       <button type="button" id="openPrivacyBtn">Privacy Policy</button>
@@ -288,95 +282,7 @@
       <div><strong>Included:</strong> Group Score &amp; 3+ Year Outlook · Member Styles · 3 Continuity Tips &amp; Risk Factors · 3 Maintenance Habits · 3 Phrases &amp; Habits to Avoid</div>
     </div>
 
-    <div class="test-hint">
-      Test Checkout Note: Use test card <strong>0000-0000-0000-0000</strong> (16 digits) and test PIN prefix <strong>00</strong>. (Simulation prior to live gateway activation.)
-    </div>
-
-    <div class="pay-methods">
-      <button type="button" class="pay-method active" data-method="CARD" data-label="Card">Card</button>
-      <button type="button" class="pay-method" data-method="TRANSFER" data-label="Bank Transfer">Bank Transfer</button>
-      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="Virtual Account">Virtual Account</button>
-      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="Express Pay">Express Pay</button>
-    </div>
-
-    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
-      <strong>Card Details</strong>
-      <label class="sub-label" for="cardIssuerSelect">Card Issuer</label>
-      <select id="cardIssuerSelect">
-        <option value="Visa / Global Card" selected>Visa / Global Card</option>
-        <option value="Mastercard">Mastercard</option>
-        <option value="American Express">American Express</option>
-        <option value="Discover">Discover</option>
-      </select>
-
-      <label class="sub-label" for="cardNumberInput">Card Number (Test: 0000-0000-0000-0000)</label>
-      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
-
-      <div class="card-grid-2">
-        <div>
-          <label class="sub-label" for="cardExpiryInput">Expiry (MM/YY)</label>
-          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
-        </div>
-        <div>
-          <label class="sub-label" for="cardPwInput">PIN First 2 Digits (Test: 00)</label>
-          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
-        </div>
-      </div>
-    </div>
-
-    <div class="sub-pay-panel" id="easyPayPanel">
-      <strong>Express Payment</strong>
-      <label class="sub-label" for="easyPayProviderSelect">Select Provider</label>
-      <select id="easyPayProviderSelect">
-        <option value="Apple Pay" selected>Apple Pay</option>
-        <option value="Google Pay">Google Pay</option>
-        <option value="PayPal">PayPal</option>
-        <option value="Link">Link</option>
-      </select>
-      <div class="easy-pay-note">
-        - Simulates an express payment flow for this group reading.<br>
-        - Live express payment activation depends on gateway channel approval.
-      </div>
-      <label class="sub-label" for="easyPayPwInput">PIN First 2 Digits (Test: 00)</label>
-      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
-    </div>
-
-    <div class="sub-pay-panel" id="bankTransferPanel">
-      <strong id="bankPanelTitle">Bank &amp; Reference Details</strong>
-
-      <div id="virtualAccountSelectWrap">
-        <label class="sub-label" for="virtualBankSelect">Virtual Account Bank</label>
-        <select id="virtualBankSelect">
-          <option value="First Commercial Bank" selected>First Commercial Bank</option>
-          <option value="Metro Bank">Metro Bank</option>
-          <option value="Pacific Trust Bank">Pacific Trust Bank</option>
-          <option value="Harbor National Bank">Harbor National Bank</option>
-        </select>
-        <div class="virtual-acct-badge" id="generatedVirtualAccount">
-          Test Virtual Account: First Commercial Bank 990-0041-2026-8801 (ByteBean Co., Ltd.)
-        </div>
-      </div>
-
-      <div class="bank-box">
-        <div><strong>Merchant:</strong> ByteBean Co., Ltd.</div>
-        <div id="bankDueLine"><strong>Amount Due:</strong> $25</div>
-      </div>
-
-      <label class="sub-label" for="cashReceiptType">Receipt Option</label>
-      <select id="cashReceiptType">
-        <option value="PERSONAL" selected>Personal Receipt</option>
-        <option value="BUSINESS">Business Expense Receipt</option>
-        <option value="NONE">None</option>
-      </select>
-
-      <div id="cashReceiptNumberWrap">
-        <label class="sub-label" for="cashReceiptNumber">Receipt Reference (Email or Phone)</label>
-        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="e.g., 555-010-2026">
-      </div>
-
-      <label class="sub-label" for="cashPwInput">PIN First 2 Digits (Test: 00)</label>
-      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
-    </div>
+    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
 
     <div class="consent-box">
       <label>
@@ -384,9 +290,14 @@
         <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
       </label>
     </div>
+
+    <div class="paypal-section">
+      <div id="paypal-button-container"></div>
+      <div id="paypal-status" role="status" aria-live="polite"></div>
+    </div>
+
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
-      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">Pay Now ($25)</button>
     </div>
   </div>
 </div>
@@ -406,7 +317,9 @@
   const MIN_MEMBERS = 3;
   const MAX_MEMBERS = 6;
   const MAX_NAME_LEN = 20;
-  const TEST_PW_PREFIX = "00";
+  const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
+  const PAYPAL_CURRENCY = "USD";
+  const PAYPAL_DESCRIPTION = "Group Compatibility Reading (Digital Report + Souvenir PDF)";
   const SCORE_SCALE_TEXT = "90–100 Excellent · 80–89 Very good · 70–79 Good · 60–69 Fair · 59 or below Challenging";
 
   const DEFAULT_ROSTER = [
@@ -429,7 +342,7 @@
       "An odd-year first spark brings fresh energy to the table, while giving quiet members room to weigh in keeps balance even.",
       "Group momentum here builds best when quick laughs leave space for plain check-ins before assumptions set in."
     ],
-    sustainableYes: "3+ years is realistic if everyone keeps small check-ins steady and treats shifting work or life seasons without taking distance personally.",
+    sustainableYes: "3+ years is realistic if everyone keeps small check-ins steady and weathers shifting work or life seasons without taking distance personally.",
     sustainableNo: "Keeping this group steady for 3+ years will not happen on autopilot—it takes deliberate effort because busy routines and changing priorities pull people in different directions.",
     keepGoing: [
       "Put the other person's comfort and schedule ahead of winning a point when plans or opinions clash.",
@@ -505,8 +418,8 @@
 
   let rosterState = DEFAULT_ROSTER.map(function (m) { return Object.assign({}, m); });
   let currentReportData = null;
-  let selectedPayMethod = "CARD";
-  let selectedPayLabel = "Card";
+  let paypalSdkPromise = null;
+  let paypalButtonsRendered = false;
   let isPaying = false;
   let isReportUnlocked = false;
   let paidRosterSignature = "";
@@ -551,14 +464,9 @@
     const openPayBtn = document.getElementById("openPayModalBtn");
     if (openPayBtn) openPayBtn.innerText = "Unlock Full Reading ($" + price + ")";
 
-    const confirmPayBtn = document.getElementById("confirmPayBtn");
-    if (confirmPayBtn) confirmPayBtn.innerText = "Pay Now ($" + price + ")";
-
     const modalAmountLine = document.getElementById("modalAmountLine");
     if (modalAmountLine) modalAmountLine.innerHTML = "<strong>Amount:</strong> $" + price;
 
-    const bankDueLine = document.getElementById("bankDueLine");
-    if (bankDueLine) bankDueLine.innerHTML = "<strong>Amount Due:</strong> $" + price;
   }
 
   function setValidationAlert(msg) {
@@ -2675,57 +2583,6 @@
     }
   }
 
-  function updateVirtualAccountPreview() {
-    const bankEl = document.getElementById("virtualBankSelect");
-    const badgeEl = document.getElementById("generatedVirtualAccount");
-    if (!bankEl || !badgeEl) return;
-    const bankName = bankEl.value || "First Commercial Bank";
-    const prefixMap = {
-      "First Commercial Bank": "990",
-      "Metro Bank": "880",
-      "Pacific Trust Bank": "770",
-      "Harbor National Bank": "660"
-    };
-    const prefix = prefixMap[bankName] || "990";
-    badgeEl.innerText = "Test Virtual Account: " + bankName + " " + prefix + "-0041-2026-8801 (ByteBean Co., Ltd.)";
-  }
-
-  function syncPaymentPanels() {
-    const cardPanel = document.getElementById("cardTestPanel");
-    const easyPanel = document.getElementById("easyPayPanel");
-    const bankPanel = document.getElementById("bankTransferPanel");
-    const bankTitle = document.getElementById("bankPanelTitle");
-    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
-
-    cardPanel.style.display = "none";
-    easyPanel.style.display = "none";
-    bankPanel.style.display = "none";
-
-    if (selectedPayMethod === "EASY_PAY") {
-      easyPanel.style.display = "block";
-    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
-      bankPanel.style.display = "block";
-      virtualWrap.style.display = "block";
-      bankTitle.innerText = "Virtual Account & Receipt Details";
-      updateVirtualAccountPreview();
-      syncCashReceiptInputVisibility();
-    } else if (selectedPayMethod === "TRANSFER") {
-      bankPanel.style.display = "block";
-      virtualWrap.style.display = "none";
-      bankTitle.innerText = "Bank Transfer & Receipt Details";
-      syncCashReceiptInputVisibility();
-    } else {
-      cardPanel.style.display = "block";
-    }
-  }
-
-  function syncCashReceiptInputVisibility() {
-    const typeSelect = document.getElementById("cashReceiptType");
-    const numWrap = document.getElementById("cashReceiptNumberWrap");
-    if (!typeSelect || !numWrap) return;
-    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
-  }
-
   const AGE_CONFIRM_MAIN_TEXT = "Are all members 17 or older?";
   const DUP_CONFIRM_MAIN_TEXT = "Two or more members have the same name and birth year. Please confirm they are different people.";
 
@@ -2860,115 +2717,230 @@
     const namesSummary = currentReportData.members.map(function (m) { return m.name; }).join(", ");
     document.getElementById("modalMembersLine").innerHTML =
       "<strong>Group (" + currentReportData.members.length + " members):</strong> " + escapeHtml(namesSummary);
-    syncPaymentPanels();
     isPaying = false;
-    const payBtnForModal = document.getElementById("confirmPayBtn");
-    if (payBtnForModal && !isReportUnlocked) payBtnForModal.disabled = false;
     document.getElementById("payModal").style.display = "flex";
+    setupGroupPayPalCheckout();
   }
 
   function closePayModal() {
     document.getElementById("payModal").style.display = "none";
   }
 
-  function selectMethod(el) {
-    document.querySelectorAll(".pay-method").forEach(function (m) { m.classList.remove("active"); });
-    el.classList.add("active");
-    selectedPayMethod = el.getAttribute("data-method") || "CARD";
-    selectedPayLabel = el.getAttribute("data-label") || "Card";
-    syncPaymentPanels();
+  function setPayPalStatus(message, isError) {
+    const statusEl = document.getElementById("paypal-status");
+    if (!statusEl) return;
+    statusEl.innerText = message || "";
+    statusEl.className = isError ? "paypal-status paypal-status-error" : "paypal-status";
   }
 
-  function requestPayment() {
-    const payBtnGuard = document.getElementById("confirmPayBtn");
-    if (isPaying || isReportUnlocked || hasVerifiedPayment()) return;
-    if (payBtnGuard && payBtnGuard.disabled) return;
-    if (payBtnGuard) payBtnGuard.disabled = true;
-    function releasePayGuard() {
-      isPaying = false;
-      if (payBtnGuard) payBtnGuard.disabled = false;
-    }
-    /*PAY_GUARD_SET*/
-    const errMsg = validateRoster();
-    if (errMsg || !currentReportData) {
-      if (errMsg) setValidationAlert(errMsg);
-      alert(errMsg || "Please preview your group reading first.");
-      releasePayGuard(); return;
-    }
+  function getGroupPaypalAmount() {
+    const count = (currentReportData && currentReportData.members) ? currentReportData.members.length : rosterState.length;
+    return calcPriceForCount(count).toFixed(2);
+  }
+
+  function getGroupPaymentGuardError() {
+    if (isPaying) return "Your payment is already being processed. Please wait a moment.";
+    if (isReportUnlocked || hasVerifiedPayment()) return "This reading is already unlocked.";
+    const rosterError = validateRoster();
+    if (rosterError) return rosterError;
+    if (!currentReportData || !currentReportData.members) return "Please preview your group reading first.";
     const nowSig = buildSignatureFromMembers(rosterState);
-    if (nowSig !== currentReportData.sig) {
-      lockUnlockedReportDueToChange();
-      releasePayGuard(); return;
-    }
-    if (!document.getElementById("payConsentCheck").checked) {
-      alert("Please confirm the digital delivery and refund terms.");
-      releasePayGuard(); return;
-    }
+    if (nowSig !== currentReportData.sig) return "Group inputs changed after preview. Please click Preview Group Reading again.";
+    const consentEl = document.getElementById("payConsentCheck");
+    if (consentEl && !consentEl.checked) return "Please confirm the digital delivery and refund terms.";
+    return "";
+  }
 
-    let pwVal = "";
-    let extraInfo = "";
-    if (selectedPayMethod === "CARD") {
-      pwVal = (document.getElementById("cardPwInput").value || "").trim();
-      const issuer = document.getElementById("cardIssuerSelect").value;
-      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
-      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
-      if (!cardNo || !expiry || !pwVal) {
-        alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
-        releasePayGuard(); return;
+  function loadPayPalSdk() {
+    if (window.paypal && typeof window.paypal.Buttons === "function") {
+      return Promise.resolve(window.paypal);
+    }
+    if (paypalSdkPromise) return paypalSdkPromise;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      return Promise.reject(new Error("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons."));
+    }
+    paypalSdkPromise = new Promise(function (resolve, reject) {
+      const existing = document.getElementById("paypal-sdk-script");
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === "function") {
+          resolve(window.paypal);
+          return;
+        }
+        existing.addEventListener("load", function () {
+          if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+          else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+        });
+        existing.addEventListener("error", function () {
+          paypalSdkPromise = null;
+          reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+        });
+        return;
       }
-      extraInfo = issuer + " (" + cardNo + ")";
-    } else if (selectedPayMethod === "EASY_PAY") {
-      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
-      const provider = document.getElementById("easyPayProviderSelect").value;
-      if (!pwVal) {
-        alert("Enter the 2-digit test PIN prefix (00).");
-        releasePayGuard(); return;
-      }
-      extraInfo = "Express Pay (" + provider + ")";
-    } else {
-      pwVal = (document.getElementById("cashPwInput").value || "").trim();
-      if (!pwVal) {
-        alert("Enter the 2-digit test PIN prefix (00).");
-        releasePayGuard(); return;
-      }
-      extraInfo = selectedPayMethod === "VIRTUAL_ACCOUNT"
-        ? document.getElementById("generatedVirtualAccount").innerText
-        : "Bank Transfer";
+      const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.async = true;
+      script.onload = function () {
+        if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+        else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+      };
+      script.onerror = function () {
+        paypalSdkPromise = null;
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (e) {}
+        reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+      };
+      document.body.appendChild(script);
+    });
+    return paypalSdkPromise;
+  }
+
+  function completeGroupPayPalPayment(orderData, details) {
+    const dueAmount = calcPriceForCount(currentReportData && currentReportData.members ? currentReportData.members.length : rosterState.length);
+    const expectedAmountText = Number(dueAmount).toFixed(2);
+    if (details && details.status && String(details.status).toUpperCase() !== "COMPLETED") {
+      isPaying = false;
+      setPayPalStatus("PayPal did not complete the payment (status: " + details.status + "). Your reading remains locked.", true);
+      return;
     }
-
-    if (pwVal !== TEST_PW_PREFIX) {
-      alert("The test PIN prefix is 00. Please enter 00.");
-      releasePayGuard(); return;
+    try {
+      const unit = details && details.purchase_units && details.purchase_units[0];
+      const capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+      const capturedAmount = capture && capture.amount;
+      if (capturedAmount && (String(capturedAmount.currency_code) !== PAYPAL_CURRENCY || Number(capturedAmount.value) !== Number(expectedAmountText))) {
+        isPaying = false;
+        setPayPalStatus("The captured PayPal amount did not match " + PAYPAL_CURRENCY + " " + expectedAmountText + ". Your reading remains locked; please contact support.", true);
+        return;
+      }
+    } catch (e) {}
+    if (!currentReportData || !currentReportData.members || !currentReportData.members.length) {
+      isPaying = false;
+      setPayPalStatus("Your reading session has expired. Please run the preview again to reopen your reading.", true);
+      return;
     }
-
-    isPaying = true;
-    const confirmBtn = document.getElementById("confirmPayBtn");
-    confirmBtn.disabled = true;
-    confirmBtn.innerText = "Processing...";
-
-    const dueAmount = calcPriceForCount(currentReportData.members.length);
-    const orderId = "GROUP_EN_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = currentReportData.sig || buildSignatureFromMembers(rosterState);
+    const paypalOrderId = (details && details.id) ? String(details.id) : ((orderData && orderData.orderID) ? String(orderData.orderID) : ("PAYPAL_" + Date.now()));
+    let payerName = "";
+    try {
+      if (details && details.payer && details.payer.name) {
+        payerName = [details.payer.name.given_name, details.payer.name.surname].filter(Boolean).join(" ");
+      }
+    } catch (e) {}
 
     try {
       sessionStorage.setItem("saju_group_en_report_data", JSON.stringify(currentReportData));
       sessionStorage.setItem("saju_group_en_verified_payment", JSON.stringify({
         ok: true,
-        orderId: orderId,
+        orderId: paypalOrderId,
         amount: dueAmount,
+        currency: PAYPAL_CURRENCY,
+        paypalAmount: expectedAmountText,
         memberCount: currentReportData.members.length,
-        method: selectedPayMethod,
-        methodLabel: selectedPayLabel,
-        extraInfo: extraInfo,
-        signature: currentReportData.sig,
+        method: "PAYPAL",
+        methodLabel: "PayPal",
+        paypalOrderId: paypalOrderId,
+        paypalStatus: details && details.status ? details.status : "COMPLETED",
+        payerName: payerName,
+        signature: buyerSig,
         paidAt: Date.now()
       }));
     } catch (e) {}
 
+    isPaying = false;
     closePayModal();
     unlockReportUI(true);
     alert("Payment completed ($" + dueAmount + "). Your full group compatibility reading is now unlocked.");
-
     syncPriceUI();
+  }
+
+  function setupGroupPayPalCheckout() {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      container.innerHTML = "";
+      paypalButtonsRendered = false;
+      setPayPalStatus("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons.", false);
+      return;
+    }
+    setPayPalStatus("Loading PayPal checkout...", false);
+    loadPayPalSdk().then(function () {
+      if (isReportUnlocked) return;
+      const amountText = getGroupPaypalAmount();
+      if (paypalButtonsRendered) {
+        setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + amountText + ".", false);
+        return;
+      }
+      container.innerHTML = "";
+      const buttons = window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "paypal" },
+        onClick: function (data, actions) {
+          const guardError = getGroupPaymentGuardError();
+          if (guardError) {
+            alert(guardError);
+            setPayPalStatus(guardError, true);
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
+          return (actions && typeof actions.resolve === "function") ? actions.resolve() : true;
+        },
+        createOrder: function (data, actions) {
+          const guardError = getGroupPaymentGuardError();
+          if (guardError) {
+            setPayPalStatus(guardError, true);
+            throw new Error(guardError);
+          }
+          const dueText = calcPriceForCount(currentReportData.members.length).toFixed(2);
+          isPaying = true;
+          setPayPalStatus("Opening PayPal checkout...", false);
+          const orderRequest = {
+            purchase_units: [{
+              description: PAYPAL_DESCRIPTION,
+              amount: { currency_code: PAYPAL_CURRENCY, value: dueText }
+            }]
+          };
+          const orderPromise = actions.order.create(orderRequest);
+          if (orderPromise && typeof orderPromise.catch === "function") {
+            return orderPromise.catch(function (err) {
+              isPaying = false;
+              throw err;
+            });
+          }
+          return orderPromise;
+        },
+        onApprove: function (data, actions) {
+          setPayPalStatus("Confirming your payment with PayPal...", false);
+          return actions.order.capture().then(function (details) {
+            completeGroupPayPalPayment(data, details);
+          }, function (err) {
+            isPaying = false;
+            setPayPalStatus("PayPal payment could not be captured: " + (err && err.message ? err.message : "Please try again."), true);
+          });
+        },
+        onCancel: function () {
+          isPaying = false;
+          setPayPalStatus("PayPal checkout was canceled. Your reading is still locked; you can try again whenever you are ready.", false);
+        },
+        onError: function (err) {
+          isPaying = false;
+          setPayPalStatus("PayPal payment failed: " + (err && err.message ? err.message : "Please try again."), true);
+        }
+      });
+      const renderResult = buttons.render("#paypal-button-container");
+      if (renderResult && typeof renderResult.catch === "function") {
+        renderResult.catch(function (err) {
+          paypalButtonsRendered = false;
+          isPaying = false;
+          setPayPalStatus("PayPal buttons could not be displayed: " + (err && err.message ? err.message : "Please try again."), true);
+        });
+      }
+      paypalButtonsRendered = true;
+      setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + amountText + ".", false);
+    }).catch(function (err) {
+      paypalButtonsRendered = false;
+      setPayPalStatus(err && err.message ? err.message : "Failed to load the PayPal JS SDK. Please try again.", true);
+    });
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -2999,14 +2971,14 @@
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
         "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the Group Compatibility Reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service & Pricing)\n1. Group readings support 3 to 6 members ($25 for 3, $30 for 4, $35 for 5, and $40 for 6) with on-screen results and a downloadable Souvenir PDF.\n2. Readings offer reflective conversation starters and do not replace professional counseling, legal, or financial advice.\n\n" +
+        "Article 2 (Service & Pricing)\n1. Group readings support 3 to 6 members ($25 for 3, $30 for 4, $35 for 5, and $40 for 6) with on-screen results and a downloadable Souvenir PDF.\n2. Payment is processed directly through PayPal Checkout in USD (USD 25 for 3, USD 30 for 4, USD 35 for 5, and USD 40 for 6). You can pay with a PayPal account or a debit/credit card through PayPal. The full reading and Souvenir PDF unlock immediately after PayPal captures the payment.\n3. Readings offer reflective conversation starters and do not replace professional counseling, legal, or financial advice.\n\n" +
         "Article 3 (Cancellations & Refunds)\nBefore accessing a customized digital reading, cancellation inquiries are welcome. Once accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.\n\n" +
         "Article 4 (Contact)\nByteBean Co., Ltd. · bytebean.contact@gmail.com · 010-9878-9918";
     } else {
       titleEl.innerText = "Privacy Policy (ByteBean Co., Ltd.)";
       bodyEl.innerText =
-        "1. Information Collected\nWe collect member names or nicknames, genders, birth years, order details, receipt references, and support contact details as needed to generate readings and handle inquiries.\n\n" +
-        "2. Purpose & Retention\nData is used to deliver readings, verify transactions, and support users, and is retained only as long as needed for service or statutory record-keeping periods.\n\n" +
+        "1. Information Collected\nWe collect member names or nicknames, genders, birth years, order details (including the PayPal order ID and payer name provided by PayPal), and support contact details as needed to generate readings and handle inquiries.\n\n" +
+        "2. Purpose & Retention\nData is used to deliver readings, verify PayPal payment capture, and support users, and is retained only as long as needed for service or statutory record-keeping periods.\n\n" +
         "3. Contact\nByteBean Co., Ltd. · bytebean.contact@gmail.com · 010-9878-9918";
     }
     document.getElementById("policyModal").style.display = "flex";
@@ -3022,7 +2994,7 @@
   }
 
   function attachFormRelockListeners() {
-    const ids = ["cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    const ids = ["payConsentCheck"];
     ids.forEach(function (id) {
       const el = document.getElementById(id);
       if (!el || typeof el.addEventListener !== "function") return;
@@ -3056,20 +3028,13 @@
     document.getElementById("previewBtn").addEventListener("click", runPreview);
     document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
-    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
     attachFormRelockListeners();
     document.getElementById("groupAgeConfirmCancelBtn").addEventListener("click", focusBackToRosterInput);
     document.getElementById("groupAgeConfirmOkBtn").addEventListener("click", confirmGroupAgeAndOpenPayModal);
-    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
-    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadGroupOnePagePdf);
     document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
     document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
-
-    document.querySelectorAll(".pay-method").forEach(function (el) {
-      el.addEventListener("click", function () { selectMethod(el); });
-    });
 
     try {
       const payRaw = sessionStorage.getItem("saju_group_en_verified_payment");

@@ -58,8 +58,8 @@
   .lock-veil .lock-icon { font-size: 34px; line-height: 1; }
   .lock-veil .lock-msg { font-size: 14px; font-weight: 800; color: #3b1d54; background: #f4eef9; border: 1px solid #d9c8ea; padding: 10px 14px; border-radius: 10px; line-height: 1.55; }
   .lock-veil .lock-sub { font-size: 12px; color: #5b2c83; font-weight: 700; }
-  .secret-body { transition: filter 0.2s ease; }
-  .locked-content:not(.unlocked) .secret-body { filter: blur(7px); opacity: 0.55; pointer-events: none; user-select: none; }
+  .masked-body { transition: filter 0.2s ease; }
+  .locked-content:not(.unlocked) .masked-body { filter: blur(7px); opacity: 0.55; pointer-events: none; user-select: none; }
 
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
@@ -113,16 +113,13 @@
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
-  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.65; }
-  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
-  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
-  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
-    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
-  }
-  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
-  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
-  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .paypal-secure-note { font-size: 12px; color: #555; margin: 0 0 10px; line-height: 1.65; }
+  .paypal-section { margin-top: 12px; }
+  #paypal-button-container { min-height: 48px; margin-top: 4px; }
+  #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #5b2c83; background: #f4eef9; border: 1px solid #e0d2ef; border-radius: 8px; padding: 10px 12px; }
+  #paypal-status:empty { display: none; }
+  #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
 
   .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.7; }
   .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
@@ -136,19 +133,13 @@
   .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
   .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.65; }
-  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
-  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
   .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
   .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
-  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
-  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
   .policy-body { font-size: 12.5px; color: #444; line-height: 1.8; white-space: pre-line; }
 
   @media (max-width: 520px) {
     .row-3 { grid-template-columns: 1fr 1fr; }
     .row-3 .calendar-field { grid-column: 1 / -1; }
-    .card-grid-2 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -314,7 +305,7 @@
             <div class="lock-sub">住まいの形態 ・ 向き ・ 階数 ・ 周辺環境 ・ 持ち家／賃貸 ・ 引っ越し・購入の時期 ・ 今の住まいとの比較</div>
           </div>
 
-          <div class="secret-body" id="secretBody">
+          <div class="masked-body" id="maskedBody">
             <h4>1. どんな住まいが合う？ — 住まいの形態</h4>
             <div class="one-line-summary" id="summaryHouseType">お支払い後に表示される住まいの形態の判定と理由です。</div>
             <div class="unlocked-details" id="detailHouseTypeWrap">
@@ -408,8 +399,8 @@
     <!-- ご利用・返金のご案内 -->
     <div class="notice-box">
       <strong>ご利用と返金について</strong>
-      ・お支払い方法：クレジットカード、銀行振込、仮想口座振込、決済代行会社が対応するスマホ決済（銀行振込・仮想口座振込は領収書の発行が可能です）<br>
-      ・振込先口座（テスト）：みずほ銀行 101-1234567（口座名義：株式会社バイトビーン）<br>
+      ・お支払い方法：PayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。<br>
+      ・決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（自動更新はありません）。<br>
       ・本商品は、ご入力いただいた情報をもとにした五行・風水の参考レポート画面と、記念PDFの保存を提供するオンラインコンテンツで、現物の配送はありません。<br>
       ・住まいの風水鑑定は伝統的な命理・五行の参考と心の安定のためのコンテンツで、専門的な医療・法律・投資・不動産契約の判断に代わるものではありません。<br>
       ・コンテンツのご覧・提供の前はキャンセル・返金のご相談を承ります。個別鑑定のご覧・提供が完了したデジタルコンテンツは、関連法令に基づきお申し込みの取り消し・返金が制限される場合があります。お支払いのエラー・二重請求・システム障害の際は、確認のうえ速やかに返金または再提供いたします。<br>
@@ -454,101 +445,7 @@
       <div id="modalBuyerInfo"></div>
     </div>
 
-    <div class="test-hint">
-      ※ お支払いテストのご案内：テスト用カード番号は <strong>0000-0000-0000-0000</strong>（16桁）、テスト用パスワードの先頭2桁は <strong>00</strong> です。（実際の決済代行会社との連携前のテスト画面です。）
-    </div>
-
-    <div class="pay-methods">
-      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
-      <button type="button" class="pay-method" data-method="TRANSFER" data-label="銀行振込">銀行振込</button>
-      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="仮想口座振込">仮想口座振込</button>
-      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="スマホ決済">スマホ決済</button>
-    </div>
-
-    <!-- クレジットカード選択画面 -->
-    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
-      <strong>クレジットカードのお支払い情報</strong>
-      <label class="sub-label" for="cardIssuerSelect">カード会社の選択</label>
-      <select id="cardIssuerSelect">
-        <option value="JCB" selected>JCB</option>
-        <option value="VISA">VISA</option>
-        <option value="Mastercard">Mastercard</option>
-        <option value="American Express">American Express</option>
-        <option value="Diners Club">Diners Club</option>
-      </select>
-
-      <label class="sub-label" for="cardNumberInput">カード番号16桁（テスト：0000-0000-0000-0000）</label>
-      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
-
-      <div class="card-grid-2">
-        <div>
-          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
-          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
-        </div>
-        <div>
-          <label class="sub-label" for="cardPwInput">パスワード先頭2桁（テスト：00）</label>
-          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
-        </div>
-      </div>
-    </div>
-
-    <!-- スマホ決済選択画面 -->
-    <div class="sub-pay-panel" id="easyPayPanel">
-      <strong>スマホ決済サービスの選択</strong>
-      <label class="sub-label" for="easyPayProviderSelect">スマホ決済サービスを選択</label>
-      <select id="easyPayProviderSelect">
-        <option value="PayPay" selected>PayPay</option>
-        <option value="楽天ペイ">楽天ペイ</option>
-        <option value="au PAY">au PAY</option>
-        <option value="Apple Pay">Apple Pay</option>
-        <option value="Google Pay">Google Pay</option>
-      </select>
-      <div class="easy-pay-note">
-        ・PayPay、楽天ペイ、au PAY などのスマホ決済の流れをシミュレーションします。<br>
-        ・実際のお支払いは、ポートワン（PortOne）および決済代行会社の契約・チャネル設定で該当するスマホ決済が承認・有効化された後に連携されます。
-      </div>
-      <label class="sub-label" for="easyPayPwInput">スマホ決済の確認パスワード先頭2桁（テスト：00）</label>
-      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
-    </div>
-
-    <!-- 仮想口座振込・銀行振込・領収書 -->
-    <div class="sub-pay-panel" id="bankTransferPanel">
-      <strong id="bankPanelTitle">仮想口座振込および領収書のご案内</strong>
-
-      <div id="virtualAccountSelectWrap">
-        <label class="sub-label" for="virtualBankSelect">仮想口座の発行銀行を選択</label>
-        <select id="virtualBankSelect">
-          <option value="みずほ銀行" selected>みずほ銀行</option>
-          <option value="三井住友銀行">三井住友銀行</option>
-          <option value="三菱UFJ銀行">三菱UFJ銀行</option>
-          <option value="ゆうちょ銀行">ゆうちょ銀行</option>
-        </select>
-        <div class="virtual-acct-badge" id="generatedVirtualAccount">
-          テスト用仮想口座：みずほ銀行 101-1234567（口座名義：株式会社バイトビーン）
-        </div>
-      </div>
-
-      <div class="bank-box">
-        <div><strong>振込先口座（テスト）：</strong>みずほ銀行 101-1234567</div>
-        <div><strong>口座名義：</strong>株式会社バイトビーン</div>
-        <div><strong>ご入金額：</strong>¥2,000</div>
-      </div>
-
-      <label class="sub-label" for="cashReceiptType">領収書の発行申請</label>
-      <select id="cashReceiptType">
-        <option value="DEDUCTION" selected>所得控除用（個人）</option>
-        <option value="EXPENSE">経費精算用（事業者）</option>
-        <option value="NONE">発行しない</option>
-      </select>
-
-      <div id="cashReceiptNumberWrap">
-        <label class="sub-label" for="cashReceiptNumber">領収書の連絡先（携帯番号または事業者番号）</label>
-        <input type="text" id="cashReceiptNumber" value="090-0000-0000" placeholder="例：090-1234-5678 またはメールアドレス">
-      </div>
-
-      <label class="sub-label" for="cashPwInput">お支払い確認パスワード先頭2桁（テスト：00）</label>
-      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
-    </div>
+    <p class="paypal-secure-note">PayPalで安全にお支払いいただけます。PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカードをご利用いただけます。</p>
 
     <div class="consent-box">
       <label>
@@ -556,9 +453,14 @@
         <span>デジタルコンテンツの提供方法、返金・キャンセルの注意事項、利用規約、プライバシーポリシーを確認しました。</span>
       </label>
     </div>
+
+    <div class="paypal-section">
+      <div id="paypal-button-container"></div>
+      <div id="paypal-status" role="status" aria-live="polite"></div>
+    </div>
+
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
-      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">お支払いへ</button>
     </div>
   </div>
 </div>
@@ -1637,18 +1539,21 @@ function computeReport(input) {
 
   // ======================= 画面・状態・お支払いロジック =======================
   var PAYMENT_AMOUNT = 2000;
-  var DEPOSIT_BANK_INFO = "みずほ銀行 101-1234567（口座名義：株式会社バイトビーン）";
-  var TEST_PW_PREFIX = "00";
+  const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
+  const PAYPAL_CURRENCY = "JPY";
+  const PAYPAL_AMOUNT = "2000";
+  const PAYPAL_DESCRIPTION = "住まいの風水 詳細鑑定（デジタルレポート）";
+  const PAYPAL_EMPTY_CLIENT_ID_MESSAGE = "PayPal Client IDが未設定です。スクリプト内の PAYPAL_CLIENT_ID を入力するとPayPal決済ボタンが表示されます。";
   var STORAGE_REPORT = "fengshui_ja_report_data";
   var STORAGE_PAYMENT = "fengshui_ja_verified_payment";
 
   var currentReportData = null;
   var lastRenderedSignature = "";
-  var selectedPayMethod = "CARD";
-  var selectedPayLabel = "クレジットカード";
   var isPaying = false;
   var isReportUnlocked = false;
   var paidCustomerSignature = "";
+  var paypalSdkPromise = null;
+  var paypalButtonsRendered = false;
 
   function $(id) { return document.getElementById(id); }
 
@@ -1827,15 +1732,6 @@ function computeReport(input) {
         nb[0].innerHTML = String(ageStaticBackup.notice).split("不動産契約の判断").join("住まいの暮らし方の判断").split("不動産の判断").join("住まいの暮らし方の判断");
       } else if (ageStaticBackup.notice !== undefined) {
         nb[0].innerHTML = ageStaticBackup.notice;
-      }
-    }
-    var ep = ageQSA(".easy-pay-note");
-    if (ep.length) {
-      if (ageFit) {
-        if (ageStaticBackup.easy === undefined) ageStaticBackup.easy = ep[0].innerHTML;
-        ep[0].innerHTML = String(ageStaticBackup.easy).split("決済代行会社の契約・チャネル").join("決済代行会社の連携・チャネル");
-      } else if (ageStaticBackup.easy !== undefined) {
-        ep[0].innerHTML = ageStaticBackup.easy;
       }
     }
     try {
@@ -2212,47 +2108,223 @@ function computeReport(input) {
   }
 
   // ---------- お支払い ----------
-  function updateVirtualAccountPreview() {
-    var bank = $("virtualBankSelect").value || "みずほ銀行";
-    var bankPrefixMap = { "みずほ銀行": "101", "三井住友銀行": "202", "三菱UFJ銀行": "303", "ゆうちょ銀行": "404" };
-    var prefix = bankPrefixMap[bank] || "101";
-    $("generatedVirtualAccount").innerText =
-      "テスト用仮想口座：" + bank + " " + prefix + "-1234567（口座名義：株式会社バイトビーン）";
+  function setPayPalStatus(message, isError) {
+    const statusEl = document.getElementById("paypal-status");
+    if (!statusEl) return;
+    statusEl.innerText = message || "";
+    statusEl.className = isError ? "paypal-status paypal-status-error" : "paypal-status";
   }
 
-  function syncPaymentPanels() {
-    var cardPanel = $("cardTestPanel");
-    var easyPanel = $("easyPayPanel");
-    var bankPanel = $("bankTransferPanel");
-    var virtualWrap = $("virtualAccountSelectWrap");
-    var bankTitle = $("bankPanelTitle");
+  function formatPayPalAmountJa(amount) {
+    const s = String(amount == null ? "" : amount);
+    if (!/^\d+$/.test(s)) return s;
+    return "¥" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
 
-    cardPanel.style.display = "none";
-    easyPanel.style.display = "none";
-    bankPanel.style.display = "none";
+  function getExpectedPayPalAmount() {
+    return PAYPAL_AMOUNT;
+  }
 
-    if (selectedPayMethod === "CARD") {
-      cardPanel.style.display = "block";
-    } else if (selectedPayMethod === "EASY_PAY") {
-      easyPanel.style.display = "block";
-    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
-      bankPanel.style.display = "block";
-      virtualWrap.style.display = "block";
-      bankTitle.innerText = "仮想口座振込および領収書のご案内";
-      updateVirtualAccountPreview();
-      syncCashReceiptInputVisibility();
-    } else {
-      bankPanel.style.display = "block";
-      virtualWrap.style.display = "none";
-      bankTitle.innerText = "銀行振込および領収書のご案内";
-      syncCashReceiptInputVisibility();
+  function getPaymentGuardError() {
+    if (isPaying) return "お支払いを処理中です。少しお待ちください。";
+    if (isReportUnlocked) return "この鑑定はすでにロック解除済みです。";
+    var payValidation = validateInputs();
+    if (payValidation.errors.length > 0) return payValidation.errors.join(" ");
+    if (!currentReportData || !currentReportData.name) return "先に住まいの風水のプレビューをご覧ください。";
+    if (isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr)) return "満17歳以上の方のみご利用いただけます。";
+    var nowId = readFormIdentity();
+    if (normalizeIdentitySignature(nowId) !== normalizeIdentitySignature(currentReportData)) return "入力情報が変わりました。新しい情報でプレビューをもう一度ご確認ください。";
+    var consentEl = $("payConsentCheck");
+    if (consentEl && !consentEl.checked) return "デジタルコンテンツの提供方法と返金・利用案内の確認にチェックを入れてください。";
+    return "";
+  }
+
+  function loadPayPalSdk() {
+    if (window.paypal && typeof window.paypal.Buttons === "function") {
+      return Promise.resolve(window.paypal);
     }
+    if (paypalSdkPromise) return paypalSdkPromise;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      return Promise.reject(new Error(PAYPAL_EMPTY_CLIENT_ID_MESSAGE));
+    }
+    paypalSdkPromise = new Promise(function (resolve, reject) {
+      const existing = document.getElementById("paypal-sdk-script");
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === "function") {
+          resolve(window.paypal);
+          return;
+        }
+        existing.addEventListener("load", function () {
+          if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+          else reject(new Error("PayPal SDKは読み込まれましたが、paypal.Buttonsを利用できません。"));
+        });
+        existing.addEventListener("error", function () {
+          paypalSdkPromise = null;
+          reject(new Error("PayPal JS SDKを読み込めませんでした。通信状況をご確認のうえ、もう一度お試しください。"));
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.async = true;
+      script.onload = function () {
+        if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+        else reject(new Error("PayPal SDKは読み込まれましたが、paypal.Buttonsを利用できません。"));
+      };
+      script.onerror = function () {
+        paypalSdkPromise = null;
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (e) {}
+        reject(new Error("PayPal JS SDKを読み込めませんでした。通信状況をご確認のうえ、もう一度お試しください。"));
+      };
+      document.body.appendChild(script);
+    });
+    return paypalSdkPromise;
   }
 
-  function syncCashReceiptInputVisibility() {
-    var typeSelect = $("cashReceiptType");
-    var numWrap = $("cashReceiptNumberWrap");
-    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  function completePayPalPayment(orderData, details) {
+    const expectedAmount = getExpectedPayPalAmount();
+    if (!details || String(details.status || "").toUpperCase() !== "COMPLETED") {
+      isPaying = false;
+      setPayPalStatus("PayPalの決済が完了しませんでした（ステータス：" + (details && details.status ? details.status : "不明") + "）。鑑定はロックされたままです。", true);
+      return;
+    }
+    const unit = details && details.purchase_units && details.purchase_units[0];
+    const capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+    const capturedAmount = capture && capture.amount;
+    if (!capturedAmount || String(capturedAmount.currency_code) !== PAYPAL_CURRENCY || String(capturedAmount.value) !== expectedAmount) {
+      isPaying = false;
+      setPayPalStatus("PayPalの決済金額が " + PAYPAL_CURRENCY + " " + expectedAmount + " と一致しませんでした。鑑定はロックされたままです。サポートまでご連絡ください。", true);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      isPaying = false;
+      setPayPalStatus("鑑定のセッションが切れました。もう一度プレビューを表示してからお手続きください。", true);
+      return;
+    }
+    const buyerSig = normalizeIdentitySignature(currentReportData);
+    const paypalOrderId = (details && details.id) ? String(details.id) : ((orderData && orderData.orderID) ? String(orderData.orderID) : ("PAYPAL_" + Date.now()));
+    let payerName = "";
+    try {
+      if (details && details.payer && details.payer.name) {
+        payerName = [details.payer.name.given_name, details.payer.name.surname].filter(Boolean).join(" ");
+      }
+    } catch (e) {}
+    try {
+      sessionStorage.setItem(STORAGE_REPORT, JSON.stringify(currentReportData));
+      sessionStorage.setItem(STORAGE_PAYMENT, JSON.stringify({
+        ok: true,
+        orderId: paypalOrderId,
+        amount: PAYMENT_AMOUNT,
+        currency: PAYPAL_CURRENCY,
+        paypalAmount: expectedAmount,
+        method: "PAYPAL",
+        methodLabel: "PayPal",
+        paypalOrderId: paypalOrderId,
+        paypalStatus: details && details.status ? details.status : "COMPLETED",
+        payerName: payerName,
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+    isPaying = false;
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("お支払いが完了しました。");
+  }
+
+
+  function setupPayPalCheckout() {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      container.innerHTML = "";
+      paypalButtonsRendered = false;
+      setPayPalStatus(PAYPAL_EMPTY_CLIENT_ID_MESSAGE, false);
+      return;
+    }
+    setPayPalStatus("PayPalでのお支払いを準備しています...", false);
+    loadPayPalSdk().then(function () {
+      if (isReportUnlocked) return;
+      if (paypalButtonsRendered) {
+        setPayPalStatus("PayPalでのお支払いの準備ができました。PayPalボタンを押して " + formatPayPalAmountJa(getExpectedPayPalAmount()) + " をお支払いください。", false);
+        return;
+      }
+      container.innerHTML = "";
+      const buttons = window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "paypal" },
+        onClick: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            alert(guardError);
+            setPayPalStatus(guardError, true);
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
+          return (actions && typeof actions.resolve === "function") ? actions.resolve() : true;
+        },
+        createOrder: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            setPayPalStatus(guardError, true);
+            throw new Error(guardError);
+          }
+          isPaying = true;
+          setPayPalStatus("PayPalのお支払い画面を開いています...", false);
+          const paypalAmount = getExpectedPayPalAmount();
+          const orderRequest = {
+            purchase_units: [{
+              description: PAYPAL_DESCRIPTION,
+              amount: { currency_code: PAYPAL_CURRENCY, value: paypalAmount }
+            }]
+          };
+          const orderPromise = actions.order.create(orderRequest);
+          if (orderPromise && typeof orderPromise.catch === "function") {
+            return orderPromise.catch(function (err) {
+              isPaying = false;
+              throw err;
+            });
+          }
+          return orderPromise;
+        },
+        onApprove: function (data, actions) {
+          setPayPalStatus("PayPalでのお支払いを確定しています...", false);
+          return actions.order.capture().then(function (details) {
+            completePayPalPayment(data, details);
+          }, function (err) {
+            isPaying = false;
+            setPayPalStatus("PayPalの決済を確定できませんでした：" + (err && err.message ? err.message : "もう一度お試しください。"), true);
+          });
+        },
+        onCancel: function () {
+          isPaying = false;
+          setPayPalStatus("PayPalのお支払いをキャンセルしました。鑑定はロックされたままです。準備ができたらもう一度お試しください。", false);
+        },
+        onError: function (err) {
+          isPaying = false;
+          setPayPalStatus("PayPal決済でエラーが発生しました：" + (err && err.message ? err.message : "もう一度お試しください。"), true);
+        }
+      });
+      const renderResult = buttons.render("#paypal-button-container");
+      if (renderResult && typeof renderResult.catch === "function") {
+        renderResult.catch(function (err) {
+          paypalButtonsRendered = false;
+          isPaying = false;
+          setPayPalStatus("PayPalボタンを表示できませんでした：" + (err && err.message ? err.message : "もう一度お試しください。"), true);
+        });
+      }
+      paypalButtonsRendered = true;
+      setPayPalStatus("PayPalでのお支払いの準備ができました。PayPalボタンを押して " + formatPayPalAmountJa(getExpectedPayPalAmount()) + " をお支払いください。", false);
+    }).catch(function (err) {
+      paypalButtonsRendered = false;
+      setPayPalStatus(err && err.message ? err.message : "PayPal JS SDKを読み込めませんでした。もう一度お試しください。", true);
+    });
   }
 
   function openPayModal() {
@@ -2277,10 +2349,8 @@ function computeReport(input) {
     $("modalBuyerInfo").innerText =
       "お申し込み：" + currentReportData.name + "さん（" + genderLabel + " ・ " + birthInfo + " ・ " + currentReportData.hourText + "）";
     isPaying = false;
-    var payGuardBtn = $("confirmPayBtn");
-    if (payGuardBtn) { payGuardBtn.disabled = false; payGuardBtn.innerText = "お支払いへ"; }
-    syncPaymentPanels();
     $("payModal").style.display = "flex";
+    setupPayPalCheckout();
   }
 
   function closePayModal() {
@@ -2331,137 +2401,6 @@ function computeReport(input) {
       return;
     }
     openPayModal();
-  }
-
-  function selectMethod(el) {
-    document.querySelectorAll(".pay-method").forEach(function (m) { m.classList.remove("active"); });
-    el.classList.add("active");
-    selectedPayMethod = el.getAttribute("data-method") || "CARD";
-    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
-    syncPaymentPanels();
-  }
-
-  function requestPayment() {
-    // お支払い完了でロックが解除されている状態では、再決済を許可しない。
-    if (isReportUnlocked) { closePayModal(); return; }
-    if (isPaying) return;
-    isPaying = true;
-    var confirmBtn = $("confirmPayBtn");
-    if (confirmBtn) confirmBtn.disabled = true;
-    function resetPayGuard() {
-      isPaying = false;
-      if (confirmBtn) confirmBtn.disabled = false;
-    }
-    var payValidation = validateInputs();
-    if (payValidation.errors.length > 0) {
-      resetPayGuard();
-      closePayModal();
-      currentReportData = null;
-      lastRenderedSignature = "";
-      applyLockedUI();
-      clearStorage();
-      $("resultSection").style.display = "none";
-      showValidation(payValidation.errors.join(" "), payValidation.focusEl);
-      return;
-    }
-    if (!currentReportData || !currentReportData.name) {
-      resetPayGuard();
-      alert("先に住まいの風水のプレビューをご覧ください。");
-      return;
-    }
-    if (isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr)) {
-      resetPayGuard();
-      alert("満17歳以上の方のみご利用いただけます。");
-      return;
-    }
-    // フォームの値がお支払い対象の鑑定と違う場合は、お支払いを進めない
-    var nowId = readFormIdentity();
-    if (normalizeIdentitySignature(nowId) !== normalizeIdentitySignature(currentReportData)) {
-      resetPayGuard();
-      closePayModal();
-      lockAfterInputChange(false);
-      showValidation("入力情報が変わりました。新しい情報でプレビューをもう一度ご確認ください。", null);
-      return;
-    }
-    if (!$("payConsentCheck").checked) {
-      resetPayGuard();
-      alert("デジタルコンテンツの提供方法と返金・利用案内の確認にチェックを入れてください。");
-      return;
-    }
-
-    var pwVal = "";
-    var extraInfo = "";
-
-    if (selectedPayMethod === "CARD") {
-      pwVal = ($("cardPwInput").value || "").trim();
-      var issuer = $("cardIssuerSelect").value;
-      var cardNo = ($("cardNumberInput").value || "").trim();
-      var expiry = ($("cardExpiryInput").value || "").trim();
-      if (!cardNo || !expiry || !pwVal) {
-        resetPayGuard();
-        alert("カード番号16桁、有効期限、パスワード先頭2桁（テスト：00）を入力してください。");
-        return;
-      }
-      extraInfo = issuer + "（" + cardNo + "）";
-    } else if (selectedPayMethod === "EASY_PAY") {
-      pwVal = ($("easyPayPwInput").value || "").trim();
-      var provider = $("easyPayProviderSelect").value;
-      if (!pwVal) {
-        resetPayGuard();
-        alert("スマホ決済の確認パスワード先頭2桁（テスト：00）を入力してください。");
-        return;
-      }
-      extraInfo = "スマホ決済（" + provider + "）";
-    } else {
-      pwVal = ($("cashPwInput").value || "").trim();
-      if (!pwVal) {
-        resetPayGuard();
-        alert("お支払い確認パスワード先頭2桁（テスト：00）を入力してください。");
-        return;
-      }
-      if (selectedPayMethod === "VIRTUAL_ACCOUNT") extraInfo = $("generatedVirtualAccount").innerText;
-      else extraInfo = DEPOSIT_BANK_INFO;
-    }
-
-    if (pwVal !== TEST_PW_PREFIX) {
-      resetPayGuard();
-      alert("テスト用パスワードの先頭2桁は00です。00を入力してください。");
-      return;
-    }
-
-    confirmBtn.disabled = true;
-    confirmBtn.innerText = "お支払い処理中...";
-
-    var orderId = "FENGSHUI_JA_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-    var buyerSig = normalizeIdentitySignature(currentReportData);
-
-    var cashType = $("cashReceiptType").value;
-    var cashNumber = ($("cashReceiptNumber").value || "").trim();
-
-    try {
-      sessionStorage.setItem(STORAGE_REPORT, JSON.stringify(currentReportData));
-      sessionStorage.setItem(STORAGE_PAYMENT, JSON.stringify({
-        ok: true,
-        orderId: orderId,
-        amount: PAYMENT_AMOUNT,
-        method: selectedPayMethod,
-        methodLabel: selectedPayLabel,
-        extraInfo: extraInfo,
-        depositAccount: DEPOSIT_BANK_INFO,
-        cashReceipt: { type: cashType, number: cashNumber },
-        buyerSignature: buyerSig,
-        paidAt: Date.now()
-      }));
-    } catch (e) {}
-
-    closePayModal();
-    if (currentReportData) renderReportToDOM(currentReportData, true);
-    unlockReportUI(true);
-    alert("お支払いが完了しました。");
-
-    // 連続クリック（ダブルクリック）の再入を防ぐため、成功後もボタンをロックしたままにする。
-    confirmBtn.disabled = true;
-    confirmBtn.innerText = "お支払い完了";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -3169,25 +3108,25 @@ function computeReport(input) {
 
   // ---------- 規約 / プライバシー ----------
   function openPolicyModal(type) {
-    var titleEl = $("policyTitle");
-    var bodyEl = $("policyBody");
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
     if (type === "terms") {
       titleEl.innerText = "利用規約（株式会社バイトビーン）";
       bodyEl.innerText =
         "第1条（目的）\n本規約は、株式会社バイトビーン（以下「当社」）が提供するオンラインの生年月日・風水デジタルレポートサービスの利用条件および手続きを定めるものです。\n\n" +
-        "第2条（サービスの提供とお支払い方法）\n1. ご入力いただいたニックネーム（本名ではありません）・性別・生年月日・出生時刻をもとに、五行・風水の分析と住まいの鑑定内容を画面および記念PDFで提供します。満17歳未満の方は詳細な鑑定をご利用いただけません。\n2. 対応するお支払い方法は、クレジットカード、銀行振込、仮想口座振込（前払い）、および提携PG社連携のスマホ決済です。振込先口座（テスト）はみずほ銀行 101-1234567（株式会社バイトビーン）です。現金決済は領収書の発行が可能です。\n3. 住まいの風水鑑定は伝統的な五行の参考情報であり、専門的な医療・法律・投資・不動産契約の判断に代わるものではありません。\n\n" +
+        "第2条（サービスの提供とお支払い方法）\n1. ご入力いただいたニックネーム（本名ではありません）・性別・生年月日・出生時刻をもとに、五行・風水の分析と住まいの鑑定内容を画面および記念PDFで提供します。満17歳未満の方は詳細な鑑定をご利用いただけません。\n2. お支払いはPayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（通信販売業届出：準備中）。\n3. 住まいの風水鑑定は伝統的な五行の参考情報であり、専門的な医療・法律・投資・不動産契約の判断に代わるものではありません。\n\n" +
         "第3条（お支払いと返金）\n1. コンテンツのご覧・ご提供の前は、キャンセル・返金のご相談を承ります。デジタルコンテンツのご覧・ご提供が完了した後は、関連法令に基づき返金が制限される場合があります。\n2. 二重請求、お支払いのエラー、当社側のシステム障害があった場合は、確認のうえ返金またはコンテンツの再提供を行います。\n\n" +
         "第4条（権利とお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁止します。お問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
     } else {
       titleEl.innerText = "プライバシーポリシー（株式会社バイトビーン）";
       bodyEl.innerText =
-        "1. 収集する情報\n住まいの風水鑑定の提供、お支払い処理、お問い合わせ対応のため、ニックネーム（本名ではありません）、性別、生年月日、出生時刻（任意）、お支払いの注文情報、領収書の申請情報、お問い合わせの際の連絡先やメールアドレスを収集する場合があります。本名や住所は収集しません。\n\n" +
-        "2. 利用目的\n五行・風水レポートの作成と提供、お支払いの確認と返金対応、領収書の発行と取引確認、お問い合わせ対応、サービスの安定運営。\n\n" +
-        "3. 個人情報処理の委託\n当社は、電子決済を円滑に処理するため、以下のとおりお支払い業務を委託しています。\n・受託会社：Korea PortOne Co., Ltd.（ポートワン）および契約した電子決済代行会社\n・委託業務：クレジットカード、銀行振込、仮想口座振込、スマホ決済の処理と精算\n\n" +
+        "1. 収集する情報\n住まいの風水鑑定の提供、お支払い処理、お問い合わせ対応のため、ニックネーム（本名ではありません）、性別、生年月日、出生時刻（任意）、お支払いの注文情報、お問い合わせの際の連絡先やメールアドレスを収集する場合があります。本名や住所は収集しません。\n\n" +
+        "2. 利用目的\n五行・風水レポートの作成と提供、お支払いの確認と返金対応、お問い合わせ対応、サービスの安定運営。\n\n" +
+        "3. 決済業務の委託について\n当社は、PayPalによる決済処理のため、PayPal（PayPal Pte. Ltd.およびその関連会社を含む）の決済サービスを利用します。クレジットカード番号等の決済情報はPayPalが処理・管理し、当社のサーバーには保存いたしません。\n\n" +
         "4. 保有および利用期間\nサービス提供の目的を達成したとき、または関連法令に定める取引記録の保存期間の間、管理し、破棄対象の情報は安全に削除します。\n\n" +
         "5. お問い合わせ\n株式会社バイトビーン 個人情報のお問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
     }
-    $("policyModal").style.display = "flex";
+    document.getElementById("policyModal").style.display = "flex";
   }
 
   function closePolicyModal() {
@@ -3206,17 +3145,11 @@ function computeReport(input) {
     $("homeContradictionConfirmBtn").addEventListener("click", confirmHomeContradictionAndOpenPayModal);
     $("homeContradictionCancelBtn").addEventListener("click", cancelHomeContradictionAndReturn);
     $("closePayModalBtn").addEventListener("click", closePayModal);
-    $("confirmPayBtn").addEventListener("click", requestPayment);
-    $("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
-    $("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     $("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
     $("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     $("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
     $("closePolicyModalBtn").addEventListener("click", closePolicyModal);
 
-    document.querySelectorAll(".pay-method").forEach(function (el) {
-      el.addEventListener("click", function () { selectMethod(el); });
-    });
 
     // 入力が変わったとき（お支払い後ならその場で再ロック）
     ["userName", "gender", "calendarType", "birthDate", "birthHour", "currentHomeType", "currentFacing", "currentFloor", "currentSurroundings", "currentOwnership"].forEach(function (id) {
