@@ -27,6 +27,7 @@
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
   .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+  .reading-owner { font-size: 13px; color: #2b1e38; font-weight: bold; margin: 0 0 14px; }
 
   .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
@@ -181,6 +182,7 @@
     <div id="matchBadgeArea"></div>
     <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
+    <div class="reading-owner" id="readingOwnerLine"></div>
 
     <div class="restricted-box" id="restrictedBox">
       <h3>17歳未満ご利用制限のご案内</h3>
@@ -232,8 +234,7 @@
               <div class="one-sheet-row" id="sheetTiming"></div>
               <div class="one-sheet-row" id="sheetMatch"></div>
               <div class="one-sheet-row" id="sheetStance"></div>
-              <div class="one-sheet-row" id="sheetMessages"></div>
-              <div class="one-sheet-row" id="sheetAvoids"></div>
+              <div class="one-sheet-row" id="sheetAction"></div>
             </div>
           </div>
           <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</p>
@@ -521,7 +522,7 @@
   const CAREER_LABELS_DEFAULT = {
     titles: ["今の職場での流れ", "転職・動きどきの時期", "上司・同僚との人間関係", "昇進・評価される時期", "気をつけたい月"],
     cardTitle: "仕事運 鑑定まとめ",
-    cardLabels: ["今の職場での流れ", "転職・動きどきの時期", "上司・同僚との人間関係", "昇進・評価される時期", "気をつけたい月（3つ）", "気をつけたい月に避けたい行動（3つ）"],
+    cardLabels: ["今の職場での流れ", "転職・動きどきの時期", "上司・同僚との人間関係", "昇進・評価される時期", "気をつけたい月"],
     paywallTitle: "¥2,000のお支払いで仕事運の詳細鑑定と記念PDFをご利用いただけます",
     paywallScope: "収録内容: ①今の職場での流れ ②転職・動きどきの時期 ③上司・同僚との人間関係 ④昇進・評価される時期 ⑤気をつけたい月（3つ）とその月に避けたい行動（3つ）＋ 記念PDF",
     modalContents: "今の職場での流れ · 転職・動きどきの時期 · 上司・同僚との人間関係 · 昇進・評価される時期 · 気をつけたい月3つ＆避けたい行動3つ"
@@ -529,7 +530,7 @@
   const CAREER_LABELS_S70 = {
     titles: ["今の仕事の流れ", "新しい働き方・動きどきの時期", "周囲の人との人間関係", "信頼・評価される時期", "気をつけたい月"],
     cardTitle: "仕事運 鑑定まとめ",
-    cardLabels: ["今の仕事の流れ", "新しい働き方・動きどきの時期", "周囲の人との人間関係", "信頼・評価される時期", "気をつけたい月（3つ）", "気をつけたい月に避けたい行動（3つ）"],
+    cardLabels: ["今の仕事の流れ", "新しい働き方・動きどきの時期", "周囲の人との人間関係", "信頼・評価される時期", "気をつけたい月"],
     paywallTitle: "¥2,000のお支払いで仕事運の詳細鑑定と記念PDFをご利用いただけます",
     paywallScope: "収録内容: ①今の仕事の流れ ②新しい働き方・動きどきの時期 ③周囲の人との人間関係 ④信頼・評価される時期 ⑤気をつけたい月（3つ）とその月に避けたい行動（3つ）＋ 記念PDF",
     modalContents: "今の仕事の流れ · 新しい働き方・動きどきの時期 · 周囲の人との人間関係 · 信頼・評価される時期 · 気をつけたい月3つ＆避けたい行動3つ"
@@ -868,7 +869,7 @@
   const CAREER_TIMING_W2_S70 = [
     "二度目の動きどきは{w2}です。最初の時期に見送った話や、知人からの紹介が再びつながりやすくなります。",
     "{w2}は一度相談した人から、もう一度連絡が来やすい時です。前回の印象を思い出しながら、無理のない範囲で比べてみてください。",
-    "休んでいたご縁がまた動き出す時期は{w2}です。以前の仕事仲間や取引先に近況を伝えてみるのも良いでしょう。",
+    "休んでいた仕事の話がまた動き出す時期は{w2}です。以前の仕事仲間や取引先に近況を伝えてみるのも良いでしょう。",
     "{w2}は今の仕事でも役割が少し変わったり、経験を活かす場面が増えたりする時です。無理のないペースを保ってください。",
     "二度目の窓は{w2}です。以前から興味のあった活動に軽く参加してみるのに良い時期です。",
     "{w2}は古い人脈が新しい縁に変わる時です。ご無沙汰の人に短い挨拶を送るだけでも道が開けます。",
@@ -1043,7 +1044,7 @@
       "気が整っているあなたは感謝を言葉にするのが自然です。お礼の一言を{replyDays}日以内に添えると信頼が続きます。"
     ],
   [
-      "気が弱いあなたは相手から先に声をかけてくれる楽な関係がよく合います。ただし好意が見えたら二度に一度は先に応えてください。",
+      "気が弱いあなたは相手から先に声をかけてくれる楽な関係がよく合います。ただし相手が歩み寄る気配を見せたら、二度に一度は先に応えてください。",
       "気が弱いあなたは話しかけてくれる人を自然に受け入れるのが最高の強みです。ただ三度とも相手任せにせず、一度は自分から質問してください。",
       "気が弱いあなたは一人で長く悩むほうなので、悪くない相手と{gapDays}日以上話が続いたら、周りに少し相談してみてください。",
       "気が弱いあなたは気持ちが表に出にくいです。笑顔で挨拶する回数を少し増やすだけで、気持ちがずっと伝わりやすくなります。",
@@ -1252,22 +1253,22 @@
 
   /* 5) 気をつけたい月 */
   const CAREER_DETAIL_ACTION_JP = [
-    "気をつけたい月は{av1}、{av2}、{av3}です。なかでも{av1}は、{el}の気が揺れて判断が先走りやすい時。書類や契約の確認を一つ増やし、大事な返事は{replyDays}日ほど置いてから伝えてください。",
-    "{av1}は職場の空気が急に変わりやすい月です。予定の変更や担当の入れ替わりが重なったら、一人で抱えず上司や同僚に{replyDays}日以内に共有してください。",
-    "{av2}は疲れがたまりやすく、つい言葉が強く出る月です。会議の前の深呼吸と、{time}の短い休憩を習慣にすると、余計な波風を避けられます。",
-    "{av3}は小さな誤解が大きくなりやすい時です。メールやチャットの返事は{replyDays}日ほど間を置くか、直接短く話して確かめてください。",
-    "{av1}に大きな決断や契約の変更を重ねるのは控えめにしましょう。迷ったら{waitDays}日待って、数字と条件をもう一度見直すと安心です。",
-    "{av2}は忙しさが重なる月です。頼まれる仕事を全部受ける前に、期限と優先順位を確認し、{spanDays}日分の余裕を予定に入れておいてください。",
-    "{av3}は上司や取引先との連絡が行き違いになりやすい時です。大事な話は口頭だけで終わらせず、{time}のうちに短い確認のメモを送ってください。",
-    "{av1}と{av3}は、心が焦って結果を急ぎたくなる月です。今の仕事の区切りを一つ作ってから次へ進むと、流れが崩れません。",
-    "{av2}は体と気のどちらも疲れやすい月です。仕事の詰め込みを避け、{wd}は早めに区切って、静かな時間を確保してください。",
-    "気をつけたい月は{av1}、{av2}、{av3}。この三つの月は、新しい約束を重ねず、確認と休憩を多めに取ると、大きな乱れなく乗り越えられます。",
-      "{av1}と{av3}は、予定の変更や小さな誤解が重なりやすい月です。返事を{replyDays}日ほど置き、大事な話し合いは{waitDays}日先に設定してください。",
-      "{av2}は気力が先に落ちやすい月です。仕事の量を{spanDays}日分ほど調整し、{time}に短い休息を挟むと乗り越えられます。",
-      "{av1}は新しい予定を重ねると後で後悔しやすい月です。申し込みや契約は{waitDays}日置いてから決めてください。",
-      "{av2}は周囲との言葉の行き違いが起きやすい時です。大事な話は直接会って、{time}のうちにメモを残してください。",
-      "{av3}は疲れと焦りが同時に出やすい月です。予定を{spanDays}日分減らし、{wd}は早めに区切るだけで流れが整います。",
-      "{av1}と{av2}は、思ったより気力が落ちやすい時期です。仕事の合間に短い休憩を挟み、大事な判断は{replyDays}日後に回してください。"
+    "気をつけたい月は{av1}、{av2}、{av3}です。なかでも{av1}は、{el}の気が揺れて判断が先走りやすい時。書類や契約の確認を一つ増やし、大事な返事は{replyDays}日ほど置いてから伝えてください。 今週は一つだけ確認の時間を先に予定に入れてください。",
+    "{av1}は職場の空気が急に変わりやすい月です。予定の変更や担当の入れ替わりが重なったら、一人で抱えず上司や同僚に{replyDays}日以内に共有してください。 変更があった日は、いつもの仕事を一つだけ確実に終わらせると落ち着きます。",
+    "{av2}は疲れがたまりやすく、つい言葉が強く出る月です。会議の前の深呼吸と、{time}の短い休憩を習慣にすると、余計な波風を避けられます。 夜は早めに休み、翌朝の予定を一つに絞っておくと気持ちが整います。無理をせず、早めの休息を心がけてください。",
+    "{av3}は小さな誤解が大きくなりやすい時です。メールやチャットの返事は{replyDays}日ほど間を置くか、直接短く話して確かめてください。 不安を感じたら、その日のうちに信頼できる人へ一言相談してみてください。確認を一つ増やすだけで安心です。",
+    "{av1}に大きな決断や契約の変更を重ねるのは控えめにしましょう。迷ったら{waitDays}日待って、数字と条件をもう一度見直すと安心です。 契約書や金額の数字は、一枚のメモに書き出して見比べると見落としが減ります。一つずつ確かめてから進めてください。",
+    "{av2}は忙しさが重なる月です。頼まれる仕事を全部受ける前に、期限と優先順位を確認し、{spanDays}日分の余裕を予定に入れておいてください。 予定表には休憩の時間も先に書き込み、無理のない範囲で引き受けてください。",
+    "{av3}は上司や取引先との連絡が行き違いになりやすい時です。大事な話は口頭だけで終わらせず、{time}のうちに短い確認のメモを送ってください。 送信前に宛先と日付を確かめ、大事な内容ほど短くまとめると安心です。",
+    "{av1}と{av3}は、心が焦って結果を急ぎたくなる月です。今の仕事の区切りを一つ作ってから次へ進むと、流れが崩れません。 焦りを感じたら、まず深呼吸をして、目の前の仕事を一つ終わらせてください。",
+    "{av2}は体と気のどちらも疲れやすい月です。仕事の詰め込みを避け、{wd}は早めに区切って、静かな時間を確保してください。 睡眠をいつもより少し多めに取り、忙しい日も五分の休憩を挟んでください。体調がすぐれない日は予定を減らしてください。",
+    "気をつけたい月は{av1}、{av2}、{av3}。この三つの月は、新しい約束を重ねず、確認と休憩を多めに取ると、大きな乱れなく乗り越えられます。 予定表に余白を{spanDays}日分残しておくと、急な変更にも落ち着いて対応できます。",
+    "{av1}と{av3}は、予定の変更や小さな誤解が重なりやすい月です。返事を{replyDays}日ほど置き、大事な話し合いは{waitDays}日先に設定してください。 大事な連絡は口頭の後に短いメモを残し、予定表の余白も確かめてください。",
+    "{av2}は気力が先に落ちやすい月です。仕事の量を{spanDays}日分ほど調整し、{time}に短い休息を挟むと乗り越えられます。 無理に予定を詰め込まず、一つ終わったら短い休憩を挟んでください。予定表に休憩の時間も書き込んでおきましょう。",
+    "{av1}は新しい予定を重ねると後で後悔しやすい月です。申し込みや契約は{waitDays}日置いてから決めてください。 迷ったら周囲に一度相談し、条件を紙に並べてから決めると失敗が減ります。大きな契約は特に慎重に進めてください。",
+    "{av2}は周囲との言葉の行き違いが起きやすい時です。大事な話は直接会って、{time}のうちにメモを残してください。 会議の前には深呼吸をして、相手の話を最後まで聞いてから伝えてください。感情が高ぶった時は返事を急がないでください。",
+    "{av3}は疲れと焦りが同時に出やすい月です。予定を{spanDays}日分減らし、{wd}は早めに区切るだけで流れが整います。 一日の終わりにやることを三つに絞り、早めに区切りをつけて休んでください。無理な予定は来月に回して大丈夫です。",
+    "{av1}と{av2}は、思ったより気力が落ちやすい時期です。仕事の合間に短い休憩を挟み、大事な判断は{replyDays}日後に回してください。 気力が落ちている日は無理をせず、いつもの手順を一つずつ丁寧に進めてください。"
     ];
   const CAREER_MSG1_JP = [
     "【{av1}】判断が先走りやすい月。契約や大事な返事は{replyDays}日ほど置いて、数字をもう一度確かめてください。",
@@ -1544,6 +1545,22 @@
     "評価の時期は{p1}と{p2}が軸です。{replyDays}日以内の返事と{gapDays}日以内の次の話を意識してください。",
     "{p1}、そして{p2}に評価の波が来ます。{waitDays}日以上反応がなければ、無理をせず待つほうが良いです。"
   ];
+  const CAREER_SHEET_ACTION_JP = [
+    "気をつけたい月は{av1}・{av2}・{av3}。この三つの月は返事を急がず、確認の一手間を増やすだけで流れが崩れにくくなります。",
+    "{av1}は決めごとを{waitDays}日ほど保留し、{av2}は予定に余白を、{av3}は連絡の行き違いに気を配ると安心です。",
+    "気をつけたい月は{av1}・{av2}・{av3}。なかでも{av2}は疲れが出やすいので、{wd}は早めに仕事を区切って休んでください。",
+    "{av1}・{av2}・{av3}は、新しい約束を重ねず、いつもの手順を丁寧に守るのが一番の守りになります。",
+    "{av1}は判断を{replyDays}日ほど置き、{av3}は言葉をやわらかく。{av2}は予定を{spanDays}日分ゆるめてください。",
+    "気をつけたい月は{av1}・{av2}・{av3}。{time}に短い休憩をとり、大事な書類は出す前にもう一度確認してください。",
+    "{av2}は忙しさが重なりやすく、{av1}と{av3}は焦りが出やすい月です。どれも返事は{replyDays}日置いてからで十分です。",
+    "気をつけたい月は{av1}・{av2}・{av3}。数字と日付の確認を一つ増やし、無理な予定を{spanDays}日分減らしてください。",
+    "{av1}は大きな決断を{waitDays}日延ばし、{av3}は確認のメモを残す。{av2}は睡眠と休憩を先に確保してください。",
+    "気をつけたい月は{av1}・{av2}・{av3}。{wd}は早めに区切りをつけ、静かな時間を確保すると乗り越えやすくなります。",
+    "{av1}・{av2}・{av3}は、予定を詰め込まず確認を重ねる時期です。迷ったら{waitDays}日待つだけで十分です。",
+    "気をつけたい月は{av1}・{av2}・{av3}。{av2}は体力を、{av1}と{av3}は気の焦りを意識して、いつもよりゆっくり進めてください。",
+    "{av1}と{av3}は予定の変更が重なりやすく、{av2}は気力が落ちやすい月。余白を{spanDays}日分とっておくと安心です。",
+    "気をつけたい月は{av1}・{av2}・{av3}。大事な話し合いは{waitDays}日先に設定し、{time}の休憩を忘れないでください。"
+  ];
 
   function careerFill(tpl, map) {
     return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return map[k] === undefined ? m : map[k]; });
@@ -1646,6 +1663,7 @@
     const sheetEnergyText = fill2(careerPick(CAREER_SHEET_ENERGY_JP, h(2039)));
     const sheetMatchText = fill2(careerPick(CAREER_SHEET_MATCH_JP, h(2069)));
     const sheetStanceText = fill2(careerPick(isS70 ? CAREER_SHEET_STANCE_S70 : CAREER_SHEET_STANCE_JP, h(2089)));
+    const sheetActionText = fill2(careerPick(CAREER_SHEET_ACTION_JP, h(2113)));
 
     let previewSummaryLine = careerFill(careerPick(CAREER_PREVIEW_JP, h(2003)), map).replace(/\{str\}/g, strWord);
     if (ageYears >= 70) {
@@ -1661,7 +1679,7 @@
       summaryMatch: summaryMatch, detailMatch: detailMatch,
       summaryStance: summaryStance, detailStance: detailStance,
       summaryAction: summaryAction, detailAction: detailAction,
-      sheetEnergyText: sheetEnergyText, sheetMatchText: sheetMatchText, sheetStanceText: sheetStanceText,
+      sheetEnergyText: sheetEnergyText, sheetMatchText: sheetMatchText, sheetStanceText: sheetStanceText, sheetActionText: sheetActionText,
       recommendedMessages: recommendedMessages, avoidActions: avoidActions,
       previewSummaryLine: previewSummaryLine,
       timingDisplay: W.w1
@@ -1828,14 +1846,12 @@
     document.getElementById("sheetTiming").innerHTML = "";
     document.getElementById("sheetMatch").innerHTML = "";
     document.getElementById("sheetStance").innerHTML = "";
-    document.getElementById("sheetMessages").innerHTML = "";
-    document.getElementById("sheetAvoids").innerHTML = "";
+    document.getElementById("sheetAction").innerHTML = "";
   }
 
   function lockForRepurchase(messageText) {
     isReportUnlocked = false;
     applyLockedSummaryHints();
-    clearDetailedDOM();
     syncPaidBanner();
     syncFreePreviewVisibility();
     document.getElementById("lockedContent").classList.remove("unlocked");
@@ -1957,7 +1973,6 @@
     } catch (e) {}
     applyLockedSummaryHints();
     syncFreePreviewVisibility();
-    clearDetailedDOM();
     document.getElementById("lockedContent").classList.remove("unlocked");
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
@@ -2152,6 +2167,7 @@
       sheetEnergyText: careerReading.sheetEnergyText,
       sheetMatchText: careerReading.sheetMatchText,
       sheetStanceText: careerReading.sheetStanceText,
+      sheetActionText: careerReading.sheetActionText,
       recommendedMessages: careerReading.recommendedMessages,
       avoidActions: careerReading.avoidActions
     };
@@ -2197,6 +2213,7 @@
     document.getElementById("userSummaryTitle").innerText =
       data.name + "様（" + genderLabel + " · " + (data.etoYear || "") + "）仕事運鑑定";
     document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("readingOwnerLine").innerText = data.name + "様 · " + pdfCoverBirthText(data);
     document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
 
     if (!includeFullDetails) {
@@ -2205,21 +2222,21 @@
       document.getElementById("summaryMatch").innerText = currentHintSet.match;
       document.getElementById("summaryStance").innerText = currentHintSet.stance;
       document.getElementById("summaryAction").innerText = currentHintSet.action;
-      clearDetailedDOM();
       syncCoreFlowHeading(false);
-      return;
+    } else {
+      document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
+      document.getElementById("summaryTiming").innerText = data.summaryTiming;
+      document.getElementById("summaryMatch").innerText = data.summaryMatch;
+      document.getElementById("summaryStance").innerText = data.summaryStance;
+      document.getElementById("summaryAction").innerText = data.summaryAction;
+      syncCoreFlowHeading(true);
     }
 
-    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
-    document.getElementById("summaryTiming").innerText = data.summaryTiming;
-    document.getElementById("summaryMatch").innerText = data.summaryMatch;
-    document.getElementById("summaryStance").innerText = data.summaryStance;
-    document.getElementById("summaryAction").innerText = data.summaryAction;
-
-    document.getElementById("detailEnergy").innerText = data.detailEnergy;
-    document.getElementById("detailTiming").innerText = data.detailTiming;
-    document.getElementById("detailMatch").innerText = data.detailMatch;
-    document.getElementById("detailStance").innerText = data.detailStance;
+    /* 詳細本文はプレビュー時もDOMに実文を入れておく（支払前は .unlocked-details のCSSで非表示） */
+    document.getElementById("detailEnergy").innerText = data.detailEnergy || "";
+    document.getElementById("detailTiming").innerText = data.detailTiming || "";
+    document.getElementById("detailMatch").innerText = data.detailMatch || "";
+    document.getElementById("detailStance").innerText = data.detailStance || "";
     document.getElementById("detailAction").innerText = data.detailAction || "";
 
     const msgListEl = document.getElementById("recommendedMessagesList");
@@ -2246,7 +2263,7 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
-    const sheetLabels = (data.cardLabels && data.cardLabels.length >= 6) ? data.cardLabels : CAREER_LABELS_DEFAULT.cardLabels;
+    const sheetLabels = (data.cardLabels && data.cardLabels.length === 5) ? data.cardLabels : (currentCareerLabels.cardLabels || CAREER_LABELS_DEFAULT.cardLabels);
     document.getElementById("oneSheetTitle").innerText = data.name + "様 " + (data.cardTitle || CAREER_LABELS_DEFAULT.cardTitle);
     document.getElementById("sheetEnergy").innerHTML =
       "<strong>" + escapeHtml(sheetLabels[0]) + ":</strong> " + escapeHtml(data.sheetEnergyText || "");
@@ -2256,18 +2273,8 @@
       "<strong>" + escapeHtml(sheetLabels[2]) + ":</strong> " + escapeHtml(data.sheetMatchText || "");
     document.getElementById("sheetStance").innerHTML =
       "<strong>" + escapeHtml(sheetLabels[3]) + ":</strong> " + escapeHtml(data.sheetStanceText || "");
-    document.getElementById("sheetMessages").innerHTML =
-      "<strong>" + escapeHtml(sheetLabels[4]) + ":</strong>" +
-      '<ul class="one-sheet-sublist">' +
-      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
-      "</ul>";
-    document.getElementById("sheetAvoids").innerHTML =
-      "<strong>" + escapeHtml(sheetLabels[5]) + ":</strong>" +
-      '<ul class="one-sheet-sublist">' +
-      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
-      "</ul>";
-
-    syncCoreFlowHeading(true);
+    document.getElementById("sheetAction").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[4]) + ":</strong> " + escapeHtml(data.sheetActionText || "");
   }
 
   function copyTextSafely(text, btnEl) {
@@ -2432,18 +2439,9 @@
         "field": "sheetStanceText"
       },
       {
-        "label": "気をつけたい月（3つ）",
-        "kind": "items",
-        "id": "recommendedMessagesList",
-        "field": "recommendedMessages",
-        "numbered": true
-      },
-      {
-        "label": "気をつけたい月に避けたい行動（3つ）",
-        "kind": "items",
-        "id": "avoidActionsList",
-        "field": "avoidActions",
-        "numbered": false
+        "label": "気をつけたい月",
+        "kind": "field",
+        "field": "sheetActionText"
       }
     ]
   };
@@ -2860,6 +2858,10 @@
       }
     }
 
+    if (data.name) {
+      blocks.push({ kind: "summary", text: pdfCleanText(data.name) + "様 · " + pdfCoverBirthText(data) });
+    }
+
     var number = 0;
     function addHeading(title) {
       number += 1;
@@ -2899,7 +2901,7 @@
       var rows = PDF_CARD_SPEC.rows;
       for (var r = 0; r < rows.length; r++) {
         var row = rows[r];
-        var rowLabel = (data.cardLabels && data.cardLabels[r]) ? data.cardLabels[r] : row.label;
+        var rowLabel = (data.cardLabels && data.cardLabels.length === rows.length && data.cardLabels[r]) ? data.cardLabels[r] : row.label;
         if (row.kind === "items") {
           var domList = pdfDomListItems(row.id || "");
           var arr = pdfPickList(domList, data[row.field]);

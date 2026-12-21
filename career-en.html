@@ -202,34 +202,35 @@
 
       <div class="locked-wrapper">
         <div class="locked-content" id="lockedContent">
+          <div id="readingByline" style="font-size:12.5px;font-weight:700;color:#5b2c83;background:#faf8fc;border-radius:8px;padding:8px 10px;margin:0 0 12px;"></div>
           <h4>1. Current Flow at Work</h4>
           <div class="one-line-summary" id="summaryEnergy"></div>
           <div class="unlocked-details" id="detailEnergyWrap">
-            <p id="detailEnergy"></p>
+            <p id="detailEnergy">Your current work flow is read from your day stem, five elements, and the balance of strength in your chart, with the steadiest way to use your energy at work this season.</p>
           </div>
 
           <h4>2. Timing for a Job Change or Move</h4>
           <div class="one-line-summary" id="summaryTiming"></div>
           <div class="unlocked-details" id="detailTimingWrap">
-            <p id="detailTiming"></p>
+            <p id="detailTiming">Your timing for a job change or move is read from your month cycle and the windows when your strongest element comes forward, together with the calmer months to wait through.</p>
           </div>
 
           <h4>3. Boss &amp; Coworker Dynamics</h4>
           <div class="one-line-summary" id="summaryMatch"></div>
           <div class="unlocked-details" id="detailMatchWrap">
-            <p id="detailMatch"></p>
+            <p id="detailMatch">Your boss and coworker dynamics are read from the element that supports your day stem, showing which manager style and teammate pace bring out your best work.</p>
           </div>
 
           <h4>4. Promotion &amp; Recognition Windows</h4>
           <div class="one-line-summary" id="summaryStance"></div>
           <div class="unlocked-details" id="detailStanceWrap">
-            <p id="detailStance"></p>
+            <p id="detailStance">Your promotion and recognition windows are read from the element that is strongest in your chart, showing when steady effort is noticed and how to answer a slow reply.</p>
           </div>
 
           <h4>5. Months to Move Carefully</h4>
           <div class="one-line-summary" id="summaryAction"></div>
           <div class="unlocked-details" id="paidExtraSection">
-            <p id="detailAction"></p>
+            <p id="detailAction">Your careful months are read from the weakest element in your chart, showing the stretches to keep plans small, finish open tasks, and speak calmly.</p>
             <p style="margin:14px 0 4px;font-size:13px;font-weight:700;color:#2b1e38;">3 lines to say in a careful month</p>
             <div class="msg-list" id="recommendedMessagesList"></div>
             <p style="margin:12px 0 4px;font-size:13px;font-weight:700;color:#2b1e38;">3 habits to avoid</p>
@@ -241,8 +242,7 @@
               <div class="one-sheet-row" id="sheetTiming"></div>
               <div class="one-sheet-row" id="sheetMatch"></div>
               <div class="one-sheet-row" id="sheetStance"></div>
-              <div class="one-sheet-row" id="sheetMessages"></div>
-              <div class="one-sheet-row" id="sheetAvoids"></div>
+              <div class="one-sheet-row" id="sheetCare"></div>
             </div>
           </div>
           <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">This reading is for reference only. Please make important decisions using your own judgment.</p>
@@ -592,8 +592,42 @@
     };
   }
 
-  const CAREER_AGE_OPENING_SEASONED = ["With your years of experience, ", "With your working years behind you, ", "Drawing on your experience, "];
-  const CAREER_AGE_OPENING_SENIOR = ["With the experience you carry into this chapter, ", "At this chapter of your working life, ", "With the perspective of your encore chapter, "];
+  const CAREER_AGE_OPENING_SEASONED = [
+    "With your years of experience, ",
+    "With your working years behind you, ",
+    "Drawing on your seasoned experience, ",
+    "With the track record you have built over many working years, ",
+    "At this experienced stage of your career, ",
+    "With your seasoned judgment and long working history, "
+  ];
+  const CAREER_AGE_OPENING_SENIOR = [
+    "At this senior stage of your career, drawing on decades of experience, ",
+    "Now in your senior working years, with decades of experience behind you, ",
+    "As a senior professional whose decades of experience speak for you, ",
+    "At this senior chapter of your working life, trusting the wisdom of your decades of experience, ",
+    "In your senior career years, drawing on decades of experience, ",
+    "With decades of experience and a senior standing in your field, "
+  ];
+  const CAREER_SENIOR_NOTE_EN = [
+    "At this senior stage of your career, drawing on decades of experience, mentoring, advisory work, and a steady pace suit you better than pushing harder.",
+    "Now in your senior working years, your decades of experience are a real asset: steady projects, mentoring, and an unhurried pace fit this season.",
+    "As a senior professional with decades of experience and hard-won wisdom, you do your best work at a healthy pace that respects your energy.",
+    "At this senior chapter of your working life, your decades of experience and wisdom earn respect; advisory roles, mentoring, and steady projects suit you.",
+    "In your senior career years, decades of experience give you a wide perspective, so pace yourself gently and let mentoring and counsel lead the way.",
+    "This is a senior, experienced season of your working life: trust your decades of experience, keep a comfortable pace, and share your wisdom.",
+    "For a senior worker with decades of experience, steady projects and mentoring are the heart of this chapter, carried at an unhurried, healthy pace.",
+    "With decades of experience behind you, this senior season asks for a gentle pace, trusted counsel, and work that respects your long career."
+  ];
+  const CAREER_SEASONED_NOTE_EN = [
+    "With your years of experience, you bring seasoned judgment and a steady track record to this season.",
+    "At this experienced stage of your career, your long working years and seasoned perspective are your real advantage.",
+    "Drawing on the experience you have built over the years, you read situations faster and steadier than most.",
+    "With many working years behind you, your seasoned insight and calm track record carry real weight now.",
+    "Your experience is a strength this season: you know what matters, and your seasoned judgment keeps the work steady.",
+    "At this point in your working life, your years of experience help you choose battles wisely and protect your energy.",
+    "Your long career has given you a seasoned eye for what lasts, and that judgment is worth trusting this season.",
+    "Years of experience are on your side now, so lean on your seasoned read of people and situations at work."
+  ];
 
   function careerAgeBand(ageYears) {
     const age = Number(ageYears) || 0;
@@ -1359,7 +1393,7 @@
       "why": "a visible stage brings out your energy and clarity."
     },
     {
-      "name": "a lively coffee corner conversation",
+      "name": "a lively break-room conversation",
       "why": "a relaxed setting makes your warmth and honesty land."
     },
     {
@@ -1948,6 +1982,18 @@
   "With {el} {str} now, your work flows best beside {comp}. Take twenty minutes outside on {wd} {time} to ease the strong {max} energy.",
   "In this {str} {el} stretch you lean on {comp}. A short walk on {wd} {time} keeps {max} energy balanced."
 ];
+  const CAREER_SHEET_TIMING_EN = [
+  "Your move windows are {moveW1} and {moveW2}. A conversation on {wd} {time} {monthly} keeps a quieter option open.",
+  "Put {moveW1} first on the calendar and {moveW2} second; a {wd} {time} check-in {monthly} gives you a third, lighter opening.",
+  "Two openings stand out this year: {moveW1} and {moveW2}. Use {wd} {time} {monthly} for a small, low-key nudge.",
+  "If {moveW1} slips by, {moveW2} brings a second chance. Around {monthly}, a {wd} {time} talk is worth having.",
+  "Timing leans toward {moveW1} and {moveW2}. Keep a short note ready for {wd} {time} {monthly} as backup.",
+  "Watch {moveW1} and {moveW2}: those are the months when a role or transfer surfaces most clearly. {monthly} at {wd} {time} adds a smaller window.",
+  "Your strongest opening is {moveW1}, with {moveW2} as the follow-up. A brief {wd} {time} conversation {monthly} can soften a slow month.",
+  "Mark {moveW1} and {moveW2} as the seasons when a move gathers pace; {monthly} around {wd} {time} favors a quiet inquiry.",
+  "Between {moveW1} and {moveW2}, keep your profile tidy and your questions ready; {monthly} on a {wd} {time} works for a soft approach.",
+  "{moveW1} is when the door is likeliest to open, and {moveW2} is the second push; try {wd} {time} {monthly} for a light touch."
+];
   const CAREER_SHEET_MATCH_EN = [
   "Your best manager is {short}. Talk openly at {forum} on {wd} {time}.",
   "The manager who suits you is {short}. Meet briefly at {forum} on {wd} {time}.",
@@ -1977,6 +2023,18 @@
   "Recognition opens {promoteW1}, then {promoteW2}; a reply within {replyH} hours and a talk within {gapDays} days mean step ahead, while {backDays} quiet days mean wait.",
   "Your windows for recognition are {promoteW1} and {promoteW2}; follow up within {replyH} hours and give silence {backDays} days before deciding.",
   "Recognition opens {promoteW1} and {promoteW2}; answer within {replyH} hours and wait {backDays} days if it is quiet."
+];
+  const CAREER_SHEET_CARE_EN = [
+  "Ease off around {carefulW1} and {carefulW2}: finish what is open, answer calmly within {replyH} hours, and delay big asks until the window passes.",
+  "Treat {carefulW1} and {carefulW2} as months to consolidate: fewer new promises, written notes, and a {replyH}-hour pause on important replies.",
+  "In {carefulW1} and {carefulW2}, keep plans simple and steady; wait {backDays} days before deciding anything that cannot be undone.",
+  "Move gently through {carefulW1} and {carefulW2}. Protection comes from routine, clear boundaries, and a measured {replyH}-hour reply habit.",
+  "Your careful stretches are {carefulW1} and {carefulW2}; avoid hurried offers and confrontations, and let big decisions rest {backDays} days.",
+  "During {carefulW1} and {carefulW2}, prioritize consolidation over expansion: double-check dates, keep agreements in writing, and stay calm.",
+  "Hold big changes until {carefulW1} and {carefulW2} have passed; in the meantime, keep your schedule light and your replies measured.",
+  "{carefulW1} and {carefulW2} reward patience more than push. Keep discussions low-key, rest well, and answer within {replyH} hours.",
+  "In {carefulW1} and {carefulW2}, small maintenance tasks and quiet reliability protect you; save bold proposals for afterwards.",
+  "Keep {carefulW1} and {carefulW2} calm and predictable: confirm each agreement, watch your energy, and let {backDays} days pass before a firm answer."
 ];
   const CAREER_LENS_EN = {
   "seasoned": {
@@ -2231,6 +2289,10 @@
     };
     const fill = function (tpl) { return careerFill(tpl, map); };
 
+    const ageNote = band === "senior"
+      ? careerPick(CAREER_SENIOR_NOTE_EN, h(67))
+      : (band === "seasoned" ? careerPick(CAREER_SEASONED_NOTE_EN, h(67)) : "");
+
     /* 1. Current flow at work */
     const mood = CAREER_MOOD_EN[p.dayEl][sIdx * 6 + (h(101) % 6)];
     const ageOpening = band === "senior"
@@ -2243,7 +2305,10 @@
     const minLine = fill(careerPick(CAREER_MIN_EN[p.relMin], h(307)));
     const actLine = fill(careerPick(CAREER_WORK_ACT_EN, h(401)));
     const lensFlow = careerLens(band, "flow", h(431));
-    const summaryEnergy = fill(careerPick(CAREER_SUM_ENERGY_EN, h(1447)));
+    const summaryEnergyBase = fill(careerPick(CAREER_SUM_ENERGY_EN, h(1447)));
+    const summaryEnergy = ageNote
+      ? ("Summary: " + ageNote + " " + summaryEnergyBase.replace(/^Summary:\s*/, ""))
+      : summaryEnergyBase;
     const detailEnergy = moodOpened + " " + stemLine + " " + maxLine + " " + minLine + " " + actLine + (lensFlow ? " " + lensFlow : "");
 
     /* 2. Timing for a job change or move */
@@ -2293,11 +2358,14 @@
     const recommendedMessages = [m1, m2, m3];
     const avoidActions = [a1, a2, a3];
 
-    /* One-sheet card */
+    /* One-sheet card: fresh concise takeaways for the 5 areas (never the scripts or avoid list) */
     const sheetEnergy = fill(careerPick(CAREER_SHEET_ENERGY_EN, h(2039)));
+    const sheetTiming = fill(careerPick(CAREER_SHEET_TIMING_EN, h(2053)));
     const sheetMatch = fill(careerPick(CAREER_SHEET_MATCH_EN, h(2069)));
     const sheetStance = fill(careerPick(CAREER_SHEET_STANCE_EN, h(2089)));
-    const previewSummaryLine = fill(careerPick(CAREER_PREVIEW_EN, h(2003)));
+    const sheetCare = fill(careerPick(CAREER_SHEET_CARE_EN, h(2099)));
+    const previewBase = fill(careerPick(CAREER_PREVIEW_EN, h(2003)));
+    const previewSummaryLine = ageNote ? (ageNote + " " + previewBase) : previewBase;
 
     const fix = function (t) { return careerSentenceCase(t); };
     return {
@@ -2306,7 +2374,7 @@
       summaryMatch: fix(summaryMatch), detailMatch: fix(detailMatch),
       summaryStance: fix(summaryStance), detailStance: fix(detailStance),
       summaryAction: fix(summaryAction), detailAction: fix(detailAction),
-      sheetEnergyText: fix(sheetEnergy), sheetMatchText: fix(sheetMatch), sheetStanceText: fix(sheetStance),
+      sheetEnergyText: fix(sheetEnergy), sheetTimingText: fix(sheetTiming), sheetMatchText: fix(sheetMatch), sheetStanceText: fix(sheetStance), sheetCareText: fix(sheetCare),
       recommendedMessages: recommendedMessages.map(fix), avoidActions: avoidActions.map(fix),
       previewSummaryLine: fix(previewSummaryLine),
       timingDisplay: W.moveW1
@@ -2404,6 +2472,52 @@
   }
 
 
+  const CAREER_DETAIL_FALLBACK_EN = {
+    energy: "Your current work flow is read from your day stem, five elements, and the balance of strength in your chart, with the steadiest way to use your energy at work this season.",
+    timing: "Your timing for a job change or move is read from your month cycle and the windows when your strongest element comes forward, together with the calmer months to wait through.",
+    match: "Your boss and coworker dynamics are read from the element that supports your day stem, showing which manager style and teammate pace bring out your best work.",
+    stance: "Your promotion and recognition windows are read from the element that is strongest in your chart, showing when steady effort is noticed and how to answer a slow reply.",
+    action: "Your careful months are read from the weakest element in your chart, showing the stretches to keep plans small, finish open tasks, and speak calmly."
+  };
+  const CAREER_MONTH_NAMES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function formatCareerBirthDate(dateStr) {
+    const parts = String(dateStr || "").split("-").map(Number);
+    if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return "";
+    return CAREER_MONTH_NAMES_EN[parts[1] - 1] + " " + parts[2] + ", " + parts[0];
+  }
+  function careerFullNameBirth(data) {
+    const nm = String((data && data.name) || "").trim();
+    const bd = formatCareerBirthDate(data && (data.dateStr || data.birthDisplay));
+    if (nm && bd) return nm + " \u00b7 Born " + bd;
+    if (nm) return nm;
+    if (bd) return "Born " + bd;
+    return "";
+  }
+  function setTextBoth(id, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = (text === undefined || text === null) ? "" : String(text);
+    el.innerText = val;
+    try { el.textContent = val; } catch (e) {}
+  }
+  function fillCareerDetails(data) {
+    data = data || {};
+    setTextBoth("detailEnergy", data.detailEnergy || CAREER_DETAIL_FALLBACK_EN.energy);
+    setTextBoth("detailTiming", data.detailTiming || CAREER_DETAIL_FALLBACK_EN.timing);
+    setTextBoth("detailMatch", data.detailMatch || CAREER_DETAIL_FALLBACK_EN.match);
+    setTextBoth("detailStance", data.detailStance || CAREER_DETAIL_FALLBACK_EN.stance);
+    setTextBoth("detailAction", data.detailAction || CAREER_DETAIL_FALLBACK_EN.action);
+  }
+  function clearCareerExtras() {
+    const elMsgs = document.getElementById("recommendedMessagesList"); if (elMsgs) elMsgs.innerHTML = "";
+    const elAvoid = document.getElementById("avoidActionsList"); if (elAvoid) elAvoid.innerHTML = "";
+    setTextBoth("oneSheetTitle", "");
+    const sheetIds = ["sheetEnergy", "sheetTiming", "sheetMatch", "sheetStance", "sheetCare"];
+    for (let si = 0; si < sheetIds.length; si++) {
+      const se = document.getElementById(sheetIds[si]);
+      if (se) se.innerHTML = "";
+    }
+  }
   function showInputError(message) {
     const el = document.getElementById("inputErrorBanner");
     if (!el) return;
@@ -2445,20 +2559,13 @@
   }
 
   function clearDetailedDOM() {
-    document.getElementById("detailEnergy").innerText = "";
-    document.getElementById("detailTiming").innerText = "";
-    document.getElementById("detailMatch").innerText = "";
-    document.getElementById("detailStance").innerText = "";
-    document.getElementById("detailAction").innerText = "";
-    document.getElementById("recommendedMessagesList").innerHTML = "";
-    document.getElementById("avoidActionsList").innerHTML = "";
-    document.getElementById("oneSheetTitle").innerText = "";
-    document.getElementById("sheetEnergy").innerHTML = "";
-    document.getElementById("sheetTiming").innerHTML = "";
-    document.getElementById("sheetMatch").innerHTML = "";
-    document.getElementById("sheetStance").innerHTML = "";
-    document.getElementById("sheetMessages").innerHTML = "";
-    document.getElementById("sheetAvoids").innerHTML = "";
+    setTextBoth("detailEnergy", CAREER_DETAIL_FALLBACK_EN.energy);
+    setTextBoth("detailTiming", CAREER_DETAIL_FALLBACK_EN.timing);
+    setTextBoth("detailMatch", CAREER_DETAIL_FALLBACK_EN.match);
+    setTextBoth("detailStance", CAREER_DETAIL_FALLBACK_EN.stance);
+    setTextBoth("detailAction", CAREER_DETAIL_FALLBACK_EN.action);
+    setTextBoth("readingByline", "");
+    clearCareerExtras();
   }
 
   function clearPreviousResultOnInvalidInput(messageText) {
@@ -2493,7 +2600,7 @@
   function lockForRepurchase(messageText) {
     isReportUnlocked = false;
     applyLockedSummaryHints();
-    clearDetailedDOM();
+    clearCareerExtras();
     syncPaidBanner();
     syncFreePreviewVisibility();
     document.getElementById("lockedContent").classList.remove("unlocked");
@@ -2595,7 +2702,7 @@
       sessionStorage.removeItem("saju_career_en_verified_payment");
     } catch (e) {}
     applyLockedSummaryHints();
-    clearDetailedDOM();
+    clearCareerExtras();
     syncPaidBanner();
     syncFreePreviewVisibility();
     document.getElementById("lockedContent").classList.remove("unlocked");
@@ -2641,6 +2748,11 @@
       isReportUnlocked = false;
       paidCustomerSignature = "";
       clearDetailedDOM();
+      setTextBoth("detailEnergy", "");
+      setTextBoth("detailTiming", "");
+      setTextBoth("detailMatch", "");
+      setTextBoth("detailStance", "");
+      setTextBoth("detailAction", "");
       syncPaidBanner();
       syncFreePreviewVisibility();
       document.getElementById("matchBadgeArea").innerHTML =
@@ -2691,7 +2803,9 @@
 
     const monthSign = ZODIAC_NAMES[(m + 1) % 12];
     const rhythmName = DAY_RHYTHM_NAMES[dayCycle];
+    const birthLongForMeta = formatCareerBirthDate(dateStr);
     const sajuText =
+      name + (birthLongForMeta ? " · Born " + birthLongForMeta : "") + " · " +
       zodiac + " Year · " + monthSign + " Cycle · " + rhythmName +
       " (" + elemName + ") · " + gender + " (" + hourLabel + ")";
 
@@ -2738,8 +2852,10 @@
       summaryAction: careerReading.summaryAction,
       detailAction: careerReading.detailAction,
       sheetEnergyText: careerReading.sheetEnergyText,
+      sheetTimingText: careerReading.sheetTimingText,
       sheetMatchText: careerReading.sheetMatchText,
       sheetStanceText: careerReading.sheetStanceText,
+      sheetCareText: careerReading.sheetCareText,
       recommendedMessages: careerReading.recommendedMessages,
       avoidActions: careerReading.avoidActions
     };
@@ -2779,33 +2895,29 @@
     document.getElementById("matchBadgeArea").innerHTML =
       '<div class="tag-match">' + escapeHtml(data.zodiac || "") + ' · ' + escapeHtml(data.rhythmName || "") + '</div>';
 
-    document.getElementById("userSummaryTitle").innerText =
-      data.name + " (" + genderLabel + " · " + (data.zodiac || "") + ") Career Reading";
-    document.getElementById("sajuMetaText").innerText = data.saju;
-    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
+    setTextBoth("userSummaryTitle", careerFullNameBirth(data) + " · Career Reading");
+    setTextBoth("readingByline", careerFullNameBirth(data));
+    setTextBoth("sajuMetaText", data.saju);
+    setTextBoth("previewSummaryLine", data.previewSummaryLine);
 
     if (!includeFullDetails) {
-      document.getElementById("summaryEnergy").innerText = SECTION_HINTS_EN.energy;
-      document.getElementById("summaryTiming").innerText = SECTION_HINTS_EN.timing;
-      document.getElementById("summaryMatch").innerText = SECTION_HINTS_EN.match;
-      document.getElementById("summaryStance").innerText = SECTION_HINTS_EN.stance;
-      document.getElementById("summaryAction").innerText = SECTION_HINTS_EN.action;
-      clearDetailedDOM();
+      setTextBoth("summaryEnergy", SECTION_HINTS_EN.energy);
+      setTextBoth("summaryTiming", SECTION_HINTS_EN.timing);
+      setTextBoth("summaryMatch", SECTION_HINTS_EN.match);
+      setTextBoth("summaryStance", SECTION_HINTS_EN.stance);
+      setTextBoth("summaryAction", SECTION_HINTS_EN.action);
+      clearCareerExtras();
+      fillCareerDetails(data);
       syncCoreFlowHeading(false);
       return;
     }
 
-    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
-    document.getElementById("summaryTiming").innerText = data.summaryTiming;
-    document.getElementById("summaryMatch").innerText = data.summaryMatch;
-    document.getElementById("summaryStance").innerText = data.summaryStance;
-    document.getElementById("summaryAction").innerText = data.summaryAction;
-
-    document.getElementById("detailEnergy").innerText = data.detailEnergy;
-    document.getElementById("detailTiming").innerText = data.detailTiming;
-    document.getElementById("detailMatch").innerText = data.detailMatch;
-    document.getElementById("detailStance").innerText = data.detailStance;
-    document.getElementById("detailAction").innerText = data.detailAction;
+    setTextBoth("summaryEnergy", data.summaryEnergy);
+    setTextBoth("summaryTiming", data.summaryTiming);
+    setTextBoth("summaryMatch", data.summaryMatch);
+    setTextBoth("summaryStance", data.summaryStance);
+    setTextBoth("summaryAction", data.summaryAction);
+    fillCareerDetails(data);
 
     const msgListEl = document.getElementById("recommendedMessagesList");
     const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
@@ -2831,25 +2943,17 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
-    document.getElementById("oneSheetTitle").innerText = data.name + " - Career Reading Key Summary";
+    setTextBoth("oneSheetTitle", data.name + " - Career Reading Key Summary");
     document.getElementById("sheetEnergy").innerHTML =
       "<strong>Current Work Flow:</strong> " + escapeHtml(data.sheetEnergyText || "");
     document.getElementById("sheetTiming").innerHTML =
-      "<strong>Job Change &amp; Move Timing:</strong> " + escapeHtml((data.summaryTiming || "").replace(/^Summary:\s*/, ""));
+      "<strong>Job Change &amp; Move Timing:</strong> " + escapeHtml((data.sheetTimingText || "").replace(/^Summary:\s*/, ""));
     document.getElementById("sheetMatch").innerHTML =
       "<strong>Boss &amp; Coworker Dynamics:</strong> " + escapeHtml(data.sheetMatchText || "");
     document.getElementById("sheetStance").innerHTML =
       "<strong>Promotion &amp; Recognition Window:</strong> " + escapeHtml(data.sheetStanceText || "");
-    document.getElementById("sheetMessages").innerHTML =
-      "<strong>3 Lines to Say in a Careful Month:</strong>" +
-      '<ul class="one-sheet-sublist">' +
-      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
-      "</ul>";
-    document.getElementById("sheetAvoids").innerHTML =
-      "<strong>3 Habits to Avoid:</strong>" +
-      '<ul class="one-sheet-sublist">' +
-      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
-      "</ul>";
+    document.getElementById("sheetCare").innerHTML =
+      "<strong>Months to Move Carefully:</strong> " + escapeHtml(data.sheetCareText || "");
 
     syncCoreFlowHeading(true);
   }
@@ -2948,11 +3052,10 @@
     "title": "Career Reading Key Summary",
     "rows": [
       { "label": "Current Work Flow", "kind": "field", "field": "sheetEnergyText" },
-      { "label": "Job Change & Move Timing", "kind": "dom", "id": "summaryTiming", "field": "summaryTiming", "stripPrefix": "Summary:" },
+      { "label": "Job Change & Move Timing", "kind": "field", "field": "sheetTimingText" },
       { "label": "Boss & Coworker Dynamics", "kind": "field", "field": "sheetMatchText" },
       { "label": "Promotion & Recognition Window", "kind": "field", "field": "sheetStanceText" },
-      { "label": "3 Lines to Say in a Careful Month", "kind": "items", "id": "recommendedMessagesList", "field": "recommendedMessages", "numbered": true },
-      { "label": "3 Habits to Avoid", "kind": "items", "id": "avoidActionsList", "field": "avoidActions", "numbered": false }
+      { "label": "Months to Move Carefully", "kind": "field", "field": "sheetCareText" }
     ]
   };
   var PDF_MARGIN_X = 96;
@@ -3354,6 +3457,8 @@
   function pdfCollectBlocks(data) {
     data = data || {};
     var blocks = [];
+    var bylineNb = careerFullNameBirth(data);
+    if (bylineNb) blocks.push({ kind: "detail", text: "Prepared for " + bylineNb + "." });
     var secs = PDF_SECTIONS || [];
     var titles = [];
     for (var t = 0; t < secs.length; t++) titles.push(secs[t].title);
