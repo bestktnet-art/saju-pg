@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will a Reconnection Find Its Way Back?</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: 700; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 15.5px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13px; line-height: 1.65; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.65; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 14.5px; font-weight: 700; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12px; color: #555; margin-bottom: 14px; line-height: 1.65; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 11.5px; font-weight: 700; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: 700; font-size: 12px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 11.5px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
+  .paypal-section { margin-top: 12px; }
+  #paypal-button-container { min-height: 48px; margin-top: 4px; }
+  #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #5b2c83; background: #f4eef9; border: 1px solid #e0d2ef; border-radius: 8px; padding: 10px 12px; }
+  #paypal-status:empty { display: none; }
+  #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-2, .row-3 { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>Will a Reconnection Find Its Way Back?</h1>
+    <p>Looking at your birth month rhythm and personal daily cycle, see when reconnection momentum builds, what kind of steady bond fits best, and how to reach out calmly.</p>
+    <div class="header-scope">Full Reading $20 · 5 Sections + Souvenir PDF</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">Name or Nickname (up to 20 chars)</label>
+        <input type="text" id="userName" maxlength="20" placeholder="e.g., Alex or Sam" value="Alex">
+      </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option value="F" selected>Female</option>
+          <option value="M">Male</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field">
+        <label for="birthDate">Birth Date</label>
+        <input type="date" id="birthDate" value="1990-02-22">
+      </div>
+      <div class="field">
+        <label for="birthHour">Time of Day</label>
+        <select id="birthHour">
+          <option value="unknown" selected>Not Sure / Skip</option>
+          <option value="0">11pm-1am</option>
+          <option value="1">1am-3am</option>
+          <option value="2">3am-5am</option>
+          <option value="3">5am-7am</option>
+          <option value="4">7am-9am</option>
+          <option value="5">9am-11am</option>
+          <option value="6">11am-1pm</option>
+          <option value="7">1pm-3pm</option>
+          <option value="8">3pm-5pm</option>
+          <option value="9">5pm-7pm</option>
+          <option value="10">7pm-9pm</option>
+          <option value="11">9pm-11pm</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">Nicknames are capped at 30 characters. Detailed readings are restricted for users under age 17.</div>
+
+    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
+    <button type="button" class="btn-primary" id="previewBtn">Preview Reconnection Reading</button>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">Payment completed. Your full reconnection reading is now unlocked.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <div class="restricted-box" id="restrictedBox">
+      <h3>Age Restriction Notice (Under Age 17)</h3>
+      <p>Detailed reconnection readings are not available for users under age 17. Please verify your birth date.</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">[Free Preview] Current Reconnection Hint</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. Current Reconnection Energy &amp; Flow</h4>
+          <div class="one-line-summary" id="summaryEnergy"></div>
+          <div class="unlocked-details" id="detailEnergyWrap">
+            <p id="detailEnergy"></p>
+          </div>
+
+          <h4>2. When Reconnection Momentum Builds</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4>3. Partner Traits That Fit &amp; Places to Talk</h4>
+          <div class="one-line-summary" id="summaryMatch"></div>
+          <div class="unlocked-details" id="detailMatchWrap">
+            <p id="detailMatch"></p>
+          </div>
+
+          <h4>4. Signals to Step Closer vs. Hold Back</h4>
+          <div class="one-line-summary" id="summaryStance"></div>
+          <div class="unlocked-details" id="detailStanceWrap">
+            <p id="detailStance"></p>
+          </div>
+
+          <h4>5. Messages You Can Send &amp; Habits to Avoid</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">Reconnection Key Summary</div>
+              <div class="one-sheet-row" id="sheetEnergy"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetMatch"></div>
+              <div class="one-sheet-row" id="sheetStance"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+          <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">This reading is for reference only. Please make important decisions using your own judgment.</p>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>Unlock the full reconnection reading and Souvenir PDF for $20</p>
+        <span>Includes: 1) Current reconnection flow 2) Timing window and seasonal basis 3) Partner traits and meeting spaces 4) Signals to step forward or pause 5) 3 starter messages and 3 habits to avoid + Souvenir PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Save Souvenir PDF</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          Generates a Souvenir PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>Service &amp; Refund Policy</strong>
+      - Payment options: Credit/debit card, bank transfer, virtual account, and supported express payment flows.<br>
+      - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
+      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
+      - Readings are for reflective guidance and do not replace medical, legal, or financial advice.<br>
+      - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>ByteBean Co., Ltd. ((주) 바이트빈)</strong> | Representative: Hwang Chul-woo<br>
+      Business Registration No.: 371-03-04592 | Mail-Order Report: In preparation<br>
+      Address: 101, 1F Raemian Gangnam Hills Sangga, 101 Jagok-ro, Gangnam-gu, Seoul<br>
+      Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">Terms of Service</button>
+      <button type="button" id="openPrivacyBtn">Privacy Policy</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>Checkout</h3>
+    <div class="order-summary">
+      <div><strong>Item:</strong> Reconnection Reading (Digital Report + Souvenir PDF)</div>
+      <div><strong>Amount:</strong> $20</div>
+      <div><strong>Included:</strong> Flow · Timing · Traits &amp; Places · Signals · 3 Messages &amp; 3 Habits to Avoid</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+      </label>
+    </div>
+
+    <div class="paypal-section">
+      <div id="paypal-button-container"></div>
+      <div id="paypal-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">Notice</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CHEONGAN_KR = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const JIJI_KR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  const DAY_FLOW_NAMES_EN = [
+    "Wood Wave 1", "Wood Wave 2", "Fire Spark 1", "Fire Spark 2",
+    "Earth Anchor 1", "Earth Anchor 2", "Metal Clarity 1", "Metal Clarity 2",
+    "Water Current 1", "Water Current 2", "Steady Tide 1", "Steady Tide 2",
+    "Fresh Dawn 1", "Fresh Dawn 2", "Warm Hearth 1", "Warm Hearth 2",
+    "Quiet Ridge 1", "Quiet Ridge 2", "Bright Edge 1", "Bright Edge 2",
+    "Deep Spring 1", "Deep Spring 2", "Open Meadow 1", "Open Meadow 2",
+    "Kind Ember 1", "Kind Ember 2", "Solid Ground 1", "Solid Ground 2",
+    "Clear Bell 1", "Clear Bell 2", "Gentle Rain 1", "Gentle Rain 2",
+    "Green Shoots 1", "Green Shoots 2", "Soft Glow 1", "Soft Glow 2",
+    "Calm Stone 1", "Calm Stone 2", "Crisp Breeze 1", "Crisp Breeze 2",
+    "Still Pond 1", "Still Pond 2", "Steady Root 1", "Steady Root 2",
+    "Sunlit Path 1", "Sunlit Path 2", "Firm Harbor 1", "Firm Harbor 2",
+    "Silver Stream 1", "Silver Stream 2", "Growing Branch 1", "Growing Branch 2",
+    "Lantern Light 1", "Lantern Light 2", "Patient Soil 1", "Patient Soil 2",
+    "True North 1", "True North 2", "Soft Horizon 1", "Soft Horizon 2"
+  ];
+  const ZODIAC_FRIENDLY_EN = [
+    "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
+    "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"
+  ];
+  const CLOCK_TIME_LABELS_EN = [
+    "11pm-1am", "1am-3am", "3am-5am", "5am-7am",
+    "7am-9am", "9am-11am", "11am-1pm", "1pm-3pm",
+    "3pm-5pm", "5pm-7pm", "7pm-9pm", "9pm-11pm"
+  ];
+  const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  const OHANG_EN = {
+    0: "Wood", 1: "Wood",
+    2: "Fire", 3: "Fire",
+    4: "Earth", 5: "Earth",
+    6: "Metal", 7: "Metal",
+    8: "Water", 9: "Water"
+  };
+
+  const TIMING_CANDIDATES_EN = [
+    { y: 2027, m: 3, d: 6, phrase: "shifting seasonal energy moves past old tension into a steadier rhythm" },
+    { y: 2027, m: 3, d: 18, phrase: "spring momentum settles into a warmer, more natural pace" },
+    { y: 2027, m: 4, d: 5, phrase: "early-spring friction eases and everyday footing feels clearer" },
+    { y: 2027, m: 4, d: 17, phrase: "mid-spring balance supports calmer, more direct conversations" },
+    { y: 2027, m: 5, d: 5, phrase: "early-summer warmth helps old distance feel less stiff" },
+    { y: 2027, m: 5, d: 19, phrase: "steady late-spring energy makes genuine follow-through easier to spot" },
+    { y: 2027, m: 6, d: 6, phrase: "early-summer shifts open room for honest, low-pressure talks" },
+    { y: 2027, m: 6, d: 18, phrase: "mid-year balance brings steadier emotional clarity" }
+  ];
+
+  const PARTNER_TRAITS_FEMALE_VIEW = [
+    "a man whose words and actions stay consistent and whose everyday judgment feels grounded",
+    "a man who keeps small promises reliably and shows up steadily in daily life",
+    "a man who listens without rushing and leaves room for calm conversation",
+    "a man practical in follow-through whose daily routine feels steady and unhurried",
+    "a man with clear everyday standards and thoughtful care for how others feel",
+    "a man who treats small commitments seriously and takes steady responsibility",
+    "a man with a calm, gentle tone who puts you at ease when talking",
+    "a man who reads situations carefully and avoids jumping to hasty judgments",
+    "a man whose daily rhythm stays even and who values honest follow-through",
+    "a man who pairs sensible everyday habits with genuine warmth"
+  ];
+
+  const PARTNER_TRAITS_MALE_VIEW = [
+    "a woman whose words and actions stay consistent and whose everyday judgment feels grounded",
+    "a woman who keeps small promises reliably and shows up steadily in daily life",
+    "a woman who listens without rushing and leaves room for calm conversation",
+    "a woman practical in follow-through whose daily routine feels steady and unhurried",
+    "a woman with clear everyday standards and thoughtful care for how others feel",
+    "a woman who treats small commitments seriously and takes steady responsibility",
+    "a woman with a calm, gentle tone who puts you at ease when talking",
+    "a woman who reads situations carefully and avoids jumping to hasty judgments",
+    "a woman whose daily rhythm stays even and who values honest follow-through",
+    "a woman who pairs sensible everyday habits with genuine warmth"
+  ];
+
+  const PARTNER_REASONS_EN = [
+    "Reconnections tend to stall when old tensions repeat, whereas steady follow-through helps guard against mixed signals.",
+    "Trust rebuilds more easily when actions match words instead of relying on promises alone.",
+    "Shared everyday habits make it easier to talk openly without emotional strain.",
+    "Quiet consistency carries more weight than grand gestures when rebuilding a bond.",
+    "Giving space instead of forcing quick closure lets real intentions surface naturally.",
+    "Practical steadiness paired with care helps keep a second chance from feeling fragile.",
+    "Respecting the weight of words lowers misunderstandings during sensitive talks.",
+    "A calm, unhurried approach makes it easier to talk without defensiveness.",
+    "Evenness over time helps warm feelings settle rather than flare up and fade.",
+    "Balancing grounded habits with warmth keeps both sides feeling comfortable."
+  ];
+
+  const PLACES_EN = [
+    { place: "a quiet corner table at a neighborhood cafe", why: "Less background noise makes it easier to talk calmly and listen beneath surface impressions." },
+    { place: "a small book club or low-key study group", why: "Shared topics and how someone thinks show up naturally without heavy pressure." },
+    { place: "a relaxed meal with a couple of trusted friends", why: "An informal setting lets you notice quiet sincerity that might get missed in tense one-on-one talks." },
+    { place: "a daytime neighborhood walk followed by tea nearby", why: "Walking side by side takes the edge off and makes everyday check-ins feel natural." },
+    { place: "a hands-on workshop or craft class", why: "Working on something side by side reveals patience and care in how someone acts." },
+    { place: "a calm gallery or bookshop cafe with open seating", why: "A slower pace gives room to see how your values and daily rhythms fit right now." }
+  ];
+
+  const MSG_A_POOL = [
+    "Hey, I was thinking about you today - no rush at all, just wanted to send a warm hello when you have a quiet moment.",
+    "A topic we used to enjoy came up recently and reminded me of you; hope your week has been treating you kindly.",
+    "If timing feels easy sometime soon, I'd be glad to catch up over tea without any pressure.",
+    "Hope you're finding some calm space between busy days - how has life felt on your end lately?",
+    "Our past talks came to mind today; take all the time you need if you feel like writing back.",
+    "Whenever a relaxed afternoon opens up, a low-key chat over coffee or a short walk could be nice.",
+    "Just wanted to check in gently and hope you've been taking care of yourself through the week.",
+    "Saw something today that echoed an old conversation of ours - wishing you a steady, peaceful week.",
+    "No need to rush a reply at all; I just hoped things have felt a little lighter for you lately."
+  ];
+
+  const MSG_B_POOL = [
+    "Hope things have felt steady for you lately - reply whenever suits your schedule, no hurry at all.",
+    "Easy, honest conversations came to mind today; I'd be glad to talk again when the timing feels natural.",
+    "There aren't many people you can share a candid check-in with, so I wanted to leave a warm note.",
+    "Hope today treated you gently - no rush back, just sending a calm hello.",
+    "A quiet thought of you crossed my mind today; have you been getting real rest lately?",
+    "On an unhurried day, catching up somewhere calm and simple would be really nice.",
+    "I appreciate how straightforward talking with you used to feel - write back whenever feels right.",
+    "How has your everyday rhythm felt lately? Hope you haven't been stretching yourself too thin.",
+    "Whenever schedules line up comfortably, a low-pressure catch-up could be nice if you're open to it."
+  ];
+
+  const AVOID_A_POOL = [
+    "Pressuring the other person for a final answer right after reopening contact.",
+    "Sending repeated messages when a reply takes longer than you hoped.",
+    "Judging solely by surface impressions and missing genuine sincerity underneath.",
+    "Pushing aside your own daily pace and comfort just to match their timetable.",
+    "Assuming what a short reply means and closing off room for calm dialogue.",
+    "Rushing the conversation tempo and urging an immediate decision.",
+    "Relying on guesswork about how they feel and shutting the door too early.",
+    "Walking away over initial awkwardness before giving a steady conversation a chance.",
+    "Putting your own urgency ahead of their everyday bandwidth when suggesting a catch-up.",
+    "Interrupting or predicting their side before thoughts have room to settle.",
+    "Letting heavy mood swings set the tone on tiring days and breaking an easy flow.",
+    "Hiding your real boundaries out of outside pressure and blurring where you stand."
+  ];
+
+  const AVOID_B_POOL = [
+    "Drawing conclusions from brief wording alone and overlooking steady sincerity.",
+    "Letting fatigue or mood swings push a hasty read on how they responded.",
+    "Growing anxious over a slower reply tempo and losing patience for natural space.",
+    "Holding yourself to strained standards just to keep pace and wearing yourself down.",
+    "Dismissing a reconnect over early stiffness before seeing if a calm talk works.",
+    "Pushing for quick answers around your own timing without checking theirs.",
+    "Asking for big commitments early and crowding out time to rebuild trust.",
+    "Building worst-case stories during quiet stretches and pulling away abruptly.",
+    "Stacking plans while your own routine feels off-balance and overextending.",
+    "Demanding clarity when feelings are still unsettled and making the mood tense.",
+    "Over-reading small shifts in wording and missing consistent care.",
+    "Over-accommodating at your own expense and carrying quiet resentment later."
+  ];
+
+  const PREVIEW_HINTS_A = [
+    "Keeping your own daily rhythm calm makes a gentle check-in land more easily.",
+    "Giving room before asking for answers helps old tension soften naturally.",
+    "An unhurried pace keeps honest conversation open without crowding either side.",
+    "Starting with a light, low-pressure note keeps old worries from taking over.",
+    "Letting small moments settle before reading into silence protects your peace.",
+    "A steady routine helps you see whether a second chance feels truly grounded."
+  ];
+
+  const PREVIEW_HINTS_B = [
+    "Looking closely at everyday reliability matters more than chasing quick replies.",
+    "Letting a steady routine guide your timing helps keep expectations grounded.",
+    "A light, honest touch works better than pushing for instant clarity.",
+    "Giving space when replies slow down keeps a reconnect from turning tense.",
+    "Noticing how someone follows through in daily life shows what can last.",
+    "Staying comfortable in your own pace makes honest talks easier on both sides."
+  ];
+
+  function indefiniteArticleFor(wordOrPhrase) {
+    const firstWord = String(wordOrPhrase || "").trim().split(/\s+/)[0].toLowerCase();
+    if (/^(hour|honest|honor|honour|heir|herb)/.test(firstWord)) return "an ";
+    if (/^(uni|use|usu|user|usur|euro|one|once|ewe|ubiq|ukulele|utop)/.test(firstWord)) return "a ";
+    if (/^[aeiou]/.test(firstWord)) return "an ";
+    return "a ";
+  }
+
+  const DICT_A_EN = {};
+  const DICT_B_EN = {};
+
+  for (let idx = 0; idx < 60; idx++) {
+    const gIdx = idx % 10;
+    const jIdx = idx % 12;
+    const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
+    const flowName = DAY_FLOW_NAMES_EN[idx];
+    const oh = OHANG_EN[gIdx] || "Earth";
+    const article = indefiniteArticleFor(oh);
+
+    const paF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_FEMALE_VIEW.length];
+    const paM = PARTNER_TRAITS_MALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_MALE_VIEW.length];
+    const paW = PARTNER_REASONS_EN[(idx * 5 + jIdx + 1) % PARTNER_REASONS_EN.length];
+    const plaA = PLACES_EN[(idx * 7 + gIdx) % PLACES_EN.length];
+    const msgsA = [
+      MSG_A_POOL[(idx * 3 + 0) % MSG_A_POOL.length],
+      MSG_A_POOL[(idx * 3 + 1) % MSG_A_POOL.length],
+      MSG_A_POOL[(idx * 3 + 2) % MSG_A_POOL.length]
+    ];
+    const avoidsA = [
+      AVOID_A_POOL[(idx * 3 + 0) % AVOID_A_POOL.length],
+      AVOID_A_POOL[(idx * 3 + 1) % AVOID_A_POOL.length],
+      AVOID_A_POOL[(idx * 3 + 2) % AVOID_A_POOL.length]
+    ];
+
+    DICT_A_EN[gShort] = {
+      index: idx,
+      flowName: flowName,
+      previewA: PREVIEW_HINTS_A[(idx + gIdx + jIdx) % PREVIEW_HINTS_A.length],
+      previewB: PREVIEW_HINTS_B[(idx + gIdx * 2 + jIdx) % PREVIEW_HINTS_B.length],
+      soft: "Under the " + flowName + " (" + article + oh + " tone), adding a gentle, low-pressure close helps keep messages easy to read. Reconnections often stall when old impatience shows up before either side can speak plainly.",
+      eye: "Pay attention to people already in your daily circle whose everyday habits and practical sense match yours. Someone who seemed understated at first may carry steady sincerity worth noticing rather than brushing past.",
+      partnerFemale: "A steadier fit is " + paF + ". " + paW,
+      partnerMale: "A steadier fit is " + paM + ". " + paW,
+      place: "A comfortable place to talk is " + plaA.place + ". " + plaA.why,
+      msgs: msgsA,
+      avoids: avoidsA,
+      sumEnergy: "Summary: Keep your tone unhurried and notice steady sincerity close by.",
+      sumMatch: "Summary: Talk without pressure with someone whose pace fits yours at " + plaA.place + ".",
+      sumStance: "Summary: Step closer when replies stay even, and pause when space stretches out.",
+      sumAction: "Summary: Open with a light note and skip rushing conclusions or chasing fast replies.",
+      sheetEnergy: "Keep messages warm and unhurried while noticing steady sincerity close by.",
+      sheetMatchFemale: "A steadier fit is " + paF + ". Connect over a calm talk at " + plaA.place + ".",
+      sheetMatchMale: "A steadier fit is " + paM + ". Connect over a calm talk at " + plaA.place + ".",
+      sheetStance: "Move forward when replies stay steady; give room when quiet stretches last."
+    };
+
+    const pbF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_FEMALE_VIEW.length];
+    const pbM = PARTNER_TRAITS_MALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_MALE_VIEW.length];
+    const pbW = PARTNER_REASONS_EN[(idx * 11 + gIdx + 4) % PARTNER_REASONS_EN.length];
+    const plb = PLACES_EN[(idx * 3 + jIdx + 2) % PLACES_EN.length];
+    const msgsB = [
+      MSG_B_POOL[(idx * 3 + 0) % MSG_B_POOL.length],
+      MSG_B_POOL[(idx * 3 + 1) % MSG_B_POOL.length],
+      MSG_B_POOL[(idx * 3 + 2) % MSG_B_POOL.length]
+    ];
+    const avoidsB = [
+      AVOID_B_POOL[(idx * 3 + 0) % AVOID_B_POOL.length],
+      AVOID_B_POOL[(idx * 3 + 1) % AVOID_B_POOL.length],
+      AVOID_B_POOL[(idx * 3 + 2) % AVOID_B_POOL.length]
+    ];
+
+    DICT_B_EN[gShort] = {
+      index: idx,
+      flowName: flowName,
+      previewA: PREVIEW_HINTS_A[(idx + jIdx * 2 + gIdx) % PREVIEW_HINTS_A.length],
+      previewB: PREVIEW_HINTS_B[(idx + jIdx + gIdx * 2) % PREVIEW_HINTS_B.length],
+      soft: "Following the " + flowName + " (" + article + oh + " tone), a calm pace creates more room for honest exchange than pushing for quick answers. Strain often grows when tired moods push a hasty read on a short reply.",
+      eye: "Look around your everyday routines for someone whose daily pace matches yours. Someone who felt distant or understated at first may hold quiet dependability that shows up over calm, consistent contact.",
+      partnerFemale: "A natural fit is " + pbF + ". " + pbW,
+      partnerMale: "A natural fit is " + pbM + ". " + pbW,
+      place: "A helpful setting to meet is " + plb.place + ". " + plb.why,
+      msgs: msgsB,
+      avoids: avoidsB,
+      sumEnergy: "Summary: Protect a calm pace and look past first impressions toward dependable character.",
+      sumMatch: "Summary: Meet at " + plb.place + " where grounded habits and real talk come naturally.",
+      sumStance: "Summary: Reopen contact gently and take a step closer when mutual warmth continues.",
+      sumAction: "Summary: Send a simple, grounded note and avoid hasty assumptions or nudging for answers.",
+      sheetEnergy: "Choose a calm tone and watch for quiet dependability beneath first impressions.",
+      sheetMatchFemale: "A natural fit is " + pbF + ". Have an easy conversation at " + plb.place + ".",
+      sheetMatchMale: "A natural fit is " + pbM + ". Have an easy conversation at " + plb.place + ".",
+      sheetStance: "Step forward when warmth is mutual; hold steady when hesitation lingers."
+    };
+  }
+
+  const SECTION_HINTS_EN = {
+    energy: "Hint: Full notes on your monthly rhythm, calm tone, and everyday reliability unlock after checkout.",
+    timing: "Hint: Reconnection dates and seasonal shift notes unlock after checkout.",
+    match: "Hint: Fitting traits and comfortable meeting places unlock after checkout.",
+    stance: "Hint: Signals for stepping closer vs. holding back unlock after checkout.",
+    action: "Hint: 3 starter messages and 3 habits to avoid unlock after checkout."
+  };
+
+  /* ── Fix 1: before payment, show only a locked teaser (no core answer) ── */
+  const LOCKED_PREVIEW_MSG_EN = "Unlock the full reading after checkout to see your reconnection odds, the best time to reach out, and messages tailored to you.";
+  function applyLockedPreviewHintsEn() {
+    const pv = document.getElementById("previewSummaryLine"); if (pv) pv.innerText = LOCKED_PREVIEW_MSG_EN;
+    const se = document.getElementById("summaryEnergy"); if (se) se.innerText = SECTION_HINTS_EN.energy;
+    const st = document.getElementById("summaryTiming"); if (st) st.innerText = SECTION_HINTS_EN.timing;
+    const sm = document.getElementById("summaryMatch"); if (sm) sm.innerText = SECTION_HINTS_EN.match;
+    const ss = document.getElementById("summaryStance"); if (ss) ss.innerText = SECTION_HINTS_EN.stance;
+    const sa = document.getElementById("summaryAction"); if (sa) sa.innerText = SECTION_HINTS_EN.action;
+  }
+
+// ───── Reconnection Reading depth data (EN) — branches on day element, strongest/weakest element, strong/weak chart, gender ─────
+  const STEM_ELEM = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  const BRANCH_HIDDEN = [
+    [{ e: 4, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 4, w: 30 }, { e: 3, w: 10 }],
+    [{ e: 0, w: 60 }, { e: 1, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 0, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 0, w: 30 }, { e: 4, w: 10 }],
+    [{ e: 1, w: 60 }, { e: 3, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 1, w: 70 }, { e: 2, w: 30 }],
+    [{ e: 2, w: 60 }, { e: 1, w: 30 }, { e: 0, w: 10 }],
+    [{ e: 3, w: 60 }, { e: 4, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 3, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 3, w: 30 }, { e: 1, w: 10 }],
+    [{ e: 4, w: 70 }, { e: 0, w: 30 }]
+  ];
+  const ELEM_NAME_EN = ["Wood", "Fire", "Earth", "Metal", "Water"];
+
+  const PREVIEW_OPENERS_EN = [
+    "{name} ({genderWord}) was born in the {zodiac} year, and {dayElem} sits at the day stem of this chart.",
+    "This reading is drawn from {name}'s {zodiac}-year chart, where the day stem carries {dayElem}.",
+    "{name} ({genderWord}) carries a {zodiac}-year rhythm with {dayElem} anchoring the day stem.",
+    "Looking at {name}'s {zodiac} birth chart, the day stem is ruled by {dayElem}.",
+    "{name} ({genderWord}) is a {zodiac}-year native whose day stem is built on {dayElem}.",
+    "The chart for {name} ({genderWord}) starts from the {zodiac} year and {dayElemA} day stem.",
+    "For {name} ({genderWord}), the {zodiac}-year chart places {dayElem} at the day stem.",
+    "{name} ({genderWord}) comes from a {zodiac} year, with {dayElem} forming the core of the day stem.",
+    "In {name}'s chart the {zodiac} year meets {dayElemA} day stem at the center.",
+    "{name} ({genderWord}) is a {zodiac}-year person with {dayElemA} day stem holding the chart together."
+  ];
+
+  const PREVIEW_STATES_EN = [
+    "Right now they act composed on the surface, but privately they keep looking for the right moment to reach out to you. Hold off for about {waitDays} days, then open with \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "They pretend nothing is on their mind, yet they stop and look whenever your name comes up. Give it {waitDays} days of cooling off, then send \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "Their heart is already leaning your way; what stalls them is how to start. Wait about {waitDays} days, then reach out with \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "They say they have moved on, but they keep replaying your last conversation. After {waitDays} days, knock gently with \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "When they are alone after a busy day, you are the first thought that surfaces. Let {waitDays} days pass, then send \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "They worry that reaching out first would feel heavy, yet they quietly check on your news. After {waitDays} days, try \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "Warm, easy memories of you remain in their mind, so the door is not fully closed. After {waitDays} days, knock with \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "They try to look cool, but their voice fades when your name comes up — feelings are still there. After {waitDays} days, open with \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "They remember laughing with you more often than the old arguments. After {waitDays} days of cooling off, send \"{contactStyle}\" in {windowLabel}, {timeBand}.",
+    "They have left the door open a crack, quietly waiting for a small signal from your side. After {waitDays} days, send \"{contactStyle}\" in {windowLabel}, {timeBand}."
+  ];
+
+  const MIND_A_EN = [
+    "When they think of you, the moments when your {maxElem} side was most alive come back first. The drive and expression you showed then still feel vivid, and lately they catch themselves pausing mid-task when you cross their mind.",
+    "In their memory, you are someone whose {maxElem} qualities lit up the room. They often recall how the mood lifted when you were around and feel the afterglow has not really faded.",
+    "When your name comes up, they first picture the scenes where your {maxElem} nature showed most clearly. That warmth still lingers, which is why they keep wondering how you are doing.",
+    "In their mind, you are imprinted with {maxElem} energy. Whenever the easy air of being together comes back to them, so does the thought of reaching out again.",
+    "They miss the atmosphere your {maxElem} side used to create. As long as that memory remains, the bond between you cannot really be called finished.",
+    "What they recall most about you are the conversations where your {maxElem} side was fully present. Each time those moments surface, something in their chest grows a little heavier.",
+    "When they describe what drew them in, they name the charm that comes from your {maxElem} energy. Missing that, they quietly imagine whether a second chance could still work.",
+    "An old, familiar warmth made by your {maxElem} side still sits in a corner of their memory. It grows more missed on days when daily life wears them down.",
+    "They remember the texture of your {dayElem} day stem through its {maxElem} expression. Because that memory felt good, their heart still has room to tilt back toward you.",
+    "They cannot forget the moments when your {maxElem} energy felt especially strong around them. Whenever those scenes return, they look for an excuse to make contact."
+  ];
+
+  const MIND_B_EN = [
+    "Yet your chart shows only a thin layer of {minElem}, and they sense you are someone who rarely shows when things hurt — which makes them careful about approaching.",
+    "Because the {minElem} element runs light in your chart, they hesitate to speak first, worried you might not show your true feelings.",
+    "Since you seem short on {minElem}, they have second-guessed themselves more than once, wondering if approaching would only feel awkward.",
+    "With {minElem} showing weakly, their biggest worry is that you may already have closed your heart.",
+    "Because the {minElem} element is thin, they wonder whether waiting any longer would wear you out and make you drift away.",
+    "Your chart's weak {minElem} makes them read you as quick to decide — so they want to leave room to undo any misstep.",
+    "With {minElem} low, they know you are the type to swallow hurt quietly, and they feel it is on them to soften the mood first.",
+    "The light {minElem} in your chart leaves them unsure how your daily life is going, and they worry that stepping in would be intrusive.",
+    "Because {minElem} is weak, they are curious who you are spending time with now, yet asking directly feels too forward.",
+    "With {minElem} thin in your chart, a quiet worry sits in them that making you wait will cool your feelings."
+  ];
+
+  const MIND_C_EN = [
+    "Standing in front of a {strength} chart like yours, they have felt it was hard to match your pace.",
+    "Because your chart reads as {strength}, they remember moments when they could not finish saying what they thought and backed off.",
+    "The {strength} energy in you struck them as someone they should look after more, and that feeling is still there.",
+    "Your {strength} energy is remembered as both steadying and heavy, so they pause and think once more before contacting you.",
+    "A {strength} chart like yours tends to hold its ground once decided, and they sense that too.",
+    "The {strength} energy of a {genderWord} reader like you quietly holds the reins of the relationship right now.",
+    "They were drawn to your {strength} energy, yet they also recall moments when their pride was stung by it.",
+    "Beside a {strength} person like you, they struggled to find their own footing; now they wonder whether to let the bond settle.",
+    "As a {genderWord} reader with a {strength} chart, you are not easily swayed by others' words, so they stay cautious about opening up.",
+    "Being {strength}, you would not open the door easily before you truly feel assured — and they know it."
+  ];
+
+  const MIND_SUMMARY_EN = [
+    "Summary: They remember the days when your {maxElem} side shone, and they are looking for the right moment to reach out.",
+    "Summary: They cannot read the feelings of someone so light on {minElem}, so they hold back by a step.",
+    "Summary: They cannot let go of the easy memories with you and are searching for a reason to reach out first.",
+    "Summary: Their heart already leans your way; what they are still working out is how to say hello.",
+    "Summary: They feel the weight of your {strength} energy, yet part of them is quietly hoping you will make contact.",
+    "Summary: They miss the warmth your {maxElem} side created and are weighing whether you two could reconnect.",
+    "Summary: They think more often of the good moments with you than of the old hurts.",
+    "Summary: Your thin {minElem} makes them uncertain, so they are carefully watching to see whether you have closed your heart.",
+    "Summary: They still carry unfinished feelings for you and are keeping a distance while waiting for a cue.",
+    "Summary: They think of your {dayElem} nature and would like to pick the conversation up once more."
+  ];
+
+  const TIMING_A_EN = [
+    "The next {waitDays} days work best as a cooling-off period with no contact. After that, the door opens during {windowLabel}, lasting about {spanDays} days — {startLabel} is a day when {relation}, so it is a good moment to place your first line.",
+    "It is safer not to reach out for about {waitDays} days. A window opens around {windowLabel}, and {startLabel} in particular is a day when {relation}, so it makes an easier start; {timeBand} suits it best.",
+    "The cooling period runs {waitDays} days. Past that, a window opens in {windowLabel}; {startLabel} is a day when {relation}, which favors beginning a conversation.",
+    "Try holding off for {waitDays} days. When the window opens in {windowLabel}, start from {startLabel}: on that day {relation}, so their response is a little more likely to open up.",
+    "Give it {waitDays} days of cooling first. {windowLabel} is the best window, and {startLabel} is a day when {relation} — sending something {timeAt} makes the flow catch more easily.",
+    "For now, spend {waitDays} days settling your own heart, then aim for {windowLabel}. {startLabel} is a day when {relation}, so the first line costs less nerve.",
+    "After {waitDays} days a contact window opens in {windowLabel}. {startLabel} is a day when {relation}, good for breaking the ice, and {timeBand} is the easiest slot.",
+    "About {waitDays} days of cooling is enough. {windowLabel} (roughly {spanDays} days) is the optimal window, and {startLabel} is a day when {relation}, which makes it easy to begin.",
+    "Hold off for {waitDays} days, then knock during {windowLabel}. {startLabel} is a day when {relation}, a fine first day to reach out; {timeBand} is a good time.",
+    "Do not rush — let about {waitDays} days pass. A window opens in {windowLabel}, and {startLabel} is a day when {relation}, so speak lightly {timeAt} then."
+  ];
+
+  const TIMING_B_EN = [
+    "If you miss this window, there is one more chance in {secondWindowLabel} — again {timeAt}, opening with \"{contactStyle}\". For a simple rhythm, mark the {mDay1}th and {mDay2}th of each month, or {weeklyDay} {timeAt}.",
+    "If the timing slips by, {secondWindowLabel} is the second window. Deliver \"{contactStyle}\" lightly then, and keep the {mDay1}th–{mDay2}th of every month and {weeklyDay} {timeBand} as backups.",
+    "Miss the first window and a door reopens in {secondWindowLabel}. Send \"{contactStyle}\" {timeAt} that day; the {mDay1}th and {mDay2}th of the month or {weeklyDay} also make a good rhythm.",
+    "The second chance is {secondWindowLabel}. Drop the hurry and open short with \"{contactStyle}\". Mark the {mDay1}th and {mDay2}th of each month, plus {weeklyDay} {timeAt}, on your calendar.",
+    "There is no need to lose heart if the window passes. The next one opens in {secondWindowLabel} — aga{timeAt} with \"{contactStyle}\". The {mDay1}th and {mDay2}th of each month are backup dates too.",
+    "If the first window brings no response, try once more in {secondWindowLabel}. Lower the intensity with \"{contactStyle}\" and pace yourself to the {mDay1}th–{mDay2}th of each month or {weeklyDay} {timeBand}.",
+    "The backup window is {secondWindowLabel}. Deliver \"{contactStyle}\" just once more then, and around the {mDay1}th–{mDay2}th of each month leave only a light hello.",
+    "If reaching out first feels hard, you may wait until {secondWindowLabel}. Send \"{contactStyle}\" {timeAt} then, and around the {mDay1}th–{mDay2}th of each month or on {weeklyDay} leave just one line without overdoing it.",
+    "If you are resetting the timing, {secondWindowLabel} is good. Opening with \"{contactStyle}\" is the key, and the {mDay1}th–{mDay2}th of each month plus {weeklyDay} {timeBand} are backup dates.",
+    "Looking further out, another window opens in {secondWindowLabel}. Keep it light with \"{contactStyle}\" then, and leave a short hello around the {mDay1}th–{mDay2}th of each month."
+  ];
+
+  const SUMMARY_MATCH_EN = [
+    "Summary: A steadier match is someone whose daily pace mirrors yours, met over a calm talk at {place}.",
+    "Summary: The right fit is practical and consistent, and {place} is the setting where that shows.",
+    "Summary: Look for steady follow-through rather than grand gestures; a short meeting at {place} brings it out.",
+    "Summary: A partner who keeps small promises suits you, and {place} lets that quality show naturally.",
+    "Summary: Someone unhurried and dependable fits your {strength} chart; {place} is the easiest place to talk.",
+    "Summary: Quiet consistency wins over intensity here, and {place} keeps the conversation low-pressure.",
+    "Summary: A person whose habits feel grounding matches your {dayElem} core; start at {place}.",
+    "Summary: Watch for someone who listens without rushing — {place} makes that easier to notice.",
+    "Summary: The better fit is someone whose everyday rhythm settles yours; a talk at {place} is a good test.",
+    "Summary: Steady warmth fits you better than big gestures; {place} is the natural setting."
+  ];
+
+  const MATCH_A_EN = [
+    "A steadier fit is someone whose everyday habits stay even and who follows through on small promises. They tend to notice the quiet {maxElem} side of you first — the intensity you carry below the surface — and they are not put off by it.",
+    "The person who fits you best is practical, unhurried, and honest about small things. Because your chart is light on {minElem}, they are also someone who checks in gently instead of waiting for you to ask.",
+    "Look for a partner whose words and routines line up. They will appreciate the {maxElem} drive in you, and they will make room for the {minElem} gap rather than exploiting it.",
+    "A fitting partner is calm under pressure and steady in affection. They read your {strength} nature correctly — respecting your pace without competing with it.",
+    "The better match is someone grounded in daily life, who shows care through actions. They warm to the {maxElem} side you rarely show first.",
+    "A partner who suits you keeps their word and does not rush intimacy. They are patient with the {minElem} side you lack and quietly steady for a {strength} chart like yours.",
+    "Look for someone with a level temperament and a dry sense of humor. They will remember the {maxElem} energy you bring into a room, not just your {dayElem} composure.",
+    "A fitting partner is one who listens fully before answering. They make it safe to show the {minElem} softness, and they match your {strength} steadiness without keeping score.",
+    "The right person is consistent more than exciting: reliable with time, clear about intentions. They give a {genderWord} reader with a {strength} chart room to lead without turning it into a contest.",
+    "A natural fit is someone practical, kind, and slightly old-fashioned about promises. They respond to your {maxElem} warmth and do not flinch at your {strength} side."
+  ];
+
+  const MATCH_B_EN = [
+    "A comfortable place to talk is {place}. Keep it to {meetDuration} so neither side feels cornered, and end with a simple 'good to see you' rather than a verdict on the relationship.",
+    "Meet at {place} for {meetDuration}. Choose a seat with room to breathe, and let the conversation stay on everyday things for the first half.",
+    "{place} is the easiest setting. Plan {meetDuration}, no more; if the mood is easy, suggest a next coffee rather than reopening old arguments.",
+    "Suggest {place} for the first meeting, {meetDuration} at most. Bring one light topic you both share — no old fights.",
+    "A low-pressure place is {place}. Meet for {meetDuration}, and leave a little early so the day ends gently.",
+    "{place} works well: quiet, familiar, and not too formal. Keep it to {meetDuration} and let them set the pace of the talk.",
+    "Try {place} for {meetDuration}. A short, familiar meeting is safer than a long, heavy one.",
+    "Pick {place} at a busy hour so silence does not feel awkward. {meetDuration} is plenty for a first catch-up.",
+    "A good setting is {place}, seated side by side or at a corner table. Plan {meetDuration} and finish with a light 'text me when you get home'.",
+    "Choose {place} for {meetDuration}. Keep the first meet to one cup of tea or coffee and one shared laugh."
+  ];
+
+  const SUMMARY_STANCE_EN = [
+    "Summary: Step closer when their replies stay even; hold back when quiet stretches out.",
+    "Summary: Take a small step when they respond warmly; pause when replies thin out.",
+    "Summary: Move forward if they keep a steady back-and-forth; wait if they go quiet.",
+    "Summary: Lean in when they ask questions back; ease off when answers get short.",
+    "Summary: Take the lead gently when their tone stays warm; hold steady when it cools.",
+    "Summary: Move closer once they start sharing daily details; pause if they only give polite replies.",
+    "Summary: Go a step forward when they suggest a time; hold back when they stay vague.",
+    "Summary: Step in when replies come within {replyGap}; step back when days pass in silence.",
+    "Summary: Open up when they mirror your pace; stay calm when they slow down.",
+    "Summary: Move forward once they laugh or check in; hold still when the tone turns formal."
+  ];
+
+  const STANCE_CONTACT_EN = [
+    "【Contact recommended】 Your chart is {strength}, so waiting too long tends to wear you out. After {waitDays} days, reach out lightly in {windowLabel}, {timeBand} with \"{contactStyle}\" and keep it to {msgLen}.",
+    "【Contact recommended】 Send a short hello in {windowLabel} {timeAt}. Choose \"{contactStyle}\" and stay within {msgLen}; skip any sentence that asks for an answer.",
+    "【Contact recommended】 {startLabel} is the day to move first. Send \"{contactStyle}\" {timeAt}, {msgLen} at most.",
+    "【Contact recommended】 After {waitDays} days of settling your heart, reach out from your side in {windowLabel}, {timeBand} with \"{contactStyle}\". {msgLen} is the right length.",
+    "【Contact recommended】 Use your {dayElem} energy gently: after {waitDays} days, start in {windowLabel} with \"{contactStyle}\". Keep it to {msgLen} and leave out any pressure for a reply.",
+    "【Contact recommended】 Waiting alone can freeze the flow, so after {waitDays} days, greet them first in {windowLabel}, {timeBand} with \"{contactStyle}\". Keep it within {msgLen}.",
+    "【Contact recommended】 After {waitDays} days of restraint, once {windowLabel} begins, speak first {timeAt}. Use \"{contactStyle}\" and {msgLen}.",
+    "【Contact recommended】 You are the one to move first. After {waitDays} days, open in {windowLabel}, {timeBand} with \"{contactStyle}\" — {msgLen} and sincere.",
+    "【Contact recommended】 A good moment to reach out comes during {windowLabel}. Send \"{contactStyle}\" {timeAt} in {startLabel} and keep the length at {msgLen}.",
+    "【Contact recommended】 Once {waitDays} days have passed, greet them lightly in {windowLabel}, {timeBand} with \"{contactStyle}\". {msgLen} is enough to keep it light."
+  ];
+
+  const STANCE_WAIT_EN = [
+    "【Waiting recommended】 Your chart is {strength}, so pushing first tends to put them on guard. Hold off for {waitDays} days, then deliver \"{contactStyle}\" just once when the {windowLabel} window opens.",
+    "【Waiting recommended】 Your {strength} energy can still feel heavy to them, so stay quiet for {waitDays} days. In {windowLabel}, {timeBand}, if they move first, answer briefly with \"{contactStyle}\".",
+    "【Waiting recommended】 Waiting is safer for the next {waitDays} days. If nothing comes by the end of {windowLabel}, send \"{contactStyle}\" once {timeAt}.",
+    "【Waiting recommended】 Strong day energy can backfire if you push first. Cool for {waitDays} days; in {windowLabel}, respond {timeAt} with \"{contactStyle}\" when they signal.",
+    "【Waiting recommended】 Hold off on contact for {waitDays} days. In {windowLabel}, {timeBand}, if they speak first or the air softens, receive it lightly with \"{contactStyle}\".",
+    "【Waiting recommended】 For now, watching the flow suits you better than leading. After {waitDays} days, if they signal during {windowLabel}, reply {timeAt} with \"{contactStyle}\".",
+    "【Waiting recommended】 A {strength} chart means they are already on the back foot. Leave {waitDays} days open; when they approach in {windowLabel}, answer warmly with \"{contactStyle}\".",
+    "【Waiting recommended】 Do not reach out first for {waitDays} days. If their side shows movement in {windowLabel}, {timeBand}, respond briefly with \"{contactStyle}\".",
+    "【Waiting recommended】 Give it room until {windowLabel}. If they signal first, answer {timeAt} with \"{contactStyle}\"; do not touch base before {waitDays} days have passed.",
+    "【Waiting recommended】 They still feel the weight of your {strength} energy. Watch for {waitDays} days, and if they open the door in {windowLabel}, answer lightly with \"{contactStyle}\"."
+  ];
+
+  const STANCE_B_EN = [
+    "When they reply, answer after {replyGap} — not instantly. If the conversation keeps going, suggest {place} for {meetDuration} and end without asking where things stand.",
+    "Signs to move closer: replies come within {replyGap}, they ask questions back, or they bring up a shared memory. Signs to pause: replies turn to one word or stop for several days.",
+    "If they answer within {replyGap} and keep the thread going, propose {place} for {meetDuration}. If three or more days pass in silence, pause for at least a week before one gentle follow-up.",
+    "A steady reply within {replyGap} is your cue; a question about your day is a second cue. Meet at {place} for {meetDuration}, and skip the 'what are we' talk.",
+    "Match their pace: reply after {replyGap}, no faster. When they suggest a time or place, meet at {place} for {meetDuration}. If replies thin out, let a week pass.",
+    "Good signs are replies inside {replyGap}, a returned joke, or 'how have you been'. If they stay polite and short for days, step back and wait a week. When it warms, {place} for {meetDuration} works.",
+    "Take it as a green light if they reply within {replyGap} and ask something back. Then {place} for {meetDuration}. If answers stay one-line, hold still for at least a week.",
+    "When their replies stay even across two or three exchanges, suggest {place} for {meetDuration}. If a reply takes days, do not send a second message — wait a full week.",
+    "A warm reply within {replyGap} plus a follow-up question means step closer. Choose {place}, keep it to {meetDuration}, and finish on a light note.",
+    "Reply after {replyGap}, mirror their length, and let them lead the next topic. If they go quiet for a week, pause; if they return, meet at {place} for {meetDuration}."
+  ];
+
+  const GENDER_NOTE_EN = [
+    "As a {genderWord} reader, when you offer a little room first, they are far less likely to dig in their heels.",
+    "When a {genderWord} reader like you sends a short hello first, they feel warmth before pressure.",
+    "They miss the way a {genderWord} voice like yours sounded, so one line from you opens their heart easily.",
+    "When a {genderWord} reader like you knocks first and still protects their pride, they answer far more easily.",
+    "They are shy about bowing first in front of a {genderWord} person like you — one first smile eases the air.",
+    "If a {genderWord} native like you waits without pushing, they come closer at their own pace.",
+    "They remember the gentleness of a {genderWord} reader like you and tend to write longer replies even to short notes.",
+    "When a {genderWord} native like you speaks calmly without leading with emotion, they stay open instead of defensive.",
+    "They are the kind who softens just knowing a {genderWord} reader like you found the courage to reach out first.",
+    "When a {genderWord} reader like you steps back and shows ease, they find a reason to come closer on their own."
+  ];
+
+  const CONTACT_STYLES_EN = [
+    "a single photo from a walk with one line of hello",
+    "a short two-or-three-sentence check-in text",
+    "a photo of their favorite snack and one short line",
+    "one line mentioning the neighborhood cafe you both liked",
+    "a line that recalls a song you used to listen to together",
+    "one old photo and two sentences of hello",
+    "a weather hello kept to three sentences or less",
+    "a one-line question about their favorite tea",
+    "a photo of a short handwritten note",
+    "one light question about their week with a single emoji"
+  ];
+
+  const MEET_PLACES_EN = [
+    "the neighborhood cafe you used to visit",
+    "a quiet walking path near your place",
+    "a bookshop cafe on a weekend morning",
+    "the small diner you both knew",
+    "a bench in the quiet park",
+    "a tiny tea room one stop away"
+  ];
+
+  const REPLY_GAPS_EN = ["3–4 hours", "half a day", "a day", "two days"];
+  const MSG_LENGTHS_EN = ["one sentence, 20 words or fewer", "two or three sentences, under 40 words", "two sentences, under 35 words", "one short sentence", "three sentences at most"];
+  const MEET_DURATIONS_EN = ["30 minutes", "40–60 minutes", "about an hour"];
+
+  const TIME_BANDS_EN = [
+    { label: "evening hours after work", kind: "weekday" },
+    { label: "weekend afternoons", kind: "weekend" },
+    { label: "weekday evenings around 8 pm", kind: "weekday" },
+    { label: "mornings between 10 am and noon", kind: "weekday" },
+    { label: "around lunchtime", kind: "weekday" },
+    { label: "around 9 pm", kind: "weekday" },
+    { label: "weekend mornings", kind: "weekend" },
+    { label: "weekday afternoons, 3–5 pm", kind: "weekday" }
+  ];
+  const WEEKDAY_EN_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  const RECOMMENDED_MSG_A_EN = [
+    "Hey — I happened to walk past a street we used to take and thought of you. How have you been?",
+    "How are you doing? It got much colder, so just a quick reminder to stay warm.",
+    "Have you been to that cafe we talked about? It crossed my mind the other day.",
+    "I've been curious how you are these days. Nothing serious — just checking in.",
+    "It's been quiet for a while — were you holding up okay? I thought of you now and then.",
+    "Wanted to say hi and see how you're doing. No rush to reply at all.",
+    "I've made peace with the past. If you ever want to ask me anything, feel free.",
+    "Sorry for the surprise message — nothing much, just wondering if you're doing well.",
+    "Something reminded me of you today. How are things on your end?",
+    "Been a while. The cold weather made me think of you, so I'm sending a quick hello."
+  ];
+
+  const RECOMMENDED_MSG_B_EN = [
+    "Just a small hello. Reply whenever it's easy — a single line is enough.",
+    "How's that new thing you started going? Curious how it's working out.",
+    "How are you? If anything's heavy, tell me — I'll listen like before.",
+    "The weather was nice today, so I walked the route we used to take. Hope you're well.",
+    "Please eat properly and don't overdo it. That's all I wanted to say.",
+    "That little diner we used to go to is still open. It reminded me of those days.",
+    "A song you used to like came on today and I felt like leaving a line.",
+    "Is work going okay these days? Just a long-overdue hello.",
+    "A song we listened to together came on and I stopped walking. Doing okay?",
+    "Have you been keeping to yourself lately? Just a light check-in."
+  ];
+
+  const RECOMMENDED_MSG_C_EN = [
+    "If you have time this weekend, let's grab a quiet cup of tea. No pressure if not.",
+    "If you're free around next weekend, I'd like to sit down and talk for a bit.",
+    "Do you have a few minutes to talk tonight? Short is fine.",
+    "Let's set the past aside for now — I'm just curious if you're doing well.",
+    "That cafe you liked is still there. Let's go together again sometime.",
+    "When you have time, a short tea sounds nice. Nothing formal.",
+    "If you have a free evening this weekend, let's talk for a bit. Late is fine too.",
+    "On days like today, I sometimes want to have tea without thinking about anything.",
+    "If you're doing better than I imagined, just tell me one line. I've been curious.",
+    "Reply whenever you feel like it. I just wanted to say hi and see how you are."
+  ];
+
+  const AVOID_A_EN = [
+    "Sending a long rush of late-night messages when emotions run high",
+    "Repeating 'how are you?' every few days out of impatience and pushing for an answer",
+    "Using cold, pointed lines to decide who was at fault in the past",
+    "Writing a long reply that assumes the worst from their silence",
+    "Opening with a new plan and rushing to 'let's start over' as a conclusion",
+    "Deliberately delaying replies for a day or more to test their reaction",
+    "Digging through every old argument to assign blame",
+    "Sending an impulsive message after drinks or late at night",
+    "Interrogating their daily schedule and whereabouts again and again",
+    "Letting a single short reply swing your mood and tone all day"
+  ];
+
+  const AVOID_B_EN = [
+    "Leaning on a strong chart to persuade them or refusing to bend your own position",
+    "Sending one message after another because you are anxious about a slow reply",
+    "Trying to lock in a meeting date before they have had time to settle",
+    "Swallowing every hurt and then pouring it all out at once",
+    "Checking their social media constantly while contact is quiet and feeding your anxiety",
+    "Threatening to end the conversation the moment their reaction differs from what you hoped",
+    "Reading their words only your own way and drawing hard lines",
+    "Bringing up getting back together in the very first conversation",
+    "Asking mutual friends to dig into their private life",
+    "Acting entitled because you reached out first and they should answer"
+  ];
+
+  const AVOID_C_EN = [
+    "Ignoring their pride or using words that make them feel dismissed",
+    "Brushing off old hurts as 'in the past' when they bring them up",
+    "Asking directly about their current dating life or checking through others",
+    "Interrogating them about the breakup and demanding accountability at the first meeting",
+    "Checking their online status to keep score of how late they replied",
+    "Commenting on their looks or lifestyle as if grading them",
+    "Naming a date for reconnecting in the same breath as saying you miss them",
+    "Passing on your fear that they might be seeing someone else",
+    "Relying only on their friends or family for news and passing messages through them",
+    "Asking for constant reassurance because of a wound from the past"
+  ];
+
+  const AVOID_D_EN = [
+    "Letting their reply speed decide the rhythm of your entire day",
+    "Losing sleep and skipping meals while waiting for a message",
+    "Putting your own work and plans aside to track their updates",
+    "Trying to 'run into' them by following their usual route",
+    "Saving their posts and rereading them for hidden meanings",
+    "Repeating the same complaints to family and friends until they wear out too",
+    "Checking your phone until midnight out of fear the reconnection won't happen",
+    "Letting one remark from them swing your feelings all day long",
+    "Neglecting your own routine while waiting for them to show interest",
+    "Rushing expensive gifts or gestures to speed up a reunion"
+  ];
+
+  const SHEET_ENERGY_EN = [
+    "Your {dayElem} core is steady; they remember the warmth of your {maxElem} side.",
+    "Their heart still leans your way while they look for the right moment.",
+    "They are waiting for a light cue from you rather than pushing forward.",
+    "Old tension has faded; the good memories are doing the talking now.",
+    "They feel the weight of your {strength} energy but have not closed the door.",
+    "Your {minElem} reserve looks thin to them, so they step carefully.",
+    "Quiet consistency is what they recall most clearly about you.",
+    "They think of your {maxElem} energy and wonder whether to reach out.",
+    "They keep replaying small, ordinary moments you shared.",
+    "The bond is not closed; they are gauging whether you are still open."
+  ];
+
+  const SHEET_MATCH_EN = [
+    "A steady partner who keeps small promises; start at {place} for {meetDuration}.",
+    "Look for even habits and gentle follow-through; {place} shows it best.",
+    "Practical warmth suits your {dayElem} core; meet at {place} for {meetDuration}.",
+    "Someone unhurried and reliable fits your {strength} chart; {place} keeps it easy.",
+    "A calm listener fits you better than a grand gesture; try {place}.",
+    "They will notice your {maxElem} side; a short talk at {place} brings it out.",
+    "Choose someone consistent over exciting; {place} for {meetDuration} is a good test.",
+    "The fit is grounding and honest; meet at {place} for {meetDuration}.",
+    "A partner who respects your {strength} pace; {place} is the natural setting.",
+    "Steady warmth over intensity; {place} for {meetDuration} lets it show."
+  ];
+
+  const SHEET_STANCE_EN = [
+    "Step closer when replies stay even; hold back when quiet stretches out.",
+    "Move forward if they ask questions back; pause when replies get short.",
+    "Take the lead gently when the tone warms; hold steady when it cools.",
+    "Lean in when they share daily details; ease off on polite-only replies.",
+    "Advance when they suggest a time; step back when they stay vague.",
+    "Reply after {replyGap}; step back if days pass in silence.",
+    "Go a step forward when they mirror your pace; stay calm when they slow.",
+    "Open up when they laugh or check in; hold still when they turn formal.",
+    "Step in after a warm reply; wait if answers stay one-line.",
+    "Move closer when their replies stay steady; hold when they go quiet."
+  ];
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "").replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars && vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m;
+    });
+  }
+
+  const PAYMENT_AMOUNT = 20;
+  const PAYPAL_CLIENT_ID = "BAAGSZmxPzoZ0jQM-GEIGLhFhHdGKDq-DMw-Beheag5D5CQPLZYD_H8bciHWcKXwXyw4lcMeo_RSOiyIAo"; // 여기에 PayPal Client ID를 입력하세요
+  const PAYPAL_CURRENCY = "USD";
+  const PAYPAL_AMOUNT = "20.00";
+  const PAYPAL_DESCRIPTION = "Reconnection Reading (Digital Report + Souvenir PDF)";
+  const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
+  const TEST_PW_PREFIX = "00";
+  const MAX_NAME_LEN = 20;
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "Card";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+  let cachedPaidReportBySig = {};
+  let paypalSdkPromise = null;
+  let paypalButtonsRendered = false;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isValidCalendarDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function getBirthDateInputError(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return "Please enter a valid birth date before previewing.";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!m) return "Please enter the birth date as year-month-day (for example, 1990-02-22).";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900) return "Please enter a birth date on or after January 1, 1900.";
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    if (!(dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da)) {
+      return "This date does not exist on the calendar. Please check your birth date.";
+    }
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (dt.getTime() > todayUtc) {
+      return "Future dates cannot be used as a birth date. Please enter today or an earlier date.";
+    }
+    return "";
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return false;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  function computeAgeYears(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return 0;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  /* Age humanization: for ages 17-19 or 70+, replace day-job/commute wording
+     with neutral evening wording. Other ages (20-69) stay exactly as written. */
+  function ageHumanizeTimeBand(label, ageYears) {
+    const age = Number(ageYears) || 0;
+    if (!((age >= 17 && age <= 19) || age >= 70)) return label;
+    return String(label)
+      .replace("evening hours after work", "evening hours")
+      .replace("after work", "evening hours")
+      .replace("workday", "weekday")
+      .replace("commute", "evening hours");
+  }
+
+  function showInputError(message) {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = message;
+    el.style.display = "block";
+  }
+
+  function clearInputError() {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = "";
+    el.style.display = "none";
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "Current Reconnection Energy & Flow" : "[Free Preview] Current Reconnection Hint";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function normalizeIdentitySignature(name, genderCode, dateStr, hourVal) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanDate = String(dateStr || "").trim();
+    const cleanHour = String(hourVal || "unknown").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailEnergy").innerText = "";
+    document.getElementById("detailTiming").innerText = "";
+    document.getElementById("detailMatch").innerText = "";
+    document.getElementById("detailStance").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetEnergy").innerHTML = "";
+    document.getElementById("sheetTiming").innerHTML = "";
+    document.getElementById("sheetMatch").innerHTML = "";
+    document.getElementById("sheetStance").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function clearPreviousResultOnInvalidInput(messageText) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem("saju_reunion_usa_report_data");
+      sessionStorage.removeItem("saju_reunion_usa_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("sajuMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    if (messageText) {
+      showInputError(messageText);
+      alert(messageText);
+    }
+  }
+
+  function lockForRepurchase(messageText) {
+    isReportUnlocked = false;
+    applyLockedPreviewHintsEn();
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    if (messageText) {
+      alert(messageText);
+    }
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "View Reconnection Reading" : "Preview Reconnection Reading";
+  }
+
+  function formatFullDateEn(dateObj) {
+    const mShort = dateObj.toLocaleString("en-US", { month: "short" });
+    const d = dateObj.getDate();
+    const y = dateObj.getFullYear();
+    const w = WEEKDAY_EN[dateObj.getDay()];
+    return mShort + " " + d + ", " + y + " (" + w + ")";
+  }
+
+  /* ── Five-element distribution: year/month/day/hour stems & branches (weighted hidden stems) → strongest/weakest element, day element, strong/weak chart ── */
+  function analyseElements(yGan, yJi, mGan, mJi, dGan, dJi, hourNum, isHourUnknown) {
+    const w = [0, 0, 0, 0, 0];
+    function addStem(g, wgt) { w[STEM_ELEM[g]] += wgt; }
+    function addBranch(j, wgt) {
+      const hid = BRANCH_HIDDEN[j];
+      for (let hi = 0; hi < hid.length; hi++) w[hid[hi].e] += wgt * hid[hi].w / 100;
+    }
+    addStem(yGan, 100); addBranch(yJi, 100);
+    addStem(mGan, 100); addBranch(mJi, 180);
+    addStem(dGan, 100); addBranch(dJi, 100);
+    if (!isHourUnknown) {
+      const hGan = ((dGan % 5) * 2 + hourNum) % 10;
+      addStem(hGan, 100); addBranch(hourNum % 12, 100);
+    }
+    const total = w[0] + w[1] + w[2] + w[3] + w[4];
+    const pct = w.map(function (v) { return Math.round(v / total * 100); });
+    let maxElement = 0, minElement = 0;
+    for (let ei = 1; ei < 5; ei++) {
+      if (w[ei] > w[maxElement]) maxElement = ei;
+      if (w[ei] < w[minElement]) minElement = ei;
+    }
+    const dayElement = STEM_ELEM[dGan];
+    const genElement = (dayElement + 4) % 5; /* the element that generates yours */
+    const support = Math.round((w[dayElement] + w[genElement]) / total * 100);
+    const strength = support >= 50 ? "strong" : "weak";
+    return { weights: w, pct: pct, maxElement: maxElement, minElement: minElement, dayElement: dayElement, support: support, strength: strength };
+  }
+
+  function addDaysEn(dt, n) {
+    return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+  }
+
+  function dayCycleOnDate(dt) {
+    const diff = Math.floor((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) - Date.UTC(1900, 0, 1)) / 86400000);
+    return ((10 + diff) % 60 + 60) % 60;
+  }
+
+  function enMonthPart(dt) {
+    const d = dt.getDate();
+    const part = d <= 10 ? "early " : (d <= 20 ? "mid-" : "late ");
+    return part + PDF_MONTHS_EN[dt.getMonth()];
+  }
+
+  function elemRelationEn(startElem, dayElement) {
+    const nm = ELEM_NAME_EN[startElem];
+    if (startElem === dayElement) return "the " + nm + " element doubles up with your own";
+    if ((startElem + 4) % 5 === dayElement) return "the " + nm + " element feeds your day stem";
+    if ((dayElement + 1) % 5 === startElem) return "your day stem flows outward into " + nm;
+    if ((startElem + 2) % 5 === dayElement) return "the " + nm + " element presses against your day stem";
+    return "your day stem takes the lead over " + nm;
+  }
+
+  /* Natural, human-sounding broad window (month/part + time-of-day band) and cooling-off days. */
+  function buildReunionTimingPlan(now, seed, strength, dayElement) {
+    const strong = (strength === "strong");
+    const waitSpan = strong ? 12 : 9;
+    const waitDays = (strong ? 12 : 6) + (seed % waitSpan);
+    const start = addDaysEn(now, waitDays);
+    const spanDays = 4 + (seed % 4);
+    const end = addDaysEn(start, spanDays);
+    const startCycle = dayCycleOnDate(start);
+    const startElem = STEM_ELEM[startCycle % 10];
+    const band = TIME_BANDS_EN[(startCycle + seed) % TIME_BANDS_EN.length];
+    const timeBand = band.label;
+    let weeklyDay;
+    if (band.kind === "weekend") {
+      weeklyDay = (startCycle % 2 === 0) ? "Saturday" : "Sunday";
+    } else {
+      weeklyDay = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][(startCycle + seed) % 5];
+    }
+    const mDay1 = 2 + (seed % 8);
+    let mDay2 = mDay1 + 3 + (seed % 3);
+    if (mDay2 > 28) mDay2 = mDay2 - 5;
+    const secondStart = addDaysEn(end, 14 + (seed % 8));
+    const secondEnd = addDaysEn(secondStart, 2 + (seed % 3));
+    const startLabel = enMonthPart(start);
+    const endLabel = enMonthPart(end);
+    const windowLabel = (startLabel === endLabel ? startLabel : startLabel + "–" + endLabel);
+    const secondStartLabel = enMonthPart(secondStart);
+    const secondEndLabel = enMonthPart(secondEnd);
+    const secondWindowLabel = (secondStartLabel === secondEndLabel ? secondStartLabel : secondStartLabel + "–" + secondEndLabel);
+    return {
+      waitDays: waitDays, spanDays: spanDays,
+      startLabel: startLabel, endLabel: endLabel, windowLabel: windowLabel,
+      secondWindowLabel: secondWindowLabel,
+      timeBand: timeBand, weeklyDay: weeklyDay,
+      mDay1: mDay1, mDay2: mDay2,
+      startElem: startElem, startElemName: ELEM_NAME_EN[startElem],
+      relation: elemRelationEn(startElem, dayElement)
+    };
+  }
+
+  /* Name validation: block names with no letters (digits/symbols only) */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "Please include at least one letter in the name.";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "Please keep your name or nickname to 20 characters or fewer.";
+  const NAME_BLOCKED_ERROR = "The name contains characters or patterns that are not allowed (<, >, @, script, or an email address).";
+  const NAME_SPACES_ONLY_ERROR = "Please enter a name with at least one letter, not spaces only.";
+  const NAME_REQUIRED_ERROR = "Please enter a name or nickname.";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (trimmed === "") return raw.length > 0 ? NAME_SPACES_ONLY_ERROR : NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "Please select a valid gender from the list.";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "Please select a valid calendar type from the list.";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "Please select a valid birth time from the list.";
+    }
+    return "";
+  }
+  function getLivePreviewMismatchMessage() {
+    if (!currentReportData) return "";
+    const liveName = (document.getElementById("userName").value || "").trim();
+    const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, document.getElementById("birthDate").value || "", document.getElementById("birthHour").value || "");
+    const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.dateStr, currentReportData.hourVal);
+    if (liveSig !== reportSig) return "Your inputs have changed. Please preview again before paying.";
+    return "";
+  }
+  function relockReportOnInputChange() {
+    if (!isReportUnlocked && !paidCustomerSignature) return;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    cachedPaidReportBySig = {};
+    try {
+      sessionStorage.removeItem("saju_reunion_usa_verified_payment");
+    } catch (e) {}
+    applyLockedPreviewHintsEn();
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+  }
+  function runPreview() {
+    const rawNameValue = document.getElementById("userName").value || "";
+    const rawNameInput = rawNameValue.trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "Male" : "Female";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    if (rawNameValue === "" && !dateStr) {
+      clearPreviousResultOnInvalidInput("Please enter a name or nickname and select a valid birth date.");
+      return;
+    }
+
+    if (rawNameValue === "") {
+      clearPreviousResultOnInvalidInput(NAME_REQUIRED_ERROR);
+      return;
+    }
+
+    const previewValidationError = getNameValidationError(rawNameValue) || getSelectValidationError();
+    if (previewValidationError) {
+      clearPreviousResultOnInvalidInput(previewValidationError);
+      return;
+    }
+
+    const dateInputError = getBirthDateInputError(dateStr);
+    if (dateInputError) {
+      clearPreviousResultOnInvalidInput(dateInputError);
+      return;
+    }
+    clearInputError();
+
+    if (isRestrictedUnder17(dateStr)) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">Age Restriction</div>';
+      document.getElementById("userSummaryTitle").innerText = rawNameInput + " (" + gender + ")";
+      document.getElementById("sajuMetaText").innerText = "Birth Date: " + dateStr + " · Restricted under age 17";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const name = rawNameInput;
+    const nextSig = normalizeIdentitySignature(name, genderCode, dateStr, hourVal);
+
+    if (cachedPaidReportBySig[nextSig]) {
+      currentReportData = Object.assign({}, cachedPaidReportBySig[nextSig], { name: name });
+      renderReportToDOM(currentReportData, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    clearDetailedDOM();
+
+    const parts = dateStr.split("-").map(Number);
+    const y = parts[0];
+    const m = parts[1];
+    const d = parts[2];
+
+    let cycleYear = y;
+    if (m === 1 || (m === 2 && d < 4)) cycleYear -= 1;
+    const yJi = ((cycleYear - 4) % 12 + 12) % 12;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const zodiac = ZODIAC_FRIENDLY_EN[yJi];
+    const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
+    const dayOhang = OHANG_EN[dGan] || "Earth";
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourLabel = isHourUnknown ? "Time: Not Set" : "Time: " + CLOCK_TIME_LABELS_EN[((hourNum % 12) + 12) % 12];
+
+    const now = new Date();
+    const isOddMonth = (m % 2 === 1);
+    const selectedDict = isOddMonth ? DICT_A_EN : DICT_B_EN;
+    const rec = selectedDict[ganjiShort] || selectedDict["갑자"];
+    const flowName = rec.flowName;
+
+    const monthLabel = ZODIAC_FRIENDLY_EN[(m + 1) % 12];
+    const sajuText =
+      zodiac + " Year · " + monthLabel + " Cycle · " + flowName +
+      " (" + dayOhang + ") · " + gender + " (" + hourLabel + ")";
+
+    /* ── four pillars: year/month stems & branches for the five-element distribution ── */
+    const yGan = ((cycleYear - 4) % 10 + 10) % 10;
+    const monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+    let solarMonth = m;
+    if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+    if (solarMonth <= 0) solarMonth += 12;
+    const mJi = (solarMonth + 1) % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    const hourBranch = isHourUnknown ? 6 : parseInt(hourVal, 10);
+
+    /* ── five elements: day element · strongest/weakest element · strong/weak chart ── */
+    const elem = analyseElements(yGan, yJi, mGan, mJi, dGan, dJi, hourBranch, isHourUnknown);
+    const dayElement = elem.dayElement;
+    const maxElement = elem.maxElement;
+    const minElement = elem.minElement;
+    const strength = elem.strength; /* "strong" | "weak" */
+    const sbit = (strength === "strong") ? 1 : 0;
+    const gbit = (genderCode === "M") ? 1 : 0;
+    const hourSeed = isHourUnknown ? 2 : hourBranch;
+    const genderOffset = gbit;
+    const seed = dayCycle * 7 + mJi * 5 + dJi * 3 + hourSeed * 11 + yJi * 2 + genderOffset;
+    /* sentence-selection index (0–9) blending elements, strong/weak chart, gender, strongest/weakest element and day pillar */
+    const mixBase = (5 * dayElement + 4 * sbit + 5 * gbit + 6 * maxElement + 8 * minElement + 6 * (seed % 10) + 5) % 10;
+    const mixBase2 = (5 * dayElement + 5 * sbit + 7 * gbit + 3 * maxElement + 4 * minElement + 8 * (seed % 10) + 4) % 10;
+    function pickIdx(salt, useAlt) { let x = (seed * 31 + salt * 163 + (useAlt ? 1544 : 0)) >>> 0; x = Math.imul(x ^ (x >>> 15), 0x2c1b3c6d); x = Math.imul(x ^ (x >>> 12), 0x297a2d39); x = (x ^ (x >>> 15)) >>> 0; return x % 1009; }
+    function pickFrom(arr, idx) { return arr[idx % arr.length]; }
+
+    const plan = buildReunionTimingPlan(now, seed, strength, dayElement);
+    plan.timeBand = ageHumanizeTimeBand(plan.timeBand, computeAgeYears(dateStr));
+    const isRecommendContact = (strength === "weak");
+    const contactStyle = pickFrom(CONTACT_STYLES_EN, pickIdx(1, true));
+    const place = pickFrom(MEET_PLACES_EN, pickIdx(2, false));
+    const replyGap = pickFrom(REPLY_GAPS_EN, pickIdx(3, true));
+    const msgLen = pickFrom(MSG_LENGTHS_EN, pickIdx(4, false));
+    const meetDuration = pickFrom(MEET_DURATIONS_EN, pickIdx(5, true));
+    const timingDisplay = plan.windowLabel + " · " + plan.timeBand;
+
+    const timeAt = (function (lbl) {
+      if (/^weekend/i.test(lbl) || /^weekday/i.test(lbl)) return "on " + lbl;
+      if (/^around/i.test(lbl)) return "at " + lbl;
+      if (/^evening/i.test(lbl) || /^mornings/i.test(lbl)) return "during the " + lbl;
+      return "in " + lbl;
+    })(plan.timeBand);
+
+    const tplVars = {
+      name: name,
+      gender: gender,
+      genderWord: gender.toLowerCase(),
+      timeAt: timeAt,
+      zodiac: zodiac,
+      ganjiShort: ganjiShort,
+      flowName: flowName,
+      dayElem: ELEM_NAME_EN[dayElement],
+      dayElemA: (dayElement === 2 ? "an " : "a ") + ELEM_NAME_EN[dayElement],
+      maxElem: ELEM_NAME_EN[maxElement],
+      maxElemA: (maxElement === 2 ? "an " : "a ") + ELEM_NAME_EN[maxElement],
+      minElem: ELEM_NAME_EN[minElement],
+      minElemA: (minElement === 2 ? "an " : "a ") + ELEM_NAME_EN[minElement],
+      strength: strength,
+      waitDays: plan.waitDays,
+      spanDays: plan.spanDays + 1,
+      windowLabel: plan.windowLabel,
+      startLabel: plan.startLabel,
+      secondWindowLabel: plan.secondWindowLabel,
+      timeBand: plan.timeBand,
+      weeklyDay: plan.weeklyDay,
+      mDay1: plan.mDay1,
+      mDay2: plan.mDay2,
+      startElemName: plan.startElemName,
+      relation: plan.relation,
+      contactStyle: contactStyle,
+      msgLen: msgLen,
+      replyGap: replyGap,
+      place: place,
+      meetDuration: meetDuration,
+      timingDisplay: timingDisplay
+    };
+
+    const previewSummaryLine =
+      applyTextTemplate(pickFrom(PREVIEW_OPENERS_EN, pickIdx(0, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(PREVIEW_STATES_EN, pickIdx(0, true)), tplVars);
+
+    const summaryEnergy = applyTextTemplate(pickFrom(MIND_SUMMARY_EN, pickIdx(3, false)), tplVars);
+    const detailEnergy =
+      applyTextTemplate(pickFrom(MIND_A_EN, pickIdx(4, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(MIND_B_EN, pickIdx(1, true)), tplVars) + " " +
+      applyTextTemplate(pickFrom(MIND_C_EN, pickIdx(5, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(GENDER_NOTE_EN, pickIdx(2, true)), tplVars);
+
+    const summaryTiming = pickFrom([
+      "Summary: Best contact window — {W} · {T} (after {D} days of cooling)",
+      "Summary: your reach-out window opens in {W}, {T}, once {D} cooling days have passed",
+      "Summary: wait {D} days, then aim for {W}, {T} for the strongest opening",
+      "Summary: the best time to reconnect is {W}, {T}, following {D} days of no contact",
+      "Summary: after {D} quiet days, {W} ({T}) is the window that favors contact",
+      "Summary: plan your first line for {W}, {T}, with {D} days of cooling first",
+      "Summary: {W} · {T} is the sweet spot once {D} days of cooling have gone by",
+      "Summary: give it {D} days, then use {W}, {T} as your best contact window",
+      "Summary: your clearest opening is {W}, {T}, after a {D}-day cooling period",
+      "Summary: hold off {D} days and reach out in {W}, {T}"
+    ], pickIdx(13, true)).replace("{W}", plan.windowLabel).replace("{T}", plan.timeBand).replace("{D}", String(plan.waitDays));
+    const detailTiming =
+      applyTextTemplate(pickFrom(TIMING_A_EN, pickIdx(3, true)), tplVars) + " " +
+      applyTextTemplate(pickFrom(TIMING_B_EN, pickIdx(6, false)), tplVars);
+
+    const summaryMatch = applyTextTemplate(pickFrom(SUMMARY_MATCH_EN, pickIdx(7, false)), tplVars);
+    const detailMatch =
+      applyTextTemplate(pickFrom(MATCH_A_EN, pickIdx(8, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(MATCH_B_EN, pickIdx(9, true)), tplVars);
+
+    const summaryStance = applyTextTemplate(pickFrom(SUMMARY_STANCE_EN, pickIdx(6, true)), tplVars);
+    const detailStance =
+      applyTextTemplate(pickFrom(isRecommendContact ? STANCE_CONTACT_EN : STANCE_WAIT_EN, isRecommendContact ? pickIdx(8, false) : pickIdx(5, true)), tplVars) + " " +
+      applyTextTemplate(pickFrom(STANCE_B_EN, pickIdx(9, false)), tplVars);
+
+    const summaryAction = isRecommendContact
+      ? pickFrom([
+          'Summary: Contact is favored — reach out in {W}, {T} with "{S}" and keep it to {L}.',
+          'Summary: reaching out is favored — {W}, {T} works best; open with "{S}" and stay within {L}.',
+          'Summary: make the first move in {W} during {T} with "{S}", kept to {L}.',
+          'Summary: contact gets the nod — send "{S}" in {W}, {T} and keep it to {L}.',
+          'Summary: you are better off reaching out: a short "{S}" in {W}, {T} ({L}) is the right approach.',
+          'Summary: the door opens if you knock — write "{S}" in {W}, {T}, no longer than {L}.',
+          'Summary: contact is the better play; use "{S}" in {W}, {T} and keep the note to {L}.',
+          'Summary: step forward in {W}, {T} with "{S}" — short and light at {L}.',
+          'Summary: reaching out now is favored: "{S}" in {W}, {T}, just {L}.',
+          'Summary: choose contact — a brief "{S}" in {W} around {T}, within {L}.'
+        ], pickIdx(14, true)).replace("{W}", plan.windowLabel).replace("{T}", plan.timeBand).replace("{S}", contactStyle).replace("{L}", msgLen)
+      : pickFrom([
+          'Summary: Waiting is favored — hold until {W}; if they signal first, reply briefly in {T}.',
+          'Summary: waiting gets the nod — let {W} arrive, and answer only briefly in {T} if they reach out first.',
+          'Summary: give it until {W} before doing anything; if their message comes first, keep your reply light in {T}.',
+          'Summary: hold back until {W}; should they signal first, a short reply in {T} is enough.',
+          'Summary: patience wins here — wait for {W}, and respond modestly in {T} only when they open the door.',
+          'Summary: rest your case until {W}; if they contact you first, answer briefly in {T}.',
+          'Summary: the better move is to wait through {W}; if they reach out first, keep your answer short in {T}.',
+          'Summary: do nothing until {W} — then, if they have signaled first, reply quietly in {T}.',
+          'Summary: let {W} come to you; only if they message first, reply in {T} with a line or two.',
+          'Summary: waiting is the stronger choice until {W}; if they break the silence, answer gently in {T}.'
+        ], pickIdx(15, true)).replace("{W}", plan.windowLabel).replace("{T}", plan.timeBand);
+
+    const sheetEnergyText = applyTextTemplate(pickFrom(SHEET_ENERGY_EN, pickIdx(4, true)), tplVars);
+    const sheetMatchText = applyTextTemplate(pickFrom(SHEET_MATCH_EN, pickIdx(6, false)), tplVars);
+    const sheetStanceText = applyTextTemplate(pickFrom(SHEET_STANCE_EN, pickIdx(5, false)), tplVars);
+
+    const recommendedMessages = [
+      pickFrom(RECOMMENDED_MSG_A_EN, pickIdx(1, false)),
+      pickFrom(RECOMMENDED_MSG_B_EN, pickIdx(4, true)),
+      pickFrom(RECOMMENDED_MSG_C_EN, pickIdx(7, false))
+    ];
+    const avoidActions = [
+      pickFrom(AVOID_A_EN, pickIdx(6, true)),
+      pickFrom(AVOID_B_EN, pickIdx(8, true)),
+      pickFrom(AVOID_C_EN, pickIdx(2, false)),
+      pickFrom(AVOID_D_EN, pickIdx(9, true))
+    ];
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      dateStr: dateStr,
+      birthDisplay: dateStr,
+      hourVal: hourVal,
+      zodiac: zodiac,
+      ganjiShort: ganjiShort,
+      flowName: flowName,
+      dayOhang: dayOhang,
+      hourText: hourLabel,
+      saju: sajuText,
+      previewSummaryLine: previewSummaryLine,
+      summaryEnergy: summaryEnergy,
+      detailEnergy: detailEnergy,
+      summaryTiming: summaryTiming,
+      detailTiming: detailTiming,
+      timingDisplay: timingDisplay,
+      summaryMatch: summaryMatch,
+      detailMatch: detailMatch,
+      summaryStance: summaryStance,
+      detailStance: detailStance,
+      summaryAction: summaryAction,
+      sheetEnergyText: sheetEnergyText,
+      sheetMatchText: sheetMatchText,
+      sheetStanceText: sheetStanceText,
+      recommendedMessages: recommendedMessages,
+      avoidActions: avoidActions
+    };
+
+    try {
+      sessionStorage.setItem("saju_reunion_usa_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      renderReportToDOM(currentReportData, false);
+      document.getElementById("resultSection").style.display = "block";
+      lockForRepurchase("Your name, birth date, gender, or time of day changed after payment. Return to your original inputs to reopen that reading, or complete a new $20 checkout for updated details.");
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    renderReportToDOM(currentReportData, false);
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "Male" : "Female");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "Male" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) genderSelect.value = resolvedGenderCode;
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.zodiac || "") + ' · ' + escapeHtml(data.flowName || "") + '</div>';
+
+    document.getElementById("userSummaryTitle").innerText =
+      data.name + " (" + genderLabel + " · " + (data.zodiac || "") + ") Reconnection Reading";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    if (!includeFullDetails) {
+      applyLockedPreviewHintsEn();
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
+    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("summaryMatch").innerText = data.summaryMatch;
+    document.getElementById("summaryStance").innerText = data.summaryStance;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailEnergy").innerText = data.detailEnergy;
+    document.getElementById("detailTiming").innerText = data.detailTiming;
+    document.getElementById("detailMatch").innerText = data.detailMatch;
+    document.getElementById("detailStance").innerText = data.detailStance;
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">Copy</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText = data.name + " - Reconnection Key Summary";
+    document.getElementById("sheetEnergy").innerHTML =
+      "<strong>Current Flow:</strong> " + escapeHtml(data.sheetEnergyText || "");
+    document.getElementById("sheetTiming").innerHTML =
+      "<strong>Timing Window:</strong> " + escapeHtml((data.summaryTiming || "").replace(/^Summary:\s*/, ""));
+    document.getElementById("sheetMatch").innerHTML =
+      "<strong>Partner Fit &amp; Setting:</strong> " + escapeHtml(data.sheetMatchText || "");
+    document.getElementById("sheetStance").innerHTML =
+      "<strong>When to Step In vs. Pause:</strong> " + escapeHtml(data.sheetStanceText || "");
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>3 Starter Messages:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>3 Habits to Avoid:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "Copied";
+      setTimeout(function () { btnEl.innerText = prev || "Copy"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  /* ============================ 사주이모 소장용 기념품 PDF (표지 1장 + 전체 상세 풀이) ============================ */
+  var PDF_W = 1240;
+  var PDF_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_COVER_MUTED = "#7A634E";
+  var PDF_COVER_TITLE_COLOR = "#4A3321";
+  var PDF_COVER_DETAIL_COLOR = "#5C432D";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PDF_INK = "#2b231c";
+  var PDF_FONT = "Arial, 'Helvetica Neue', sans-serif";
+  var PDF_BRAND_TOP = "Saju Imo · Traditional Saju Reading";
+  var PDF_FOOTER_BRAND = "Saju Imo";
+  var PDF_DISCLAIMER = "This reading is for reference only. Please make important decisions using your own judgment.";
+  var PDF_PRODUCT_NAME = "Reconnection Reading";
+  var PDF_FILE_LABEL = "Reconnection Reading";
+  var PDF_FALLBACK_NAME = "Guest";
+  var PDF_SECTIONS = [
+    {
+      "title": "Current Reconnection Energy & Flow",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryEnergy",
+          "field": "summaryEnergy"
+        },
+        {
+          "type": "detail",
+          "id": "detailEnergy",
+          "field": "detailEnergy"
+        }
+      ]
+    },
+    {
+      "title": "When Reconnection Momentum Builds",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryTiming",
+          "field": "summaryTiming"
+        },
+        {
+          "type": "detail",
+          "id": "detailTiming",
+          "field": "detailTiming"
+        }
+      ]
+    },
+    {
+      "title": "Partner Traits That Fit & Places to Talk",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryMatch",
+          "field": "summaryMatch"
+        },
+        {
+          "type": "detail",
+          "id": "detailMatch",
+          "field": "detailMatch"
+        }
+      ]
+    },
+    {
+      "title": "Signals to Step Closer vs. Hold Back",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryStance",
+          "field": "summaryStance"
+        },
+        {
+          "type": "detail",
+          "id": "detailStance",
+          "field": "detailStance"
+        }
+      ]
+    },
+    {
+      "title": "Messages You Can Send & Habits to Avoid",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryAction",
+          "field": "summaryAction"
+        },
+        {
+          "type": "messages",
+          "id": "recommendedMessagesList",
+          "field": "recommendedMessages"
+        },
+        {
+          "type": "avoids",
+          "id": "avoidActionsList",
+          "field": "avoidActions"
+        }
+      ]
+    }
+  ];
+  var PDF_CARD_SPEC = {
+    "title": "Reconnection Key Summary",
+    "rows": [
+      {
+        "label": "Current Flow",
+        "kind": "field",
+        "field": "sheetEnergyText"
+      },
+      {
+        "label": "Timing Window",
+        "kind": "dom",
+        "id": "summaryTiming",
+        "field": "summaryTiming",
+        "stripPrefix": "Summary:"
+      },
+      {
+        "label": "Partner Fit & Setting",
+        "kind": "field",
+        "field": "sheetMatchText"
+      },
+      {
+        "label": "When to Step In vs. Pause",
+        "kind": "field",
+        "field": "sheetStanceText"
+      },
+      {
+        "label": "3 Starter Messages",
+        "kind": "items",
+        "id": "recommendedMessagesList",
+        "field": "recommendedMessages",
+        "numbered": true
+      },
+      {
+        "label": "3 Habits to Avoid",
+        "kind": "items",
+        "id": "avoidActionsList",
+        "field": "avoidActions",
+        "numbered": false
+      }
+    ]
+  };
+  var PDF_MARGIN_X = 96;
+  var PDF_BODY_TOP = 128;
+  var PDF_BODY_BOTTOM = 1592;
+  var PDF_DISCLAIMER_Y = 1622;
+  var PDF_FOOTER_RULE_Y = 1640;
+  var PDF_FOOTER_TEXT_Y = 1666;
+  var PDF_NO_LINE_START = "、。，．・：；？！,.;:!?)]}）］｝〕〉》」』】”’";
+  var PDF_NO_LINE_END = "([{（［｛〔〈《「『【“‘";
+  var PDF_HEADING_STYLE = { font: "bold 33px " + PDF_FONT, lh: 42, color: PDF_BROWN, spaceBefore: 16, spaceAfter: 4 };
+  var PDF_SUMMARY_STYLE = { font: "bold 24px " + PDF_FONT, lh: 32, color: "#735538", spaceBefore: 0, spaceAfter: 2 };
+  var PDF_DETAIL_STYLE = { font: "25px " + PDF_FONT, lh: 32, color: PDF_INK, spaceBefore: 0, spaceAfter: 6 };
+  var PDF_MSGITEM_STYLE = { font: "25px " + PDF_FONT, lh: 31, color: PDF_INK, spaceBefore: 0, spaceAfter: 4 };
+  var PDF_BULLETITEM_STYLE = { font: "25px " + PDF_FONT, lh: 31, color: PDF_INK, spaceBefore: 0, spaceAfter: 4 };
+  var PDF_CARDLABEL_STYLE = { font: "bold 23px " + PDF_FONT, lh: 30, color: PDF_BROWN, spaceBefore: 6, spaceAfter: 2 };
+  var PDF_CARDTEXT_STYLE = { font: "23px " + PDF_FONT, lh: 32, color: PDF_INK, spaceBefore: 0, spaceAfter: 4 };
+  var PDF_CARDITEM_STYLE = { font: "23px " + PDF_FONT, lh: 32, color: PDF_INK, spaceBefore: 0, spaceAfter: 2 };
+
+  function pdfPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function pdfCoverDateText(d) {
+    var h = d.getHours(); var ap = h < 12 ? "AM" : "PM"; var h12 = h % 12; if (h12 === 0) h12 = 12; return "Reading Date · " + PDF_MONTHS_EN[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12 + ":" + pdfPad2(d.getMinutes()) + " " + ap;
+  }
+
+  function pdfFooterDateText(d) {
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  function pdfCoverTitle(name) {
+    return name + "'s " + PDF_PRODUCT_NAME;
+  }
+
+  function pdfCoverBirthText(data) {
+    var p = pdfParseDateStr(data); if (p) return "Born " + PDF_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y; return "Born " + pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+  }
+
+  function pdfCoverDedication1(name) {
+    return "This reading was crafted exclusively for " + name + ".";
+  }
+
+  function pdfCoverDedication2(name) {
+    return "Please treasure it for years to come.";
+  }
+
+  function pdfParseDateStr(data) {
+    var ds = pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds);
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCleanText(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/\u00A0/g, " ").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
+  }
+
+  function pdfHtmlToText(html) {
+    var s = String(html || "");
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "\n");
+    s = s.replace(/<\/(p|div|li|h[1-6])>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+    s = s.replace(/[ \t]+/g, " ").replace(/\n\s+/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    return s;
+  }
+
+  function pdfDomText(id) {
+    try {
+      if (!id) return "";
+      var el = document.getElementById(id);
+      if (!el) return "";
+      var t = "";
+      if (typeof el.innerText === "string") t = el.innerText;
+      if (!t && typeof el.textContent === "string") t = el.textContent;
+      if (!t && el.innerHTML) t = pdfHtmlToText(el.innerHTML);
+      return pdfCleanText(t);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function pdfPick(id, fallback) {
+    var domText = pdfDomText(id);
+    if (domText) return domText;
+    return pdfCleanText(fallback);
+  }
+
+  function pdfPickList(domItems, dataItems) {
+    if (domItems && domItems.length) return domItems;
+    return Array.isArray(dataItems) ? dataItems : [];
+  }
+
+  function pdfDomHeadings() {
+    var out = [];
+    try {
+      if (document.querySelectorAll) {
+        var nodes = document.querySelectorAll("#lockedContent h4");
+        if (nodes && nodes.length) {
+          for (var i = 0; i < nodes.length; i++) {
+            var t = pdfCleanText(nodes[i].textContent || nodes[i].innerText || "");
+            if (t) out.push(t);
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomMsgTexts(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "recommendedMessagesList");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /class="msg-text"[^>]*>([\s\S]*?)<\/div>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomListItems(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /<li[^>]*>([\s\S]*?)<\/li>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfStripPrefix(text, prefix) {
+    var s = String(text === undefined || text === null ? "" : text).trim();
+    var p = String(prefix || "");
+    if (p && s.indexOf(p) === 0) {
+      return s.slice(p.length).replace(/^\s+/, "");
+    }
+    return s;
+  }
+
+  function pdfIsCjk(ch) {
+    var c = ch.charCodeAt(0);
+    return (
+      (c >= 0x1100 && c <= 0x11FF) ||
+      (c >= 0x2E80 && c <= 0x9FFF) ||
+      (c >= 0xAC00 && c <= 0xD7AF) ||
+      (c >= 0xF900 && c <= 0xFAFF) ||
+      (c >= 0xFF00 && c <= 0xFF60) ||
+      (c >= 0x3000 && c <= 0x30FF)
+    );
+  }
+
+  function pdfIsHangul(ch) {
+    var c = ch.charCodeAt(0);
+    return (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F);
+  }
+
+  function pdfSplitUnits(text) {
+    var units = [];
+    var buf = "";
+    function flushBuf() {
+      if (buf !== "") {
+        units.push(buf);
+        buf = "";
+      }
+    }
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === "\n") {
+        flushBuf();
+        units.push("\n");
+        continue;
+      }
+      if (ch === " " || ch === "\t") {
+        flushBuf();
+        units.push(" ");
+        continue;
+      }
+      if (pdfIsHangul(ch)) {
+        // Korean is wrapped by word (eojeol); a word wider than the line is hard-broken later.
+        buf += ch;
+      } else if (pdfIsCjk(ch)) {
+        flushBuf();
+        units.push(ch);
+      } else {
+        buf += ch;
+      }
+    }
+    flushBuf();
+    return units;
+  }
+
+  function pdfWrapText(ctx, text, maxWidth) {
+    var paragraphs = String(text === undefined || text === null ? "" : text).replace(/\r/g, "").split("\n");
+    var result = [];
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p];
+      if (para === "") {
+        continue;
+      }
+      var units = pdfSplitUnits(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        if (unit === "\n") {
+          if (line !== "") result.push(line.replace(/\s+$/, ""));
+          line = "";
+          continue;
+        }
+        if (unit === " ") {
+          if (line === "") continue;
+          line += " ";
+          continue;
+        }
+        if (ctx.measureText(unit).width > maxWidth) {
+          // A single word is wider than the line: hard-break it character by character.
+          if (line !== "") {
+            result.push(line.replace(/\s+$/, ""));
+            line = "";
+          }
+          for (var ci = 0; ci < unit.length; ci++) {
+            var chTest = line + unit.charAt(ci);
+            if (line !== "" && ctx.measureText(chTest).width > maxWidth) {
+              result.push(line);
+              line = unit.charAt(ci);
+            } else {
+              line = chTest;
+            }
+          }
+          continue;
+        }
+        var test = line + unit;
+        if (line !== "" && ctx.measureText(test).width > maxWidth) {
+          if (PDF_NO_LINE_START.indexOf(unit.charAt(0)) !== -1) {
+            // Punctuation that cannot begin a line stays at the end of the previous line.
+            result.push(test.replace(/\s+$/, ""));
+            line = "";
+            continue;
+          }
+          var carry = "";
+          var last = line.charAt(line.length - 1);
+          if (line.length > 1 && PDF_NO_LINE_END.indexOf(last) !== -1) {
+            carry = last;
+            line = line.slice(0, -1);
+          }
+          result.push(line.replace(/\s+$/, ""));
+          line = carry + unit;
+        } else {
+          line = test;
+        }
+      }
+      if (line !== "") result.push(line.replace(/\s+$/, ""));
+    }
+    return result;
+  }
+
+  function pdfSplitSentences(text) {
+    var s = String(text === undefined || text === null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      buf += ch;
+      var isEnd = (ch === "." || ch === "!" || ch === "?" || ch === "\u3002" || ch === "\uFF01" || ch === "\uFF1F");
+      if (isEnd) {
+        var next = (i + 1 < s.length) ? s.charAt(i + 1) : "";
+        if (next === "" || next === " ") {
+          while (i + 1 < s.length && /[\"”』）)\]」]/.test(s.charAt(i + 1))) {
+            i += 1;
+            buf += s.charAt(i);
+          }
+          out.push(buf.trim());
+          buf = "";
+        }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function pdfFitFontSizeLines(ctx, lines, weight, startSize, maxWidth, minSize) {
+    var size = startSize;
+    while (true) {
+      ctx.font = (weight ? weight + " " : "") + size + "px " + PDF_FONT;
+      var ok = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (ctx.measureText(lines[i]).width > maxWidth) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok || size <= minSize) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function pdfFitFontSize(ctx, text, weight, startSize, maxWidth, minSize) {
+    return pdfFitFontSizeLines(ctx, [text], weight, startSize, maxWidth, minSize);
+  }
+
+  function pdfBuildCoverCanvas(data, now) {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+
+    // 1. soft light beige background filling 100% of the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+
+    // 2. double thin crisp brown border (outer / inner), matching the sample cover
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var centerX = PDF_W / 2;
+    var maxTextW = 0.84 * PDF_W;
+    ctx.textAlign = "center";
+
+    // 3. top small muted brown text (y = 0.19H)
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 30px " + PDF_FONT;
+    ctx.fillText(PDF_BRAND_TOP, centerX, 0.19 * PDF_H);
+
+    // 4. center large bold dark brown title: {name} + product name (y = 0.32H)
+    var title = pdfCoverTitle(name);
+    var titleSize = pdfFitFontSize(ctx, title, "bold", 72, maxTextW, 26);
+    ctx.font = "bold " + titleSize + "px " + PDF_FONT;
+    ctx.fillStyle = PDF_COVER_TITLE_COLOR;
+    var titleLines = pdfWrapText(ctx, title, maxTextW);
+    var titleLh = Math.round(titleSize * 1.22);
+    var titleY = 0.32 * PDF_H;
+    var titleStartY = titleY - (titleLines.length - 1) * titleLh / 2;
+    for (var i = 0; i < titleLines.length; i++) {
+      ctx.fillText(titleLines[i], centerX, titleStartY + i * titleLh);
+    }
+
+    // 5. buyer birth date, medium brown (y = 0.385H)
+    ctx.fillStyle = PDF_COVER_DETAIL_COLOR;
+    ctx.font = "400 36px " + PDF_FONT;
+    ctx.fillText(pdfCoverBirthText(data || {}), centerX, 0.385 * PDF_H);
+
+    // 6. reading generated date and time with prefix, medium brown (y = 0.425H)
+    ctx.font = "400 33px " + PDF_FONT;
+    ctx.fillText(pdfCoverDateText(now), centerX, 0.425 * PDF_H);
+
+    // 7. two-line dedication at the bottom, small muted brown (y = 0.84H / 0.875H)
+    var ded1 = pdfCoverDedication1(name);
+    var ded2 = pdfCoverDedication2(name);
+    var dedSize = pdfFitFontSizeLines(ctx, [ded1, ded2], "", 32, maxTextW, 20);
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 " + dedSize + "px " + PDF_FONT;
+    ctx.fillText(ded1, centerX, 0.84 * PDF_H);
+    ctx.fillText(ded2, centerX, 0.875 * PDF_H);
+
+    ctx.textAlign = "left";
+    return canvas;
+  }
+
+  function pdfCreateBodyPage() {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+    // Unified body page style: same beige background and double brown border as the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+    return { canvas: canvas, ctx: ctx };
+  }
+
+  function pdfCollectBlocks(data) {
+    data = data || {};
+    var blocks = [];
+    var secs = PDF_SECTIONS || [];
+    var titles = [];
+    for (var t = 0; t < secs.length; t++) titles.push(secs[t].title);
+
+    var headings = pdfDomHeadings();
+    if (headings.length === titles.length) {
+      for (var h = 0; h < headings.length; h++) {
+        var cleaned = String(headings[h]).replace(/^\s*[0-9０-９]+\s*[.)．、:：]\s*/, "").trim();
+        if (cleaned) titles[h] = cleaned;
+      }
+    }
+
+    var number = 0;
+    function addHeading(title) {
+      number += 1;
+      blocks.push({ kind: "heading", text: number + ". " + title });
+    }
+
+    for (var s = 0; s < secs.length; s++) {
+      addHeading(titles[s]);
+      var bl = secs[s].blocks || [];
+      for (var b = 0; b < bl.length; b++) {
+        var spec = bl[b];
+        if (spec.type === "summary") {
+          var st = pdfPick(spec.id, data[spec.field]);
+          if (st) blocks.push({ kind: "summary", text: st });
+        } else if (spec.type === "detail") {
+          var dt = pdfPick(spec.id, data[spec.field]);
+          if (dt) blocks.push({ kind: "detail", text: dt });
+        } else if (spec.type === "messages" || spec.type === "avoids") {
+          var domItems = (spec.type === "messages") ? pdfDomMsgTexts(spec.id) : pdfDomListItems(spec.id);
+          var items = pdfPickList(domItems, data[spec.field]);
+          for (var k = 0; k < items.length; k++) {
+            var it = pdfCleanText(items[k]);
+            if (!it) continue;
+            if (spec.type === "messages") {
+              blocks.push({ kind: "msgitem", index: k + 1, text: it });
+            } else {
+              blocks.push({ kind: "bulletitem", text: it });
+            }
+          }
+        }
+      }
+    }
+
+    /* Final numbered section: the one-sheet summary card inside #lockedContent */
+    if (PDF_CARD_SPEC && PDF_CARD_SPEC.rows && PDF_CARD_SPEC.rows.length) {
+      addHeading(PDF_CARD_SPEC.title);
+      var rows = PDF_CARD_SPEC.rows;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        if (row.kind === "items") {
+          var domList = pdfDomListItems(row.id || "");
+          var arr = pdfPickList(domList, data[row.field]);
+          blocks.push({ kind: "cardlabel", text: row.label });
+          for (var m = 0; m < arr.length; m++) {
+            var itemText = pdfCleanText(arr[m]);
+            if (!itemText) continue;
+            blocks.push({ kind: "carditem", index: row.numbered ? (m + 1) : 0, text: itemText });
+          }
+          continue;
+        }
+        var val = "";
+        if (row.kind === "field") {
+          val = pdfCleanText(data[row.field]);
+        } else {
+          val = pdfPick(row.id, data[row.field]);
+        }
+        if (row.stripPrefix) {
+          val = pdfStripPrefix(val, row.stripPrefix);
+        }
+        if (!val) continue;
+        blocks.push({ kind: "cardlabel", text: row.label });
+        blocks.push({ kind: "cardtext", text: val });
+      }
+    }
+    return blocks;
+  }
+
+  function pdfBuildChunks(measureCtx, blocks) {
+    var chunks = [];
+    var contentW = PDF_W - PDF_MARGIN_X * 2;
+    var itemX = PDF_MARGIN_X + 10;
+
+    function pushHeading(text) {
+      var style = PDF_HEADING_STYLE;
+      measureCtx.font = style.font;
+      var lines = pdfWrapText(measureCtx, text, contentW);
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+      chunks.push({
+        kind: "heading", lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter, keepWithNext: true
+      });
+    }
+
+    function pushParagraph(kind, text, style, noSplit) {
+      var sentences = noSplit ? [String(text)] : pdfSplitSentences(text);
+      for (var i = 0; i < sentences.length; i++) {
+        measureCtx.font = style.font;
+        var lines = pdfWrapText(measureCtx, sentences[i], contentW);
+        if (!lines.length) continue;
+        var lined = [];
+        for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+        chunks.push({
+          kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+          spaceBefore: (i === 0) ? style.spaceBefore : 0,
+          spaceAfter: (i === sentences.length - 1) ? style.spaceAfter : 0
+        });
+      }
+    }
+
+    function pushItem(kind, prefix, text, style) {
+      measureCtx.font = style.font;
+      var prefixW = measureCtx.measureText(prefix).width;
+      var wrapW = contentW - 10 - prefixW;
+      var lines = pdfWrapText(measureCtx, prefix + text, wrapW);
+      if (!lines.length) return;
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) {
+        lined.push({ text: lines[l], x: (l === 0) ? itemX : itemX + prefixW });
+      }
+      chunks.push({
+        kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter
+      });
+    }
+
+    for (var i = 0; i < blocks.length; i++) {
+      var blk = blocks[i];
+      if (blk.kind === "heading") {
+        pushHeading(blk.text);
+      } else if (blk.kind === "summary") {
+        pushParagraph("summary", blk.text, PDF_SUMMARY_STYLE);
+      } else if (blk.kind === "detail") {
+        pushParagraph("detail", blk.text, PDF_DETAIL_STYLE);
+      } else if (blk.kind === "msgitem") {
+        pushItem("msgitem", blk.index + ") ", blk.text, PDF_MSGITEM_STYLE);
+      } else if (blk.kind === "bulletitem") {
+        pushItem("bulletitem", "\u2022 ", blk.text, PDF_BULLETITEM_STYLE);
+      } else if (blk.kind === "cardlabel") {
+        pushParagraph("cardlabel", blk.text, PDF_CARDLABEL_STYLE, true);
+      } else if (blk.kind === "cardtext") {
+        pushParagraph("cardtext", blk.text, PDF_CARDTEXT_STYLE);
+      } else if (blk.kind === "carditem") {
+        if (blk.index > 0) {
+          pushItem("carditem", blk.index + ") ", blk.text, PDF_CARDITEM_STYLE);
+        } else {
+          pushItem("carditem", "\u2022 ", blk.text, PDF_CARDITEM_STYLE);
+        }
+      }
+    }
+    return chunks;
+  }
+
+  function pdfFlowBodyPages(chunks, firstBodyPage) {
+    var pages = [];
+    var cur = null;
+    var y = 0;
+
+    function startPage(initial) {
+      cur = initial || pdfCreateBodyPage();
+      pages.push(cur);
+      y = PDF_BODY_TOP;
+    }
+    function canFit(yStart, chunk) {
+      if (!chunk.lines.length) return true;
+      return (yStart + (chunk.lines.length - 1) * chunk.lh) <= PDF_BODY_BOTTOM;
+    }
+    startPage(firstBodyPage);
+
+    for (var i = 0; i < chunks.length; i++) {
+      var chunk = chunks[i];
+      if (!chunk.lines.length) continue;
+
+      var yWithSpace = (y > PDF_BODY_TOP) ? (y + chunk.spaceBefore) : y;
+      var needBreak = false;
+
+      if (!canFit(yWithSpace, chunk) && y > PDF_BODY_TOP) {
+        needBreak = true;
+      }
+      if (!needBreak && chunk.keepWithNext && i + 1 < chunks.length) {
+        var next = chunks[i + 1];
+        var yAfterHeading = yWithSpace + chunk.lines.length * chunk.lh + (chunk.spaceAfter || 0);
+        if (yAfterHeading + (next.lines.length - 1) * next.lh > PDF_BODY_BOTTOM) {
+          if (y > PDF_BODY_TOP) needBreak = true;
+        }
+      }
+      if (needBreak) {
+        startPage();
+        yWithSpace = y;
+      }
+
+      y = yWithSpace;
+      for (var li = 0; li < chunk.lines.length; li++) {
+        if (li > 0 && y > PDF_BODY_BOTTOM) {
+          startPage();
+          y = PDF_BODY_TOP;
+        }
+        var ctx = cur.ctx;
+        ctx.fillStyle = chunk.color;
+        ctx.font = chunk.font;
+        ctx.textAlign = "left";
+        ctx.fillText(chunk.lines[li].text, chunk.lines[li].x, y);
+        if (chunk.kind === "heading" && li === chunk.lines.length - 1) {
+          ctx.strokeStyle = "#D8C6B2";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(PDF_MARGIN_X, y + 14);
+          ctx.lineTo(PDF_W - PDF_MARGIN_X, y + 14);
+          ctx.stroke();
+        }
+        y += chunk.lh;
+      }
+      y += chunk.spaceAfter;
+    }
+    return pages;
+  }
+
+  function pdfDrawBodyFooters(bodyPages, totalPages, data, footerDate) {
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var leftText = name + " \u00B7 " + footerDate + " \u00B7 " + PDF_FOOTER_BRAND;
+    for (var i = 0; i < bodyPages.length; i++) {
+      var ctx = bodyPages[i].ctx;
+      if (i === bodyPages.length - 1) {
+        // Reference disclaimer at the bottom of the last body page, above the footer
+        ctx.fillStyle = "#7a6450";
+        var disclaimerSize = pdfFitFontSize(ctx, PDF_DISCLAIMER, "", 20, PDF_W - PDF_MARGIN_X * 2, 14);
+        ctx.font = disclaimerSize + "px " + PDF_FONT;
+        ctx.textAlign = "center";
+        ctx.fillText(PDF_DISCLAIMER, PDF_W / 2, PDF_DISCLAIMER_Y);
+        ctx.textAlign = "left";
+      }
+      ctx.strokeStyle = "#D8C6B2";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.lineTo(PDF_W - PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7a6450";
+      ctx.font = "22px " + PDF_FONT;
+      ctx.textAlign = "left";
+      ctx.fillText(leftText, PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "right";
+      ctx.fillText((i + 2) + " / " + totalPages, PDF_W - PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "left";
+    }
+  }
+
+  function renderSouvenirPdfPages(data) {
+    if (!data) {
+      throw new Error("Report data unavailable");
+    }
+    var now = new Date();
+    var coverCanvas = pdfBuildCoverCanvas(data, now);
+
+    var blocks = pdfCollectBlocks(data);
+    var firstBodyPage = pdfCreateBodyPage();
+    var chunks = pdfBuildChunks(firstBodyPage.ctx, blocks);
+    var bodyPages = pdfFlowBodyPages(chunks, firstBodyPage);
+    var totalPages = 1 + bodyPages.length;
+    pdfDrawBodyFooters(bodyPages, totalPages, data, pdfFooterDateText(now));
+
+    var canvases = [coverCanvas];
+    for (var i = 0; i < bodyPages.length; i++) {
+      canvases.push(bodyPages[i].canvas);
+    }
+    return canvases;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpegPages(pageImages) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const pageCount = pageImages.length;
+    const encoder = new TextEncoder();
+
+    const chunks = [];
+    let totalLen = 0;
+    const offsets = {};
+
+    function pushChunk(data) {
+      const arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function beginObj(num) {
+      offsets[num] = totalLen;
+      pushChunk(num + " 0 obj\n");
+    }
+    function endObj() {
+      pushChunk("endobj\n");
+    }
+
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    const kids = [];
+    for (let pi = 0; pi < pageCount; pi++) {
+      kids.push((3 + pi * 3) + " 0 R");
+    }
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (let i = 0; i < pageCount; i++) {
+      const img = pageImages[i];
+      const jpegBytes = img.bytes;
+      const imgWidth = img.width;
+      const imgHeight = img.height;
+      const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      const drawW = (imgWidth * scale).toFixed(2);
+      const drawH = (imgHeight * scale).toFixed(2);
+      const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      const contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      const contentBytes = encoder.encode(contentStr);
+
+      const pageObj = 3 + i * 3;
+      const imgObj = 4 + i * 3;
+      const contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    const xrefOffset = totalLen;
+    const objCount = 2 + pageCount * 3;
+    let tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (let n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
+    }
+    return merged;
+  }
+
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+
+  function downloadReunionOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("Complete checkout first to download the Souvenir PDF.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = pdfFileSafePart(currentReportData.name, PDF_FALLBACK_NAME);
+    const fileName = safeName + "_Reconnection_Reading_SajuImo.pdf";
+
+    try {
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pageImages = [];
+      for (let pi = 0; pi < canvases.length; pi++) {
+        const jpegDataUrl = canvases[pi].toDataURL("image/jpeg", 0.92);
+        pageImages.push({ bytes: dataUrlToUint8Array(jpegDataUrl), width: canvases[pi].width, height: canvases[pi].height });
+      }
+      const pdfBytes = buildPdfWithEmbeddedJpegPages(pageImages);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB · 1 cover page + " + (canvases.length - 1) + " reading pages, " + canvases.length + " pages in total) generated and download started. Keep it as a keepsake for years to come.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = "Could not generate the PDF file. Please try again in Safari or Chrome.";
+      }
+    }
+  }
+
+  function setPayPalStatus(message, isError) {
+    const statusEl = document.getElementById("paypal-status");
+    if (!statusEl) return;
+    statusEl.innerText = message || "";
+    statusEl.className = isError ? "paypal-status paypal-status-error" : "paypal-status";
+  }
+
+  function getPaymentGuardError() {
+    if (isPaying) return "Your payment is already being processed. Please wait a moment.";
+    if (isReportUnlocked) return "This reading is already unlocked.";
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) return liveNameError;
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) return liveSelectError;
+    if (!currentReportData || !currentReportData.name) return "Please run the reconnection preview first.";
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) return previewMismatch;
+    if (isRestrictedUnder17(currentReportData.dateStr)) return "Detailed readings are not available for users under age 17.";
+    const consentEl = document.getElementById("payConsentCheck");
+    if (consentEl && !consentEl.checked) return "Please confirm the digital delivery and refund terms.";
+    return "";
+  }
+
+  function loadPayPalSdk() {
+    if (window.paypal && typeof window.paypal.Buttons === "function") {
+      return Promise.resolve(window.paypal);
+    }
+    if (paypalSdkPromise) return paypalSdkPromise;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      return Promise.reject(new Error("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons."));
+    }
+    paypalSdkPromise = new Promise(function (resolve, reject) {
+      const existing = document.getElementById("paypal-sdk-script");
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === "function") {
+          resolve(window.paypal);
+          return;
+        }
+        existing.addEventListener("load", function () {
+          if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+          else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+        });
+        existing.addEventListener("error", function () {
+          paypalSdkPromise = null;
+          reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.async = true;
+      script.onload = function () {
+        if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+        else reject(new Error("PayPal SDK loaded but paypal.Buttons is unavailable."));
+      };
+      script.onerror = function () {
+        paypalSdkPromise = null;
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (e) {}
+        reject(new Error("Failed to load the PayPal JS SDK. Please check your connection and try again."));
+      };
+      document.body.appendChild(script);
+    });
+    return paypalSdkPromise;
+  }
+
+  function completePayPalPayment(orderData, details) {
+    if (details && details.status && String(details.status).toUpperCase() !== "COMPLETED") {
+      isPaying = false;
+      setPayPalStatus("PayPal did not complete the payment (status: " + details.status + "). Your reading remains locked.", true);
+      return;
+    }
+    try {
+      const unit = details && details.purchase_units && details.purchase_units[0];
+      const capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+      const capturedAmount = capture && capture.amount;
+      if (capturedAmount && (String(capturedAmount.currency_code) !== PAYPAL_CURRENCY || Number(capturedAmount.value) !== Number(PAYPAL_AMOUNT))) {
+        isPaying = false;
+        setPayPalStatus("The captured PayPal amount did not match " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ". Your reading remains locked; please contact support.", true);
+        return;
+      }
+    } catch (e) {}
+    if (!currentReportData || !currentReportData.name) {
+      isPaying = false;
+      setPayPalStatus("Your reading session has expired. Please run the preview again to reopen your reading.", true);
+      return;
+    }
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+    const paypalOrderId = (details && details.id) ? String(details.id) : ((orderData && orderData.orderID) ? String(orderData.orderID) : ("PAYPAL_" + Date.now()));
+    let payerName = "";
+    try {
+      if (details && details.payer && details.payer.name) {
+        payerName = [details.payer.name.given_name, details.payer.name.surname].filter(Boolean).join(" ");
+      }
+    } catch (e) {}
+
+    cachedPaidReportBySig[buyerSig] = JSON.parse(JSON.stringify(currentReportData));
+
+    try {
+      sessionStorage.setItem("saju_reunion_usa_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_reunion_usa_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: paypalOrderId,
+        amount: PAYMENT_AMOUNT,
+        currency: PAYPAL_CURRENCY,
+        paypalAmount: PAYPAL_AMOUNT,
+        method: "PAYPAL",
+        methodLabel: "PayPal",
+        paypalOrderId: paypalOrderId,
+        paypalStatus: details && details.status ? details.status : "COMPLETED",
+        payerName: payerName,
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    isPaying = false;
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("Payment completed. Your full reconnection reading is now unlocked.");
+  }
+
+  function setupPayPalCheckout() {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      container.innerHTML = "";
+      paypalButtonsRendered = false;
+      setPayPalStatus("PayPal Client ID is not set yet. Enter PAYPAL_CLIENT_ID in the script to activate live/sandbox PayPal buttons.", false);
+      return;
+    }
+    setPayPalStatus("Loading PayPal checkout...", false);
+    loadPayPalSdk().then(function (paypal) {
+      if (isReportUnlocked) return;
+      if (paypalButtonsRendered) {
+        setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ".", false);
+        return;
+      }
+      container.innerHTML = "";
+      const buttons = window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "paypal" },
+        onClick: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            alert(guardError);
+            setPayPalStatus(guardError, true);
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
+          return (actions && typeof actions.resolve === "function") ? actions.resolve() : true;
+        },
+        createOrder: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            setPayPalStatus(guardError, true);
+            throw new Error(guardError);
+          }
+          isPaying = true;
+          setPayPalStatus("Opening PayPal checkout...", false);
+          const orderRequest = {
+            purchase_units: [{
+              description: PAYPAL_DESCRIPTION,
+              amount: { currency_code: PAYPAL_CURRENCY, value: PAYPAL_AMOUNT }
+            }]
+          };
+          const orderPromise = actions.order.create(orderRequest);
+          if (orderPromise && typeof orderPromise.catch === "function") {
+            return orderPromise.catch(function (err) {
+              isPaying = false;
+              throw err;
+            });
+          }
+          return orderPromise;
+        },
+        onApprove: function (data, actions) {
+          setPayPalStatus("Confirming your payment with PayPal...", false);
+          return actions.order.capture().then(function (details) {
+            completePayPalPayment(data, details);
+          }, function (err) {
+            isPaying = false;
+            setPayPalStatus("PayPal payment could not be captured: " + (err && err.message ? err.message : "Please try again."), true);
+          });
+        },
+        onCancel: function () {
+          isPaying = false;
+          setPayPalStatus("PayPal checkout was canceled. Your reading is still locked; you can try again whenever you are ready.", false);
+        },
+        onError: function (err) {
+          isPaying = false;
+          setPayPalStatus("PayPal payment failed: " + (err && err.message ? err.message : "Please try again."), true);
+        }
+      });
+      const renderResult = buttons.render('#paypal-button-container');
+      if (renderResult && typeof renderResult.catch === "function") {
+        renderResult.catch(function (err) {
+          paypalButtonsRendered = false;
+          isPaying = false;
+          setPayPalStatus("PayPal buttons could not be displayed: " + (err && err.message ? err.message : "Please try again."), true);
+        });
+      }
+      paypalButtonsRendered = true;
+      setPayPalStatus("PayPal checkout is ready. Click the PayPal button to pay " + PAYPAL_CURRENCY + " " + PAYPAL_AMOUNT + ".", false);
+    }).catch(function (err) {
+      paypalButtonsRendered = false;
+      setPayPalStatus(err && err.message ? err.message : "Failed to load the PayPal JS SDK. Please try again.", true);
+    });
+  }
+
+  function openPayModal() {
+    if (isReportUnlocked) { return; }
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      clearPreviousResultOnInvalidInput(liveNameError);
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      clearPreviousResultOnInvalidInput(liveSelectError);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("Please run the reconnection preview first.");
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("Detailed readings are not available for users under age 17.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "Male" : "Female");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "Applicant: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    document.getElementById("payModal").style.display = "flex";
+    setupPayPalCheckout();
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "Male" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.dateStr,
+        currentReportData.hourVal
+      );
+      cachedPaidReportBySig[paidCustomerSignature] = JSON.parse(JSON.stringify(currentReportData));
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
+      bodyEl.innerText =
+        "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable Souvenir PDF. Detailed readings are restricted for users under age 17.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
+        "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
+        "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "Privacy Policy (ByteBean Co., Ltd.)";
+      bodyEl.innerText =
+        "1. Information Collected\nTo deliver readings, process payments, and respond to inquiries, we may collect name or nickname, gender, birth date, optional time of day, order details, receipt references, and contact details.\n\n" +
+        "2. Purpose of Use\nGenerating and delivering readings, verifying payments and refunds, issuing receipts, and maintaining service reliability.\n\n" +
+        "3. Payment Processing Delegation\nTo support payment processing, payment handling and settlement integration may be delegated to contracted payment gateway partners.\n\n" +
+        "4. Retention & Deletion\nInformation is retained only as needed for service delivery or statutory record-keeping periods and deleted securely thereafter.\n\n" +
+        "5. Contact\nPrivacy inquiries for ByteBean Co., Ltd.: bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadReunionOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "payConsentCheck"];
+    const relockControls = [];
+    relockControlIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(function (el) {
+      el.addEventListener("input", relockReportOnInputChange);
+      el.addEventListener("change", relockReportOnInputChange);
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_reunion_usa_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_reunion_usa_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          isValidCalendarDate(savedReport.dateStr) &&
+          !getBirthDateInputError(savedReport.dateStr) &&
+          !isRestrictedUnder17(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "Male" ? "M" : "F";
+          }
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("Error restoring payment state:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
