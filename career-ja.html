@@ -1,0 +1,3686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの仕事運、いまの流れは？</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.7; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13px; line-height: 1.7; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12.5px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.6; }
+  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.8; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 15.5px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13px; line-height: 1.7; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 14.5px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 12.5px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.8; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.7; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 12.5px; margin-bottom: 7px; line-height: 1.65; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 14.5px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12px; color: #555; margin-bottom: 14px; line-height: 1.65; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 14.5px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+
+  .paypal-secure-note { font-size: 12px; color: #555; margin: 0 0 10px; line-height: 1.65; }
+  .paypal-section { margin-top: 12px; }
+  #paypal-button-container { min-height: 48px; margin-top: 4px; }
+  #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #5b2c83; background: #f4eef9; border: 1px solid #e0d2ef; border-radius: 8px; padding: 10px 12px; }
+  #paypal-status:empty { display: none; }
+  #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.7; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.7; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>あなたの仕事運、いまの流れは？</h1>
+    <p>生年月日の月別リズムと六十干支の日柱の気配から、今の仕事の流れ、動きどきの時期、周囲との関わり方、評価の波、気をつけたい月をお伝えします。</p>
+    <div class="header-scope">詳細鑑定 ¥2,000 · 全5セクション + 記念PDF付き</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">お名前（またはニックネーム）</label>
+        <input type="text" id="userName" maxlength="20" placeholder="例: 佐藤美咲" value="佐藤美咲">
+      </div>
+      <div class="field">
+        <label for="gender">性別</label>
+        <select id="gender">
+          <option value="F" selected>女性</option>
+          <option value="M">男性</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">新暦 / 旧暦</label>
+        <select id="calendarType">
+          <option value="solar" selected>新暦</option>
+          <option value="lunar">旧暦</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">生年月日</label>
+        <input type="date" id="birthDate" value="1994-01-01">
+      </div>
+      <div class="field">
+        <label for="birthHour">生まれた時間</label>
+        <select id="birthHour">
+          <option value="unknown" selected>不明（時間未入力）</option>
+          <option value="0">子の刻（23:30〜01:29）</option>
+          <option value="1">丑の刻（01:30〜03:29）</option>
+          <option value="2">寅の刻（03:30〜05:29）</option>
+          <option value="3">卯の刻（05:30〜07:29）</option>
+          <option value="4">辰の刻（07:30〜09:29）</option>
+          <option value="5">巳の刻（09:30〜11:29）</option>
+          <option value="6">午の刻（11:30〜13:29）</option>
+          <option value="7">未の刻（13:30〜15:29）</option>
+          <option value="8">申の刻（15:30〜17:29）</option>
+          <option value="9">酉の刻（17:30〜19:29）</option>
+          <option value="10">戌の刻（19:30〜21:29）</option>
+          <option value="11">亥の刻（21:30〜23:29）</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ 立春・旧正月前生まれの方は暦年基準で前年の干支が適用され、17歳未満（男女とも）は詳細鑑定の対象外です。</div>
+
+    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
+    <button type="button" class="btn-primary" id="previewBtn">仕事運プレビューを見る</button>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">お支払いが完了しました。仕事運の詳細鑑定がすべて表示されています。</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <div class="restricted-box" id="restrictedBox">
+      <h3>17歳未満ご利用制限のご案内</h3>
+      <p>当サービスは17歳未満（男性・女性とも）のご利用者様に対して仕事運の詳細鑑定をご案内しておりません。生年月日をご確認ください。</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">【無料プレビュー】今の仕事運のヒント</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4 id="headingEnergy">1. 今の職場での流れ</h4>
+          <div class="one-line-summary" id="summaryEnergy"></div>
+          <div class="unlocked-details" id="detailEnergyWrap">
+            <p id="detailEnergy"></p>
+          </div>
+
+          <h4 id="headingTiming">2. 転職・動きどきの時期</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4 id="headingMatch">3. 上司・同僚との人間関係</h4>
+          <div class="one-line-summary" id="summaryMatch"></div>
+          <div class="unlocked-details" id="detailMatchWrap">
+            <p id="detailMatch"></p>
+          </div>
+
+          <h4 id="headingStance">4. 昇進・評価される時期</h4>
+          <div class="one-line-summary" id="summaryStance"></div>
+          <div class="unlocked-details" id="detailStanceWrap">
+            <p id="detailStance"></p>
+          </div>
+
+          <h4 id="headingAction">5. 気をつけたい月</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <p id="detailAction"></p>
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">仕事運 鑑定まとめ</div>
+              <div class="one-sheet-row" id="sheetEnergy"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetMatch"></div>
+              <div class="one-sheet-row" id="sheetStance"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+          <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</p>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p id="paywallTitle">¥2,000のお支払いで仕事運の詳細鑑定と記念PDFをご利用いただけます</p>
+        <span id="paywallScope">収録内容: ①今の職場での流れ ②転職・動きどきの時期 ③上司・同僚との人間関係 ④昇進・評価される時期 ⑤気をつけたい月（3つ）とその月に避けたい行動（3つ）＋ 記念PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">¥2,000で詳細鑑定を見る</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 入力欄とフッターを除いた仕事運の記念PDFが生成されダウンロードされます。Safari・Chrome・アプリ内ブラウザで保存しづらい場合は外部ブラウザで開くかダウンロード一覧をご確認ください。
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>ご利用・返金に関するご案内</strong>
+      · お支払い方法: PayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。<br>
+      · 決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（自動更新はありません）。<br>
+      · 当商品はご入力内容をもとに鑑定レポート画面および記念PDFを提供するデジタルコンテンツであり、物品の配送はありません。<br>
+      · 鑑定内容は伝統的な命理学・データに基づく参考情報であり、医療・法律・投資等の専門的判断に代わるものではありません。<br>
+      · コンテンツ閲覧・提供前はお問い合わせにてキャンセル相談が可能ですが、個別鑑定の閲覧・提供が完了したデジタルコンテンツは性質上、法令に基づく制限により返金が制限される場合があります。二重決済・決済エラー・システム不具合の際は確認のうえ迅速に返金または再提供いたします。
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>(주) 바이트빈</strong> | 代表者: 황철우<br>
+      事業者登録番号: 371-03-04592 | 通信販売業届出: 準備中<br>
+      所在地: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      お問い合わせ: bytebean.contact@gmail.com
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>お支払い手続き</h3>
+    <div class="order-summary">
+      <div><strong>商品名:</strong> <span id="modalProductName">仕事運 詳細鑑定（デジタルレポート＋記念PDF）</span></div>
+      <div><strong>お支払い金額:</strong> ¥2,000（税込）</div>
+      <div><strong>内容:</strong> <span id="modalContents">今の職場での流れ · 転職・動きどきの時期 · 上司・同僚との人間関係 · 昇進・評価される時期 · 気をつけたい月3つ＆避けたい行動3つ</span></div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <p class="paypal-secure-note">PayPalで安全にお支払いいただけます。PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカードをご利用いただけます。</p>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタルコンテンツの提供方法、返金・キャンセルの注意事項、利用規約およびプライバシーポリシーを確認しました。</span>
+      </label>
+    </div>
+
+    <div class="paypal-section">
+      <div id="paypal-button-container"></div>
+      <div id="paypal-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CHEONGAN_KR = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const JIJI_KR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  const CHEONGAN_JP = ["甲(こう)", "乙(おつ)", "丙(へい)", "丁(てい)", "戊(ぼ)", "己(き)", "庚(こう)", "辛(しん)", "壬(じん)", "癸(き)"];
+  const JIJI_JP = ["子(ね)", "丑(うし)", "寅(とら)", "卯(う)", "辰(たつ)", "巳(み)", "午(うま)", "未(ひつじ)", "申(さる)", "酉(とり)", "戌(いぬ)", "亥(い)"];
+  const ETO_JP = ["子年(ねずみ)", "丑年(うし)", "寅年(とら)", "卯年(うさぎ)", "辰年(たつ)", "巳年(へび)", "午年(うま)", "未年(ひつじ)", "申年(さる)", "酉年(とり)", "戌年(いぬ)", "亥年(い)"];
+  const WEEKDAY_JP = ["日", "月", "火", "水", "木", "金", "土"];
+
+  const OHANG_JP = {
+    0: "木行", 1: "木行",
+    2: "火行", 3: "火行",
+    4: "土行", 5: "土行",
+    6: "金行", 7: "金行",
+    8: "水行", 9: "水行"
+  };
+
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+
+  /* ===== 仕事運 深層パーソナライズエンジン（日干・最強/最弱五行・強弱・年齢帯対応） ===== */
+  const CAREER_EL_MARK = ["木", "火", "土", "金", "水"];
+  const CAREER_STRENGTH_IDX = { strong: 0, balanced: 1, weak: 2 };
+  const CAREER_BR_HIDDEN = [
+    [[4, 1.0]],
+    [[2, 1.0], [4, 0.5], [3, 0.3]],
+    [[0, 1.0], [1, 0.5], [2, 0.3]],
+    [[0, 1.0]],
+    [[2, 1.0], [0, 0.5], [4, 0.3]],
+    [[1, 1.0], [3, 0.5], [2, 0.3]],
+    [[1, 1.0], [2, 0.5]],
+    [[2, 1.0], [1, 0.5], [0, 0.3]],
+    [[3, 1.0], [4, 0.5], [2, 0.3]],
+    [[3, 1.0]],
+    [[2, 1.0], [3, 0.5], [1, 0.3]],
+    [[4, 1.0], [0, 0.5]]
+  ];
+  const CAREER_WEEKDAYS_JP = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+  const CAREER_GOOD_DAYS = [[4, 1], [2, 0], [6, 3], [5, 6], [3, 4]];
+  const CAREER_TIME_WORDS = ["午前中", "お昼どき", "午後の時間", "夕方", "朝のうち", "午後いちばん"];
+  const CAREER_MONTH_PARTS = ["上旬〜中旬", "中旬〜下旬", "いっぱい", "初めから半ば", "後半"];
+  const CAREER_NUM_PAIRS = [[3, 8], [2, 7], [5, 10], [4, 9], [1, 6]];
+  const CAREER_SEASON_MONTHS = [[2, 3, 4], [5, 6, 7], [4, 7, 10], [9, 10, 12], [11, 12, 1]];
+
+  function careerHash(n) {
+    let x = (n | 0) ^ 0x9e3779b9;
+    x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+    return (x ^ (x >>> 16)) >>> 0;
+  }
+  function careerPick(arr, n) { return arr[(n >>> 0) % arr.length]; }
+  function getNameSeed(name) {
+    let total = 0;
+    const str = String(name || "");
+    for (let i = 0; i < str.length; i++) total += str.charCodeAt(i) * (i + 5);
+    return total;
+  }
+  /* 2か月幅のゆるやかな時期表現（例: 2027年3月〜4月ごろ） */
+  function careerWindowText(m, year) {
+    const y = year || 2027;
+    if (m === 12) return y + "年12月〜" + (y + 1) + "年1月ごろ";
+    return y + "年" + m + "月〜" + (m + 1) + "月ごろ";
+  }
+  function careerMonthText(m, part) {
+    return "2027年" + m + "月" + CAREER_MONTH_PARTS[part % 3] + "ごろ";
+  }
+
+  function careerBuildProfile(o) {
+    const counts = [0, 0, 0, 0, 0];
+    function addPillar(gan, ji) {
+      counts[Math.floor(gan / 2)] += 1.0;
+      const hid = CAREER_BR_HIDDEN[ji] || [];
+      for (let i = 0; i < hid.length; i++) counts[hid[i][0]] += hid[i][1];
+    }
+    addPillar(o.yGan, o.yJi);
+    addPillar(o.mGan, o.mJi);
+    addPillar(o.dGan, o.dJi);
+    if (!o.isHourUnknown) {
+      const hJi = ((o.hourNum % 12) + 12) % 12;
+      const hGan = ((o.dGan % 5) * 2 + hJi) % 10;
+      addPillar(hGan, hJi);
+    }
+    const dayEl = Math.floor(o.dGan / 2);
+    const rc = [];
+    for (let i = 0; i < 5; i++) rc.push(Math.round(counts[i] * 10));
+    let maxEl = 0, minEl = 0;
+    for (let i = 1; i < 5; i++) {
+      if (rc[i] > rc[maxEl]) maxEl = i;
+      if (rc[i] < rc[minEl]) minEl = i;
+    }
+    const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+    const ratio = (counts[dayEl] + counts[(dayEl + 4) % 5]) / total;
+    const strength = ratio >= 0.46 ? "strong" : (ratio < 0.30 ? "weak" : "balanced");
+    const genderOffset = o.genderCode === "M" ? 1 : 0;
+    const hourSeed = o.isHourUnknown ? 3 : (o.hourNum + 1);
+    const seed = (o.dayCycle * 131 + o.y * 17 + o.m * 29 + o.d * 37 + hourSeed * 41 + genderOffset * 53 + o.nameSeed) % 1000000007;
+    return {
+      dayEl: dayEl, maxEl: maxEl, minEl: minEl,
+      relMax: (maxEl - dayEl + 5) % 5, relMin: (minEl - dayEl + 5) % 5,
+      strength: strength, ratio: ratio,
+      genderCode: o.genderCode, seed: seed, dayCycle: o.dayCycle,
+      dayJiIdx: o.dayCycle % 12, rawM: o.m, rawD: o.d,
+      ageYears: o.ageYears
+    };
+  }
+
+  function careerWindows(p) {
+    const months = CAREER_SEASON_MONTHS[p.dayEl];
+    const h1 = careerHash(p.seed + 811);
+    const h2 = careerHash(p.seed + 1733);
+    const h3 = careerHash(p.seed + 2591);
+    const hp = careerHash(p.seed + 6521);
+    const idxA = h1 % months.length;
+    const mA = months[idxA];
+    const w1 = careerWindowText(mA, 2027);
+    const w2Abs = mA + 4 + (h2 % 5);
+    const w2 = (w2Abs <= 12) ? careerWindowText(w2Abs, 2027) : careerWindowText(w2Abs - 12, 2028);
+    const dp = CAREER_NUM_PAIRS[p.dayEl];
+    const mp = (p.maxEl === p.dayEl) ? CAREER_NUM_PAIRS[(p.dayEl + 2) % 5] : CAREER_NUM_PAIRS[p.maxEl];
+    const wd = CAREER_WEEKDAYS_JP[careerPick(CAREER_GOOD_DAYS[p.dayEl], careerHash(p.seed + 3701))];
+    const tm = careerPick(CAREER_TIME_WORDS, careerHash(p.seed + 4111));
+    let a1m = 1 + (h3 % 12);
+    let a2m = 1 + ((h3 >>> 4) % 12);
+    if (a2m === a1m) a2m = (a2m % 12) + 1;
+    let a3m = 1 + ((h3 >>> 8) % 12);
+    while (a3m === a1m || a3m === a2m) a3m = (a3m % 12) + 1;
+    const p1m = 1 + (hp % 12);
+    const p2Abs = p1m + 3 + ((hp >>> 5) % 5);
+    const av1 = careerMonthText(a1m, (h3 >>> 12) % CAREER_MONTH_PARTS.length);
+    const av2 = careerMonthText(a2m, (h3 >>> 15) % CAREER_MONTH_PARTS.length);
+    const av3 = careerMonthText(a3m, (h3 >>> 18) % CAREER_MONTH_PARTS.length);
+    const p1 = careerWindowText(p1m, 2027);
+    const p2 = (p2Abs <= 12) ? careerWindowText(p2Abs, 2027) : careerWindowText(p2Abs - 12, 2028);
+    return {
+      w1: w1, w2: w2, avoid: av1, av1: av1, av2: av2, av3: av3, p1: p1, p2: p2,
+      monthly: "毎月" + dp[0] + "・" + dp[1] + "日ごろ",
+      monthly2: "毎月" + mp[0] + "・" + mp[1] + "日ごろ",
+      weekday: wd, time: tm,
+      replyDays: 2 + (careerHash(p.seed + 5003) % 3),
+      waitDays: careerPick([5, 7], careerHash(p.seed + 5477)),
+      gapDays: 3 + (careerHash(p.seed + 5903) % 4),
+      periodWeeks: 3 + (careerHash(p.seed + 6113) % 4),
+      spanDays: 7 + (careerHash(p.seed + 6427) % 8)
+    };
+  }
+
+  /* 70歳以上の人間化：職場の役職・選考を前提にした表現を、
+     経験の活用・アドバイザー的立場・無理のないペースの言葉へ置き換える。 */
+  const CAREER_S70_REPLACE = [
+    ["上司や同僚", "周囲の人や後輩"],
+    ["同僚や上司", "周囲の人や後輩"],
+    ["上司・同僚", "周囲の人・後輩"],
+    ["転職や異動", "新しい働き方"],
+    ["転職・異動", "新しい働き方"],
+    ["転職活動", "新しい働き方探し"],
+    ["転職", "新しい働き方"],
+    ["異動", "担当の変化"],
+    ["昇進・評価", "信頼・評価"],
+    ["昇進", "評価"],
+    ["昇給", "収入面の見直し"],
+    ["出世", "周囲の信頼"],
+    ["退職", "一区切り"],
+    ["残業", "長めの作業"],
+    ["面接", "顔合わせの場"],
+    ["職務経歴書", "経歴の整理"],
+    ["履歴書", "経歴の整理"],
+    ["エージェント", "相談相手"],
+    ["新入社員", "新人"],
+    ["新卒", "若手"],
+    ["就活", "仕事探し"],
+    ["初就職", "最初の勤め"],
+    ["上司", "周囲のリーダー"],
+    ["上長", "周囲のリーダー"],
+    ["同僚", "仲間"],
+    ["転勤", "担当の変化"]
+  ];
+  function careerSenior70Text(text) {
+    let out = String(text === undefined || text === null ? "" : text);
+    for (let i = 0; i < CAREER_S70_REPLACE.length; i++) {
+      out = out.split(CAREER_S70_REPLACE[i][0]).join(CAREER_S70_REPLACE[i][1]);
+    }
+    return out;
+  }
+  function careerAgeBand(ageYears) {
+    const age = Number(ageYears) || 0;
+    if (age >= 70) return "senior70";
+    if (age >= 50) return "middle";
+    return "adult";
+  }
+  function careerAgeHumanizeWording(text, ageYears) {
+    const age = Number(ageYears) || 0;
+    if (age >= 70) return careerSenior70Text(text);
+    if (age >= 17 && age <= 19) {
+      return String(text)
+        .replace("退勤後", "夕方の時間")
+        .replace("仕事終わり", "夕方の時間")
+        .replace("通勤", "夕方の時間");
+    }
+    return text;
+  }
+
+  const CAREER_LABELS_DEFAULT = {
+    titles: ["今の職場での流れ", "転職・動きどきの時期", "上司・同僚との人間関係", "昇進・評価される時期", "気をつけたい月"],
+    cardTitle: "仕事運 鑑定まとめ",
+    cardLabels: ["今の職場での流れ", "転職・動きどきの時期", "上司・同僚との人間関係", "昇進・評価される時期", "気をつけたい月（3つ）", "気をつけたい月に避けたい行動（3つ）"],
+    paywallTitle: "¥2,000のお支払いで仕事運の詳細鑑定と記念PDFをご利用いただけます",
+    paywallScope: "収録内容: ①今の職場での流れ ②転職・動きどきの時期 ③上司・同僚との人間関係 ④昇進・評価される時期 ⑤気をつけたい月（3つ）とその月に避けたい行動（3つ）＋ 記念PDF",
+    modalContents: "今の職場での流れ · 転職・動きどきの時期 · 上司・同僚との人間関係 · 昇進・評価される時期 · 気をつけたい月3つ＆避けたい行動3つ"
+  };
+  const CAREER_LABELS_S70 = {
+    titles: ["今の仕事の流れ", "新しい働き方・動きどきの時期", "周囲の人との人間関係", "信頼・評価される時期", "気をつけたい月"],
+    cardTitle: "仕事運 鑑定まとめ",
+    cardLabels: ["今の仕事の流れ", "新しい働き方・動きどきの時期", "周囲の人との人間関係", "信頼・評価される時期", "気をつけたい月（3つ）", "気をつけたい月に避けたい行動（3つ）"],
+    paywallTitle: "¥2,000のお支払いで仕事運の詳細鑑定と記念PDFをご利用いただけます",
+    paywallScope: "収録内容: ①今の仕事の流れ ②新しい働き方・動きどきの時期 ③周囲の人との人間関係 ④信頼・評価される時期 ⑤気をつけたい月（3つ）とその月に避けたい行動（3つ）＋ 記念PDF",
+    modalContents: "今の仕事の流れ · 新しい働き方・動きどきの時期 · 周囲の人との人間関係 · 信頼・評価される時期 · 気をつけたい月3つ＆避けたい行動3つ"
+  };
+
+  /* 1) 今の職場での流れ：日干五行 × 強弱 */
+    const CAREER_MOOD_JP = [
+  [
+      "木の気が満ちている今は、新しい企画や学びたい仕事にすぐ手が伸びる推進力があります。ただ周囲が追いつく前に一人で走り出しやすいので、まず目的と段取りを一度共有してから動くと仕事が円滑に回ります。",
+      "木の気が勢いよく伸びる今は、改善したい点や新しいやり方が次々浮かびます。その発想は強みですが、変更を急ぎすぎると現場が疲れてしまうので、一つずつ試して形にしていくのがおすすめです。",
+      "木の気が高まっている今は、学び直しや資格、新しい担当の話が舞い込みやすい時です。意欲に任せて抱え込む前に、今の仕事の優先順位を紙に書き出してから引き受けてください。",
+      "木の気がぐんぐん伸びる今は、職場でも「こうしたい」という思いが先に出ます。その熱は周りを動かす力になるので、周囲の意見をひとつ聞いてから提案すると通りやすくなります。",
+      "木の気が満ちる今は、新しいことを始めたい気持ちが先に立ちます。勢いで引き受ける前に、手元の仕事の締め切りを一つ終わらせると、周りからの信頼も一緒に伸びます。",
+      "木の気が伸び盛りの今は、学んだことをすぐ仕事に試したくなります。小さく始めて結果を一周回してから広げると、職場の反応がずっと良くなります。",
+      "木の気が程よく整っている今は、学ぶ意欲と目の前の仕事を進める力のバランスが取れています。朝いちばんに今日やることを三つ決めると、流れが最後まで途切れません。",
+      "木の気がほどよく芽吹く今は、新しい仕事にも既存の仕事にも同じ温度で取り組めます。覚えたことを週末に一つメモしておくと、翌週の立ち上がりが格段に楽になります。",
+      "木の気がちょうどいい具合に整い、挑戦したい気持ちと手を動かす落ち着きが半分ずつあります。報告の前に自分の考えを三行でまとめておくと話が早く進みます。",
+      "今の木の気はほどよく育っています。無理に肩の力を入れず、日々の仕事を丁寧にこなすだけで周囲からの信頼が少しずつ積み上がる時です。",
+      "木の気がちょうど整っている今は、覚えることと教えることが半々に回る時です。後輩に一つ教えると、自分の理解も整理されて仕事が進みます。",
+      "木の気が穏やかに伸びる今は、新しい担当にも落ち着いて取り組めます。朝の十分で今日の学びを一つ書き留めると、流れが続きます。",
+      "木の気が薄れている今は、やる気より疲れが先に出て、新しい仕事に手を出すのが億劫になりやすいです。大きな挑戦は来月に回し、今日は一つだけ小さな改善を終わらせてみてください。",
+      "木の気が細くなっている今は、覚えたことも頭に入りにくく、仕事の段取りがぎこちなく感じられます。朝の十分だけでも机を片付けてから始めると、頭の流れが戻ってきます。",
+      "木の気が弱まっている今は、学び直しや新しい担当の話に気持ちが乗りにくい時です。先に小さな成功体験を一つ作ると、やる気の芽がまた顔を出します。",
+      "木の気が薄い時は、計画を立てる力がいつもより弱まります。大きな決断は先に延ばし、周囲に一つ相談しながら進めると無理なく仕事が回ります。",
+      "木の気が細い今は、目の前の仕事をこなすだけで精いっぱいになりやすいです。新しい予定は一つに絞り、終わったら自分をほめてあげてください。",
+      "木の気が薄れている今は、覚えたことが抜けやすく感じられます。手順を紙に残しておくと、同じことを二度調べずに済みます。"
+    ],
+  [
+      "火の気が燃え上がる今は、仕事への熱意が表情と声にそのまま出て、周囲を巻き込む力があります。ただ勢いだけで引き受けると息切れするので、期限と分量を確かめてから「やります」と答えてください。",
+      "火の気が明るく広がる今は、会議や発表の場で存在感が出やすい時です。その明るさは職場の雰囲気を良くしますが、話しすぎないよう相手の意見も同じだけ拾うと信頼が深まります。",
+      "火の気が燃え盛る今は、目立つ仕事や人前に出る役回りが回ってきやすいです。褒められるほど調子が出ますが、細かい確認を省かないことが評価を長持ちさせる鍵です。",
+      "火の気が勢いよく上がる今は、チームの士気を上げる一言が自然に出ます。その温度を保ちつつ、締め切り前の一週間は落ち着いて数字を確認する時間を確保してください。",
+      "火の気が燃えている今は、周りの前で話すほど力が出ます。ただ勢いで話した内容は忘れやすいので、会議の後に要点を三行だけメモに残してください。",
+      "火の気が明るく燃える今は、周囲の注目を集めやすい時です。注目されるほど慎重さを一つ添えると、評価が長く続きます。",
+      "火の気が静かに灯る今は、熱意と落ち着きがほどよく混ざり、会議でも相手の反応を見ながら話せます。感謝と確認の一言を添えると、チーム内の連携がさらに滑らかになります。",
+      "火の気がほどよく上がる今は、人と話す仕事、アイデアを出す仕事に追い風が吹いています。思いついたことはその日のうちに共有すると、思わぬ協力が得られます。",
+      "火の気がほどよく灯る今は、やる気が穏やかに続く時です。目標を一つに絞って取り組むと、途中で燃え尽きずに最後まで届きます。",
+      "火の気が穏やかに整っている今は、職場の空気を和らげる立ち回りが自然にできます。困っている人に一声かけるだけで、あなたの評価も静かに上がります。",
+      "火の気が穏やかに灯る今は、会議での一言が場を明るくします。準備した一言を最初に出すだけで、話し合いがあなたのペースになります。",
+      "火の気がほどよく整う今は、感情の温度がちょうどよく、忙しい場面でも笑顔が消えません。その明るさが職場の空気を支えます。",
+      "火の気が沈んでいる今は、仕事への熱が上がりにくく、ルーティンに埋もれがちです。短くても人と話す時間を先に予定に入れると、気持ちの火が戻ってきます。",
+      "火の気が薄れている今は、頑張っても周りに伝わりにくく、やる気が空回りしやすい時です。成果を一つに絞って報告すると、手応えが戻り、次の意欲もわいてきます。",
+      "火の気が弱まっている今は、会議で発言するのにいつもより勇気がいります。準備した一言をメモして臨むだけで、仕事の流れが変わり、周りの反応も明るくなります。",
+      "火の気が薄い時は、感情の温度が上がりにくく、達成感も薄く感じます。夜はゆっくり休み、朝に明るい場所で十分過ごすと、やる気の火が少しずつ戻ります。",
+      "火の気が弱まっている今は、褒められても手応えが薄く感じられます。今日の達成を一つ紙に書くと、気持ちの温度が少しずつ戻ります。",
+      "火の気が薄い今は、人前で話す予定が多いと疲れやすいです。発言の機会を一つに絞り、あとは聞き役に回ると楽に乗り切れます。"
+    ],
+  [
+      "土の気が厚い今は、仕事の基準がしっかりしていて、任せてもらえる仕事が増えやすい時です。ただ安定ばかりを求めると新しい流れに乗り遅れるので、小さな変更を一つ受け入れてみてください。",
+      "土の気が重く満ちる今は、責任感が強く、抱え込む仕事が多くなりがちです。全部を背負う前に、周囲に一つ手を貸してもらうと、仕事の流れも気持ちも軽くなります。",
+      "土の気が厚い今は、地道な改善や積み重ねが確実に形になります。ただし自分のやり方にこだわりすぎると周りが息苦しくなるので、手順を変える提案も一度は聞いてみてください。",
+      "土の気が重く満ちる今は、職場の中で頼られる場面が増えます。頼られることは強みですが、断る線を一本引いておくと長く安定して働けます。",
+      "土の気が重くたまっている今は、担当する仕事に責任を感じて、つい全部を把握しようとします。要点を一つ聞き出すだけで十分なこともあります。",
+      "土の気が厚い今は、周りがあなたを頼りにする場面が増えます。抱える前に「ここまでは自分がやる」と範囲を決めておくと、安定が長く続きます。",
+      "土の気がほどよく収まる今は、着実に仕事を積み上げる力があります。毎日の段取りを整えておくだけで、職場からの信頼が自然と厚くなります。",
+      "土の気が程よく整っている今は、周囲が安心して相談してくる時期です。急がず最後まで聞く姿勢が、あなたの仕事の評価をじっくり高めます。",
+      "土の気が中心で整い、担当する仕事が落ち着いて回る時です。手順書や引き継ぎを整えておくと、あとで大きな楽につながります。",
+      "土の気が程よく収まっている今は、目の前の仕事を丁寧にこなせます。気取らない日々の積み重ねが、周囲からの信頼につながっています。",
+      "土の気が落ち着いている今は、決まった仕事を淡々とこなせる時です。毎日の終わりに十分だけ机を整えると、翌日の立ち上がりが楽になります。",
+      "土の気がほどよく整う今は、後輩や周りが安心して頼ってきます。急がず、一つずつ確かめる姿勢が信頼を積み上げます。",
+      "土の気が薄い今は、段取りの中心を保ちにくく、周りの予定に振り回されやすいです。朝に仕事の順番を書いておくと、流れが揺れにくくなります。",
+      "土の気が弱まっている今は、心が急に不安定になり、小さなミスや連絡漏れに気をもみやすいです。大事な判断は一日置いてから、周囲に一度相談して決めてください。",
+      "土の気が薄い今は、落ち着きが保ちにくく、仕事の優先順位がぶれやすいです。今日の終わりに明日の最優先を一つだけ決めておくと、翌日の流れが安定します。",
+      "土の気が弱まっている今は、周りの言葉に気持ちが揺れやすい時です。夜は早めに休み、自分の机や道具を整えると、心と仕事の流れが落ち着きます。",
+      "土の気が弱まっている今は、予定が急に変わると気持ちがついていきにくいです。変更があった日は、いつもの仕事を一つだけ確実に終わらせてください。",
+      "土の気が薄い今は、暮らしと仕事のリズムが乱れやすい時です。決まった時刻に起きて、決まった一杯を飲むだけでも流れが整います。"
+    ],
+  [
+      "金の気が鋭い今は、仕事の善し悪しをはっきり判断する力があります。その決断力は頼りになりますが、基準を細かく当てはめすぎると周りが委縮するので、伝え方にだけ余白を残してください。",
+      "金の気がまっすぐ伸びる今は、締め切りやルールをきちんと守る姿勢が目立ちます。ただ、できない約束は早めに「できません」と言うほうが、長い目で見て信頼を守れます。",
+      "金の気が鋭く立つ今は、仕事のムダを見抜く目が冴えています。改善を指摘する前に、まず相手の良い点を一つ伝えると、あなたの声が届きやすくなります。",
+      "金の気が強く働く今は、成果をはっきり示せる仕事で評価されやすいです。数字や期限の確認を丁寧にすると、周囲からの信頼がさらに固まります。",
+      "金の気が鋭く働く今は、誤りを見つける目が冴えています。相手に伝える時は、事実と提案を分けて話すと角が立たず、改善が進みます。",
+      "金の気が強く伸びる今は、締め切りに厳しくなりやすい時です。自分のペースを相手に押し付けないよう、期限の前に一声かけると穏やかに進みます。",
+      "金の気がほどよく整っている今は、段取りと締め切りをきちんと守りながら、相手の事情もくみ取れます。すっきりした報告が周囲に喜ばれる時です。",
+      "金の気が程よく収まる今は、仕事の区切りがはっきりしていて、任された仕事をきっちり仕上げられます。週末前に一区切りつけておくと、気持ちよく休めます。",
+      "金の気がほどよく整い、品質へのこだわりと柔軟さのバランスが取れています。確認作業を一つ増やすと、ミスが減り、職場の評価も安定します。",
+      "金の気が整っている今は、言葉が筋の通ったものになり、周囲や取引先からの信頼が厚くなります。報告は結論から三行でまとめると効果的です。",
+      "金の気がほどよく整う今は、報告の筋が通り、聞き手がすぐに要点をつかめます。数字は一つに絞って示すと、さらに伝わりやすくなります。",
+      "金の気が程よく収まる今は、仕事のけじめがつけられる時です。今日の終わりにやるべきことを三つに絞ると、明日がすっきり始まります。",
+      "金の気が弱まっている今は、断り下手で仕事の境界がぼやけやすいです。今週は一つだけ丁寧に「今の業務が落ち着いてからにします」と伝えてみると、心に余白ができます。",
+      "金の気が細くなっている今は、頼まれると何でも引き受けてしまい、後で疲れてミスが増えがちです。抱える前に「期限を教えてください」と一言添えるだけで崩れにくくなります。",
+      "金の気が弱まっている今は、締め切りが迫るまで手をつけられず、仕事がたまりやすい時です。作業を三分割して最初の一つを今日終わらせると、流れが戻ります。",
+      "金の気が細い時は、物事の区切りをつけにくく、だらだらと作業を続けてしまいがちです。一日の終わりに机の上をリセットして「今日はここまで」と区切る習慣が、仕事の質を守ります。",
+      "金の気が薄れている今は、仕事の見切りが遅くなりやすいです。期限の三日前に一度チェックする習慣を作ると、焦りが減ります。",
+      "金の気が弱まっている今は、頼まれるとすぐ「はい」と言ってしまいがちです。返事を一分だけ待ってから答えるだけで、随分楽になります。"
+    ],
+  [
+      "水の気が深くたまっている今は、観察力と勘が鋭く、仕事の裏側の流れをよく読み取れます。ただ考えすぎて動けなくなる前に、気づいたことを一つだけ周囲に共有してみてください。",
+      "水の気が深まる今は、資料や数字の細かい変化に気づきやすい時です。その丁寧さは強みですが、一人で抱え込まず、確認が必要な点は早めに相談すると仕事が進みます。",
+      "水の気が深くたまっている今は、周囲の感情の機微をよく察して立ち回れます。ただし気を使いすぎると疲れるので、仕事の区切りでは意識して気持ちを切り替えてください。",
+      "水の気が満ちる今は、調査や分析、企画の練り込みに力が出る時です。考えを紙に書き出して三つに絞ると、周囲にも伝わり、実行に移せます。",
+      "水の気が深く満ちる今は、人の気持ちの動きをよく察します。察したことを全部抱えず、必要なことだけを一つ伝えると、関係がすっきりします。",
+      "水の気がたまっている今は、考えが深く進む時です。頭の中の心配を三つ紙に書き出すと、どれが本当の課題か見えてきます。",
+      "水の気が清く流れる今は、相手の立場をくみ取りながら仕事を進める力があります。会議では質問を一つ投げかけ、最後に要点をまとめると重宝されます。",
+      "水の気が程よく流れる今は、職場の人間関係を静かに調整できる時です。慌てず相手の話を最後まで聞く姿勢が、チームの信頼を自然に集めます。",
+      "水の気が静かに流れる今は、考えをまとめるのに向いた時です。朝のうちに一番難しい仕事へ取りかかると、頭の冴えが午後まで続きます。",
+      "水の気が澄んで整う今は、仕事のペースが落ち着いています。じっくり取り組む仕事を一つ決めると、確かな成果につながります。",
+      "水の気がゆるやかに流れる今は、相手の話をよく聞ける時です。最後に「つまりこういうことですか」と一言添えると、すれ違いが減ります。",
+      "水の気が澄んでいる今は、集中して考えるのに向いています。午前中に考える仕事、午後に動く仕事と分けると、流れがきれいになります。",
+      "水の気が乾いている今は、頭の中が忙しなく、集中が途切れやすい時です。机の上を整えて、やることを一つだけ付箋に書いてから始めると、落ち着きが戻ります。",
+      "水の気が薄れている今は、同じことを考えすぎて疲れやすくなっています。昼休みに五分だけ外出して風に当たると、仕事の流れがすっと変わります。",
+      "水の気が乾いている今は、体力も気力も目減りしやすいので、予定の合間に短い休憩を挟むのがおすすめです。夜は早めに休み、睡眠を優先してください。",
+      "水の気が薄い時は、考えが空回りして仕事が進みにくくなります。迷ったら一人で抱えず、周囲に一言相談すると、案外すんなり道が開けます。",
+      "水の気が薄い今は、頭が回らず、いつもの仕事にも時間がかかりやすいです。一つ終わったら五分だけ目を閉じて、次へ進んでください。",
+      "水の気が乾いている今は、夜になっても考えが止まりにくい時です。寝る前一時間は画面を見ず、静かな音楽を聴くと頭が休まります。"
+    ]
+  ];
+  const CAREER_MAX_JP = [
+  [
+      "最強の気も{x}の気で日干と同じ質のため、勢いが片方に偏らないよう、周りのペースに合わせる場面を作ると仕事が安定します。",
+      "最強の気が日干と同じ{x}の気なので、自分を信じて進めますが、周囲の意図を一度確かめると道がぶれません。",
+      "最強の気も{x}の気で日干と同じなので、自分のやり方に自信を持ちやすい時です。週に一度は周囲の意見を聞くと偏りません。",
+      "最強の気と日干が同じ{x}の気に重なるため、自力で道を開けます。段取りを周りと共有すると信頼が倍になります。",
+      "最強の気が{x}の気で日干と同じなので、自分の力で進める時です。行き詰まったら、周囲に一つだけ頼ると流れが開けます。",
+      "最強の気も{x}の気で日干と同じ質のため、周りより先に動きやすいです。一度立ち止まって、周囲の予定を確かめてください。"
+    ],
+  [
+      "最強の気が{x}の気、つまり外へ表す力の気なので、発表や提案の場で存在感が先に伝わります。",
+      "最強の気が{x}の気で、考えを外に出す力が強く、会議での発言が職場の流れを変えやすい時です。",
+      "最強の気が{x}の気なので、熱意が表情と声に出て周囲を動かします。少し間を置くと、その温度が正しく届きます。",
+      "最強の気の{x}が外へ向かう力となり、明るさと行動力が先に伝わります。相手の反応を待つ余裕があると信頼が増します。",
+      "最強の気が{x}の気なので、気持ちと熱意が言葉にそのまま出ます。少し落ち着いて話すと、その熱が周囲に正しく伝わります。",
+      "最強の気の{x}が外へ向かう力になり、職場での存在感が増します。褒められた時こそ、周囲への感謝を一言添えてください。"
+    ],
+  [
+      "最強の気が{x}の気、つまり現実と成果を扱う気なので、数字や納期を細かく確認するほど仕事が安定します。",
+      "最強の気が{x}の気なので、担当する仕事でも目に見える成果を先に確かめたくなります。",
+      "最強の気が{x}の気なので、言葉と行動が結果に結びつくかを自然に確かめる時です。",
+      "最強の気が{x}の気で、目に見える成果を大切にします。計画を一緒に形にする周囲の人と相性が良いです。",
+      "最強の気が{x}の気なので、物事を現実的に捉え、地に足のついた判断ができます。計画を紙に書くと、周囲もついてきやすくなります。",
+      "最強の気が{x}の気で、成果を形にする力が強い時です。小さな約束も守ることで、その姿勢が評価に変わります。"
+    ],
+  [
+      "最強の気が{x}の気、つまり自分を引き締める気なので責任感が先に出て、約束と締め切りをきちんと守ろうとします。",
+      "最強の気が{x}の気なので、自分と同じ基準を周りにも静かに期待してしまいます。少しの柔軟さが職場を和ませます。",
+      "最強の気が{x}の気なので、品質へのこだわりが強く出ます。六割で提出できる仕事も、状況に応じて見極めましょう。",
+      "最強の気の{x}が自分を律する方向に働き、報告や確認を丁寧に行います。ルールより人の事情を優先する場面も作ってください。",
+      "最強の気が{x}の気なので、約束と基準を守る力が強い時です。自分に厳しくする分、周囲にはやわらかく接すると信頼が増します。",
+      "最強の気が{x}の気で、物事をきちんと締める力があります。締め切り前に一度余白を残すと、仕上がりがさらに良くなります。"
+    ],
+  [
+      "最強の気が{x}の気、つまり自分を助ける気なので、学びと思考が深く、段取りを立てる力が自然にわいてきます。",
+      "最強の気が{x}の気なので、周囲の状況を先に読み取ってから動きます。考えを早めに共有すると機会を逃しません。",
+      "最強の気が{x}の気なので、深く考えてから静かに動きます。今週は考えを一行だけ言葉にして周囲に伝えてみてください。",
+      "最強の気の{x}が自分を支える力になり、思慮と落ち着きが自然に出ます。決断を少し早めると仕事の流れが良くなります。",
+      "最強の気が{x}の気なので、状況を深く読んでから動く力があります。考えを一つ言葉にすると、周囲との連携がスムーズになります。",
+      "最強の気の{x}が考える力を支え、複雑な仕事にも落ち着いて向き合えます。ゆっくりでも着実に進む姿勢が評価されます。"
+    ]
+  ];
+  const CAREER_MIN_JP = [
+  [
+      "最も弱い気が{y}の気なので、同じ質が薄い時は自信が揺れやすく、不安な時ほど休憩を先に取ってください。",
+      "弱い気が{y}の気で日干と重なっているため、疲れた日に小さなミスを重ねやすいです。確認を一つ増やしてください。",
+      "最も弱い気が{y}の気で日干と同じなので、気力が落ちた時に仕事への意欲も下がります。休むことも仕事のうちです。",
+      "弱い気の{y}が日干と重なるため、何気ない一言を長く引きずりやすいです。返事は一日置いてからでも遅くありません。",
+      "弱い気の{y}が日干と重なり、気力が落ちる時は仕事の段取りも雑になりがちです。今日は一つだけ確実に終わらせてください。",
+      "最も弱い気が{y}の気なので、新しいことを始める時はいつもより時間がかかります。最初の一歩だけ小さく区切ると進みやすくなります。"
+    ],
+  [
+      "最も弱い気が{y}の気、つまり表に出す気なので、熱意はあっても言葉や態度で伝えきれず、損をしやすいです。",
+      "最弱の気が{y}の気なので、仕事の成果をアピールするのに時間がかかります。箇条書きの報告が味方になります。",
+      "最も弱い気が{y}の気なので、やる気はあるのに声や表情が追いつきません。朝の挨拶を少し明るくするだけで印象が変わります。",
+      "最弱の気が{y}の気なので、感じていることを伝えるのが苦手です。短いメモを渡すほうが気持ちが届きます。",
+      "最も弱い気が{y}の気なので、成果を伝える場面で控えめになりやすいです。事実を一つ添えるだけで伝わり方が変わります。",
+      "最弱の気が{y}の気なので、熱意が表情に出にくい時です。笑顔で「おはようございます」と一言添えるだけで印象が明るくなります。"
+    ],
+  [
+      "最も弱い気が{y}の気、つまり現実を扱う気なので、実務の段取りを一人で抱えて疲れやすいです。",
+      "最弱の気が{y}の気なので、書類や数字の確認に時間がかかり、締めの時期に負担が寄りやすいです。",
+      "最も弱い気が{y}の気なので、雑務の段取りを一人で抱えがちです。チェックリストを周りと共有すると楽になります。",
+      "最弱の気の{y}が弱いため、身の回りの事務作業を後回しにしがちです。金曜に十分だけ机の上を整理してください。",
+      "最も弱い気が{y}の気なので、事務的な手続きが後回しになりやすい時です。締め切りの前日に一つ片付けておくと安心です。",
+      "最弱の気が{y}の気なので、数字の確認に手間取りやすいです。大事な数字は二度見る癖をつけるとミスが減ります。"
+    ],
+  [
+      "最も弱い気が{y}の気、つまり線を引く気なので、頼まれた仕事を断りきれず、境界がぼやけやすいです。",
+      "最弱の気が{y}の気なので、相手のペースに合わせすぎて、自分の担当範囲が広がりすぎます。",
+      "最も弱い気が{y}の気なので、仕事の締め切りを曖昧に流しやすいです。期限と範囲を紙に書いて確認してください。",
+      "最弱の気が{y}の気なので、気づかないうちに役割の境界がぼやけます。やさしく「ここまで」を伝えて保つと良いです。",
+      "最も弱い気が{y}の気なので、仕事の線引きが曖昧になりやすいです。今日は一つだけ「これは明日にします」と伝えてみてください。",
+      "最弱の気が{y}の気なので、締め切りに追われる感覚が長引きやすいです。作業を三分割して最初の一つを終えると心が軽くなります。"
+    ],
+  [
+      "最も弱い気が{y}の気、つまり自分を労わる気なので、人に気を使って働いた後は回復に時間がかかります。",
+      "最弱の気が{y}の気なので、仕事の後は一人の静かな時間が欲しくなります。睡眠と休憩を先に予定に入れてください。",
+      "最も弱い気が{y}の気なので、気を使った日は本当の静けさが必要です。家に戻ったら静かな時間を十分確保しましょう。",
+      "最弱の気の{y}が弱いため、思ったより早く気力が尽きます。忙しい週は早めの就寝を予定に組み込んでください。",
+      "最も弱い気が{y}の気なので、疲れがたまると考えが堂々巡りしやすいです。寝る前に今日の心配を紙に書き出して手放してください。",
+      "最弱の気が{y}の気なので、周りの言葉に気を取られやすい時です。大事な判断は深呼吸を一つしてから行うと安定します。"
+    ]
+  ];
+  const CAREER_ENERGY_ACT_JP = [
+    "今週の{wd}{time}に10分だけ机の上と書類を整理してみてください。探しものの時間が減り、仕事の流れが整います。",
+    "今週の{wd}は始業前に今日やる仕事を三つだけ紙に書いてみてください。優先順位がはっきりし、集中力が続きます。",
+    "毎晩寝る前に、今日うまくいった仕事を一つメモしてみてください。翌日の自信と周囲への報告の材料になります。",
+    "今週の{wd}{time}はスマホを少し離して、難しい仕事を一つ片付けてみてください。頭がさえて思ったより早く終わります。",
+    "週に一度、{wd}の午後に短い進捗報告を入れてみてください。こまめな共有が職場の信頼を育てます。",
+    "今週末は{time}に15分だけでも一週間の仕事を振り返ってみてください。来週の段取りがすっと楽になります。",
+    "今日から眠る前の5分、明日聞きたいことを二つメモしておいてください。朝の会議や立ち話がぐっと有意義になります。",
+    "今週の{wd}はお昼どきに普段話さない人へ一声かけてみてください。思いがけない情報や協力が得られます。",
+    "この一週間で職場の人に感謝した場面を三つ思い出してみてください。その一つを言葉にして伝えると関係が温かくなります。",
+    "今週の{wd}は{time}に好きなお茶を一杯ゆっくり飲んで、仕事のペースを整えてみてください。焦りが引くと段取りが見えます。",
+    "近くの文房具店や本屋に{wd}に十分だけ寄ってみてください。新しい道具や一冊の本が仕事のヒントになります。",
+    "寝る前に明日の最初の一歩だけを決めておいてください。朝の立ち上がりが驚くほど軽くなります。",
+      "今週の{wd}は席に着いたらまず机の上を整えて、深呼吸を三回してみてください。頭がすっきりし、一日の段取りが立てやすくなります。",
+      "今週の{wd}{time}に、ずっと後回しにしていた連絡を一つだけ済ませてみてください。その一つが次の仕事の流れを開きます。",
+      "毎朝、仕事を始める前に「今日はこれを一つ終わらせる」と心の中で決めてみてください。終わった時の手応えが意欲を支えます。",
+      "今週の{wd}は予定の五分前に、翌日の段取りを確かめてみてください。朝の慌ただしさがなくなります。",
+      "今週の{wd}は、感謝した人を一人だけ思い出して、その人に一言伝えてみてください。職場の空気がふっと和みます。",
+      "今週の{wd}{time}に五分だけ、来週の予定を書き出してみてください。先の見通しがあると気持ちに余裕が生まれます。"
+    ];
+
+  /* 2) 転職・動きどきの時期 */
+  const CAREER_TIMING_W1_JP = [
+    "転職や異動を考え始めるなら、最初の追い風は{w1}です。このころは求人や社内公募の情報が目に入りやすく、面談の打診にも前向きな返事がしやすい時です。",
+    "{w1}は新しい職場や部署に話が進みやすい時期です。このころは面接の日程を先に空けておくと、慌てずに動けます。",
+    "最初の動きどきは{w1}です。この時は普段なら見過ごす求人にも縁を感じ、条件を比べる余裕も生まれます。",
+    "{w1}は転職の話が具体的に動き始める時期です。エージェントや知人からの紹介には、断らずに一度は話を聞いてみてください。",
+    "最初の窓が開くのは{w1}です。部署異動や担当変更の打診もこのころ来やすいので、希望を先に整理しておくと良いです。",
+    "{w1}は職場の状況が動きやすく、席や担当が変わる縁が生まれます。この時期の噂は軽く流さず、事実を確かめてください。",
+    "転職・異動の種まきは{w1}が良い時です。履歴書や職務経歴書を見直すだけでも、次の流れが早く来ます。",
+    "{w1}は面接や面談が通りやすい時です。気になる求人があれば、まずはカジュアル面談から始めてみてください。",
+      "{w1}は今の仕事を見直すのに良い時期です。担当の引き継ぎや資料の整理を始めると、次の動きが自然に見えてきます。",
+      "最初の動きどきは{w1}です。このころは社内の異動の話も増えやすいので、気になる話は早めに上司へ確かめてみてください。",
+      "{w1}は履歴書を整え直すだけでも気持ちが前を向く時です。面談の予約は{wd}{time}に取ると落ち着いて臨めます。",
+      "動き始めるなら{w1}が良い時です。転職サイトを見るだけでも、自分の経験を言葉にする練習になります。",
+      "{w1}は職場の体制が変わりやすい時期です。新しい担当の話が出たら、まず仕事の中身を確かめてみてください。",
+      "動きどきの最初の波は{w1}です。このころは求人数も増えやすいので、気になる条件を三つに絞って見比べてください。",
+      "{w1}は今の仕事の不満と向き合うのに良い時です。紙に不満を書き出し、変えられることから一つ動いてみてください。",
+      "最初の窓が開く{w1}は、社外の相談窓口や知人に一度話を聞いてみるだけでも流れが変わります。",
+      "{w1}は転職の準備を始めるのにぴったりです。職務経歴書を一枚整えておくと、面談の返事が早くなります。",
+      "動き始めるなら{w1}。この時期に取った{wd}{time}の面談は、話が前に進みやすい傾向があります。"
+    ];
+  const CAREER_TIMING_W2_JP = [
+    "二度目の動きどきは{w2}です。最初の時期に見送った話が再びつながりやすく、条件が整って戻ってくることもあります。",
+    "{w2}は一度話を聞いた職場から、二度目の連絡が来やすい時です。前回の面談の印象を思い出しながら比べてみてください。",
+    "逃した縁が息を吹き返す時期は{w2}です。エージェントの連絡や求人メールをもう一度開いてみてください。",
+    "{w2}は今の職場でも担当や役割が変わりやすい時です。異動の話が出たら、条件より先に仕事の内容を確かめてください。",
+    "二度目の窓は{w2}です。以前興味を持った職種に軽く応募してみるのに良い時期です。",
+    "{w2}は古い人脈が新しい縁に変わる時です。久しく連絡していない取引先や元同僚に挨拶してみるのも良いでしょう。",
+    "話がつながり直す時は{w2}です。人からの転職の紹介が出たら、話だけでも聞いてみてください。",
+    "{w2}は二度目の面接や最終面談に特に良い時です。条件のすり合わせを焦らず、書面で確認してください。",
+      "{w2}は最初の時期に迷って見送った道が、もう一度顔を出す時です。前回の理由をもう一度確かめてから判断してください。",
+      "二度目の窓は{w2}です。知人からの紹介や社内の声がけが重なりやすいので、関心のある話には返事だけでもしておきましょう。",
+      "{w2}は面接の日程が組みやすく、条件のすり合わせも穏やかに進みます。希望条件は三つに絞って伝えてください。",
+      "動きの波が再び来るのは{w2}です。このころは気になる求人を一つに絞って応募すると手応えが得られます。",
+      "{w2}は最初の窓で残した課題が片付く時です。気になっていた条件を一つ確かめてから動いてみてください。",
+      "二度目の動きどきは{w2}です。このころは社内での役割変更の話が具体的になり、転職と比べる材料が揃います。",
+      "{w2}は面接や面談の連絡が再び来やすい時です。前回の感謝の連絡を添えると印象が良くなります。",
+      "動きの再チャンスは{w2}です。この時期は{wd}{time}に情報を集めると、縁がまとまりやすくなります。",
+      "{w2}は転職先から条件の再提示があるかもしれない時期です。数字と仕事内容を照らし合わせて判断してください。",
+      "二度目の扉は{w2}に開きます。このころ知人に近況を伝えると、思わぬ紹介が入ることがあります。"
+    ];
+  const CAREER_TIMING_MONTHLY_JP = [
+    "時期を逃したと感じたら{monthly}を覚えておいてください。その日の中でも{wd}{time}に取った面談や相談は、特にうまく進みます。",
+    "毎月巡る良い日は{monthly}で、二つ目の流れは{monthly2}です。{wd}{time}に動くと縁がまとまりやすいです。",
+    "小さな追い風は{monthly}に吹きます。その日{wd}{time}には、気になる求人の確認や問い合わせを一つ入れてみてください。",
+    "{monthly}は短い相談も話が進みやすい日です。{wd}{time}に上司やエージェントへ連絡を先に送るのも良い方法です。",
+    "時期から遠いと感じても{monthly}を目安にしてください。{wd}{time}に軽い情報収集を始めるのがおすすめです。",
+    "毎月の追い風は{monthly}、もう一つは{monthly2}です。{wd}{time}に小さな行動を一つ置いてみてください。",
+    "{monthly}には小さな扉が開き、{monthly2}にも追い風があります。{wd}{time}が特におすすめです。",
+    "月に一度の好機は{monthly}と{monthly2}です。{wd}{time}に履歴書の見直しや面談の予約をしてみてください。",
+      "月の流れでは{monthly}が特に穏やかです。{wd}{time}に一社だけ面談や情報交換を入れてみてください。",
+      "{monthly}と{monthly2}は、小さな行動が実を結びやすい日です。{wd}{time}に応募や相談の予約を置いてみましょう。",
+      "毎月の小さな追い風は{monthly}と{monthly2}です。{wd}{time}に履歴書や面談の準備を進めてみてください。",
+      "{monthly}は面談の返事が来やすい日です。{wd}{time}に確認の連絡を入れてみるのも良いです。",
+      "時期を待つ間も{monthly}に一度は情報を新しくしておきましょう。{wd}{time}に求人や社内情報を見直してください。",
+      "{monthly}と{monthly2}は、{wd}{time}に小さな相談を置くのに向いた日です。"
+    ];
+  const CAREER_TIMING_TIP_JP = [
+    [
+      "気が強いあなたはこのころ自分から動く側が有利です。ただし退職の意思を伝えるのは内定が出てからにし、{waitDays}日待って落ち着いて話してください。",
+      "気が強いあなたはこの時期、条件の良い話に心が先に動きやすいです。面談は{gapDays}日ほどの間隔で二社以上比べてから決めてください。",
+      "気が強いあなたはこのころ転職を急ぎやすいので、{spanDays}日ほどは情報を集める期間に充ててください。",
+      "気が強いあなたは面接で意欲が先に出ます。志望動機は一文で言えるようにまとめ、{replyDays}日以内に感謝の連絡を送ると好印象が残ります。",
+      "気が強いあなたはこの時期の社内異動で主導権を握りやすいです。希望は紙にまとめて、上司には{replyDays}日ほど待ってから再度伝えてください。",
+      "気が強いあなたはこのころ周囲を置いて先に進みがちです。退職の挨拶は{periodWeeks}週間前には伝えると、職場に波風が立ちません。",
+      "気が強いあなたはこのころ勢いで退職届を出しやすいので、決める前に{waitDays}日置いて、信頼できる人に一度話してください。",
+      "気が強いあなたは面接で結論を急ぎがちです。その場で即答せず、{replyDays}日以内を目安に返事をすると条件を比べられます。",
+      "気が強いあなたはこの時期、面接官の質問に答えが先に出やすいです。一呼吸おいてから話すと、落ち着きが好印象になります。",
+      "気が強いあなたはこのころ希望条件をはっきり伝えるのが得意です。ただ、相手の条件も一つ聞いてから決めてください。"
+    ],
+    [
+      "気が整っているあなたはこのころ、社内の打診と社外の求人が同時に来やすいです。焦らず{gapDays}日ほどの間隔で条件を比べてみてください。",
+      "気が整っているあなたはこの時期、二つの選択肢の間で揺れやすいので、判断の軸を三つ紙に書いてから比べると迷いません。",
+      "気が整っているあなたはこのころ面談が通りやすいです。{wd}{time}に取った面談は特に手応えがあり、{replyDays}日以内の返信が好印象です。",
+      "気が整っているあなたはこの時期、部署異動と転職のどちらも良い結果になりやすいです。まずは上司に希望を一つ伝えてみてください。",
+      "気が整っているあなたはこのころ人からの紹介に縁があります。{waitDays}日以内に一度は話を聞き、印象を比べてみてください。",
+      "気が整っているあなたはこの時期の選択を信じて大丈夫です。ただし第一印象より{spanDays}日ほど経ってからの気持ちを基準にしてください。",
+      "気が整っているあなたはこの時期、社内の引き止めと新しい話が同時に来やすいです。感謝を伝えつつ、{waitDays}日ほど置いて比べてください。",
+      "気が整っているあなたはこのころ人からの縁が重なります。{gapDays}日ほどの間隔で話を聞き、条件と仕事内容を照らし合わせてください。",
+      "気が整っているあなたはこの時期、迷いながらも良い選択ができます。迷ったら{spanDays}日後の気持ちを基準にしてください。",
+      "気が整っているあなたはこのころ周囲からの助言が当たりやすいです。{wd}{time}に信頼できる人へ一度相談してみてください。"
+    ],
+    [
+      "気が弱いあなたはこのころ、一人で転職活動を進めるよりエージェントや知人の力を借りるほうが良いです。{wd}の相談は相手に時刻を選んでもらってください。",
+      "気が弱いあなたはこの時期、面接の後で不安になりやすいです。結果を待つ間は{waitDays}日ほど連絡を控え、今の仕事に集中してください。",
+      "気が弱いあなたはこのころ意に反する異動の話にも断れずに戸惑いやすいです。返事はその場でせず、{replyDays}日ほど置いてから伝えてください。",
+      "気が弱いあなたはこの時期、求人を見るだけで疲れやすくなります。一日に一社だけに絞って調べるほうが続きます。",
+      "気が弱いあなたはこのころ職場での評価に気持ちが揺れやすいです。転職を急がず、まず今の仕事で小さな成功を一つ作ってください。",
+      "気が弱いあなたはこの時期、面接の場で緊張しやすいです。深呼吸をしてから、事前に書いたメモを一つ見るだけで落ち着けます。",
+      "気が弱いあなたはこの時期、断るのが怖くて面接を延ばしやすいです。{wd}{time}に短い面談を一つだけ入れて、終わったら自分をほめてあげてください。",
+      "気が弱いあなたはこのころ周りの意見に流されやすいです。希望条件を紙に三つ書いておき、面接の前に見直してください。",
+      "気が弱いあなたはこの時期、希望を聞かれても曖昧に答えがちです。{wd}{time}に希望を三つ書いておき、面談の前に見直してください。",
+      "気が弱いあなたはこのころ面談の後で落ち込みやすいです。帰り道に自分の良かった点を二つ思い出してみてください。"
+    ]
+  ];
+  const CAREER_TIMING_AVOID_JP = [
+    "{avoid}は気が揺れやすい時なので、転職の意思表示や大きな契約は急がないでください。この時期は情報を集めるだけにとどめ、自分の仕事を整えるほうが良いです。",
+    "{avoid}は判断を急がず、面接の日程を{spanDays}日ほど延ばしてみてください。その間は今の仕事に区切りをつけると良いです。",
+    "気が薄れる{avoid}は、転職を決めたり不満をぶつけたりしないでください。連絡は{replyDays}日ほどの間隔を空けて落ち着いて続けてください。",
+    "{avoid}は感情が先に出て、小さなことで職場の人間関係がぎくしゃくしやすいので、大事な話は来月に延ばしてください。",
+    "{avoid}は判断が曇りやすいです。求人の条件を鵜呑みにせず、{waitDays}日後に再度確認してみてください。",
+    "{avoid}は疲れやすい時です。無理な面接や予定を詰め込まず、早めに休んで気力を満たしてください。",
+    "{avoid}は今の職場でも小さな誤解が顔を出すことがあります。その時期は過去の失敗や不満を持ち出さないほうが良いです。",
+    "{avoid}は期待より失望が先に来やすいので、転職に大きな期待をかけず、軽く情報を見守る程度にしてください。",
+      "{avoid}は気が乱れやすく、職場で小さなことで感情的になりやすい時です。大事な話し合いは{waitDays}日延ばし、深呼吸してから向き合ってください。",
+      "{avoid}は新しい話が舞い込んでも内容がよく見えない時期です。契約や条件の確認は紙に書いて、{replyDays}日後に返事をしてください。",
+      "{avoid}は気が散りやすく、面接の受け答えもまとまりにくい時です。大事な面談は{spanDays}日ずらすと落ち着いて臨めます。",
+      "{avoid}は職場の噂が広がりやすい時です。人のうわさ話には加わらず、仕事に集中してください。",
+      "{avoid}は体調を崩しやすい時でもあります。無理な予定を重ねず、早めの休憩を心がけてください。",
+      "{avoid}は書類の書き漏れや確認ミスが起きやすい時期です。応募書類は提出前に一度読み返してください。"
+    ];
+  /* 70歳以上（シニア）向け：経験の活用・アドバイザー的立場・無理のないペース */
+  const CAREER_TIMING_W1_S70 = [
+    "新しい働き方を考えるなら、最初の追い風は{w1}です。このころは知人からの誘いや地域の仕事の話が入りやすく、経験を活かせる場面が見つかりやすい時です。",
+    "{w1}はパートや顧問、ボランティアなど、無理のないペースの仕事に縁が生まれやすい時期です。気になる話があれば、まずは気軽に話を聞いてみてください。",
+    "最初の動きどきは{w1}です。この時は以前の経験を評価してくれる人から声がかかりやすく、無理のない範囲で引き受けられます。",
+    "{w1}は経験を活かせる仕事の誘いが来やすい時期です。慌てず内容と時間を確かめてから、ゆっくり返事をしてください。",
+    "最初の窓が開くのは{w1}です。役割や担当が軽やかに変わる時なので、体に無理のない範囲で希望を伝えてみてください。",
+    "{w1}は周囲があなたの経験を頼りにし始める時です。後輩や若い人の相談に乗るだけでも、次の仕事の縁が広がります。",
+    "新しい働き方の種まきは{w1}が良い時です。これまでの経験を一枚のメモにまとめておくと、次の話が早く進みます。",
+    "{w1}は人とのつながりから無理のない仕事の話が届きやすい時です。気になる誘いには、一度話だけでも聞いてみてください。"
+  ];
+  const CAREER_TIMING_W2_S70 = [
+    "二度目の動きどきは{w2}です。最初の時期に見送った話や、知人からの紹介が再びつながりやすくなります。",
+    "{w2}は一度相談した人から、もう一度連絡が来やすい時です。前回の印象を思い出しながら、無理のない範囲で比べてみてください。",
+    "休んでいたご縁がまた動き出す時期は{w2}です。以前の仕事仲間や取引先に近況を伝えてみるのも良いでしょう。",
+    "{w2}は今の仕事でも役割が少し変わったり、経験を活かす場面が増えたりする時です。無理のないペースを保ってください。",
+    "二度目の窓は{w2}です。以前から興味のあった活動に軽く参加してみるのに良い時期です。",
+    "{w2}は古い人脈が新しい縁に変わる時です。ご無沙汰の人に短い挨拶を送るだけでも道が開けます。",
+    "話がつながり直す時は{w2}です。人からの仕事の紹介が出たら、無理のない範囲で話だけでも聞いてみてください。",
+    "{w2}は二度目の相談や打ち合わせに特に良い時です。条件と時間をメモに残しながら進めてください。"
+  ];
+  const CAREER_TIMING_MONTHLY_S70 = [
+    "時期を逃したと感じたら{monthly}を覚えておいてください。その日の中でも{wd}{time}に取った相談は、特に穏やかに進みます。",
+    "毎月巡る良い日は{monthly}で、二つ目の流れは{monthly2}です。{wd}{time}に動くと縁がまとまりやすいです。",
+    "小さな追い風は{monthly}に吹きます。その日{wd}{time}には、気になる話の確認や連絡を一つ入れてみてください。",
+    "{monthly}は短い相談も話が進みやすい日です。{wd}{time}に気になる相手へ連絡を先に送るのも良い方法です。",
+    "時期から遠いと感じても{monthly}を目安にしてください。{wd}{time}に軽い情報収集を始めるのがおすすめです。",
+    "毎月の追い風は{monthly}、もう一つは{monthly2}です。{wd}{time}に小さな行動を一つ置いてみてください。",
+    "{monthly}には小さな扉が開き、{monthly2}にも追い風があります。{wd}{time}が特におすすめです。",
+    "月に一度の好機は{monthly}と{monthly2}です。{wd}{time}に経験をまとめたメモを見直したり、相談の連絡をしてみてください。"
+  ];
+  const CAREER_TIMING_TIP_S70 = [
+    [
+      "気が強いあなたはこのころ自分から動く側が有利です。ただし無理のないペースを守り、新しい話は{waitDays}日ほど置いて落ち着いてから返事をしてください。",
+      "気が強いあなたはこの時期、条件の良い話に心が先に動きやすいです。相談は{gapDays}日ほどの間隔で比べてから決めてください。",
+      "気が強いあなたはこのころ動きを急ぎやすいので、{spanDays}日ほどは情報を集める期間に充ててください。",
+      "気が強いあなたは相談の場で意欲が先に出ます。希望は一文でまとめ、{replyDays}日以内に御礼の連絡を送ると好印象が残ります。",
+      "気が強いあなたはこの時期、役割を引き受けすぎやすいです。無理のない範囲を先に伝えてから、{replyDays}日ほど待って返事をしてください。",
+      "気が強いあなたはこのころ周囲を置いて先に進みがちです。区切りをつける時は{periodWeeks}週間前には周りに伝えると、穏やかに進みます。"
+    ],
+    [
+      "気が整っているあなたはこのころ、複数の誘いが同時に来やすいです。焦らず{gapDays}日ほどの間隔で、無理のない方を選んでください。",
+      "気が整っているあなたはこの時期、二つの選択肢の間で揺れやすいので、判断の軸を三つ紙に書いてから比べると迷いません。",
+      "気が整っているあなたはこのころ相談がうまく進みやすいです。{wd}{time}に取った話し合いは特に手応えがあり、{replyDays}日以内の返信が好印象です。",
+      "気が整っているあなたはこの時期、今の役割のままでも、新しい役割でも、どちらも穏やかな結果になりやすいです。まずは希望を一つ伝えてみてください。",
+      "気が整っているあなたはこのころ人からの紹介に縁があります。{waitDays}日以内に一度は話を聞き、無理のない範囲で考えてみてください。",
+      "気が整っているあなたはこの時期の選択を信じて大丈夫です。ただし第一印象より{spanDays}日ほど経ってからの気持ちを基準にしてください。"
+    ],
+    [
+      "気が弱いあなたはこのころ、一人で決めるより信頼できる人に相談しながら進めるほうが良いです。{wd}の相談は相手に時刻を選んでもらってください。",
+      "気が弱いあなたはこの時期、話し合いの後で不安になりやすいです。答えを待つ間は{waitDays}日ほど連絡を控え、いつもの暮らしを大切にしてください。",
+      "気が弱いあなたはこのころ頼まれると断れずに戸惑いやすいです。返事はその場でせず、{replyDays}日ほど置いてから伝えてください。",
+      "気が弱いあなたはこの時期、考えすぎて疲れやすくなります。気になる話は一つに絞って調べるほうが続きます。",
+      "気が弱いあなたはこのころ周囲の評価に気持ちが揺れやすいです。大きな変化を急がず、今の仕事で小さな喜びを一つ作ってください。",
+      "気が弱いあなたはこの時期、人前に出ると緊張しやすいです。深呼吸をしてから、事前に書いたメモを一つ見るだけで落ち着けます。"
+    ]
+  ];
+  const CAREER_TIMING_AVOID_S70 = [
+    "{avoid}は気が揺れやすい時なので、新しい話をその場で決めたり、大きな約束を急いだりしないでください。この時期は情報を集めるだけにとどめ、いつもの暮らしを整えるほうが良いです。",
+    "{avoid}は判断を急がず、話し合いの日程を{spanDays}日ほど延ばしてみてください。その間は今の役割に区切りをつけると良いです。",
+    "気が薄れる{avoid}は、気持ちが高ぶったまま周囲に思いをぶつけないでください。連絡は{replyDays}日ほどの間隔を空けて落ち着いて続けてください。",
+    "{avoid}は感情が先に出て、小さなことで周囲との関係がぎくしゃくしやすいので、大事な話は来月に延ばしてください。",
+    "{avoid}は判断が曇りやすいです。相手の言葉を鵜呑みにせず、{waitDays}日後に再度確認してみてください。",
+    "{avoid}は疲れやすい時です。無理な予定を詰め込まず、早めに休んで気力を満たしてください。",
+    "{avoid}は身近なところで小さな誤解が顔を出すことがあります。その時期は過去の不満を持ち出さないほうが良いです。",
+    "{avoid}は期待より失望が先に来やすいので、新しい話に大きな期待をかけず、軽く見守る程度にしてください。"
+  ];
+
+  /* 3) 上司・同僚との人間関係 */
+  const CAREER_PARTNER_JP = [
+  [
+      "学んだり新しく始めたりする話を嫌がらない人です。話すのが早く、計画を紙に書き留める習慣があり、新しい仕事を一緒に立ち上げる場面で力を合わせられます。",
+      "新しい方法を学ぶのに喜びを感じ、次にやることを先に探しておく人です。会話に勢いがあり、仕事の相談が捗ります。",
+      "新しい企画や研修の話になると表情がぱっと明るくなる人です。好奇心が旺盛で、二人で役割を分けて学び合える関係です。",
+      "本や研修、改善案のメモを常に持っていて、語る時の目が輝く人です。お互いに成長しようとする姿勢が合います。",
+      "礼儀としてではなく純粋な好奇心で質問してくる人です。動きが軽やかで、職場の新しいやり方をよく見つけ、一緒に試してみたくなります。",
+      "学ぶことを惜しまない人です。知らないことを素直に質問し、新しい役割にも前向きに手を上げるので、一緒にいると仕事の幅が広がります。",
+      "改善のアイデアを気軽に口にする人です。試す前に段取りを確かめる習慣があり、あなたの案を現実のものにしてくれます。"
+    ],
+  [
+      "笑い声が大きく、感情表現が素直な人です。話す時は身振りが多く、会議や集まりで場を明るくする役を自然に担います。",
+      "好き嫌いが顔に出る人です。一緒に働くと気が上がり、達成を一緒に喜んでくれるタイプです。",
+      "気持ちをすぐ口にして、お腹の底から笑う人です。忙しい時期でも明るさを絶やさず、あなたのやる気を引き出します。",
+      "最初に笑い、最初に「ありがとう」と言ってくれる人です。気持ちが顔に出やすいので、仕事の報連相も噛み合いやすいです。",
+      "話す時に熱があり、表情で気持ちが伝わる人です。新しい取り組みを始める時も、その熱が周りを巻き込みます。",
+      "会議の場で明るい一言を出す人です。感情の温度が高く、達成した時に一緒に喜んでくれるので、やる気が続きます。",
+      "嬉しいことがあると真っ先に顔に出る人です。その素直さが周りを明るくし、あなたの緊張も自然にほぐしてくれます。"
+    ],
+  [
+      "待ち合わせより5分早く来て準備している人です。話し方がゆったりで、手順や引き継ぎの大事な話を気楽にしてくれます。",
+      "楽な服装に話し方もゆったりで、一度決めた仕事を長く続ける人です。段取りが安定していて、そばにいると安心できます。",
+      "あなたのやり方や癖を覚えてくれている人です。急な変更にもどっしり構え、困った時に頼れるタイプです。",
+      "急がず、仕事の段取りや忙しい時期を覚えている人です。こまめな気配りで周りを支えてくれます。",
+      "週初めの落ち着いた時間、決まった手順、急がない会話を好みます。頼れば必ずいてくれる安心感が、職場の空気まで穏やかにします。",
+      "決めた時間を静かに守る人です。目立たない場所で仕事を支え、困った時にそっと手を差し伸べてくれます。",
+      "急な変更にも落ち着いて対応する人です。小さな約束を覚えていて、日々の積み重ねで信頼を返してくれます。"
+    ],
+  [
+      "服装が端正で、言葉が短くはっきりしている人です。約束を正確に守り、整った段取りで話すと心が楽になります。",
+      "言葉と約束がきれいで、線をはっきり引く人です。時間をよく守り、報告の基準が明確なので、一緒に働くと仕事が締まります。",
+      "段取りがよく、時間に正確で、やわらかく率直な人です。いい加減な報告を嫌い、言ったことはそのまま実行します。",
+      "服装が端正で言葉が正確な人です。はいと言えば、いいえははっきりわかる信頼できる人で、品質の基準をしっかり持っています。",
+      "先の予定を立て、時間に間に合い、整った手順を好みます。最初は少し冷たく見えても、その一貫性が安心に変わります。",
+      "けじめを大切にする人です。話す時は要点がはっきりしていて、仕事の区切りをきちんとつける姿勢が安心感を与えます。",
+      "基準が明確で、良いものとそうでないものを穏やかに見極める人です。その誠実さが職場の品質を支えています。"
+    ],
+  [
+      "口数は少ないですが、一度交わした言葉が長く残る人です。目をよく合わせ、資料や数字の変化によく気づきます。",
+      "静かですが相手の話を最後まで聞き、一度で長く覚えている人です。急かさずに状況を読み、適切な助言をくれます。",
+      "言わなかったことにも気づく人です。騒がしい席よりゆっくりした会話を好み、一度信じると長く支えてくれます。",
+      "最初は静かで、話すより見ている人です。それから、ずっと聞きたかった質問を一つしてくれます。細かいことを何年も覚えています。",
+      "全身で話を聞き、あなたの仕事の傾向をよく覚えています。一度信頼すると、変わらずそばで支えてくれる人です。",
+      "静かに状況を観察して、必要な時にだけ口を開く人です。その一言は的を射ていて、仕事の行き詰まりを解いてくれます。",
+      "細かい変化によく気づく人です。あなたの考えを最後まで聞いてから助言する姿勢が、何よりの支えになります。"
+    ]
+  ];
+  const CAREER_PARTNER_SHORT_JP = [
+  [
+      "教えるのが好きな人",
+      "学び続ける人",
+      "好奇心のある人",
+      "新しいことを試せる人",
+      "学ぶことを惜しまない人"
+    ],
+  [
+      "表現が素直な人",
+      "笑い声の大きい人",
+      "明るく励ます人",
+      "温かい人",
+      "場を明るくする人"
+    ],
+  [
+      "面倒見のよい人",
+      "ゆったり構える人",
+      "落ち着いた人",
+      "頼りになる人",
+      "静かに支える人"
+    ],
+  [
+      "端正ではっきりした人",
+      "言葉がきれいな人",
+      "誠実な人",
+      "きちんとした人",
+      "けじめを大切にする人"
+    ],
+  [
+      "口数は少なくても聞いてくれる人",
+      "思慮が深い人",
+      "静かに見守る人",
+      "やさしい人",
+      "よく気づく人"
+    ]
+  ];
+  const CAREER_PARTNER_HEAD_JP = [
+    "あなたが職場で気が合うのは、",
+    "そばにいると力を出せる相手は、",
+    "職場で縁が深まる相手は、",
+    "長く一緒に働ける相手は、",
+    "心から信頼できる相手は、",
+    "仕事の波を越えて支え合える相手は、",
+      "あなたの力を引き出してくれるのは、",
+      "職場で息が合うのは、"
+    ];
+  const CAREER_STRENGTH_PARTNER_JP = [
+  [
+      "気が強いあなたは相手に引っ張られるより自分が主導するほうが力を出せます。会議では相手の話を7割、自分の話を3割にすると関係が長く続きます。",
+      "気が強いあなたは主導権を握りやすいので、仕事の段取りは一度相手に選んでもらってください。",
+      "気が強いあなたは早く結論を出したがります。{spanDays}日ほど経ってから判断を確定し、相手の事情を見てください。",
+      "気が強いあなたは気になる提案があると押し出しが強くなります。相手が受け身に感じないよう、最後に「どう思いますか」と一言添えてください。",
+      "気が強いあなたは決断を代わりにするのに慣れています。{wd}の相談だけは相手に先に意見を聞き、見守ってください。",
+      "気が強いあなたは相手より先に歩きやすいです。会話で相手の言葉が終わる前に口を挟まないだけで信頼が上がります。",
+      "気が強いあなたは無意識に方向を決めています。今月一度だけ、相手の提案を最初から最後まで受け入れてみてください。",
+      "気が強いあなたは自分の意見をはっきり伝えます。指示を出す前に、まず相手の状況を一つ質問してみてください。",
+      "気が強いあなたはこのころ相手のペースを待つ余裕が鍵です。提案した後は{spanDays}日ほど返事を待ってみてください。",
+      "気が強いあなたは正しいと思うことを強く言いがちです。伝える前に「私はこう思うのですが」とやわらかく添えてください。"
+    ],
+  [
+      "気が整っているあなたは主導権を交代しながら進む時が最も信頼されます。初回で一度、二度目で一度、意見を先に聞いてみてください。",
+      "気が整っているあなたは聞き役と話し役のバランスが良いです。連絡を先にして、次の段取りは相手に決めてもらってください。",
+      "気が整っているあなたはどちらにも偏らないので職場の調整役に向いています。月に一度は自分の意見も先に口に出してみてください。",
+      "気が整っているあなたは相手の長所を均等に見る目があります。感謝の点を言葉にすると仕事の関係が一段深まります。",
+      "気が整っているあなたはどちらが先導しても不自然になりません。ただし先に声をかける側は交代で担ってください。",
+      "気が整っているあなたは相手のペースによく合わせます。月に一度は自分がやりたい仕事の希望を軽く伝えてみてください。",
+      "気が整っているあなたは誰とでもうまくやれます。ただ、本当に伝えたい意見は一つだけ紙に書いてから話してください。",
+      "気が整っているあなたは相手に合わせるのが上手です。次の打ち合わせの前に小さな希望を一つメモしておきましょう。",
+      "気が整っているあなたは、相手の意見を引き出すのが上手です。会議では最初に一人へ意見を求めると場が回ります。",
+      "気が整っているあなたは感謝を言葉にするのが自然です。お礼の一言を{replyDays}日以内に添えると信頼が続きます。"
+    ],
+  [
+      "気が弱いあなたは相手から先に声をかけてくれる楽な関係がよく合います。ただし好意が見えたら二度に一度は先に応えてください。",
+      "気が弱いあなたは話しかけてくれる人を自然に受け入れるのが最高の強みです。ただ三度とも相手任せにせず、一度は自分から質問してください。",
+      "気が弱いあなたは一人で長く悩むほうなので、悪くない相手と{gapDays}日以上話が続いたら、周りに少し相談してみてください。",
+      "気が弱いあなたは気持ちが表に出にくいです。笑顔で挨拶する回数を少し増やすだけで、気持ちがずっと伝わりやすくなります。",
+      "気が弱いあなたは相手の言葉に合わせすぎて疲れます。{wd}の打ち合わせでは自分の希望を一つ先に言ってみてください。",
+      "気が弱いあなたは意見を相手に任せやすいです。小さなことから自分で選ぶと職場での存在感が増します。",
+      "気が弱いあなたは相手の出方を待ちがちです。{replyDays}日以内に返事をして、簡単な提案を一つ添えてみてください。",
+      "気が弱いあなたの誠実さは静かに伝わります。依頼にはっきり「はい」と言うだけで、思った以上に信頼されます。",
+      "気が弱いあなたは意見を聞かれると身構えやすいです。{wd}{time}の打ち合わせ前に伝えたいことを一行だけメモしておきましょう。",
+      "気が弱いあなたは断るのが苦手です。今日は一つだけ「今回は遠慮させてください」と穏やかに伝えてみてください。"
+    ]
+  ];
+  const CAREER_COMPLEMENT_JP = [
+  [
+      "あなたに足りない木の気は、職場の上司や同僚から満たされます。新しいことを学び、一歩ずつ成長しようとする姿勢を持つ人が合うので、この質が見えたら一緒に仕事を任せてみてください。",
+      "足りない木の気を持つ人は学びと始まりを楽しみます。研修や改善の話を出した時に目が輝く人なら、気軽に相談してみてください。",
+      "足りない木の気は、学ぶことと新しい始まりを楽しむ相手から満たされます。その好奇心を見たら、次の仕事で一度組んでみてください。",
+      "木の気に恵まれた相手は、新しい企画や学び直しを気軽に提案します。一緒に学べる関係を大切にしてください。",
+      "足りない木の気は、学ぶことを楽しみ、新しい一歩を踏み出そうとする相手から満たされます。研修や読書の話で盛り上がる人を大切に。",
+      "木の気に恵まれた相手は、あなたの提案に新しい視点を一つ足してくれます。話を聞いたら、まず挑戦を応援してみてください。"
+    ],
+  [
+      "あなたに足りない火の気は、職場の上司や同僚から満たされます。表現が明るく、一緒にいると気が上がる人が合うので、この質が見えたら一緒に仕事を任せてみてください。",
+      "足りない火の気を持つ人は笑顔と言葉で温度を上げてくれます。会話の後で心が温かくなる人ならよく合います。",
+      "足りない火の気は、よく笑い場を明るくする相手から満たされます。その明るさに心が軽くなるなら、次の仕事で組んでみてください。",
+      "火の気が強い相手は、気持ちを素直に表し、何気ない日も楽しくしてくれます。見つけたら大切にしてください。",
+      "足りない火の気は、表現が明るく、一緒にいると気分が上がる相手から満たされます。遠慮なく笑い合える人を大切に。",
+      "火の気に恵まれた相手は、あなたの成果を一緒に喜んでくれます。お礼を言葉にして返すと関係が温まり続けます。"
+    ],
+  [
+      "あなたに足りない土の気は、職場の上司や同僚から満たされます。生活が安定し、約束を守る楽な人が合うので、この質が見えたら一緒に仕事を任せてみてください。",
+      "足りない土の気を持つ人は生活のリズムが整い、約束を軽く扱いません。そういう人とはゆっくり長く続く関係になります。",
+      "足りない土の気は、生活が落ち着き言葉に信頼が置ける相手から満たされます。そばでほっとするなら、その日のうちに次の話をしてみてください。",
+      "土の気に恵まれた相手は、小さな約束を覚え穏やかな習慣を持っています。次の仕事の段取りは任せてみてください。",
+      "足りない土の気は、落ち着きと段取りを持つ相手から満たされます。手順や期限をきちんと守る人を頼りにしてみてください。",
+      "土の気に恵まれた相手は、日々の習慣を丁寧に重ねる人です。その安定した歩みに学ぶと、あなたの仕事も整います。"
+    ],
+  [
+      "あなたに足りない金の気は、職場の上司や同僚から満たされます。原則と締めくくりがはっきりして信頼できる人が合うので、この質が見えたら一緒に仕事を任せてみてください。",
+      "足りない金の気を持つ人は言葉と約束がきれいで線がはっきりしています。その人のそばで心が整う感覚があればよく合います。",
+      "足りない金の気は、はっきりと誠実で時間を守る相手から満たされます。その誠実さに安心したら、次の仕事を一緒に進めてください。",
+      "金の気が強い相手は、時間と約束を大切にし、言葉がまっすぐです。信頼していい人なので、こちらからもう一度声をかけてみましょう。",
+      "足りない金の気は、けじめと誠実さを持つ相手から満たされます。約束を当たり前に守る人を見れば、安心して任せられます。",
+      "金の気に恵まれた相手は、締め切りと品質を大切にします。その姿勢に触れると、あなたの仕事にも区切りが生まれます。"
+    ],
+  [
+      "あなたに足りない水の気は、職場の上司や同僚から満たされます。考えが深く、相手の話を最後まで聞く人が合うので、この質が見えたら一緒に仕事を任せてみてください。",
+      "足りない水の気を持つ人は口数が少なくても最後まで聞いてくれます。会話の後で心が落ち着く人ならよく合います。",
+      "足りない水の気は、深く聞き思慮深く話す相手から満たされます。そばで不思議と落ち着くなら、また相談したいと伝えてください。",
+      "水の気に恵まれた相手は、言わないことも察して後で覚えています。会話を続けると関係が深まります。",
+      "足りない水の気は、思慮深く話を聞いてくれる相手から満たされます。急がずに最後まで聞いてくれる人へ相談してみてください。",
+      "水の気に恵まれた相手は、状況を深く読んでから言葉を選びます。その助言に耳を傾けると、仕事の迷いが晴れます。"
+    ]
+  ];
+  const CAREER_COMPLEMENT_SHORT_JP = [
+    ["教えるのが好きな人", "学び続ける人", "好奇心のある人",
+      "学ぶことを楽しむ人"
+    ],
+    ["明るく励ます人", "笑顔が温かい人", "気を上げてくれる人",
+      "明るく大笑いする人"
+    ],
+    ["落ち着いた人", "段取りを守る人", "頼りになる人",
+      "落ち着きのある人"
+    ],
+    ["基準がはっきりした人", "区切りがきれいな人", "言葉と約束が端正な人",
+      "けじめを大切にする人"
+    ],
+    ["話をよく聞く人", "思慮が深い人", "落ち着いた人",
+      "よく気づく人"
+    ]
+  ];
+  const CAREER_VENUE_JP = [
+    [
+      { name: "朝の朝礼前の短い時間", why: "予定を確かめ合う会話が自然に生まれ、相談が軽くなります。" },
+      { name: "社内研修や勉強会の席", why: "学ぶテーマがあると会話が弾み、お互いの得意分野が見えます。" },
+      { name: "新しい企画の打ち合わせ", why: "役割を分け合ううちに、信頼関係が自然に育ちます。" },
+      { name: "休憩室の珈琲タイム", why: "肩の力が抜けた場所でこそ、次の仕事のヒントが生まれます。" },
+      { name: "朝の席で予定を確かめるひととき", why: "一日の見通しを共有すると、お互いの動きが噛み合います。" }
+    ],
+    [
+      { name: "会議の後の立ち話", why: "明るいやり取りが自然に始まり、相手の表情が見えやすいです。" },
+      { name: "歓送迎会やランチの席", why: "和やかな場でこそ、お互いの人柄が伝わります。" },
+      { name: "朝の挨拶を交わす出入口", why: "短い一言がその日の連携をスムーズにします。" },
+      { name: "社内イベントの準備の場", why: "一緒に場を作ると、連帯感がぐっと深まります。" },
+      { name: "昼休みの談話スペース", why: "何気ない会話から人となりが見え、仕事の相談もしやすくなります。" }
+    ],
+    [
+      { name: "お昼休みの社員食堂", why: "ゆったりした時間が、日々の相談を気楽にします。" },
+      { name: "週初めの朝の進捗確認", why: "落ち着いた段取りの会話で信頼が積み上がります。" },
+      { name: "資料や手順を確認する作業席", why: "手順を一緒に確かめると、お互いの仕事の癖がわかります。" },
+      { name: "同僚との昼休みの散歩", why: "歩きながらの会話が緊張をほぐし、本音が聞きやすくなります。" },
+      { name: "週末前の片付けの時間", why: "手を動かしながらの会話は、自然に本音が出ます。" }
+    ],
+    [
+      { name: "定例の報告会の席", why: "整った段取りで会話の筋が通り、評価が伝わりやすいです。" },
+      { name: "静かな会議室の打ち合わせ", why: "集中できる場でこそ、良い判断が生まれます。" },
+      { name: "書類を確認する机の前", why: "事実を一緒に確かめると、信頼が早く積み上がります。" },
+      { name: "週末前の業務の締めくくり", why: "区切りを共にすると、お互いの仕事への姿勢が見えます。" },
+      { name: "引継ぎの確認の席", why: "正確に確かめ合ううちに、お互いへの信頼が生まれます。" }
+    ],
+    [
+      { name: "静かな休憩室の窓際", why: "口数が少なくても気まずくない空間です。" },
+      { name: "一日の終わりの静かな時間", why: "落ち着いた時間に、話しにくい相談も軽くなります。" },
+      { name: "資料を読み込む静かな席", why: "考える材料がある会話が、深い信頼につながります。" },
+      { name: "夕方の落ち着いた時間の立ち話", why: "慌ただしさが引いた時間に、腹を割った話ができます。" },
+      { name: "静かな図書スペース", why: "落ち着いた場所でこそ、急がない話ができます。" }
+    ]
+  ];
+  const CAREER_MATCH_PLACE_JP = [
+    "職場で縁が深まる接点は{venue}です。{why}",
+    "最初に話を合わせたい場面は、{venue}です。{why}",
+    "{venue}で会ってみてください。{why}",
+    "{venue}での立ち話が、関係を近づけるきっかけになります。{why}",
+    "相談ごとがあるなら{venue}がおすすめです。{why}",
+    "{venue}は相手の人柄が見えやすい場面です。{why}",
+    "打ち合わせの前のひととき、{venue}を活用してみてください。{why}",
+    "{venue}での一言が、その後の仕事の連携を変えます。{why}",
+      "{venue}での会話をきっかけに、仕事の連携がぐっと楽になります。{why}",
+      "まずは{venue}で短く話してみてください。{why}"
+    ];
+  const CAREER_MATCH_TIP_JP = [
+    "最初の相談は{wd}{time}に始めて、{spanDays}日以内に感謝か結果報告を添えると関係が続きます。",
+    "{wd}{time}に短く話し、相手の話を7割聞くようにすると、次の打ち合わせが{gapDays}日後に決まっても進めやすくなります。",
+    "最初の仕事のすり合わせは{wd}{time}、報告は結論から三行で。返事は{replyDays}日以内に返すと信頼が積み上がります。",
+    "{wd}{time}に顔を合わせ、相手の得意なことを二つ覚えておいてください。次の連携の時その話を出すと話が弾みます。",
+    "初回の打ち合わせでは相手の優先順位を二つ聞いてください。{wd}{time}に話した内容を{gapDays}日以内に共有すると関係が深まります。",
+    "打ち合わせを組むなら{wd}{time}が相手も負担が少ないです。短く終えて、礼と確認の一文を{replyDays}日以内に送りましょう。",
+    "初回のすり合わせは{wd}{time}に{spanDays}日分の予定を見せるのが良いです。お互いの役割を紙に書いて確認してください。",
+    "{wd}{time}は人が少ない席が良いです。相手の話を最後まで聞き、要点を一つ返すだけで信頼が大きく変わります。",
+      "{wd}{time}に顔を合わせたら、次の予定を{gapDays}日後に軽く提案してみてください。相手の負担が少ない間隔です。",
+      "打ち合わせの後は、感謝と確認を{replyDays}日以内に送ってください。次の話が自然に来やすくなります。"
+    ];
+
+  /* 4) 昇進・評価される時期 */
+  const CAREER_STANCE_SIGNAL_JP = [
+    "{p1}に上司が仕事の感想を先に聞いてきたり、次の担当の話を出してきたら、評価が上がっているサインです。その時は遠慮せず、やってみたいことを一つ伝えてください。",
+    "{p1}に会議であなたの意見が採用される場面が増えたら、周囲の評価が形になり始めています。そのころのうちに成果を数字で一行にまとめておきましょう。",
+    "{p1}に新しい仕事の打診や人の紹介が来たら、評価の芽が出た証拠です。この時、次の面談の日を{gapDays}日後に取ってください。",
+    "{p1}は上司の返事の長さを見てください。あなたの提案に一言以上付け足してくれば、関心が評価に変わりつつあります。",
+    "{p1}にあなたの担当する仕事が他の人の話題に上っていたら、評価が広がっている証拠です。その流れのまま次の提案を軽く出してみてください。",
+    "{p1}は上司の態度を見てください。仕事を任せる前に理由を説明してくれるなら、信頼が深まっています。",
+    "{p1}に周りがあなたのやり方をまねしたり、相談に来る回数が増えたら評価が育っています。その日のうちに感謝の一言を添えてください。",
+    "{p1}は自分の名前が出る会議や文書が増える時期です。名前が挙がったら、周囲への感謝を一言添えて報告しておくと良いです。",
+      "{p1}に上司が仕事を任せる前に理由を説明してくれるようになったら、信頼が深まっています。その時は抱え込まず、必要な協力を一つお願いしてください。",
+      "{p1}に社内の文書や会議であなたの名前が挙がるようになったら、評価が見え始めています。周囲への感謝を添えておくと、その流れが長続きします。",
+      "{p1}に上の立場の人から食事や相談の誘いが来たら、評価が上がり始めています。無理のない範囲で一度応じてみてください。",
+      "{p1}にあなたの提案が議事録やメールに残るようになったら、評価が形になりつつあります。丁寧な一言を添えて返信してください。"
+    ];
+  const CAREER_STANCE_REPLY_JP = [
+    "上司に意向を伝えてから{replyDays}日以内に反応があれば前向きと見て、{replyDays}日を過ぎても音沙汰がなければ急かさず{waitDays}日ほど待ってください。",
+    "評価の打診の後は{replyDays}日を基準にしてください。その中に連絡が来れば次のステップを軽く提案し、遅れるなら{waitDays}日は様子を見るほうが良いです。",
+    "返事の間隔は{replyDays}日が分かれ目です。その中に来れば関心あり、{waitDays}日以上静かなら相手の都合を尊重して待ってください。",
+    "面談の当日か翌日、遅くとも{replyDays}日以内の返信は良いサインです。その線を越えたら{waitDays}日は急がずに過ごしてください。",
+    "返事が{replyDays}日以内に来て内容が具体的なら評価が動いています。短い返事が{waitDays}日続くなら、先に次の提案を出さないでください。",
+    "{replyDays}日以内に来た返事には、お礼と次の質問を一つ添えてみてください。その返事がまた{replyDays}日以内に来たら、次の仕事を任せてもらえる流れです。",
+    "連絡のペースは{replyDays}日前後が良いです。{waitDays}日を超えて返事がない時は、丁寧な一文だけ残して待ってください。",
+    "最初の返信が{replyDays}日以内に来れば、上司はあなたの意向を覚えています。{waitDays}日間音沙汰がなければ、評価の速度を一段落としてください。",
+      "打診を受けたら、その日のうちに簡単な返事でも良いサインです。{replyDays}日以内に具体的な質問を一つ添えると話が進みます。",
+      "上司の返事が{waitDays}日ほど遅れても、それは評価がないという意味ではありません。落ち着いて自分の仕事を進めてください。",
+      "意向を伝えてから{waitDays}日ほど経っても返事がない時は、一度だけ短い確認の連絡を入れても失礼になりません。",
+      "返事の内容が具体性を増したら前進のサインです。{replyDays}日以内に次の一歩を軽く提案してみてください。"
+    ];
+  const CAREER_STANCE_CADENCE_JP = [
+    "報告は一日に何度も細かく送るより、一度にまとめて週2〜3回が良いです。{gapDays}日以上返事が空いて話が進まないなら、一歩下がって{waitDays}日見守ってください。",
+    "仕事を任された後は、その日のうちに感謝と確認を一つ送ってください。週1〜2回の短い報告が、小さな連絡を何度もするより信頼を作ります。",
+    "評価が形になるまで{periodWeeks}週間ほどを目安にしてください。途中で{waitDays}日ほど反応が止まっても、落ち着いて仕事を続けることが一番の近道です。",
+    "会議では長く一度話すより、{gapDays}日間隔で短く報告するほうが評価が続きます。同じ提案を二度断られたら{waitDays}日は置いてください。",
+    "面談の後は{gapDays}日以内に成果を一つ報告すると良いです。上司が二度話を延ばすなら{waitDays}日ほどは先を急がないでください。",
+    "週末は仕事を離れて休み、平日に短く一度報告するリズムが向いています。返事が{waitDays}日以上途切れるなら、自分の仕事を先に進めてください。",
+    "面談の翌日に短い御礼を送り、{gapDays}日後に進捗を報告してください。{waitDays}日以上静かなら待つほうが評価に良いです。",
+    "報告の頻度は週2〜3回で十分です。上司が返事を{waitDays}日延ばすなら、同じ間隔に合わせて落ち着いて進めてください。",
+      "評価を急がず、{periodWeeks}週間ごとに自分の成果を三行にまとめましょう。その積み重ねが上司の記憶に残ります。",
+      "報告は結論から先に言うと読みやすくなります。理由は後から一つ添えるだけで十分です。",
+      "会議の前後に短いメモを送る習慣が、評価を静かに積み上げます。{gapDays}日ごとに振り返ると良いです。",
+      "大事な報告は口頭と文書の両方で残すと、あなたの仕事ぶりが周囲に届きやすくなります。"
+    ];
+  const CAREER_STANCE_SIGNAL_S70 = [
+    "{p1}に周囲の人があなたの経験を頼りにし、仕事の相談を先にしてきたら、評価が上がっているサインです。その時は無理のない範囲で、やってみたいことを一つ伝えてください。",
+    "{p1}に話し合いであなたの意見が採用される場面が増えたら、周囲の信頼が形になり始めています。経験を一行にまとめておくと、さらに伝わりやすくなります。",
+    "{p1}に後輩の指導や相談役の打診が来たら、評価の芽が出た証拠です。次の話し合いの日を{gapDays}日後に取ってください。",
+    "{p1}は周囲の反応の長さを見てください。あなたの意見に一言以上付け足してくれば、関心が評価に変わりつつあります。",
+    "{p1}にあなたの経験がほかの人の話題に上っていたら、評価が広がっている証拠です。その流れのまま、無理のない提案を軽く出してみてください。",
+    "{p1}は周囲の態度を見てください。任せる前に理由を説明してくれるなら、信頼が深まっています。",
+    "{p1}に周りの人があなたのやり方を参考にしたり、相談に来る回数が増えたら評価が育っています。その日のうちに感謝の一言を添えてください。",
+    "{p1}はあなたの名前が会合や文書に挙がる時期です。名前が挙がったら、周囲への感謝を一言添えておくと良いです。"
+  ];
+  const CAREER_STANCE_REPLY_S70 = [
+    "意向を伝えてから{replyDays}日以内に反応があれば前向きと見て、{replyDays}日を過ぎても音沙汰がなければ急かさず{waitDays}日ほど待ってください。",
+    "相談の後は{replyDays}日を基準にしてください。その中に連絡が来れば次の話を軽く進め、遅れるなら{waitDays}日は様子を見るほうが良いです。",
+    "返事の間隔は{replyDays}日が分かれ目です。その中に来れば関心あり、{waitDays}日以上静かなら相手の都合を尊重して待ってください。",
+    "話し合いの当日か翌日、遅くとも{replyDays}日以内の返信は良いサインです。その線を越えたら{waitDays}日は急がずに過ごしてください。",
+    "返事が{replyDays}日以内に来て内容が具体的なら評価が動いています。短い返事が{waitDays}日続くなら、先に次の提案を出さないでください。",
+    "{replyDays}日以内に来た返事には、お礼と質問を一つ添えてみてください。その返事がまた{replyDays}日以内に来たら、次の役割を任せてもらえる流れです。",
+    "連絡のペースは{replyDays}日前後が良いです。{waitDays}日を超えて返事がない時は、丁寧な一文だけ残して待ってください。",
+    "最初の返信が{replyDays}日以内に来れば、相手はあなたの意向を覚えています。{waitDays}日間音沙汰がなければ、評価の速度を一段落としてください。"
+  ];
+  const CAREER_STANCE_CADENCE_S70 = [
+    "報告は一日に何度も細かく送るより、一度にまとめて週2〜3回が良いです。{gapDays}日以上返事が空いて話が進まないなら、一歩下がって{waitDays}日見守ってください。",
+    "役割を任された後は、その日のうちに感謝と確認を一つ伝えてください。週1〜2回の短い報告が、こまめな連絡を何度もするより信頼を作ります。",
+    "評価が形になるまで{periodWeeks}週間ほどを目安にしてください。途中で{waitDays}日ほど反応が止まっても、落ち着いて仕事を続けることが一番の近道です。",
+    "話し合いでは長く一度話すより、{gapDays}日間隔で短く伝えるほうが評価が続きます。同じ提案を二度断られたら{waitDays}日は置いてください。",
+    "相談の後は{gapDays}日以内に近況を一つ伝えると良いです。相手が二度話を延ばすなら{waitDays}日ほどは先を急がないでください。",
+    "週末は仕事を離れて休み、平日に短く一度伝えるリズムが向いています。返事が{waitDays}日以上途切れるなら、自分の役割を先に進めてください。",
+    "相談の翌日に短い御礼を送り、{gapDays}日後に近況を伝えてください。{waitDays}日以上静かなら待つほうが評価に良いです。",
+    "報告の頻度は週2〜3回で十分です。相手が返事を{waitDays}日延ばすなら、同じ間隔に合わせて落ち着いて進めてください。"
+  ];
+
+  /* 5) 気をつけたい月 */
+  const CAREER_DETAIL_ACTION_JP = [
+    "気をつけたい月は{av1}、{av2}、{av3}です。なかでも{av1}は、{el}の気が揺れて判断が先走りやすい時。書類や契約の確認を一つ増やし、大事な返事は{replyDays}日ほど置いてから伝えてください。",
+    "{av1}は職場の空気が急に変わりやすい月です。予定の変更や担当の入れ替わりが重なったら、一人で抱えず上司や同僚に{replyDays}日以内に共有してください。",
+    "{av2}は疲れがたまりやすく、つい言葉が強く出る月です。会議の前の深呼吸と、{time}の短い休憩を習慣にすると、余計な波風を避けられます。",
+    "{av3}は小さな誤解が大きくなりやすい時です。メールやチャットの返事は{replyDays}日ほど間を置くか、直接短く話して確かめてください。",
+    "{av1}に大きな決断や契約の変更を重ねるのは控えめにしましょう。迷ったら{waitDays}日待って、数字と条件をもう一度見直すと安心です。",
+    "{av2}は忙しさが重なる月です。頼まれる仕事を全部受ける前に、期限と優先順位を確認し、{spanDays}日分の余裕を予定に入れておいてください。",
+    "{av3}は上司や取引先との連絡が行き違いになりやすい時です。大事な話は口頭だけで終わらせず、{time}のうちに短い確認のメモを送ってください。",
+    "{av1}と{av3}は、心が焦って結果を急ぎたくなる月です。今の仕事の区切りを一つ作ってから次へ進むと、流れが崩れません。",
+    "{av2}は体と気のどちらも疲れやすい月です。仕事の詰め込みを避け、{wd}は早めに区切って、静かな時間を確保してください。",
+    "気をつけたい月は{av1}、{av2}、{av3}。この三つの月は、新しい約束を重ねず、確認と休憩を多めに取ると、大きな乱れなく乗り越えられます。",
+      "{av1}と{av3}は、予定の変更や小さな誤解が重なりやすい月です。返事を{replyDays}日ほど置き、大事な話し合いは{waitDays}日先に設定してください。",
+      "{av2}は気力が先に落ちやすい月です。仕事の量を{spanDays}日分ほど調整し、{time}に短い休息を挟むと乗り越えられます。",
+      "{av1}は新しい予定を重ねると後で後悔しやすい月です。申し込みや契約は{waitDays}日置いてから決めてください。",
+      "{av2}は周囲との言葉の行き違いが起きやすい時です。大事な話は直接会って、{time}のうちにメモを残してください。",
+      "{av3}は疲れと焦りが同時に出やすい月です。予定を{spanDays}日分減らし、{wd}は早めに区切るだけで流れが整います。",
+      "{av1}と{av2}は、思ったより気力が落ちやすい時期です。仕事の合間に短い休憩を挟み、大事な判断は{replyDays}日後に回してください。"
+    ];
+  const CAREER_MSG1_JP = [
+    "【{av1}】判断が先走りやすい月。契約や大事な返事は{replyDays}日ほど置いて、数字をもう一度確かめてください。",
+    "【{av1}】職場の予定が変わりやすい時期。変更が重なったら、一人で抱えず周囲に{replyDays}日以内に共有しましょう。",
+    "【{av1}】焦りが出やすい月。新しい仕事を重ねる前に、今の担当の締め切りを一つ終わらせてください。",
+    "【{av1}】言葉が強く出やすい時。会議の前は{time}に一息ついて、結論からやわらかく伝えましょう。",
+    "【{av1}】疲れが先に出る月。予定を詰め込まず、{wd}は早めに区切って休んでください。",
+    "【{av1}】確認漏れが起きやすい時。提出物は出す前にもう一度、日付と数字だけを見直してください。",
+    "【{av1}】人間関係がぎくしゃくしやすい月。直言は{waitDays}日待ってから、落ち着いて伝えましょう。",
+    "【{av1}】気が揺れやすい時。転職や異動の話は、この月に決めずに情報を集めるだけにとどめておきましょう。",
+      "【{av1}】小さな連絡漏れが起きやすい月。送ったつもりを確かめるため、大事な相手には一言確認を入れてください。",
+      "【{av1}】心が焦りやすい時。判断が必要なことほど、{waitDays}日置いてから返事をしましょう。",
+      "【{av1}】気持ちが先に動く月。返事を急がず、{replyDays}日置いてから大事な連絡をしましょう。",
+      "【{av1}】予定の変更が出やすい時。大事な予定は前日に確認し、余裕を{spanDays}日分確保してください。"
+    ];
+  const CAREER_MSG2_JP = [
+    "【{av2}】忙しさが重なる月。頼まれた仕事は期限を確かめてから引き受け、{spanDays}日分の余裕を予定に入れてください。",
+    "【{av2}】疲れがたまりやすい時。昼休みに五分だけ外の空気を吸うと、午後の流れが変わります。",
+    "【{av2}】些細な行き違いが起きやすい月。大事な連絡は口頭だけで終わらせず、短いメモを残しましょう。",
+    "【{av2}】気分の波が出やすい時。大きな決断は{waitDays}日延ばし、身近な仕事を丁寧にこなしてください。",
+    "【{av2}】頼まれごとが増える月。断る勇気を持って、今の仕事の優先順位を先に守りましょう。",
+    "【{av2}】集中が途切れやすい時。やることを一つだけ付箋に書いてから始めると、流れが戻ります。",
+    "【{av2}】人間関係の温度差を感じやすい月。相手の反応を決めつけず、{replyDays}日ほど様子を見てください。",
+    "【{av2}】体調も崩れやすい時期。早めの休憩と睡眠を優先し、無理な予定は来月に回しましょう。",
+      "【{av2}】気持ちが焦りやすい月。優先順位を三つに絞り、一つ終わったら休憩を挟んでください。",
+      "【{av2}】人の言葉が強く響く時。気になった一言は一人で抱えず、信頼できる人に話してみてください。",
+      "【{av2}】気力が落ちやすい月。一つ終わったら五分休憩を挟み、夜は早めに休んでください。",
+      "【{av2}】頼まれ事が重なりやすい時。引き受ける前に期限を確かめ、一つは来月に回しましょう。"
+    ];
+  const CAREER_MSG3_JP = [
+    "【{av3}】誤解が大きくなりやすい月。メールやチャットは送る前に一度読み返し、{time}のうちに短く確かめましょう。",
+    "【{av3}】上司や取引先との連絡が行き違いになりやすい時。大事な話は口頭の後に短い確認のメモを送ってください。",
+    "【{av3}】結果を急ぎたくなる月。今の仕事の区切りを一つ作ってから次へ進むと、流れが崩れません。",
+    "【{av3}】不安が先に来やすい時。一人で結論を出さず、信頼できる同僚に一言相談しましょう。",
+    "【{av3}】予定外の出来事が重なりやすい月。予備の時間を{spanDays}日分ほど残しておくと落ち着いて対応できます。",
+    "【{av3}】気力が目減りしやすい時。夜更かしを控え、{wd}の夜は早めに休んでください。",
+    "【{av3}】書類や数字の見落としが出やすい月。提出前に確認を一つ増やし、できれば同僚に見てもらいましょう。",
+    "【{av3}】心が焦りやすい時期。転職や契約の話は{waitDays}日置いて、条件を紙に並べてから決めてください。",
+      "【{av3}】予定の変更が重なりやすい月。余裕を{spanDays}日分残し、大事な予定は前日に確認してください。",
+      "【{av3}】人に当たりやすくなる時。話す前に一呼吸おき、やわらかい言い方を一つ選んでください。",
+      "【{av3}】連絡の行き違いが起きやすい月。大事な話は直接短く伝え、後でメモを送ってください。",
+      "【{av3}】焦りから確認を省きやすい時。提出前に一度読み返し、数字を一つずつ確かめてください。"
+    ];
+  const CAREER_AVOID_STRENGTH_JP = [
+    [
+      "大事な月に勢いだけで契約や返事を決めてしまうこと",
+      "疲れている時に不満を直言してしまうこと",
+      "引き受けた仕事を一人で抱え込み、周りに共有しないこと",
+      "忙しいからといって確認作業を省いてしまうこと",
+      "気が焦る時に、転職や異動の話をその場で決めてしまうこと",
+      "会議で相手の話を最後まで聞かずに結論を急ぐこと",
+      "相手の説明を最後まで聞かずに、自分の正しさを押し通してしまうこと"
+    ],
+    [
+      "二つの選択肢の間で決めきれず、返事を延ばし続けること",
+      "忙しさに流されて、休憩と睡眠を後回しにすること",
+      "相手に合わせすぎて、自分の担当範囲を超えて引き受けること",
+      "大事な連絡を口頭だけで終わらせ、確認を残さないこと",
+      "気持ちが揺れた時に一人で結論を出してしまうこと",
+      "小さな誤解をそのままにして、後で持ち越すこと",
+      "相手の顔色をうかがいすぎて、言うべき確認を後回しにすること"
+    ],
+    [
+      "頼まれた仕事を断れず、無理な予定を詰め込んでしまうこと",
+      "不安な時に一人で抱え込み、誰にも相談しないこと",
+      "疲れていても無理に予定をこなそうとすること",
+      "大事な場面で返事を先延ばしにしてしまうこと",
+      "相手の反応が薄いとすぐに諦め、連絡を断つこと",
+      "心が揺れた時に、大事な決断を夜中にしてしまうこと",
+      "気持ちが沈んだ日に、大事な約束をそのままにしてしまうこと"
+    ]
+  ];
+  const CAREER_AVOID_ELEM_JP = [
+    "大事な月に確認を一つ省き、そのまま提出してしまうこと",
+    "気が焦って、契約や話し合いの日をその日のうちに決めてしまうこと",
+    "相手の事情を確かめず、自分の予定だけを押し出すこと",
+    "疲れを我慢して予定を詰め込み、休憩を取らないこと",
+    "一度受けた仕事を抱え込み、期限が近づいてから相談すること",
+    "会話の途中で相手の言葉を切り、自分の意見ばかり続けること",
+    "不安な気持ちのまま、仕事の大きな変化をそこで決めてしまうこと",
+    "誤解を放置して、後でまとめて相手にぶつけること",
+    "体調や気力の限界を無視して、無理な予定をこなそうとすること",
+    "大事な連絡を口頭だけで済ませ、記録を残さないこと",
+    "小さなミスを隠してしまい、後で大きくしてしまうこと",
+    "忙しい月に新しい仕事を次々と引き受けてしまうこと",
+    "睡眠不足のまま、大事な判断をすること",
+    "周りに相談せず、一人で結論を出してしまうこと",
+      "気分が落ち込んだ時に、大事な連絡をそのまま放置してしまうこと",
+      "相手の話を聞かずに、自分の忙しさだけを伝えてしまうこと",
+      "確認が必要なことを、うろ覚えのまま進めてしまうこと",
+      "疲れている日に、大事な判断をまとめて片付けようとすること"
+    ];
+  const CAREER_AVOID_CONCRETE_JP = [
+    "大事な返事を{replyDays}日も延ばしたまま、周囲に状況を伝えないこと",
+    "返事が{waitDays}日来ないと決めつけて、先に話を終わらせてしまう焦り",
+    "会議の翌日に確認のメモを送らず、口頭の話だけで進めてしまうこと",
+    "疲れている時に限って、頼まれた仕事を全部引き受けてしまうこと",
+    "{av1}に大きな契約や転職の話を決めてしまうこと",
+    "提出前の確認を省き、日付や数字をそのままにしてしまうこと",
+    "感情が高ぶったまま、上司に直言のメッセージを送ること",
+    "短い返事が{replyDays}日続いただけで、評価されていないと決めつけること",
+    "{av2}に新しい予定を詰め込み、休憩を後回しにすること",
+    "体調がすぐれないのに無理をして、予定をすべてこなそうとすること",
+    "誤解が生じた時に、その日のうちに確かめず放置すること",
+    "{av3}に新しい仕事を次々と引き受けてしまうこと",
+    "夜更かしや睡眠不足のまま、大事な判断をすること",
+    "気が焦って、転職や異動の話をその日のうちに決めてしまうこと",
+      "{av1}に大事な連絡を確認せず、そのままにしてしまうこと",
+      "{av2}に新しい約束を重ね、休憩を削ってしまうこと",
+      "短い返事が{waitDays}日続くと決めつけて、相手への感謝を忘れてしまうこと",
+      "{av3}の大事な判断を、睡眠不足のままその日のうちに決めてしまうこと"
+    ];
+  const CAREER_PREVIEW_JP = [
+    "今は{el}の気が{str}流れです。{wd}{time}の前後に仕事の流れが整いやすいので、具体的な時期と関わり方は詳細鑑定でご確認ください。",
+    "{el}の気の{str}時期です。{wd}に短い休憩をひとつ入れておくと、仕事の手がかりが見えます。時期と関わり方はお支払い後に開きます。",
+    "このごろは{el}の気が{str}ほうに傾いています。段取りと休み方を変えると流れが変わり、詳しいご案内は詳細鑑定で続きます。",
+    "{el}の気が{str}時ほど{wd}{time}の小さな区切りが力になります。動きどきの月と関わり方は詳細鑑定でお伝えします。",
+    "{el}の気の{str}質が今の仕事の流れを引っ張ります。無理せず一歩だけ進めてみてください。時期と関わり方はお支払い後にご確認いただけます。",
+    "このごろのあなたの仕事ぶりには{el}の気ならではの{str}光が宿っています。{wd}{time}の一言が流れを変え、詳しい鑑定はお支払い後に開きます。",
+    "{el}の気が{str}時期は仕事を見る目が{str}ほど鋭くなります。{wd}に開く動きどきと関わり方は詳細鑑定でご確認ください。",
+    "今の仕事運は{el}の気が{str}ほうへ流れています。{time}の区切りが道を開き、具体的な月と関わり方は詳細鑑定にあります。",
+    "一歩進む前に{el}の気が{str}流れであることを覚えておいてください。{wd}の小さな行動が種になり、詳しいご案内はお支払い後に続きます。",
+    "このごろは{el}の気が{str}時なので、{wd}{time}の仕事ぶりが特に記憶に残ります。評価の時期と関わり方は詳細鑑定でお伝えします。",
+      "{el}の気が{str}流れの今、{wd}{time}の仕事ぶりが次の流れを作ります。動きどきと関わり方は詳細鑑定でご案内します。",
+      "今の仕事の流れは{el}の気の{str}状態から始まります。{wd}に一つ丁寧な区切りをつけ、詳しい時期は詳細鑑定でご確認ください。",
+      "{el}の気が{str}流れの時期です。{wd}{time}に一つ区切りをつけると次が見え、詳しい時期と関わり方は詳細鑑定でご案内します。",
+      "今の仕事の流れは{el}の気が{str}状態にあります。{wd}に一つ丁寧な一歩を置き、詳しい鑑定はお支払い後にご確認ください。"
+    ];
+  const CAREER_SUM_ENERGY_JP = [
+    "ひとこと要約: {el}の気が{str}今、{wd}{time}に仕事の段取りを一度見直し、{min}の気を意識して過ごしてください。",
+    "ひとこと要約: {el}の気の{str}流れを活かし、{wd}{time}に小さな改善を一つ。足りない{min}の気は休憩と整理で補ってください。",
+    "ひとこと要約: 今は{el}の気が{str}時なので、{wd}{time}には優先順位を三つに絞り、{min}の気を20分かけて満たしてください。",
+    "ひとこと要約: {el}の気が{str}間は、{wd}{time}に周囲への報告を一つ入れて、{min}の気を少し多めに休ませてあげてください。",
+    "ひとこと要約: 今の{el}の気は{str}です。{wd}{time}は言葉をやわらかく、足りない{min}の気は静かな時間で補ってください。",
+    "ひとこと要約: {el}の気が{str}ほうへ傾く今、{wd}{time}に短い確認をひとつ。{min}の気を20分かけて満たしてください。",
+    "ひとこと要約: {el}の気の{str}流れに合わせ、{wd}{time}は無理のない段取りを。{min}の気を日常の中で少しずつ足してください。",
+    "ひとこと要約: {el}は{str}状態なので、{wd}{time}には一つだけ丁寧な一歩を。{min}の気を意識して仕事に向かってください。",
+    "ひとこと要約: 今の{el}の気は{str}。{wd}{time}にやさしい一言を添え、{min}の気が満ちる時間を作ってください。",
+    "ひとこと要約: {el}の気が{str}今は、{wd}{time}を落ち着いて使い、{min}の気を補う小さな習慣をひとつ始めてください。",
+      "ひとこと要約: {el}の気が{str}今は、{wd}{time}に三つの優先順位を決め、{min}の気を休憩と整理で満たしてください。",
+      "ひとこと要約: {el}の気の{str}時期、{wd}{time}は一つだけ丁寧に終わらせて、{min}の気を少し多めに足してください。",
+      "ひとこと要約: {el}の気が{str}今は、{wd}{time}に一つだけ優先を決め、{min}の気を20分の休憩で補ってください。",
+      "ひとこと要約: {el}の気の{str}流れに乗り、{wd}{time}は短く区切って。{min}の気を静かな時間で満たしてください。"
+    ];
+  const CAREER_SUM_TIMING_JP = [
+    "ひとこと要約: 最初の動きどきは{w1}、二度目は{w2}。{monthly}{wd}{time}に小さな一歩を置いてみてください。",
+    "ひとこと要約: {w1}と{w2}に転職・異動の追い風が吹き、{monthly}{wd}{time}が最も動きやすいです。",
+    "ひとこと要約: {w1}に最初の窓、{w2}に二度目の窓が開きます。その間の{monthly}{wd}{time}も逃さないでください。",
+    "ひとこと要約: まず{w1}、続いて{w2}に動きどきが来ます。{monthly}{wd}{time}に情報を集めてみてください。",
+    "ひとこと要約: 動きどきは{w1}と{w2}が軸です。{monthly}の{wd}{time}に小さな行動をひとつ置くと流れに乗れます。",
+    "ひとこと要約: {w1}が本命、{w2}が対抗の時期。{monthly}{wd}{time}にも動きの糸口が現れます。",
+    "ひとこと要約: 運気の窓は{w1}、予備日は{w2}です。{monthly}{wd}{time}も小さな追い風になります。",
+    "ひとこと要約: {w1}と{w2}が二度の追い風になります。あわせて{monthly}{wd}{time}も意識してみてください。",
+    "ひとこと要約: {w1}に動きの扉、{w2}に二度目の扉が開きます。{monthly}の{wd}{time}はさらに良い日です。",
+    "ひとこと要約: 時期は{w1}と{w2}が目安です。{monthly}{wd}{time}に予定を入れるとさらにスムーズです。",
+      "ひとこと要約: {w1}に最初の動きどき、{w2}に二度目の動きどき。{monthly}{wd}{time}に小さな一歩を置いてください。",
+      "ひとこと要約: 転職・異動の時期は{w1}と{w2}。{monthly}の{wd}{time}に情報収集を始めると流れが早まります。",
+      "ひとこと要約: {w1}に動きのチャンス、{w2}に二度目のチャンス。{monthly}{wd}{time}も味方になります。",
+      "ひとこと要約: {w1}と{w2}が動きどきの軸です。{monthly}の{wd}{time}に情報収集を始めてください。"
+    ];
+  const CAREER_SUM_MATCH_JP = [
+    "ひとこと要約: {short}である{noun}と{venue}で{wd}{time}に話を合わせてみてください。",
+    "ひとこと要約: 職場では{short}である{noun}が合います。{venue}で{wd}{time}に声をかけてみてください。",
+    "ひとこと要約: {noun}は{short}。{venue}（{wd}{time}）で話すと連携が取りやすくなります。",
+    "ひとこと要約: {short}である{noun}と、{venue}でのひとときが関係を近づけます。",
+    "ひとこと要約: あなたに合う{noun}は{short}。まずは{venue}で{wd}{time}に一言。",
+    "ひとこと要約: {short}である{noun}を大切に。{venue}での会話が仕事の流れを良くします。",
+    "ひとこと要約: 職場で縁が深まる相手は{short}。{venue}で{wd}{time}に声をかけてみましょう。",
+    "ひとこと要約: {noun}は{short}。{venue}での接点を{wd}{time}に意識してみてください。",
+    "ひとこと要約: {short}である{noun}との連携が、{venue}で自然に深まります。",
+    "ひとこと要約: {short}である{noun}が安心できます。{venue}の{wd}{time}に話を合わせてみてください。",
+      "ひとこと要約: {short}である{noun}と{venue}での関わりが深まりやすいです。{wd}{time}に話を合わせてみてください。",
+      "ひとこと要約: あなたに合う{noun}は{short}。{venue}で{wd}{time}に一言かけてみましょう。"
+    ];
+  const CAREER_SUM_STANCE_JP = [
+    "ひとこと要約: {p1}に評価のサインが現れ、{p2}に形になりやすいです。上司の返事は{replyDays}日以内、次の打診は{gapDays}日以内が目安です。",
+    "ひとこと要約: 昇進・評価の追い風は{p1}と{p2}です。{replyDays}日以内の返事と{gapDays}日以内の次の提案が続けば前進です。",
+    "ひとこと要約: {p1}に評価の芽、{p2}に実りが来やすいです。{waitDays}日音沙汰がなければ焦らず待ってください。",
+    "ひとこと要約: 評価の窓は{p1}、二度目は{p2}です。{replyDays}日以内の返事と{gapDays}日以内の依頼が続くなら前向きです。",
+    "ひとこと要約: 最初の評価の窓は{p1}、次の窓は{p2}です。{waitDays}日以上静かなら{waitDays}日待ちましょう。",
+    "ひとこと要約: {p1}と{p2}が評価の二度の追い風になります。返事は{replyDays}日以内に一度だけ添えてください。",
+    "ひとこと要約: 昇進が形になる時は{p1}、予備日は{p2}です。{replyDays}日以内の返事が次の流れを作ります。",
+    "ひとこと要約: {p1}に最初の評価、{p2}に二度目の評価が来やすいです。焦らず{waitDays}日を目安に待ってください。",
+    "ひとこと要約: 評価の時期は{p1}と{p2}が軸です。{replyDays}日以内の返事と{gapDays}日以内の次の提案を意識してください。",
+    "ひとこと要約: {p1}、そして{p2}に評価の波が来ます。{waitDays}日以上反応がなければ、無理をせず待つほうが良いです。",
+      "ひとこと要約: {p1}と{p2}が評価の時期。{replyDays}日以内の返事と{gapDays}日以内の次の提案が続けば前進です。",
+      "ひとこと要約: {p1}に最初のサイン、{p2}に次の評価。{waitDays}日静かなら待つことを選んでください。",
+      "ひとこと要約: {p1}と{p2}に評価のチャンス。{replyDays}日以内の返事と{gapDays}日以内の次の提案を大切にしてください。",
+      "ひとこと要約: {p1}が評価の本命、{p2}が予備日です。{waitDays}日静かなら、落ち着いて待ってください。"
+    ];
+  const CAREER_SUM_STANCE_S70 = [
+    "ひとこと要約: {p1}に周囲の信頼のサインが現れ、{p2}に形になりやすいです。返事は{replyDays}日以内、次の相談は{gapDays}日以内が目安です。",
+    "ひとこと要約: 評価の追い風は{p1}と{p2}です。{replyDays}日以内の返事と{gapDays}日以内の次の話が続けば前進です。",
+    "ひとこと要約: {p1}に評価の芽、{p2}に実りが来やすいです。{waitDays}日音沙汰がなければ焦らず待ってください。",
+    "ひとこと要約: 経験が評価されるのは{p1}と{p2}。{replyDays}日以内の反応と{gapDays}日以内の依頼が続くなら前向きです。",
+    "ひとこと要約: 最初の評価の窓は{p1}、次の窓は{p2}です。{waitDays}日以上静かなら{waitDays}日待ちましょう。",
+    "ひとこと要約: {p1}と{p2}が評価の二度の追い風になります。返事は{replyDays}日以内に一度だけ添えてください。",
+    "ひとこと要約: 信頼が形になる時は{p1}、予備日は{p2}です。{replyDays}日以内の返事が次の流れを作ります。",
+    "ひとこと要約: {p1}に最初の評価、{p2}に二度目の評価が来やすいです。焦らず{waitDays}日を目安に待ってください。",
+    "ひとこと要約: 評価の時期は{p1}と{p2}が軸です。{replyDays}日以内の返事と{gapDays}日以内の次の話を意識してください。",
+    "ひとこと要約: {p1}、そして{p2}に評価の波が来ます。{waitDays}日以上反応がなければ、無理をせず待つほうが良いです。"
+  ];
+  const CAREER_SUM_ACTION_JP = [
+    "ひとこと要約: 気をつけたい月は{av1}・{av2}・{av3}。なかでも{av1}は大事な返事を{replyDays}日ほど置いてから伝えてください。",
+    "ひとこと要約: {av1}と{av2}は判断を急がず、{av3}は言葉をやわらかく。確認を一つ増やすだけで十分です。",
+    "ひとこと要約: 気をつけたいのは{av1}、{av2}、{av3}です。{time}の短い休憩と{wd}の早めの休息を意識してください。",
+    "ひとこと要約: {av1}は契約や決断を{waitDays}日延ばし、{av2}は予定を詰め込まず、{av3}は連絡を丁寧に。",
+    "ひとこと要約: {av1}・{av2}・{av3}は新しい約束を重ねず、確認と休憩を多めに取ると安心です。",
+    "ひとこと要約: {av1}は直言を{waitDays}日待ち、{av2}は無理な予定を{spanDays}日分減らしてください。",
+    "ひとこと要約: {av2}は忙しさが重なりやすい月。{av1}と{av3}は焦りが出やすいので、返事は{replyDays}日置いてください。",
+    "ひとこと要約: {av1}、{av2}、{av3}は確認作業をもう一度。提出前に日付と数字だけを見直すと安心です。",
+    "ひとこと要約: {av3}は誤解が生まれやすい月。{av1}と{av2}も含め、口頭の後は短いメモを残してください。",
+    "ひとこと要約: 気をつけたい月は{av1}・{av2}・{av3}。{wd}は早めに区切りをつけ、静かな時間を確保してください。",
+      "ひとこと要約: 気をつけたい月は{av1}・{av2}・{av3}。大事な決断は{waitDays}日置き、{wd}は早めに休んでください。",
+      "ひとこと要約: {av1}は確認を一つ増やし、{av2}は予定を{spanDays}日分減らし、{av3}は言葉をやわらかく。",
+      "ひとこと要約: {av1}・{av2}・{av3}は、確認と休憩を多めに。{wd}は早めに区切りをつけてください。",
+      "ひとこと要約: {av1}は予定を{spanDays}日分減らし、{av2}は返事を{replyDays}日置き、{av3}は丁寧に連絡を。"
+    ];
+  const CAREER_SHEET_ENERGY_JP = [
+    "{el}の気が{str}今は{comp}に力を借りやすい時です。{wd}{time}に20分の休憩でリズムを整え、{max}の気が強くなりすぎないよう速度を調整してください。",
+    "{el}の気が{str}時期なので{comp}のそばで仕事が進みます。{wd}{time}に20分だけ歩いて{max}の気の強さを抜いてください。",
+    "今は{el}の気が{str}時です。{comp}に相談しながら、{wd}{time}には20分の休憩で気を整えてください。",
+    "今は{el}の気が{str}ので、{comp}と組むと力が出ます。{wd}{time}に20分歩いて、{max}の気の偏りを整えてください。",
+    "{el}の気が{str}この時期は、{comp}がいると肩の力が抜けます。{wd}{time}の短い散歩で{max}の気をほぐしてください。",
+    "{el}の気が{str}流れの今、{comp}に仕事のヒントをもらえます。{wd}{time}に20分だけ外を歩き、{max}の気を落ち着けてください。",
+    "今の{el}の気は{str}。{comp}に頼りやすいので、{wd}{time}の休憩で{max}の気の強さをやわらげてください。",
+    "{el}の気が{str}ほうへ傾く時期は{comp}が心強い味方です。{wd}{time}に20分歩いて{max}の気を整えてください。",
+    "{el}の気が{str}今、{comp}を大切に感じます。{wd}{time}に外の空気を吸って{max}の気をなだめてください。",
+    "{el}の気が{str}時は{comp}に助けられます。{wd}{time}の20分散歩で{max}の気のバランスを取ってください。",
+      "{el}の気が{str}今は、{wd}{time}に20分の余白を取り、{max}の気の偏りを整えてください。{comp}が助けになります。",
+      "{el}の気が{str}時期は、{comp}と役割を分けると楽に進みます。{wd}{time}の短い休憩で{max}の気を鎮めてください。",
+      "{el}の気が{str}今は、{wd}{time}に20分の休憩を挟み、{max}の気を落ち着けてください。{comp}が力になります。",
+      "{el}の気が{str}時期は、{comp}と協力すると進みます。{wd}{time}の短い余白で{max}の気の偏りを整えてください。"
+    ];
+  const CAREER_SHEET_MATCH_JP = [
+    "{noun}は{short}です。{venue}で{wd}{time}に話を合わせてみてください。",
+    "{noun}は{short}。{venue}で{wd}{time}に短く声をかけてみてください。",
+    "{short}である{noun}と{venue}で{wd}{time}に仕事の話をしてみてください。",
+    "あなたに合う{noun}は{short}。{venue}で{wd}{time}に気軽に一言。",
+    "{short}である{noun}とは{venue}（{wd}{time}）が自然な接点です。",
+    "{short}である{noun}と{venue}で{wd}{time}に話すと連携が深まります。",
+    "{noun}は{short}。まずは{venue}で{wd}{time}に声をかけてみてください。",
+    "{short}である{noun}とは{venue}でのひとときが関係を近づけます。",
+    "{short}である{noun}と{venue}で{wd}{time}に話すと仕事が進みます。",
+    "{noun}は{short}。{venue}で{wd}{time}に短い相談を置いてみてください。",
+      "{short}である{noun}とは{venue}での会話がおすすめです。{wd}{time}に一言添えてみてください。",
+      "{noun}は{short}。{venue}（{wd}{time}）で短い相談をしてみましょう。"
+    ];
+  const CAREER_SHEET_STANCE_JP = [
+    "{p1}に評価のサインが現れ、{p2}に形になりやすいです。{replyDays}日以内の返事と{gapDays}日以内の次の打診が目安です。",
+    "昇進・評価の追い風は{p1}と{p2}。{replyDays}日以内の返事と{gapDays}日以内の次の提案が続けば前進です。",
+    "{p1}に評価の芽、{p2}に実りが来やすいです。{waitDays}日音沙汰がなければ焦らず待ってください。",
+    "評価の窓は{p1}、二度目は{p2}です。{replyDays}日以内の返事と{gapDays}日以内の依頼が続くなら前向きです。",
+    "最初の評価の窓は{p1}、次の窓は{p2}です。{waitDays}日以上静かなら{waitDays}日待ちましょう。",
+    "{p1}と{p2}が評価の二度の追い風になります。返事は{replyDays}日以内に一度だけ添えてください。",
+    "昇進が形になる時は{p1}、予備日は{p2}です。{replyDays}日以内の返事が次の流れを作ります。",
+    "{p1}に最初の評価、{p2}に二度目の評価が来やすいです。焦らず{waitDays}日を目安に待ってください。",
+    "評価の時期は{p1}と{p2}が軸です。{replyDays}日以内の返事と{gapDays}日以内の次の提案を意識してください。",
+    "{p1}、そして{p2}に評価の波が来ます。{waitDays}日以上反応がなければ、無理をせず待つほうが良いです。",
+      "{p1}と{p2}が評価の時期。{replyDays}日以内の返事と{gapDays}日以内の次の提案が続けば前進です。",
+      "{p1}に最初のサイン、{p2}に次の評価。{waitDays}日静かなら待つことを選んでください。",
+      "{p1}と{p2}に評価のチャンス。{replyDays}日以内の返事と{gapDays}日以内の次の提案を大切にしてください。",
+      "{p1}が評価の本命、{p2}が予備日です。{waitDays}日静かなら、落ち着いて待ってください。"
+    ];
+  const CAREER_SHEET_STANCE_S70 = [
+    "{p1}に周囲の信頼のサインが現れ、{p2}に形になりやすいです。{replyDays}日以内の返事と{gapDays}日以内の次の相談が目安です。",
+    "評価の追い風は{p1}と{p2}。{replyDays}日以内の返事と{gapDays}日以内の次の話が続けば前進です。",
+    "{p1}に評価の芽、{p2}に実りが来やすいです。{waitDays}日音沙汰がなければ焦らず待ってください。",
+    "経験が評価されるのは{p1}と{p2}。{replyDays}日以内の反応と{gapDays}日以内の依頼が続くなら前向きです。",
+    "最初の評価の窓は{p1}、次の窓は{p2}です。{waitDays}日以上静かなら{waitDays}日待ちましょう。",
+    "{p1}と{p2}が評価の二度の追い風になります。返事は{replyDays}日以内に一度だけ添えてください。",
+    "信頼が形になる時は{p1}、予備日は{p2}です。{replyDays}日以内の返事が次の流れを作ります。",
+    "{p1}に最初の評価、{p2}に二度目の評価が来やすいです。焦らず{waitDays}日を目安に待ってください。",
+    "評価の時期は{p1}と{p2}が軸です。{replyDays}日以内の返事と{gapDays}日以内の次の話を意識してください。",
+    "{p1}、そして{p2}に評価の波が来ます。{waitDays}日以上反応がなければ、無理をせず待つほうが良いです。"
+  ];
+
+  function careerFill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return map[k] === undefined ? m : map[k]; });
+  }
+  function careerWindowCache(p) {
+    if (!p.__win) p.__win = careerWindows(p);
+    return p.__win;
+  }
+
+  function buildCareerReadingJp(p) {
+    const W = careerWindowCache(p);
+    const sIdx = CAREER_STRENGTH_IDX[p.strength];
+    const h = function (salt) { return careerHash(p.seed + salt); };
+    const ageYears = Number(p.ageYears) || 0;
+    const isS70 = ageYears >= 70;
+    const is50 = ageYears >= 50 && ageYears < 70;
+    const venue = careerPick(CAREER_VENUE_JP[p.dayEl], h(6101));
+    const noun = isS70 ? "周囲の人" : "上司・同僚";
+    const map = {
+      x: CAREER_EL_MARK[p.maxEl], y: CAREER_EL_MARK[p.minEl],
+      wd: W.weekday, time: W.time, venue: venue.name, why: venue.why,
+      w1: W.w1, w2: W.w2, avoid: W.avoid, av1: W.av1, av2: W.av2, av3: W.av3,
+      p1: W.p1, p2: W.p2,
+      monthly: W.monthly, monthly2: W.monthly2,
+      replyDays: W.replyDays, waitDays: W.waitDays, gapDays: W.gapDays,
+      periodWeeks: W.periodWeeks, spanDays: W.spanDays,
+      el: CAREER_EL_MARK[p.dayEl], min: CAREER_EL_MARK[p.minEl], max: CAREER_EL_MARK[p.maxEl],
+      noun: noun
+    };
+    const strWord = ["強い", "整った", "淡い"][sIdx];
+    const map2 = {
+      x: map.x, y: map.y, wd: map.wd, time: map.time, venue: map.venue, why: map.why,
+      w1: map.w1, w2: map.w2, avoid: map.avoid, av1: map.av1, av2: map.av2, av3: map.av3,
+      p1: map.p1, p2: map.p2, monthly: map.monthly, monthly2: map.monthly2,
+      replyDays: map.replyDays, waitDays: map.waitDays, gapDays: map.gapDays,
+      periodWeeks: map.periodWeeks, spanDays: map.spanDays,
+      el: map.el, min: map.min, max: map.max, noun: noun,
+      str: strWord,
+      short: careerPick(CAREER_COMPLEMENT_SHORT_JP[p.minEl], h(1307)),
+      comp: careerPick(CAREER_COMPLEMENT_SHORT_JP[p.minEl], h(2053))
+    };
+    const fill = function (tpl) { return careerFill(tpl, map); };
+    const fill2 = function (tpl) { return careerFill(tpl, map2); };
+
+    /* 1. 今の職場での流れ */
+    const mood = CAREER_MOOD_JP[p.dayEl][sIdx * 6 + (h(101) % 6)];
+    const maxLine = fill(careerPick(CAREER_MAX_JP[p.relMax], h(211)));
+    const minLine = fill(careerPick(CAREER_MIN_JP[p.relMin], h(307)));
+    const energyAct = fill(careerPick(CAREER_ENERGY_ACT_JP, h(401)));
+    const summaryEnergy = fill2(careerPick(CAREER_SUM_ENERGY_JP, h(1447)));
+    const ageOpening = ageYears >= 70
+      ? "シニアの時期ではございますが、仕事の運気の流れを見ますと、"
+      : (ageYears >= 50 ? "中年の時期ではございますが、仕事の運気の流れを見ますと、" : "");
+    const ageNote = ageYears >= 70
+      ? " 経験を活かし、アドバイザー的な立場や無理のないペースの仕事を選ぶと、運気の流れがより穏やかに整います。"
+      : (ageYears >= 50 ? " 長年積み重ねた経験が、周囲からの信頼につながりやすい時期です。" : "");
+    const detailEnergy = ageOpening + mood + " " + maxLine + " " + minLine + " " + energyAct + ageNote;
+
+    /* 2. 転職・動きどきの時期 */
+    const t1 = fill(careerPick(isS70 ? CAREER_TIMING_W1_S70 : CAREER_TIMING_W1_JP, h(503)));
+    const t2 = fill(careerPick(isS70 ? CAREER_TIMING_W2_S70 : CAREER_TIMING_W2_JP, h(601)));
+    const t3 = fill(careerPick(isS70 ? CAREER_TIMING_MONTHLY_S70 : CAREER_TIMING_MONTHLY_JP, h(701)));
+    const t4 = fill(careerPick(isS70 ? CAREER_TIMING_TIP_S70[sIdx] : CAREER_TIMING_TIP_JP[sIdx], h(733)));
+    const t5 = fill(careerPick(isS70 ? CAREER_TIMING_AVOID_S70 : CAREER_TIMING_AVOID_JP, h(809)));
+    const summaryTiming = fill2(careerPick(CAREER_SUM_TIMING_JP, h(1531)));
+    const detailTiming = t1 + " " + t2 + " " + t3 + " " + t4 + " " + t5;
+
+    /* 3. 上司・同僚との人間関係 */
+    const pHead = careerPick(CAREER_PARTNER_HEAD_JP, h(907));
+    const partnerLine = pHead + careerPick(CAREER_PARTNER_JP[p.dayEl], h(911));
+    const strengthLine = fill(careerPick(CAREER_STRENGTH_PARTNER_JP[sIdx], h(977)));
+    const compLine = fill(careerPick(CAREER_COMPLEMENT_JP[p.minEl], h(1203)));
+    const placeLine = fill(careerPick(CAREER_MATCH_PLACE_JP, h(1009)));
+    const matchTip = fill(careerPick(CAREER_MATCH_TIP_JP, h(1103)));
+    const summaryMatch = fill2(careerPick(CAREER_SUM_MATCH_JP, h(1619)));
+    const detailMatch = partnerLine + " " + strengthLine + " " + compLine + " " + placeLine + " " + matchTip;
+
+    /* 4. 昇進・評価される時期 */
+    const s1 = fill(careerPick(isS70 ? CAREER_STANCE_SIGNAL_S70 : CAREER_STANCE_SIGNAL_JP, h(1201)));
+    const s2 = fill(careerPick(isS70 ? CAREER_STANCE_REPLY_S70 : CAREER_STANCE_REPLY_JP, h(1301)));
+    const s3 = fill(careerPick(isS70 ? CAREER_STANCE_CADENCE_S70 : CAREER_STANCE_CADENCE_JP, h(1409)));
+    const summaryStance = fill2(careerPick(isS70 ? CAREER_SUM_STANCE_S70 : CAREER_SUM_STANCE_JP, h(1693)));
+    const detailStance = s1 + " " + s2 + " " + s3;
+
+    /* 5. 気をつけたい月 */
+    const detailAction = fill(careerPick(CAREER_DETAIL_ACTION_JP, h(1831)));
+    const m1 = fill(careerPick(CAREER_MSG1_JP, h(1511)));
+    const m2 = fill(careerPick(CAREER_MSG2_JP, h(1601)));
+    const m3 = fill(careerPick(CAREER_MSG3_JP, h(1709)));
+    const a1 = careerPick(CAREER_AVOID_STRENGTH_JP[sIdx], h(1811));
+    const a2 = careerPick(CAREER_AVOID_ELEM_JP, h(1801));
+    const a3 = fill(careerPick(CAREER_AVOID_CONCRETE_JP, h(1901)));
+    const summaryAction = fill2(careerPick(CAREER_SUM_ACTION_JP, h(1747)));
+    const recommendedMessages = [m1, m2, m3];
+    const avoidActions = [a1, a2, a3];
+
+    /* 鑑定まとめ */
+    const partnerShort = careerPick(CAREER_PARTNER_SHORT_JP[p.dayEl], h(2011));
+    map2.short = partnerShort;
+    const sheetEnergyText = fill2(careerPick(CAREER_SHEET_ENERGY_JP, h(2039)));
+    const sheetMatchText = fill2(careerPick(CAREER_SHEET_MATCH_JP, h(2069)));
+    const sheetStanceText = fill2(careerPick(isS70 ? CAREER_SHEET_STANCE_S70 : CAREER_SHEET_STANCE_JP, h(2089)));
+
+    let previewSummaryLine = careerFill(careerPick(CAREER_PREVIEW_JP, h(2003)), map).replace(/\{str\}/g, strWord);
+    if (ageYears >= 70) {
+      previewSummaryLine = "シニアの時期ではございますが、" + previewSummaryLine + " 経験を活かし、アドバイザー的な立場や無理のないペースを意識すると穏やかに進みます。";
+    } else if (ageYears >= 50) {
+      previewSummaryLine = "中年の時期ではございますが、" + previewSummaryLine + " 長年積み重ねた経験が、周囲の信頼につながりやすい時期です。";
+    }
+
+    const out = {
+      band: isS70 ? "senior70" : (is50 ? "middle" : "adult"),
+      summaryEnergy: summaryEnergy, detailEnergy: detailEnergy,
+      summaryTiming: summaryTiming, detailTiming: detailTiming,
+      summaryMatch: summaryMatch, detailMatch: detailMatch,
+      summaryStance: summaryStance, detailStance: detailStance,
+      summaryAction: summaryAction, detailAction: detailAction,
+      sheetEnergyText: sheetEnergyText, sheetMatchText: sheetMatchText, sheetStanceText: sheetStanceText,
+      recommendedMessages: recommendedMessages, avoidActions: avoidActions,
+      previewSummaryLine: previewSummaryLine,
+      timingDisplay: W.w1
+    };
+    if (isS70) {
+      for (const k in out) {
+        if (typeof out[k] === "string") out[k] = careerSenior70Text(out[k]);
+        else if (Array.isArray(out[k])) out[k] = out[k].map(function (s) { return careerSenior70Text(s); });
+      }
+    }
+    return out;
+  }
+
+  const SECTION_HINTS_JP = {
+    energy: "ヒント: 生年月日の月別リズムと六十干支に基づく、今の職場での流れと仕事の進め方は、詳細鑑定でご確認いただけます。",
+    timing: "ヒント: 節気の移り変わりと日支の合冲の流れに基づく、転職・動きどきの時期は、詳細鑑定でご案内します。",
+    match: "ヒント: 日柱・五行と歩調が合いやすい上司・同僚との関わり方や話を合わせやすい場面は、詳細鑑定でご確認いただけます。",
+    stance: "ヒント: 昇進・評価される時期と打診のサインは、詳細鑑定でご覧いただけます。",
+    action: "ヒント: 気をつけたい月（3つ）とその月に避けたい行動（3つ）は、詳細鑑定に表示されます。"
+  };
+  const SECTION_HINTS_S70_JP = {
+    energy: "ヒント: 生年月日の月別リズムと六十干支に基づく、今の仕事の流れと進め方は、詳細鑑定でご確認いただけます。",
+    timing: "ヒント: 節気の移り変わりと日支の合冲の流れに基づく、新しい働き方・動きどきの時期は、詳細鑑定でご案内します。",
+    match: "ヒント: 日柱・五行と歩調の合う周囲の人との関わり方や話を合わせやすい場面は、詳細鑑定でご確認いただけます。",
+    stance: "ヒント: 信頼・評価される時期と打診のサインは、詳細鑑定でご覧いただけます。",
+    action: "ヒント: 気をつけたい月（3つ）とその月に避けたい行動（3つ）は、詳細鑑定に表示されます。"
+  };
+
+  const PAYMENT_AMOUNT = 2000;
+  const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
+  const PAYPAL_CURRENCY = "JPY";
+  const PAYPAL_AMOUNT = "2000";
+  const PAYPAL_DESCRIPTION = "仕事運 詳細鑑定（デジタルレポート＋記念PDF）";
+  const PAYPAL_EMPTY_CLIENT_ID_MESSAGE = "PayPal Client IDが未設定です。スクリプト内の PAYPAL_CLIENT_ID を入力するとPayPal決済ボタンが表示されます。";
+
+  let currentReportData = null;
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+  let paypalSdkPromise = null;
+  let paypalButtonsRendered = false;
+  let cachedPaidReportBySig = {};
+  let currentCareerLabels = CAREER_LABELS_DEFAULT;
+  let currentHintSet = SECTION_HINTS_JP;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isValidCalendarDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function getBirthDateInputError(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return "生年月日を入力してください。";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!m) return "生年月日の形式が正しくありません。年-月-日（例: 1990-02-22）の形式で入力してください。";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900) return "生年月日は1900年1月1日以降の日付で入力してください。";
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    if (!(dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da)) {
+      return "カレンダーに存在しない日付です。生年月日をご確認ください。";
+    }
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (dt.getTime() > todayUtc) {
+      return "未来の日付は生年月日として入力できません。本日以前の日付を入力してください。";
+    }
+    return "";
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return false;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  function computeCareerAgeYears(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return 0;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  function showInputError(message) {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = message;
+    el.style.display = "block";
+  }
+
+  function clearInputError() {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = "";
+    el.style.display = "none";
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? currentCareerLabels.titles[0] : "【無料プレビュー】今の仕事運のヒント";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    const cleanHour = String(hourVal || "unknown").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailEnergy").innerText = "";
+    document.getElementById("detailTiming").innerText = "";
+    document.getElementById("detailMatch").innerText = "";
+    document.getElementById("detailStance").innerText = "";
+    document.getElementById("detailAction").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetEnergy").innerHTML = "";
+    document.getElementById("sheetTiming").innerHTML = "";
+    document.getElementById("sheetMatch").innerHTML = "";
+    document.getElementById("sheetStance").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function lockForRepurchase(messageText) {
+    isReportUnlocked = false;
+    applyLockedSummaryHints();
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    if (messageText) {
+      alert(messageText);
+    }
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "仕事運を確認する" : "仕事運プレビューを見る";
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function formatFullDateJp(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth() + 1;
+    const d = dateObj.getDate();
+    const w = WEEKDAY_JP[dateObj.getDay()];
+    return y + "年" + m + "月" + d + "日(" + w + ")";
+  }
+
+  /* 名前検証：数字・記号のみの名前をブロック */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "お名前には文字を1文字以上含めてください。";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "お名前は20文字以内で入力してください。";
+  const NAME_BLOCKED_ERROR = "お名前に使用できない文字や形式（<、>、@、script、メールアドレス）が含まれています。";
+  const NAME_SPACES_ONLY_ERROR = "お名前は空白のみで入力できません。文字を入力してください。";
+  const NAME_REQUIRED_ERROR = "お名前を入力してください。";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (trimmed === "") return raw.length > 0 ? NAME_SPACES_ONLY_ERROR : NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "性別の値が正しくありません。一覧から選び直してください。";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "新暦／旧暦の値が正しくありません。一覧から選び直してください。";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "出生時間の値が正しくありません。一覧から選び直してください。";
+    }
+    return "";
+  }
+  function getLivePreviewMismatchMessage() {
+    if (!currentReportData) return "";
+    const liveName = (document.getElementById("userName").value || "").trim() || "お客様";
+    const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const liveCalendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, liveCalendarType, document.getElementById("birthDate").value || "");
+    const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr);
+    if (liveSig !== reportSig) return "入力情報が変更されました。プレビューを再確認してからお支払いください。";
+    return "";
+  }
+  function applyCareerLabels(data) {
+    const isS70 = !!(data && data.ageBand === "senior70");
+    const L = isS70 ? CAREER_LABELS_S70 : CAREER_LABELS_DEFAULT;
+    currentCareerLabels = L;
+    currentHintSet = isS70 ? SECTION_HINTS_S70_JP : SECTION_HINTS_JP;
+    const hid = ["headingEnergy", "headingTiming", "headingMatch", "headingStance", "headingAction"];
+    for (let i = 0; i < hid.length; i++) {
+      const el = document.getElementById(hid[i]);
+      if (el) el.innerText = (i + 1) + ". " + L.titles[i];
+    }
+    const pt = document.getElementById("paywallTitle"); if (pt) pt.innerText = L.paywallTitle;
+    const ps = document.getElementById("paywallScope"); if (ps) ps.innerText = L.paywallScope;
+    const mc = document.getElementById("modalContents"); if (mc) mc.innerText = L.modalContents;
+    const mp = document.getElementById("modalProductName"); if (mp) mp.innerText = "仕事運 詳細鑑定（デジタルレポート＋記念PDF）";
+  }
+  function applyLockedSummaryHints() {
+    const se = document.getElementById("summaryEnergy"); if (se) se.innerText = currentHintSet.energy;
+    const st = document.getElementById("summaryTiming"); if (st) st.innerText = currentHintSet.timing;
+    const sm = document.getElementById("summaryMatch"); if (sm) sm.innerText = currentHintSet.match;
+    const ss = document.getElementById("summaryStance"); if (ss) ss.innerText = currentHintSet.stance;
+    const sa = document.getElementById("summaryAction"); if (sa) sa.innerText = currentHintSet.action;
+  }
+  function relockReportOnInputChange() {
+    if (!isReportUnlocked && !paidCustomerSignature) return;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    cachedPaidReportBySig = {};
+    try {
+      sessionStorage.removeItem("saju_career_jp_verified_payment");
+    } catch (e) {}
+    applyLockedSummaryHints();
+    syncFreePreviewVisibility();
+    clearDetailedDOM();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    syncPaidBanner();
+    syncCoreFlowHeading(false);
+    setActionButtonLabel(false);
+  }
+  function runPreview() {
+    const rawNameValue = document.getElementById("userName").value || "";
+    const rawNameInput = rawNameValue.trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "男性" : "女性";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const calendarLabel = calendarType === "lunar" ? "旧暦" : "新暦";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    if (rawNameValue === "" && !dateStr) {
+      const emptyMsg = "お名前（またはニックネーム）と生年月日をご入力ください。";
+      showInputError(emptyMsg);
+      alert(emptyMsg);
+      return;
+    }
+
+    if (rawNameValue === "") {
+      const emptyMsg = NAME_REQUIRED_ERROR;
+      showInputError(emptyMsg);
+      alert(emptyMsg);
+      return;
+    }
+
+    const previewValidationError = getNameValidationError(rawNameValue) || getSelectValidationError();
+    if (previewValidationError) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML = "";
+      document.getElementById("userSummaryTitle").innerText = "";
+      document.getElementById("sajuMetaText").innerText = "";
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      showInputError(previewValidationError);
+      alert(previewValidationError);
+      return;
+    }
+
+    const dateInputError = getBirthDateInputError(dateStr);
+    if (dateInputError) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML = "";
+      document.getElementById("userSummaryTitle").innerText = "";
+      document.getElementById("sajuMetaText").innerText = "";
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      showInputError(dateInputError);
+      alert(dateInputError);
+      return;
+    }
+    clearInputError();
+
+    if (isRestrictedUnder17(dateStr)) {
+      clearInputError();
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">ご利用制限のご案内</div>';
+      document.getElementById("userSummaryTitle").innerText = rawNameInput + "様（" + gender + "）";
+      document.getElementById("sajuMetaText").innerText = "生年月日: " + calendarLabel + " " + dateStr + " · 17歳未満詳細鑑定制限";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const name = rawNameInput;
+    const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal);
+
+    if (cachedPaidReportBySig[nextSig]) {
+      currentReportData = Object.assign({}, cachedPaidReportBySig[nextSig], { name: name });
+      renderReportToDOM(currentReportData, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    clearDetailedDOM();
+
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const etoYear = ETO_JP[yJi];
+    const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
+    const dayGanJi = CHEONGAN_JP[dGan] + JIJI_JP[dJi];
+    const birthMonthGanJi = CHEONGAN_JP[mGan] + JIJI_JP[mJi];
+    const dayOhang = OHANG_JP[dGan] || "土行";
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourJiName = JIJI_JP[((hourNum % 12) + 12) % 12];
+    const hourText = isHourUnknown ? "生まれた時間: 不明" : "生まれた時間: " + hourJiName + "基準";
+    const birthDisplay = calendarLabel + " " + dateStr;
+
+    const sajuText =
+      "年 " + CHEONGAN_JP[yGan] + JIJI_JP[yJi] + " · 月 " + birthMonthGanJi +
+      " · 日 " + dayGanJi + "（" + dayOhang + "） · " + gender + "（" + hourText + "）";
+
+    const nameSeed = getNameSeed(name);
+    const ageYears = computeCareerAgeYears(dateStr);
+    const careerProfile = careerBuildProfile({
+      y: y, m: m, d: d, yGan: yGan, yJi: yJi, mGan: mGan, mJi: mJi,
+      dGan: dGan, dJi: dJi, dayCycle: dayCycle, hourNum: hourNum,
+      isHourUnknown: isHourUnknown, genderCode: genderCode, nameSeed: nameSeed,
+      ageYears: ageYears
+    });
+    const careerReading = buildCareerReadingJp(careerProfile);
+
+    const bandLabels = careerReading.band === "senior70" ? CAREER_LABELS_S70 : CAREER_LABELS_DEFAULT;
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      etoYear: etoYear,
+      ganjiShort: ganjiShort,
+      dayGanJi: dayGanJi,
+      dayOhang: dayOhang,
+      hourText: hourText,
+      saju: sajuText,
+      previewSummaryLine: careerReading.previewSummaryLine,
+      summaryEnergy: careerReading.summaryEnergy,
+      detailEnergy: careerReading.detailEnergy,
+      summaryTiming: careerReading.summaryTiming,
+      detailTiming: careerReading.detailTiming,
+      timingDisplay: careerReading.timingDisplay,
+      summaryMatch: careerReading.summaryMatch,
+      detailMatch: careerReading.detailMatch,
+      summaryStance: careerReading.summaryStance,
+      detailStance: careerReading.detailStance,
+      summaryAction: careerReading.summaryAction,
+      detailAction: careerReading.detailAction,
+      ageBand: careerReading.band,
+      sectionTitles: bandLabels.titles.slice(),
+      cardLabels: bandLabels.cardLabels.slice(),
+      cardTitle: bandLabels.cardTitle,
+      sheetEnergyText: careerReading.sheetEnergyText,
+      sheetMatchText: careerReading.sheetMatchText,
+      sheetStanceText: careerReading.sheetStanceText,
+      recommendedMessages: careerReading.recommendedMessages,
+      avoidActions: careerReading.avoidActions
+    };
+
+    try {
+      sessionStorage.setItem("saju_career_jp_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      renderReportToDOM(currentReportData, false);
+      document.getElementById("resultSection").style.display = "block";
+      lockForRepurchase("ご入力内容が変更されたため、新しい鑑定を無料で開くことはできません。元の入力に戻すと開きますが、別の内容でご覧になる場合は再決済（¥2,000）をお願いいたします。");
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    renderReportToDOM(currentReportData, false);
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    applyCareerLabels(data);
+    const genderLabel = data.gender || (data.genderCode === "M" ? "男性" : "女性");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "男性" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) genderSelect.value = resolvedGenderCode;
+    const calendarSelect = document.getElementById("calendarType");
+    if (calendarSelect && data.calendarType) calendarSelect.value = data.calendarType;
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.etoYear || "") + ' · ' + escapeHtml(data.dayGanJi) + '</div>';
+
+    document.getElementById("userSummaryTitle").innerText =
+      data.name + "様（" + genderLabel + " · " + (data.etoYear || "") + "）仕事運鑑定";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryEnergy").innerText = currentHintSet.energy;
+      document.getElementById("summaryTiming").innerText = currentHintSet.timing;
+      document.getElementById("summaryMatch").innerText = currentHintSet.match;
+      document.getElementById("summaryStance").innerText = currentHintSet.stance;
+      document.getElementById("summaryAction").innerText = currentHintSet.action;
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("summaryMatch").innerText = data.summaryMatch;
+    document.getElementById("summaryStance").innerText = data.summaryStance;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailEnergy").innerText = data.detailEnergy;
+    document.getElementById("detailTiming").innerText = data.detailTiming;
+    document.getElementById("detailMatch").innerText = data.detailMatch;
+    document.getElementById("detailStance").innerText = data.detailStance;
+    document.getElementById("detailAction").innerText = data.detailAction || "";
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">コピー</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    const sheetLabels = (data.cardLabels && data.cardLabels.length >= 6) ? data.cardLabels : CAREER_LABELS_DEFAULT.cardLabels;
+    document.getElementById("oneSheetTitle").innerText = data.name + "様 " + (data.cardTitle || CAREER_LABELS_DEFAULT.cardTitle);
+    document.getElementById("sheetEnergy").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[0]) + ":</strong> " + escapeHtml(data.sheetEnergyText || "");
+    document.getElementById("sheetTiming").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[1]) + ":</strong> " + escapeHtml((data.summaryTiming || "").replace(/^ひとこと要約:\s*/, ""));
+    document.getElementById("sheetMatch").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[2]) + ":</strong> " + escapeHtml(data.sheetMatchText || "");
+    document.getElementById("sheetStance").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[3]) + ":</strong> " + escapeHtml(data.sheetStanceText || "");
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[4]) + ":</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>" + escapeHtml(sheetLabels[5]) + ":</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "コピー済み";
+      setTimeout(function () { btnEl.innerText = prev || "コピー"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  /* ============================ 사주이모 소장용 기념품 PDF (표지 1장 + 전체 상세 풀이) ============================ */
+  var PDF_W = 1240;
+  var PDF_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_COVER_MUTED = "#7A634E";
+  var PDF_COVER_TITLE_COLOR = "#4A3321";
+  var PDF_COVER_DETAIL_COLOR = "#5C432D";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PDF_INK = "#2b231c";
+  var PDF_FONT = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
+  var PDF_BRAND_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var PDF_FOOTER_BRAND = "サジュイモ";
+  var PDF_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+  var PDF_PRODUCT_NAME = "仕事運";
+  var PDF_FILE_LABEL = "仕事運";
+  var PDF_FALLBACK_NAME = "お客様";
+  var PDF_SECTIONS = [
+    {
+      "title": "今の職場での流れ",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryEnergy",
+          "field": "summaryEnergy"
+        },
+        {
+          "type": "detail",
+          "id": "detailEnergy",
+          "field": "detailEnergy"
+        }
+      ]
+    },
+    {
+      "title": "転職・動きどきの時期",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryTiming",
+          "field": "summaryTiming"
+        },
+        {
+          "type": "detail",
+          "id": "detailTiming",
+          "field": "detailTiming"
+        }
+      ]
+    },
+    {
+      "title": "上司・同僚との人間関係",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryMatch",
+          "field": "summaryMatch"
+        },
+        {
+          "type": "detail",
+          "id": "detailMatch",
+          "field": "detailMatch"
+        }
+      ]
+    },
+    {
+      "title": "昇進・評価される時期",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryStance",
+          "field": "summaryStance"
+        },
+        {
+          "type": "detail",
+          "id": "detailStance",
+          "field": "detailStance"
+        }
+      ]
+    },
+    {
+      "title": "気をつけたい月",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryAction",
+          "field": "summaryAction"
+        },
+        {
+          "type": "detail",
+          "id": "detailAction",
+          "field": "detailAction"
+        },
+        {
+          "type": "messages",
+          "id": "recommendedMessagesList",
+          "field": "recommendedMessages"
+        },
+        {
+          "type": "avoids",
+          "id": "avoidActionsList",
+          "field": "avoidActions"
+        }
+      ]
+    }
+  ];
+  var PDF_CARD_SPEC = {
+    "title": "仕事運 鑑定まとめ",
+    "rows": [
+      {
+        "label": "今の職場での流れ",
+        "kind": "field",
+        "field": "sheetEnergyText"
+      },
+      {
+        "label": "転職・動きどきの時期",
+        "kind": "dom",
+        "id": "summaryTiming",
+        "field": "summaryTiming",
+        "stripPrefix": "ひとこと要約:"
+      },
+      {
+        "label": "上司・同僚との人間関係",
+        "kind": "field",
+        "field": "sheetMatchText"
+      },
+      {
+        "label": "昇進・評価される時期",
+        "kind": "field",
+        "field": "sheetStanceText"
+      },
+      {
+        "label": "気をつけたい月（3つ）",
+        "kind": "items",
+        "id": "recommendedMessagesList",
+        "field": "recommendedMessages",
+        "numbered": true
+      },
+      {
+        "label": "気をつけたい月に避けたい行動（3つ）",
+        "kind": "items",
+        "id": "avoidActionsList",
+        "field": "avoidActions",
+        "numbered": false
+      }
+    ]
+  };
+  var PDF_MARGIN_X = 96;
+  var PDF_BODY_TOP = 128;
+  var PDF_BODY_BOTTOM = 1592;
+  var PDF_DISCLAIMER_Y = 1622;
+  var PDF_FOOTER_RULE_Y = 1640;
+  var PDF_FOOTER_TEXT_Y = 1666;
+  var PDF_NO_LINE_START = "、。，．・：；？！,.;:!?)]}）］｝〕〉》」』】”’";
+  var PDF_NO_LINE_END = "([{（［｛〔〈《「『【“‘";
+  var PDF_HEADING_STYLE = { font: "bold 33px " + PDF_FONT, lh: 46, color: PDF_BROWN, spaceBefore: 28, spaceAfter: 8 };
+  var PDF_SUMMARY_STYLE = { font: "bold 24px " + PDF_FONT, lh: 36, color: "#735538", spaceBefore: 0, spaceAfter: 6 };
+  var PDF_DETAIL_STYLE = { font: "25px " + PDF_FONT, lh: 39, color: PDF_INK, spaceBefore: 0, spaceAfter: 12 };
+  var PDF_MSGITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_BULLETITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDLABEL_STYLE = { font: "bold 23px " + PDF_FONT, lh: 34, color: PDF_BROWN, spaceBefore: 10, spaceAfter: 2 };
+  var PDF_CARDTEXT_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDITEM_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 6 };
+
+  function pdfPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function pdfCoverDateText(d) {
+    return "鑑定日時 " + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pdfPad2(d.getHours()) + "時" + pdfPad2(d.getMinutes()) + "分";
+  }
+
+  function pdfFooterDateText(d) {
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  function pdfCoverTitle(name) {
+    return name + "様の" + PDF_PRODUCT_NAME;
+  }
+
+  function pdfCoverBirthText(data) {
+    var p = pdfParseDateStr(data); if (p) { var lunar = !!(data && (data.calendarType === "lunar" || data.calendarLabel === "旧暦")); return p.y + "年" + p.m + "月" + p.d + "日生" + (lunar ? "（旧暦）" : ""); } return pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+  }
+
+  function pdfCoverDedication1(name) {
+    return "この鑑定書は" + name + "様お一人のためにお作りしました。";
+  }
+
+  function pdfCoverDedication2(name) {
+    return "末永く大切にお持ちください。";
+  }
+
+  function pdfParseDateStr(data) {
+    var ds = pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds);
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCleanText(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/\u00A0/g, " ").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
+  }
+
+  function pdfHtmlToText(html) {
+    var s = String(html || "");
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "\n");
+    s = s.replace(/<\/(p|div|li|h[1-6])>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+    s = s.replace(/[ \t]+/g, " ").replace(/\n\s+/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    return s;
+  }
+
+  function pdfDomText(id) {
+    try {
+      if (!id) return "";
+      var el = document.getElementById(id);
+      if (!el) return "";
+      var t = "";
+      if (typeof el.innerText === "string") t = el.innerText;
+      if (!t && typeof el.textContent === "string") t = el.textContent;
+      if (!t && el.innerHTML) t = pdfHtmlToText(el.innerHTML);
+      return pdfCleanText(t);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function pdfPick(id, fallback) {
+    var domText = pdfDomText(id);
+    if (domText) return domText;
+    return pdfCleanText(fallback);
+  }
+
+  function pdfPickList(domItems, dataItems) {
+    if (domItems && domItems.length) return domItems;
+    return Array.isArray(dataItems) ? dataItems : [];
+  }
+
+  function pdfDomHeadings() {
+    var out = [];
+    try {
+      if (document.querySelectorAll) {
+        var nodes = document.querySelectorAll("#lockedContent h4");
+        if (nodes && nodes.length) {
+          for (var i = 0; i < nodes.length; i++) {
+            var t = pdfCleanText(nodes[i].textContent || nodes[i].innerText || "");
+            if (t) out.push(t);
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomMsgTexts(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "recommendedMessagesList");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /class="msg-text"[^>]*>([\s\S]*?)<\/div>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomListItems(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /<li[^>]*>([\s\S]*?)<\/li>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfStripPrefix(text, prefix) {
+    var s = String(text === undefined || text === null ? "" : text).trim();
+    var p = String(prefix || "");
+    if (p && s.indexOf(p) === 0) {
+      return s.slice(p.length).replace(/^\s+/, "");
+    }
+    return s;
+  }
+
+  function pdfIsCjk(ch) {
+    var c = ch.charCodeAt(0);
+    return (
+      (c >= 0x1100 && c <= 0x11FF) ||
+      (c >= 0x2E80 && c <= 0x9FFF) ||
+      (c >= 0xAC00 && c <= 0xD7AF) ||
+      (c >= 0xF900 && c <= 0xFAFF) ||
+      (c >= 0xFF00 && c <= 0xFF60) ||
+      (c >= 0x3000 && c <= 0x30FF)
+    );
+  }
+
+  function pdfIsHangul(ch) {
+    var c = ch.charCodeAt(0);
+    return (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F);
+  }
+
+  function pdfSplitUnits(text) {
+    var units = [];
+    var buf = "";
+    function flushBuf() {
+      if (buf !== "") {
+        units.push(buf);
+        buf = "";
+      }
+    }
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === "\n") {
+        flushBuf();
+        units.push("\n");
+        continue;
+      }
+      if (ch === " " || ch === "\t") {
+        flushBuf();
+        units.push(" ");
+        continue;
+      }
+      if (pdfIsHangul(ch)) {
+        // Korean is wrapped by word (eojeol); a word wider than the line is hard-broken later.
+        buf += ch;
+      } else if (pdfIsCjk(ch)) {
+        flushBuf();
+        units.push(ch);
+      } else {
+        buf += ch;
+      }
+    }
+    flushBuf();
+    return units;
+  }
+
+  function pdfWrapText(ctx, text, maxWidth) {
+    var paragraphs = String(text === undefined || text === null ? "" : text).replace(/\r/g, "").split("\n");
+    var result = [];
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p];
+      if (para === "") {
+        continue;
+      }
+      var units = pdfSplitUnits(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        if (unit === "\n") {
+          if (line !== "") result.push(line.replace(/\s+$/, ""));
+          line = "";
+          continue;
+        }
+        if (unit === " ") {
+          if (line === "") continue;
+          line += " ";
+          continue;
+        }
+        if (ctx.measureText(unit).width > maxWidth) {
+          // A single word is wider than the line: hard-break it character by character.
+          if (line !== "") {
+            result.push(line.replace(/\s+$/, ""));
+            line = "";
+          }
+          for (var ci = 0; ci < unit.length; ci++) {
+            var chTest = line + unit.charAt(ci);
+            if (line !== "" && ctx.measureText(chTest).width > maxWidth) {
+              result.push(line);
+              line = unit.charAt(ci);
+            } else {
+              line = chTest;
+            }
+          }
+          continue;
+        }
+        var test = line + unit;
+        if (line !== "" && ctx.measureText(test).width > maxWidth) {
+          if (PDF_NO_LINE_START.indexOf(unit.charAt(0)) !== -1) {
+            // Punctuation that cannot begin a line stays at the end of the previous line.
+            result.push(test.replace(/\s+$/, ""));
+            line = "";
+            continue;
+          }
+          var carry = "";
+          var last = line.charAt(line.length - 1);
+          if (line.length > 1 && PDF_NO_LINE_END.indexOf(last) !== -1) {
+            carry = last;
+            line = line.slice(0, -1);
+          }
+          result.push(line.replace(/\s+$/, ""));
+          line = carry + unit;
+        } else {
+          line = test;
+        }
+      }
+      if (line !== "") result.push(line.replace(/\s+$/, ""));
+    }
+    return result;
+  }
+
+  function pdfSplitSentences(text) {
+    var s = String(text === undefined || text === null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      buf += ch;
+      var isEnd = (ch === "." || ch === "!" || ch === "?" || ch === "\u3002" || ch === "\uFF01" || ch === "\uFF1F");
+      if (isEnd) {
+        var next = (i + 1 < s.length) ? s.charAt(i + 1) : "";
+        if (next === "" || next === " ") {
+          while (i + 1 < s.length && /[\"”』）)\]」]/.test(s.charAt(i + 1))) {
+            i += 1;
+            buf += s.charAt(i);
+          }
+          out.push(buf.trim());
+          buf = "";
+        }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function pdfFitFontSizeLines(ctx, lines, weight, startSize, maxWidth, minSize) {
+    var size = startSize;
+    while (true) {
+      ctx.font = (weight ? weight + " " : "") + size + "px " + PDF_FONT;
+      var ok = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (ctx.measureText(lines[i]).width > maxWidth) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok || size <= minSize) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function pdfFitFontSize(ctx, text, weight, startSize, maxWidth, minSize) {
+    return pdfFitFontSizeLines(ctx, [text], weight, startSize, maxWidth, minSize);
+  }
+
+  function pdfBuildCoverCanvas(data, now) {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+
+    // 1. soft light beige background filling 100% of the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+
+    // 2. double thin crisp brown border (outer / inner), matching the sample cover
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var centerX = PDF_W / 2;
+    var maxTextW = 0.84 * PDF_W;
+    ctx.textAlign = "center";
+
+    // 3. top small muted brown text (y = 0.19H)
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 30px " + PDF_FONT;
+    ctx.fillText(PDF_BRAND_TOP, centerX, 0.19 * PDF_H);
+
+    // 4. center large bold dark brown title: {name} + product name (y = 0.32H)
+    var title = pdfCoverTitle(name);
+    var titleSize = pdfFitFontSize(ctx, title, "bold", 72, maxTextW, 26);
+    ctx.font = "bold " + titleSize + "px " + PDF_FONT;
+    ctx.fillStyle = PDF_COVER_TITLE_COLOR;
+    var titleLines = pdfWrapText(ctx, title, maxTextW);
+    var titleLh = Math.round(titleSize * 1.22);
+    var titleY = 0.32 * PDF_H;
+    var titleStartY = titleY - (titleLines.length - 1) * titleLh / 2;
+    for (var i = 0; i < titleLines.length; i++) {
+      ctx.fillText(titleLines[i], centerX, titleStartY + i * titleLh);
+    }
+
+    // 5. buyer birth date, medium brown (y = 0.385H)
+    ctx.fillStyle = PDF_COVER_DETAIL_COLOR;
+    ctx.font = "400 36px " + PDF_FONT;
+    ctx.fillText(pdfCoverBirthText(data || {}), centerX, 0.385 * PDF_H);
+
+    // 6. reading generated date and time with prefix, medium brown (y = 0.425H)
+    ctx.font = "400 33px " + PDF_FONT;
+    ctx.fillText(pdfCoverDateText(now), centerX, 0.425 * PDF_H);
+
+    // 7. two-line dedication at the bottom, small muted brown (y = 0.84H / 0.875H)
+    var ded1 = pdfCoverDedication1(name);
+    var ded2 = pdfCoverDedication2(name);
+    var dedSize = pdfFitFontSizeLines(ctx, [ded1, ded2], "", 32, maxTextW, 20);
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 " + dedSize + "px " + PDF_FONT;
+    ctx.fillText(ded1, centerX, 0.84 * PDF_H);
+    ctx.fillText(ded2, centerX, 0.875 * PDF_H);
+
+    ctx.textAlign = "left";
+    return canvas;
+  }
+
+  function pdfCreateBodyPage() {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+    // Unified body page style: same beige background and double brown border as the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+    return { canvas: canvas, ctx: ctx };
+  }
+
+  function pdfCollectBlocks(data) {
+    data = data || {};
+    var blocks = [];
+    var secs = PDF_SECTIONS || [];
+    var titles = [];
+    for (var t = 0; t < secs.length; t++) {
+      titles.push((data.sectionTitles && data.sectionTitles[t]) ? data.sectionTitles[t] : secs[t].title);
+    }
+
+    var headings = pdfDomHeadings();
+    if (headings.length === titles.length) {
+      for (var h = 0; h < headings.length; h++) {
+        var cleaned = String(headings[h]).replace(/^\s*[0-9０-９]+\s*[.)．、:：]\s*/, "").trim();
+        if (cleaned) titles[h] = cleaned;
+      }
+    }
+
+    var number = 0;
+    function addHeading(title) {
+      number += 1;
+      blocks.push({ kind: "heading", text: number + ". " + title });
+    }
+
+    for (var s = 0; s < secs.length; s++) {
+      addHeading(titles[s]);
+      var bl = secs[s].blocks || [];
+      for (var b = 0; b < bl.length; b++) {
+        var spec = bl[b];
+        if (spec.type === "summary") {
+          var st = pdfPick(spec.id, data[spec.field]);
+          if (st) blocks.push({ kind: "summary", text: st });
+        } else if (spec.type === "detail") {
+          var dt = pdfPick(spec.id, data[spec.field]);
+          if (dt) blocks.push({ kind: "detail", text: dt });
+        } else if (spec.type === "messages" || spec.type === "avoids") {
+          var domItems = (spec.type === "messages") ? pdfDomMsgTexts(spec.id) : pdfDomListItems(spec.id);
+          var items = pdfPickList(domItems, data[spec.field]);
+          for (var k = 0; k < items.length; k++) {
+            var it = pdfCleanText(items[k]);
+            if (!it) continue;
+            if (spec.type === "messages") {
+              blocks.push({ kind: "msgitem", index: k + 1, text: it });
+            } else {
+              blocks.push({ kind: "bulletitem", text: it });
+            }
+          }
+        }
+      }
+    }
+
+    /* Final numbered section: the one-sheet summary card inside #lockedContent */
+    if (PDF_CARD_SPEC && PDF_CARD_SPEC.rows && PDF_CARD_SPEC.rows.length) {
+      addHeading(PDF_CARD_SPEC.title);
+      var rows = PDF_CARD_SPEC.rows;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        var rowLabel = (data.cardLabels && data.cardLabels[r]) ? data.cardLabels[r] : row.label;
+        if (row.kind === "items") {
+          var domList = pdfDomListItems(row.id || "");
+          var arr = pdfPickList(domList, data[row.field]);
+          blocks.push({ kind: "cardlabel", text: rowLabel });
+          for (var m = 0; m < arr.length; m++) {
+            var itemText = pdfCleanText(arr[m]);
+            if (!itemText) continue;
+            blocks.push({ kind: "carditem", index: row.numbered ? (m + 1) : 0, text: itemText });
+          }
+          continue;
+        }
+        var val = "";
+        if (row.kind === "field") {
+          val = pdfCleanText(data[row.field]);
+        } else {
+          val = pdfPick(row.id, data[row.field]);
+        }
+        if (row.stripPrefix) {
+          val = pdfStripPrefix(val, row.stripPrefix);
+        }
+        if (!val) continue;
+        blocks.push({ kind: "cardlabel", text: rowLabel });
+        blocks.push({ kind: "cardtext", text: val });
+      }
+    }
+    return blocks;
+  }
+
+  function pdfBuildChunks(measureCtx, blocks) {
+    var chunks = [];
+    var contentW = PDF_W - PDF_MARGIN_X * 2;
+    var itemX = PDF_MARGIN_X + 10;
+
+    function pushHeading(text) {
+      var style = PDF_HEADING_STYLE;
+      measureCtx.font = style.font;
+      var lines = pdfWrapText(measureCtx, text, contentW);
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+      chunks.push({
+        kind: "heading", lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter, keepWithNext: true
+      });
+    }
+
+    function pushParagraph(kind, text, style, noSplit) {
+      var sentences = noSplit ? [String(text)] : pdfSplitSentences(text);
+      for (var i = 0; i < sentences.length; i++) {
+        measureCtx.font = style.font;
+        var lines = pdfWrapText(measureCtx, sentences[i], contentW);
+        if (!lines.length) continue;
+        var lined = [];
+        for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+        chunks.push({
+          kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+          spaceBefore: (i === 0) ? style.spaceBefore : 0,
+          spaceAfter: (i === sentences.length - 1) ? style.spaceAfter : 0
+        });
+      }
+    }
+
+    function pushItem(kind, prefix, text, style) {
+      measureCtx.font = style.font;
+      var prefixW = measureCtx.measureText(prefix).width;
+      var wrapW = contentW - 10 - prefixW;
+      var lines = pdfWrapText(measureCtx, prefix + text, wrapW);
+      if (!lines.length) return;
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) {
+        lined.push({ text: lines[l], x: (l === 0) ? itemX : itemX + prefixW });
+      }
+      chunks.push({
+        kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter
+      });
+    }
+
+    for (var i = 0; i < blocks.length; i++) {
+      var blk = blocks[i];
+      if (blk.kind === "heading") {
+        pushHeading(blk.text);
+      } else if (blk.kind === "summary") {
+        pushParagraph("summary", blk.text, PDF_SUMMARY_STYLE);
+      } else if (blk.kind === "detail") {
+        pushParagraph("detail", blk.text, PDF_DETAIL_STYLE);
+      } else if (blk.kind === "msgitem") {
+        pushItem("msgitem", blk.index + ") ", blk.text, PDF_MSGITEM_STYLE);
+      } else if (blk.kind === "bulletitem") {
+        pushItem("bulletitem", "\u2022 ", blk.text, PDF_BULLETITEM_STYLE);
+      } else if (blk.kind === "cardlabel") {
+        pushParagraph("cardlabel", blk.text, PDF_CARDLABEL_STYLE, true);
+      } else if (blk.kind === "cardtext") {
+        pushParagraph("cardtext", blk.text, PDF_CARDTEXT_STYLE);
+      } else if (blk.kind === "carditem") {
+        if (blk.index > 0) {
+          pushItem("carditem", blk.index + ") ", blk.text, PDF_CARDITEM_STYLE);
+        } else {
+          pushItem("carditem", "\u2022 ", blk.text, PDF_CARDITEM_STYLE);
+        }
+      }
+    }
+    return chunks;
+  }
+
+  function pdfFlowBodyPages(chunks, firstBodyPage) {
+    var pages = [];
+    var cur = null;
+    var y = 0;
+
+    function startPage(initial) {
+      cur = initial || pdfCreateBodyPage();
+      pages.push(cur);
+      y = PDF_BODY_TOP;
+    }
+    function canFit(yStart, chunk) {
+      if (!chunk.lines.length) return true;
+      return (yStart + (chunk.lines.length - 1) * chunk.lh) <= PDF_BODY_BOTTOM;
+    }
+    startPage(firstBodyPage);
+
+    for (var i = 0; i < chunks.length; i++) {
+      var chunk = chunks[i];
+      if (!chunk.lines.length) continue;
+
+      var yWithSpace = (y > PDF_BODY_TOP) ? (y + chunk.spaceBefore) : y;
+      var needBreak = false;
+
+      if (!canFit(yWithSpace, chunk) && y > PDF_BODY_TOP) {
+        needBreak = true;
+      }
+      if (!needBreak && chunk.keepWithNext && i + 1 < chunks.length) {
+        var next = chunks[i + 1];
+        var yAfterHeading = yWithSpace + chunk.lines.length * chunk.lh + (chunk.spaceAfter || 0);
+        var firstNextLines = Math.min(next.lines.length, 2);
+        if (yAfterHeading + (firstNextLines - 1) * next.lh > PDF_BODY_BOTTOM) {
+          if (y > PDF_BODY_TOP) needBreak = true;
+        }
+      }
+      if (needBreak) {
+        startPage();
+        yWithSpace = y;
+      }
+
+      y = yWithSpace;
+      for (var li = 0; li < chunk.lines.length; li++) {
+        if (li > 0 && y > PDF_BODY_BOTTOM) {
+          startPage();
+          y = PDF_BODY_TOP;
+        }
+        var ctx = cur.ctx;
+        ctx.fillStyle = chunk.color;
+        ctx.font = chunk.font;
+        ctx.textAlign = "left";
+        ctx.fillText(chunk.lines[li].text, chunk.lines[li].x, y);
+        if (chunk.kind === "heading" && li === chunk.lines.length - 1) {
+          ctx.strokeStyle = "#D8C6B2";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(PDF_MARGIN_X, y + 14);
+          ctx.lineTo(PDF_W - PDF_MARGIN_X, y + 14);
+          ctx.stroke();
+        }
+        y += chunk.lh;
+      }
+      y += chunk.spaceAfter;
+    }
+    return pages;
+  }
+
+  function pdfDrawBodyFooters(bodyPages, totalPages, data, footerDate) {
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var leftText = name + " \u00B7 " + footerDate + " \u00B7 " + PDF_FOOTER_BRAND;
+    for (var i = 0; i < bodyPages.length; i++) {
+      var ctx = bodyPages[i].ctx;
+      if (i === bodyPages.length - 1) {
+        // Reference disclaimer at the bottom of the last body page, above the footer
+        ctx.fillStyle = "#7a6450";
+        var disclaimerSize = pdfFitFontSize(ctx, PDF_DISCLAIMER, "", 20, PDF_W - PDF_MARGIN_X * 2, 14);
+        ctx.font = disclaimerSize + "px " + PDF_FONT;
+        ctx.textAlign = "center";
+        ctx.fillText(PDF_DISCLAIMER, PDF_W / 2, PDF_DISCLAIMER_Y);
+        ctx.textAlign = "left";
+      }
+      ctx.strokeStyle = "#D8C6B2";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.lineTo(PDF_W - PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7a6450";
+      ctx.font = "22px " + PDF_FONT;
+      ctx.textAlign = "left";
+      ctx.fillText(leftText, PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "right";
+      ctx.fillText((i + 2) + " / " + totalPages, PDF_W - PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "left";
+    }
+  }
+
+  function renderSouvenirPdfPages(data) {
+    if (!data) {
+      throw new Error("Report data unavailable");
+    }
+    var now = new Date();
+    var coverCanvas = pdfBuildCoverCanvas(data, now);
+
+    var blocks = pdfCollectBlocks(data);
+    var firstBodyPage = pdfCreateBodyPage();
+    var chunks = pdfBuildChunks(firstBodyPage.ctx, blocks);
+    var bodyPages = pdfFlowBodyPages(chunks, firstBodyPage);
+    var totalPages = 1 + bodyPages.length;
+    pdfDrawBodyFooters(bodyPages, totalPages, data, pdfFooterDateText(now));
+
+    var canvases = [coverCanvas];
+    for (var i = 0; i < bodyPages.length; i++) {
+      canvases.push(bodyPages[i].canvas);
+    }
+    return canvases;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpegPages(pageImages) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const pageCount = pageImages.length;
+    const encoder = new TextEncoder();
+
+    const chunks = [];
+    let totalLen = 0;
+    const offsets = {};
+
+    function pushChunk(data) {
+      const arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function beginObj(num) {
+      offsets[num] = totalLen;
+      pushChunk(num + " 0 obj\n");
+    }
+    function endObj() {
+      pushChunk("endobj\n");
+    }
+
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    const kids = [];
+    for (let pi = 0; pi < pageCount; pi++) {
+      kids.push((3 + pi * 3) + " 0 R");
+    }
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (let i = 0; i < pageCount; i++) {
+      const img = pageImages[i];
+      const jpegBytes = img.bytes;
+      const imgWidth = img.width;
+      const imgHeight = img.height;
+      const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      const drawW = (imgWidth * scale).toFixed(2);
+      const drawH = (imgHeight * scale).toFixed(2);
+      const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      const contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      const contentBytes = encoder.encode(contentStr);
+
+      const pageObj = 3 + i * 3;
+      const imgObj = 4 + i * 3;
+      const contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    const xrefOffset = totalLen;
+    const objCount = 2 + pageCount * 3;
+    let tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (let n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
+    }
+    return merged;
+  }
+
+  function downloadCareerJpOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("お支払い完了後に記念鑑定書PDFをダウンロードいただけます。");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || PDF_FALLBACK_NAME).replace(/[^\w\u3040-\u30ff\u4e00-\u9faf_-]/g, "_");
+    const fileName = safeName + "_仕事運_サジュイモ.pdf";
+
+    try {
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pageImages = [];
+      for (let pi = 0; pi < canvases.length; pi++) {
+        const jpegDataUrl = canvases[pi].toDataURL("image/jpeg", 0.92);
+        pageImages.push({ bytes: dataUrlToUint8Array(jpegDataUrl), width: canvases[pi].width, height: canvases[pi].height });
+      }
+      const pdfBytes = buildPdfWithEmbeddedJpegPages(pageImages);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) + "KB・表紙1ページ＋詳細鑑定" + (canvases.length - 1) + "ページ、全" + canvases.length + "ページ）を作成しダウンロードを実行しました。記念鑑定書として末永くお持ちください。";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = "PDFの作成中に問題が発生しました。SafariやChromeなどの外部ブラウザで再度お試しください。";
+      }
+    }
+  }
+
+  function setPayPalStatus(message, isError) {
+    const statusEl = document.getElementById("paypal-status");
+    if (!statusEl) return;
+    statusEl.innerText = message || "";
+    statusEl.className = isError ? "paypal-status paypal-status-error" : "paypal-status";
+  }
+
+  function formatPayPalAmountJa(amount) {
+    const s = String(amount == null ? "" : amount);
+    if (!/^\d+$/.test(s)) return s;
+    return "¥" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function getExpectedPayPalAmount() {
+    return PAYPAL_AMOUNT;
+  }
+
+  function getPaymentGuardError() {
+    if (isPaying) return "お支払いを処理中です。少しお待ちください。";
+    if (isReportUnlocked) return "この鑑定はすでにロック解除済みです。";
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) return liveNameError;
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) return liveSelectError;
+    if (!currentReportData || !currentReportData.name) return "先に仕事運プレビューを表示してください。";
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) return previewMismatch;
+    if (isRestrictedUnder17(currentReportData.dateStr)) return "17歳未満（男性・女性とも）は仕事運鑑定の対象外です。";
+    const consentEl = document.getElementById("payConsentCheck");
+    if (consentEl && !consentEl.checked) return "デジタルコンテンツの提供方法および返金・利用案内の確認にチェックを入れてください。";
+    return "";
+  }
+
+  function loadPayPalSdk() {
+    if (window.paypal && typeof window.paypal.Buttons === "function") {
+      return Promise.resolve(window.paypal);
+    }
+    if (paypalSdkPromise) return paypalSdkPromise;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      return Promise.reject(new Error(PAYPAL_EMPTY_CLIENT_ID_MESSAGE));
+    }
+    paypalSdkPromise = new Promise(function (resolve, reject) {
+      const existing = document.getElementById("paypal-sdk-script");
+      if (existing) {
+        if (window.paypal && typeof window.paypal.Buttons === "function") {
+          resolve(window.paypal);
+          return;
+        }
+        existing.addEventListener("load", function () {
+          if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+          else reject(new Error("PayPal SDKは読み込まれましたが、paypal.Buttonsを利用できません。"));
+        });
+        existing.addEventListener("error", function () {
+          paypalSdkPromise = null;
+          reject(new Error("PayPal JS SDKを読み込めませんでした。通信状況をご確認のうえ、もう一度お試しください。"));
+        });
+        return;
+      }
+      const script = document.createElement("script");
+      script.id = "paypal-sdk-script";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.async = true;
+      script.onload = function () {
+        if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
+        else reject(new Error("PayPal SDKは読み込まれましたが、paypal.Buttonsを利用できません。"));
+      };
+      script.onerror = function () {
+        paypalSdkPromise = null;
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (e) {}
+        reject(new Error("PayPal JS SDKを読み込めませんでした。通信状況をご確認のうえ、もう一度お試しください。"));
+      };
+      document.body.appendChild(script);
+    });
+    return paypalSdkPromise;
+  }
+
+  function completePayPalPayment(orderData, details) {
+    const expectedAmount = getExpectedPayPalAmount();
+    if (!details || String(details.status || "").toUpperCase() !== "COMPLETED") {
+      isPaying = false;
+      setPayPalStatus("PayPalの決済が完了しませんでした（ステータス：" + (details && details.status ? details.status : "不明") + "）。鑑定はロックされたままです。", true);
+      return;
+    }
+    const unit = details && details.purchase_units && details.purchase_units[0];
+    const capture = unit && unit.payments && unit.payments.captures && unit.payments.captures[0];
+    const capturedAmount = capture && capture.amount;
+    if (!capturedAmount || String(capturedAmount.currency_code) !== PAYPAL_CURRENCY || String(capturedAmount.value) !== expectedAmount) {
+      isPaying = false;
+      setPayPalStatus("PayPalの決済金額が " + PAYPAL_CURRENCY + " " + expectedAmount + " と一致しませんでした。鑑定はロックされたままです。サポートまでご連絡ください。", true);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      isPaying = false;
+      setPayPalStatus("鑑定のセッションが切れました。もう一度プレビューを表示してからお手続きください。", true);
+      return;
+    }
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+    cachedPaidReportBySig[buyerSig] = JSON.parse(JSON.stringify(currentReportData));
+    const paypalOrderId = (details && details.id) ? String(details.id) : ((orderData && orderData.orderID) ? String(orderData.orderID) : ("PAYPAL_" + Date.now()));
+    let payerName = "";
+    try {
+      if (details && details.payer && details.payer.name) {
+        payerName = [details.payer.name.given_name, details.payer.name.surname].filter(Boolean).join(" ");
+      }
+    } catch (e) {}
+    try {
+      sessionStorage.setItem("saju_career_jp_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_career_jp_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: paypalOrderId,
+        amount: PAYMENT_AMOUNT,
+        currency: PAYPAL_CURRENCY,
+        paypalAmount: expectedAmount,
+        method: "PAYPAL",
+        methodLabel: "PayPal",
+        paypalOrderId: paypalOrderId,
+        paypalStatus: details && details.status ? details.status : "COMPLETED",
+        payerName: payerName,
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+    isPaying = false;
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("お支払いが完了しました。仕事運の詳細鑑定が表示されます。");
+  }
+
+
+  function setupPayPalCheckout() {
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    const clientId = String(PAYPAL_CLIENT_ID || "").trim();
+    if (!clientId) {
+      container.innerHTML = "";
+      paypalButtonsRendered = false;
+      setPayPalStatus(PAYPAL_EMPTY_CLIENT_ID_MESSAGE, false);
+      return;
+    }
+    setPayPalStatus("PayPalでのお支払いを準備しています...", false);
+    loadPayPalSdk().then(function () {
+      if (isReportUnlocked) return;
+      if (paypalButtonsRendered) {
+        setPayPalStatus("PayPalでのお支払いの準備ができました。PayPalボタンを押して " + formatPayPalAmountJa(getExpectedPayPalAmount()) + " をお支払いください。", false);
+        return;
+      }
+      container.innerHTML = "";
+      const buttons = window.paypal.Buttons({
+        style: { layout: "vertical", shape: "rect", label: "paypal" },
+        onClick: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            alert(guardError);
+            setPayPalStatus(guardError, true);
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
+          return (actions && typeof actions.resolve === "function") ? actions.resolve() : true;
+        },
+        createOrder: function (data, actions) {
+          const guardError = getPaymentGuardError();
+          if (guardError) {
+            setPayPalStatus(guardError, true);
+            throw new Error(guardError);
+          }
+          isPaying = true;
+          setPayPalStatus("PayPalのお支払い画面を開いています...", false);
+          const paypalAmount = getExpectedPayPalAmount();
+          const orderRequest = {
+            purchase_units: [{
+              description: PAYPAL_DESCRIPTION,
+              amount: { currency_code: PAYPAL_CURRENCY, value: paypalAmount }
+            }]
+          };
+          const orderPromise = actions.order.create(orderRequest);
+          if (orderPromise && typeof orderPromise.catch === "function") {
+            return orderPromise.catch(function (err) {
+              isPaying = false;
+              throw err;
+            });
+          }
+          return orderPromise;
+        },
+        onApprove: function (data, actions) {
+          setPayPalStatus("PayPalでのお支払いを確定しています...", false);
+          return actions.order.capture().then(function (details) {
+            completePayPalPayment(data, details);
+          }, function (err) {
+            isPaying = false;
+            setPayPalStatus("PayPalの決済を確定できませんでした：" + (err && err.message ? err.message : "もう一度お試しください。"), true);
+          });
+        },
+        onCancel: function () {
+          isPaying = false;
+          setPayPalStatus("PayPalのお支払いをキャンセルしました。鑑定はロックされたままです。準備ができたらもう一度お試しください。", false);
+        },
+        onError: function (err) {
+          isPaying = false;
+          setPayPalStatus("PayPal決済でエラーが発生しました：" + (err && err.message ? err.message : "もう一度お試しください。"), true);
+        }
+      });
+      const renderResult = buttons.render("#paypal-button-container");
+      if (renderResult && typeof renderResult.catch === "function") {
+        renderResult.catch(function (err) {
+          paypalButtonsRendered = false;
+          isPaying = false;
+          setPayPalStatus("PayPalボタンを表示できませんでした：" + (err && err.message ? err.message : "もう一度お試しください。"), true);
+        });
+      }
+      paypalButtonsRendered = true;
+      setPayPalStatus("PayPalでのお支払いの準備ができました。PayPalボタンを押して " + formatPayPalAmountJa(getExpectedPayPalAmount()) + " をお支払いください。", false);
+    }).catch(function (err) {
+      paypalButtonsRendered = false;
+      setPayPalStatus(err && err.message ? err.message : "PayPal JS SDKを読み込めませんでした。もう一度お試しください。", true);
+    });
+  }
+
+  function openPayModal() {
+    if (isReportUnlocked) { return; }
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      showInputError(liveNameError);
+      alert(liveNameError);
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      showInputError(liveSelectError);
+      alert(liveSelectError);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に仕事運プレビューを表示してください。");
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("17歳未満（男性・女性とも）は仕事運鑑定の対象外です。");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "お申し込み者: " + currentReportData.name + "（" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + "）";
+    isPaying = false;
+    document.getElementById("payModal").style.display = "flex";
+    setupPayPalCheckout();
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "男性" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr,
+        currentReportData.hourVal
+      );
+      cachedPaidReportBySig[paidCustomerSignature] = JSON.parse(JSON.stringify(currentReportData));
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、(주) 바이트빈（以下「当社」）が提供するオンライン命理・運勢デジタルレポートサービスの利用条件および手続きを定めるものです。\n\n" +
+        "第2条（サービス提供およびお支払い方法）\n1. ご入力いただいた生年月日等の情報をもとに、仕事運鑑定コンテンツを画面表示および記念PDF形式で提供します。17歳未満（男女とも）は詳細鑑定の対象外です。\n2. お支払いはPayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタルコンテンツをご利用いただけます（通信販売業届出：準備中）。\n3. 鑑定内容は伝統的な命理学・データに基づく参考情報であり、医療・法律・投資等の専門的判断に代わるものではありません。\n\n" +
+        "第3条（お支払いおよび返金）\n1. コンテンツ閲覧・提供前はお問い合わせにてキャンセル相談が可能ですが、閲覧・提供が完了したデジタルコンテンツは性質上、返金が制限される場合があります。\n2. 二重決済、決済エラー、システム障害等当社都合による場合は確認のうえ返金または再提供いたします。\n\n" +
+        "第4条（権利およびお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁じます。お問い合わせ: bytebean.contact@gmail.com";
+    } else {
+      titleEl.innerText = "プライバシーポリシー ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 取得する情報\n鑑定提供、決済処理およびお問い合わせ対応のため、お名前（ニックネーム）、性別、生年月日、生まれた時間（任意）、注文情報、連絡先・メールアドレス等を取得する場合があります。\n\n" +
+        "2. 利用目的\n鑑定レポートの作成・提供、決済確認・返金対応、お問い合わせ対応および品質維持のため。\n\n" +
+        "3. 決済業務の委託について\n当社は、PayPalによる決済処理のため、PayPal（PayPal Pte. Ltd.およびその関連会社を含む）の決済サービスを利用します。クレジットカード番号等の決済情報はPayPalが処理・管理し、当社のサーバーには保存いたしません。\n\n" +
+        "4. 保有および利用期間\nサービス提供目的の達成または関係法令に基づく取引記録保持期間の終了後、対象情報は適切に削除・管理します。\n\n" +
+        "5. お問い合わせ窓口\n(주) 바이트빈 個人情報担当: bytebean.contact@gmail.com";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadCareerJpOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    const relockControlIds = ["userName", "gender", "calendarType", "birthDate", "birthHour", "payConsentCheck"];
+    const relockControls = [];
+    relockControlIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(function (el) {
+      el.addEventListener("input", relockReportOnInputChange);
+      el.addEventListener("change", relockReportOnInputChange);
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_career_jp_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_career_jp_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !getBirthDateInputError(savedReport.dateStr) &&
+          !isRestrictedUnder17(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "男性" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("決済状態の復元中にエラーが発生しました:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>

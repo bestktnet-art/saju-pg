@@ -1,0 +1,3563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지금 직장의 흐름, 다음 자리는 어디일까? — 직장운 풀이</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.6; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.6; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.7; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>지금 직장의 흐름, 다음 자리는 어디일까?</h1>
+    <p>생년월일 월별 흐름과 60갑자 일주 결로 지금 직장에서의 흐름, 옮김의 시기, 곁의 사람과의 관계, 인정받는 때와 조심할 달을 풀어드립니다.</p>
+    <div class="header-scope">상세 풀이 19,900원 · 5개 섹션 + 기념 PDF 포함</div>
+  </div>
+
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">이름 (또는 닉네임)</label>
+        <input type="text" id="userName" maxlength="20" placeholder="예: 김지민" value="김지민">
+      </div>
+      <div class="field">
+        <label for="gender">성별</label>
+        <select id="gender">
+          <option value="F" selected>여성</option>
+          <option value="M">남성</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">양력 / 음력</label>
+        <select id="calendarType">
+          <option value="solar" selected>양력</option>
+          <option value="lunar">음력</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">생년월일</label>
+        <input type="date" id="birthDate" value="1994-01-01">
+      </div>
+      <div class="field">
+        <label for="birthHour">태어난 시</label>
+        <select id="birthHour">
+          <option value="unknown" selected>모름 (시간 미상)</option>
+          <option value="0">자시 (23:30~01:29)</option>
+          <option value="1">축시 (01:30~03:29)</option>
+          <option value="2">인시 (03:30~05:29)</option>
+          <option value="3">묘시 (05:30~07:29)</option>
+          <option value="4">진시 (07:30~09:29)</option>
+          <option value="5">사시 (09:30~11:29)</option>
+          <option value="6">오시 (11:30~13:29)</option>
+          <option value="7">미시 (13:30~15:29)</option>
+          <option value="8">신시 (15:30~17:29)</option>
+          <option value="9">유시 (17:30~19:29)</option>
+          <option value="10">술시 (19:30~21:29)</option>
+          <option value="11">해시 (21:30~23:29)</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ 입춘·설날 전 출생자는 명리 연도 기준 전년도 띠가 적용되며, 만 17세 미만(남녀 모두)은 풀이가 제한됩니다.</div>
+
+    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
+    <button type="button" class="btn-primary" id="previewBtn">직장운 미리보기</button>
+  </div>
+
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">결제가 완료되었습니다. 전체 직장운 상세 풀이가 열렸습니다.</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <div class="restricted-box" id="restrictedBox">
+      <h3>만 17세 미만 사주 풀이 불가 안내</h3>
+      <p>본 서비스는 만 17세 미만 이용자(남성·여성 모두)에 대해 직장운 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <div class="preview-card" id="freePreviewBox">
+        <h3 id="coreFlowTitle">[무료 맛보기] 지금의 직장운 힌트</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4 id="secHead1">1. 지금 직장에서의 흐름</h4>
+          <div class="one-line-summary" id="summaryEnergy"></div>
+          <div class="unlocked-details" id="detailEnergyWrap">
+            <p id="detailEnergy"></p>
+          </div>
+
+          <h4 id="secHead2">2. 이직 시기</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4 id="secHead3">3. 상사·동료 관계</h4>
+          <div class="one-line-summary" id="summaryMatch"></div>
+          <div class="unlocked-details" id="detailMatchWrap">
+            <p id="detailMatch"></p>
+          </div>
+
+          <h4 id="secHead4">4. 승진·인정받는 시기</h4>
+          <div class="one-line-summary" id="summaryStance"></div>
+          <div class="unlocked-details" id="detailStanceWrap">
+            <p id="detailStance"></p>
+          </div>
+
+          <h4 id="secHead5">5. 조심할 달</h4>
+          <div class="one-line-summary" id="summaryAction"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <p id="detailCaution"></p>
+            <div class="msg-list" id="recommendedMessagesList"></div>
+            <ul class="avoid-list" id="avoidActionsList"></ul>
+
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">직장운 핵심 요약</div>
+              <div class="one-sheet-row" id="sheetEnergy"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetMatch"></div>
+              <div class="one-sheet-row" id="sheetStance"></div>
+              <div class="one-sheet-row" id="sheetMessages"></div>
+              <div class="one-sheet-row" id="sheetAvoids"></div>
+            </div>
+          </div>
+          <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.</p>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>19,900원 결제하시면 직장운 전체 상세 풀이와 기념 PDF를 드립니다</p>
+        <span id="paywallScopeText">포함 범위: ① 지금 직장에서의 흐름 ② 이직 시기 ③ 상사·동료 관계 ④ 승진·인정받는 시기 ⑤ 조심할 달 + 기념 PDF</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">기념 PDF 저장</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 입력 폼과 푸터를 제외한 직장운 기념 PDF가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 저장이 번거로운 경우 외부 브라우저 열기 또는 다운로드 목록을 확인해 주세요.
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>이용 및 환불 안내</strong>
+      · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
+      · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 기념 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 사주 풀이는 전통 명리·데이터 기반의 참고 및 마음 돌봄 콘텐츠이며, 전문적인 의료·법률·투자 판단을 대체하지 않습니다.<br>
+      · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
+    </div>
+  </div>
+
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>(주) 바이트빈</strong> | 대표자: 황철우<br>
+      사업자등록번호: 371-03-04592 | 통신판매업 신고번호: 신고 준비 중<br>
+      사업장 소재지: 서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
+      고객문의: bytebean.contact@gmail.com
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">이용약관</button>
+      <button type="button" id="openPrivacyBtn">개인정보처리방침</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>안전 결제</h3>
+    <div class="order-summary">
+      <div><strong>상품명:</strong> 직장운 정밀 사주 풀이 (디지털 리포트 + 기념 PDF)</div>
+      <div><strong>결제금액:</strong> 19,900원 (VAT 포함)</div>
+      <div><strong>구성:</strong> 직장의 흐름 · 다음 자리의 시기 · 사람과의 관계 · 인정받는 시기 · 조심할 달 · 한마디 3개 &amp; 피할 행동 3개</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ 결제 테스트 안내: 테스트 카드번호는 <strong>0000-0000-0000-0000</strong>(16자리), 비밀번호 앞 2자리 테스트 값은 <strong>00</strong>입니다. (실제 PG사 연동 전 테스트 화면입니다.)
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="신용카드">신용카드</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="계좌이체">계좌이체</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="무통장입금(가상계좌)">무통장입금(가상계좌)</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="간편결제">간편결제</button>
+    </div>
+
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>신용카드 결제 정보 입력</strong>
+      <label class="sub-label" for="cardIssuerSelect">카드사 선택</label>
+      <select id="cardIssuerSelect">
+        <option value="KB국민카드" selected>KB국민카드</option>
+        <option value="신한카드">신한카드</option>
+        <option value="BC카드">BC카드</option>
+        <option value="삼성카드">삼성카드</option>
+        <option value="현대카드">현대카드</option>
+        <option value="롯데카드">롯데카드</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">카드번호 16자리 (테스트: 0000-0000-0000-0000)</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">유효기간 (MM/YY)</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">비밀번호 앞 2자리 (테스트: 00)</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>간편결제 수단 선택</strong>
+      <label class="sub-label" for="easyPayProviderSelect">간편결제 서비스 선택</label>
+      <select id="easyPayProviderSelect">
+        <option value="네이버페이" selected>네이버페이</option>
+        <option value="카카오페이">카카오페이</option>
+        <option value="토스페이">토스페이</option>
+        <option value="삼성페이/애플페이">삼성페이 / 애플페이</option>
+        <option value="페이코">페이코</option>
+      </select>
+      <div class="easy-pay-note">
+        · 네이버페이, 카카오페이, 토스페이 등 2030세대 이용 비중이 높은 간편결제 화면 흐름을 시뮬레이션합니다.<br>
+        · 실제 결제는 포트원 및 PG사 계약/채널 설정에서 해당 간편결제 수단이 승인·활성화된 후 연동됩니다.
+      </div>
+      <label class="sub-label" for="easyPayPwInput">간편결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">무통장입금(가상계좌) 및 현금영수증 안내</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">가상계좌 발급 은행 선택</label>
+        <select id="virtualBankSelect">
+          <option value="KB국민은행" selected>KB국민은행</option>
+          <option value="신한은행">신한은행</option>
+          <option value="NH농협은행">NH농협은행</option>
+          <option value="우리은행">우리은행</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          테스트 가상계좌: KB국민은행 990-839202-04-142885 (예금주: (주)바이트빈)
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>입금/정산 계좌:</strong> KB국민은행 839202-04-142885</div>
+        <div><strong>예금주:</strong> (주)바이트빈</div>
+        <div><strong>입금액:</strong> 19,900원</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">현금영수증 발급 신청</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>소득공제용 (개인)</option>
+        <option value="EXPENSE">지출증빙용 (사업자)</option>
+        <option value="NONE">미발급</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">현금영수증 발급번호 (휴대폰번호 또는 사업자번호)</label>
+        <input type="text" id="cashReceiptNumber" value="000-0000-0000" placeholder="예: 휴대폰번호 또는 사업자번호">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">결제 확인 비밀번호 앞 2자리 (테스트: 00)</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>디지털 콘텐츠 제공 방식 및 환불·취소 유의사항, 이용약관 및 개인정보처리방침을 확인했습니다.</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">결제하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">안내</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CHEONGAN_KR = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const JIJI_KR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
+  const JIJI = ["자(子)", "축(丑)", "인(寅)", "묘(卯)", "진(辰)", "사(巳)", "오(午)", "미(未)", "신(申)", "유(酉)", "술(戌)", "해(亥)"];
+  const DDI_NAME = ["쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠", "원숭이띠", "닭띠", "개띠", "돼지띠"];
+  const WEEKDAY_KR = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const OHANG_BY_GAN = {
+    0: "목(木)", 1: "목(木)",
+    2: "화(火)", 3: "화(火)",
+    4: "토(土)", 5: "토(土)",
+    6: "금(金)", 7: "금(金)",
+    8: "수(水)", 9: "수(水)"
+  };
+
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+
+  /* ===== 직장운 심층 개인화 엔진 (일간·최강/최약 오행·강약·연령대 맞춤) ===== */
+  const CAREER_EL_WORD = ["목", "화", "토", "금", "수"];
+  const CAREER_EL_MARK = ["목(木)", "화(火)", "토(土)", "금(金)", "수(水)"];
+  const CAREER_STRENGTH_IDX = { strong: 0, balanced: 1, weak: 2 };
+  const CAREER_BR_HIDDEN = [
+    [[4, 1.0]],
+    [[2, 1.0], [4, 0.5], [3, 0.3]],
+    [[0, 1.0], [1, 0.5], [2, 0.3]],
+    [[0, 1.0]],
+    [[2, 1.0], [0, 0.5], [4, 0.3]],
+    [[1, 1.0], [3, 0.5], [2, 0.3]],
+    [[1, 1.0], [2, 0.5]],
+    [[2, 1.0], [1, 0.5], [0, 0.3]],
+    [[3, 1.0], [4, 0.5], [2, 0.3]],
+    [[3, 1.0]],
+    [[2, 1.0], [3, 0.5], [1, 0.3]],
+    [[4, 1.0], [0, 0.5]]
+  ];
+  const CAREER_WEEKDAYS_KO = ["월요일", "화요일", "수요일", "목요일", "금요일"];
+  const CAREER_GOOD_DAYS = [[0, 2], [1, 3], [2, 4], [3, 0], [4, 1]];
+  const CAREER_WINDOW_SLOTS = [
+    ["오전 업무 시간", "점심 무렵", "오후 업무 시간", "퇴근 무렵", "주초 오전", "주말 전 오후 시간"],
+    ["오전 업무 시간", "점심 무렵", "오후 업무 시간", "퇴근 무렵", "주초 오전", "주말 전 오후 시간"],
+    ["오전 시간", "늦은 오전", "점심 무렵", "오후 이른 시간", "주초 오전", "이른 저녁 시간"]
+  ];
+  const CAREER_MONTH_PARTS = ["초", "중순", "말"];
+  const CAREER_NUM_PAIRS = [[3, 8], [2, 7], [5, 10], [4, 9], [1, 6]];
+  const CAREER_SEASON_MONTHS = [[2, 3, 4], [5, 6, 7], [4, 7, 10], [9, 10, 12], [11, 12, 1]];
+  const CAREER_YEAR = 2027;
+
+  function careerHash(n) {
+    let x = (n | 0) ^ 0x9e3779b9;
+    x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+    return (x ^ (x >>> 16)) >>> 0;
+  }
+  function careerPick(arr, n) { return arr[(n >>> 0) % arr.length]; }
+  function careerWindowText(m, part) { return CAREER_YEAR + "년 " + m + "월 " + CAREER_MONTH_PARTS[part]; }
+  function careerAgeBand(ageYears) {
+    const age = Number(ageYears) || 0;
+    if (age >= 70) return "senior";
+    if (age >= 50) return "mid";
+    return "under50";
+  }
+
+  function careerBuildProfile(o) {
+    const counts = [0, 0, 0, 0, 0];
+    function addPillar(gan, ji) {
+      counts[Math.floor(gan / 2)] += 1.0;
+      const hid = CAREER_BR_HIDDEN[ji] || [];
+      for (let i = 0; i < hid.length; i++) counts[hid[i][0]] += hid[i][1];
+    }
+    addPillar(o.yGan, o.yJi);
+    addPillar(o.mGan, o.mJi);
+    addPillar(o.dGan, o.dJi);
+    if (!o.isHourUnknown) {
+      const hJi = ((o.hourNum % 12) + 12) % 12;
+      const hGan = ((o.dGan % 5) * 2 + hJi) % 10;
+      addPillar(hGan, hJi);
+    }
+    const dayEl = Math.floor(o.dGan / 2);
+    const rc = [];
+    for (let i = 0; i < 5; i++) rc.push(Math.round(counts[i] * 10));
+    let maxEl = 0, minEl = 0;
+    for (let i = 1; i < 5; i++) {
+      if (rc[i] > rc[maxEl]) maxEl = i;
+      if (rc[i] < rc[minEl]) minEl = i;
+    }
+    const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+    const ratio = (counts[dayEl] + counts[(dayEl + 4) % 5]) / total;
+    const strength = ratio >= 0.46 ? "strong" : (ratio < 0.30 ? "weak" : "balanced");
+    const genderOffset = o.genderCode === "M" ? 1 : 0;
+    const hourSeed = o.isHourUnknown ? 3 : (o.hourNum + 1);
+    const seed = (o.dayCycle * 131 + o.y * 17 + o.m * 29 + o.d * 37 + hourSeed * 41 + genderOffset * 53 + o.nameSeed) % 1000000007;
+    return {
+      dayEl: dayEl, maxEl: maxEl, minEl: minEl,
+      relMax: (maxEl - dayEl + 5) % 5, relMin: (minEl - dayEl + 5) % 5,
+      strength: strength, ratio: ratio,
+      genderCode: o.genderCode, seed: seed, dayCycle: o.dayCycle,
+      dayJiIdx: o.dayCycle % 12, rawM: o.m, rawD: o.d,
+      ageYears: o.ageYears
+    };
+  }
+
+  function careerWindows(p) {
+    const bandIdx = p.ageBand === "senior" ? 2 : (p.ageBand === "mid" ? 1 : 0);
+    const months = CAREER_SEASON_MONTHS[p.dayEl];
+    const h1 = careerHash(p.seed + 811);
+    const h2 = careerHash(p.seed + 1733);
+    const h3 = careerHash(p.seed + 2591);
+    const h4 = careerHash(p.seed + 3313);
+    const h5 = careerHash(p.seed + 3821);
+    const h6 = careerHash(p.seed + 4297);
+    const slots = CAREER_WINDOW_SLOTS[bandIdx];
+    const mA = months[h1 % months.length];
+    const partA = (h1 >>> 5) % 3;
+    const slotA = careerAgeHumanizeWording(careerPick(slots, (h1 >>> 9) % slots.length), p.ageYears);
+    let mB = months[(h2 >>> 3) % months.length];
+    let partB = (h2 >>> 7) % 3;
+    if (mB === mA && partB === partA) { partB = (partB + 1) % 3; }
+    if (mB === mA && partB === partA) { mB = (mB % 12) + 1; partB = 0; }
+    const slotB = careerAgeHumanizeWording(careerPick(slots, (h2 >>> 12) % slots.length), p.ageYears);
+    let mAvoid = ((mB + 1 + (h3 >>> 4) % 4) % 12) + 1;
+    if (mAvoid === mA || mAvoid === mB) mAvoid = (mAvoid % 12) + 1;
+    if (mAvoid === mA || mAvoid === mB) mAvoid = (mAvoid % 12) + 1;
+    const partAvoid = (h3 >>> 9) % 3;
+    const pMonths = CAREER_SEASON_MONTHS[p.maxEl];
+    const p1Idx = h4 % pMonths.length;
+    const mP1 = pMonths[p1Idx];
+    const partP1 = (h4 >>> 5) % 3;
+    const p2Idx = (p1Idx + 1 + ((h4 >>> 9) % (pMonths.length - 1))) % pMonths.length;
+    const mP2 = pMonths[p2Idx];
+    const partP2 = (h5 >>> 3) % 3;
+    const dp = CAREER_NUM_PAIRS[p.dayEl];
+    const mp = CAREER_NUM_PAIRS[p.maxEl];
+    const wd = CAREER_WEEKDAYS_KO[careerPick(CAREER_GOOD_DAYS[p.dayEl], careerHash(p.seed + 3701))];
+    const tm = careerAgeHumanizeWording(careerPick(slots, h6 % slots.length), p.ageYears);
+    const dist = 5 + (careerHash(p.seed + 4657) % 9);
+    const replyH = careerPick([12, 24, 36], careerHash(p.seed + 5003));
+    const backDays = careerPick([3, 5], careerHash(p.seed + 5477));
+    const gapDays = 2 + (careerHash(p.seed + 5903) % 3);
+    const talkMin = careerPick([20, 30, 40], careerHash(p.seed + 6247));
+    const w1Base = careerWindowText(mA, partA);
+    const w2Base = careerWindowText(mB, partB);
+    const p1Base = careerWindowText(mP1, partP1);
+    const p2Base = careerWindowText(mP2, partP2);
+    const avoidBase = careerWindowText(mAvoid, partAvoid);
+    return {
+      w1: w1Base + ", " + slotA, w2: w2Base + ", " + slotB,
+      p1: p1Base, p2: p2Base, avoid: avoidBase + " 무렵",
+      w1Base: w1Base, w2Base: w2Base, p1Base: p1Base, p2Base: p2Base,
+      monthly: "매월 " + dp[0] + "·" + dp[1] + "일 전후",
+      monthly2: "매월 " + mp[0] + "·" + mp[1] + "일 전후",
+      weekday: wd, time: tm, dist: dist, replyH: replyH, backDays: backDays, gapDays: gapDays, talkMin: talkMin
+    };
+  }
+
+  /* 1) 지금 직장에서의 흐름 : 일간 오행 × 강약 (오행별 12문장: 강4·고름4·옅음4) */
+  const CAREER_MOOD_KO = [
+  [
+      "목(木) 기운이 넘치는 지금은 일터에서 배우고 싶은 것이 생기면 곧장 손을 드는 추진력이 앞섭니다. 다만 동료가 따라올 틈을 남겨 두지 않으면 혼자 앞서가는 인상이 되어, 좋은 성과도 같이 나누기 어려워집니다.",
+      "목(木) 기운이 힘차게 뻗는 지금은 새 업무와 새 계획을 먼저 제안하고 싶어집니다. 그 기세는 분명 강점이지만, 주변의 의견을 한 번 더 듣는 여유가 있으면 더 멀리 갑니다.",
+      "목(木) 기운이 활발하게 오르는 지금은 하는 일마다 키워 보고 싶은 욕심이 커집니다. 속도를 반 박자 늦추고, 함께하는 사람의 이름을 한 번씩 불러 주면 흐름이 오래갑니다.",
+      "목(木) 기운이 차오르는 지금은 맡은 일을 넘어 새 분야까지 눈이 갑니다. 벌여 놓은 일 중 하나만 골라 끝까지 마무리하면 그 성과가 다음 자리의 발판이 됩니다.",
+      "목(木) 기운이 고르게 자리한 지금은 새 일을 시작하는 용기와 주변을 살피는 여유가 함께 있습니다. 이 균형을 지킬 때 맡은 일이 차분히 자라 좋은 평가로 이어집니다.",
+      "목(木) 기운이 알맞게 오른 지금은 배우는 일과 맡은 일의 속도가 나란히 맞습니다. 한 번에 하나씩, 마감을 지키며 나아가면 신뢰가 쌓입니다.",
+      "목(木) 기운이 고른 지금은 새로운 제안을 하면서도 기존 업무를 놓치지 않는 힘이 있습니다. 이 시기의 꾸준함이 다음 반기의 밑그림이 됩니다.",
+      "목(木) 기운이 알맞게 자라고 있습니다. 서두르지 않고 배움과 실무를 반반씩 채우면 일의 결이 한층 단단해집니다.",
+      "목(木) 기운이 옅어진 지금은 새 일을 벌이기보다 맡은 일을 지키는 데 마음이 쏠립니다. 이 시기에는 방향을 먼저 잡아 주는 선배나 기획안이 큰 힘이 됩니다.",
+      "목(木) 기운이 가늘어진 지금은 의욕보다 피로가 먼저 느껴져 새로운 제안이 망설여집니다. 작은 목표 하나를 정해 이번 주 안에 끝내면 그 감각이 되살아납니다.",
+      "목(木) 기운이 가늘어지는 지금은 배우고 싶은 마음과 못 내딛는 마음 사이에서 흔들리기 쉽습니다. 동료의 권유에 한 번 올라타 보기만 해도 흐름이 달라집니다.",
+      "목(木) 기운이 옅을 때는 시작하는 힘이 평소보다 약해집니다. 아침의 짧은 메모 하나와 작은 결단 하나가 의욕의 불씨를 되살립니다."
+    ],
+  [
+      "화(火) 기운이 타오르는 지금은 일터에서 존재감이 확실히 드러납니다. 발표와 회의에서 말이 앞서 나가니, 동료의 차례를 한 번씩 양보하면 그 열기가 신뢰로 바뀝니다.",
+      "화(火) 기운이 환하게 번지는 지금은 좋은 아이디어가 떠오르면 숨기지 못하고 먼저 말하게 됩니다. 그 추진력은 강점이지만, 마무리를 누가 맡을지까지 정해 두면 더 좋습니다.",
+      "화(火) 기운이 활활 타오르는 지금은 열정이 얼굴과 말에 그대로 드러납니다. 그 밝음이 팀의 분위기를 끌어올리지만, 감정이 앞서는 순간을 한 박자 쉬어 가세요.",
+      "화(火) 기운이 힘차게 오르는 지금은 맡은 일을 빠르게 밀어붙이는 힘이 있습니다. 중간 점검을 한 번 끼워 넣으면 마지막에 더 깔끔하게 끝납니다.",
+      "화(火) 기운이 잔잔하게 빛나는 지금은 열정과 절제가 알맞게 섞여 있어, 회의에서도 설득력 있게 말할 수 있습니다. 동료의 반응을 살피는 눈도 함께 열려 있습니다.",
+      "화(火) 기운이 고르게 오른 지금은 함께 일하는 사람들이 먼저 말을 걸어오기 좋은 때입니다. 밝은 표정과 짧은 칭찬 한마디가 협업의 문을 넓힙니다.",
+      "화(火) 기운이 잔잔하게 빛나는 지금은 맡은 일을 밝게 드러내면서도 주변의 속도를 살필 수 있습니다. 회의에서 내 의견을 한 번 더 정리해 말하면 좋습니다.",
+      "화(火) 기운이 고르게 오른 지금은 팀의 분위기를 밝히는 역할이 잘 어울립니다. 먼저 웃어 주고 먼저 묻는 태도가 일의 흐름을 부드럽게 만듭니다.",
+      "화(火) 기운이 가라앉은 지금은 나서서 말하기보다 뒤에서 정리하는 쪽이 편해집니다. 이 시기에는 발표를 혼자 맡기보다 준비를 도와주는 자리가 더 잘 맞습니다.",
+      "화(火) 기운이 옅어진 지금은 기대하는 만큼 성과가 눈에 띄지 않아 마음이 가라앉기 쉽습니다. 작게라도 칭찬받을 일을 하나 만들어 온도를 유지하세요.",
+      "화(火) 기운이 가라앉은 지금은 평소보다 마음이 데워지는 데 시간이 걸립니다. 밝은 동료와 점심을 함께하면 나의 온기도 돌아옵니다.",
+      "화(火) 기운이 옅을 때는 열정이 잘 드러나지 않아 오해를 받기 쉽습니다. 짧더라도 진행 상황을 자주 알리면 신뢰가 지켜집니다."
+    ],
+  [
+      "토(土) 기운이 두터운 지금은 맡은 일을 끝까지 책임지려는 힘이 큽니다. 다만 내 기준만 고집하면 변화의 자리를 놓칠 수 있으니, 새로운 제안도 조금만 받아들여 보세요.",
+      "토(土) 기운이 무겁게 가라앉은 지금은 결정을 내리기까지 시간이 오래 걸리고, 한 번 정하면 좀처럼 돌아보지 않습니다. 작은 일부터 가볍게 시도해 보세요.",
+      "토(土) 기운이 두터운 지금은 일의 순서를 분명히 해 두고 싶은 마음이 강해집니다. 그 안정감은 강점이지만, 예상 밖의 요청도 한 번쯤 들어보면 팀과의 호흡이 좋아집니다.",
+      "토(土) 기운이 묵직하게 찬 지금은 책임을 제대로 다하려 합니다. 작은 양보 하나가 일의 흐름을 오히려 가볍게 만듭니다.",
+      "토(土) 기운이 알맞게 자리한 지금은 안정과 변화 사이에서 균형을 잡는 힘이 있습니다. 한 번 맡은 일은 끝까지 해내 주변의 신뢰가 두터워집니다.",
+      "토(土) 기운이 고르게 자리한 지금은 곁의 사람을 편안하게 만드는 온기가 있습니다. 서두르지 않고 꾸준히 쌓아 가는 방식이 가장 잘 맞습니다.",
+      "토(土) 기운이 가운데서 고르게 자리해 일터를 안정시키는 차분함이 있습니다. 천천히 쌓이는 신뢰가 다음 기회의 밑거름이 됩니다.",
+      "토(土) 기운이 알맞게 가라앉은 지금은 일상의 업무를 차분히 해냅니다. 꾸밈없는 보고와 정돈된 책상이 능률을 높여 줍니다.",
+      "토(土) 기운이 얇아진 지금은 일의 중심을 잡기 어려워 주변의 일정에 휩쓸리기 쉽습니다. 나만의 업무 순서표를 먼저 세워 두어야 흐름이 흔들리지 않습니다.",
+      "토(土) 기운이 약해진 지금은 마음이 자주 흔들려 사소한 말에도 일을 접고 싶어집니다. 큰 결정은 하루 뒤로 미루는 습관이 약한 기운을 받쳐 줍니다.",
+      "토(土) 기운이 옅은 지금은 하루의 리듬이 무너지기 쉽습니다. 아침에 가장 중요한 일 하나를 먼저 적어 두면 마음이 잡힙니다.",
+      "토(土) 기운이 약해진 지금은 사소한 말에도 마음이 흔들리기 쉽습니다. 책상을 정리하고 우선순위를 적어 두면 중심이 잡힙니다."
+    ],
+  [
+      "금(金) 기운이 날카로운 지금은 일의 기준과 선을 분명히 긋는 힘이 큽니다. 그 결단력은 강점이지만, 지적이 날카로워지지 않게 말투를 한 겹 부드럽게 감싸면 신뢰가 따릅니다.",
+      "금(金) 기운이 곧게 뻗은 지금은 맞고 틀리는 것이 분명해 거절도 빠릅니다. 그 솔직함을 부드러운 한마디로 감싸면 주변의 협조가 빨라집니다.",
+      "금(金) 기운이 날카롭게 서는 지금은 규칙과 마감에 엄격해집니다. 그 원칙이 팀의 기준이 되지만, 동료의 사정을 한 번 더 물어보면 호흡이 좋아집니다.",
+      "금(金) 기운이 힘 있게 작동하는 지금은 약속을 지키는 일을 소중히 여깁니다. 작은 칭찬 한마디만 더해도 주변이 마음을 엽니다.",
+      "금(金) 기운이 고르게 다듬어진 지금은 기준이 분명하면서도 동료의 실수를 부드럽게 넘길 줄 압니다. 깔끔한 업무 처리가 좋은 평가로 이어집니다.",
+      "금(金) 기운이 알맞게 자리한 지금은 보고의 결이 단정해 신뢰를 주기 좋은 때입니다. 정리된 자료 한 장이 회의의 흐름을 바꿉니다.",
+      "금(金) 기운이 알맞게 다듬어진 지금은 우선순위가 분명해 일을 깔끔하게 마무리합니다. 정돈된 일정표가 이번 달의 무기가 됩니다.",
+      "금(金) 기운이 고른 지금은 말에 조리가 생겨 주변에서 신뢰받기 쉽습니다. 차분한 자료 정리 한 번이 좋은 인상을 남깁니다.",
+      "금(金) 기운이 약해진 지금은 거절을 잘하지 못해 맡지 않아도 될 일을 떠안기 쉽습니다. 이번 주에는 한 번만 정중히 거절해 보세요. 마음이 가벼워집니다.",
+      "금(金) 기운이 가늘어진 지금은 마감이 흐려져 일이 뒤로 밀리기 쉽습니다. 마감 하루 전 알림을 스스로에게 걸어 두면 흐름이 지켜집니다.",
+      "금(金) 기운이 약해진 지금은 부탁을 거절하기 어려워 일이 쌓이기 쉽습니다. 오늘 할 일 세 가지를 적고 나머지는 내일로 넘겨 보세요.",
+      "금(金) 기운이 가는 때는 마무리가 흐려지기 쉽습니다. 일을 마치기 전 10분, 내일 할 일 세 가지만 적어 두어도 일이 정리됩니다."
+    ],
+  [
+      "수(水) 기운이 깊게 고인 지금은 일의 속내를 꿰뚫는 눈이 예민해집니다. 다만 생각이 앞서 걱정을 만들지 않게, 떠오른 생각을 동료에게 말로 확인해 보세요.",
+      "수(水) 기운이 깊어지는 지금은 자료를 읽고 분석하는 힘이 뛰어납니다. 혼자 결론을 내리기 전에 한 번은 주변에 물어보면 판단이 한층 단단해집니다.",
+      "수(水) 기운이 깊게 고여 있는 지금은 남들이 놓친 흐름을 먼저 알아봅니다. 그 통찰을 혼자 품지 말고 회의에서 한 번 꺼내면 빛을 봅니다.",
+      "수(水) 기운이 가득한 지금은 기억력과 집중력이 선명해 어려운 일도 차분히 풀어냅니다. 믿는 동료에게 솔직한 한 문장을 건네면 마음이 가라앉습니다.",
+      "수(水) 기운이 맑게 흐르는 지금은 깊이 읽으면서도 흘려보낼 줄 아는 유연함이 있습니다. 대화의 여백을 남기는 태도가 주변과의 협업을 오래 끌어갑니다.",
+      "수(水) 기운이 고르게 흐르는 지금은 주변의 기분을 잘 읽어 편안함을 줍니다. 서두르지 않고 동료가 말을 꺼낼 때까지 기다려 주는 것이 가장 큰 장점입니다.",
+      "수(水) 기운이 잔잔하게 흐르는 지금은 판단이 차분해 실수 없이 일을 마칩니다. 조용한 자리에서의 집중이 좋은 결과를 만듭니다.",
+      "수(水) 기운이 맑게 골고루 흐르는 지금은 깊게 보면서도 빠져들지 않을 수 있습니다. 조금씩 생각을 나누면 일터의 흐름이 편안해집니다.",
+      "수(水) 기운이 마른 지금은 머릿속을 정리하는 시간이 부족해 사소한 일에도 지치기 쉽습니다. 조용히 앉아 20분만 생각을 적어 두면 판단이 맑아집니다.",
+      "수(水) 기운이 옅어진 지금은 생각이 겉돌아 같은 고민을 반복하기 쉽습니다. 잠들기 전 휴대폰을 내려놓고 10분만 조용히 앉아 있어도 기운이 맑아집니다.",
+      "수(水) 기운이 메마른 지금은 머릿속이 복잡해 일의 우선순위를 놓치기 쉽습니다. 가장 중요한 일 하나만 정해 그것부터 끝내 보세요.",
+      "수(水) 기운이 옅을 때는 생각이 맴돌고 잠도 얕아지기 쉽습니다. 일찍 휴대폰을 내려놓고 미지근한 물로 몸을 풀어 주세요."
+    ]
+  ];
+  const CAREER_MAX_KO = [
+  [
+      "가장 강한 기운도 {x} 기운으로 일간과 같은 결이라, 기세가 한쪽으로 쏠리지 않게 템포를 조절하는 것이 핵심입니다.",
+      "최강 기운이 일간과 같은 {x} 기운이라 자신감이 넘치지만, 그만큼 동료의 의견을 듣는 데서 균형이 갈립니다.",
+      "가장 강한 기운도 {x} 기운으로 일간과 같아, 스스로의 판단을 믿기 쉬운 때입니다. 가끔은 동료의 의견을 한 번 들어 보면 치우치지 않습니다.",
+      "최강 기운과 일간이 모두 {x} 기운으로 겹쳐 자기 방식에 확신이 생깁니다. 속도를 한 번 주변에 맞추면 균형이 잡힙니다."
+    ],
+  [
+      "가장 강한 기운이 {x} 기운, 곧 당신이 밖으로 뻗어 내는 표현 기운이라 말과 행동에서 존재감이 먼저 보입니다.",
+      "최강 기운이 {x} 기운으로, 생각을 밖으로 꺼내는 힘이 세어 아이디어와 실적이 말과 표정에 먼저 드러납니다.",
+      "최강 기운이 {x} 기운이라 의욕과 감정이 말로 곧장 드러납니다. 한 박자만 두면 따뜻함이 제대로 전해집니다.",
+      "최강 기운인 {x} 기운이 밖으로 뻗는 힘이 되어 일터에서 존재감이 먼저 전해집니다. 주변의 반응을 기다릴 여유가 있으면 평가가 커집니다."
+    ],
+  [
+      "가장 강한 기운이 {x} 기운, 곧 현실과 성과를 다루는 기운이라 맡은 일의 결과와 조건을 꼼꼼히 따지는 편입니다.",
+      "최강 기운이 {x} 기운이라 일의 성과와 보상이 눈에 보이는지 먼저 확인하고 싶어집니다.",
+      "최강 기운이 {x} 기운이라 말과 행동이 실제 성과로 이어지는지 자연스럽게 확인하고 싶어집니다.",
+      "최강 기운이 {x} 기운이라 눈에 보이는 결과를 소중히 여깁니다. 숫자와 일정으로 함께 정리하는 동료에게 마음이 갑니다."
+    ],
+  [
+      "가장 강한 기운이 {x} 기운, 곧 당신을 다잡는 기운이라 책임감이 앞서고 일터에서도 약속과 규칙을 지키려 합니다.",
+      "최강 기운이 {x} 기운이라 주변에도 스스로와 같은 기준을 조용히 기대하게 됩니다.",
+      "최강 기운이 {x} 기운이라 스스로의 기준을 높게 두고 동료에게도 정직함을 바랍니다. 조금의 유연함이 온기를 남깁니다.",
+      "최강 기운인 {x} 기운이 자신을 다잡는 쪽으로 작동해 약속과 습관을 소중히 여깁니다. 규칙보다 마음을 앞세우는 순간을 만들어 보세요."
+    ],
+  [
+      "가장 강한 기운이 {x} 기운, 곧 당신을 돕는 기운이라 배움과 생각이 깊고 주변을 챙기지만 결정이 느린 편입니다.",
+      "최강 기운이 {x} 기운이라 동료의 처지를 먼저 헤아리지만, 정작 자기 의견은 뒤로 미루기 쉽습니다.",
+      "최강 기운이 {x} 기운이라 깊이 생각하고 조용히 준비한 뒤에야 드러냅니다. 의견을 조금 이르게 전하면 기회를 놓치지 않습니다.",
+      "최강 기운인 {x} 기운이 나를 돕는 힘이 되어 생각과 온기가 자연히 솟습니다. 결론을 조금 앞당기면 성과가 남습니다."
+    ]
+  ];
+  const CAREER_MIN_KO = [
+  [
+      "가장 약한 기운이 {y} 기운이라 같은 결이 얇을 때는 스스로를 의심하기 쉬우니, 흔들릴 때일수록 휴식을 먼저 챙기세요.",
+      "약한 기운이 {y} 기운으로 일간과 겹쳐 있어, 기운이 떨어지는 날에는 사소한 말에도 마음이 쉽게 상합니다.",
+      "가장 약한 기운이 {y} 기운으로 일간과 같아, 기운이 떨어지면 자신감도 같이 내려갑니다. 쉬는 것도 관리의 하나입니다.",
+      "약한 {y} 기운이 일간과 겹쳐 사소한 말을 오래 곱씹기 쉽습니다. 답신은 하루 뒤에 해도 늦지 않습니다."
+    ],
+  [
+      "가장 약한 기운이 {y} 기운, 곧 표현하는 기운이라 생각은 있어도 말로 다 전하지 못해 오해를 사기 쉽습니다.",
+      "최약 기운이 {y} 기운이라 성과를 드러내는 데 시간이 걸리고, 주변이 먼저 알아주길 바라게 됩니다.",
+      "가장 약한 기운이 {y} 기운, 곧 표현의 기운이라 생각은 커도 말이 늦어지기 쉽습니다. 우선 한 문장만 적어 보내 보세요.",
+      "최약 기운이 {y} 기운이라 느끼는 것보다 전하는 것이 더 어렵습니다. 짧은 보고 한 줄이 생각을 더 잘 전합니다."
+    ],
+  [
+      "가장 약한 기운이 {y} 기운, 곧 현실을 다루는 기운이라 일이 길어질수록 조건을 주변에 맞춰 달라고 요구하게 될 수 있습니다.",
+      "최약 기운이 {y} 기운이라 업무량이나 일정 같은 현실적인 부분을 혼자 감당하려다 지치기 쉽습니다.",
+      "가장 약한 기운이 {y} 기운, 곧 현실의 기운이라 일정이나 업무 부담이 조용히 쌓이기 쉽습니다. 일찍 나누어 두면 편합니다.",
+      "최약 기운인 {y} 기운이 약해 잡무를 혼자 떠안기 쉽습니다. 이번 주에는 바라는 점 하나를 말로 꺼내 보세요."
+    ],
+  [
+      "가장 약한 기운이 {y} 기운, 곧 일의 규칙을 세우는 기운이라 마감이나 선을 흐리게 넘기는 일이 생기기 쉽습니다.",
+      "최약 기운이 {y} 기운이라 주변이 정한 선을 살피지 못하고 지나치게 깊이 들어가거나 반대로 멀어지기 쉽습니다.",
+      "가장 약한 기운이 {y} 기운, 곧 선을 긋는 기운이라 일과 사람 사이의 경계가 흐려지기 쉽습니다. 시간의 경계를 분명히 정해 두세요.",
+      "최약 기운이 {y} 기운이라 나도 모르게 경계가 흐려집니다. 부드럽게 선 하나를 그어 지키면 좋습니다."
+    ],
+  [
+      "가장 약한 기운이 {y} 기운, 곧 나를 돌보는 기운이라 일에 에너지를 쏟고 나면 회복하는 데 시간이 오래 걸립니다.",
+      "최약 기운이 {y} 기운이라 업무에 에너지를 많이 쓰고 나면 혼자만의 시간이 절실해집니다.",
+      "가장 약한 기운이 {y} 기운, 곧 나를 돌보는 기운이라 남에게 마음을 쓰고 나면 진정한 고요함이 필요합니다.",
+      "최약 기운인 {y} 기운이 약해 생각보다 빨리 기운이 닳습니다. 점심 뒤 10분 산책을 미리 일정에 넣어 두세요."
+    ]
+  ];
+  const CAREER_ENERGY_ACT_KO = [
+    "이번 주 {wd} {time}에 20분만 책상을 정리하고 지난주 업무를 한 장으로 정리해 보세요. 다음 보고의 뼈대가 그대로 됩니다.",
+    "이번 주 {wd}에는 점심 뒤 15분 산책을 해 보세요. 걸음이 기운을 고르게 하며, 오후의 판단을 차분하게 만듭니다.",
+    "매일 일을 마치기 전 5분, 오늘 잘된 일 한 가지를 메모해 보세요. 다음 주 보고에서 그 한 줄이 그대로 쓰입니다.",
+    "이번 주 {wd} {time}에는 휴대폰을 30분 내려놓고 이번 달 우선순위 세 가지를 적어 보세요. 무엇부터 할지가 분명해집니다.",
+    "한 달에 두 번, {wd} 점심 후에는 동료와 다른 길로 10분 걸어 보세요. 낯선 대화가 일의 막힌 부분을 풀어 줍니다.",
+    "이번 주말에는 {time}에 30분만 그동안 미뤄 둔 정리를 해 보세요. 책상 한 칸이 비면 다음 주의 속도가 달라집니다.",
+    "오늘부터 일을 시작하기 전 10분, 오늘 꼭 끝낼 일 두 가지만 적어 두세요. 일의 순서가 훨씬 분명해집니다.",
+    "이번 주 {wd} {time}에는 평소 안 보던 업무 자료 한 편을 읽어 보세요. 같은 일터에서도 새 관점이 보입니다.",
+    "지난 일주일 동안 수고한 순간 세 가지를 종이에 적어 보세요. 그 목록이 다음 상담과 보고의 자신감이 됩니다.",
+    "이번 주 {wd}에는 {time}에 따뜻한 차 한 잔을 천천히 마시며 숨을 고르세요. 조급함이 가시면 일이 잘 풀립니다."
+  ];
+
+  /* 2) 이직 시기 (연령대별: under50 / mid(50~69) / senior(70+)) */
+  const CAREER_TIMING_W1_KO = [
+  [
+      "일자리를 옮기거나 새 자리를 알아보기 좋은 첫 시기는 {w1}입니다. 이 무렵은 평소보다 면담과 소개에 부담이 줄어드는 때입니다.",
+      "{w1}에 새 일자리 이야기가 자연스럽게 오갈 가능성이 큽니다. 이 무렵에는 지원 서류와 경력 정리를 미리 해 두는 것이 좋습니다.",
+      "첫 번째 이동 창은 {w1}입니다. 이때는 평소라면 지나쳤을 공고에도 눈이 가고, 먼저 연락을 건네게 됩니다.",
+      "{w1}에는 새 자리의 문이 가장 먼저 열리는 시기입니다. 소개나 추천이 들어오면 가볍게 거절하지 말고 한 번쯤 이야기를 들어 보세요.",
+      "첫 물꼬가 트이는 때는 {w1}입니다. 이 무렵에는 오래 연락이 뜸했던 업계 지인에게 먼저 안부를 건네 보세요.",
+      "{w1}에는 마음이 한결 열려 있습니다. 관심 있는 분야의 사람을 만나거나 직무 모임에 얼굴을 비춰 보세요.",
+      "이동의 씨앗이 떨어지는 시점은 {w1}입니다. 그 무렵에 받은 제안은 작은 것이라도 가볍게 지나치지 마세요.",
+      "{w1}에는 면담과 대화의 문이 넓게 열리는 때입니다. 부담 없는 커피 약속이라도 한 번 잡아 보세요."
+    ],
+  [
+      "경력을 이어 새 자리를 알아보기 좋은 첫 시기는 {w1}입니다. 이 무렵은 소개와 면담에 부담이 줄어드는 때입니다.",
+      "{w1}에 오랜 경력을 살려 볼 자리 이야기가 자연스럽게 오갑니다. 이 무렵에는 경력 요약서를 미리 다듬어 두는 것이 좋습니다.",
+      "첫 번째 이동 창은 {w1}입니다. 이때는 평소 지나쳤을 제안에도 눈이 가고, 먼저 연락을 건네게 됩니다.",
+      "{w1}에는 새 자리의 문이 먼저 열리는 시기입니다. 추천이나 소개가 들어오면 한 번쯤 이야기를 들어 보세요.",
+      "첫 물꼬가 트이는 때는 {w1}입니다. 이 무렵에는 오래 연락이 뜸했던 업계 지인에게 먼저 안부를 건네 보세요.",
+      "{w1}에는 마음이 한결 열려 있습니다. 관심 분야의 사람을 만나거나 협회·모임에 얼굴을 비춰 보세요.",
+      "변화의 씨앗이 떨어지는 시점은 {w1}입니다. 그 무렵에 받은 제안은 작은 것이라도 가볍게 지나치지 마세요.",
+      "{w1}에는 면담과 대화의 문이 넓게 열리는 때입니다. 부담 없는 점심 약속이라도 한 번 잡아 보세요."
+    ],
+  [
+      "새로운 일자리나 활동의 자리가 열리기 좋은 첫 시기는 {w1}입니다. 이 무렵은 소개와 만남에 부담이 줄어드는 때입니다.",
+      "{w1}에 경험을 살려 볼 자리 이야기가 자연스럽게 오갑니다. 이 무렵에는 그동안의 경험을 한 장으로 정리해 두면 좋습니다.",
+      "첫 번째 문이 열리는 시기는 {w1}입니다. 이때는 평소 지나쳤을 제안에도 눈이 가고, 먼저 연락을 건네게 됩니다.",
+      "{w1}에는 새로운 자리의 이야기가 먼저 들어오는 시기입니다. 지인이나 모임의 추천이 있으면 한 번쯤 이야기를 들어 보세요.",
+      "첫 물꼬가 트이는 때는 {w1}입니다. 이 무렵에는 오래 연락이 뜸했던 지인에게 먼저 안부를 건네 보세요.",
+      "{w1}에는 마음이 한결 열려 있습니다. 관심 있는 모임이나 봉사 활동, 배움의 자리에 얼굴을 비춰 보세요.",
+      "활동의 씨앗이 떨어지는 시점은 {w1}입니다. 그 무렵에 받은 제안은 작은 것이라도 가볍게 지나치지 마세요.",
+      "{w1}에는 만남과 대화의 문이 넓게 열리는 때입니다. 부담 없는 차 한 잔 약속이라도 한 번 잡아 보세요."
+    ]
+  ];
+  const CAREER_TIMING_W2_KO = [
+  [
+      "두 번째 시기는 {w2}입니다. 첫 구간에 스친 자리가 다시 이어지기 좋은 때입니다.",
+      "{w2}에는 한 번 만났던 담당자와의 두 번째 이야기가 자연스럽게 잡힙니다.",
+      "놓친 공고가 되살아나는 시기는 {w2}입니다. 관심 기업의 채용 알림을 다시 열어 보기에 좋습니다.",
+      "{w2}에는 이미 아는 사람이 다른 자리로 이어 줄 수 있는 때입니다. 지인의 소개 이야기가 나오면 흥미를 갖고 들어 보세요.",
+      "두 번째 기회의 창은 {w2}입니다. 이전에 눈여겨만 두었던 자리에 가볍게 연락해 보세요.",
+      "{w2}에는 오래된 연줄에서 새 기회가 돌아옵니다. 잊고 있던 명함 한 장을 떠올려 보세요.",
+      "기회가 다시 이어지는 때는 {w2}입니다. 예전 동료의 소식이 들리면 반갑게 답해 보세요.",
+      "{w2}에는 두 번째 면담에 특히 좋은 때입니다. 첫 이야기에서 아쉬웠던 부분을 채워 보세요."
+    ],
+  [
+      "두 번째 시기는 {w2}입니다. 첫 구간에 스친 자리가 다시 이어지기 좋은 때입니다.",
+      "{w2}에는 한 번 만났던 담당자와의 두 번째 이야기가 자연스럽게 잡힙니다.",
+      "놓쳤던 제안이 되살아나는 시기는 {w2}입니다. 관심 있던 분야의 소식을 다시 살펴보기에 좋습니다.",
+      "{w2}에는 이미 아는 사람이 새 자리로 이어 줄 수 있는 때입니다. 지인의 소개 이야기가 나오면 흥미를 갖고 들어 보세요.",
+      "두 번째 기회의 창은 {w2}입니다. 이전에 눈여겨만 두었던 자리에 가볍게 연락해 보세요.",
+      "{w2}에는 오래된 연줄에서 새 기회가 돌아옵니다. 잊고 있던 명함 한 장을 떠올려 보세요.",
+      "기회가 다시 이어지는 때는 {w2}입니다. 예전 동료의 소식이 들리면 반갑게 답해 보세요.",
+      "{w2}에는 두 번째 면담에 특히 좋은 때입니다. 첫 이야기에서 아쉬웠던 부분을 채워 보세요."
+    ],
+  [
+      "두 번째 시기는 {w2}입니다. 첫 구간에 스친 자리가 다시 이어지기 좋은 때입니다.",
+      "{w2}에는 한 번 만났던 사람과의 두 번째 이야기가 자연스럽게 잡힙니다.",
+      "놓쳤던 제안이 되살아나는 시기는 {w2}입니다. 관심 있던 모임의 소식을 다시 살펴보기에 좋습니다.",
+      "{w2}에는 이미 아는 사람이 새 자리로 이어 줄 수 있는 때입니다. 지인의 권유가 있으면 흥미를 갖고 들어 보세요.",
+      "두 번째 기회의 창은 {w2}입니다. 이전에 눈여겨만 두었던 자리에 가볍게 연락해 보세요.",
+      "{w2}에는 오래된 연줄에서 새 기회가 돌아옵니다. 잊고 있던 연락처 하나를 떠올려 보세요.",
+      "기회가 다시 이어지는 때는 {w2}입니다. 예전 동료의 소식이 들리면 반갑게 답해 보세요.",
+      "{w2}에는 두 번째 만남에 특히 좋은 때입니다. 첫 만남에서 아쉬웠던 부분을 채워 보세요."
+    ]
+  ];
+  const CAREER_TIMING_MONTHLY_KO = [
+    "구간을 놓쳤다면 {monthly}를 기억하세요. 그중 {wd} {time}에 잡은 일정이 특히 잘 풀립니다.",
+    "매달 반복되는 좋은 날은 {monthly}이고, 두 번째 흐름은 {monthly2}입니다. 특히 {wd} {time}이 좋습니다.",
+    "작은 물꼬는 {monthly}에 열립니다. 그날 {wd} {time}에는 미뤄 둔 연락 하나를 해 보세요.",
+    "{monthly}에는 짧은 보고도 오래 남습니다. {wd} {time}에 먼저 연락을 건네는 것도 좋은 방법입니다.",
+    "구간을 놓쳐도 {monthly}를 기억하세요. {wd} {time}에 가벼운 약속을 넣기 좋은 날입니다.",
+    "매달의 순풍은 {monthly}, 하나 더는 {monthly2}입니다. {wd} {time}에 작은 약속을 잡아 보세요.",
+    "{monthly}에는 작은 문이 열리고 {monthly2}에도 순풍이 붑니다. {wd} {time}이 특히 좋습니다.",
+    "구간이 멀게 느껴지면 {monthly}와 {monthly2}를 기준으로 삼으세요. {wd} {time}의 약속이 힘이 됩니다."
+  ];
+  const CAREER_TIMING_TIP_KO = [
+    [
+      "기운이 강한 당신은 이 무렵에 먼저 이야기를 꺼내는 쪽이 유리합니다. 다만 {replyH}시간 안에 답이 없으면 재촉하지 말고 {backDays}일을 기다리세요.",
+      "기운이 강한 당신은 이 시기에 소개보다 직접 만난 사람에게 끌립니다. 첫 대화는 {talkMin}분 안에 끊고, {replyH}시간 안에 가벼운 안부를 보내 보세요.",
+      "기운이 강한 당신은 이 무렵 주도권이 한쪽으로 쏠리기 쉽습니다. {wd} 약속은 동료가 시간을 고르게 맡겨 보세요.",
+      "기운이 강한 당신은 이 시기에 한 가지에 마음이 빠르게 쏠립니다. 두 달은 지켜보며 성급한 결정을 미뤄 보세요.",
+      "기운이 강한 당신은 이 무렵 먼저 나서는 만큼 주변의 속도가 벅찰 수 있습니다. 한 번 말을 건넨 뒤에는 주변의 속도를 세어 보세요.",
+      "기운이 강한 당신은 이 시기의 모임에서 눈에 띄기 쉽습니다. 자리에서 두 사람의 연락처만 남기고 나머지는 {wd} 이후로 미뤄 두세요."
+    ],
+    [
+      "기운이 고른 당신은 이 무렵에 두 자리가 겹칠 수 있으니, 첫 번째보다 두 번째 자리에서 만난 사람에게 마음을 두세요.",
+      "기운이 고른 당신은 이 시기에 두 곳에서 동시에 연락이 올 수 있습니다. 서두르지 말고 {gapDays}일 간격을 두고 비교해 보세요.",
+      "기운이 고른 당신은 이 무렵 선택의 폭이 넓어집니다. {replyH}시간 안에 답을 주는 사람을 기억해 두세요.",
+      "기운이 고른 당신은 이 시기에 어느 한쪽으로 기울기 전에 두 자리의 분위기를 한 번씩 겪어 보세요.",
+      "기운이 고른 당신은 이 무렵 약속이 몰리기 쉽습니다. {wd}에는 한 자리만 잡고 나머지는 다음 주로 넘기세요.",
+      "기운이 고른 당신은 이 시기의 감각을 믿어도 좋습니다. 다만 첫인상보다 세 번째 이야기의 분위기를 기준으로 삼으세요."
+    ],
+    [
+      "기운이 약한 당신은 이 무렵에 제안이 늘고, 그 자리에서 먼저 웃어 주는 사람이 좋은 사람입니다. 먼저 다가오는 사람을 놓치지 마세요.",
+      "기운이 약한 당신은 이 시기에 혼자 나서기보다 아는 사람과 함께 움직이는 편이 좋습니다. {wd} 약속은 동행과 함께 가 보세요.",
+      "기운이 약한 당신은 이 무렵 받은 연락을 흘려보내기 쉽습니다. {replyH}시간 안에 답하는 것만으로도 좋은 자리가 이어집니다.",
+      "기운이 약한 당신은 이 시기에 마음이 잘 위축됩니다. 억지로 밝게 행동하기보다 편한 사람 옆에 머무는 것만으로 충분합니다.",
+      "기운이 약한 당신은 이 무렵 소개를 받으면 부담을 먼저 느낍니다. 차 한 잔 시간으로 짧게 잡아 보세요.",
+      "기운이 약한 당신은 이 시기에 작은 호의를 크게 느낍니다. 고마움을 한 번 더 말로 표현해 보세요."
+    ]
+  ];
+  const CAREER_TIMING_BAND_KO = [
+    [
+      "지금은 경력을 쌓는 시기이니, 조건보다 배울 수 있는 자리인지를 먼저 보세요.",
+      "서두르기보다 한 해의 계획을 세우고 움직이면 흐름을 탈 수 있습니다.",
+      "옮김은 다음 자리에서 무엇을 이루고 싶은지가 분명할 때 힘을 얻습니다.",
+      "주변의 조언을 하나만 골라 끝까지 들어 보면 판단이 한층 단단해집니다."
+    ],
+    [
+      "경력이 탄탄한 만큼 서두르지 않고 조건과 생활 리듬을 꼼꼼히 따져 보세요.",
+      "쌓아 온 경험을 어떻게 이어 갈지 먼저 정하면 움직임이 가벼워집니다.",
+      "새 자리는 나이보다 맡을 일이 분명한 곳이 오래 갑니다.",
+      "가족과 생활의 형편을 함께 살펴 결정하면 뒤탈이 없습니다."
+    ],
+    [
+      "무리 없는 일자리인지, 체력과 생활 리듬에 맞는지를 먼저 살펴보세요.",
+      "경험을 나눌 수 있는 자리일수록 오래 이어지고 보람도 큽니다.",
+      "새 일은 많지 않아도 꾸준히 할 수 있는 쪽이 좋습니다.",
+      "동료와의 조화가 편한 곳이라면 오래 머물 수 있습니다."
+    ]
+  ];
+  const CAREER_TIMING_AVOID_KO = [
+    "{avoid}에는 기운이 흔들리는 때라 큰 결정이나 서류 제출을 서두르지 마세요. 이 시기에는 재촉하기보다 맡은 일을 정리하는 편이 낫습니다.",
+    "{avoid}에는 마음을 정하기 서두르지 말고 결정을 한 주 미뤄 두세요. 그 주는 정리하는 시간으로 비워 두는 것이 좋습니다.",
+    "기운이 희미해지는 {avoid}에는 새 제안에 바로 답하지 마세요. 답신은 하루를 두고 천천히 이어 가세요.",
+    "{avoid}에는 감정이 앞서 사소한 말에 부딪히기 쉬우니, 그 주에는 중요한 이야기를 다음 주로 미뤄 두세요.",
+    "{avoid}에는 판단이 흐려지기 쉽습니다. 주변의 말을 곧이곧대로 믿기보다 {backDays}일 뒤에 다시 확인해 보세요.",
+    "{avoid}은 쉽게 지치는 때입니다. 무리한 일정을 잡기보다 푹 쉬며 기운을 채우세요.",
+    "{avoid}에는 오래된 오해가 다시 고개를 들 수 있습니다. 그 시기에는 지난 일을 꺼내지 않는 것이 좋습니다.",
+    "{avoid}에는 기대보다 실망이 앞설 수 있으니 새 계획에 큰 기대를 걸지 말고 가볍게 지켜보세요."
+  ];
+
+  /* 3) 상사·동료 관계 */
+  const CAREER_PARTNER_KO = [
+  [
+      "배우거나 새로 시작하는 이야기를 할 때 눈빛이 달라지는 사람입니다. 말이 빠르고 계획을 종이에 적어 두는 습관이 있으며, 새 일을 맡아 주는 자리에 있으면 함께 성장합니다.",
+      "새로운 것을 배우는 데 즐거움을 느끼고, 일터의 새 방향을 먼저 찾아보는 사람입니다. 대화에 속도가 붙고 아이디어가 많아 막힌 일을 풀어 줍니다.",
+      "책과 배움, 해 보고 싶은 일 목록을 늘 들고 다니며 이야기할 때 눈이 반짝이는 사람입니다. 조금씩 성장하려 하고, 함께 자랄 수 있는 동료를 좋아합니다.",
+      "단순한 호기심으로 질문하는 사람입니다. 발상이 가볍고 새로운 방식을 잘 찾아내며, 함께 배울 수 있는 일을 즐깁니다."
+    ],
+  [
+      "웃음소리가 크고 감정 표현이 솔직한 사람입니다. 말할 때 손짓이 많고 회의에서 분위기를 띄우는 역할을 맡습니다. 일의 성과를 밝게 알려 주는 사람입니다.",
+      "좋고 싫은 티가 얼굴에 그대로 나오는 사람입니다. 함께 있으면 기운이 오르고, 힘든 일도 웃으며 넘기는 힘이 있습니다.",
+      "먼저 웃고 먼저 수고했다고 말해 주는 사람입니다. 감정이 얼굴에 잘 드러나 함께 일하면 시간이 훌쩍 지나갑니다.",
+      "말할 때 열기가 있고 표정으로 마음이 전해지는 사람입니다. 새 일을 즐기고 작은 성과도 특별하게 알려 줍니다."
+    ],
+  [
+      "약속 시간보다 5분 먼저 도착해 기다리는 사람입니다. 말투가 느긋하고 일의 순서와 꾸준함이 필요한 이야기를 편하게 나눕니다. 궂은일을 묵묵히 해내는 사람입니다.",
+      "편한 옷차림에 말이 느긋하고, 한 번 맡은 일을 오래 해내는 사람입니다. 기준이 분명하고 생활이 안정되어 있어 곁에 있으면 마음이 놓입니다.",
+      "서두르지 않고 당신의 업무 방식을 기억하는 사람입니다. 책상 정리를 잘하고 작은 일을 꾸준히 이어 신뢰를 쌓습니다.",
+      "느긋한 아침, 단골 식당, 서두르지 않는 대화를 좋아합니다. 한 번 믿으면 늘 제자리를 지키는 편안함이 주변까지 잔잔하게 만듭니다."
+    ],
+  [
+      "옷차림이 단정하고 말이 짧고 분명한 사람입니다. 약속을 정확히 지키며 정리된 공간에서 대화할 때 일이 잘 풀립니다. 결재와 마감에 분명한 사람입니다.",
+      "말과 약속이 깔끔하고 선을 분명히 긋는 사람입니다. 시간을 잘 지키고 취향이 단정해, 함께 일하면 일터가 정돈되는 느낌을 줍니다.",
+      "옷차림이 단정하고 말이 정확한 사람입니다. 예스와 노가 분명해 믿을 수 있고, 좋은 기준을 알아보며 약속을 조용히 지킵니다.",
+      "앞선 일정을 세우고 시간을 잘 지키며, 정돈된 책상과 깔끔한 자료를 좋아합니다. 처음에는 조금 차갑게 보여도 그 일관성이 안심으로 바뀝니다."
+    ],
+  [
+      "말수가 적지만 한번 건넨 말이 오래 남는 사람입니다. 눈을 잘 마주치고 자료나 보고서처럼 생각할 거리가 있는 대화를 좋아합니다. 어려운 이야기도 끝까지 들어 주는 사람입니다.",
+      "조용하지만 동료의 말을 끝까지 듣고, 한 번에 오래 기억하는 사람입니다. 늦은 오후의 차 한 잔과 조용한 음악을 좋아하며 말없이 곁을 지켜 줍니다.",
+      "처음에는 조용히 말보다 눈으로 살피는 사람입니다. 그러다 오래 묻고 싶었던 질문을 하나 건넵니다. 작은 일을 몇 년씩 기억하고 번잡함보다 깊이를 택합니다.",
+      "온몸으로 이야기를 듣고, 천천히 걷는 산책과 창에 닿는 비를 좋아합니다. 한 번 믿으면 물결처럼 변함없이 곁에 있습니다."
+    ]
+  ];
+  const CAREER_PARTNER_SHORT_KO = [
+    ["배우고 움직이는 사람", "성장하는 사람", "호기심 많은 사람", "계속 배우는 사람"],
+    ["표현이 솔직한 사람", "웃음이 큰 사람", "밝게 웃는 사람", "따뜻한 사람"],
+    ["약속을 먼저 기다리는 사람", "느긋하고 꾸준한 사람", "차분한 사람", "믿음직한 사람"],
+    ["단정하고 분명한 사람", "말이 깔끔한 사람", "성실한 사람", "단정한 사람"],
+    ["말을 아끼지만 오래 남는 사람", "생각이 깊은 사람", "조용히 듣는 사람", "다정한 사람"]
+  ];
+  const CAREER_PARTNER_HEAD_KO = [
+    [
+      "당신 곁에 두면 힘이 되는 상사·동료는 ",
+      "오래 함께 일하고 싶은 동료는 ",
+      "일이 막힐 때 손을 내밀 상사·동료는 ",
+      "당신의 장점을 알아봐 주는 상사·동료는 ",
+      "마음이 먼저 향하는 동료는 ",
+      "함께 일하면 시너지가 나는 사람은 "
+    ],
+    [
+      "당신 곁에 두면 힘이 되는 상사·동료는 ",
+      "오래 함께 일하고 싶은 동료는 ",
+      "일이 막힐 때 손을 내밀 상사·동료는 ",
+      "당신의 경험을 알아봐 주는 상사·동료는 ",
+      "마음이 먼저 향하는 동료는 ",
+      "함께 일하면 시너지가 나는 사람은 "
+    ],
+    [
+      "함께 일하면 마음이 편한 동료·후배는 ",
+      "오래 어울리고 싶은 동료는 ",
+      "일이 막힐 때 힘이 되는 동료·후배는 ",
+      "당신의 경험을 알아봐 주는 동료는 ",
+      "마음이 먼저 향하는 동료는 ",
+      "함께 있으면 보람이 커지는 사람은 "
+    ]
+  ];
+  const CAREER_STRENGTH_PARTNER_KO = [
+    [
+      "기운이 강한 당신은 주변이 따라오기보다 내가 이끄는 관계가 편합니다. 대화에서는 질문을 7할, 내 이야기를 3할로 맞추면 좋은 동료가 오래 남습니다.",
+      "기운이 강한 당신은 주도권을 쥐기 쉬우니, 첫 회의에서 한 번은 동료에게 순서를 맡겨 보세요.",
+      "기운이 강한 당신은 빠르게 결론을 내는 편입니다. 자리 잡기 전까지는 판단을 미루고 주변의 방식을 지켜보세요.",
+      "기운이 강한 당신은 의견이 분명해 말이 커집니다. 동료가 부담을 느끼지 않게 속도를 절반으로 줄여 보세요.",
+      "기운이 강한 당신은 결정을 대신 내려 주기 쉽습니다. {wd} 약속만큼은 동료가 고르게 두고 지켜보세요.",
+      "기운이 강한 당신은 주변보다 앞서 걷기 쉽습니다. 대화에서 동료의 말이 끝나기 전에 끼어들지 않는 것만으로 신뢰가 오릅니다.",
+      "기운이 강한 당신은 무의식중에 방향을 정하고 맙니다. 이번 달 한 번만 동료의 제안을 처음부터 끝까지 따라가 보세요.",
+      "기운이 강한 당신은 의욕이 크게 드러납니다. 회의에서는 내 의견보다 먼저 동료에게 질문 하나를 던져 보세요."
+    ],
+    [
+      "기운이 고른 당신은 주도권을 번갈아 가질 때 장점이 살아납니다. 첫 회의에서 한 번, 다음 회의에서 한 번 먼저 나서 보세요.",
+      "기운이 고른 당신은 밀고 당기는 간격이 중요합니다. 연락은 먼저 하고, 일정은 동료가 정하게 두세요.",
+      "기운이 고른 당신은 어느 쪽으로도 치우치지 않아 신뢰가 오래갑니다. 한 달에 한 번은 먼저 의견을 꺼내 보세요.",
+      "기운이 고른 당신은 동료의 장점을 고르게 보는 눈이 있습니다. 고마운 점을 말로 표현하면 협업이 한층 깊어집니다.",
+      "기운이 고른 당신은 어느 쪽이 앞장서도 어색하지 않습니다. 다만 먼저 일을 맡는 쪽은 한 번씩 번갈아 가 보세요.",
+      "기운이 고른 당신은 주변의 속도에 잘 맞춥니다. 한 달에 한 번은 내가 원하는 방식을 가볍게 말해 보세요.",
+      "기운이 고른 당신은 어느 쪽이든 괜찮아 신뢰를 얻기 쉽습니다. 다만 바라는 점 하나를 가볍게 말해 보세요.",
+      "기운이 고른 당신은 동료에게 맞추는 데 능합니다. 다음 회의 전에 바라는 점 하나를 메모해 두세요."
+    ],
+    [
+      "기운이 약한 당신은 동료가 먼저 손을 내미는 편한 관계가 잘 맞습니다. 대신 호의가 보이면 두 번에 한 번은 먼저 화답해 기다리는 사람으로 보이지 않게 하세요.",
+      "기운이 약한 당신은 다가오는 사람을 편하게 받아 주는 것이 최고의 장점입니다. 다만 세 번 모두 동료에게 맡기지 말고 한 번은 먼저 질문하세요.",
+      "기운이 약한 당신은 혼자 오래 고민하는 편이니, 괜찮은 사람과 {gapDays}일 이상 이야기가 이어지면 주변에 살짝 의논해 보세요.",
+      "기운이 약한 당신은 마음이 겉으로 잘 드러나지 않습니다. 웃는 횟수를 조금만 늘려도 좋은 인상이 훨씬 잘 전해집니다.",
+      "기운이 약한 당신은 주변의 말에 자꾸 맞춰 주다가 지칩니다. {wd} 약속에서는 내가 바라는 점을 하나 먼저 말해 보세요.",
+      "기운이 약한 당신은 결정을 주변에 미루기 쉽습니다. 작은 것부터 내가 골라 보면 장점이 한층 또렷해집니다.",
+      "기운이 약한 당신은 눈치를 보며 기다리기 쉽습니다. 하루 안에 답하고 간단한 제안을 하나 곁들여 보세요.",
+      "기운이 약한 당신의 진심은 조용히 전해집니다. 권유에 분명히 \"네\"라고만 해도 생각보다 잘 닿습니다."
+    ]
+  ];
+  const CAREER_COMPLEMENT_KO = [
+  [
+      "당신에게 부족한 목(木) 기운은 동료에게서 채워집니다. 새로운 것을 즐기고 한 뼘씩 성장하려는 태도가 몸에 밴 사람이 잘 맞으니, 첫 대화에서 이 결이 보이면 다음 약속을 적극적으로 잡아 보세요.",
+      "부족한 목(木) 기운을 가진 사람은 배움과 시작을 즐깁니다. 새 일이나 공부 이야기를 꺼냈을 때 눈이 반짝이는 사람이라면 다음 약속을 잡으세요.",
+      "부족한 목(木) 기운은 배움과 새로운 시작을 즐기는 동료에게서 채워집니다. 그 호기심이 보이면 점심 약속을 바로 잡으세요.",
+      "목(木) 기운이 넉넉한 동료는 새 계획을 가볍게 세웁니다. 함께 의욕이 생기면 다음 일을 같이 맡아 보세요."
+    ],
+  [
+      "당신에게 부족한 화(火) 기운은 동료에게서 채워집니다. 표현이 밝고 함께 있으면 기운이 오르는 사람이 잘 맞으니, 첫 대화에서 이 결이 보이면 다음 약속을 적극적으로 잡아 보세요.",
+      "부족한 화(火) 기운을 가진 사람은 웃음과 말로 온도를 올려 줍니다. 대화 뒤에 마음이 따뜻해지는 사람이라면 잘 맞습니다.",
+      "부족한 화(火) 기운은 잘 웃고 자리를 밝히는 동료에게서 채워집니다. 그 밝음에 마음이 놓인다면 점심 약속을 잡으세요.",
+      "화(火) 기운이 강한 동료는 생각을 솔직하게 표현하고 평범한 날도 즐겁게 만듭니다. 곁에 두면 좋습니다."
+    ],
+  [
+      "당신에게 부족한 토(土) 기운은 동료에게서 채워집니다. 생활이 안정되고 약속을 지키는 편안한 사람이 잘 맞으니, 첫 대화에서 이 결이 보이면 다음 약속을 적극적으로 잡아 보세요.",
+      "부족한 토(土) 기운을 가진 사람은 생활의 리듬이 고르고 약속을 가볍게 여기지 않습니다. 그런 사람과는 천천히 오래 가는 관계가 됩니다.",
+      "부족한 토(土) 기운은 생활이 안정되고 말에 믿음이 가는 동료에게서 채워집니다. 곁에서 편안해진다면 그날 안에 다음 약속을 잡으세요.",
+      "토(土) 기운이 넉넉한 동료는 작은 약속을 기억하고 차분한 습관을 갖고 있습니다. 다음 일정은 맡겨 보세요."
+    ],
+  [
+      "당신에게 부족한 금(金) 기운은 동료에게서 채워집니다. 원칙과 마무리가 분명해 신뢰를 주는 사람이 잘 맞으니, 첫 대화에서 이 결이 보이면 다음 약속을 적극적으로 잡아 보세요.",
+      "부족한 금(金) 기운을 가진 사람은 말과 약속이 깔끔하고 선이 분명합니다. 그런 사람 곁에서 마음이 정돈되는 느낌이 든다면 잘 맞습니다.",
+      "부족한 금(金) 기운은 분명하고 성실하며 시간을 지키는 동료에게서 채워집니다. 그 성실함이 안심된다면 다음 약속을 바로 제안하세요.",
+      "금(金) 기운이 강한 동료는 시간과 약속을 소중히 여기고 말이 곧습니다. 믿어도 좋은 사람이니 먼저 다시 권해 보세요."
+    ],
+  [
+      "당신에게 부족한 수(水) 기운은 동료에게서 채워집니다. 생각이 깊고 동료의 말을 끝까지 듣는 사람이 잘 맞으니, 첫 대화에서 이 결이 보이면 다음 약속을 적극적으로 잡아 보세요.",
+      "부족한 수(水) 기운을 가진 사람은 말수가 적어도 끝까지 들어 줍니다. 대화 뒤에 마음이 차분해지는 사람이라면 잘 맞습니다.",
+      "부족한 수(水) 기운은 깊이 듣고 신중하게 말하는 동료에게서 채워집니다. 곁에서 묘하게 마음이 가라앉는다면 다시 보고 싶다고 전하세요.",
+      "수(水) 기운이 넉넉한 동료는 말하지 않은 것까지 헤아려 나중에 기억합니다. 대화를 이어 가면 관계가 깊어집니다."
+    ]
+  ];
+  const CAREER_COMPLEMENT_SHORT_KO = [
+    ["배우고 움직이는 사람", "성장하려는 사람", "호기심 많은 사람"],
+    ["표현이 밝은 사람", "웃음이 따뜻한 사람", "기운을 올려 주는 사람"],
+    ["생활이 안정된 사람", "약속을 지키는 사람", "편안한 사람"],
+    ["원칙이 분명한 사람", "마무리가 깔끔한 사람", "말과 약속이 단정한 사람"],
+    ["말을 잘 듣는 사람", "생각이 깊은 사람", "차분한 사람"]
+  ];
+  const CAREER_VENUE_KO = [
+    [
+      { name: "회의실 옆 화이트보드", why: "아이디어를 함께 적으면 말이 자연스럽게 이어집니다." },
+      { name: "사옥 근처 서점", why: "책을 고르는 취향이 그대로 드러나 대화가 편해집니다." },
+      { name: "점심 후 건물 밖 산책로", why: "나란히 걸으면 눈을 마주치지 않아도 대화가 편해집니다." }
+    ],
+    [
+      { name: "햇살 드는 창가 탕비실", why: "밝은 빛 아래서 표정이 자연스러워지고 이야기가 잘 통합니다." },
+      { name: "회의 끝난 회의실", why: "같은 자리에 앉아 있으면 말을 꺼내기 쉽습니다." },
+      { name: "점심 무렵 가까운 분식집", why: "가벼운 한 끼로 분위기를 부드럽게 열 수 있습니다." }
+    ],
+    [
+      { name: "회사 근처 전통 찻집", why: "느긋한 공간이라 서로의 일 이야기를 편하게 나눌 수 있습니다." },
+      { name: "점심시간 옥상 벤치", why: "늘 같은 자리가 편안함을 만들어 줍니다." },
+      { name: "근처 공원 산책길", why: "짧은 산책이 긴장을 풀어 주고 자연스럽게 이야기가 이어집니다." }
+    ],
+    [
+      { name: "정리된 탕비실 테이블", why: "단정한 공간에서 업무 이야기가 깔끔하게 정리됩니다." },
+      { name: "조용한 회의실 구석 자리", why: "정돈된 자리에서 대화의 결이 분명해집니다." },
+      { name: "사옥 앞 깔끔한 카페", why: "짧은 시간에 핵심만 나누기 좋습니다." }
+    ],
+    [
+      { name: "자료실 옆 조용한 자리", why: "말수가 적어도 어색하지 않은 공간입니다." },
+      { name: "저녁 하늘 보이는 창가", why: "적은 말로도 마음이 통하는 시간대입니다." },
+      { name: "잔잔한 음악이 흐르는 점심 카페", why: "낮은 음악이 대화의 여백을 채워 줍니다." }
+    ]
+  ];
+  const CAREER_MATCH_PLACE_KO = [
+    "이야기 나눌 자리는 도보 {dist}분 거리의 {venue}입니다. {why}",
+    "첫 1:1 대화 장소로는 일터에서 도보 {dist}분 거리, {venue}입니다. {why}",
+    "도보 {dist}분 거리, {venue}에서 만나 보세요. {why}",
+    "가볍게 걷기 좋은 도보 {dist}분 거리 {venue}도 좋습니다. {why}",
+    "대화의 자리는 도보 {dist}분 거리, {venue}입니다. {why}",
+    "일터에서 걸어 {dist}분, {venue}에서 자리를 잡아 보세요. {why}",
+    "처음 이야기를 나눌 곳이라면 {venue}, 도보 {dist}분 거리가 딱 좋습니다. {why}",
+    "{venue}(도보 {dist}분 거리)는 첫 대화에 잘 어울립니다. {why}"
+  ];
+  const CAREER_MATCH_TIP_KO = [
+    "첫 대화는 {wd} {time}에 시작해 {talkMin}분을 넘기지 마세요. 두 번째 약속은 {gapDays}일 뒤로 잡히면 서로 마음이 열고 있다는 뜻입니다.",
+    "{wd} {time}에 만나 {talkMin}분 정도만 이야기하고 일어서세요. 다음 만남 후보 날짜를 {gapDays}일 뒤로 미리 떠올려 두면 좋습니다.",
+    "첫 대화는 {wd} {time}, {talkMin}분 이내로 끝내세요. 그리고 돌아가는 길에 가벼운 안부 메시지를 보내면 두 번째 약속이 빨라집니다.",
+    "{wd} {time}에 만남을 잡고 {talkMin}분 안에 헤어져 여운을 남기세요. 다음 약속은 {gapDays}일 뒤가 자연스럽습니다.",
+    "첫 대화에서는 동료가 좋아하는 것 두 가지를 기억해 두세요. {wd} {time}에 만나면 그 이야기를 다시 꺼내 보세요.",
+    "약속 잡을 때는 {wd} {time}이 부담이 적습니다. 대화하는 동안 동료의 표정이 편해지는 순간을 한 번 찾아보세요.",
+    "첫 약속 값은 각자 내는 편이 편합니다. {wd} {time}에 {talkMin}분 정도 만나고, 고마웠던 점 하나를 {gapDays}일 안에 전해 보세요.",
+    "{wd} {time}에는 사람이 덜 붐비는 자리가 좋습니다. 대화가 끊기더라도 주변 풍경을 함께 보며 기다릴 줄 아는 여유를 보여 주세요."
+  ];
+
+  /* 4) 승진·인정받는 시기 (연령대별) */
+  const CAREER_PROMO_W1_KO = [
+  [
+      "맡은 일이 인정받기 시작하는 첫 시기는 {p1}입니다. 이 무렵은 윗선의 눈에 드는 일이 생기기 쉬운 때입니다.",
+      "{p1}에 실적을 정리해 보고하기 좋습니다. 그 무렵의 발표나 평가에서 이름이 오르내릴 수 있습니다.",
+      "첫 번째 인정의 문은 {p1}입니다. 이때는 평소보다 맡은 일의 결과가 분명하게 드러납니다.",
+      "{p1}에는 승진이나 역할 확대 이야기가 나오기 쉬운 시기입니다. 준비해 둔 자료가 있을 때 기회를 잡기 좋습니다.",
+      "평가가 쌓이는 때는 {p1}입니다. 이 무렵에는 작은 성과도 기록으로 남겨 두세요.",
+      "{p1}에는 윗선이 당신의 일을 먼저 물어보는 일이 생깁니다. 그때 짧게라도 성과를 정리해 답할 수 있게 준비하세요.",
+      "인정의 씨앗이 맺히는 시점은 {p1}입니다. 그 무렵에 맡은 일은 끝까지 마무리해 두세요.",
+      "{p1}에는 평가와 보고의 문이 넓게 열리는 때입니다. 중요한 자리라면 부담 없이 얼굴을 비춰 보세요."
+    ],
+  [
+      "쌓아 온 경력이 인정받기 시작하는 첫 시기는 {p1}입니다. 이 무렵은 윗선의 눈에 드는 일이 생기기 쉬운 때입니다.",
+      "{p1}에 그동안의 실적을 정리해 보고하기 좋습니다. 그 무렵의 평가에서 이름이 오르내릴 수 있습니다.",
+      "첫 번째 인정의 문은 {p1}입니다. 이때는 쌓아 온 경험이 결과로 분명하게 드러납니다.",
+      "{p1}에는 승진이나 역할 확대 이야기가 나오기 쉬운 시기입니다. 경력 요약서를 준비해 두면 기회를 잡기 좋습니다.",
+      "평가가 쌓이는 때는 {p1}입니다. 이 무렵에는 작은 성과도 기록으로 남겨 두세요.",
+      "{p1}에는 윗선이 당신의 경험을 먼저 찾는 일이 생깁니다. 그때 짧게라도 정리해 답할 수 있게 준비하세요.",
+      "인정의 열매가 맺히는 시점은 {p1}입니다. 그 무렵에 맡은 일은 끝까지 마무리해 두세요.",
+      "{p1}에는 평가와 보고의 문이 넓게 열리는 때입니다. 중요한 자리라면 부담 없이 얼굴을 비춰 보세요."
+    ],
+  [
+      "경험이 인정받기 시작하는 첫 시기는 {p1}입니다. 이 무렵은 주변의 눈에 드는 일이 생기기 쉬운 때입니다.",
+      "{p1}에 그동안의 경험을 정리해 나누기 좋습니다. 그 무렵의 자리에서 이름이 오르내릴 수 있습니다.",
+      "첫 번째 인정의 문은 {p1}입니다. 이때는 쌓아 온 경험이 결과로 분명하게 드러납니다.",
+      "{p1}에는 자문이나 역할 제안 이야기가 나오기 쉬운 시기입니다. 경험을 한 장으로 정리해 두면 기회를 잡기 좋습니다.",
+      "보람이 쌓이는 때는 {p1}입니다. 이 무렵에는 작은 도움도 기록으로 남겨 두세요.",
+      "{p1}에는 주변이 당신의 경험을 먼저 찾는 일이 생깁니다. 그때 짧게라도 정리해 답할 수 있게 준비하세요.",
+      "인정의 열매가 맺히는 시점은 {p1}입니다. 그 무렵에 맡은 일은 끝까지 마무리해 두세요.",
+      "{p1}에는 나눔과 대화의 문이 넓게 열리는 때입니다. 중요한 자리라면 부담 없이 얼굴을 비춰 보세요."
+    ]
+  ];
+  const CAREER_PROMO_W2_KO = [
+  [
+      "두 번째 시기는 {p2}입니다. 첫 무렵에 시작한 일이 결실로 이어지기 좋은 때입니다.",
+      "{p2}에는 한 번 좋은 인상을 준 일이 다시 거론됩니다. 그때의 기록을 다시 꺼내 보기에 좋습니다.",
+      "한 번 놓친 인정이 되살아나는 시기는 {p2}입니다. 지난 반기의 성과를 다시 정리해 보세요.",
+      "{p2}에는 이미 아는 사람이 좋은 이야기를 전해 주는 때입니다. 동료의 도움 요청에 한 번 더 응해 보세요.",
+      "두 번째 기회의 창은 {p2}입니다. 이전에 아쉬웠던 보고를 한 번 더 다듬어 보세요.",
+      "{p2}에는 오래 쌓아 온 성실함이 빛을 봅니다. 잊고 있던 업무 일지를 한 번 펼쳐 보세요.",
+      "성과가 다시 이어지는 때는 {p2}입니다. 주변의 칭찬이 들리면 겸손하게 받고 기록해 두세요.",
+      "{p2}에는 두 번째 평가에 특히 좋은 때입니다. 첫 평가에서 아쉬웠던 부분을 채워 보세요."
+    ],
+  [
+      "두 번째 시기는 {p2}입니다. 첫 무렵에 시작한 일이 결실로 이어지기 좋은 때입니다.",
+      "{p2}에는 한 번 좋은 인상을 준 일이 다시 거론됩니다. 그때의 기록을 다시 꺼내 보기에 좋습니다.",
+      "한 번 놓친 인정이 되살아나는 시기는 {p2}입니다. 지난 반기의 성과를 다시 정리해 보세요.",
+      "{p2}에는 이미 아는 사람이 좋은 이야기를 전해 주는 때입니다. 후배의 도움 요청에 한 번 더 응해 보세요.",
+      "두 번째 기회의 창은 {p2}입니다. 이전에 아쉬웠던 보고를 한 번 더 다듬어 보세요.",
+      "{p2}에는 오래 쌓아 온 성실함이 빛을 봅니다. 잊고 있던 업무 일지를 한 번 펼쳐 보세요.",
+      "성과가 다시 이어지는 때는 {p2}입니다. 주변의 칭찬이 들리면 겸손하게 받고 기록해 두세요.",
+      "{p2}에는 두 번째 평가에 특히 좋은 때입니다. 첫 평가에서 아쉬웠던 부분을 채워 보세요."
+    ],
+  [
+      "두 번째 시기는 {p2}입니다. 첫 무렵에 시작한 일이 결실로 이어지기 좋은 때입니다.",
+      "{p2}에는 한 번 좋은 인상을 준 일이 다시 거론됩니다. 그때의 기록을 다시 꺼내 보기에 좋습니다.",
+      "한 번 놓친 좋은 자리가 되살아나는 시기는 {p2}입니다. 지난 이야기를 다시 정리해 보세요.",
+      "{p2}에는 이미 아는 사람이 좋은 이야기를 전해 주는 때입니다. 주변의 도움 요청에 한 번 더 응해 보세요.",
+      "두 번째 기회의 창은 {p2}입니다. 이전에 아쉬웠던 이야기를 한 번 더 다듬어 보세요.",
+      "{p2}에는 오래 쌓아 온 성실함이 빛을 봅니다. 잊고 있던 메모를 한 번 펼쳐 보세요.",
+      "보람이 다시 이어지는 때는 {p2}입니다. 주변의 칭찬이 들리면 겸손하게 받고 기록해 두세요.",
+      "{p2}에는 두 번째 자리에 특히 좋은 때입니다. 첫 자리에서 아쉬웠던 부분을 채워 보세요."
+    ]
+  ];
+  const CAREER_PROMO_TIP_KO = [
+    [
+      "기운이 강한 당신은 이 무렵에 성과를 먼저 알리는 쪽이 유리합니다. 다만 {replyH}시간 안에 답이 없으면 재촉하지 말고 {backDays}일을 기다리세요.",
+      "기운이 강한 당신은 이 시기에 혼자 성과를 내려는 힘이 큽니다. 보고는 짧게, 공은 함께 나누면 인정이 오래갑니다.",
+      "기운이 강한 당신은 이 무렵 주변의 속도를 앞지르기 쉽습니다. {wd} 보고는 주변의 차례를 먼저 챙겨 보세요.",
+      "기운이 강한 당신은 이 시기에 눈에 띄는 일을 맡기 쉽습니다. 두 달은 지켜보며 마무리를 다져 보세요.",
+      "기운이 강한 당신은 이 무렵 먼저 나서는 만큼 주변이 벅찰 수 있습니다. 한 번 알린 뒤에는 주변의 반응을 세어 보세요.",
+      "기운이 강한 당신은 이 시기의 자리에서 눈에 띄기 쉽습니다. 자리에서 두 사람의 이름만 남기고 나머지는 {wd} 이후로 미뤄 두세요."
+    ],
+    [
+      "기운이 고른 당신은 이 무렵에 두 가지 일이 겹칠 수 있으니, 첫 번째보다 두 번째로 맡은 일에 힘을 모으세요.",
+      "기운이 고른 당신은 이 시기에 두 곳에서 동시에 기회가 올 수 있습니다. 서두르지 말고 {gapDays}일 간격을 두고 비교해 보세요.",
+      "기운이 고른 당신은 이 무렵 선택의 폭이 넓어집니다. {replyH}시간 안에 답을 주는 사람을 기억해 두세요.",
+      "기운이 고른 당신은 이 시기에 어느 한쪽으로 기울기 전에 두 가지 일을 한 번씩 겪어 보세요.",
+      "기운이 고른 당신은 이 무렵 약속이 몰리기 쉽습니다. {wd}에는 한 자리만 잡고 나머지는 다음 주로 넘기세요.",
+      "기운이 고른 당신은 이 시기의 감각을 믿어도 좋습니다. 다만 첫인상보다 세 번째 이야기의 분위기를 기준으로 삼으세요."
+    ],
+    [
+      "기운이 약한 당신은 이 무렵에 주변의 도움이 늘고, 그 자리에서 먼저 웃어 주는 사람이 좋은 사람입니다. 먼저 다가오는 사람을 놓치지 마세요.",
+      "기운이 약한 당신은 이 시기에 혼자 나서기보다 아는 사람과 함께 움직이는 편이 좋습니다. {wd} 자리는 동행과 함께 가 보세요.",
+      "기운이 약한 당신은 이 무렵 받은 칭찬을 흘려보내기 쉽습니다. {replyH}시간 안에 답하는 것만으로도 좋은 자리가 이어집니다.",
+      "기운이 약한 당신은 이 시기에 마음이 잘 위축됩니다. 억지로 밝게 행동하기보다 편한 사람 옆에 머무는 것만으로 충분합니다.",
+      "기운이 약한 당신은 이 무렵 역할을 맡으면 부담을 먼저 느낍니다. 짧게 끝나는 일부터 맡아 보세요.",
+      "기운이 약한 당신은 이 시기에 작은 호의를 크게 느낍니다. 고마움을 한 번 더 말로 표현해 보세요."
+    ]
+  ];
+  const CAREER_PROMO_BAND_KO = [
+    [
+      "성과는 기록으로 남길 때 인정이 됩니다. 맡은 일의 결과를 한 장으로 정리해 두세요.",
+      "주간 보고에 숫자 한 줄만 더해도 주변의 눈에 확실히 들어옵니다.",
+      "동료의 성과를 함께 칭찬하면 당신의 평판도 같이 올라갑니다.",
+      "어려운 일을 맡았을 때 끝까지 해내는 모습이 가장 좋은 인정의 근거가 됩니다."
+    ],
+    [
+      "쌓아 온 경험을 젊은 동료에게 나눠 줄 때 인정은 더 커집니다.",
+      "성과를 한 장으로 정리해 윗선에 보고하면 신뢰가 오래갑니다.",
+      "후배를 세워 주는 자세가 당신의 위치를 더 단단하게 만듭니다.",
+      "무리하지 않고 꾸준히 해낸 일이 평가에서 가장 큰 힘을 냅니다."
+    ],
+    [
+      "경험을 나눠 주는 자세가 가장 큰 인정이 됩니다.",
+      "짧게라도 꾸준히 도움을 주면 주변이 먼저 찾아옵니다.",
+      "무리하지 않고 맡길 수 있는 일을 늘려 가면 보람이 커집니다.",
+      "후배의 성장을 도운 일이 오래 기억됩니다."
+    ]
+  ];
+  const CAREER_PROMO_SIGNAL_KO = [
+    [
+      "{p1}에 윗선이 먼저 안부를 묻거나 일의 진행을 물어보면 인정이 커지고 있다는 신호입니다. 그때는 대답을 미루지 말고 짧게 정리해 보여 주세요.",
+      "{p1}에 보낸 보고에 질문이 하나라도 섞여 오면 관심이 자라고 있는 신호입니다. 그 무렵 안에 한 번 더 정리해 올리세요.",
+      "{p1}에 윗선이 내 일정을 먼저 물어오면 신뢰가 생겼다는 뜻입니다. 이때 다음 역할을 가볍게 제안해 보세요.",
+      "{p1}에는 윗선이 보낸 답신의 길이를 보세요. 내 보고에 한 줄 이상 덧붙여 오면 인정이 있다는 신호입니다.",
+      "{p1}에 상사가 좋아하는 일을 기억해 화제로 꺼내면 마음이 열린 것입니다. 그 흐름을 이어 다음 역할을 가볍게 물어보세요.",
+      "{p1}에는 회의에서의 시선을 보세요. 내 말을 끝까지 듣고 고개를 끄덕인다면 한 걸음 더 나가도 좋습니다.",
+      "{p1}에 동료가 내 업무를 먼저 언급하면 평판이 오르고 있는 중입니다. 그날 안에 고마웠다는 한마디를 보내세요.",
+      "{p1}에는 다른 부서에서 내 일을 물어오는지도 신호입니다. 공통 지인이 그 이야기를 전하면 인정이 넓어진 것입니다."
+    ],
+    [
+      "{p1}에 주변이 먼저 안부를 묻거나 일의 진행을 물어보면 경험이 인정받고 있다는 신호입니다. 그때는 대답을 미루지 말고 짧게 정리해 보여 주세요.",
+      "{p1}에 나눈 이야기에 질문이 하나라도 섞여 오면 관심이 자라고 있는 신호입니다. 그 무렵 안에 한 번 더 정리해 나누세요.",
+      "{p1}에 주변이 내 일정을 먼저 물어오면 신뢰가 생겼다는 뜻입니다. 이때 할 수 있는 역할을 가볍게 제안해 보세요.",
+      "{p1}에는 주변에서 보낸 답신의 길이를 보세요. 내 이야기에 한 줄 이상 덧붙여 오면 인정이 있다는 신호입니다.",
+      "{p1}에 함께한 사람이 좋아하는 것을 기억해 화제로 꺼내면 마음이 열린 것입니다. 그 흐름을 이어 다음 만남을 가볍게 물어보세요.",
+      "{p1}에는 모임에서의 시선을 보세요. 내 말을 끝까지 듣고 고개를 끄덕인다면 한 걸음 더 나가도 좋습니다.",
+      "{p1}에 지인이 내 경험을 먼저 언급하면 평판이 오르고 있는 중입니다. 그날 안에 고마웠다는 한마디를 보내세요.",
+      "{p1}에는 다른 모임에서 내 이야기를 물어오는지도 신호입니다. 지인이 그 이야기를 전하면 인정이 넓어진 것입니다."
+    ]
+  ];
+  const CAREER_PROMO_AVOID_KO = [
+    "{avoid}에는 성과를 서두르다 주변과 부딪히기 쉬우니, 중요한 보고는 한 주 미뤄 두세요.",
+    "{avoid}에는 주변과 공을 다투기 쉽습니다. 그 주에는 내 이름을 앞세우기보다 결과를 먼저 말하세요.",
+    "{avoid}에는 기운이 흔들려 판단이 흐려지기 쉽습니다. 큰 결정은 {backDays}일 뒤에 다시 확인해 보세요.",
+    "{avoid}에는 감정이 앞서 사소한 말에 부딪히기 쉬우니, 그 주에는 중요한 이야기를 다음 주로 미뤄 두세요.",
+    "{avoid}에는 주변의 칭찬을 곧이곧대로 믿기 쉬우니 {backDays}일 뒤에 다시 확인해 보세요.",
+    "{avoid}은 쉽게 지치는 때입니다. 무리한 일정을 잡기보다 푹 쉬며 기운을 채우세요.",
+    "{avoid}에는 오래된 오해가 다시 고개를 들 수 있습니다. 그 시기에는 지난 일을 꺼내지 않는 것이 좋습니다.",
+    "{avoid}에는 기대보다 실망이 앞설 수 있으니 새 계획에 큰 기대를 걸지 말고 가볍게 지켜보세요."
+  ];
+
+  /* 5) 조심할 달 */
+  const CAREER_CAUTION_DETAIL_KO = [
+    "{avoid}은 기운이 한쪽으로 기울기 쉬운 달입니다. 이 시기에는 새 일을 벌이거나 큰 결정을 내리기보다 맡은 일을 한 번 더 점검하는 편이 좋습니다. 보고는 짧게, 확인은 한 번 더 하면 실수를 줄일 수 있습니다.",
+    "기운이 흔들리는 {avoid}에는 주변이나 일정이 자주 바뀔 수 있습니다. 마음이 급해질수록 하루의 우선순위를 종이에 적어 두세요. 큰 결정은 {backDays}일 뒤로 미루면 한결 편안해집니다.",
+    "{avoid}에는 말이 앞서 오해가 생기기 쉬운 달입니다. 메일이나 메시지는 보내기 전에 한 번 읽고, 중요한 이야기는 {wd} {time}처럼 여유 있는 시간에 직접 만나 풀어 보세요.",
+    "{avoid}에는 몸과 마음이 쉽게 지치는 때입니다. 무리한 일정을 줄이고 점심 뒤 10분이라도 바깥 공기를 마셔 보세요. 지친 상태에서 내린 결정은 오래 가지 않습니다.",
+    "{avoid}에는 주변의 말을 곧이곧대로 듣기보다 한 번 더 확인하는 편이 좋습니다. 특히 숫자와 일정은 서면으로 남겨 두면 {backDays}일 뒤의 다툼을 줄입니다.",
+    "{avoid}에는 기대만큼 결과가 나오지 않아 마음이 가라앉기 쉽습니다. 이 시기에는 새 계획을 크게 세우기보다 해 온 일을 정리하며 다음 달을 준비하세요.",
+    "{avoid}에는 오래된 오해가 다시 고개를 들 수 있는 달입니다. 지난 일을 꺼내기보다 지금의 일에 집중하고, 감정이 오르면 하루를 두고 다시 이야기하세요.",
+    "{avoid}에는 업무가 한꺼번에 몰리기 쉬운 달입니다. 부탁은 한 번 정중히 거절하고, 꼭 해야 할 일 세 가지만 골라 마무리하세요.",
+    "{avoid}에는 감정이 앞서 사소한 말에 부딪히기 쉬운 달입니다. 회의 전에 한 번 숨을 고르고, 내 말이 끝난 뒤 주변의 말을 한 번 더 들어 보세요.",
+    "{avoid}에는 기운이 약해져 판단이 흐려지기 쉬운 달입니다. 중요한 문서는 하루 뒤에 다시 읽고, 돈과 관련된 결정은 {backDays}일 미뤄 두세요."
+  ];
+  const CAREER_CAUTION_BAND_KO = [
+    [
+      "지금은 경력을 쌓는 시기이니, 조심할 달에는 옮김을 서두르지 말고 지금 자리에서의 마무리를 챙기세요.",
+      "조심할 달에는 새로운 제안보다 맡은 일의 마감을 먼저 지키는 편이 좋습니다.",
+      "이 시기에는 감정적인 퇴사나 충동적인 지원을 한 달만 미뤄 두세요.",
+      "조심할 달에는 주변의 조언을 하나만 골라 천천히 따르세요."
+    ],
+    [
+      "경력이 쌓인 만큼 조심할 달에는 큰 결정을 서두르지 말고, 생활 리듬을 먼저 지키세요.",
+      "조심할 달에는 윗선과의 보고를 한 번 더 확인하고, 서류는 하루 뒤에 다시 읽어 보세요.",
+      "이 시기에는 몸의 피로를 먼저 챙기고, 새 제안은 한 달 뒤에 다시 따져 보세요.",
+      "조심할 달에는 가족과 생활의 형편을 함께 살피며 결정을 미뤄 두세요."
+    ],
+    [
+      "이 시기에는 무리한 일정을 줄이고, 몸과 생활 리듬을 먼저 챙기세요.",
+      "조심할 달에는 새로운 약속보다 이미 하신 일을 차분히 마무리하는 편이 좋습니다.",
+      "이 시기에는 체력이 따라주는 만큼만 하시고, 남은 일은 주변에 부탁해 보세요.",
+      "조심할 달에는 감정이 오르는 일이 생기면 하루를 두고 다시 이야기하세요."
+    ]
+  ];
+
+  /* 바로 쓸 수 있는 한마디 3개와 피해야 할 행동 3개 */
+  const CAREER_MSG1_KO = [
+    "이번 주 {wd} {time}에 {venue}에서 {talkMin}분 정도 이야기 나눌 수 있을까요? 길게 말고 가볍게 여쭙고 싶은 일이 있습니다.",
+    "{wd} {time}쯤 {venue}에서 잠깐 시간 내실 수 있을까요? 맡은 일 중에 확인하고 싶은 부분이 있어요.",
+    "요즘 맡은 일이 어떻게 진행되는지 궁금해졌습니다. {wd} {time}에 {venue}에서 차 한잔하실 수 있으면 좋겠습니다.",
+    "{venue}에 요즘 좋은 자리가 생겼더라고요. {wd} {time}에 한번 같이 가 보실래요?",
+    "지난번에 이야기 나눈 일이 생각나서요. {wd} {time}, {venue} 쪽에 볼일이 있는데 잠깐 들르실래요?",
+    "요즘 일 처리가 편하신지 궁금합니다. {wd} {time}에 {venue}에서 가볍게 커피 한 잔 어떠세요?",
+    "{venue} 근처에 일이 있어서요. {wd} {time}에 편하시면 짧게 인사라도 나누고 싶습니다.",
+    "별일은 아니고 문득 생각나서요. {wd} {time}에 {venue}에서 차 한잔하실 수 있을까요?"
+  ];
+  const CAREER_MSG2_KO = [
+    "어제 나눈 이야기가 오늘 일하다 보니 다시 생각나네요. 바쁘시면 {replyH}시간 안에 편할 때 답 주셔도 됩니다.",
+    "지난번에 말씀하신 것 중에 하나가 계속 마음에 남아서요. 천천히 {replyH}시간 안에 답 주셔도 괜찮습니다.",
+    "오늘 하루는 어떠셨어요? 서두르지 않고 {replyH}시간 안에 편하실 때만 답 주세요.",
+    "{venue}에서 나눈 이야기가 자꾸 떠오르네요. 시간 되실 때 {replyH}시간 안에 답 주시면 좋겠습니다.",
+    "지난번 대화가 생각보다 오래 남네요. 바쁘실 텐데 {replyH}시간 안에 편하실 때 답 주세요.",
+    "요즘 어떤 하루를 보내고 계신지 궁금합니다. 서두를 필요 없으니 {replyH}시간 안에만 답 주세요.",
+    "그날 이야기 덕분에 일이 한결 가벼웠습니다. 감사한 마음에 다시 인사 남깁니다.",
+    "지난번에 고르신 것 중에 하나가 마음에 남아서요. 여유 되실 때 {replyH}시간 안에 답 주셔도 좋습니다."
+  ];
+  const CAREER_MSG3_KO = [
+    "{wd} {time}, {venue} 어때요? {talkMin}분만 가볍게 보고 헤어지는 걸로 하죠.",
+    "다음 이야기는 {wd} {time}에 잡으면 좋겠습니다. {venue}라면 편하게 오실 수 있겠지요?",
+    "이번에는 제가 자리를 잡아 볼게요. {wd} {time}에 {venue}에서 뵙겠습니다.",
+    "{wd} {time}에 {venue} 앞에서 뵐까요? 늦어지면 편하게 말씀해 주세요.",
+    "{wd} {time}에 짧게 뵙겠습니다. {venue}까지 오시는 길 알려 드리겠습니다.",
+    "다음 약속은 {wd} {time}에 {venue}에서 하겠습니다. 어렵지 않으시면 날짜만 알려 주세요.",
+    "{wd} {time} 어떠세요? {venue}에서 차 한 잔하고 가볍게 이야기 나누겠습니다.",
+    "{venue}에서 다음 만남을 잡겠습니다. {wd} {time}에 조용한 자리 미리 잡아 둘게요."
+  ];
+  const CAREER_AVOID_STRENGTH_KO = [
+    [
+      "회의에서 내 계획을 전부 설명하고 동료가 따라오게 만드는 태도",
+      "확신이 들어도 자리 잡기 전에 일의 방향을 먼저 정하려는 성급함",
+      "동료가 답하기 전에 벌써 다음 주 일정을 정해 통보하는 버릇",
+      "내가 정한 방식과 순서를 동료가 따르게만 만드는 습관",
+      "대화 중에 내 이야기를 더 많이 하고 동료의 말은 흘려듣는 태도",
+      "일이 급해 혼자 결정하고 주변에 나중에 알리는 행동"
+    ],
+    [
+      "바쁠 때 연달아 메시지를 보내 답신을 재촉하는 습관",
+      "동료의 반응이 미지근할 때 혼자 결론을 내리고 거리를 두는 태도",
+      "분위기가 좋다고 회의 자리에서 바로 다음 일정을 정하는 행동",
+      "속도가 다를 때 한쪽만 맞춰야 한다고 단정하는 생각",
+      "기분이 오르면 과하게 연락하고 가라앉으면 끊는 기복 있는 태도",
+      "동료가 도와주는 만큼 당연하게 여기고 고마움을 표현하지 않는 것"
+    ],
+    [
+      "하기 싫은 일도 얼떨결에 맡아 두고 당일에 취소하는 습관",
+      "의견이 있어도 말하지 않아 주변이 먼저 포기하게 만드는 태도",
+      "주변이 도와주는 만큼 한 번도 먼저 나서지 않는 자세",
+      "거절을 못 해 두 사람 사이에서 어중간하게 시간을 끄는 행동",
+      "주변의 말에 지나치게 맞춰 주다가 갑자기 지쳐 연락을 끊는 태도",
+      "괜찮은 제안이어도 확신이 없다며 먼저 기회를 닫아 버리는 습관"
+    ]
+  ];
+  const CAREER_AVOID_ELEM_KO = [
+    "좋은 의견을 말로 전하지 않고 주변이 세 번째 물어볼 때까지 표현을 아끼는 것",
+    "의욕이 식어도 끝까지 밝은 척 웃다가 갑자기 연락을 끊는 태도",
+    "주변의 일정보다 내 계획을 먼저 말하며 일을 재촉하는 습관",
+    "첫인상만으로 선을 그어 곁에 있는 성실한 동료를 스쳐 보내는 것",
+    "확신이 없다는 이유로 답신을 미루며 기다리게만 만드는 태도",
+    "대화 중에 동료의 말을 끊고 내 이야기로만 이어 가는 습관",
+    "좋은 감정이 생겨도 표현을 아껴 주변이 지치게 만드는 것",
+    "동료의 말투를 단정 짓고 오해를 키우는 습관",
+    "사람을 고르는 기준을 너무 좁게 잡아 곁의 좋은 사람을 놓치는 태도",
+    "일을 마치고 나서도 정리하지 않고 다음 일로만 달려가는 행동",
+    "주변의 배려를 당연하게 여기고 감사를 말로 하지 않는 것",
+    "연락이 없다고 주변의 마음을 혼자 단정 지어 버리는 습관",
+    "내 생활 리듬을 돌보지 않고 일에만 모든 시간을 쏟는 태도",
+    "일정을 잡을 때 주변의 형편을 묻지 않고 내 일정만 내세우는 것"
+  ];
+  const CAREER_AVOID_CONCRETE_KO = [
+    "약속 후 {replyH}시간이 지나도록 감사 인사도 안부도 보내지 않는 것",
+    "답신이 {backDays}일 비었다고 단정 짓고 포기해 버리는 성급함",
+    "회의 다음 날 바로 결정을 재촉하거나 결과를 요구하는 것",
+    "첫 대화에서 동료의 사적인 사정을 캐묻는 것",
+    "일정과 업무 분담을 전부 혼자 정해 놓고 주변에 통보하는 것",
+    "{wd} 약속을 잡아 놓고 전날 밤에야 장소를 바꾸는 것",
+    "주변이 {replyH}시간 안에 답하지 않는다고 세 번째 메시지까지 보내는 것",
+    "두 번째 약속을 {gapDays}일 안에 잡지 못했다고 아예 포기해 버리는 것",
+    "첫 대화에서 술자리를 권하고 사적인 이야기를 먼저 꺼내는 것",
+    "동료의 외모나 조건을 처음 만난 자리에서 평가하듯 말하는 것",
+    "{venue}에서 만나 동료의 말보다 내 이야기만 이어 가는 것",
+    "대화 다음 날 {replyH}시간 안에 장문의 메시지를 여러 통 보내는 것",
+    "동료가 좋아하는 것을 물어보지도 않고 내 방식만 밀어붙이는 태도",
+    "약속 당일에 늦을 것 같다고 {replyH}시간 안에 알리지 않는 것"
+  ];
+
+  /* 섹션별 한 줄 요약 */
+  const CAREER_SUM_ENERGY_KO = [
+    "한 줄 요약: {el} 기운이 {str} 지금, {wd} {time}에 우선순위를 한 줄로 적고 부족한 {min} 기운을 채우세요.",
+    "한 줄 요약: {el} 기운의 {str} 흐름을 살려 {wd} {time}에 짧은 보고를 올리고, 부족한 {min} 기운을 일상에서 보충하세요.",
+    "한 줄 요약: 지금은 {el} 기운이 {str} 때이니 {wd} {time}에는 의견을 아끼지 말고 {min} 기운을 채우는 일에 20분을 쓰세요.",
+    "한 줄 요약: {el} 기운이 {str} 지금은 {wd} {time}에 작은 약속을 하나 잡고 {min} 기운을 20분 동안 채우세요.",
+    "한 줄 요약: 지금 {el} 기운이 {str} 흐름입니다. {wd} {time}에는 말을 한결 부드럽게, 부족한 {min} 기운은 조용한 시간으로 보충하세요.",
+    "한 줄 요약: {el} 기운이 {str} 쪽으로 기울어 있는 지금, {wd} {time}에 짧은 보고 한 번과 함께 {min} 기운을 챙기세요.",
+    "한 줄 요약: {el} 기운의 {str} 결에 맞춰 {wd} {time}에는 무리 없는 일정을, {min} 기운은 일상에서 조금씩 채우세요.",
+    "한 줄 요약: {el} 기운이 {str} 상태이니 {wd} {time}에는 한 가지만 정성껏 해 보세요. {min} 기운도 함께 살펴 주세요.",
+    "한 줄 요약: 지금은 {el} 기운이 {str} 때. {wd} {time}에 다정한 한마디를 더하고 {min} 기운이 차는 시간을 만드세요.",
+    "한 줄 요약: {el} 기운이 {str} 흐름을 살려 {wd} {time}을 가볍게 써 보세요. {min} 기운을 돕는 작은 습관 하나면 좋습니다."
+  ];
+  const CAREER_SUM_TIMING_KO = [
+    "한 줄 요약: {w1}, 그리고 {w2}에 새 흐름이 열리며, {monthly} {wd} {time}이 가장 좋습니다.",
+    "한 줄 요약: 첫 시기는 {w1}, 두 번째는 {w2}이고, {monthly} {wd} {time}에 작은 약속을 잡아 보세요.",
+    "한 줄 요약: {w1}, 그리고 {w2}에 문이 열리며, 그 사이 {monthly} {wd} {time}에도 기회가 닿습니다.",
+    "한 줄 요약: 먼저 {w1}, 이어서 {w2}에 흐름이 열립니다. 그 사이 {monthly} {wd} {time}도 놓치지 마세요.",
+    "한 줄 요약: 첫 문은 {w1}, 다음 문은 {w2}입니다. {monthly} {wd} {time}에 가벼운 약속을 하나 두면 흐름을 탑니다.",
+    "한 줄 요약: {w1}, 그리고 {w2}에 두 번의 순풍이 붑니다. 함께 {monthly} {wd} {time}도 챙겨 보세요.",
+    "한 줄 요약: 직장운의 창은 {w1}, 예비 시기는 {w2}입니다. {monthly} {wd} {time}도 작은 순풍이 됩니다.",
+    "한 줄 요약: {w1}에 첫 문, {w2}에 두 번째 문이 열립니다. {monthly} {wd} {time}은 더 좋은 날입니다.",
+    "한 줄 요약: 본 시기는 {w1}, 예비 시기는 {w2}입니다. {monthly} {wd} {time}에도 흐름의 실마리가 보입니다.",
+    "한 줄 요약: 시기는 {w1}, 그리고 {w2}입니다. {monthly} {wd} {time}에 약속을 넣으면 더 수월합니다."
+  ];
+  const CAREER_SUM_MATCH_KO = [
+    "한 줄 요약: {short}인 {noun}가 잘 맞으니, 도보 {dist}분 거리 {venue}에서 {wd} {time}에 이야기를 나눠 보세요.",
+    "한 줄 요약: {short}인 {noun}와 {venue}에서 {wd} {time}에 첫 대화를 잡으세요. 도보 {dist}분 거리입니다.",
+    "한 줄 요약: {noun}는 {short}이며, {venue}(도보 {dist}분 거리)에서 {wd} {time}에 만나면 좋습니다.",
+    "한 줄 요약: 곁에 둘 사람은 {short}. 도보 {dist}분 거리 {venue}에서 {wd} {time}에 만나 보세요.",
+    "한 줄 요약: {short}인 {noun}와 잘 맞습니다. 도보 {dist}분 거리 {venue}, {wd} {time}이 좋은 자리입니다.",
+    "한 줄 요약: {noun}는 {short}. {venue}(도보 {dist}분 거리)에서 {wd} {time}에 만나면 대화가 잘 통합니다.",
+    "한 줄 요약: {short}인 {noun}와는 도보 {dist}분 거리 {venue}, {wd} {time} 약속이 딱 들어맞습니다.",
+    "한 줄 요약: {short} 스타일의 {noun}가 잘 맞습니다. {venue}에서 {wd} {time}에 만나 보세요.",
+    "한 줄 요약: 당신에게 맞는 {noun}는 {short}. {venue}(도보 {dist}분 거리)에서 {wd} {time}에 어때요?",
+    "한 줄 요약: {short}인 {noun}를 곁에 두고, {venue}에서 {wd} {time}에 첫 약속을 잡아 보세요."
+  ];
+  const CAREER_SUM_STANCE_KO = [
+    "한 줄 요약: {p1}에 인정의 문이 열리고 {p2}에 한 번 더 기회가 옵니다. {wd} {time}의 보고가 그 문을 엽니다.",
+    "한 줄 요약: {p1}에 성과가 드러나고 {p2}에 인정이 이어집니다. 보고는 {replyH}시간 안에 짧게 올리세요.",
+    "한 줄 요약: 인정의 시기는 {p1}, 그리고 {p2}입니다. {gapDays}일 안에 결과를 정리해 한 장으로 남기세요.",
+    "한 줄 요약: {p1}에 첫 인정, {p2}에 두 번째 인정이 옵니다. 동료의 공을 함께 밝히면 오래갑니다.",
+    "한 줄 요약: {p1}에 눈에 들고 {p2}에 자리가 넓어집니다. {replyH}시간 안의 답신이 신뢰를 쌓습니다.",
+    "한 줄 요약: {p1}에 성과가 보이고 {p2}에 평가가 따라옵니다. 숫자와 날짜로 정리해 두세요.",
+    "한 줄 요약: 첫 문은 {p1}, 두 번째 문은 {p2}입니다. 작은 성과도 기록으로 남기세요.",
+    "한 줄 요약: {p1}에 주변이 알아보고 {p2}에 역할이 넓어집니다. 먼저 동료를 칭찬해 보세요.",
+    "한 줄 요약: 인정의 창은 {p1}, 그리고 {p2}입니다. {wd} {time}의 보고가 그 창을 엽니다.",
+    "한 줄 요약: {p1}에 기회가 오고 {p2}에 인정이 이어집니다. 한 번 더 확인하고 움직이세요."
+  ];
+  const CAREER_SUM_ACTION_KO = [
+    "한 줄 요약: 조심할 달은 {avoid}. 이 시기에는 큰 결정을 미루고, 아래 한마디 세 개로 일정과 보고를 다정하게 확인하세요.",
+    "한 줄 요약: {avoid}에는 서두르지 말고 맡은 일을 한 번 더 점검하세요. 바로 쓸 수 있는 한마디 세 개를 준비해 두었습니다.",
+    "한 줄 요약: 조심할 달은 {avoid}. 그 주에는 일정을 8할로 줄이고, 아래 한마디로 주변과 보폭을 맞춰 보세요.",
+    "한 줄 요약: {avoid}에는 감정이 앞서기 쉬우니, 아래 한마디 세 개를 미리 골라 두고 피해야 할 행동은 적어 두세요.",
+    "한 줄 요약: 조심할 달은 {avoid}. 큰 결정은 {backDays}일 미루고, 아래 한마디로 주변의 뜻을 확인하세요.",
+    "한 줄 요약: {avoid}에는 기운이 흔들리기 쉬우니, 아래 한마디 세 개와 피해야 할 행동을 기억하세요.",
+    "한 줄 요약: 조심할 달은 {avoid}. 그 시기에는 주변의 말을 곧이곧대로 믿지 말고 한 번 더 확인하세요.",
+    "한 줄 요약: {avoid}에는 무리한 일정을 줄이고, 아래 한마디 세 개로 주변과 호흡을 맞춰 보세요.",
+    "한 줄 요약: 조심할 달은 {avoid}. 이 시기에는 새 일을 벌이기보다 맡은 일을 다듬고, 아래 한마디를 활용하세요.",
+    "한 줄 요약: {avoid}에는 판단이 흐려지기 쉬우니, 중요한 결정은 {backDays}일 뒤로 미루고 주변의 의견을 구하세요."
+  ];
+  const CAREER_SHEET_ENERGY_KO = [
+    "{el} 기운이 {str} 지금은 {comp}에게 마음이 가기 쉬운 때입니다. {wd} {time}에 20분 책상 정리로 리듬을 다잡고, {max} 기운이 과해지지 않게 속도를 조절하세요.",
+    "{el} 기운이 {str} 시기라 {comp} 곁에서 마음이 풀립니다. {wd} {time}에 20분만 일정을 정리하며 {max} 기운의 과함을 덜어내세요.",
+    "지금은 {el} 기운이 {str} 때입니다. {comp}을 눈여겨보고, {wd} {time}에는 20분 산책으로 기운을 고르게 하세요.",
+    "지금은 {el} 기운이 {str} 때라 {comp}에게 마음이 쏠립니다. {wd} {time}에 20분 걸으면 {max} 기운의 치우침이 정리됩니다.",
+    "{el} 기운이 {str} 이 시기에는 {comp} 곁에서 어깨의 힘이 빠집니다. {wd} {time}의 짧은 산책으로 {max} 기운을 풀어 주세요.",
+    "{el} 기운이 {str} 흐름인 지금, {comp}에게 눈이 갑니다. {wd} {time}에 20분만 바깥을 걸으며 {max} 기운을 가라앉히세요.",
+    "요즘 {el} 기운은 {str}. {comp}에게 마음이 풀리기 쉬우니 {wd} {time} 산책으로 {max} 기운의 강도를 누그러뜨리세요.",
+    "{el} 기운이 {str} 쪽으로 기우는 시기에는 {comp} 곁이 편안합니다. {wd} {time}에 20분 걸어 {max} 기운을 고르게 하세요.",
+    "{el} 기운이 {str} 지금, {comp}이 소중하게 느껴집니다. {wd} {time}에 바깥 공기를 마시며 {max} 기운을 달래세요.",
+    "{el} 기운이 {str} 때는 {comp} 곁에서 마음이 쉽니다. {wd} {time}의 20분 산책으로 {max} 기운의 균형을 잡으세요."
+  ];
+  const CAREER_SHEET_MATCH_KO = [
+    "{noun}는 {short}입니다. {venue}(도보 {dist}분 거리)에서 {wd} {time}에 만나 보세요.",
+    "{noun}는 {short}. {venue}에서 {wd} {time}에 짧게 만나 보세요.",
+    "{short}인 {noun}와 {venue}에서 {wd} {time}에 첫 약속을 잡으세요.",
+    "곁에 둘 사람은 {short}. {venue}에서 {wd} {time}에 가볍게 만나 보세요.",
+    "당신에게는 {short}인 사람이 잘 맞습니다. 도보 {dist}분 거리 {venue}, {wd} {time}은 어떨까요.",
+    "{short}인 {noun}와 {venue}에서 {wd} {time}에 짧게 만나면 좋습니다.",
+    "곁에 둘 사람은 {short} 유형. 우선 {venue}에서 {wd} {time}에 만나 보세요.",
+    "{short}인 {noun}와는 {venue}(도보 {dist}분 거리)가 자연스러운 이야기 자리입니다. {wd} {time}에 어때요.",
+    "{short}인 {noun}와 {venue}에서 {wd} {time}에 만나면 대화가 잘 풀립니다.",
+    "만날 사람은 {short}인 {noun}. {venue}에서 {wd} {time}에 짧은 약속을 잡아 보세요."
+  ];
+  const CAREER_SHEET_STANCE_KO = [
+    "{p1}에 인정의 문이 열리고 {p2}에 한 번 더 기회가 옵니다. 보고는 {replyH}시간 안에 짧게 올리세요.",
+    "{p1}에 성과가 드러나고 {p2}에 인정이 이어집니다. 결과를 한 장으로 정리해 두세요.",
+    "인정의 시기는 {p1}, 그리고 {p2}입니다. {gapDays}일 안에 결과를 정리해 남기세요.",
+    "{p1}에 첫 인정, {p2}에 두 번째 인정이 옵니다. 동료의 공을 함께 밝히면 오래갑니다.",
+    "{p1}에 눈에 들고 {p2}에 자리가 넓어집니다. {replyH}시간 안의 답신이 신뢰를 쌓습니다.",
+    "{p1}에 성과가 보이고 {p2}에 평가가 따라옵니다. 숫자와 날짜로 정리해 두세요.",
+    "첫 문은 {p1}, 두 번째 문은 {p2}입니다. 작은 성과도 기록으로 남기세요.",
+    "{p1}에 주변이 알아보고 {p2}에 역할이 넓어집니다. 먼저 동료를 칭찬해 보세요.",
+    "인정의 창은 {p1}, 그리고 {p2}입니다. {wd} {time}의 보고가 그 창을 엽니다.",
+    "{p1}에 기회가 오고 {p2}에 인정이 이어집니다. 한 번 더 확인하고 움직이세요."
+  ];
+  const CAREER_PREVIEW_KO = [
+    "지금은 {el} 기운이 {str} 흐름입니다. {wd} {time} 전후로 대화의 물꼬가 트이기 쉬우니, 구체적인 시기와 사람의 결은 상세 풀이에서 확인하세요.",
+    "{el} 기운의 {str} 시기입니다. {wd}에 가벼운 자리 하나쯤 잡아 두면 일의 실마리가 보입니다. 날짜와 관계의 결은 결제 후 열립니다.",
+    "요즘은 {el} 기운이 {str} 쪽으로 기울어져 있습니다. 보고의 방식과 자리를 바꾸면 흐름이 달라지며, 자세한 안내는 상세 풀이에서 이어집니다.",
+    "{el} 기운이 {str} 때일수록 {wd} {time}의 작은 약속이 씨앗이 됩니다. 흐름이 열리는 달과 자리는 상세 풀이에서 알려 드립니다.",
+    "{el} 기운의 {str} 결이 지금의 직장운을 이끕니다. 무리하지 않고 한 걸음만 내디뎌 보세요. 시기와 사람의 특징은 결제 후 확인하실 수 있습니다.",
+    "요즘 당신의 표정에는 {el} 기운 특유의 {str} 빛이 돌고 있습니다. {wd} {time}에 나서는 한마디가 분위기를 바꾸며, 자세한 풀이는 결제 후 열립니다.",
+    "{el} 기운이 {str} 시기에는 일을 보는 눈이 {str} 만큼 예민해집니다. {wd}에 열리는 일의 문과 사람의 특징은 상세 풀이에서 확인하세요.",
+    "지금의 직장운은 {el} 기운이 {str} 쪽으로 흐르고 있습니다. {time} 무렵의 약속이 길을 열어 주며, 구체적인 달과 자리는 상세 풀이에 있습니다.",
+    "한 걸음 나서기 전에 {el} 기운이 {str} 흐름임을 기억하세요. {wd}의 작은 만남이 씨앗이 되며, 자세한 안내는 결제 후 이어집니다.",
+    "요즘은 {el} 기운이 {str} 때라 {wd} {time}의 만남이 유독 오래 기억됩니다. 흐름이 무르익는 시기와 사람의 결은 상세 풀이에서 알려 드립니다."
+  ];
+
+  function careerFill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return map[k] === undefined ? m : map[k]; });
+  }
+
+  function careerWindowCache(p) {
+    if (!p.__win) p.__win = careerWindows(p);
+    return p.__win;
+  }
+
+  function buildCareerReadingKo(p) {
+    const band = careerAgeBand(p.ageYears);
+    const bIdx = band === "senior" ? 2 : (band === "mid" ? 1 : 0);
+    if (!p.ageBand) p.ageBand = band;
+    const W = careerWindowCache(p);
+    const sIdx = CAREER_STRENGTH_IDX[p.strength];
+    const h = function (salt) { return careerHash(p.seed + salt); };
+    const partnerNoun = band === "senior" ? "곁에 둘 동료" : "곁에 둘 상사·동료";
+    const venuePool = CAREER_VENUE_KO[p.dayEl];
+    const venue = careerPick(venuePool, h(6101));
+    const strWord = ["강한", "고른", "옅은"][sIdx];
+    const partnerShort = careerPick(CAREER_PARTNER_SHORT_KO[p.dayEl], h(2011));
+    const map = {
+      x: CAREER_EL_MARK[p.maxEl], y: CAREER_EL_MARK[p.minEl],
+      wd: W.weekday, time: W.time, dist: W.dist, venue: venue.name, why: venue.why,
+      w1: W.w1, w2: W.w2, p1: W.p1, p2: W.p2, avoid: W.avoid,
+      monthly: W.monthly, monthly2: W.monthly2,
+      replyH: W.replyH, backDays: W.backDays, gapDays: W.gapDays, talkMin: W.talkMin,
+      el: CAREER_EL_MARK[p.dayEl], str: strWord,
+      min: CAREER_EL_MARK[p.minEl], max: CAREER_EL_MARK[p.maxEl],
+      noun: partnerNoun, short: partnerShort,
+      comp: careerPick(CAREER_COMPLEMENT_SHORT_KO[p.minEl], h(2053))
+    };
+    const fill = function (tpl) { return careerFill(tpl, map); };
+
+    /* 1. 지금 직장에서의 흐름 */
+    const mood = CAREER_MOOD_KO[p.dayEl][sIdx * 4 + (h(101) % 4)];
+    const maxLine = fill(careerPick(CAREER_MAX_KO[p.relMax], h(211)));
+    const minLine = fill(careerPick(CAREER_MIN_KO[p.relMin], h(307)));
+    const energyAct = fill(careerPick(CAREER_ENERGY_ACT_KO, h(401)));
+    const summaryEnergy = fill(careerPick(CAREER_SUM_ENERGY_KO, h(1447)));
+    const careerAgeYears = Number(p.ageYears) || 0;
+    const ageOpening = band === "senior"
+      ? "경험을 나누는 노년의 자리에서 사주를 보면, "
+      : (band === "mid" ? "경력을 쌓아 온 중년의 자리에서 사주를 보면, " : "");
+    const detailEnergy = ageOpening + mood + " " + maxLine + " " + minLine + " " + energyAct;
+
+    /* 2. 이직 시기 */
+    const t1 = fill(careerPick(CAREER_TIMING_W1_KO[bIdx], h(503)));
+    const t2 = fill(careerPick(CAREER_TIMING_W2_KO[bIdx], h(601)));
+    const t3 = fill(careerPick(CAREER_TIMING_MONTHLY_KO, h(701)));
+    const t4 = fill(careerPick(CAREER_TIMING_TIP_KO[sIdx], h(733))) + " " + fill(careerPick(CAREER_TIMING_BAND_KO[bIdx], h(769)));
+    const t5 = fill(careerPick(CAREER_TIMING_AVOID_KO, h(809)));
+    const summaryTiming = fill(careerPick(CAREER_SUM_TIMING_KO, h(1531)));
+    const detailTiming = t1 + " " + t2 + " " + t3 + " " + t4 + " " + t5;
+
+    /* 3. 상사·동료 관계 */
+    const pHead = careerPick(CAREER_PARTNER_HEAD_KO[bIdx], h(907));
+    const partnerLine = pHead + careerPick(CAREER_PARTNER_KO[p.dayEl], h(911));
+    const strengthLine = fill(careerPick(CAREER_STRENGTH_PARTNER_KO[sIdx], h(977)));
+    const compLine = fill(careerPick(CAREER_COMPLEMENT_KO[p.minEl], h(1203)));
+    const placeLine = fill(careerPick(CAREER_MATCH_PLACE_KO, h(1009)));
+    const matchTip = fill(careerPick(CAREER_MATCH_TIP_KO, h(1103)));
+    const summaryMatch = fill(careerPick(CAREER_SUM_MATCH_KO, h(1619)));
+    const detailMatch = partnerLine + " " + strengthLine + " " + compLine + " " + placeLine + " " + matchTip;
+
+    /* 4. 승진·인정받는 시기 */
+    const q1 = fill(careerPick(CAREER_PROMO_W1_KO[bIdx], h(1211)));
+    const q2 = fill(careerPick(CAREER_PROMO_W2_KO[bIdx], h(1307)));
+    const q3 = fill(careerPick(CAREER_PROMO_TIP_KO[sIdx], h(1409))) + " " + fill(careerPick(CAREER_PROMO_BAND_KO[bIdx], h(1433)));
+    const q4 = fill(careerPick(CAREER_PROMO_SIGNAL_KO[band === "senior" ? 1 : 0], h(1451)));
+    const q5 = fill(careerPick(CAREER_PROMO_AVOID_KO, h(1499)));
+    const summaryStance = fill(careerPick(CAREER_SUM_STANCE_KO, h(1693)));
+    const detailStance = q1 + " " + q2 + " " + q3 + " " + q4 + " " + q5;
+
+    /* 5. 조심할 달 */
+    const c1 = fill(careerPick(CAREER_CAUTION_DETAIL_KO, h(1511)));
+    const c2 = fill(careerPick(CAREER_CAUTION_BAND_KO[bIdx], h(1543)));
+    const detailCaution = c1 + " " + c2;
+    const summaryAction = fill(careerPick(CAREER_SUM_ACTION_KO, h(1747)));
+
+    /* 한마디와 피할 행동 */
+    const m1 = fill(careerPick(CAREER_MSG1_KO, h(1601)));
+    const m2 = fill(careerPick(CAREER_MSG2_KO, h(1657)));
+    const m3 = fill(careerPick(CAREER_MSG3_KO, h(1711)));
+    const a1 = careerPick(CAREER_AVOID_STRENGTH_KO[sIdx], h(1811));
+    const a2 = careerPick(CAREER_AVOID_ELEM_KO, h(1801));
+    const a3 = fill(careerPick(CAREER_AVOID_CONCRETE_KO, h(1901)));
+    const recommendedMessages = [m1, m2, m3];
+    const avoidActions = [a1, a2, a3];
+
+    /* 핵심 요약 */
+    const sheetEnergy = fill(careerPick(CAREER_SHEET_ENERGY_KO, h(2039)));
+    const sheetMatch = fill(careerPick(CAREER_SHEET_MATCH_KO, h(2069)));
+    const sheetStance = fill(careerPick(CAREER_SHEET_STANCE_KO, h(2089)));
+    const previewSummaryLine = fill(careerPick(CAREER_PREVIEW_KO, h(2003)));
+
+    return {
+      ageBand: band,
+      summaryEnergy: summaryEnergy, detailEnergy: detailEnergy,
+      summaryTiming: summaryTiming, detailTiming: detailTiming,
+      summaryMatch: summaryMatch, detailMatch: detailMatch,
+      summaryStance: summaryStance, detailStance: detailStance,
+      detailCaution: detailCaution,
+      summaryAction: summaryAction,
+      sheetEnergyText: sheetEnergy, sheetMatchText: sheetMatch, sheetStanceText: sheetStance,
+      recommendedMessages: recommendedMessages, avoidActions: avoidActions,
+      previewSummaryLine: previewSummaryLine,
+      timingDisplay: W.w1
+    };
+  }
+
+  const SECTION_HINTS = {
+    energy: "힌트: 일간 오행과 강약으로 본 지금 직장의 흐름은 결제 후 상세 풀이에서 확인하세요.",
+    timing: "힌트: 절기 전환과 지지 합충 흐름에 따른 다음 자리의 시기는 결제 후 안내됩니다.",
+    match: "힌트: 내 일주·오행과 호흡이 맞는 곁에 둘 사람과 이야기 자리는 결제 후 확인하실 수 있습니다.",
+    stance: "힌트: 인정받는 시기와 주변의 신호를 구분하는 기준은 결제 후 열립니다.",
+    action: "힌트: 조심할 달과 바로 쓸 수 있는 한마디 3개, 피해야 할 행동 3개는 결제 후 표시됩니다."
+  };
+
+  const PAYMENT_AMOUNT = 19900;
+  const DEPOSIT_BANK_INFO = "KB국민은행 839202-04-142885 (예금주: (주)바이트빈)";
+  const TEST_PW_PREFIX = "00";
+
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "신용카드";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  const CAREER_DEFAULT_HEADINGS = {
+    sec2: "2. 이직 시기",
+    sec3: "3. 상사·동료 관계",
+    sec4: "4. 승진·인정받는 시기",
+    scope: "포함 범위: ① 지금 직장에서의 흐름 ② 이직 시기 ③ 상사·동료 관계 ④ 승진·인정받는 시기 ⑤ 조심할 달 + 기념 PDF"
+  };
+  const CAREER_SENIOR_HEADINGS = {
+    sec2: "2. 일자리를 옮기거나 새로 시작하는 시기",
+    sec3: "3. 함께 일하는 사람과의 관계",
+    sec4: "4. 인정받는 시기와 경험을 나누는 때",
+    scope: "포함 범위: ① 지금 직장에서의 흐름 ② 일자리를 옮기거나 새로 시작하는 시기 ③ 함께 일하는 사람과의 관계 ④ 인정받는 시기와 경험을 나누는 때 ⑤ 조심할 달 + 기념 PDF"
+  };
+  function syncCareerSeniorLabels(senior) {
+    const src = senior ? CAREER_SENIOR_HEADINGS : CAREER_DEFAULT_HEADINGS;
+    const h2 = document.getElementById("secHead2"); if (h2) h2.innerText = src.sec2;
+    const h3 = document.getElementById("secHead3"); if (h3) h3.innerText = src.sec3;
+    const h4 = document.getElementById("secHead4"); if (h4) h4.innerText = src.sec4;
+    const sc = document.getElementById("paywallScopeText"); if (sc) sc.innerText = src.scope;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isValidCalendarDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function getBirthDateInputError(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return "생년월일을 입력해 주세요.";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!m) return "생년월일 형식이 올바르지 않습니다. 연-월-일(예: 1990-02-22) 형식으로 입력해 주세요.";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900) return "생년월일은 1900년 1월 1일 이후 날짜로 입력해 주세요.";
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    if (!(dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da)) {
+      return "달력에 존재하지 않는 날짜입니다. 생년월일을 다시 확인해 주세요.";
+    }
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (dt.getTime() > todayUtc) {
+      return "미래 날짜는 생년월일로 입력할 수 없습니다. 오늘 이전 날짜를 입력해 주세요.";
+    }
+    return "";
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return false;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  function computeCareerAgeYears(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return 0;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  /* 나이 인간화: 만 17~19세 또는 만 70세 이상에게는 직장·퇴근을 전제로 한 시간대 표현을
+     중립적인 표현("저녁 시간")으로 바꾼다. 그 외 나이(20~69세)는 원문 그대로 둔다. */
+  function careerAgeHumanizeWording(text, ageYears) {
+    const age = Number(ageYears) || 0;
+    if (!((age >= 17 && age <= 19) || age >= 70)) return text;
+    return String(text)
+      .replace("퇴근 무렵", "저녁 무렵")
+      .replace("퇴근 후", "저녁 시간")
+      .replace("퇴근 뒤", "저녁 시간")
+      .replace("퇴근길", "저녁 시간");
+  }
+
+  function showInputError(message) {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = message;
+    el.style.display = "block";
+  }
+
+  function clearInputError() {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = "";
+    el.style.display = "none";
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    const heading = document.getElementById("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "지금 직장에서의 흐름" : "[무료 맛보기] 지금의 직장운 힌트";
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function syncFreePreviewVisibility() {
+    const previewBox = document.getElementById("freePreviewBox");
+    if (!previewBox) return;
+    previewBox.style.display = isReportUnlocked ? "none" : "block";
+  }
+
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate;
+  }
+
+  function clearDetailedDOM() {
+    document.getElementById("detailEnergy").innerText = "";
+    document.getElementById("detailTiming").innerText = "";
+    document.getElementById("detailMatch").innerText = "";
+    document.getElementById("detailStance").innerText = "";
+    document.getElementById("detailCaution").innerText = "";
+    document.getElementById("recommendedMessagesList").innerHTML = "";
+    document.getElementById("avoidActionsList").innerHTML = "";
+    document.getElementById("oneSheetTitle").innerText = "";
+    document.getElementById("sheetEnergy").innerHTML = "";
+    document.getElementById("sheetTiming").innerHTML = "";
+    document.getElementById("sheetMatch").innerHTML = "";
+    document.getElementById("sheetStance").innerHTML = "";
+    document.getElementById("sheetMessages").innerHTML = "";
+    document.getElementById("sheetAvoids").innerHTML = "";
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+
+    try {
+      sessionStorage.removeItem("saju_career_report_data");
+      sessionStorage.removeItem("saju_career_verified_payment");
+    } catch (e) {}
+
+    document.getElementById("userName").value = "";
+    document.getElementById("gender").value = "F";
+    document.getElementById("calendarType").value = "solar";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("birthHour").value = "unknown";
+
+    applyLockedSummaryHints();
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    clearInputError();
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    syncCareerSeniorLabels(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "직장운 확인하기" : "직장운 미리보기";
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  function formatFullDateWithWeekday(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth() + 1;
+    const d = dateObj.getDate();
+    const w = WEEKDAY_KR[dateObj.getDay()];
+    return y + "년 " + m + "월 " + d + "일(" + w + ")";
+  }
+
+  function getNameSeed(name) {
+    let total = 0;
+    const str = String(name || "");
+    for (let i = 0; i < str.length; i++) {
+      total += str.charCodeAt(i) * (i + 5);
+    }
+    return total;
+  }
+
+  /* 이름 검증: 숫자·기호만 입력된 이름 차단 */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "이름에는 한글이나 영문 등 글자를 1자 이상 포함해 주세요.";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "이름은 20자 이하로 입력해 주세요.";
+  const NAME_BLOCKED_ERROR = "이름에 사용할 수 없는 문자나 형식(<, >, @, script, 이메일 주소)이 포함되어 있습니다.";
+  const NAME_SPACES_ONLY_ERROR = "이름을 공백만으로 입력할 수 없습니다. 한글이나 영문 등 글자를 입력해 주세요.";
+  const NAME_REQUIRED_ERROR = "이름을 입력해 주세요.";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (trimmed === "") return raw.length > 0 ? NAME_SPACES_ONLY_ERROR : NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "성별 값이 올바르지 않습니다. 목록에서 다시 선택해 주세요.";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "양력/음력 값이 올바르지 않습니다. 목록에서 다시 선택해 주세요.";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "태어난 시간 값이 올바르지 않습니다. 목록에서 다시 선택해 주세요.";
+    }
+    return "";
+  }
+  function releasePayButton() {
+    const btn = document.getElementById("confirmPayBtn");
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "결제하기";
+    }
+  }
+
+  function getLivePreviewMismatchMessage() {
+    if (!currentReportData) return "";
+    const liveName = (document.getElementById("userName").value || "").trim() || "의뢰인";
+    const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const liveCalendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, liveCalendarType, document.getElementById("birthDate").value || "");
+    const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr);
+    if (liveSig !== reportSig) return "입력 정보가 바뀌었습니다. 미리보기를 다시 확인한 뒤 결제해 주세요.";
+    return "";
+  }
+  function applyLockedSummaryHints() {
+    const se = document.getElementById("summaryEnergy"); if (se) se.innerText = SECTION_HINTS.energy;
+    const st = document.getElementById("summaryTiming"); if (st) st.innerText = SECTION_HINTS.timing;
+    const sm = document.getElementById("summaryMatch"); if (sm) sm.innerText = SECTION_HINTS.match;
+    const ss = document.getElementById("summaryStance"); if (ss) ss.innerText = SECTION_HINTS.stance;
+    const sa = document.getElementById("summaryAction"); if (sa) sa.innerText = SECTION_HINTS.action;
+  }
+  function relockReportOnInputChange() {
+    if (!isReportUnlocked && !paidCustomerSignature) return;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem("saju_career_verified_payment");
+    } catch (e) {}
+    applyLockedSummaryHints();
+    syncFreePreviewVisibility();
+    clearDetailedDOM();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    syncPaidBanner();
+    syncCoreFlowHeading(false);
+    setActionButtonLabel(false);
+    syncCareerSeniorLabels(false);
+  }
+  function runPreview() {
+    const rawNameValue = document.getElementById("userName").value || "";
+    const rawNameInput = rawNameValue.trim();
+    const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const gender = genderCode === "M" ? "남성" : "여성";
+    const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const calendarLabel = calendarType === "lunar" ? "음력" : "양력";
+    const dateStr = document.getElementById("birthDate").value;
+    const hourVal = document.getElementById("birthHour").value;
+    const isHourUnknown = (hourVal === "unknown");
+
+    const previewValidationError = getNameValidationError(rawNameValue) || getSelectValidationError();
+    if (previewValidationError) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML = "";
+      document.getElementById("userSummaryTitle").innerText = "";
+      document.getElementById("sajuMetaText").innerText = "";
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      showInputError(previewValidationError);
+      alert(previewValidationError);
+      return;
+    }
+
+    const dateInputError = getBirthDateInputError(dateStr);
+    if (dateInputError) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML = "";
+      document.getElementById("userSummaryTitle").innerText = "";
+      document.getElementById("sajuMetaText").innerText = "";
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      showInputError(dateInputError);
+      alert(dateInputError);
+      return;
+    }
+    clearInputError();
+
+    if (isRestrictedUnder17(dateStr)) {
+      clearInputError();
+      const nameForRestricted = rawNameInput || "의뢰인";
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      syncFreePreviewVisibility();
+      document.getElementById("matchBadgeArea").innerHTML =
+        '<div class="tag-match">이용 제한 안내</div>';
+      document.getElementById("userSummaryTitle").innerText = nameForRestricted + "님 (" + gender + ")";
+      document.getElementById("sajuMetaText").innerText = "생년월일: " + calendarLabel + " " + dateStr + " · 만 17세 미만 풀이 제한";
+      document.getElementById("restrictedBox").style.display = "block";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const name = rawNameInput || "의뢰인";
+    const nextSig = normalizeIdentitySignature(name, genderCode, calendarType, dateStr);
+
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      resetToInitialScreen();
+      return;
+    }
+
+    clearDetailedDOM();
+
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const ddi = DDI_NAME[yJi];
+    const ganjiShort = CHEONGAN_KR[dGan] + JIJI_KR[dJi];
+    const dayGanJi = CHEONGAN[dGan] + JIJI[dJi];
+    const birthMonthGanJi = CHEONGAN[mGan] + JIJI[mJi];
+    const dayOhang = OHANG_BY_GAN[dGan] || "토(土)";
+    const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
+    const hourJiName = JIJI[((hourNum % 12) + 12) % 12];
+    const hourText = isHourUnknown ? "태어난 시: 모름" : "태어난 시: " + hourJiName + " 기준";
+    const birthDisplay = calendarLabel + " " + dateStr;
+
+    const sajuText =
+      "연 " + CHEONGAN[yGan] + JIJI[yJi] + " · 월 " + birthMonthGanJi +
+      " · 일 " + dayGanJi + "(" + dayOhang + ") · " + gender + " (" + hourText + ")";
+
+    const nameSeed = getNameSeed(name);
+    const ageYears = computeCareerAgeYears(dateStr);
+    const careerProfile = careerBuildProfile({
+      y: y, m: m, d: d, yGan: yGan, yJi: yJi, mGan: mGan, mJi: mJi,
+      dGan: dGan, dJi: dJi, dayCycle: dayCycle, hourNum: hourNum,
+      isHourUnknown: isHourUnknown, genderCode: genderCode, nameSeed: nameSeed,
+      ageYears: ageYears
+    });
+    const careerReading = buildCareerReadingKo(careerProfile);
+
+    currentReportData = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      ddi: ddi,
+      ganjiShort: ganjiShort,
+      dayGanJi: dayGanJi,
+      dayOhang: dayOhang,
+      hourText: hourText,
+      saju: sajuText,
+      previewSummaryLine: careerReading.previewSummaryLine,
+      summaryEnergy: careerReading.summaryEnergy,
+      detailEnergy: careerReading.detailEnergy,
+      summaryTiming: careerReading.summaryTiming,
+      detailTiming: careerReading.detailTiming,
+      timingDisplay: careerReading.timingDisplay,
+      summaryMatch: careerReading.summaryMatch,
+      detailMatch: careerReading.detailMatch,
+      summaryStance: careerReading.summaryStance,
+      detailStance: careerReading.detailStance,
+      detailCaution: careerReading.detailCaution,
+      ageBand: careerReading.ageBand,
+      summaryAction: careerReading.summaryAction,
+      sheetEnergyText: careerReading.sheetEnergyText,
+      sheetMatchText: careerReading.sheetMatchText,
+      sheetStanceText: careerReading.sheetStanceText,
+      recommendedMessages: careerReading.recommendedMessages,
+      avoidActions: careerReading.avoidActions
+    };
+
+    try {
+      sessionStorage.setItem("saju_career_report_data", JSON.stringify(currentReportData));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature === nextSig) {
+      renderReportToDOM(currentReportData, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    renderReportToDOM(currentReportData, false);
+    isReportUnlocked = false;
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
+    const resolvedGenderCode = data.genderCode || (genderLabel === "남성" ? "M" : "F");
+    const genderSelect = document.getElementById("gender");
+    if (genderSelect) genderSelect.value = resolvedGenderCode;
+    const calendarSelect = document.getElementById("calendarType");
+    if (calendarSelect && data.calendarType) calendarSelect.value = data.calendarType;
+    const isSeniorBand = data.ageBand === "senior";
+    syncCareerSeniorLabels(isSeniorBand);
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + '</div>';
+
+    document.getElementById("userSummaryTitle").innerText =
+      data.name + "님 (" + genderLabel + " · " + data.ddi + ") 직장운 풀이";
+    document.getElementById("sajuMetaText").innerText = data.saju;
+    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
+
+    if (!includeFullDetails) {
+      document.getElementById("summaryEnergy").innerText = SECTION_HINTS.energy;
+      document.getElementById("summaryTiming").innerText = SECTION_HINTS.timing;
+      document.getElementById("summaryMatch").innerText = SECTION_HINTS.match;
+      document.getElementById("summaryStance").innerText = SECTION_HINTS.stance;
+      document.getElementById("summaryAction").innerText = SECTION_HINTS.action;
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    document.getElementById("summaryEnergy").innerText = data.summaryEnergy;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("summaryMatch").innerText = data.summaryMatch;
+    document.getElementById("summaryStance").innerText = data.summaryStance;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
+
+    document.getElementById("detailEnergy").innerText = data.detailEnergy;
+    document.getElementById("detailTiming").innerText = data.detailTiming;
+    document.getElementById("detailMatch").innerText = data.detailMatch;
+    document.getElementById("detailStance").innerText = data.detailStance;
+    document.getElementById("detailCaution").innerText = data.detailCaution || "";
+
+    const msgListEl = document.getElementById("recommendedMessagesList");
+    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    msgListEl.innerHTML = msgs.map(function (txt, idx) {
+      return (
+        '<div class="msg-item">' +
+          '<div class="msg-text">' + escapeHtml(txt) + '</div>' +
+          '<button type="button" class="btn-copy" data-copy-msg="' + idx + '">복사</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    msgListEl.querySelectorAll(".btn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = Number(btn.getAttribute("data-copy-msg"));
+        copyTextSafely(msgs[i] || "", btn);
+      });
+    });
+
+    const avoidListEl = document.getElementById("avoidActionsList");
+    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    avoidListEl.innerHTML = avoids.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+
+    document.getElementById("oneSheetTitle").innerText = data.name + "님 직장운 핵심 요약";
+    document.getElementById("sheetEnergy").innerHTML =
+      "<strong>지금 직장에서의 흐름:</strong> " + escapeHtml(data.sheetEnergyText || "");
+    document.getElementById("sheetTiming").innerHTML =
+      "<strong>" + (isSeniorBand ? "일자리를 옮기거나 새로 시작하는 시기" : "이직 시기") + ":</strong> " + escapeHtml((data.summaryTiming || "").replace(/^한 줄 요약:\s*/, ""));
+    document.getElementById("sheetMatch").innerHTML =
+      "<strong>" + (isSeniorBand ? "함께 일하는 사람과의 관계" : "상사·동료 관계") + ":</strong> " + escapeHtml(data.sheetMatchText || "");
+    document.getElementById("sheetStance").innerHTML =
+      "<strong>" + (isSeniorBand ? "인정받는 시기와 경험을 나누는 때" : "승진·인정받는 시기") + ":</strong> " + escapeHtml(data.sheetStanceText || "");
+    document.getElementById("sheetMessages").innerHTML =
+      "<strong>직장에서 바로 쓸 수 있는 한마디 3개:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      msgs.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+      "</ul>";
+    document.getElementById("sheetAvoids").innerHTML =
+      "<strong>피해야 할 행동 3개:</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      avoids.map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function copyTextSafely(text, btnEl) {
+    if (!text) return;
+    const restoreBtn = function () {
+      if (!btnEl) return;
+      const prev = btnEl.innerText;
+      btnEl.innerText = "복사됨";
+      setTimeout(function () { btnEl.innerText = prev || "복사"; }, 1400);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(restoreBtn).catch(function () {
+        fallbackCopy(text, restoreBtn);
+      });
+    } else {
+      fallbackCopy(text, restoreBtn);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  /* ============================ 사주이모 소장용 기념품 PDF (표지 1장 + 전체 상세 풀이) ============================ */
+  var PDF_W = 1240;
+  var PDF_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_COVER_MUTED = "#7A634E";
+  var PDF_COVER_TITLE_COLOR = "#4A3321";
+  var PDF_COVER_DETAIL_COLOR = "#5C432D";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PDF_INK = "#2b231c";
+  var PDF_FONT = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+  var PDF_BRAND_TOP = "사주이모 · 전통사주 풀이";
+  var PDF_FOOTER_BRAND = "사주이모";
+  var PDF_DISCLAIMER = "이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.";
+  var PDF_PRODUCT_NAME = "직장운";
+  var PDF_FILE_LABEL = "직장운";
+  var PDF_FALLBACK_NAME = "의뢰인";
+  var PDF_SECTIONS = [
+    {
+      "title": "지금 직장에서의 흐름",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryEnergy",
+          "field": "summaryEnergy"
+        },
+        {
+          "type": "detail",
+          "id": "detailEnergy",
+          "field": "detailEnergy"
+        }
+      ]
+    },
+    {
+      "title": "이직 시기",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryTiming",
+          "field": "summaryTiming"
+        },
+        {
+          "type": "detail",
+          "id": "detailTiming",
+          "field": "detailTiming"
+        }
+      ]
+    },
+    {
+      "title": "상사·동료 관계",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryMatch",
+          "field": "summaryMatch"
+        },
+        {
+          "type": "detail",
+          "id": "detailMatch",
+          "field": "detailMatch"
+        }
+      ]
+    },
+    {
+      "title": "승진·인정받는 시기",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryStance",
+          "field": "summaryStance"
+        },
+        {
+          "type": "detail",
+          "id": "detailStance",
+          "field": "detailStance"
+        }
+      ]
+    },
+    {
+      "title": "조심할 달",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryAction",
+          "field": "summaryAction"
+        },
+        {
+          "type": "detail",
+          "id": "detailCaution",
+          "field": "detailCaution"
+        },
+        {
+          "type": "messages",
+          "id": "recommendedMessagesList",
+          "field": "recommendedMessages"
+        },
+        {
+          "type": "avoids",
+          "id": "avoidActionsList",
+          "field": "avoidActions"
+        }
+      ]
+    }
+  ];
+  var PDF_CARD_SPEC = {
+    "title": "직장운 핵심 요약",
+    "rows": [
+      {
+        "label": "지금 직장에서의 흐름",
+        "kind": "field",
+        "field": "sheetEnergyText"
+      },
+      {
+        "label": "이직 시기",
+        "kind": "dom",
+        "id": "summaryTiming",
+        "field": "summaryTiming",
+        "stripPrefix": "한 줄 요약:"
+      },
+      {
+        "label": "상사·동료 관계",
+        "kind": "field",
+        "field": "sheetMatchText"
+      },
+      {
+        "label": "승진·인정받는 시기",
+        "kind": "field",
+        "field": "sheetStanceText"
+      },
+      {
+        "label": "직장에서 바로 쓸 수 있는 한마디 3개",
+        "kind": "items",
+        "id": "recommendedMessagesList",
+        "field": "recommendedMessages",
+        "numbered": true
+      },
+      {
+        "label": "피해야 할 행동 3개",
+        "kind": "items",
+        "id": "avoidActionsList",
+        "field": "avoidActions",
+        "numbered": false
+      }
+    ]
+  };
+  var PDF_CARD_SPEC_SENIOR = {
+    "title": "직장운 핵심 요약",
+    "rows": [
+      {
+        "label": "지금 직장에서의 흐름",
+        "kind": "field",
+        "field": "sheetEnergyText"
+      },
+      {
+        "label": "일자리를 옮기거나 새로 시작하는 시기",
+        "kind": "dom",
+        "id": "summaryTiming",
+        "field": "summaryTiming",
+        "stripPrefix": "한 줄 요약:"
+      },
+      {
+        "label": "함께 일하는 사람과의 관계",
+        "kind": "field",
+        "field": "sheetMatchText"
+      },
+      {
+        "label": "인정받는 시기와 경험을 나누는 때",
+        "kind": "field",
+        "field": "sheetStanceText"
+      },
+      {
+        "label": "직장에서 바로 쓸 수 있는 한마디 3개",
+        "kind": "items",
+        "id": "recommendedMessagesList",
+        "field": "recommendedMessages",
+        "numbered": true
+      },
+      {
+        "label": "피해야 할 행동 3개",
+        "kind": "items",
+        "id": "avoidActionsList",
+        "field": "avoidActions",
+        "numbered": false
+      }
+    ]
+  };
+  var PDF_MARGIN_X = 96;
+  var PDF_BODY_TOP = 128;
+  var PDF_BODY_BOTTOM = 1592;
+  var PDF_DISCLAIMER_Y = 1622;
+  var PDF_FOOTER_RULE_Y = 1640;
+  var PDF_FOOTER_TEXT_Y = 1666;
+  var PDF_NO_LINE_START = "、。，．・：；？！,.;:!?)]}）］｝〕〉》」』】”’";
+  var PDF_NO_LINE_END = "([{（［｛〔〈《「『【“‘";
+  var PDF_HEADING_STYLE = { font: "bold 33px " + PDF_FONT, lh: 46, color: PDF_BROWN, spaceBefore: 28, spaceAfter: 8 };
+  var PDF_SUMMARY_STYLE = { font: "bold 24px " + PDF_FONT, lh: 36, color: "#735538", spaceBefore: 0, spaceAfter: 6 };
+  var PDF_DETAIL_STYLE = { font: "25px " + PDF_FONT, lh: 39, color: PDF_INK, spaceBefore: 0, spaceAfter: 12 };
+  var PDF_MSGITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_BULLETITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDLABEL_STYLE = { font: "bold 23px " + PDF_FONT, lh: 34, color: PDF_BROWN, spaceBefore: 10, spaceAfter: 2 };
+  var PDF_CARDTEXT_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDITEM_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 6 };
+
+  function pdfPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function pdfCoverDateText(d) {
+    var y = d.getFullYear(), mo = d.getMonth() + 1, da = d.getDate(); var h = d.getHours(), mi = d.getMinutes(); var period = h < 12 ? "오전" : (h < 18 ? "오후" : (h < 21 ? "저녁" : "밤")); var h12 = h % 12; if (h12 === 0) h12 = 12; return "풀이한 날 " + y + "년 " + mo + "월 " + da + "일 " + period + " " + h12 + "시 " + mi + "분";
+  }
+
+  function pdfFooterDateText(d) {
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  function pdfCoverTitle(name) {
+    return name + "님의 " + PDF_PRODUCT_NAME;
+  }
+
+  function pdfCoverBirthText(data) {
+    var p = pdfParseDateStr(data); if (p) { var lunar = !!(data && (data.calendarType === "lunar" || data.calendarLabel === "음력")); return p.y + "년 " + p.m + "월 " + p.d + "일생" + (lunar ? " (음력)" : ""); } return pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+  }
+
+  function pdfCoverDedication1(name) {
+    return "이 풀이는 " + name + "님 한 분을 위해 만들었습니다.";
+  }
+
+  function pdfCoverDedication2(name) {
+    return "오래 간직해 주세요.";
+  }
+
+  function pdfParseDateStr(data) {
+    var ds = pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds);
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCleanText(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/\u00A0/g, " ").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
+  }
+
+  function pdfHtmlToText(html) {
+    var s = String(html || "");
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "\n");
+    s = s.replace(/<\/(p|div|li|h[1-6])>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+    s = s.replace(/[ \t]+/g, " ").replace(/\n\s+/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    return s;
+  }
+
+  function pdfDomText(id) {
+    try {
+      if (!id) return "";
+      var el = document.getElementById(id);
+      if (!el) return "";
+      var t = "";
+      if (typeof el.innerText === "string") t = el.innerText;
+      if (!t && typeof el.textContent === "string") t = el.textContent;
+      if (!t && el.innerHTML) t = pdfHtmlToText(el.innerHTML);
+      return pdfCleanText(t);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function pdfPick(id, fallback) {
+    var domText = pdfDomText(id);
+    if (domText) return domText;
+    return pdfCleanText(fallback);
+  }
+
+  function pdfPickList(domItems, dataItems) {
+    if (domItems && domItems.length) return domItems;
+    return Array.isArray(dataItems) ? dataItems : [];
+  }
+
+  function pdfDomHeadings() {
+    var out = [];
+    try {
+      if (document.querySelectorAll) {
+        var nodes = document.querySelectorAll("#lockedContent h4");
+        if (nodes && nodes.length) {
+          for (var i = 0; i < nodes.length; i++) {
+            var t = pdfCleanText(nodes[i].textContent || nodes[i].innerText || "");
+            if (t) out.push(t);
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomMsgTexts(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "recommendedMessagesList");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /class="msg-text"[^>]*>([\s\S]*?)<\/div>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomListItems(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /<li[^>]*>([\s\S]*?)<\/li>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfStripPrefix(text, prefix) {
+    var s = String(text === undefined || text === null ? "" : text).trim();
+    var p = String(prefix || "");
+    if (p && s.indexOf(p) === 0) {
+      return s.slice(p.length).replace(/^\s+/, "");
+    }
+    return s;
+  }
+
+  function pdfIsCjk(ch) {
+    var c = ch.charCodeAt(0);
+    return (
+      (c >= 0x1100 && c <= 0x11FF) ||
+      (c >= 0x2E80 && c <= 0x9FFF) ||
+      (c >= 0xAC00 && c <= 0xD7AF) ||
+      (c >= 0xF900 && c <= 0xFAFF) ||
+      (c >= 0xFF00 && c <= 0xFF60) ||
+      (c >= 0x3000 && c <= 0x30FF)
+    );
+  }
+
+  function pdfIsHangul(ch) {
+    var c = ch.charCodeAt(0);
+    return (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F);
+  }
+
+  function pdfSplitUnits(text) {
+    var units = [];
+    var buf = "";
+    function flushBuf() {
+      if (buf !== "") {
+        units.push(buf);
+        buf = "";
+      }
+    }
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === "\n") {
+        flushBuf();
+        units.push("\n");
+        continue;
+      }
+      if (ch === " " || ch === "\t") {
+        flushBuf();
+        units.push(" ");
+        continue;
+      }
+      if (pdfIsHangul(ch)) {
+        // Korean is wrapped by word (eojeol); a word wider than the line is hard-broken later.
+        buf += ch;
+      } else if (pdfIsCjk(ch)) {
+        flushBuf();
+        units.push(ch);
+      } else {
+        buf += ch;
+      }
+    }
+    flushBuf();
+    return units;
+  }
+
+  function pdfWrapText(ctx, text, maxWidth) {
+    var paragraphs = String(text === undefined || text === null ? "" : text).replace(/\r/g, "").split("\n");
+    var result = [];
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p];
+      if (para === "") {
+        continue;
+      }
+      var units = pdfSplitUnits(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        if (unit === "\n") {
+          if (line !== "") result.push(line.replace(/\s+$/, ""));
+          line = "";
+          continue;
+        }
+        if (unit === " ") {
+          if (line === "") continue;
+          line += " ";
+          continue;
+        }
+        if (ctx.measureText(unit).width > maxWidth) {
+          // A single word is wider than the line: hard-break it character by character.
+          if (line !== "") {
+            result.push(line.replace(/\s+$/, ""));
+            line = "";
+          }
+          for (var ci = 0; ci < unit.length; ci++) {
+            var chTest = line + unit.charAt(ci);
+            if (line !== "" && ctx.measureText(chTest).width > maxWidth) {
+              result.push(line);
+              line = unit.charAt(ci);
+            } else {
+              line = chTest;
+            }
+          }
+          continue;
+        }
+        var test = line + unit;
+        if (line !== "" && ctx.measureText(test).width > maxWidth) {
+          if (PDF_NO_LINE_START.indexOf(unit.charAt(0)) !== -1) {
+            // Punctuation that cannot begin a line stays at the end of the previous line.
+            result.push(test.replace(/\s+$/, ""));
+            line = "";
+            continue;
+          }
+          var carry = "";
+          var last = line.charAt(line.length - 1);
+          if (line.length > 1 && PDF_NO_LINE_END.indexOf(last) !== -1) {
+            carry = last;
+            line = line.slice(0, -1);
+          }
+          result.push(line.replace(/\s+$/, ""));
+          line = carry + unit;
+        } else {
+          line = test;
+        }
+      }
+      if (line !== "") result.push(line.replace(/\s+$/, ""));
+    }
+    return result;
+  }
+
+  function pdfSplitSentences(text) {
+    var s = String(text === undefined || text === null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      buf += ch;
+      var isEnd = (ch === "." || ch === "!" || ch === "?" || ch === "\u3002" || ch === "\uFF01" || ch === "\uFF1F");
+      if (isEnd) {
+        var next = (i + 1 < s.length) ? s.charAt(i + 1) : "";
+        if (next === "" || next === " ") {
+          while (i + 1 < s.length && /[\"”』）)\]」]/.test(s.charAt(i + 1))) {
+            i += 1;
+            buf += s.charAt(i);
+          }
+          out.push(buf.trim());
+          buf = "";
+        }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function pdfFitFontSizeLines(ctx, lines, weight, startSize, maxWidth, minSize) {
+    var size = startSize;
+    while (true) {
+      ctx.font = (weight ? weight + " " : "") + size + "px " + PDF_FONT;
+      var ok = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (ctx.measureText(lines[i]).width > maxWidth) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok || size <= minSize) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function pdfFitFontSize(ctx, text, weight, startSize, maxWidth, minSize) {
+    return pdfFitFontSizeLines(ctx, [text], weight, startSize, maxWidth, minSize);
+  }
+
+  function pdfBuildCoverCanvas(data, now) {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+
+    // 1. soft light beige background filling 100% of the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+
+    // 2. double thin crisp brown border (outer / inner), matching the sample cover
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var centerX = PDF_W / 2;
+    var maxTextW = 0.84 * PDF_W;
+    ctx.textAlign = "center";
+
+    // 3. top small muted brown text (y = 0.19H)
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 30px " + PDF_FONT;
+    ctx.fillText(PDF_BRAND_TOP, centerX, 0.19 * PDF_H);
+
+    // 4. center large bold dark brown title: {name} + product name (y = 0.32H)
+    var title = pdfCoverTitle(name);
+    var titleSize = pdfFitFontSize(ctx, title, "bold", 72, maxTextW, 26);
+    ctx.font = "bold " + titleSize + "px " + PDF_FONT;
+    ctx.fillStyle = PDF_COVER_TITLE_COLOR;
+    var titleLines = pdfWrapText(ctx, title, maxTextW);
+    var titleLh = Math.round(titleSize * 1.22);
+    var titleY = 0.32 * PDF_H;
+    var titleStartY = titleY - (titleLines.length - 1) * titleLh / 2;
+    for (var i = 0; i < titleLines.length; i++) {
+      ctx.fillText(titleLines[i], centerX, titleStartY + i * titleLh);
+    }
+
+    // 5. buyer birth date, medium brown (y = 0.385H)
+    ctx.fillStyle = PDF_COVER_DETAIL_COLOR;
+    ctx.font = "400 36px " + PDF_FONT;
+    ctx.fillText(pdfCoverBirthText(data || {}), centerX, 0.385 * PDF_H);
+
+    // 6. reading generated date and time with prefix, medium brown (y = 0.425H)
+    ctx.font = "400 33px " + PDF_FONT;
+    ctx.fillText(pdfCoverDateText(now), centerX, 0.425 * PDF_H);
+
+    // 7. two-line dedication at the bottom, small muted brown (y = 0.84H / 0.875H)
+    var ded1 = pdfCoverDedication1(name);
+    var ded2 = pdfCoverDedication2(name);
+    var dedSize = pdfFitFontSizeLines(ctx, [ded1, ded2], "", 32, maxTextW, 20);
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 " + dedSize + "px " + PDF_FONT;
+    ctx.fillText(ded1, centerX, 0.84 * PDF_H);
+    ctx.fillText(ded2, centerX, 0.875 * PDF_H);
+
+    ctx.textAlign = "left";
+    return canvas;
+  }
+
+  function pdfCreateBodyPage() {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+    // Unified body page style: same beige background and double brown border as the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+    return { canvas: canvas, ctx: ctx };
+  }
+
+  function pdfCollectBlocks(data) {
+    data = data || {};
+    var blocks = [];
+    var secs = PDF_SECTIONS || [];
+    var titles = [];
+    for (var t = 0; t < secs.length; t++) titles.push(secs[t].title);
+
+    var headings = pdfDomHeadings();
+    if (headings.length === titles.length) {
+      for (var h = 0; h < headings.length; h++) {
+        var cleaned = String(headings[h]).replace(/^\s*[0-9０-９]+\s*[.)．、:：]\s*/, "").trim();
+        if (cleaned) titles[h] = cleaned;
+      }
+    }
+
+    var number = 0;
+    function addHeading(title) {
+      number += 1;
+      blocks.push({ kind: "heading", text: number + ". " + title });
+    }
+
+    for (var s = 0; s < secs.length; s++) {
+      addHeading(titles[s]);
+      var bl = secs[s].blocks || [];
+      for (var b = 0; b < bl.length; b++) {
+        var spec = bl[b];
+        if (spec.type === "summary") {
+          var st = pdfPick(spec.id, data[spec.field]);
+          if (st) blocks.push({ kind: "summary", text: st });
+        } else if (spec.type === "detail") {
+          var dt = pdfPick(spec.id, data[spec.field]);
+          if (dt) blocks.push({ kind: "detail", text: dt });
+        } else if (spec.type === "messages" || spec.type === "avoids") {
+          var domItems = (spec.type === "messages") ? pdfDomMsgTexts(spec.id) : pdfDomListItems(spec.id);
+          var items = pdfPickList(domItems, data[spec.field]);
+          for (var k = 0; k < items.length; k++) {
+            var it = pdfCleanText(items[k]);
+            if (!it) continue;
+            if (spec.type === "messages") {
+              blocks.push({ kind: "msgitem", index: k + 1, text: it });
+            } else {
+              blocks.push({ kind: "bulletitem", text: it });
+            }
+          }
+        }
+      }
+    }
+
+    /* Final numbered section: the one-sheet summary card inside #lockedContent */
+    var cardSpec = (data && data.ageBand === "senior") ? PDF_CARD_SPEC_SENIOR : PDF_CARD_SPEC;
+    if (cardSpec && cardSpec.rows && cardSpec.rows.length) {
+      addHeading(cardSpec.title);
+      var rows = cardSpec.rows;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        if (row.kind === "items") {
+          var domList = pdfDomListItems(row.id || "");
+          var arr = pdfPickList(domList, data[row.field]);
+          blocks.push({ kind: "cardlabel", text: row.label });
+          for (var m = 0; m < arr.length; m++) {
+            var itemText = pdfCleanText(arr[m]);
+            if (!itemText) continue;
+            blocks.push({ kind: "carditem", index: row.numbered ? (m + 1) : 0, text: itemText });
+          }
+          continue;
+        }
+        var val = "";
+        if (row.kind === "field") {
+          val = pdfCleanText(data[row.field]);
+        } else {
+          val = pdfPick(row.id, data[row.field]);
+        }
+        if (row.stripPrefix) {
+          val = pdfStripPrefix(val, row.stripPrefix);
+        }
+        if (!val) continue;
+        blocks.push({ kind: "cardlabel", text: row.label });
+        blocks.push({ kind: "cardtext", text: val });
+      }
+    }
+    return blocks;
+  }
+
+  function pdfBuildChunks(measureCtx, blocks) {
+    var chunks = [];
+    var contentW = PDF_W - PDF_MARGIN_X * 2;
+    var itemX = PDF_MARGIN_X + 10;
+
+    function pushHeading(text) {
+      var style = PDF_HEADING_STYLE;
+      measureCtx.font = style.font;
+      var lines = pdfWrapText(measureCtx, text, contentW);
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+      chunks.push({
+        kind: "heading", lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter, keepWithNext: true
+      });
+    }
+
+    function pushParagraph(kind, text, style, noSplit) {
+      var sentences = noSplit ? [String(text)] : pdfSplitSentences(text);
+      for (var i = 0; i < sentences.length; i++) {
+        measureCtx.font = style.font;
+        var lines = pdfWrapText(measureCtx, sentences[i], contentW);
+        if (!lines.length) continue;
+        var lined = [];
+        for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+        chunks.push({
+          kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+          spaceBefore: (i === 0) ? style.spaceBefore : 0,
+          spaceAfter: (i === sentences.length - 1) ? style.spaceAfter : 0
+        });
+      }
+    }
+
+    function pushItem(kind, prefix, text, style) {
+      measureCtx.font = style.font;
+      var prefixW = measureCtx.measureText(prefix).width;
+      var wrapW = contentW - 10 - prefixW;
+      var lines = pdfWrapText(measureCtx, prefix + text, wrapW);
+      if (!lines.length) return;
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) {
+        lined.push({ text: lines[l], x: (l === 0) ? itemX : itemX + prefixW });
+      }
+      chunks.push({
+        kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter
+      });
+    }
+
+    for (var i = 0; i < blocks.length; i++) {
+      var blk = blocks[i];
+      if (blk.kind === "heading") {
+        pushHeading(blk.text);
+      } else if (blk.kind === "summary") {
+        pushParagraph("summary", blk.text, PDF_SUMMARY_STYLE);
+      } else if (blk.kind === "detail") {
+        pushParagraph("detail", blk.text, PDF_DETAIL_STYLE);
+      } else if (blk.kind === "msgitem") {
+        pushItem("msgitem", blk.index + ") ", blk.text, PDF_MSGITEM_STYLE);
+      } else if (blk.kind === "bulletitem") {
+        pushItem("bulletitem", "\u2022 ", blk.text, PDF_BULLETITEM_STYLE);
+      } else if (blk.kind === "cardlabel") {
+        pushParagraph("cardlabel", blk.text, PDF_CARDLABEL_STYLE, true);
+      } else if (blk.kind === "cardtext") {
+        pushParagraph("cardtext", blk.text, PDF_CARDTEXT_STYLE);
+      } else if (blk.kind === "carditem") {
+        if (blk.index > 0) {
+          pushItem("carditem", blk.index + ") ", blk.text, PDF_CARDITEM_STYLE);
+        } else {
+          pushItem("carditem", "\u2022 ", blk.text, PDF_CARDITEM_STYLE);
+        }
+      }
+    }
+    return chunks;
+  }
+
+  function pdfFlowBodyPages(chunks, firstBodyPage) {
+    var pages = [];
+    var cur = null;
+    var y = 0;
+
+    function startPage(initial) {
+      cur = initial || pdfCreateBodyPage();
+      pages.push(cur);
+      y = PDF_BODY_TOP;
+    }
+    function canFit(yStart, chunk) {
+      if (!chunk.lines.length) return true;
+      return (yStart + (chunk.lines.length - 1) * chunk.lh) <= PDF_BODY_BOTTOM;
+    }
+    startPage(firstBodyPage);
+
+    for (var i = 0; i < chunks.length; i++) {
+      var chunk = chunks[i];
+      if (!chunk.lines.length) continue;
+
+      var yWithSpace = (y > PDF_BODY_TOP) ? (y + chunk.spaceBefore) : y;
+      var needBreak = false;
+
+      if (!canFit(yWithSpace, chunk) && y > PDF_BODY_TOP) {
+        needBreak = true;
+      }
+      if (!needBreak && chunk.keepWithNext && i + 1 < chunks.length) {
+        var next = chunks[i + 1];
+        var yAfterHeading = yWithSpace + chunk.lines.length * chunk.lh + (chunk.spaceAfter || 0);
+        var firstNextLines = Math.min(next.lines.length, 2);
+        if (yAfterHeading + (firstNextLines - 1) * next.lh > PDF_BODY_BOTTOM) {
+          if (y > PDF_BODY_TOP) needBreak = true;
+        }
+      }
+      if (needBreak) {
+        startPage();
+        yWithSpace = y;
+      }
+
+      y = yWithSpace;
+      for (var li = 0; li < chunk.lines.length; li++) {
+        if (li > 0 && y > PDF_BODY_BOTTOM) {
+          startPage();
+          y = PDF_BODY_TOP;
+        }
+        var ctx = cur.ctx;
+        ctx.fillStyle = chunk.color;
+        ctx.font = chunk.font;
+        ctx.textAlign = "left";
+        ctx.fillText(chunk.lines[li].text, chunk.lines[li].x, y);
+        if (chunk.kind === "heading" && li === chunk.lines.length - 1) {
+          ctx.strokeStyle = "#D8C6B2";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(PDF_MARGIN_X, y + 14);
+          ctx.lineTo(PDF_W - PDF_MARGIN_X, y + 14);
+          ctx.stroke();
+        }
+        y += chunk.lh;
+      }
+      y += chunk.spaceAfter;
+    }
+    return pages;
+  }
+
+  function pdfDrawBodyFooters(bodyPages, totalPages, data, footerDate) {
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var leftText = name + " \u00B7 " + footerDate + " \u00B7 " + PDF_FOOTER_BRAND;
+    for (var i = 0; i < bodyPages.length; i++) {
+      var ctx = bodyPages[i].ctx;
+      if (i === bodyPages.length - 1) {
+        // Reference disclaimer at the bottom of the last body page, above the footer
+        ctx.fillStyle = "#7a6450";
+        var disclaimerSize = pdfFitFontSize(ctx, PDF_DISCLAIMER, "", 20, PDF_W - PDF_MARGIN_X * 2, 14);
+        ctx.font = disclaimerSize + "px " + PDF_FONT;
+        ctx.textAlign = "center";
+        ctx.fillText(PDF_DISCLAIMER, PDF_W / 2, PDF_DISCLAIMER_Y);
+        ctx.textAlign = "left";
+      }
+      ctx.strokeStyle = "#D8C6B2";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.lineTo(PDF_W - PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7a6450";
+      ctx.font = "22px " + PDF_FONT;
+      ctx.textAlign = "left";
+      ctx.fillText(leftText, PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "right";
+      ctx.fillText((i + 2) + " / " + totalPages, PDF_W - PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "left";
+    }
+  }
+
+  function renderSouvenirPdfPages(data) {
+    if (!data) {
+      throw new Error("Report data unavailable");
+    }
+    var now = new Date();
+    var coverCanvas = pdfBuildCoverCanvas(data, now);
+
+    var blocks = pdfCollectBlocks(data);
+    var firstBodyPage = pdfCreateBodyPage();
+    var chunks = pdfBuildChunks(firstBodyPage.ctx, blocks);
+    var bodyPages = pdfFlowBodyPages(chunks, firstBodyPage);
+    var totalPages = 1 + bodyPages.length;
+    pdfDrawBodyFooters(bodyPages, totalPages, data, pdfFooterDateText(now));
+
+    var canvases = [coverCanvas];
+    for (var i = 0; i < bodyPages.length; i++) {
+      canvases.push(bodyPages[i].canvas);
+    }
+    return canvases;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64Part = String(dataUrl || "").split(",")[1] || "";
+    const binaryStr = atob(base64Part);
+    const len = binaryStr.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function buildPdfWithEmbeddedJpegPages(pageImages) {
+    const pageW = 595;
+    const pageH = 842;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+    const pageCount = pageImages.length;
+    const encoder = new TextEncoder();
+
+    const chunks = [];
+    let totalLen = 0;
+    const offsets = {};
+
+    function pushChunk(data) {
+      const arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function beginObj(num) {
+      offsets[num] = totalLen;
+      pushChunk(num + " 0 obj\n");
+    }
+    function endObj() {
+      pushChunk("endobj\n");
+    }
+
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    const kids = [];
+    for (let pi = 0; pi < pageCount; pi++) {
+      kids.push((3 + pi * 3) + " 0 R");
+    }
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (let i = 0; i < pageCount; i++) {
+      const img = pageImages[i];
+      const jpegBytes = img.bytes;
+      const imgWidth = img.width;
+      const imgHeight = img.height;
+      const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      const drawW = (imgWidth * scale).toFixed(2);
+      const drawH = (imgHeight * scale).toFixed(2);
+      const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      const contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      const contentBytes = encoder.encode(contentStr);
+
+      const pageObj = 3 + i * 3;
+      const imgObj = 4 + i * 3;
+      const contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    const xrefOffset = totalLen;
+    const objCount = 2 + pageCount * 3;
+    let tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (let n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    const merged = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
+    }
+    return merged;
+  }
+
+  function downloadCareerOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("결제 완료 후 소장용 기념품 PDF를 다운로드하실 수 있습니다.");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || PDF_FALLBACK_NAME).replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    const fileName = safeName + "_직장운_사주이모.pdf";
+
+    try {
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pageImages = [];
+      for (let pi = 0; pi < canvases.length; pi++) {
+        const jpegDataUrl = canvases[pi].toDataURL("image/jpeg", 0.92);
+        pageImages.push({ bytes: dataUrlToUint8Array(jpegDataUrl), width: canvases[pi].width, height: canvases[pi].height });
+      }
+      const pdfBytes = buildPdfWithEmbeddedJpegPages(pageImages);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try {
+            window.open(blobUrl, "_blank", "noopener");
+          } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () {
+        URL.revokeObjectURL(blobUrl);
+      }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) + "KB · 표지 1장 + 상세 풀이 " + (canvases.length - 1) + "페이지, 총 " + canvases.length + "페이지)를 생성해 다운로드를 실행했습니다. 소장용 기념품으로 오래 보관해 주세요.";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
+      }
+    }
+  }
+
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "KB국민은행";
+    const bankPrefixMap = {
+      "KB국민은행": "990",
+      "신한은행": "880",
+      "NH농협은행": "770",
+      "우리은행": "660"
+    };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "테스트 가상계좌: " + bankName + " " + prefix + "-839202-04-142885 (예금주: (주)바이트빈)";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "무통장입금(가상계좌) 및 현금영수증 안내";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "계좌이체 및 현금영수증 안내";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    if (isReportUnlocked) { return; }
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      showInputError(liveNameError);
+      alert(liveNameError);
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      showInputError(liveSelectError);
+      alert(liveSelectError);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 직장운 미리보기를 조회해 주세요.");
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("만 17세 미만(남녀 모두)은 직장운 풀이가 제공되지 않습니다.");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
+    const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
+    document.getElementById("modalBuyerInfo").innerText =
+      "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
+    syncPaymentPanels();
+    if (!isReportUnlocked) {
+      const confirmBtn = document.getElementById("confirmPayBtn");
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = "결제하기";
+      }
+    }
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "신용카드";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    if (isPaying || isReportUnlocked) return;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      showInputError(liveNameError);
+      alert(liveNameError);
+      releasePayButton();
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      showInputError(liveSelectError);
+      alert(liveSelectError);
+      releasePayButton();
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      releasePayButton();
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 직장운 미리보기를 조회해 주세요.");
+      releasePayButton();
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("만 17세 미만(남녀 모두)은 직장운 풀이가 제공되지 않습니다.");
+      releasePayButton();
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      releasePayButton();
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        releasePayButton();
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        releasePayButton();
+        return;
+      }
+      extraInfo = "간편결제 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        releasePayButton();
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      releasePayButton();
+      return;
+    }
+
+    isPaying = true;
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제 처리 중...";
+
+    const orderId = "CAREER_KO_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr
+    );
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem("saju_career_report_data", JSON.stringify(currentReportData));
+      sessionStorage.setItem("saju_career_verified_payment", JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("결제가 완료되었습니다. 전체 직장운 상세 풀이가 열렸습니다.");
+
+    isPaying = false;
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "결제하기";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "남성" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr
+      );
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) {
+        resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "이용약관 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 생년월일 및 선택 정보를 바탕으로 사주 분석 및 직장운 풀이 콘텐츠를 웹 화면과 기념 PDF 형태로 제공합니다. 만 17세 미만(남녀 모두)은 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 사주 풀이는 전통 명리·데이터 기반 참고 정보이며 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
+        "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com";
+    } else {
+      titleEl.innerText = "개인정보처리방침 ((주) 바이트빈)";
+      bodyEl.innerText =
+        "1. 수집 항목\n사주 풀이 제공, 결제 처리 및 고객 문의 응대를 위해 이름(닉네임), 성별, 생년월일, 출생시간(선택), 결제 주문 정보, 현금영수증 신청 정보, 문의 시 연락처·이메일을 수집할 수 있습니다.\n\n" +
+        "2. 이용 목적\n사주·운세 리포트 생성 및 제공, 결제 확인·환불 대응, 현금영수증 발급 및 거래 확인, 고객 문의 응대 및 서비스 안정화.\n\n" +
+        "3. 개인정보 처리 위탁 안내\n회사는 원활한 전자결제 처리를 위해 아래와 같이 결제 업무를 위탁하고 있습니다.\n· 수탁업체: (주)코리아포트원(포트원) 및 계약된 전자지급결제대행사(PG)\n· 위탁업무: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 간편결제 처리와 정산 연동\n\n" +
+        "4. 보유 및 이용 기간\n서비스 제공 목적 달성 시 또는 관계 법령에 따른 거래 기록 보관 기간 동안 관리하며, 파기 대상 정보는 안전하게 삭제합니다.\n\n" +
+        "5. 문의처\n(주) 바이트빈 개인정보 문의: bytebean.contact@gmail.com";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadCareerOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+    const relockControlIds = ["userName", "gender", "calendarType", "birthDate", "birthHour", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    const relockControls = [];
+    relockControlIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(function (el) {
+      el.addEventListener("input", relockReportOnInputChange);
+      el.addEventListener("change", relockReportOnInputChange);
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem("saju_career_verified_payment");
+      const savedReportRaw = sessionStorage.getItem("saju_career_report_data");
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          !getBirthDateInputError(savedReport.dateStr) &&
+          !isRestrictedUnder17(savedReport.dateStr)
+        ) {
+          currentReportData = savedReport;
+          if (savedReport.name) document.getElementById("userName").value = savedReport.name;
+          if (savedReport.genderCode) {
+            document.getElementById("gender").value = savedReport.genderCode;
+          } else if (savedReport.gender) {
+            document.getElementById("gender").value = savedReport.gender === "남성" ? "M" : "F";
+          }
+          if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
+          if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
+          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {
+      console.error("결제 상태 복원 중 오류:", e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
