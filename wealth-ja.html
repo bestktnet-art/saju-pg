@@ -296,7 +296,7 @@
       <strong>バイトビーン（ByteBean）</strong> | 代表：ファン・チョルウ<br>
       事業者登録番号：371-03-04592 | 通信販売業届出：届出準備中<br>
       所在地：ソウル特別市 江南区 ジャゴクロ 101、ラミアン江南ヒルズ商店街 1階 101号（ジャゴク洞）<br>
-      お問い合わせ：bytebean.contact@gmail.com | 電話：+82 10-9878-9918
+      お問い合わせ：bytebean.contact@gmail.com
     </div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">利用規約</button>
@@ -706,49 +706,49 @@
 
     const name = String(nameRaw || "").trim();
     if (!name) {
-      fieldErrors.userName = "ニックネームが空欄です。お名前やニックネームをご入力ください（本名は必要ありません）。";
+      fieldErrors.userName = "ニックネームが空欄です。ニックネームを入力してください（本名は必要ありません）。";
     } else if (/[<>@]|script|javascript:|[^\s@]+@[^\s@]+\.[^\s@]+/i.test(name)) {
-      fieldErrors.userName = "ニックネームには <、>、@、script などの文字やメールアドレスは使えません。";
+      fieldErrors.userName = "ニックネームには <、>、@、script などの文字やメールアドレスは使えません。別のニックネームを入力してください。";
     } else if (!/[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(name)) {
-      fieldErrors.userName = "お名前には文字を1文字以上含めてください。";
+      fieldErrors.userName = "お名前には文字を1文字以上含めて入力してください。";
     } else if (Array.from(name).length > NAME_MAX_LENGTH) {
-      fieldErrors.userName = "ニックネームは20文字以内でご入力ください。";
+      fieldErrors.userName = "ニックネームは20文字以内で入力してください。";
     }
 
     // 選択値（性別・新暦/旧暦・出生時刻）は許可された値のみ通す。
     if (genderRaw !== "M" && genderRaw !== "F") {
-      fieldErrors.gender = "性別の選択値が正しくありません。もう一度お選びください。";
+      fieldErrors.gender = "性別が選択されていません。性別を選択してください。";
     }
     if (calendarType !== "solar" && calendarType !== "lunar") {
-      fieldErrors.calendarType = "新暦・旧暦の選択値が正しくありません。もう一度お選びください。";
+      fieldErrors.calendarType = "新暦・旧暦が選択されていません。新暦・旧暦を選択してください。";
     }
     var rawHourStr = String(hourRaw === undefined || hourRaw === null ? "" : hourRaw);
     if (!(rawHourStr === "unknown" || /^(?:[0-9]|1[01])$/.test(rawHourStr))) {
-      fieldErrors.birthHour = "出生時刻の選択値が正しくありません。もう一度お選びください。";
+      fieldErrors.birthHour = "生まれた時間が選択されていません。生まれた時間を選択してください。";
     }
 
     const dateVal = String(dateStr || "").trim();
     if (!dateVal) {
-      fieldErrors.birthDate = "生年月日が空欄です。ご生年月日をご入力ください。";
+      fieldErrors.birthDate = "生年月日が空欄です。生年月日を入力してください。";
     } else {
       const parsed = parseStrictDateString(dateVal);
       const isLunar = calendarType === "lunar";
       let solar = null;
       if (!parsed) {
-        fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。";
+        fieldErrors.birthDate = "存在しない日付です。正しい生年月日を入力してください。";
       } else if (isLunar) {
         // 旧暦は 1900〜2050 年の範囲と、実際に存在する月日（29日/30日まで）を確認する
         if (parsed.y < MIN_BIRTH_YEAR) {
-          fieldErrors.birthDate = "1900年1月1日以降の日付をご入力ください。";
+          fieldErrors.birthDate = "1900年1月1日以降の日付を入力してください。";
         } else {
           solar = solarFromLunarDate(parsed.y, parsed.m, parsed.d);
           if (!solar) {
-            fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。（旧暦は1900年〜2050年の範囲でご入力いただけます）";
+            fieldErrors.birthDate = "存在しない日付です。正しい生年月日を入力してください。（旧暦は1900年〜2050年の範囲で入力できます）";
           }
         }
       } else {
         if (!isRealSolarDate(parsed)) {
-          fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。";
+          fieldErrors.birthDate = "存在しない日付です。正しい生年月日を入力してください。";
         } else {
           solar = parsed;
         }
@@ -759,9 +759,9 @@
         const today = todayPartsLocal();
         const todayStr = isoFromParts(today);
         if (solarStr < MIN_BIRTH_DATE_STR) {
-          fieldErrors.birthDate = "1900年1月1日以降の日付をご入力ください。";
+          fieldErrors.birthDate = "1900年1月1日以降の日付を入力してください。";
         } else if (solarStr > todayStr) {
-          fieldErrors.birthDate = "未来の日付は選べません。生まれた日をご入力ください。";
+          fieldErrors.birthDate = "未来の日付は選べません。生まれた日を入力してください。";
         } else if (ageFromParts(solar, today) < 17) {
           fieldErrors.birthDate = "満17歳以上の方のみご利用いただけます。生年月日をもう一度ご確認ください。";
         }
@@ -2530,10 +2530,6 @@
   function openPayModal() {
     // すでにお支払い済みでロックが解除されている状態では、再決済をブロックする。（入力変更で再ロックされた後にのみ決済可能）
     if (isReportUnlocked) { closePayModal(); return; }
-    if (!currentReportData || !currentReportData.name) {
-      alert("先に金運のプレビューをご覧ください。");
-      return;
-    }
     const currentInp = readInputs();
     const openValidation = validateIdentityInputs(currentInp.rawName, currentInp.calendarRaw, currentInp.dateStr, currentInp.genderRaw, currentInp.hourRaw);
     markInvalidFields(openValidation.fieldErrors);
@@ -2542,10 +2538,14 @@
       showValidationErrors(openValidation.errors);
       return;
     }
+    if (!currentReportData || !currentReportData.name) {
+      showValidationErrors(["入力内容は確認できました。お支払いに進む前に「金運をプレビュー」を押して、鑑定内容をご確認ください。"]);
+      return;
+    }
     const openRepSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr, currentReportData.hourVal);
     const openFormSig = normalizeIdentitySignature(currentInp.name, currentInp.genderCode, currentInp.calendarType, currentInp.dateStr, currentInp.hourVal);
     if (openRepSig !== openFormSig) {
-      showValidation("入力内容が変更されています。もう一度「金運をプレビュー」を押してからお支払いください。");
+      showValidationErrors(["入力内容が変更されています。もう一度「金運をプレビュー」を押してからお支払いください。"]);
       return;
     }
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
@@ -2601,7 +2601,7 @@
         "第1条（目的）\n本規約は、バイトビーン（以下「当社」）が提供するオンライン四柱・運勢デジタルレポートサービスの利用条件および手続きを定めるものです。\n\n" +
         "第2条（サービスの提供およびお支払い方法）\n1. ご入力いただいたニックネーム・生年月日および選択情報をもとに、四柱分析および金運鑑定コンテンツを、Web画面と記念PDFの形で提供します。17歳未満の方（男女とも）は四柱の詳しい鑑定が制限されます。\n2. お支払いはPayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（通信販売業届出：届出準備中）。\n3. 金運鑑定は伝統的な命理・データに基づく参考情報であり、特定の金融商品や投資を勧めるものではありません。投資の判断と責任はご自身にあり、専門的な税務・法務・投資の助言に代わるものではありません。\n\n" +
         "第3条（お支払いおよび返金）\n1. コンテンツの閲覧・提供前はキャンセル・返金のご相談を承ります。閲覧・提供が完了したデジタルコンテンツは、関連法令に基づき申込の撤回および返金が制限される場合があります。\n2. 二重決済、決済エラー、システム障害など当社の責に帰す事情がある場合は、確認のうえ返金または再提供いたします。\n\n" +
-        "第4条（権利およびお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁じます。お問い合わせ：bytebean.contact@gmail.com / +82 10-9878-9918";
+        "第4条（権利およびお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁じます。お問い合わせ：bytebean.contact@gmail.com";
     } else {
       titleEl.innerText = "プライバシーポリシー（バイトビーン）";
       bodyEl.innerText =
@@ -2609,7 +2609,7 @@
         "2. 利用目的\n四柱・運勢レポートの作成および提供、決済確認・返金対応、お客様のお問い合わせ対応およびサービスの安定化。\n\n" +
         "3. 決済業務の委託について\n当社は、PayPalによる決済処理のため、PayPal（PayPal Pte. Ltd.およびその関連会社を含む）の決済サービスを利用します。クレジットカード番号等の決済情報はPayPalが処理・管理し、当社のサーバーには保存いたしません。\n\n" +
         "4. 保有および利用期間\nサービス提供の目的を達成したとき、または関係法令に基づく取引記録の保存期間が満了したときに管理し、削除対象の情報は安全に削除します。\n\n" +
-        "5. お問い合わせ先\nバイトビーン 個人情報に関するお問い合わせ：bytebean.contact@gmail.com / +82 10-9878-9918";
+        "5. お問い合わせ先\nバイトビーン 個人情報に関するお問い合わせ：bytebean.contact@gmail.com";
     }
     document.getElementById("policyModal").style.display = "flex";
   }

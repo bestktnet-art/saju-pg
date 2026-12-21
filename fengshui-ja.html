@@ -414,7 +414,7 @@
       <strong>株式会社バイトビーン（ByteBean Inc.）</strong> | 代表者：ファン・チョルウ（Hwang Cheolwoo）<br>
       事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
       所在地：大韓民国ソウル特別市江南区チャゴクロ101、レミアン江南ヒルズ商街1階101号（チャゴク洞）<br>
-      お問い合わせ：bytebean.contact@gmail.com | 電話：010-9878-9918
+      お問い合わせ：bytebean.contact@gmail.com
     </div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">利用規約</button>
@@ -2337,11 +2337,11 @@ function computeReport(input) {
       return;
     }
     if (!currentReportData || !currentReportData.name) {
-      alert("先に住まいの風水のプレビューをご覧ください。");
+      showValidation("先に住まいの風水のプレビューをご覧ください。", null);
       return;
     }
     if (isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr)) {
-      alert("満17歳以上の方のみご利用いただけます。");
+      showValidation("満17歳以上の方のみご利用いただけます。", $("birthDate"));
       return;
     }
     var genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
@@ -3116,7 +3116,7 @@ function computeReport(input) {
         "第1条（目的）\n本規約は、株式会社バイトビーン（以下「当社」）が提供するオンラインの生年月日・風水デジタルレポートサービスの利用条件および手続きを定めるものです。\n\n" +
         "第2条（サービスの提供とお支払い方法）\n1. ご入力いただいたニックネーム（本名ではありません）・性別・生年月日・出生時刻をもとに、五行・風水の分析と住まいの鑑定内容を画面および記念PDFで提供します。満17歳未満の方は詳細な鑑定をご利用いただけません。\n2. お支払いはPayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（通信販売業届出：準備中）。\n3. 住まいの風水鑑定は伝統的な五行の参考情報であり、専門的な医療・法律・投資・不動産契約の判断に代わるものではありません。\n\n" +
         "第3条（お支払いと返金）\n1. コンテンツのご覧・ご提供の前は、キャンセル・返金のご相談を承ります。デジタルコンテンツのご覧・ご提供が完了した後は、関連法令に基づき返金が制限される場合があります。\n2. 二重請求、お支払いのエラー、当社側のシステム障害があった場合は、確認のうえ返金またはコンテンツの再提供を行います。\n\n" +
-        "第4条（権利とお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁止します。お問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
+        "第4条（権利とお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁止します。お問い合わせ：bytebean.contact@gmail.com";
     } else {
       titleEl.innerText = "プライバシーポリシー（株式会社バイトビーン）";
       bodyEl.innerText =
@@ -3124,7 +3124,7 @@ function computeReport(input) {
         "2. 利用目的\n五行・風水レポートの作成と提供、お支払いの確認と返金対応、お問い合わせ対応、サービスの安定運営。\n\n" +
         "3. 決済業務の委託について\n当社は、PayPalによる決済処理のため、PayPal（PayPal Pte. Ltd.およびその関連会社を含む）の決済サービスを利用します。クレジットカード番号等の決済情報はPayPalが処理・管理し、当社のサーバーには保存いたしません。\n\n" +
         "4. 保有および利用期間\nサービス提供の目的を達成したとき、または関連法令に定める取引記録の保存期間の間、管理し、破棄対象の情報は安全に削除します。\n\n" +
-        "5. お問い合わせ\n株式会社バイトビーン 個人情報のお問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
+        "5. お問い合わせ\n株式会社バイトビーン 個人情報のお問い合わせ：bytebean.contact@gmail.com";
     }
     document.getElementById("policyModal").style.display = "flex";
   }

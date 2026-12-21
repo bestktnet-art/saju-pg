@@ -246,7 +246,7 @@
       <strong>바이트빈（ByteBean）</strong> | 代表：황철우<br>
       事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
       所在地：서울특별시 강남구 자곡로 101, 1층 101호(자곡동, 래미안강남힐즈 상가)<br>
-      メール：bytebean.contact@gmail.com | 電話：010-9878-9918
+      メール：bytebean.contact@gmail.com
     </div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">利用規約</button>
@@ -1354,6 +1354,7 @@
     sorted.sort(function (a, b) { return counts[b] - counts[a] || a - b; });
     var breakdown = sorted.map(function (e) { return gElemLabel(e) + " " + counts[e] + "名"; }).join("、");
     var namesYears = members.map(function (m) { return m.name + " " + m.birthYear + "年生まれ"; }).join("、");
+    var namesJoined = members.map(function (m) { return m.name; }).join("、");
 
     var domTrait = gPick(G_DOM_TRAIT[dominant], 47);
     var domSentence = gPick([
@@ -1514,26 +1515,26 @@
     ], 58);
     var gExtraOutlook = gCalendarText + " " + gAnimalText + " " + gBudgetText + " " + gOrderText + " " + gQuestionText + " " + gOpTipText + " " + gVenueText;
 
-    var summaryOutlook = "まとめ：" + score + "点(" + gGrade(score) + ") — " + headlineSentence;
+    var summaryOutlook = "まとめ：" + namesJoined + "の" + n + "名は" + score + "点(" + gGrade(score) + ") — " + headlineSentence;
     var detailOutlook = gPick([
       "グループの調和スコア" + score + "点(" + gGrade(score) + ")。メンバー" + n + "名(" + namesYears + ")の生まれた年の年干支で見ると" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年記念の集まりは" + anchorText + "に決めておきましょう。",
-      "調和スコアは" + score + "点(" + gGrade(score) + ")。" + n + "名の年干支五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年後の記念の集まりは" + anchorText + "に決めておくと良いです。",
+      "調和スコアは" + score + "点(" + gGrade(score) + ")。" + namesJoined + "の" + n + "名の年干支五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年後の記念の集まりは" + anchorText + "に決めておくと良いです。",
       score + "点(" + gGrade(score) + ") — " + n + "名(" + namesYears + ")の生まれ年の五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 目安として3年記念の集まり(" + anchorText + ")をカレンダーに記しておきましょう。",
       "総合スコア" + score + "点(" + gGrade(score) + ")の" + n + "名(" + namesYears + ")。生まれ年の五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年記念の集まりは" + anchorText + "に置きましょう。",
-      "調和は" + score + "点(" + gGrade(score) + ")。" + n + "名の年干支五行は" + breakdown + "で、" + domSentence + " " + missSentence + " " + sustainSentence + " 3年後の記念日は" + anchorText + "がおすすめです。",
+      "調和は" + score + "点(" + gGrade(score) + ")。" + namesJoined + "の" + n + "名の年干支五行は" + breakdown + "で、" + domSentence + " " + missSentence + " " + sustainSentence + " 3年後の記念日は" + anchorText + "がおすすめです。",
       score + "点(" + gGrade(score) + ")。" + namesYears + "の年干支を見ると" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年記念は" + anchorText + "に決めておきましょう。"
     ], 31) + " " + gExtraOutlook;
 
     var missShortText = hasMissing ? missLabels + "の気が空いています" : gElemLabel(weakest) + "の気が一番少ないです";
     var previewLine = gPick([
-      n + "名中、" + domLabel + "の気が" + domCount + "名で一番強く、" + missShortText + "。毎月" + period + "の" + weekday + "の" + timeText + "が合い、会計は" + treasury + "さんです。全編で役割分担と3年の見通しを確認してください。",
-      "生まれ年で見ると" + domLabel + " " + domCount + "名、" + missShortText + "。" + n + "名の集まりには毎月" + period + "の" + weekday + "の" + timeText + "と「" + activity + "」がよく合います。",
-      "五行で見ると" + domLabel + "が" + domCount + "名で厚く、" + missShortText + "。一番合う時期は毎月" + period + "の" + weekday + "の" + timeText + "です。",
-      n + "名の年干支で見ると" + domLabel + " " + domCount + "名で" + missShortText + "。" + period + "の" + weekday + "の" + timeText + "が一番楽で、1人" + perText + "の予算で足ります。",
-      "ひとことで言うと、" + domLabel + " " + domCount + "名、" + missShortText + "。おすすめは毎月" + period + "の" + weekday + "の" + timeText + "です。",
-      "構図だけ先に言うと、" + n + "名中" + domLabel + " " + domCount + "名、" + missShortText + "。" + timeText + "の集まりが合います。",
-      "生まれ年で見ると" + domLabel + "が" + domCount + "名で強く、" + missShortText + "。毎月" + period + "の" + weekday + "の" + timeText + "がちょうどいいです。",
-      domLabel + " " + domCount + "名、" + missShortText + "。最初の集まりは" + period + "の" + weekday + "の" + timeText + "、予算は1人" + perText + "で十分です。"
+      namesJoined + "の" + n + "名では、" + domLabel + "の気が" + domCount + "名で一番強く、" + missShortText + "。毎月" + period + "の" + weekday + "の" + timeText + "が合い、会計は" + treasury + "さんです。全編で役割分担と3年の見通しを確認してください。",
+      "メンバーは" + namesJoined + "の" + n + "名。生まれ年で見ると" + domLabel + " " + domCount + "名、" + missShortText + "。この集まりには毎月" + period + "の" + weekday + "の" + timeText + "と「" + activity + "」がよく合います。",
+      namesJoined + "の" + n + "名を五行で見ると" + domLabel + "が" + domCount + "名で厚く、" + missShortText + "。一番合う時期は毎月" + period + "の" + weekday + "の" + timeText + "です。",
+      namesJoined + "の" + n + "名を年干支で見ると" + domLabel + " " + domCount + "名で" + missShortText + "。" + period + "の" + weekday + "の" + timeText + "が一番楽で、1人" + perText + "の予算で足ります。",
+      "ひとことで言うと、" + namesJoined + "の" + n + "名は" + domLabel + " " + domCount + "名、" + missShortText + "。おすすめは毎月" + period + "の" + weekday + "の" + timeText + "です。",
+      "構図だけ先に言うと、" + namesJoined + "の" + n + "名は" + domLabel + " " + domCount + "名、" + missShortText + "。" + timeText + "の集まりが合います。",
+      "生まれ年で見ると、" + namesJoined + "の" + n + "名は" + domLabel + "が" + domCount + "名で強く、" + missShortText + "。毎月" + period + "の" + weekday + "の" + timeText + "がちょうどいいです。",
+      namesJoined + "の" + n + "名は" + domLabel + " " + domCount + "名、" + missShortText + "。最初の集まりは" + period + "の" + weekday + "の" + timeText + "、予算は1人" + perText + "で十分です。"
     ], 17);
 
     var treasuryLine = treasuryExact ? gPick([treasury + "さん(土の気)", treasury + "さん（土の気）", treasury + "さん＝土の気"], 43) : gPick([treasury + "さん(火の気で兼務)", treasury + "さんが火の気で兼務", treasury + "さん(火の気が助ける)"], 43);
@@ -2893,13 +2894,20 @@
   function openPayModal() {
     if (isReportUnlocked || hasVerifiedPayment()) return;
     const errMsg = validateRoster();
-    if (errMsg || !currentReportData) {
-      if (errMsg) setValidationAlert(errMsg);
-      alert(errMsg || "先にグループ相性をプレビューしてください。");
+    if (errMsg) {
+      clearResultScreen(true);
+      setValidationAlert(errMsg);
+      alert(errMsg);
+      return;
+    }
+    if (!currentReportData) {
+      setValidationAlert("入力内容は確認できました。お支払いに進む前に「グループ相性をプレビュー」を押して、鑑定内容をご確認ください。");
+      alert("先にグループ相性をプレビューしてください。");
       return;
     }
     const nowSig = buildSignatureFromMembers(rosterState);
     if (nowSig !== currentReportData.sig) {
+      setValidationAlert("プレビュー後にグループ情報が変更されました。「グループ相性をプレビュー」をもう一度押してからお支払いください。");
       alert("プレビュー後にグループ情報が変更されました。グループ相性のプレビューをもう一度押してください。");
       return;
     }
@@ -2946,14 +2954,14 @@
         "第1条（目的）\n本規約は、바이트빈（ByteBean、以下「当社」）が提供するグループ相性鑑定サービスの利用条件を定めるものです。\n\n" +
         "第2条（サービスおよび料金）\n1. グループ相性鑑定は3〜6名を対象とし、料金は3名 ¥2,000、4名 ¥2,500、5名 ¥3,000、6名 ¥3,500です。画面上の結果とダウンロードできる記念PDFをお届けします。\n2. お支払いはPayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます。\n3. 鑑定は会話のきっかけとしての参考情報であり、専門のカウンセリングや法律・金融の助言に代わるものではありません。\n\n" +
         "第3条（キャンセル・返金）\nオーダーメイドのデジタル鑑定を閲覧する前はキャンセルのご相談を承ります。閲覧・提供後は、関連する消費者法制に基づき返金が制限される場合がありますが、二重決済・決済エラー・システム障害の場合はこの限りではありません。\n\n" +
-        "第4条（お問い合わせ）\n바이트빈（ByteBean）・bytebean.contact@gmail.com・010-9878-9918";
+        "第4条（お問い合わせ）\n바이트빈（ByteBean）・bytebean.contact@gmail.com";
     } else {
       titleEl.innerText = "プライバシーポリシー（바이트빈）";
       bodyEl.innerText =
         "1. 収集する情報\n鑑定の作成とお問い合わせ対応に必要な範囲で、メンバーの名前またはニックネーム、性別、生まれ年、ご注文情報、サポートの連絡先を収集します。\n\n" +
         "2. 利用目的と保管期間\n収集した情報は、鑑定の提供、決済確認、利用者サポートのために使用し、サービス提供または法令上の記録保存に必要な期間だけ保管します。\n\n" +
         "3. 決済業務の委託について\n当社は、PayPalによる決済処理のため、PayPal（PayPal Pte. Ltd.およびその関連会社を含む）の決済サービスを利用します。クレジットカード番号等の決済情報はPayPalが処理・管理し、当社のサーバーには保存いたしません。\n\n" +
-        "4. お問い合わせ\n바이트빈（ByteBean）・bytebean.contact@gmail.com・010-9878-9918";
+        "4. お問い合わせ\n바이트빈（ByteBean）・bytebean.contact@gmail.com";
     }
     document.getElementById("policyModal").style.display = "flex";
   }

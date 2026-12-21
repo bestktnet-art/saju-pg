@@ -279,7 +279,6 @@
       <div class="score-box-value" id="scoreDisplay">***（お支払い後に公開）</div>
       <div class="score-legend-below" id="scoreLegendMain">スコア基準：90〜100 最高 · 80〜89 上 · 70〜79 中上 · 60〜69 中 · 59以下 下</div>
     </div>
-    <div class="score-scale-bar" id="scoreScaleBar">スコア基準：90〜100 最高 · 80〜89 上 · 70〜79 中上 · 60〜69 中 · 59以下 下</div>
 
     <!-- 制限・ご利用不可案内 -->
     <div class="restricted-box" id="restrictedBox">
@@ -299,7 +298,6 @@
         <div class="locked-content" id="lockedContent">
           <h4>1. おふたりの夫婦運と歩みの流れ</h4>
           <div class="one-line-summary" id="summaryFlow"></div>
-          <div class="score-legend-inline" id="scoreLegendInline">スコア基準：90〜100 最高 · 80〜89 上 · 70〜79 中上 · 60〜69 中 · 59以下 下</div>
           <div class="unlocked-details" id="detailFlowWrap">
             <p id="detailFlow"></p>
           </div>
@@ -388,7 +386,6 @@
             <!-- 夫婦運まとめカード -->
             <div class="one-sheet-card" id="oneSheetSummaryCard">
               <div class="one-sheet-title" id="oneSheetTitle">夫婦運まとめ</div>
-              <div class="one-sheet-row" id="sheetScale"></div>
               <div class="one-sheet-row" id="sheetFlow"></div>
               <div class="one-sheet-row" id="sheetFit"></div>
               <div class="one-sheet-row" id="sheetCaution"></div>
@@ -436,7 +433,7 @@
       <strong>(주) 바이트빈（Bytebean Co., Ltd.）</strong> | 代表者：황철우<br>
       事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
       所在地：서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동)<br>
-      お問い合わせ：bytebean.contact@gmail.com | 電話番号：010-9878-9918
+      お問い合わせ：bytebean.contact@gmail.com
     </div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">利用規約</button>
@@ -2512,6 +2509,9 @@
     if (!box) return;
     box.innerText = message || "";
     box.style.display = message ? "block" : "none";
+    if (message && box.scrollIntoView) {
+      try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
   }
 
   function hideValidation() {
@@ -2588,7 +2588,7 @@
       "summaryCautionFriends", "detailCautionFriends", "summaryCautionWork", "detailCautionWork",
       "summaryCautionMoney", "detailCautionMoney", "oneSheetTitle"];
     textIds.forEach(function (id) { var el = document.getElementById(id); if (el) el.innerText = ""; });
-    var htmlIds = ["recommendedMessagesList", "avoidActionsList", "sheetScale", "sheetFlow", "sheetFit",
+    var htmlIds = ["recommendedMessagesList", "avoidActionsList", "sheetFlow", "sheetFit",
       "sheetCaution", "sheetImprove", "sheetChildren", "sheetMessages", "sheetAvoids"];
     htmlIds.forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = ""; });
   }
@@ -3020,8 +3020,6 @@
     document.getElementById("matchBadgeArea").innerHTML = badgeHtml;
     document.getElementById("userSummaryTitle").innerText = data.pairTitle;
     document.getElementById("sajuMetaText").innerText = data.pairMeta;
-    document.getElementById("scoreScaleBar").innerText = SCORE_SCALE_JP;
-    document.getElementById("scoreLegendInline").innerText = SCORE_SCALE_JP;
     document.getElementById("scoreLegendMain").innerText = SCORE_SCALE_JP;
     document.getElementById("scoreDisplay").innerText = includeFullDetails
       ? (String(data.score) + "点 / 100点満点（" + String(data.bandLabel || "") + "）")
@@ -3101,8 +3099,6 @@
     }).join("");
 
     document.getElementById("oneSheetTitle").innerText = data.pairTitle + "（夫婦運まとめ）";
-    document.getElementById("sheetScale").innerHTML =
-      "<strong>" + escapeHtml(SCORE_SCALE_JP) + "</strong>";
     document.getElementById("sheetFlow").innerHTML =
       "<strong>おふたりの夫婦運と歩みの流れ：</strong>" + escapeHtml((data.summaryFlow || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetFit").innerHTML =
@@ -3853,7 +3849,6 @@
     for (var j = 0; j < avoids.length; j++) add("item", avoids[j]);
 
     add("subheading", svStr(data.pairTitle) + "（夫婦運まとめ）");
-    add("legend", SCORE_SCALE_JP);
     add("p", "おふたりの夫婦運と歩みの流れ：" + stripPrefix(data.summaryFlow));
     add("p", "夫婦として噛み合うところ：" + stripPrefix(data.summaryFit));
     add("p", "気をつけたい点と時期：" + stripPrefix(data.summaryCaution));
@@ -3944,11 +3939,10 @@
   function getPaymentGuardError() {
     if (isPaying) return "お支払いを処理中です。少しお待ちください。";
     if (isReportUnlocked) return "この鑑定はすでにロック解除済みです。";
-    const nameError = validatePairNames();
-    if (nameError) return nameError;
-    const fieldError = getCompatFieldError();
-    if (fieldError) return fieldError;
-    if (!currentReportData || !currentReportData.personA) return "先に夫婦運のヒント（無料プレビュー）をご確認ください。";
+    const formError = getPairFormValidationError();
+    if (formError) return formError;
+    if (!currentReportData || !currentReportData.personA || !currentReportData.personB) return "先に夫婦運のヒント（無料プレビュー）をご確認ください。";
+    if (getLivePairFormSignature() !== normalizePairSignature(currentReportData.personA, currentReportData.personB)) return "入力内容が変わりました。新しい情報で「夫婦運のヒント（無料プレビュー）」をもう一度ご確認ください。";
     if (currentReportData.personA.genderCode === currentReportData.personB.genderCode) return "同性同士のご夫婦につきましては、現在ご案内を控えております。";
     if (isRestrictedUnder17(currentReportData.personA.dateStr) || isRestrictedUnder17(currentReportData.personB.dateStr)) return "17歳未満（男女問わず）のご利用は制限されています。";
     if (isRestrictedOver80(currentReportData.personA.dateStr) || isRestrictedOver80(currentReportData.personB.dateStr)) return RESTRICTED_OVER80_MESSAGE;
@@ -4199,6 +4193,40 @@
     return getNameError(document.getElementById("userNameB").value, "おふたりめ");
   }
 
+  // 決済ボタンを押したときにも、お名前・生年月日・選択値の未入力／不正入力を同じ日本語案内で確認する。
+  function getPairFormValidationError() {
+    const nameError = validatePairNames();
+    if (nameError) return nameError;
+    const fieldError = getCompatFieldError();
+    if (fieldError) return fieldError;
+    const calendarTypeA = document.getElementById("calendarTypeA").value === "lunar" ? "lunar" : "solar";
+    const calendarTypeB = document.getElementById("calendarTypeB").value === "lunar" ? "lunar" : "solar";
+    const dateErrorA = validateBirthDate(document.getElementById("birthDateA").value, "おひとりめ", calendarTypeA);
+    if (dateErrorA) return dateErrorA;
+    const dateErrorB = validateBirthDate(document.getElementById("birthDateB").value, "おふたりめ", calendarTypeB);
+    if (dateErrorB) return dateErrorB;
+    return "";
+  }
+
+  // 現在のフォーム入力が、プレビュー済みの内容と一致しているかを確認するための署名。
+  function getLivePairFormSignature() {
+    const oA = {
+      name: String(document.getElementById("userNameA").value || "").trim(),
+      genderCode: document.getElementById("genderA").value,
+      calendarType: document.getElementById("calendarTypeA").value,
+      dateStr: document.getElementById("birthDateA").value,
+      hourVal: document.getElementById("birthHourA").value
+    };
+    const oB = {
+      name: String(document.getElementById("userNameB").value || "").trim(),
+      genderCode: document.getElementById("genderB").value,
+      calendarType: document.getElementById("calendarTypeB").value,
+      dateStr: document.getElementById("birthDateB").value,
+      hourVal: document.getElementById("birthHourB").value
+    };
+    return normalizePairSignature(oA, oB);
+  }
+
   function normalizePersonName(name) {
     return String(name || "").trim().toLowerCase();
   }
@@ -4243,13 +4271,20 @@
 
   function handleOpenPayModalClick() {
     if (isReportUnlocked) return;
-    const nameError = validatePairNames();
-    if (nameError) {
-      clearInvalidResult(nameError);
+    const formError = getPairFormValidationError();
+    if (formError) {
+      clearInvalidResult(formError);
       return;
     }
-    if (currentReportData && currentReportData.personA && currentReportData.personB &&
-        isSamePersonPair(currentReportData.personA, currentReportData.personB)) {
+    if (!currentReportData || !currentReportData.personA || !currentReportData.personB) {
+      showValidation("先に夫婦運のヒント（無料プレビュー）をご確認ください。");
+      return;
+    }
+    if (getLivePairFormSignature() !== normalizePairSignature(currentReportData.personA, currentReportData.personB)) {
+      showValidation("入力内容が変わりました。新しい情報で「夫婦運のヒント（無料プレビュー）」をもう一度ご確認ください。");
+      return;
+    }
+    if (isSamePersonPair(currentReportData.personA, currentReportData.personB)) {
       openCompatSameConfirmModal();
       return;
     }
@@ -4258,18 +4293,17 @@
 
   function openPayModal() {
     if (isReportUnlocked) return;
-    const nameError = validatePairNames();
-    if (nameError) {
-      clearInvalidResult(nameError);
+    const formError = getPairFormValidationError();
+    if (formError) {
+      clearInvalidResult(formError);
       return;
     }
-    const fieldError = getCompatFieldError();
-    if (fieldError) {
-      clearInvalidResult(fieldError);
+    if (!currentReportData || !currentReportData.personA || !currentReportData.personB) {
+      showValidation("先に夫婦運のヒント（無料プレビュー）をご確認ください。");
       return;
     }
-    if (!currentReportData || !currentReportData.personA) {
-      alert("先に夫婦運のヒント（無料プレビュー）をご確認ください。");
+    if (getLivePairFormSignature() !== normalizePairSignature(currentReportData.personA, currentReportData.personB)) {
+      showValidation("入力内容が変わりました。新しい情報で「夫婦運のヒント（無料プレビュー）」をもう一度ご確認ください。");
       return;
     }
     if (currentReportData.personA.genderCode === currentReportData.personB.genderCode) {
@@ -4277,7 +4311,7 @@
       return;
     }
     if (isRestrictedUnder17(currentReportData.personA.dateStr) || isRestrictedUnder17(currentReportData.personB.dateStr)) {
-      alert("17歳未満（男女問わず）のご利用は制限されています。");
+      clearInvalidResult("17歳未満（男女問わず）のご利用は制限されています。");
       return;
     }
     if (isRestrictedOver80(currentReportData.personA.dateStr) || isRestrictedOver80(currentReportData.personB.dateStr)) {
@@ -4327,7 +4361,7 @@
         "第1条（目的）\n本規約は、(주) 바이트빈（以下「当社」）が提供するオンライン鑑定デジタルレポートサービスの利用条件を定めるものです。\n\n" +
         "第2条（サービス内容・年齢制限・お支払い）\n1. ご入力いただいた生年月日等の情報をもとに鑑定コンテンツを画面および記念PDF形式で提供します。17歳未満（男女問わず）はご利用いただけません。81歳以上の方もご利用いただけません。\n2. お支払いはPayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタルコンテンツをご利用いただけます（通信販売業届出：準備中）。\n3. 鑑定内容は占術・統計データに基づく参考情報であり、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
         "第3条（キャンセル・返金）\n1. 閲覧前のキャンセルはご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金できません。\n2. 二重決済やシステム不具合など当社起因の事案が確認された場合は、速やかに返金または再提供いたします。\n\n" +
-        "第4条（権利およびお問い合わせ）\n文章・画面構成の無断転載・再配布を禁じます。連絡先：bytebean.contact@gmail.com / 010-9878-9918";
+        "第4条（権利およびお問い合わせ）\n文章・画面構成の無断転載・再配布を禁じます。連絡先：bytebean.contact@gmail.com";
     } else {
       titleEl.innerText = "プライバシーポリシー（(주) 바이트빈）— 夫婦運鑑定";
       bodyEl.innerText =
@@ -4335,7 +4369,7 @@
         "2. 利用目的\n鑑定レポートの作成・表示、決済確認・返金対応、お問い合わせ対応および品質改善のため。\n\n" +
         "3. 決済業務の委託について\n当社は、PayPalによる決済処理のため、PayPal（PayPal Pte. Ltd.およびその関連会社を含む）の決済サービスを利用します。クレジットカード番号等の決済情報はPayPalが処理・管理し、当社のサーバーには保存いたしません。\n\n" +
         "4. 保有期間・安全管理\n利用目的の達成または法令に基づく取引記録保持期間の終了後、適切に管理・消去いたします。\n\n" +
-        "5. お問い合わせ窓口\n(주) 바이트빈 個人情報窓口：bytebean.contact@gmail.com / 010-9878-9918";
+        "5. お問い合わせ窓口\n(주) 바이트빈 個人情報窓口：bytebean.contact@gmail.com";
     }
     document.getElementById("policyModal").style.display = "flex";
   }
