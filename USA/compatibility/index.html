@@ -25,11 +25,13 @@
   .btn-primary:hover { background: #471f69; }
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; }
 
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
   .meta-line { font-size: 12.5px; color: #5b2c83; margin: 8px 0 8px; font-weight: 700; line-height: 1.6; }
   .score-scale-bar { font-size: 12px; color: #3b1d54; background: #f4eef9; border: 1px solid #e2d7ee; border-radius: 8px; padding: 8px 10px; margin: 0 0 16px; line-height: 1.55; font-weight: 600; }
+  .score-legend-inline { font-size: 11.5px; color: #3b1d54; background: #f4eef9; border: 1px solid #e2d7ee; border-radius: 6px; padding: 6px 9px; margin: -2px 0 10px; line-height: 1.5; font-weight: 600; }
 
   .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #3b1d54; }
@@ -46,6 +48,7 @@
   .locked-content h4:first-child { margin-top: 0; }
   .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
   .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .locked-content p.ref-disclaimer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e6dff0; font-size: 12px; line-height: 1.6; color: #7a7a7a; text-align: center; }
 
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
@@ -132,7 +135,7 @@
   <div class="header">
     <h1>Are We Truly a Good Match?</h1>
     <p>Enter both birth dates to explore how your everyday rhythms align, where you click naturally, timing to watch, and practical relationship tips—for any couple, including same-sex partners.</p>
-    <div class="header-scope">Full Reading $20 · 5 Sections + One-Page Summary PDF</div>
+    <div class="header-scope">Full Reading $20 · 5 Sections + Souvenir PDF</div>
   </div>
 
   <div class="section" id="inputSection">
@@ -141,7 +144,7 @@
       <div class="row-2">
         <div class="field">
           <label for="userNameA">Name or Nickname (up to 30 chars)</label>
-          <input type="text" id="userNameA" maxlength="30" placeholder="Nickname ok, e.g., Taylor" value="Taylor">
+          <input type="text" id="userNameA" maxlength="20" placeholder="Nickname ok, e.g., Taylor" value="Taylor">
         </div>
         <div class="field">
           <label for="genderA">Gender</label>
@@ -182,7 +185,7 @@
       <div class="row-2">
         <div class="field">
           <label for="userNameB">Name or Nickname (up to 30 chars)</label>
-          <input type="text" id="userNameB" maxlength="30" placeholder="Nickname ok, e.g., Jordan" value="Jordan">
+          <input type="text" id="userNameB" maxlength="20" placeholder="Nickname ok, e.g., Jordan" value="Jordan">
         </div>
         <div class="field">
           <label for="genderB">Gender</label>
@@ -218,7 +221,8 @@
       </div>
     </div>
 
-    <div class="helper-note">Nicknames are welcome (up to 30 characters). If birth time is unsure, select Not Sure / Skip. Detailed readings are restricted for anyone aged 17 or younger.</div>
+    <div class="helper-note">Nicknames are welcome (up to 30 characters). If birth time is unsure, select Not Sure / Skip. Detailed readings are restricted for anyone under age 17.</div>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
     <button type="button" class="btn-primary" id="previewBtn">Preview Compatibility Reading</button>
   </div>
 
@@ -227,7 +231,7 @@
     <div id="matchBadgeArea"></div>
     <strong id="userSummaryTitle" style="font-size:16.5px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
-    <div class="score-scale-bar" id="scoreScaleBar">90-100 Top · 80-89 High · 70-79 Upper-Mid · 60-69 Mid · 59 or below Lower</div>
+    <div class="score-scale-bar" id="scoreScaleBar">Score Guide: 90–100 Top · 80–89 High · 70–79 Above Avg · 60–69 Moderate · 59 & below Low</div>
 
     <div class="restricted-box" id="restrictedBox">
       <h3 id="restrictedTitle">Notice</h3>
@@ -244,6 +248,7 @@
         <div class="locked-content" id="lockedContent">
           <h4>1. Relationship Flow &amp; Compatibility Score</h4>
           <div class="one-line-summary" id="summaryFlow"></div>
+          <div class="score-legend-inline" id="scoreLegendInline">Score Guide: 90–100 Top · 80–89 High · 70–79 Above Avg · 60–69 Moderate · 59 & below Low</div>
           <div class="unlocked-details" id="detailFlowWrap">
             <p id="detailFlow"></p>
           </div>
@@ -273,7 +278,7 @@
             <ul class="avoid-list" id="avoidActionsList"></ul>
 
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">Compatibility One-Page Summary</div>
+              <div class="one-sheet-title" id="oneSheetTitle">Compatibility Key Summary</div>
               <div class="one-sheet-row" id="sheetScale"></div>
               <div class="one-sheet-row" id="sheetFlow"></div>
               <div class="one-sheet-row" id="sheetFit"></div>
@@ -283,19 +288,20 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <p class="ref-disclaimer" id="refDisclaimer">This reading is for reference only. Please make important decisions using your own judgment.</p>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>Unlock the full compatibility reading and One-Page Summary PDF for $20</p>
-        <span>Includes: 1) Relationship flow and score 2) Where you click naturally 3) Friction points and timing to watch 4) Ways to strengthen the bond 5) 3 starter messages and 4 habits to avoid + One-Page Summary PDF</span>
+        <p>Unlock the full compatibility reading and Souvenir PDF for $20</p>
+        <span>Includes: 1) Relationship flow and score 2) Where you click naturally 3) Friction points and timing to watch 4) Ways to strengthen the bond 5) 3 starter messages and 4 habits to avoid + Souvenir PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Save Souvenir PDF</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          Generates a One-Page Summary PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+          Generates a Souvenir PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
         </div>
       </div>
     </div>
@@ -304,7 +310,7 @@
       <strong>Service &amp; Refund Policy</strong>
       - Payment options: Card, bank transfer, virtual account, and supported express payment flows.<br>
       - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
-      - This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
+      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
       - Readings are for reflective guidance and do not replace medical, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
@@ -324,11 +330,23 @@
   </footer>
 </div>
 
+<!-- Same person / twins confirmation modal -->
+<div class="modal-backdrop" id="compatSameConfirmModal">
+  <div class="modal">
+    <h3 id="compatSameConfirmTitle">Person A and Person B have the same name and birth date. Please confirm they are two different people (such as twins), not the same person.</h3>
+    <p id="compatSameConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="compatSameConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="compatSameConfirmOkBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>Item:</strong> Compatibility Full Reading (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Item:</strong> Compatibility Full Reading (Digital Report + Souvenir PDF)</div>
       <div><strong>Amount:</strong> $20</div>
       <div><strong>Included:</strong> Flow &amp; Score · Shared Chemistry · Timing · Bond Tips · 3 Messages &amp; 4 Habits to Avoid</div>
       <div id="modalBuyerInfo"></div>
@@ -483,12 +501,19 @@
   ];
 
   const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const SCORE_SCALE_TEXT = "90-100 Top · 80-89 High · 70-79 Upper-Mid · 60-69 Mid · 59 or below Lower";
+  const SCORE_SCALE_TEXT = "Score Guide: 90–100 Top · 80–89 High · 70–79 Above Avg · 60–69 Moderate · 59 & below Low";
 
   const PREVIEW_HINTS = [
     "When your two daily rhythms meet, small habits and conversation pace shape how naturally things click. Score details, timing windows, and message ideas unlock after checkout.",
     "How you listen and handle everyday plans sets the tone for how steady this bond feels. Full score breakdown, timing notes, and habits to avoid are inside the full reading.",
-    "Sharing low-pressure time together helps show how well your routines support each other. Unlock the full reading for the score, timing window, and starter messages."
+    "Sharing low-pressure time together helps show how well your routines support each other. Unlock the full reading for the score, timing window, and starter messages.",
+    "A short look at the kind of bond your two energies create when they meet. Band-by-band readings and five-element advice open in the full report after checkout.",
+    "This preview gives you a feel for the warmth and tempo of time spent together. The full score, where you click, and where you rub are unlocked after checkout.",
+    "Here is a quick map of the direction your energies move when they meet. Timing notes, practical tips, and ready-to-send lines are inside the full reading.",
+    "A short primer on how your energies act on each other. The compatibility score, relationship tips, and dates to watch are available after checkout.",
+    "A first hint of the rhythm you build together. The detailed reading, element-by-element tips, and ready-to-use messages come with the full report.",
+    "A free preview pointing to the broad direction of this relationship. Score-based details, timing windows, and practical steps are revealed after checkout.",
+    "Take a light look at how your two energies weave together. Full scores, section-by-section readings, and the one-page PDF are provided after checkout."
   ];
 
   const SECTION_HINTS = {
@@ -535,7 +560,7 @@
   const PAYMENT_AMOUNT = 20;
   const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const TEST_PW_PREFIX = "00";
-  const MAX_NAME_LEN = 30;
+  const MAX_NAME_LEN = 20;
 
   let currentReportData = null;
   let selectedPayMethod = "CARD";
@@ -549,31 +574,1152 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ===== Compatibility 5-band + Five-Element combination engine ===== */
+  const COMPAT_STEM_ELEM = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  const COMPAT_BRANCH_HIDDEN = [
+    [{ e: 4, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 4, w: 30 }, { e: 3, w: 10 }],
+    [{ e: 0, w: 60 }, { e: 1, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 0, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 0, w: 30 }, { e: 4, w: 10 }],
+    [{ e: 1, w: 60 }, { e: 3, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 1, w: 70 }, { e: 2, w: 30 }],
+    [{ e: 2, w: 60 }, { e: 1, w: 30 }, { e: 0, w: 10 }],
+    [{ e: 3, w: 60 }, { e: 4, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 3, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 3, w: 30 }, { e: 1, w: 10 }],
+    [{ e: 4, w: 70 }, { e: 0, w: 30 }]
+  ];
+  const ELEM_EN_NAME = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const ELEM_EN_TRAIT = [
+    "the drive to stretch out and grow",
+    "bright, expressive warmth and passion",
+    "steady, grounded stability and embrace",
+    "clear principle and a clean finish",
+    "adaptive, flowing intelligence"
+  ];
+  const ELEM_EN_DOMINANT = [
+    "a knack for turning ideas into real beginnings",
+    "the ability to light up a room and say what they feel",
+    "a steady presence that puts people at ease",
+    "a sharp sense for finishing things cleanly",
+    "flexible instincts for reading a situation"
+  ];
+  const ELEM_EN_LACK = [
+    "the push to start something new",
+    "the warmth to put feelings into words",
+    "a steady center and a sense of security",
+    "the resolve to finish instead of postponing",
+    "the softness to pause and rest"
+  ];
+  const ELEM_EN_TIP = [
+    "Take a weekend walk among trees and start one small hobby you've been curious about.",
+    "Say out loud what went well today, and bring in more daylight or a warm color at home.",
+    "Keep meals and bedtimes steady, and try a little gardening or beige, earthy tones around you.",
+    "Break one pending task into small steps and finish it, and clear your desk or a drawer for a cleaner feel.",
+    "Protect ten quiet minutes with no screen, take a walk by water, or keep something blue nearby."
+  ];
+  const ELEM_EN_AVOID = [
+    "putting off new starts and changes and staying only where things are familiar",
+    "holding gratitude and affection inside instead of saying them out loud",
+    "letting agreed plans and daily routines slip into irregular habits",
+    "circling a task without finishing it instead of breaking it down and closing it out",
+    "packing every hour with plans and running yourself into the ground"
+  ];
+
+  const COMPAT_BANDS_EN = [
+    {
+      flowSummary: "Compatibility score {score} - a pairing that takes its time to tune two different temperatures into one rhythm.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}, a starting point where daily pace and the way you each share feelings may still feel unfamiliar. The wider the gap between expectation and reality feels, the more it helps to ask for less at once, keep one small promise at a time, and build trust from the ground up.",
+      fitSummary: "the right notes are quiet for now, but they surface slowly as you both keep learning each other's differences.",
+      fitCore: "Rather than expecting a perfect fit from day one, your way is to learn one thing at a time about the other's preferences and daily habits. If you treat differences as something to observe rather than fix, small unexpected comforts start to appear one by one.",
+      timingSummary: "watch that short replies don't turn sharp",
+      timingAfter: "a little more breathing room returns",
+      timingDetail: "Through the cautious window, fatigue or a busy stretch can shorten your words and invite misunderstandings, so double-check before reacting. Once that window passes, exchanges soften and each of you reads the other's intent more naturally.",
+      improveSummary: "lower expectations a notch, and give more confirming and appreciative words than usual.",
+      improveCore: "Name something small the other person already does well and praise it specifically. Raise one complaint at a time using 'I felt...' language, let the other finish their side, and then add your thought - arguments stay short that way.",
+      actionSummary: "go slow and keep small promises first, and skip assumptions or emotional pushing."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a bond that slowly gets to know each other's standards.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}, a stage where each of you starts to see the other's standards as conversations build. Even when daily pace or ways of expressing stand out as different, taking them as personal habits rather than mistakes makes the temperature of the relationship noticeably more comfortable.",
+      fitSummary: "you find one comfortable point after another as you talk, and naming what you want plainly makes those points clearer.",
+      fitCore: "You warm up gradually rather than quickly, so short no-pressure check-ins and light plans kept steadily suit you both. When you wait for each other's pace without pushing, small kindnesses pile up into steady closeness.",
+      timingSummary: "don't rush each other's pace",
+      timingAfter: "conversation feels noticeably gentler",
+      timingDetail: "Through the cautious window, one of you may want to move faster while the other feels pressured. Say up front, with room to spare, how often you each like to text or meet. After that window, your daily rhythms settle in and conversation gets easier.",
+      improveSummary: "respect the other's daily schedule, and ask for what you want briefly and clearly.",
+      improveCore: "Try phrasing wishes as requests - 'it would make me happy if...' If a reply is slow, don't chase it; leave a one-line message about a moment you appreciated instead, and your connection stays comfortable.",
+      actionSummary: "keep up easy check-ins, and skip rushing for reassurance or storing up disappointment."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a well-matched bond where each other's strengths and gaps lock in evenly.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}, a stage where one leads and the other supports, and the rhythm settles in naturally. Still, because the balance feels easy, it's easy to take the other's effort for granted; naming your thanks keeps the warmth going longer.",
+      fitSummary: "daily rhythm and shared roles click into place, so time together feels comfortable.",
+      fitCore: "It suits you when one plans and the other fills in the details. Talk through only the big decisions together and leave small matters to each person comfortably, and your strengths end up lightening each other's load.",
+      timingSummary: "keep small slights from piling up over things taken for granted",
+      timingAfter: "a settled sense of security takes root",
+      timingDetail: "Through the cautious window, familiarity makes it easy to skip saying thanks. Name something specific the other did, express thanks, and ask lightly about the role they expect instead of guessing. That habit guards the flow through this stretch.",
+      improveSummary: "decide big things together, and leave small ones to each other's judgment.",
+      improveCore: "Once a month, take time to line up your plans and hopes calmly. Day to day, rather than managing every small detail, hand it over with 'do it however feels easy for you' - trust firms up fast that way.",
+      actionSummary: "say thanks even in a line, and skip treating care as automatic or letting it pass unnoticed."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a bond that brings out each other's strengths and moves forward together.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}, a stage where one person's strength naturally fills the other's empty corner. Together you each get a little better, and to enjoy this flow for a long time, don't lean only on the easy parts - keep your own footing too.",
+      fitSummary: "you naturally cover each other's weak spots, and the more time you share, the clearer each person's strengths become.",
+      fitCore: "It fits well when one tries something new and the other steadies them. Trading experiences and interests from different worlds sparks good energy, and in hard moments the simple fact that the other is nearby puts the heart at ease.",
+      timingSummary: "don't assume the other is always on your side",
+      timingAfter: "the push to cheer each other on becomes clearer",
+      timingDetail: "Through the cautious window, closeness feeds the expectation that the other is always on your side, so even small differences in pace can sting. Don't read a short message or time alone as coldness - say 'work is busy right now' and share your state early. After that window, the shared momentum sharpens.",
+      improveSummary: "cheer each other's growth, keep thanks and respect generous, and protect time apart too.",
+      improveCore: "When the other takes on a new challenge, praise the process in specific terms more than the result. Share the joy of building something together, and respect solo hobbies and rest time too, and this good flow lasts.",
+      actionSummary: "praise the other's strengths specifically, and skip leaning too hard or storing up hurt."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a deeply attuned bond where words aren't needed to understand each other.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}, a rare stage where your two energies wrap each other in ease. Together, tension melts and you read each other's thoughts easily; as long as you don't forget each other's space for being so close, this comfort lasts.",
+      fitSummary: "words and daily habits line up deeply, so you sense each other's heart without long explanations.",
+      fitCore: "You share tastes and values, so being together feels comfortable from the start. When one struggles, the other staying quietly nearby is comfort enough, and the trust to believe in each other's choices at key moments is solid.",
+      timingSummary: "put warmth into even short messages",
+      timingAfter: "the ease of wordless understanding deepens",
+      timingDetail: "Through the cautious window, trust in how well you know each other can thin out explanations and invite misreadings. Even on busy or tired days, share your state briefly, and add warmth to every short line. After that window, the comfort of understanding without words deepens further.",
+      improveSummary: "don't coast on comfort - say thanks and affection out loud, and respect each other's space.",
+      improveCore: "Even a long-attuned pair deepens when gratitude and affection are spoken. Once a month, try a new experience just for the two of you, and let each person enjoy friends and solo time freely, and this deep flow keeps going.",
+      actionSummary: "keep warmth in short lines, and skip letting familiarity postpone praise and thanks."
+    }
+  ];
+
+  const COMPAT_MSG_OPENERS_EN = [
+    "How did your day go? You crossed my mind, so I wanted to send a quick hello.",
+    "Just popping in for a quick hello - how are you holding up this week?",
+    "Thinking of you and hoping things have been calm and kind on your side.",
+    "Saw the morning sky and thought of you, so here's a light hello.",
+    "The weather was lovely today and it made me want to check in on you.",
+    "On my way home I wondered how your day had gone, so I thought I'd say hi.",
+    "How is your weekend going? No rush - reply whenever it's easy.",
+    "Anything fun happen lately? I'd love to hear about it.",
+    "Got a quiet moment, so here's a quick hello. Are you taking care of yourself?",
+    "This day went by faster than expected. You worked hard today."
+  ];
+  const COMPAT_MSG_CLOSERS_EN = [
+    "Reply whenever it suits you.",
+    "Hope the rest of your day treats you well!",
+    "Whenever you have a moment, even a short reply is lovely.",
+    "Let's talk when things settle down.",
+    "Get something warm to eat tonight.",
+    "Take good care of yourself out there.",
+    "I'll check in again a little later.",
+    "You did a lot today - rest well."
+  ];
+  const COMPAT_MSG_APPRECIATE_EN = [
+    "Our talk yesterday really helped me sort my thoughts out. Thank you for that.",
+    "What you said today stayed with me. It honestly put my mind at ease.",
+    "Talking with you always makes me feel lighter, so I just wanted to say thanks.",
+    "Thanks for checking in on me the other day - it made my week much easier.",
+    "You remembered what I said and followed up. I can't tell you how much that meant.",
+    "I got through a rough stretch because you stayed close. I'm really grateful.",
+    "Thank you for noticing the little things most people walk right past.",
+    "I just wanted to say thank you, so here I am.",
+    "A small kindness from you turned today into a good day. Thank you.",
+    "Your warmth gives me strength more often than you know. Thank you, always."
+  ];
+  const COMPAT_MSG_INVITE_EN = [
+    "If you're free this weekend, want to grab a casual cup of tea or a bite together?",
+    "Any evening next week that suits you for a short walk or a coffee?",
+    "I'd love to hear more about what you've been into lately. Tell me a time that works.",
+    "I found a nice little place nearby - want to try it together sometime?",
+    "If the weather holds this weekend, shall we take a walk in the park?",
+    "When you have time, let me buy you your favorite coffee.",
+    "Let's meet up soon and finish the conversation we didn't get to have.",
+    "Sometime soon, let's match our evenings and share a good meal and a long chat.",
+    "Tell me when you're free and I'll keep the time open.",
+    "A movie or a small exhibition could be fun too - let me know if you're up for it."
+  ];
+  const COMPAT_AVOID_A_EN = [
+    "Holding frustration in until it all spills out at once",
+    "Testing the other person's feelings with coldness or mixed signals",
+    "Reaching out or making plans on impulse when tired or upset",
+    "Bringing up old small misunderstandings to settle who was wrong",
+    "Deciding what the other person meant before they finish talking",
+    "Signaling hurt only through silence or a look instead of saying what happened",
+    "Sending extra check-ins to a busy partner just to feel reassured",
+    "Setting plans alone without asking about the other person's schedule"
+  ];
+  const COMPAT_AVOID_B_EN = [
+    "Sending follow-up messages back to back when a reply is slow",
+    "Turning one small clash into a verdict about the whole relationship",
+    "Quietly giving up your own standards and routines until you feel worn out",
+    "Reading too much into a short message or a tired face and worrying alone",
+    "Pointing out what's wrong first and never naming what was done well",
+    "Repeating the same complaint until the other person feels cornered",
+    "Cutting in before the other person finishes their point",
+    "Counting only the hurts and closing off instead of remembering the good days"
+  ];
+
+  function compatRelationOf(a, b) {
+    if (a === b) return "same";
+    if ((a + 1) % 5 === b) return "aProdB";
+    if ((b + 1) % 5 === a) return "bProdA";
+    if ((a + 2) % 5 === b) return "aCtrlB";
+    return "bCtrlA";
+  }
+  function compatFill(tpl, vars) {
+    return String(tpl || "").replace(/\{(\w+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
+    });
+  }
+  function compatPickIdx(seed, mult, salt, len) {
+    if (!len) return 0;
+    var h = compatSeedHash(seed, "pick|" + mult + "|" + salt);
+    return h % len;
+  }
+
+  const COMPAT_AGE_PREFIX_EN = [
+    "Even with an age gap, tuning into each other's pace one step at a time is enough. ",
+    "Despite the age gap, the more you talk, the closer your standards move. ",
+    "Even with an age gap, your daily rhythm and shared roles balance neatly. ",
+    "Beyond the age gap, you bring out each other's strengths. ",
+    "The age gap barely shows - you understand each other without words. "
+  ];
+  const COMPAT_AGE_PREFIX_EN_ALT = [
+    "A small age gap is no obstacle if you get to know each other one step at a time. ",
+    "Even with an age gap, you can draw closer slowly by listening to each other. ",
+    "Even with an age gap, handed-off roles click well and daily life runs smoothly. ",
+    "The age gap works like a mirror that reflects each other's strengths. ",
+    "The age gap fades away - your hearts are closely tied. "
+  ];
+  const COMPAT_BANDS_EN_ALT = [
+    {
+      flowSummary: "Compatibility score {score} - a bond that learns to breathe together on a slow first step.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. Daily habits and ways of showing feelings are still new to each other, so misunderstandings come easily; rather than big expectations, build trust by keeping one small promise at a time.",
+      fitSummary: "learning one difference at a time is itself the way that suits you both.",
+      fitCore: "Instead of hunting for the parts that already match, it works better to notice and remember one preference or quirk at a time. If you don't label differences as mistakes and ask gently about what puzzles you, the number of comfortable moments grows on its own.",
+      timingSummary: "keep sharp words from crossing between you",
+      timingAfter: "a little ease comes back into the room",
+      timingDetail: "Through the cautious window, stacked-up tiredness makes a short sentence land harder than intended. Set a time for important talks and start them calmly; if feelings rise, wait a day before picking the topic up again. After that window, your intentions begin to link more gently.",
+      improveSummary: "dial expectations down a little and praise what's already working, specifically.",
+      improveCore: "Put a name to something small the other person is doing well and say it out loud. Bring up regrets one by one, give the other enough room to explain, and then add your own view - the conversation won't drag on.",
+      actionSummary: "match each other one step at a time, and avoid jumping to conclusions or pushing emotionally."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a bond that learns each other's yardstick through repeated conversation.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. At first the speed of your words or the tempo of your days may differ enough to feel awkward, yet the more you talk, the more you see what the other holds dear. If differences aren't labeled as wrong but received as quirks, the bond settles down.",
+      fitSummary: "the more honestly you name what you'd like, the clearer the spot where you both relax becomes.",
+      fitCore: "Instead of closing the distance at once, you do better opening your hearts over time. Keep light hellos and small plans going long and thin, and watch over the other's pace without pushing; a quiet closeness grows in the meantime.",
+      timingSummary: "don't blame slow replies or gaps between meetings",
+      timingAfter: "your tempos match and talk gets easier",
+      timingDetail: "Through the cautious window, one of you may push to move ahead while the other starts to feel boxed in. Tell each other early, with slack, how often you'd like to text and meet. After that window, your steps line up and conversation feels lighter.",
+      improveSummary: "fit the other's daily hours, and put what you'd like into a short request.",
+      improveCore: "Say what you hope for as a request - 'I'd love it if...' If the reply comes late, don't scold; save a happy moment in a short message, and a soft warmth grows between you.",
+      actionSummary: "keep easy hellos going long and thin, and skip urgent checking or letting complaints pile up."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a bond whose puller and supporter breathe in neat balance.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. Roles divide naturally and a comfortable balance holds for now, but be careful not to treat effort as automatic just because things run well. The more often you say your thanks, the longer the warmth lasts.",
+      fitSummary: "roles click together on their own, making time together feel easy.",
+      fitCore: "The one who maps out the steps and the one who catches the gaps make a strong pair. Agree together only on the big items and let each person handle the small stuff, and the bond becomes one where strengths lighten the load.",
+      timingSummary: "don't let 'of course' turn kindness into something unnoticed",
+      timingAfter: "shared roles run smoothly and ease settles in",
+      timingDetail: "Through the cautious window, the comfort of being close makes it easy to skip thanking each other. Pick one thing the other did, say thank you, and ask lightly about the role they expect rather than guessing. After that window, shared roles run more smoothly and ease settles in.",
+      improveSummary: "leave small things to each other day to day, and align plans and hopes once a month.",
+      improveCore: "Once a month, set aside a calm hour to line up your plans and wishes. Day to day, hold back from commenting on tiny things and say 'do it the way that's easy for you' - trust grows much firmer that way.",
+      actionSummary: "acknowledge the care you receive with a quick word of thanks, and avoid coasting on familiarity."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a bond where one person's gift fills the other's gap.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. One side's skill makes up for what the other lacks, and the more time you spend together, the more both of you stretch. To keep this going, don't lean entirely - remember to tend your own ground too.",
+      fitSummary: "the more time you spend together, the more each person's strengths stand out.",
+      fitCore: "Pair a challenger with a steady supporter and the effect doubles. Sharing different experiences and interests brings fresh stimulus, and even on hard days, simply having each other close makes the chest feel lighter.",
+      timingSummary: "don't lead with the assumption that you're always in each other's corner",
+      timingAfter: "the wish to root for each other takes clear shape",
+      timingDetail: "Through the cautious window, trust in closeness grows and even small pace differences feel like slights. Don't read busy-day short replies or solo time as rejection - share your state first. After that window, the wish to cheer for each other takes clear shape.",
+      improveSummary: "praise the effort behind the result, and respect each other's time alone.",
+      improveCore: "When the other takes a new step, name the effort along the way in specific words rather than grading the outcome. Savor what you achieve together while honoring solo hobbies and recovery time, and the good flow holds.",
+      actionSummary: "don't hold back praise, and skip over-relying or swallowing every discontent."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a close-knit bond where your two energies cradle each other with ease.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. A rare alignment in which the two energies join to make a gentle atmosphere: near each other, tension dissolves and the other's thoughts are easy to read. Just don't lean on closeness to crowd each other - space is what keeps this calm alive.",
+      fitSummary: "you read each other's feelings like an open book, even without saying a word.",
+      fitCore: "Your preferences and priorities overlap, so you can be at ease together from the first meeting. On a low day, having the other simply sit beside you is enough; the bond to trust each other's decisions at the crossroads is strong.",
+      timingSummary: "even with someone close, don't hold back a kind word",
+      timingAfter: "the quiet ease of unspoken understanding grows deeper",
+      timingDetail: "Through the cautious window, assuming you already understand each other leads to skipped explanations and crossed wires. On tired or busy days, say what state you're in even briefly, and put care into every short line. After that window, wordless ease gets even deeper.",
+      improveSummary: "don't rest on familiarity - speak your thanks and fondness, and respect time apart.",
+      improveCore: "Even after years of closeness, 'thank you' and 'I like you' deepen the bond. Once a month, go try something new together, and let each of you enjoy friends and time alone comfortably, and this bond lasts.",
+      actionSummary: "carry care in every short line, and skip using closeness as an excuse to delay praise and thanks."
+    }
+  ];
+  const ELEM_EN_TIP_ALT = [
+    "Open the window first thing in the morning and try one small walk or lesson you've been putting off.",
+    "Jot down one good moment a day, meet someone for a laugh, and keep something warm-toned close by.",
+    "Anchor your three meals and sleep time, tidy one small piece of furniture, or look after a houseplant.",
+    "Pick one postponed errand and finish it today; tidy a drawer or bag to clear the air.",
+    "Step away from screens for ten minutes before bed, take a warm bath or tea, and let yourself slow down."
+  ];
+  const COMPAT_BANDS_EN_ALT2 = [
+    {
+      flowSummary: "Compatibility score {score} - two people still finding their footing, slowly learning each other's rhythm.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. Daily tempo and the way you share feelings are still unfamiliar, so misunderstandings come easily. Rather than expecting a lot at once, stack up short conversations and learn each other's habits step by step.",
+      fitSummary: "The more time you take to know each other, the more this bond shows its worth.",
+      fitCore: "Nothing has to click from day one. Learn one like and one dislike at a time, and when you differ, don't call it wrong - ask why. That curiosity is the seed of closeness.",
+      timingSummary: "Hold back hasty judgments and clipped replies",
+      timingAfter: "your rhythms start to line up bit by bit",
+      timingDetail: "In this window, fatigue or overlapping plans can shorten your words and let hurt feelings grow. When emotions rise, don't decide on the spot - set it aside for a day and talk again. Once this passes, conversation finds more room to breathe.",
+      improveSummary: "make small praise and words of reassurance a daily habit.",
+      improveCore: "Notice what the other person gets done and name it specifically in praise. Bring up one complaint at a time, and wait until they finish explaining before adding what you hope for; the talk stays smooth that way.",
+      actionSummary: "Keep small promises one at a time, and avoid assuming the worst or pushing with anger."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a steady bond that gets easier as conversation builds.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. Speaking pace and daily habits differ at first, yet the more you talk, the clearer it becomes what the other truly values. Treat differences as quirks, not mistakes, and the relationship softens.",
+      fitSummary: "The more honestly you share your feelings, the wider your comfortable common ground grows.",
+      fitCore: "Rather than rushing closeness, keep short hellos and light plans going steadily. If a reply comes slowly, wait without pushing - small trust stacks up over time.",
+      timingSummary: "Don't crowd messages or plans",
+      timingAfter: "conversation feels much easier",
+      timingDetail: "In this window one of you wants to move ahead while the other feels pressured. Agree on how often to meet and message beforehand, and before assuming the worst about a late reply, ask about their day. With time, your paces sync up.",
+      improveSummary: "respect each other's day and say what you want briefly and plainly.",
+      improveCore: "Don't hint - ask in the form of a request, like 'It would make me happy if you did this.' Even if the response is slow, don't scold; leave a one-line note about a moment you appreciated, and the distance between you closes.",
+      actionSummary: "Send casual hellos steadily, and don't rush to check up or store up quiet resentments."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a balanced bond where strengths and gaps mesh neatly.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. One sets the direction while the other fills in the details, and the roles divide naturally. Still, don't take the easy balance for granted - saying thank you out loud is what keeps this balance lasting.",
+      fitSummary: "Everyday roles fit smoothly, so time together feels steady and secure.",
+      fitCore: "Talk big decisions through together and leave small matters to each person's own judgment - that works best here. Trust the other's part and thank them for the result, and both of you carry a lighter load.",
+      timingSummary: "Don't take gratitude for granted",
+      timingAfter: "steady security takes root",
+      timingDetail: "In this window familiarity makes it easy to skip thank-yous. Pick one thing the other did and thank them specifically, and ask lightly about roles you expect instead of assuming. Once this passes, trust in each other deepens.",
+      improveSummary: "discuss big things together and leave small things to each other.",
+      improveCore: "Once a month, calmly line up your plans and wishes together. Day to day, cut back the nagging and say 'do it however suits you' - trust between you firms up.",
+      actionSummary: "Voice even brief thanks for care you receive, and don't wave it off out of habit."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a strong bond where you grow by drawing on each other's strengths.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. One person's strengths fill the other's gaps, and together each of you grows a step. To enjoy this flow for a long time, don't lean only on each other - keep your own footing too.",
+      fitSummary: "The more time you spend together, the sharper each other's strengths look, and gaps fill in naturally.",
+      fitCore: "When one brings up a new idea, the other's quiet support fits well. Sharing different fields of experience and interest brings good spark, and when troubles come, simply knowing the other is near puts the heart at ease.",
+      timingSummary: "Don't feel hurt over different paces and time apart",
+      timingAfter: "support and trust grow deeper",
+      timingDetail: "In this window, the expectation of being close grows, and even small pace differences can sting. When busy, send a short status update, and don't read time alone as neglect. Once this passes, cheering each other on becomes clear.",
+      improveSummary: "praise the process and protect each other's time.",
+      improveCore: "When the other takes on a new challenge, praise the effort along the way more than the result. Share the joy of doing things together, and respect solo hobbies and rest too - the good flow lasts.",
+      actionSummary: "Praise strengths specifically, and don't lean too much or store up resentments."
+    },
+    {
+      flowSummary: "Compatibility score {score} - a deep bond where hearts connect without explanation.",
+      flowCore: "{A} and {B}'s energies meet at a compatibility score of {score}. It is a rare pairing where your two energies wrap each other calmly: tension eases and the other's thoughts read naturally. Just don't forget each person's own space because you are close - that is what keeps this comfort lasting.",
+      fitSummary: "You sense each other's feelings without a word - a deeply attuned bond.",
+      fitCore: "You like similar things and hold similar values, so awkwardness is rare from the start. On hard days, simply staying near is comfort, and in important moments your trust in each other's choices runs deep.",
+      timingSummary: "The closer you are, the less you should hold back kind words",
+      timingAfter: "the comfort deepens further",
+      timingDetail: "In this window, assuming you already know each other cuts explanations short and breeds misunderstanding. The busier or more tired you are, the more you should send a brief status update and put warmth into every word. Once this passes, wordless ease deepens.",
+      improveSummary: "say your thanks and affection aloud, and respect each other's space.",
+      improveCore: "Even when you understand each other well, say gratitude and fondness out loud. Once a month, try something new together, and let each other enjoy friendships and solo time freely.",
+      actionSummary: "Put tenderness into words, and don't put off praise and thanks out of habit."
+    }
+  ];
+  const COMPAT_REL2_EN = {
+    day: {
+      same: "Both of your day stems carry {EA} - the same element. Shared {tA} means long explanations aren't needed; each of you senses the other's real feelings up close.",
+      aProdB: "{A}'s day element {EA} gently backs up {B}'s {EB} in a generating pairing. {A}'s {tA} grows {B}'s {tB}: one person's start tends to become the other's result.",
+      bProdA: "{B}'s day element {EB} gently backs up {A}'s {EA} in a generating pairing. {B}'s {tB} grows {A}'s {tA}: the spark {B} gives turns into {A}'s drive.",
+      aCtrlB: "{A}'s day element {EA} checks {B}'s {EB} in a controlling pairing. {tA} and {tB} face different ways, but that clash lights up weaknesses and strengths neither had noticed.",
+      bCtrlA: "{B}'s day element {EB} checks {A}'s {EA} in a controlling pairing. {tB} and {tA} face different ways, yet in that tension each of you discovers strengths you didn't have."
+    },
+    fitSummary: {
+      same: "Sharing {EA} energy makes this an easy, open bond. ",
+      aProdB: "{EA} energy grows {EB} energy - a generating bond. ",
+      bProdA: "{EB} energy grows {EA} energy - a generating bond. ",
+      aCtrlB: "{EA} and {EB} energies wake each other up sharply. ",
+      bCtrlA: "{EB} and {EA} energies wake each other up sharply. "
+    },
+    strength: {
+      same: "Both day stems on {EA}, you catch each other's thoughts in no time. Shared {tA} lights each other's heart, so in every moment words need not be long for the meaning to land and tastes match quickly.",
+      aProdB: "{A}'s {EA} adds strength to {B}'s {EB}. The topics {A} brings up lift {B}'s strengths, as {A}'s {tA} flows into growing {B}'s {tB}.",
+      bProdA: "{B}'s {EB} adds strength to {A}'s {EA}. The spark {B} offers first lifts {A}'s strengths, as {B}'s {tB} flows into growing {A}'s {tA}.",
+      aCtrlB: "{A}'s {EA} checks {B}'s {EB}. It may feel tight day to day, yet at decisive moments {A} setting the direction and {B} finishing fits surprisingly well. {tA} and {tB} become stimulation the other was missing.",
+      bCtrlA: "{B}'s {EB} checks {A}'s {EA}. Day to day {A} may shrink back, yet when {B} draws the outline and {A} closes it out, results exceed expectations. {tB} and {tA} become fresh lessons for each other."
+    },
+    friction: {
+      same: "Your day stems share {EA}, so each other's inner thoughts are plain to see - and yours to impose. If neither steps back, you repeat the same words until you wear out.",
+      aProdB: "A generating pairing clashes less, yet {A} can feel their giving isn't returned and {B} can grow used to the warmth and put off what should be said.",
+      bProdA: "A generating pairing clashes less, yet {B} can expect a return for their effort and {A} can lean on the warmth and hold back feelings.",
+      aCtrlB: "{A}'s {EA} presses on {B}'s {EB}, so {A} takes the lead and {B}'s spirit gets flattened. Take care that plans and decisions don't turn into a contest of who is right.",
+      bCtrlA: "{B}'s {EB} presses on {A}'s {EA}, so {A} reads the room under {B}'s words or digs in and tires. Watch that it doesn't become a fight over who wins."
+    },
+    tip: {
+      same: "Don't assume the other thinks the same way just because your elements are alike - ask once more before deciding. When tastes split, follow your way this time and the other's next, taking turns.",
+      aProdB: "{A}, watch {B}'s energy and add your strength; {B}, put {A}'s effort into words. The more thanks you return for kindness received, the longer this generating bond lasts.",
+      bProdA: "{B}, watch {A}'s energy and add your strength; {A}, put {B}'s effort into words. The more thanks you return for kindness received, the longer this generating bond lasts.",
+      aCtrlB: "On decisions, {A} steps back once and {B} honors {A}'s standards. Take turns holding the lead, and when {A}'s words are about to sharpen, pause ten seconds and the heat of the talk settles.",
+      bCtrlA: "Before deciding, {B} yields a beat and {A} tries respecting {B}'s standards. Take turns holding the lead, and when {B}'s voice is about to rise, rest ten seconds and the temperature drops."
+    }
+  };
+  const COMPAT_ADD_FLOW_EN = [
+    "The texture of an ordinary day together sets the temperature of this bond.",
+    "{A} and {B} grow easier to talk to as your ways of speaking start to mirror each other.",
+    "Keeping small promises quietly builds trust between you two.",
+    "A short hello asking about the other's day softens the whole bond.",
+    "The more you put expectations into words, the less room misunderstanding has.",
+    "This relationship flows steadiest when you head in the same direction rather than at the same speed.",
+    "Name hurt before it piles up, and say thanks before the moment passes.",
+    "Different daily rhythms settle naturally once you split the roles.",
+    "When one of you tires, the other waiting a moment is enough to restore the flow.",
+    "The more laughter shows up in your talks, the brighter the bond's energy gets.",
+    "Small daily care builds a longer-lasting tie than one big reconciliation.",
+    "When you notice something good about the other, say it right then - those words become the bond's foundation.",
+    "When you look toward the same goal, the direction of your talk stops wavering.",
+    "Sharing a little of each other's routine makes the ground under the bond firmer.",
+    "One line saying you are waiting becomes real reassurance for the other.",
+    "On days words don't land, say it again - shorter and gentler.",
+    "When you want to see the same horizon, your steps fall in line on their own.",
+    "Don't read silence as coldness; ask lightly what's going on.",
+    "Saying a small kindness out loud takes the weight right out of the air.",
+    "The more room there is in your conversation, the better you see each other's true feelings.",
+    "Having plenty to laugh about together is one of this bond's sturdiest assets.",
+    "Taking turns naming one good thing from the day warms the relationship.",
+    "Noticing a change and speaking up first deepens trust.",
+    "On busy weeks, a short status note is enough to keep the bond unbroken."
+  ];
+  const COMPAT_ADD_FIT_EN = [
+    "When you plan together, you fill each other's gaps comfortably.",
+    "{A}'s calm and {B}'s brightness meet and give your talks a good rhythm.",
+    "Finding one shared hobby to enjoy brings you closer.",
+    "One of you starting the conversation and the other listening well is a real strength here.",
+    "Moving together - a walk or a trip - syncs your breathing as a pair.",
+    "Trading stories from different fields sparks fresh interest.",
+    "When a decision is needed, merging your two views gives a better answer than either alone.",
+    "Praising the other's strengths specifically lifts satisfaction on both sides.",
+    "You two get easier with each other the more plainly you speak.",
+    "Having plenty to laugh about together is a real asset for this bond.",
+    "Remembering each other's small preferences creates gift-like moments often.",
+    "Sharing what each of you loves opens the conversation and the heart.",
+    "Cooking or eating together shows how well your rhythms match.",
+    "A nod while the other is talking keeps the conversation going longer.",
+    "Find a favorite walk or cafe together and make it yours.",
+    "Because your strengths lie in different areas, each of you teaches the other well.",
+    "Recording things you want to remember together turns into shared capital.",
+    "Being someone the other can vent to easily brings your hearts closer.",
+    "Trying each other's hobbies once in a while creates new common ground.",
+    "Time flies fast when the two of you are together.",
+    "Keeping small promises together turns into trust in each other.",
+    "When one of you confides a problem, offer sympathy before advice and the heart opens.",
+    "Talking about one good thing from each day keeps the bond warm.",
+    "Leaning on each other's strengths gets your gears turning smoothly."
+  ];
+  const COMPAT_ADD_CAUTION_EN = [
+    "On busy days a short reply invites misreading, so add one more line.",
+    "Bringing up weighty topics while tired tends to sharpen your words.",
+    "Don't take silence as rejection; ask lightly why.",
+    "On weeks when plans collide, share the schedule ahead and cut needless misunderstanding.",
+    "When feelings run high, step away for ten minutes, then pick the talk back up.",
+    "If things fall short of what you hoped, don't settle it on the spot - sleep on it.",
+    "Just cutting the habit of cutting the other off mid-sentence shrinks a lot of conflict.",
+    "When resentment piles up, raise one thing at a time and talk it through calmly.",
+    "Instead of digging up old blame, say what you want now - that works better.",
+    "When the other is busy, don't rush the reply; give them room to get back to you.",
+    "Rather than rushing a decision, give each of you a day to think it over.",
+    "If your tone is about to sharpen, breathe once and say it again slowly.",
+    "When the other seems down, don't interrogate - stay nearby.",
+    "If a meeting time slips, ask what happened before assigning blame.",
+    "Agreeing weekend plans in advance reduces the hurt of expectations unmet.",
+    "Big decisions go smoother in a calm evening talk.",
+    "When the other is low, choose words that sit beside them over advice.",
+    "If your messaging pace differs, say what you'd like in numbers instead of blaming.",
+    "Talk about each other's family or friends gently and carefully.",
+    "If you need a long talk with a tired person, break it into short pieces.",
+    "Changing a plan goes best with an early heads-up - it protects both feelings.",
+    "Don't pretend all is fine when you're upset; share it honestly.",
+    "Check big purchases or plans with each other before deciding.",
+    "In busy seasons, put your time together on the calendar first."
+  ];
+  const COMPAT_ADD_IMPROVE_EN = [
+    "Once a week, put the phones down and carve out time for just the two of you.",
+    "When something feels worth thanking, say it the same day - make it a habit.",
+    "Remember the other's favorite food or snack and hand it over casually.",
+    "Write your plans down together and look them over once a month.",
+    "Respecting each other's hobby time makes your stories together richer.",
+    "Praising effort rather than outcome makes the words stick longer.",
+    "Once a month, try a date somewhere new.",
+    "When listening, hold your advice until the other has finished.",
+    "Asking a small favor first and then saying thanks lightens the load on both sides.",
+    "Small everyday thoughtfulness beats a big anniversary gesture.",
+    "After a quarrel, let either one open the door to making up with a light word.",
+    "Taking photos or keeping short notes lets you revisit the warmth for years.",
+    "Watching a show or listening to music the other loves feeds your conversation.",
+    "Once a week, name one thing you're grateful for out loud.",
+    "Write down one good thing about the other and look at it on hard days.",
+    "Each weekend, pick one thing you want to do together and do it.",
+    "When the other finishes speaking, pause a beat before answering.",
+    "Meet small mistakes with a laugh and some room to breathe.",
+    "Gather your photos one by one and make an album together.",
+    "Slipping a favorite snack into the other's bag is a sweet small care.",
+    "Once a month, tell each other one thing you love about them.",
+    "Pick a goal together and reach it starting from something small.",
+    "A private greeting or nickname of your own is another way to deepen the bond.",
+    "A short walk on a good-mood day makes conversation come naturally."
+  ];
+  const COMPAT_MIN_TAIL_EN = [
+    "Rather than assuming {B} will fill {A}'s {NA} gap automatically, work on both gaps together and the bond finds much better balance.",
+    "Rather than pointing out the gap, it helps {A} and {B} to grow the missing {NA} and {NB} side by side instead of fixing each other.",
+    "Filled in together, the missing {NA} and {NB} become the very reason {A} and {B} draw closer."
+  ];
+  const COMPAT_CAUTION_SUM_FRAME_EN = [
+    "Summary: Until {d1}, {ts}; from {d2} on, {ta}.",
+    "Summary: Through {d1}, {ts} - after {d2}, {ta}.",
+    "Summary: Watch the stretch to {d1} ({ts}); from {d2}, {ta}.",
+    "Summary: Up to {d1}, {ts}. Starting {d2}, {ta}.",
+    "Summary: Keep {ts} until {d1}; from {d2} onward, {ta}."
+  ];
+  const COMPAT_CAUTION_SUM_FRAME_EN_ALT = [
+    "Summary: Take care through {d1} ({ts}), then from {d2} {ta}.",
+    "Summary: {ts} until {d1}. From {d2}, {ta}.",
+    "Summary: Gentle pace through {d1} - {ts} - and from {d2}, {ta}.",
+    "Summary: Hold steady to {d1}, {ts}; come {d2}, {ta}.",
+    "Summary: Mind the window to {d1} - {ts} - then at {d2} the tide turns and {ta}."
+  ];
+  const COMPAT_CAUTION_DETAIL_FRAME_EN = [
+    "Stay mindful through {d1}, with smoother momentum opening from {d2}.",
+    "Keep things gentle through {d1}; from {d2} the current turns in your favor.",
+    "The stretch through {d1} asks for care; smoother momentum opens from {d2}.",
+    "Through {d1}, watch your words; from {d2}, the air clears.",
+    "Take it slow until {d1}; from {d2} onward, things flow more easily."
+  ];
+  const COMPAT_CAUTION_DETAIL_FRAME_EN_ALT = [
+    "Go gently through {d1}; from {d2}, the road opens up.",
+    "Caution is useful up to {d1}; after {d2}, momentum builds.",
+    "Until {d1}, ease off the throttle; from {d2}, smoother days begin.",
+    "Tread lightly through {d1}, then relax - from {d2}, the flow improves.",
+    "From now to {d1}, stay considerate; beginning {d2}, the outlook brightens."
+  ];
+  function compatHash(seed) {
+    var x = (seed | 0);
+    x = x ^ (x << 5);
+    x = x ^ (x >>> 17);
+    x = x ^ (x << 13);
+    return (x >>> 0);
+  }
+  function compatMix32(x) {
+    x = x >>> 0;
+    x ^= x >>> 16; x = Math.imul(x, 0x7feb352d) >>> 0;
+    x ^= x >>> 15; x = Math.imul(x, 0x846ca68b) >>> 0;
+    x ^= x >>> 16;
+    return x >>> 0;
+  }
+  function compatSeedHash(seed, salt) {
+    var s = String(seed) + "|" + String(salt);
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return compatMix32(h);
+  }
+  function compatBit(seed, salt) {
+    return (compatSeedHash(seed, salt) & 1) === 1;
+  }
+  function compatPickList(seed, salt, len, k) {
+    var out = [];
+    var tries = 0;
+    while (out.length < k && tries < k * 10) {
+      var v = compatSeedHash(seed, salt + "#" + tries) % len;
+      if (out.indexOf(v) < 0) out.push(v);
+      tries++;
+    }
+    return out;
+  }
+  function compatPickText(seed, salt, arr, vars, k) {
+    var idxs = compatPickList(seed, salt, arr.length, k || 3);
+    var parts = [];
+    for (var i = 0; i < idxs.length; i++) parts.push(compatFill(arr[idxs[i]], vars));
+    return parts.join(" ");
+  }
+  function compatTrim1(text) {
+    var t = String(text || "");
+    var i = t.indexOf(". ");
+    if (i > 20) return t.slice(0, i + 1);
+    return t;
+  }
+  function compatCap(s) {
+    var str = String(s || "");
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+  }
+
+  /* ===== slot-based compatibility sentence pools (EN) ===== */
+  const COMPAT_BAND_PHASE_EN = [
+    "the early stage",
+    "the learning stage",
+    "the balanced stage",
+    "the growing stage",
+    "the deep stage"
+  ];
+  const COMPAT_BAND_TIME_EN = [
+    "watch for sharp replies",
+    "don't rush the pace",
+    "don't take care for granted",
+    "don't assume support",
+    "add warmth to short lines"
+  ];
+  const COMPAT_BAND_AFTER_EN = [
+    "ease returns bit by bit",
+    "talk gets gentler",
+    "security settles in",
+    "momentum gets clearer",
+    "wordless ease deepens"
+  ];
+  const COMPAT_BAND_IMPROVE_EN = [
+    "lower expectations a notch",
+    "respect their schedule",
+    "share big decisions, free small ones",
+    "cheer their growth, keep your space",
+    "say thanks out loud"
+  ];
+  const COMPAT_BAND_ACTION_EN = [
+    "Go slow; keep small promises.",
+    "Keep easy check-ins; don't push.",
+    "Say thanks; don't take care for granted.",
+    "Praise strengths; don't lean too hard.",
+    "Keep warmth; don't postpone thanks."
+  ];
+  const COMPAT_AGE_SLOT_EN = [
+    "Even with an age gap, tuning into each other's pace one step at a time is enough.",
+    "Despite the age gap, the more you talk, the closer your standards move.",
+    "Even with an age gap, your daily rhythm and shared roles can balance neatly.",
+    "Beyond the age gap, you bring out each other's strengths.",
+    "The age gap barely shows - you understand each other without words.",
+    "A small age gap is no obstacle if you get to know each other one step at a time.",
+    "Even with an age gap, you can draw closer slowly by listening to each other.",
+    "Even with an age gap, handed-off roles click well and daily life runs smoothly.",
+    "The age gap works like a mirror that reflects each other's strengths.",
+    "The age gap fades away - your hearts are closely tied."
+  ];
+  const COMPAT_SLOT_SFLOW_EN = [
+    "Score {score} - your two energies meet at {phase}, and trust grows each time you keep one small promise.",
+    "Score {score}. You two are at {phase}; the more you treat differences as habits rather than mistakes, the more comfortable the bond feels.",
+    "Score {score} - right now you are at {phase}. Rather than building up big expectations, short daily hellos suit you better.",
+    "Score {score} - you are in {phase}, and the relationship's texture turns finer as you slowly match the temperature of your conversations.",
+    "Score {score} for two people in {phase}. It is best not to want everything at once - get to know each other one step at a time.",
+    "Score {score}, and the flow of your bond is {phase}. Give yourselves room to observe differences and small unexpected comforts will start to appear.",
+    "Score {score} - your energies met here. Since you are at {phase}, don't hurry; keep matching small things first.",
+    "Score {score}. You are at {phase}, so the best use of energy now is learning each other's daily rhythm.",
+    "Score {score} - a connection where you are at {phase}. Steady effort shown through actions rather than words is what keeps this flow alive.",
+    "Score {score}, {phase}. Naming one good thing about each other out loud is enough to lift the warmth between you."
+  ];
+  const COMPAT_SLOT_FLOWBAND_EN = [
+    "The flow your two energies create is {phase}. The less you rush and the more you gauge each other's pace, the finer the bond's texture becomes.",
+    "Where you are standing now is {phase}. Learn each other's turns of phrase and daily rhythm bit by bit, and a comfortable place to lean appears before long.",
+    "Since you are on the current of {phase}, lowering expectations and keeping some room to observe brings small unexpected comforts into view.",
+    "The current of the match leans toward {phase}. If you stop treating differences as problems to fix and accept them as habits, the bond softens.",
+    "Your two energies sit at {phase}. Keeping small promises and sending short hellos steadily is the easiest way to keep this flow alive.",
+    "The temperature of the relationship right now is {phase}. Learn each other's ways of expressing things one at a time, and look for middle ground where you differ.",
+    "Because you are at {phase}, noticing something small the other already does well and confirming it out loud carries real weight.",
+    "Your pairing is passing through {phase}. Rather than forcing a conclusion, it is better to build trust in proportion to the time you have spent together.",
+    "The flow of energy is {phase}. A short line asking about each other's day quietly firms up the ground of the relationship.",
+    "The energy of the match rests at {phase}. When you stack small everyday kindnesses instead of big expectations, the flow stays stable."
+  ];
+  const COMPAT_SLOT_REL_EN = {
+    same: [
+      "Both of your day pillars carry {EP}, so you share the same element. Because you share {tP}, words land easily and tastes align - you catch each other's meaning without long explanations.",
+      "Your day elements stand side by side on {EP}. With the same {tP}, you read each other's thoughts quickly, and when one speaks the other naturally picks it up.",
+      "{P} and {Q} both carry {EP} as a day element, so each of you sees the other's true thoughts easily. Shared {tP} lines up tastes and worries fast.",
+      "Your day elements met on the same {EP}. Because {tP} flows both ways, doing anything together feels light and decisions settle quickly.",
+      "A day-element pairing where {EP} overlaps. Thanks to the shared {tP}, intent gets through without long explanations, and similar tastes become the seed of conversation.",
+      "Both day elements are {EP}. The same {tP} reflects each other's heart, laying a base for easy talk from the start.",
+      "{P} and {Q} share {EP} as a day element. Because {tP} is alike, each of you can predict the other's reactions, and time together feels comfortable.",
+      "Both of you carry {EP} as a day element, the same color. Shared {tP} makes talk flow and makes it easy to build a similar daily rhythm."
+    ],
+    prod: [
+      "{P}'s day element {EP} feeds {Q}'s {EQ} in a generating pairing. {P}'s {tP} naturally grows {Q}'s {tQ}: one plants the seed and the other helps it bloom.",
+      "{P}, carrying {EP}, adds force to {Q} of {EQ} in a generating pairing. {P}'s {tP} draws out {Q}'s {tQ}, and the more time you share, the better both of your momentum gets.",
+      "By day element, {P}'s {EP} nurtures {Q}'s {EQ}. {P}'s {tP} adds warmth to {Q}'s {tQ}, and one person's beginning leads to the other's harvest.",
+      "{P}'s {EP} and {Q}'s {EQ} follow one after the other in a generating arrangement. The warmth behind {tP} supports {tQ}, so the flow between you never breaks.",
+      "A generating day-element pairing. {P}'s {EP} strengthens {Q}'s {EQ}, letting {tP} and {tQ} grow side by side.",
+      "{P}'s day element {EP} adds force to {Q}'s {EQ} in a generating pairing. Just as one lights the fire and the other receives the warmth, {tP} flows naturally into {tQ}.",
+      "{P} of {EP} and {Q} of {EQ} form a generating bond that lifts each other. Here {tP} boosts {tQ}, so energy is added just by being nearby.",
+      "{P}'s {EP} feeds {Q}'s {EQ} in a generating arrangement. Here {tP} backs up {tQ}, so being together easily doubles your results."
+    ],
+    ctrl: [
+      "{P}'s day element {EP} checks {Q}'s {EQ} in a controlling pairing. The two energies - {tP} and {tQ} - point in different directions, but that tension shows both of you exactly what you have been missing.",
+      "{P}, carrying {EP}, controls {Q} of {EQ}. At first {tP} and {tQ} may look like they clash, but in between the two of you each other's strengths and soft spots come into focus.",
+      "By day element, {P}'s {EP} checks {Q}'s {EQ}. The two natures - {tP} and {tQ} - miss each other, but that friction acts as a stimulant that wakes you both up.",
+      "{P}'s {EP} and {Q}'s {EQ} lock horns evenly in a controlling pairing. Even if {tP} and {tQ} face different ways, there is a lot to learn inside the tension.",
+      "A controlling day-element pairing. {P}'s {EP} presses on {Q}'s {EQ}, so the two - {tP} and {tQ} - become stimulation neither had on their own.",
+      "{P}'s day element {EP} governs {Q}'s {EQ} in a controlling relationship. At first {tP} and {tQ} may seem to collide, but that much makes each of you sharper.",
+      "{P} of {EP} and {Q} of {EQ} press and press back in a controlling pairing. Since {tP} and {tQ} are different natures, your weaknesses and strengths show plainly when you are near.",
+      "{P}'s {EP} checks {Q}'s {EQ} in a controlling arrangement. {tP} and {tQ} face different directions, but the tension keeps the bond alert and never dull."
+    ]
+  };
+  const COMPAT_SLOT_TAILFLOW_EN = [
+    "Your day pillars are {TG_A} ({DD_A}) for {A} and {TG_B} ({DD_B}) for {B} - these two pillars set the base for a Compatibility Score of {score}.",
+    "Laid out, your day pillars read {TG_A} ({DD_A}) for {A} and {TG_B} ({DD_B}) for {B}. Those two pillars sit behind the number {score}.",
+    "{A} of {TG_A} ({DD_A}) and {B} of {TG_B} ({DD_B}) - these two day pillars met and formed a score of {score}.",
+    "Among the eight characters of the chart, {A}'s {TG_A} ({DD_A}) and {B}'s {TG_B} ({DD_B}) are the frame of this relationship. The score of {score} comes from here too.",
+    "{A}'s day pillar {TG_A} ({DD_A}) and {B}'s day pillar {TG_B} ({DD_B}) combine into a Compatibility Score of {score}.",
+    "By the pillar of your birth day, {A} is {TG_A} ({DD_A}) and {B} is {TG_B} ({DD_B}). Those are the two pillars at the root of your score of {score}.",
+    "Behind the score of {score} lies the meeting of two day pillars: {A}'s {TG_A} ({DD_A}) and {B}'s {TG_B} ({DD_B}).",
+    "By day pillar, {A} is {TG_A} ({DD_A}) and {B} is {TG_B} ({DD_B}), and this combination produced your Compatibility Score of {score}."
+  ];
+  const COMPAT_SLOT_SFIT_EN = [
+    "{EA} and {EB} form {relWord}. Matched to {phase}, the more specifically you point out each other's good sides, the closer you grow.",
+    "{EA} and {EB} form {relWord}, and you two are at {phase}. The more plainly you name what you want, the clearer your comfortable points become.",
+    "You form {relWord}. Since you are at {phase}, getting to know each other's everyday life one piece at a time suits you better than big expectations.",
+    "Your energies form {relWord}. Because you are at {phase}, the more things you laugh about together, the more comfortable the bond becomes.",
+    "{EA} and {EB} have settled into {relWord}. Move closer at a pace that fits {phase}.",
+    "You form {relWord}, so while you are at {phase}, confirming each other's strengths out loud is a good move.",
+    "You two, at {phase}, form {relWord}. Try taking differences not as mistakes but as preferences.",
+    "{EA} and {EB} met as {relWord}. Now, at {phase}, build small habits you can lean on comfortably together.",
+    "You form {relWord}. Within the flow of {phase}, tell each other clearly where you click and quietly observe where you differ.",
+    "Your energies form {relWord}. Because you are at {phase}, the more you respect each other's pace, the more comfortable things get."
+  ];
+  const COMPAT_SLOT_DOM_EN = [
+    "{A}'s chart is strongest in {MA}, so {DOM_A} stands out; {B}'s is strongest in {MB}, giving {DOM_B}. {maxRelWord}.",
+    "The deepest element in {A}'s chart is {MA}, so {DOM_A} shines; {B} is strong in {MB}, giving {DOM_B}. {maxRelWord}.",
+    "Looking at the strongest elements, {A} is {MA} and {B} is {MB}. Thanks to {MA}, {A} has {DOM_A}; thanks to {MB}, {B} has {DOM_B}. {maxRelWord}.",
+    "{A}'s {MA} is thick, so {DOM_A} is a strength; {B}'s {MB} is thick, so {DOM_B} is a strength. {maxRelWord}.",
+    "In the charts, the strongest energies read {MA} for {A} and {MB} for {B}. {DOM_A} and {DOM_B} are each person's weapon. {maxRelWord}.",
+    "{A}'s strongest energy is {MA}, keeping {DOM_A} alive; {B}'s strongest is {MB}, giving {DOM_B}. {maxRelWord}.",
+    "{A}, strong in {MA}, has {DOM_A}; {B}, strong in {MB}, has {DOM_B}. {maxRelWord}.",
+    "{A} is born with {DOM_A} from {MA}, and {B} with {DOM_B} from {MB}, as their biggest weapons. {maxRelWord}."
+  ];
+  const COMPAT_SLOT_FITBAND_EN = [
+    "Fitting {phase}, you find comfortable points as you learn each other's tastes and daily habits one at a time.",
+    "The parts that click widen bit by bit along the flow of {phase}. Rather than expecting a perfect fit from day one, keep some room to observe.",
+    "Like a relationship at {phase}, learning one thing at a time about what the other likes and dislikes suits you well.",
+    "Where you mesh shifts with {phase}. When you don't drive differences as problems to fix, each person's strengths sharpen.",
+    "Because you are at {phase}, your strengths come alive when you plan together and divide roles.",
+    "What suits you both right now is building closeness at a pace that fits {phase}. Small kindnesses pile up into trust.",
+    "Since you are at {phase}, notice what the other does well in specific terms and say it out loud. That line becomes the ground of the bond.",
+    "Trading experiences and interests from different worlds sparks good energy, and {phase} widens that range.",
+    "Matched to the texture of {phase}, talking through only big decisions together and leaving small matters to each other works well.",
+    "The warmth between you rises along {phase}. A short check-in about each other's day guards that warmth."
+  ];
+  const COMPAT_SLOT_TAILFIT_EN = [
+    "Element shares read {pctA}% {EA} for {A} and {pctB}% {EB} for {B}, with {NA} and {NB} as the thinnest elements.",
+    "{A}'s {EA} share is {pctA}% and {B}'s {EB} share is {pctB}%. The thinnest elements across both charts come out as {NA} and {NB}.",
+    "By the share of the eight characters, {EA} holds {pctA}% for {A} and {EB} holds {pctB}% for {B}. The weakest elements are {NA} and {NB} respectively.",
+    "{A}'s chart holds {pctA}% {EA} and {B}'s holds {pctB}% {EB}. The thinnest elements are {NA} and {NB}.",
+    "Reading the element spread, {A} is {EA} {pctA}% and {B} is {EB} {pctB}%. On the other side, the scarcest elements are {NA} and {NB}.",
+    "Your element shares come out {A} {EA} {pctA}%, {B} {EB} {pctB}%. The weakest elements are {NA} and {NB}.",
+    "In {A}'s chart {EA} accounts for {pctA}%, and in {B}'s chart {EB} is {pctB}%. The thinnest elements calculate out as {NA} and {NB}.",
+    "Counting the elements, {A}'s {EA} is {pctA}% and {B}'s {EB} is {pctB}%. The weakest link is {NA} and {NB}."
+  ];
+  const COMPAT_SLOT_SCAUTION_EN = [
+    "Until {d1}, {bTime}. From {d2} on, {bAfter}.",
+    "Through {d1}, {bTime}. Starting {d2}, {bAfter}.",
+    "The hard stretch runs to {d1}. Until then, {bTime}. From {d2}, {bAfter}.",
+    "From {d2}, {bAfter}. Until then, through {d1}, {bTime}.",
+    "Take care to {d1}, and from {d2}, {bAfter}. Throughout that window, {bTime}.",
+    "The cautious window runs to {d1}. To {d1}, {bTime}; from {d2}, {bAfter}.",
+    "To {d1}, {bTime}. The very next day, {d2}, {bAfter}.",
+    "Through {d1}, {bTime}. In the flow after {d2}, {bAfter}.",
+    "Before {d1}, {bTime}. From {d2} onward, {bAfter}.",
+    "Hold steady to {d1} and {bTime}. From {d2}, {bAfter}."
+  ];
+  const COMPAT_SLOT_CAUTIONBAND_EN = [
+    "Through {d1}, fatigue or a busy stretch can shorten your words and invite misunderstandings, so double-check before reacting. Once that window passes, from {d2}, exchanges soften.",
+    "Through {d1}, one of you may want to move faster while the other feels pressured, so say up front how often you each like to text or meet. After {d2}, daily rhythms settle in and talk gets easier.",
+    "Through {d1}, familiarity makes it easy to skip saying thanks, so name something specific the other did and say thanks. After {d2}, shared roles smooth out and a sense of security takes root.",
+    "Through {d1}, closeness feeds the expectation that the other is always on your side, so even small pace differences can sting. Respect each other's time, and after {d2}, keep cheering each other on.",
+    "Through {d1}, trust in how well you know each other can thin out explanations and invite misreadings, so add warmth even to short lines. After {d2}, the ease of understanding without words deepens.",
+    "Through {d1}, overlapping schedules and piled-up fatigue pose a real risk. Set a time for important talks and start them calmly; if feelings rise, wait a day before picking the topic up again. After {d2}, your conversations gain breathing room.",
+    "Through {d1}, differences in daily schedules can feel like a burden, so set check-in intervals and plans with room to spare. From {d2}, your rhythms begin to line up.",
+    "Through {d1}, a short reply in a busy day can invite misreadings, so add one more line. After {d2}, the temperature creeps up and talk softens.",
+    "Through {d1}, hurts pile up easily. Raise one point at a time and talk calmly, and after {d2}, build a relaxed rhythm that belongs to the two of you.",
+    "Through {d1}, look after each other's condition and schedules and trim heavy commitments. From {d2}, breathing room returns and intent flows more naturally."
+  ];
+  const COMPAT_SLOT_FRICTION_EN = {
+    same: [
+      "Same {EA} energy makes each other's thoughts very transparent - so transparent that you tend to apply your own standards directly. If neither of you backs off, you circle the same spot and wear out.",
+      "Your day elements share {EA}, so each other's true thoughts are plain to see, and it is easy to press your own ruler on the other. Without stepping back a little, you repeat the same lines and tire.",
+      "Alike {EA} energy makes you feel you know each other very well. Don't settle the other's thinking by your own method; pause a beat first.",
+      "Because {EA} overlaps, your tastes feel close - and when a difference shows up, it stings more than usual. Lower expectations a notch and respect the other's choice.",
+      "Same-element day pillars talk easily, but that makes it easy to assume the other works the same way you do. Ask about intent once more before deciding.",
+      "This is the shadow side of same {EA} energy. The more you want the other's reaction to match your prediction, the more a small difference looks like an error - so watch for that.",
+      "Sharing day elements means you read each other's hearts well, but also judge each other by your own standards. Say one more line acknowledging the difference.",
+      "Overlapping {EA} shows the other's strengths and weaknesses as they are. Because they are so visible, nagging grows easily - pause a beat before speaking."
+    ],
+    prod: [
+      "A generating pairing clashes less, but {P} may give so much to {Q} as to expect a return, and {Q} may lean on that warmth and put off saying what matters.",
+      "{P}'s {EP} feeds {Q}'s {EQ}, so big fights are rare. Just be careful not to get used to {P} being the giver and take {Q}'s effort for granted.",
+      "In a generating flow one side easily keeps giving. If {Q} doesn't voice thanks for what {P} pours in, disappointment builds.",
+      "Clashes are few, but {P} may give in one-sidedly and wear out, or {Q} may take that care for granted. Check the balance often.",
+      "{P}'s energy adds force to {Q}, so {Q} may lean on that strength and stop voicing an opinion. Say even small wishes out loud.",
+      "A generating pairing rarely fights, but {Q} may put things off thinking 'it'll get handled' and {P} may carry it alone and tire - watch for that.",
+      "Because you lift each other up, there is little friction - but the bond can slacken into one where thanks go unsaid. Voice even small gratitude.",
+      "A generating bond is comfortable, which makes expectations quietly rise. Both {P} and {Q} should share what you hope for in short lines ahead of time."
+    ],
+    ctrl: [
+      "{P}'s {EP} presses on {Q}'s {EQ}, so {P} tends to take the lead while {Q} shrinks back. Watch that plans and decisions don't turn into a fight over who is right.",
+      "A controlling pairing makes differences stand out often. {P} steps ahead and {Q} ends up reading the room, so match your pace.",
+      "{P} of {EP} and {Q} of {EQ} face different directions. To keep talk from becoming a contest of who is right, stop at explaining each other's standards.",
+      "{P}'s energy presses on {Q}'s, so {Q} can deflate or dig in and wear out. Be careful that plans and decisions don't become a contest of who wins.",
+      "A controlling bond breeds tension easily. {P}, lower your voice a notch; {Q}, don't hold back - say what you feel right now.",
+      "Watch that the pattern where {P} sets the direction and {Q} follows hardens. Taking turns holding the lead softens the tension a lot.",
+      "{Q} easily swallows what they want to say under {P}'s momentum. {P}, give the other room to speak first.",
+      "{EP} and {EQ} collide and show each other's weak spots. If you take the words that come out as information rather than blame, fights drop."
+    ]
+  };
+  const COMPAT_SLOT_WEAK_EN = [
+    "{A}'s chart is weakest in {NA}, so {LACK_A} wavers easily, and {B}'s is weakest in {NB}, so {LACK_B} weakens easily. Rather than assuming the other will fill the gap, work on both together.",
+    "{A}'s thinnest element is {NA} and {B}'s is {NB}. Since {LACK_A} and {LACK_B} waver easily, it helps to fill each other's side in.",
+    "{A}'s weakest element is {NA} and {B}'s weakest is {NB}. Notice together when {LACK_A} and {LACK_B} start to give way.",
+    "Looking at the thinnest elements, {A} is {NA} and {B} is {NB}. When {LACK_A} and {LACK_B} waver, filling in together brings you closer.",
+    "{A} is weak in {NA}, so {LACK_A} wavers; {B} is weak in {NB}, so {LACK_B} wavers easily. Rather than trying to fix this gap, fill it together.",
+    "{A}, weak in {NA}, lacks {LACK_A}; {B}, weak in {NB}, easily loses {LACK_B}. Point out the gap for each other, but wait with patience.",
+    "{A}'s chart is thin in {NA}, and {B}'s is thin in {NB}. Pay attention together so that {LACK_A} and {LACK_B} don't waver.",
+    "The weakest elements come out as {NA} for {A} and {NB} for {B}. Because {LACK_A} and {LACK_B} waver easily, filling each other's gap is what makes this bond solid."
+  ];
+  const COMPAT_SLOT_TAILCAUTION_EN = [
+    "Thickest elements: {MA} and {MB}; thinnest: {NA} and {NB}. Keep {luckyWd1} plans light during this window.",
+    "The strongest elements in your two charts are {MA} and {MB}, and the weakest are {NA} and {NB}. This week, leave a little space on {luckyWd1}.",
+    "Don't pack heavy plans onto {luckyWd1} during this stretch. Thickest elements: {MA} and {MB}; thinnest: {NA} and {NB}.",
+    "Keep plans light on {luckyWd1}. Strong elements read {MA} and {MB}, thin elements read {NA} and {NB}.",
+    "Strongest {MA} and {MB}, weakest {NA} and {NB} - to make the most of this pairing, cut back on {luckyWd1} commitments.",
+    "Ease off a little on {luckyWd1} this period. Your thickest elements are {MA} and {MB}, thinnest {NA} and {NB}.",
+    "This is a stretch where {MA} and {MB} are thick and {NA} and {NB} are thin. Avoid heavy planning on {luckyWd1}.",
+    "Thickest elements are {MA} and {MB}; thinnest are {NA} and {NB}. In particular, trim one or two plans on {luckyWd1}."
+  ];
+  const COMPAT_SLOT_SIMPROVE_EN = [
+    "{bImp}. Now that you are at {phase}, pick one small practice starting today.",
+    "{bImp}. Keep it up at a pace that fits {phase}.",
+    "A helpful first step is to {bImp}. That small habit props up {phase}.",
+    "{bImp}. Everyday repetition suits two people at {phase} better than special days.",
+    "What you need most at {phase} is to {bImp}. Try it a little each day.",
+    "{bImp}. {phase} grows strong from small habits. Start with one thing today.",
+    "What I would suggest right now is to {bImp}. Keep it comfortable for {phase}.",
+    "{bImp}. At {phase}, one line said to each other makes a big difference.",
+    "To keep the warmth alive, {bImp}. It is the easiest way to make the most of {phase}.",
+    "{bImp}. Something worth trying together at {phase}."
+  ];
+  const COMPAT_SLOT_IMPROVEBAND_EN = [
+    "Name something small the other already does well and praise it specifically. Raise one complaint at a time using 'I felt...' language, let the other finish their side, and then add your thought - arguments stay short that way.",
+    "Try phrasing wishes as requests - 'it would make me happy if...' If a reply is slow, don't chase it; leave a one-line message about a moment you appreciated instead.",
+    "Once a month, take time to line up your plans and hopes calmly. Day to day, handing small things over to each other works well.",
+    "When the other takes on a new challenge, praise the process in specific terms more than the result. Share the joy of building something together, and respect solo time too.",
+    "Even a long-attuned pair deepens when gratitude and affection are spoken. Once a month, try a new experience just for the two of you.",
+    "Matching {phase}, adjust expectations a little and give more confirming and appreciative words than usual.",
+    "Raise uncomfortable points one at a time within the same day, and let the other finish before adding your own view. The flow of {phase} softens.",
+    "Ask about the other's standards first before deciding. At {phase}, a small promise that respects each other's freedom is a big help.",
+    "Aim praise at the process rather than the result, and keep it specific. A line that fits {phase} refines the texture of the bond.",
+    "Confirm everyday kindnesses in specific words. At {phase}, the more you say it, the lighter your hearts get."
+  ];
+  const COMPAT_SLOT_RELTIP_EN = {
+    same: [
+      "Don't assume {Q} handles things the same way just because your elements are alike - ask once more about their intent before deciding. When tastes split, follow your own way this time and the other's way next time.",
+      "Even with the same day element, thoughts aren't the same. Before big choices, hear each other's reasons, and set a rule to take turns giving way where you split.",
+      "Don't wish the other were just like you; when opinions differ, give each person a turn to explain. Because you are alike, words that honor the difference matter more.",
+      "Because {EA} overlaps, settle hurt feelings out loud as soon as they arise. Rather than guessing alone, say 'this is how I felt.'",
+      "Close tastes mean bigger letdowns when you miss each other. Decide plans together in advance, and take turns following the other's way when you differ.",
+      "People of the same element easily feel they know each other too well. Ask about intent once more before deciding, and respect each other's hobby time.",
+      "Two people of like energy understand each other without words, but holding back expression piles up hurt. Say what you appreciate in specific words.",
+      "Sharing a day element makes each other's weak spots very visible. Name strengths before shortcomings, and say what you want briefly and warmly."
+    ],
+    prod: [
+      "{P}, support {Q} while keeping an eye on their energy; {Q}, name {P}'s effort out loud often. When {Q} returns thanks for what {P} gives, this generating bond lasts.",
+      "So that the warmth {P} offers first reaches {Q} well, {Q} should voice thanks often and {P} should ask for help instead of carrying everything alone.",
+      "To enjoy a generating flow for long, {P} should be mindful of {Q}'s pace, and {Q} should specifically acknowledge the effort {P} puts in.",
+      "{P} should walk a step ahead but ask {Q}'s opinion first, and {Q} should return thanks in words for the strength received. The generating bond deepens when giving and taking balance.",
+      "{Q} can leave a line like 'it was easier because you did that' to voice thanks, and {P} can watch {Q}'s condition and help without overdoing it.",
+      "Even a bond that lifts each other up gets heavy if expectations grow too big. {P} should keep some ease, and {Q} should remember even small efforts and say thanks.",
+      "{P} is the one adding force, so rest enough as well; {Q}, try returning as much as you receive in words and actions.",
+      "When {Q} speaks up first about something to be grateful for, {P}'s warmth lasts longer. {P}, too, praise {Q}'s good points specifically."
+    ],
+    ctrl: [
+      "When decisions come up, {P} gives a step more, and {Q} honors {P}'s standards. Take turns holding the lead; when {P} is about to speak hard, pausing ten seconds cools the talk.",
+      "{P}, lower your voice a notch from usual, and {Q}, don't hold back what you want to say - let it out. Simply taking turns holding the lead eases the tension a lot.",
+      "When {P} sets the direction, build the habit of asking {Q}'s opinion first. {Q}, don't store up hurt either - settle it in words the same day.",
+      "Since you face different directions, split important decisions into two talks a day apart. Focus on finding a method together rather than on who wins.",
+      "Make sure {Q} isn't pushed back by {P}'s momentum - state your own standards, even briefly. {P}, listening to that view to the end matters.",
+      "{P}, learn to yield; {Q}, ask honestly instead of reading the room. Taking turns holding the lead makes you both more comfortable.",
+      "The secret to handling controlling tension is adjusting speed. {P}, pause a beat; {Q}, step forward a step.",
+      "When {P} sets a standard, {Q} adds an opinion; when {Q} proposes, {P} tries accepting. Simply swapping roles deepens understanding."
+    ]
+  };
+  const COMPAT_SLOT_ELEMTIP_EN = [
+    "For {A}'s weak {NA}, try this: {TIPA} For {B}'s thin {NB}: {TIPB}",
+    "To fill {A}'s missing {NA}: {TIPA} For {B}'s weak {NB}: {TIPB}",
+    "To add to {A}'s thin {NA}: {TIPA} And for {B}'s {NB}: {TIPB}",
+    "For {NA}, {A} can do this: {TIPA} For {NB}, {B} can do this: {TIPB}",
+    "A few ways to fill weak elements: for {A} and {NA}, {TIPA} For {B} and {NB}, {TIPB}",
+    "For {A}, weak in {NA}: {TIPA} For {B}, weak in {NB}: {TIPB}",
+    "{A}'s missing {NA}: {TIPA} {B}'s missing {NB}: {TIPB}",
+    "To make the most of {A}'s weak {NA}: {TIPA} For {B}'s weak {NB}: {TIPB}"
+  ];
+  const COMPAT_SLOT_TAILIMPROVE_EN = [
+    "A good time to check in together is {luckyWd2} {luckySlot}, and your lucky numbers for the year are {luckyNums}.",
+    "A good time for the two of you to talk things over is {luckyWd2} {luckySlot}. This year's lucky numbers are {luckyNums}.",
+    "Try reviewing your plans together on {luckyWd2} {luckySlot}. Your lucky numbers for the year are {luckyNums}.",
+    "Your lucky numbers this year are {luckyNums}. A good time to check in together is {luckyWd2} {luckySlot}.",
+    "The numbers that suit you both this year are {luckyNums}, and a good time to tidy up plans together is {luckyWd2} {luckySlot}.",
+    "Keep the lucky numbers {luckyNums} in mind. {luckyWd2} {luckySlot} is a good time to talk together.",
+    "{luckyWd2} {luckySlot} - use this time to review your plans together. Your lucky numbers for the year are {luckyNums}.",
+    "Your lucky numbers for the year are {luckyNums}. I recommend {luckyWd2} {luckySlot} as a good time to check in together."
+  ];
+  const COMPAT_SLOT_SACTION_EN = [
+    "{bAct} Keep this in mind especially now, as you move through {phase}.",
+    "The one line to remember is this: {bAct} It is the easiest way to enjoy {phase} for a long time.",
+    "{bAct} Even ordinary days keep you moving through {phase}.",
+    "To protect what you have at {phase}: {bAct}",
+    "Use this as your rule while you are in {phase}: {bAct}",
+    "{bAct} Stay steady and keep going.",
+    "As a mindset to protect the bond: {bAct}",
+    "{bAct} Start with one small step.",
+    "The principle worth keeping together at {phase}: {bAct}",
+    "{bAct} At {phase}, this rule makes the biggest difference."
+  ];
+  const COMPAT_SLOT_RELAVOID_EN = [
+    "{relBad}",
+    "{relBad} - words like these cool the warmth between you fast.",
+    "Especially avoid {relBad}.",
+    "The line to watch most is {relBad}.",
+    "Between {A} and {B}, hold back from {relBad}.",
+    "When hurt rises, this shows up easily: {relBad}. Be careful.",
+    "{relBad}. Expressions like these make the relationship hard to restore.",
+    "The expression to avoid is {relBad}. When feelings run ahead, pause a beat."
+  ];
+  const COMPAT_SLOT_ELEMAVOID_EN = [
+    "Especially to make room for {A}'s weak {NA}, steer clear of {AV_BASE}.",
+    "Even to protect {A}'s weak {NA}, avoid {AV_BASE}.",
+    "For {A} to keep {NA} steady, watch out for {AV_BASE}.",
+    "If {NA} is weak, {A} should be especially careful of {AV_BASE}.",
+    "For {A}'s {NA}, it is better to stay away from {AV_BASE}.",
+    "The first thing to cut is {AV_BASE}.",
+    "Thinking of {A}'s chart, avoid {AV_BASE} as much as possible.",
+    "To make the most of {NA}, try avoiding {AV_BASE}."
+  ];
+
+  const ELEM_EN_TIP_ALT2 = [
+    "Take a brisk morning walk past some trees and start one small course or hobby this week.",
+    "Share one happy moment out loud each evening and sit by a bright window in the morning.",
+    "Eat and sleep at the same times each day and keep a small plant or a warm bowl on your table.",
+    "Finish one small errand you have postponed and put one drawer or shelf in order today.",
+    "Take a slow bath or a quiet cup of tea before bed and keep a glass of water within reach."
+  ];
+
+  /* independent slot hash: prime-multiplied mix from (pairSeed, slotId) */
+  function compatSlotIndex(seed, slotId, len) {
+    if (!len) return 0;
+    var h = compatSeedHash(seed, "slot|" + slotId);
+    h = Math.imul(h ^ (h >>> 15), 2654435761) >>> 0;
+    h = compatMix32(h);
+    return h % len;
+  }
+  function compatSlot(seed, slotId, pool, vars) {
+    return compatFill(pool[compatSlotIndex(seed, slotId, pool.length)], vars);
+  }
+
+  function buildCompatEnReading(score, seed, now, personA, personB, ageGap10Plus, isSameSex) {
+    var bandIdx = score < 55 ? 0 : (score < 68 ? 1 : (score < 78 ? 2 : (score < 88 ? 3 : 4)));
+    var bandAlt = compatBit(seed, "bandalt");
+    var nameA = personA.name, nameB = personB.name;
+    var eA = personA.dayElement, eB = personB.dayElement;
+    var mAx = personA.maxElement, mBx = personB.maxElement;
+    var mInA = personA.minElement, mInB = personB.minElement;
+    var EA = ELEM_EN_NAME[eA], EB = ELEM_EN_NAME[eB];
+    var MA = ELEM_EN_NAME[mAx], MB = ELEM_EN_NAME[mBx];
+    var NA = ELEM_EN_NAME[mInA], NB = ELEM_EN_NAME[mInB];
+    var tA = ELEM_EN_TRAIT[eA], tB = ELEM_EN_TRAIT[eB];
+    var rel = compatRelationOf(eA, eB);
+    var maxRel = compatRelationOf(mAx, mBx);
+    var relClass = rel === "same" ? "same" : ((rel === "aProdB" || rel === "bProdA") ? "prod" : "ctrl");
+    var aDir = (rel === "same" || rel === "aProdB" || rel === "aCtrlB");
+    var P = aDir ? nameA : nameB, Q = aDir ? nameB : nameA;
+    var EP = aDir ? EA : EB, EQ = aDir ? EB : EA;
+    var tP = aDir ? tA : tB, tQ = aDir ? tB : tA;
+    var DOM_A = ELEM_EN_DOMINANT[mAx], DOM_B = ELEM_EN_DOMINANT[mBx];
+    var pctA = (personA.elementPct && personA.elementPct[eA] !== undefined) ? personA.elementPct[eA] : 0;
+    var pctB = (personB.elementPct && personB.elementPct[eB] !== undefined) ? personB.elementPct[eB] : 0;
+    var sameSexNote = isSameSex
+      ? "As a same-sex couple, comparing how you each handle everyday space and emotional check-ins keeps things clear from the start. "
+      : "";
+    var wdPool = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    var slotPool = ["around 10 am", "around noon", "around 3 pm", "around 7 pm", "around 9 pm"];
+    var slotSeed = String(seed) + "|" + String(personA.dateStr || "") + "|" + String(personB.dateStr || "");
+    var luckyWd1 = wdPool[compatSeedHash(slotSeed, "lwd1") % 7];
+    var luckyWd2 = wdPool[compatSeedHash(slotSeed, "lwd2") % 7];
+    var luckySlot = slotPool[compatSeedHash(slotSeed, "lslot") % 5];
+    var luckyN1 = 1 + (compatSeedHash(slotSeed, "ln1") % 99);
+    var luckyN2 = 1 + (compatSeedHash(slotSeed, "ln2") % 99);
+    if (luckyN2 === luckyN1) luckyN2 = (luckyN2 % 99) + 1;
+    var luckyNums = luckyN1 + ", " + luckyN2;
+
+    var cautionEndDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 12 + (seed % 7));
+    var afterStartDt = new Date(cautionEndDt.getFullYear(), cautionEndDt.getMonth(), cautionEndDt.getDate() + 1);
+    var cautionEndStr = formatFullDateEn(cautionEndDt);
+    var afterStartStr = formatFullDateEn(afterStartDt);
+
+    var phase = COMPAT_BAND_PHASE_EN[bandIdx];
+    var bTime = COMPAT_BAND_TIME_EN[bandIdx];
+    var bAfter = COMPAT_BAND_AFTER_EN[bandIdx];
+    var bImp = COMPAT_BAND_IMPROVE_EN[bandIdx];
+    var bAct = COMPAT_BAND_ACTION_EN[bandIdx];
+    var relWord = rel === "same" ? "a like-element bond" :
+      ((rel === "aProdB" || rel === "bProdA") ? "a generating bond" : "a controlling bond");
+    var maxRelWordTpl;
+    if (maxRel === "same") maxRelWordTpl = "Your core energies match, so tastes and habits overlap";
+    else if (maxRel === "aProdB") maxRelWordTpl = "{A}'s core energy feeds {B}'s";
+    else if (maxRel === "bProdA") maxRelWordTpl = "{B}'s core energy feeds {A}'s";
+    else if (maxRel === "aCtrlB") maxRelWordTpl = "{A}'s core energy checks {B}'s";
+    else maxRelWordTpl = "{B}'s core energy checks {A}'s";
+    var maxRelWord = compatFill(maxRelWordTpl, { A: nameA, B: nameB });
+    var relBadTpl;
+    if (rel === "same") relBadTpl = "words that judge the other by your own standard";
+    else if (rel === "aProdB" || rel === "bProdA") relBadTpl = "quietly keeping score over unmatched giving";
+    else relBadTpl = "words or conditions that pin {Q} down";
+    var relBad = compatFill(relBadTpl, { A: nameA, B: nameB, P: P, Q: Q });
+    var avBaseA = ELEM_EN_AVOID[mInA];
+    var lackA = ELEM_EN_LACK[mInA], lackB = ELEM_EN_LACK[mInB];
+    var tipSets = [ELEM_EN_TIP, ELEM_EN_TIP_ALT, ELEM_EN_TIP_ALT2];
+    var tipA = tipSets[compatSlotIndex(slotSeed, "tipA", tipSets.length)][mInA];
+    var tipB = tipSets[compatSlotIndex(slotSeed, "tipB", tipSets.length)][mInB];
+
+    var V = {
+      A: nameA, B: nameB, score: score,
+      EA: EA, EB: EB, MA: MA, MB: MB, NA: NA, NB: NB, tA: tA, tB: tB,
+      phase: phase, bTime: bTime, bAfter: bAfter, bImp: bImp, bAct: bAct,
+      P: P, Q: Q, EP: EP, EQ: EQ, tP: tP, tQ: tQ,
+      relWord: relWord, maxRelWord: maxRelWord, relBad: relBad,
+      TG_A: personA.rhythmName, DD_A: personA.zodiac, TG_B: personB.rhythmName, DD_B: personB.zodiac,
+      pctA: pctA, pctB: pctB, DOM_A: DOM_A, DOM_B: DOM_B,
+      LACK_A: lackA, LACK_B: lackB, TIPA: tipA, TIPB: tipB,
+      AV_BASE: avBaseA,
+      d1: cautionEndStr, d2: afterStartStr,
+      luckyWd1: luckyWd1, luckyWd2: luckyWd2, luckySlot: luckySlot, luckyNums: luckyNums
+    };
+
+    /* 1. Your energies and the flow of the bond */
+    var relPool = COMPAT_SLOT_REL_EN[relClass];
+    var relFlowIdx = compatSlotIndex(slotSeed, "flow.rel", relPool.length);
+    var relFitIdx = compatSlotIndex(slotSeed, "fit.rel", relPool.length);
+    if (relFitIdx === relFlowIdx) relFitIdx = (relFitIdx + 1) % relPool.length;
+    var ageGapPrefix = ageGap10Plus ? (compatSlot(slotSeed, "age", COMPAT_AGE_SLOT_EN, V) + " ") : "";
+    var summaryFlow = "Summary: " + ageGapPrefix + compatSlot(slotSeed, "sum.flow", COMPAT_SLOT_SFLOW_EN, V);
+    var detailFlow = [
+      sameSexNote + compatSlot(slotSeed, "flow.band", COMPAT_SLOT_FLOWBAND_EN, V),
+      compatFill(relPool[relFlowIdx], V),
+      compatSlot(slotSeed, "flow.tail", COMPAT_SLOT_TAILFLOW_EN, V),
+      compatPickText(slotSeed, "addflow", COMPAT_ADD_FLOW_EN, V, 2)
+    ].join(" ");
+
+    /* 2. Where you click */
+    var summaryFit = "Summary: " + compatSlot(slotSeed, "sum.fit", COMPAT_SLOT_SFIT_EN, V);
+    var detailFit = [
+      compatFill(relPool[relFitIdx], V),
+      compatSlot(slotSeed, "fit.dom", COMPAT_SLOT_DOM_EN, V),
+      compatSlot(slotSeed, "fit.band", COMPAT_SLOT_FITBAND_EN, V),
+      compatSlot(slotSeed, "fit.tail", COMPAT_SLOT_TAILFIT_EN, V),
+      compatPickText(slotSeed, "addfit", COMPAT_ADD_FIT_EN, V, 2)
+    ].join(" ");
+
+    /* 3. Friction points and timing to watch */
+    var summaryCaution = "Summary: " + compatSlot(slotSeed, "sum.caution", COMPAT_SLOT_SCAUTION_EN, V);
+    var detailCaution = [
+      compatSlot(slotSeed, "caution.band", COMPAT_SLOT_CAUTIONBAND_EN, V),
+      compatSlot(slotSeed, "caution.friction", COMPAT_SLOT_FRICTION_EN[relClass], V),
+      compatSlot(slotSeed, "caution.weak", COMPAT_SLOT_WEAK_EN, V),
+      compatSlot(slotSeed, "caution.tail", COMPAT_SLOT_TAILCAUTION_EN, V),
+      compatPickText(slotSeed, "addcaution", COMPAT_ADD_CAUTION_EN, V, 2)
+    ].join(" ");
+
+    /* 4. How to strengthen the bond */
+    var summaryImprove = "Summary: " + compatCap(compatSlot(slotSeed, "sum.improve", COMPAT_SLOT_SIMPROVE_EN, V));
+    var detailImprove = compatCap([
+      compatSlot(slotSeed, "improve.band", COMPAT_SLOT_IMPROVEBAND_EN, V),
+      compatSlot(slotSeed, "improve.reltip", COMPAT_SLOT_RELTIP_EN[relClass], V),
+      compatSlot(slotSeed, "improve.elemtip", COMPAT_SLOT_ELEMTIP_EN, V),
+      compatSlot(slotSeed, "improve.tail", COMPAT_SLOT_TAILIMPROVE_EN, V),
+      compatPickText(slotSeed, "addimprove", COMPAT_ADD_IMPROVE_EN, V, 2)
+    ].join(" "));
+
+    /* 5. Starter lines and habits to avoid */
+    var summaryAction = "Summary: " + compatCap(compatSlot(slotSeed, "sum.action", COMPAT_SLOT_SACTION_EN, V));
+    var opener = compatSlot(slotSeed, "msg.opener", COMPAT_MSG_OPENERS_EN, V);
+    var closer = compatSlot(slotSeed, "msg.closer", COMPAT_MSG_CLOSERS_EN, V);
+    var appreciate = compatSlot(slotSeed, "msg.appreciate", COMPAT_MSG_APPRECIATE_EN, V);
+    var invite = compatSlot(slotSeed, "msg.invite", COMPAT_MSG_INVITE_EN, V);
+    var recommendedMessages = [opener + " " + closer, appreciate, invite];
+
+    var genA = compatSlot(slotSeed, "avoid.genA", COMPAT_AVOID_A_EN, V);
+    var genB = compatSlot(slotSeed, "avoid.genB", COMPAT_AVOID_B_EN, V);
+    var relAvoid = compatCap(compatSlot(slotSeed, "avoid.rel", COMPAT_SLOT_RELAVOID_EN, V));
+    var elemAvoid = compatCap(compatSlot(slotSeed, "avoid.elem", COMPAT_SLOT_ELEMAVOID_EN, V));
+    var avoidActions = [genA, genB, relAvoid, elemAvoid];
+
+    return {
+      bandIndex: bandIdx,
+      bandAlt: bandAlt,
+      relation: rel,
+      maxRelation: maxRel,
+      summaryFlow: summaryFlow,
+      detailFlow: detailFlow,
+      summaryFit: summaryFit,
+      detailFit: detailFit,
+      summaryCaution: summaryCaution,
+      detailCaution: detailCaution,
+      summaryImprove: summaryImprove,
+      detailImprove: detailImprove,
+      summaryAction: summaryAction,
+      recommendedMessages: recommendedMessages,
+      avoidActions: avoidActions
+    };
+  }
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function getTodayDateStr() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
   }
 
   function isValidCalendarDate(dateStr) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
     if (!m) return false;
-    const y = Number(m[1]);
-    const mo = Number(m[2]);
-    const da = Number(m[3]);
-    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
-    const dt = new Date(Date.UTC(y, mo - 1, da));
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var da = Number(m[3]);
+    var dt = new Date(Date.UTC(y, mo - 1, da));
     return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
   }
 
-  function isRestrictedUnder18(dateStr) {
+  function computeAgeYears(dateStr) {
+    var parts = String(dateStr).split("-").map(Number);
+    var now = new Date();
+    var age = now.getFullYear() - parts[0];
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+    return age;
+  }
+
+  // Blocked only when age < 17; age 17 and older are allowed.
+  function isRestrictedUnder17(dateStr) {
     if (!isValidCalendarDate(dateStr)) return false;
-    const parts = String(dateStr).split("-").map(Number);
-    const now = new Date();
-    let age = now.getFullYear() - parts[0];
-    const curM = now.getMonth() + 1;
-    const curD = now.getDate();
-    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
-      age -= 1;
+    return computeAgeYears(dateStr) < 17;
+  }
+
+  // Returns null for an acceptable birth date, otherwise a user-facing message.
+  // With calendarType === "lunar", validate lunar month (1-12) and day (1-30) ranges instead.
+  function validateBirthDate(dateStr, personLabel, calendarType) {
+    var prefix = personLabel ? personLabel + "'s " : "";
+    var s = String(dateStr || "").trim();
+    if (!s) return "Please enter " + (personLabel ? personLabel + "'s " : "a ") + "birth date.";
+    var invalidMsg = prefix + "birth date is not a valid calendar date. Please check the date and try again.";
+    if (calendarType === "lunar") {
+      var fm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      if (!fm || Number(fm[2]) < 1 || Number(fm[2]) > 12 || Number(fm[3]) < 1 || Number(fm[3]) > 30) return invalidMsg;
+    } else if (!isValidCalendarDate(s)) {
+      return invalidMsg;
     }
-    return age <= 17;
+    if (s > getTodayDateStr()) return prefix + "birth date cannot be in the future.";
+    if (s < "1900-01-01") return prefix + "birth date must be on or after January 1, 1900.";
+    if (computeAgeYears(s) < 17) return prefix + "birth date is under age 17. Detailed compatibility readings are not available for anyone under age 17. Please verify both birth dates.";
+    return null;
   }
 
   function hasAgeGap10OrMore(dateStrA, dateStrB) {
@@ -621,16 +1767,28 @@
     document.getElementById("sajuMetaText").innerText = "";
     document.getElementById("previewSummaryLine").innerText = "";
     document.getElementById("restrictedBox").style.display = "none";
-    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("normalReportWrap").style.display = "none";
     document.getElementById("lockedContent").classList.remove("unlocked");
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
     document.getElementById("resultSection").style.display = "none";
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
+    showValidation(messageText || "");
     if (messageText) {
       alert(messageText);
     }
+  }
+
+  function showValidation(message) {
+    const box = document.getElementById("validationAlertBox");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function hideValidation() {
+    showValidation("");
   }
 
   function syncCoreFlowHeading(unlocked) {
@@ -707,6 +1865,49 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function lockReportDueToInputChange() {
+    isReportUnlocked = false;
+    paidPairSignature = "";
+    try {
+      sessionStorage.removeItem("saju_compat_en_report_data");
+      sessionStorage.removeItem("saju_compat_en_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, false);
+    }
+    showValidation("Your input changed, so the payment has been locked again. Please preview the updated details and complete checkout again.");
+  }
+
+  function handleAnyFormInputChange() {
+    if (!isReportUnlocked) return;
+    lockReportDueToInputChange();
+  }
+
+  function attachFormRelockListeners() {
+    const ids = ["userNameA", "genderA", "birthDateA", "birthHourA", "userNameB", "genderB", "birthDateB", "birthHourB", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el || typeof el.addEventListener !== "function") return;
+      el.addEventListener("input", handleAnyFormInputChange);
+      el.addEventListener("change", handleAnyFormInputChange);
+    });
+    if (document.querySelectorAll) {
+      document.querySelectorAll("input, select, textarea").forEach(function (el) {
+        if (!el || typeof el.addEventListener !== "function") return;
+        el.addEventListener("input", handleAnyFormInputChange);
+        el.addEventListener("change", handleAnyFormInputChange);
+      });
+    }
+  }
+
   function setActionButtonLabel(unlocked) {
     const btn = document.getElementById("previewBtn");
     if (!btn) return;
@@ -733,6 +1934,41 @@
     const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
     const timeText = isHourUnknown ? "Time: Not Set" : "Time: " + CLOCK_TIMES[((hourNum % 12) + 12) % 12];
 
+    // Five-Element distribution: year/month/day stems and branches (hidden stems weighted)
+    // are tallied to pick the strongest and weakest element for this chart.
+    const yGan = ((cycleYear - 4) % 10 + 10) % 10;
+    const monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+    let solarMonth = m;
+    if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+    if (solarMonth <= 0) solarMonth += 12;
+    const mJi = (solarMonth + 1) % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+    const elementWeights = [0, 0, 0, 0, 0];
+    function addElemStem(g, wgt) { elementWeights[COMPAT_STEM_ELEM[g]] += wgt; }
+    function addElemBranch(j, wgt) {
+      const hid = COMPAT_BRANCH_HIDDEN[j];
+      for (let hi = 0; hi < hid.length; hi++) elementWeights[hid[hi].e] += wgt * hid[hi].w / 100;
+    }
+    addElemStem(yGan, 100); addElemBranch(yJi, 100);
+    addElemStem(mGan, 100); addElemBranch(mJi, 180);
+    addElemStem(dGan, 100); addElemBranch(dJi, 100);
+    if (!isHourUnknown) {
+      const hourGan = ((dGan % 5) * 2 + hourNum) % 10;
+      addElemStem(hourGan, 100); addElemBranch(hourNum % 12, 100);
+    }
+    const elementTotal = elementWeights[0] + elementWeights[1] + elementWeights[2] + elementWeights[3] + elementWeights[4];
+    const elementPct = elementWeights.map(function (v) { return Math.round(v / elementTotal * 100); });
+    let maxElement = 0, minElement = 0;
+    for (let ei = 1; ei < 5; ei++) {
+      if (elementWeights[ei] > elementWeights[maxElement]) maxElement = ei;
+      if (elementWeights[ei] < elementWeights[minElement]) minElement = ei;
+    }
+    const dayElement = COMPAT_STEM_ELEM[dGan];
+
     return {
       name: name,
       genderCode: genderCode,
@@ -744,6 +1980,10 @@
       rhythmName: rhythmName,
       dayCycle: dayCycle,
       yJi: yJi,
+      dayElement: dayElement,
+      maxElement: maxElement,
+      minElement: minElement,
+      elementPct: elementPct,
       hourNum: hourNum,
       timeText: timeText,
       summaryLine: name + " (" + dateStr + " · " + zodiac + " · " + rhythmName + " · " + timeText + ")"
@@ -751,7 +1991,7 @@
   }
 
   function formatFullDateEn(dateObj) {
-    const mShort = dateObj.toLocaleString("en-US", { month: "short" });
+    const mShort = SV_MONTHS_EN[dateObj.getMonth()].slice(0, 3);
     const d = dateObj.getDate();
     const y = dateObj.getFullYear();
     const w = WEEKDAY_EN[dateObj.getDay()];
@@ -808,6 +2048,7 @@
   }
 
   function runPreview() {
+    hideValidation();
     const rawNameA = (document.getElementById("userNameA").value || "").trim();
     const rawNameB = (document.getElementById("userNameB").value || "").trim();
     const genderCodeA = document.getElementById("genderA").value === "M" ? "M" : "F";
@@ -817,13 +2058,15 @@
     const hourValA = document.getElementById("birthHourA").value;
     const hourValB = document.getElementById("birthHourB").value;
 
-    if (!rawNameA || !rawNameB) {
-      clearInvalidResult("Please enter a name or nickname for both Person 1 and Person 2.");
+    const nameError = getPairNameError();
+    if (nameError) {
+      clearInvalidResult(nameError);
       return;
     }
 
-    if (rawNameA.length > MAX_NAME_LEN || rawNameB.length > MAX_NAME_LEN) {
-      clearInvalidResult("Please keep each name or nickname to 30 characters or fewer.");
+    const fieldError = getCompatFieldError();
+    if (fieldError) {
+      clearInvalidResult(fieldError);
       return;
     }
 
@@ -832,16 +2075,14 @@
       return;
     }
 
-    if (!isValidCalendarDate(dateStrA) || !isValidCalendarDate(dateStrB)) {
-      clearInvalidResult("One or both birth dates are invalid. Please check the calendar dates and try again.");
+    const dateErrorA = validateBirthDate(dateStrA, "Person 1");
+    if (dateErrorA) {
+      clearInvalidResult(dateErrorA);
       return;
     }
-
-    if (isRestrictedUnder18(dateStrA) || isRestrictedUnder18(dateStrB)) {
-      showBlockedNotice(
-        "Age Restriction Notice (17 & Under)",
-        "Detailed compatibility readings are not available if either person is aged 17 or younger. Please verify both birth dates."
-      );
+    const dateErrorB = validateBirthDate(dateStrB, "Person 2");
+    if (dateErrorB) {
+      clearInvalidResult(dateErrorB);
       return;
     }
 
@@ -878,34 +2119,23 @@
       ? "Even with a 10-year or greater age gap between you, your rhythms can balance each other well. "
       : "";
 
-    const timingPlan = buildCompatTimingPlan(new Date(), seed);
-    const msgs = COMPAT_MESSAGES_POOL[seed % COMPAT_MESSAGES_POOL.length];
-    const avoids = COMPAT_AVOID_POOL[seed % COMPAT_AVOID_POOL.length];
-    const flowPack = buildFlowNarrative(score, ageGapPrefix, isSameSex, personA, personB);
+    const reading = buildCompatEnReading(score, seed, new Date(), personA, personB, ageGap10Plus, isSameSex);
+    const msgs = reading.recommendedMessages;
+    const avoids = reading.avoidActions;
 
-    const summaryFlow = flowPack.summary;
-    const detailFlow = flowPack.detail;
+    const summaryFlow = reading.summaryFlow;
+    const detailFlow = reading.detailFlow;
 
-    const summaryFit = "Summary: You click best by honoring personality pace, daily habits, and plain expression.";
-    const detailFit =
-      "In personality, when one person takes the lead and the other brings calm perspective, balance comes more easily. " +
-      "In daily routine, respecting how each of you recharges after work or busy stretches keeps everyday life relaxed. " +
-      "In how you express care, sharing honest feelings gently lowers guesswork and helps warmth settle in. " +
-      "Sharing small hobbies or low-key routines makes spending time together feel natural rather than forced. " +
-      "Treating differences as contrasting strengths rather than flaws helps the good parts stand out.";
+    const summaryFit = reading.summaryFit;
+    const detailFit = reading.detailFit;
 
-    const summaryCaution = timingPlan.summaryLine;
-    const detailCaution = timingPlan.detailText;
+    const summaryCaution = reading.summaryCaution;
+    const detailCaution = reading.detailCaution;
 
-    const summaryImprove = "Summary: Listen all the way through, and pace reply timing and plans together.";
-    const detailImprove =
-      "During conversations, letting the other person finish before sharing your point keeps talks grounded. " +
-      "With texting and replies, pacing check-ins around real daily schedules avoids unnecessary tension. " +
-      "When making plans, picking days and times that fit both sides works better than one person pushing alone. " +
-      "When something bothers you, naming the specific issue calmly keeps a disagreement from dragging out. " +
-      "Small acts of thoughtfulness and plain appreciation build steady trust over time.";
+    const summaryImprove = reading.summaryImprove;
+    const detailImprove = reading.detailImprove;
 
-    const summaryAction = "Summary: Start with a warm, low-pressure check-in and skip emotional blowups or mind-reading.";
+    const summaryAction = reading.summaryAction;
 
     currentReportData = {
       personA: personA,
@@ -913,9 +2143,11 @@
       isSameSex: isSameSex,
       ageGap10Plus: ageGap10Plus,
       score: score,
+      compatBandIndex: reading.bandIndex,
+      compatRelation: reading.relation,
       pairTitle: personA.name + " & " + personB.name + " Compatibility Reading",
       pairMeta: personA.summaryLine + " / " + personB.summaryLine,
-      previewHint: PREVIEW_HINTS[seed % PREVIEW_HINTS.length],
+      previewHint: PREVIEW_HINTS[(reading.bandIndex * 2 + (reading.bandAlt ? 1 : 0)) % PREVIEW_HINTS.length],
       summaryFlow: summaryFlow,
       detailFlow: detailFlow,
       summaryFit: summaryFit,
@@ -949,12 +2181,14 @@
 
   function renderReportToDOM(data, includeFullDetails) {
     const coupleTag = data.isSameSex ? "Same-Sex Couple" : "Couple";
-    document.getElementById("matchBadgeArea").innerHTML =
-      '<div class="tag-match">' + escapeHtml(coupleTag) + ' · Score ' + escapeHtml(String(data.score)) + '</div>';
+    document.getElementById("matchBadgeArea").innerHTML = includeFullDetails
+      ? '<div class="tag-match">' + escapeHtml(coupleTag) + ' · Score ' + escapeHtml(String(data.score)) + '</div>'
+      : '<div class="tag-match">' + escapeHtml(coupleTag) + ' · Score: Locked</div>';
 
     document.getElementById("userSummaryTitle").innerText = data.pairTitle;
     document.getElementById("sajuMetaText").innerText = data.pairMeta;
     document.getElementById("scoreScaleBar").innerText = SCORE_SCALE_TEXT;
+    document.getElementById("scoreLegendInline").innerText = SCORE_SCALE_TEXT;
     document.getElementById("previewSummaryLine").innerText = data.previewHint;
 
     if (!includeFullDetails) {
@@ -1003,9 +2237,9 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
-    document.getElementById("oneSheetTitle").innerText = data.pairTitle + " - One-Page Summary";
+    document.getElementById("oneSheetTitle").innerText = data.pairTitle + " - Key Summary";
     document.getElementById("sheetScale").innerHTML =
-      "<strong>Score Guide:</strong> " + escapeHtml(SCORE_SCALE_TEXT);
+      "<strong>" + escapeHtml(SCORE_SCALE_TEXT) + "</strong>";
     document.getElementById("sheetFlow").innerHTML =
       "<strong>Relationship Flow &amp; Score:</strong> " + escapeHtml((data.summaryFlow || "").replace(/^Summary:\s*/, ""));
     document.getElementById("sheetFit").innerHTML =
@@ -1059,280 +2293,667 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    let line = "";
-    let curY = y;
+  /* ==================== 기념품 PDF 생성기 (표지 1페이지 + 상세 본문 다중 페이지) ==================== */
+  var SV_W = 1240;
+  var SV_H = 1754;
+  var SV_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-    for (let i = 0; i < words.length; i++) {
-      const testLine = line ? (line + " " + words[i]) : words[i];
-      if (ctx.measureText(testLine).width > maxWidth && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lineHeight;
-      } else {
-        line = testLine;
+  function svStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function svFont(size, bold, family) {
+    return (bold ? "bold " : "") + size + "px " + (family || "sans-serif");
+  }
+  function svMeasure(ctx, str) {
+    var s = svStr(str);
+    if (s === "") return 0;
+    var w = 0;
+    var ok = false;
+    try {
+      if (ctx && typeof ctx.measureText === "function") {
+        var m = ctx.measureText(s);
+        if (m && typeof m.width === "number" && !isNaN(m.width)) { w = m.width; ok = true; }
+      }
+    } catch (e) {}
+    if (!ok || w <= 0) {
+      var px = 25;
+      try {
+        var fm = /(\d+(?:\.\d+)?)px/.exec(svStr(ctx && ctx.font));
+        if (fm) px = Number(fm[1]);
+      } catch (e2) {}
+      w = 0;
+      for (var i = 0; i < s.length; i++) {
+        var code = s.charCodeAt(i);
+        if (code === 32) w += px * 0.28;
+        else if (code < 128) w += px * 0.56;
+        else w += px * 1.0;
       }
     }
-    if (line) {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
+    return w;
+  }
+  function svFillText(ctx, str, x, y) {
+    if (ctx && typeof ctx.fillText === "function") ctx.fillText(svStr(str), x, y);
+  }
+  function svFillRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.fillRect === "function") ctx.fillRect(x, y, w, h);
+  }
+  function svStrokeRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.strokeRect === "function") ctx.strokeRect(x, y, w, h);
+  }
+  function svLine(ctx, x1, y1, x2, y2) {
+    if (!ctx) return;
+    if (typeof ctx.beginPath === "function") ctx.beginPath();
+    if (typeof ctx.moveTo === "function") ctx.moveTo(x1, y1);
+    if (typeof ctx.lineTo === "function") ctx.lineTo(x2, y2);
+    if (typeof ctx.stroke === "function") ctx.stroke();
+  }
+  function svEscape(s) {
+    return svStr(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function svPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+  function svPad10(n) {
+    var s = String(Math.round(Number(n) || 0));
+    while (s.length < 10) s = "0" + s;
+    return s;
+  }
+  function svLocalParts() {
+    /* buyer's device local time: local getters only (no KST offset) */
+    var now = new Date();
+    return {
+      y: now.getFullYear(),
+      m: now.getMonth() + 1,
+      d: now.getDate(),
+      hh: now.getHours(),
+      mm: now.getMinutes()
+    };
+  }
+  function svDateShort() {
+    var p = svLocalParts();
+    return p.y + "-" + svPad2(p.m) + "-" + svPad2(p.d);
+  }
+  function svDateTimeText(lang) {
+    var p = svLocalParts();
+    var h = p.hh;
+    var mi = p.mm;
+    if (lang === "ko") {
+      var period = "오전";
+      if (h >= 18 && h <= 20) period = "저녁";
+      else if (h >= 21) period = "밤";
+      else if (h >= 12) period = "오후";
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      return p.y + "년 " + p.m + "월 " + p.d + "일 " + period + " " + h12 + "시 " + mi + "분";
     }
-    return curY;
+    if (lang === "ja") {
+      return p.y + "年" + p.m + "月" + p.d + "日 " + svPad2(h) + "時" + svPad2(mi) + "分";
+    }
+    var h12e = h % 12;
+    if (h12e === 0) h12e = 12;
+    return SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y + ", " + h12e + ":" + svPad2(mi) + " " + (h < 12 ? "AM" : "PM");
+  }
+  function svYmdParts(dateStr) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(svStr(dateStr));
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+  }
+  function svBirthTextSingle(lang, dateStr) {
+    var p = svYmdParts(dateStr);
+    if (!p) return svStr(dateStr);
+    if (lang === "ja") return p.y + "年" + p.m + "月" + p.d + "日生";
+    if (lang === "en") return "Born " + SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y;
+    return p.y + "년 " + p.m + "월 " + p.d + "일생";
+  }
+  function svIsCjk(code) {
+    return (code >= 0x1100 && code <= 0x11FF) || (code >= 0x2E80 && code <= 0xA4CF) ||
+      (code >= 0xAC00 && code <= 0xD7A3) || (code >= 0xF900 && code <= 0xFAFF) ||
+      (code >= 0xFE30 && code <= 0xFE4F) || (code >= 0xFF00 && code <= 0xFFEF) ||
+      (code >= 0x3000 && code <= 0x30FF);
+  }
+  function svWrapLines(ctx, text, maxWidth) {
+    var str = svStr(text);
+    var out = [];
+    var paras = str.split(/\n/);
+    var noStart = "、。，．・：；？！）］｝」』】〉》”’,.:;?!)]}";
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p].replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (para === "") { out.push(""); continue; }
+      var lead = "";
+      if (para.indexOf("• ") === 0) { lead = "• "; para = para.slice(2); }
+      var words = para.split(" ");
+      if (lead !== "" && words.length) words[0] = lead + words[0];
+      var line = "";
+      for (var wi = 0; wi < words.length; wi++) {
+        var word = words[wi];
+        if (!word) continue;
+        var candidate = line === "" ? word : line + " " + word;
+        if (svMeasure(ctx, candidate) <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line !== "") {
+          out.push(line);
+          line = "";
+        }
+        if (svMeasure(ctx, word) <= maxWidth) {
+          line = word;
+          continue;
+        }
+        var chunk = "";
+        for (var ci = 0; ci < word.length; ci++) {
+          var ch = word.charAt(ci);
+          var test = chunk + ch;
+          if (chunk !== "" && svMeasure(ctx, test) > maxWidth) {
+            if (noStart.indexOf(ch) >= 0) {
+              chunk = test;
+            } else {
+              out.push(chunk);
+              chunk = ch;
+            }
+          } else {
+            chunk = test;
+          }
+        }
+        line = chunk;
+      }
+      if (line !== "") out.push(line);
+    }
+    return out.length ? out : [""];
+  }
+  function svHtmlToLines(html) {
+    var s = svStr(html);
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<ul[^>]*>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "• ");
+    s = s.replace(/<\/(p|div|li|h[1-6]|tr|ul)>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/g, " ");
+    s = s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'");
+    var raw = s.split(/\n/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var ln = raw[i].replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (ln !== "") out.push(ln);
+    }
+    return out;
+  }
+  function svNewCanvas() {
+    var canvas = document.createElement("canvas");
+    canvas.width = SV_W;
+    canvas.height = SV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+    return { canvas: canvas, ctx: ctx };
+  }
+  function svFitCentered(ctx, text, cx, y, maxW, startSize, minSize, bold, font) {
+    var s = svStr(text);
+    var size = startSize;
+    ctx.font = svFont(size, bold, font);
+    while (size > minSize && svMeasure(ctx, s) > maxW) {
+      size -= 2;
+      ctx.font = svFont(size, bold, font);
+    }
+    svFillText(ctx, s, cx, y);
+  }
+  function svDrawCover(info) {
+    var W = SV_W, H = SV_H;
+    var pc = svNewCanvas();
+    var ctx = pc.ctx;
+    var font = info.font;
+
+    /* 1. soft light beige background filling the entire page (#F8F1E3) */
+    ctx.fillStyle = "#F8F1E3";
+    svFillRect(ctx, 0, 0, W, H);
+
+    /* 2. double brown border: thin crisp lines (#9E866B), exact sample geometry */
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    svStrokeRect(ctx, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1;
+    svStrokeRect(ctx, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+
+    /* all cover text centered horizontally: textAlign = 'center', x = W / 2 */
+    ctx.textAlign = "center";
+    var cx = W / 2;
+
+    /* 3. top small muted brown brand text at y = 0.19H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.brand, cx, Math.round(H * 0.19), W * 0.80, 32, 18, false, font);
+
+    /* 4. center large bold dark brown title at y = 0.32H */
+    ctx.fillStyle = "#4A3321";
+    svFitCentered(ctx, info.title, cx, Math.round(H * 0.32), W * 0.86, 78, 24, true, font);
+
+    /* 5. medium brown birth date(s) at y = 0.385H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.birthText, cx, Math.round(H * 0.385), W * 0.86, 36, 18, false, font);
+
+    /* 6. medium brown reading date/time at y = 0.425H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.dateTime, cx, Math.round(H * 0.425), W * 0.86, 36, 18, false, font);
+
+    /* 7. two-line dedication at y = 0.84H and 0.875H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.dedicationLines[0], cx, Math.round(H * 0.84), W * 0.84, 26, 16, false, font);
+    svFitCentered(ctx, info.dedicationLines[1], cx, Math.round(H * 0.875), W * 0.84, 26, 16, false, font);
+
+    return pc;
+  }
+  function svRenderBody(blocks, opts) {
+    var W = SV_W, H = SV_H;
+    var M = 96;
+    var TOP = 118;
+    var BOTTOM = 1530;
+    var maxW = W - M * 2;
+    var font = opts.font;
+    var disclaimer = svStr(opts.disclaimer);
+    var pages = [];
+    var curCtx = null;
+    var y = TOP;
+
+    function startPage() {
+      var pc = svNewCanvas();
+      var c = pc.ctx;
+      /* unified souvenir body style: same #F8F1E3 beige background + #9E866B double brown border as the cover */
+      c.fillStyle = "#F8F1E3";
+      svFillRect(c, 0, 0, W, H);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1.5;
+      svStrokeRect(c, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1;
+      svStrokeRect(c, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+      pages.push(pc);
+      curCtx = c;
+      y = TOP;
+    }
+    startPage();
+
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var b = blocks[bi] || {};
+      var type = b.type || "p";
+      var text = svStr(b.text);
+      if (text === "") continue;
+      var lines, i, lh, fontCss;
+
+      if (type === "heading") {
+        fontCss = svFont(34, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 42;
+        var need = lines.length * lh + 84;
+        if (bi + 1 < blocks.length && blocks[bi + 1] && blocks[bi + 1].type === "summary" && svStr(blocks[bi + 1].text) !== "") {
+          curCtx.font = svFont(25, true, font);
+          var nextSumLines = svWrapLines(curCtx, svStr(blocks[bi + 1].text), maxW - 44);
+          var nextSumBox = nextSumLines.length * 32 + 20;
+          var needWithSum = lines.length * lh + 10 + 6 + nextSumBox + 30;
+          if (needWithSum > need) need = needWithSum;
+        }
+        if (y > TOP) y += 18;
+        if (y + need > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#6B4C35";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 34);
+          y += lh;
+        }
+        curCtx.strokeStyle = "#D8C7B4";
+        curCtx.lineWidth = 2;
+        svLine(curCtx, M, y + 3, W - M, y + 3);
+        y += 10;
+        continue;
+      }
+
+      if (type === "subheading") {
+        fontCss = svFont(27, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 32;
+        if (y > TOP) y += 10;
+        if (y + lines.length * lh + 58 > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#3B2A1C";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 27);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      if (type === "summary") {
+        fontCss = svFont(25, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW - 44);
+        lh = 32;
+        var boxH = lines.length * lh + 20;
+        if (y > TOP) y += 6;
+        if (y + boxH + 30 > BOTTOM) startPage();
+        curCtx.fillStyle = "#FFFBF4";
+        svFillRect(curCtx, M, y, maxW, boxH);
+        curCtx.strokeStyle = "#E3D5BE";
+        curCtx.lineWidth = 1.5;
+        svStrokeRect(curCtx, M, y, maxW, boxH);
+        curCtx.fillStyle = "#6B4C35";
+        svFillRect(curCtx, M, y, 5, boxH);
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#5A4230";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M + 24, y + 36 + i * lh);
+        }
+        y += boxH + 10;
+        continue;
+      }
+
+      if (type === "item") {
+        fontCss = svFont(24, false, font);
+        lh = 32;
+        var hang = 30;
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, "• " + text, maxW - hang - 8);
+        if (y > TOP) y += 0;
+        if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+        for (i = 0; i < lines.length; i++) {
+          if (y + lh > BOTTOM) startPage();
+          curCtx.font = fontCss;
+          curCtx.fillStyle = "#222222";
+          if (i === 0) svFillText(curCtx, lines[i], M + 8, y + 29);
+          else svFillText(curCtx, lines[i], M + 8 + hang - 6, y + 29);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      if (type === "legend") {
+        var legMaxW = maxW - 36;
+        var legSize = 23;
+        var legBoxH = 42;
+        curCtx.font = svFont(legSize, true, font);
+        while (legSize > 13 && svMeasure(curCtx, text) > legMaxW) {
+          legSize -= 1;
+          curCtx.font = svFont(legSize, true, font);
+        }
+        if (y > TOP) y += 4;
+        if (y + legBoxH + 16 > BOTTOM) startPage();
+        curCtx.fillStyle = "#FFFBF4";
+        svFillRect(curCtx, M, y, maxW, legBoxH);
+        curCtx.strokeStyle = "#E3D5BE";
+        curCtx.lineWidth = 1.5;
+        svStrokeRect(curCtx, M, y, maxW, legBoxH);
+        curCtx.fillStyle = "#6B4C35";
+        svFillRect(curCtx, M, y, 5, legBoxH);
+        curCtx.font = svFont(legSize, true, font);
+        curCtx.fillStyle = "#3B2A1C";
+        var legW = svMeasure(curCtx, text);
+        svFillText(curCtx, text, Math.round(M + (maxW - legW) / 2), y + Math.round(legBoxH / 2 + legSize * 0.36));
+        y += legBoxH + 8;
+        continue;
+      }
+
+      /* paragraph */
+      fontCss = svFont(25, false, font);
+      lh = 34;
+      curCtx.font = fontCss;
+      lines = svWrapLines(curCtx, text, maxW);
+      if (y > TOP) y += 2;
+      if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+      for (i = 0; i < lines.length; i++) {
+        if (y + lh > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#222222";
+        svFillText(curCtx, lines[i], M, y + 30);
+        y += lh;
+      }
+      y += 6;
+    }
+
+    /* 11. footer at the bottom of every body page */
+    var total = pages.length;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var fc = pages[pi].ctx;
+      fc.strokeStyle = "#D8C7B4";
+      fc.lineWidth = 2;
+      svLine(fc, M, 1612, W - M, 1612);
+      fc.fillStyle = "#6B4C35";
+      fc.font = svFont(23, false, font);
+      var fw = svMeasure(fc, opts.footerText);
+      svFillText(fc, opts.footerText, Math.round((W - fw) / 2), 1656);
+      fc.fillStyle = "#8A735B";
+      fc.font = svFont(21, false, font);
+      var pageLabel = (pi + 2) + " / " + (total + 1);
+      var pwid = svMeasure(fc, pageLabel);
+      svFillText(fc, pageLabel, W - M - pwid, 1656);
+    }
+    /* 12. reference disclaimer: small muted text at the bottom of the LAST body page (above the footer) */
+    if (disclaimer !== "") {
+      var lastCtx = pages[pages.length - 1].ctx;
+      lastCtx.fillStyle = "#8A735B";
+      lastCtx.font = svFont(20, false, font);
+      var dLines = svWrapLines(lastCtx, disclaimer, maxW);
+      for (var di = 0; di < dLines.length; di++) {
+        var dW = svMeasure(lastCtx, dLines[di]);
+        var dY = 1584 - (dLines.length - 1 - di) * 27;
+        svFillText(lastCtx, dLines[di], Math.round((W - dW) / 2), dY);
+      }
+    }
+    return pages;
+  }
+  function svDataUrlToBytes(dataUrl) {
+    var s = svStr(dataUrl);
+    var idx = s.indexOf(",");
+    var b64 = idx >= 0 ? s.slice(idx + 1) : s;
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var lookup = {};
+    for (var i = 0; i < chars.length; i++) lookup[chars.charAt(i)] = i;
+    var clean = b64.replace(/[^A-Za-z0-9+/=]/g, "");
+    var out = [];
+    var buffer = 0;
+    var bits = 0;
+    for (var j = 0; j < clean.length; j++) {
+      var ch = clean.charAt(j);
+      if (ch === "=") break;
+      var val = lookup[ch];
+      if (val === undefined) continue;
+      buffer = ((buffer << 6) | val) & 0xFFFFFF;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        out.push((buffer >> bits) & 0xff);
+      }
+    }
+    return new Uint8Array(out);
+  }
+  function svAsciiBytes(str) {
+    var s = svStr(str);
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+    return out;
+  }
+  function svBuildPdf(jpegPages) {
+    var pageW = 595;
+    var pageH = 842;
+    var chunks = [];
+    var offsets = [];
+    var totalObjs = 2 + jpegPages.length * 3;
+    function curLen() {
+      var t = 0;
+      for (var i = 0; i < chunks.length; i++) t += chunks[i].length;
+      return t;
+    }
+    function push(b) { chunks.push(b); }
+
+    push(svAsciiBytes("%PDF-1.4\n"));
+    offsets[1] = curLen();
+    push(svAsciiBytes("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"));
+
+    var kids = [];
+    for (var k = 0; k < jpegPages.length; k++) kids.push((3 + 3 * k) + " 0 R");
+    offsets[2] = curLen();
+    push(svAsciiBytes("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + jpegPages.length + " >>\nendobj\n"));
+
+    for (var p = 0; p < jpegPages.length; p++) {
+      var pg = jpegPages[p];
+      var pageObj = 3 + 3 * p;
+      var imgObj = 4 + 3 * p;
+      var contObj = 5 + 3 * p;
+      var contentStr = "q\n" + pageW + " 0 0 " + pageH + " 0 0 cm\n/Im1 Do\nQ\n";
+      var contentBytes = svAsciiBytes(contentStr);
+      offsets[pageObj] = curLen();
+      push(svAsciiBytes(pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\nendobj\n"));
+      offsets[imgObj] = curLen();
+      push(svAsciiBytes(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgW + " /Height " + pg.imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      push(pg.jpegBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+      offsets[contObj] = curLen();
+      push(svAsciiBytes(contObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n"));
+      push(contentBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+    }
+
+    var xrefOffset = curLen();
+    var tail = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= totalObjs; n++) {
+      tail += svPad10(offsets[n]) + " 00000 n \n";
+    }
+    tail += "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    push(svAsciiBytes(tail));
+
+    var total = curLen();
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (var c = 0; c < chunks.length; c++) {
+      out.set(chunks[c], pos);
+      pos += chunks[c].length;
+    }
+    return out;
+  }
+  function svDownloadPdf(info, fileName, statusEl, statusLabel) {
+    var cover = svDrawCover(info);
+    var bodyPages = svRenderBody(info.blocks, { font: info.font, footerText: info.footerText, disclaimer: info.disclaimer });
+    var pageObjs = [cover].concat(bodyPages);
+    var jpegPages = [];
+    for (var i = 0; i < pageObjs.length; i++) {
+      var pc = pageObjs[i];
+      var dataUrl = pc.canvas.toDataURL("image/jpeg", 0.92);
+      jpegPages.push({ jpegBytes: svDataUrlToBytes(dataUrl), imgW: pc.canvas.width, imgH: pc.canvas.height });
+    }
+    var pdfBytes = svBuildPdf(jpegPages);
+    var blob = new Blob([pdfBytes], { type: "application/pdf" });
+    var blobUrl = URL.createObjectURL(blob);
+
+    var link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    var ua = navigator.userAgent || "";
+    var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+    if (isIosOrInApp) {
+      setTimeout(function () {
+        try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+      }, 250);
+    }
+    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+    if (statusEl) {
+      statusEl.innerHTML =
+        "<strong>" + svEscape(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+        "KB · 표지 포함 총 " + pageObjs.length + "페이지) 표지와 상세 풀이 전체가 담긴 PDF를 생성해 다운로드를 실행했습니다. 각 페이지는 이미지로 내장되어 다른 기기·뷰어에서도 " + svEscape(statusLabel) + "가 그대로 보입니다.";
+    }
+    return pageObjs.length;
+  }
+  function svPushBlock(blocks, type, text) {
+    if (text === undefined || text === null) return;
+    var s = String(text);
+    if (s.replace(/\s+/g, "") === "") return;
+    blocks.push({ type: type, text: s });
   }
 
-  function renderCompatSummaryCardToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      throw new Error("Canvas context unavailable");
-    }
+  function svBuildCompatEnBlocks(data) {
+    var blocks = [];
+    function add(t, s) { svPushBlock(blocks, t, s); }
+    var msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    var avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    var stripPrefix = function (s) { return svStr(s).replace(/^Summary:\s*/, ""); };
 
-    const fontFamily = "Arial, 'Helvetica Neue', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    add("heading", "1. Relationship Flow & Compatibility Score");
+    add("summary", data.summaryFlow);
+    add("legend", SCORE_SCALE_TEXT);
+    add("p", data.detailFlow);
 
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
+    add("heading", "2. Where You Naturally Click");
+    add("summary", data.summaryFit);
+    add("p", data.detailFit);
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 32px " + fontFamily;
-    ctx.fillText((data.pairTitle || "Compatibility") + " Summary", 88, 106);
+    add("heading", "3. Friction Points & Timing to Watch");
+    add("summary", data.summaryCaution);
+    add("p", data.detailCaution);
 
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 18px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.pairMeta || "", 88, 144, width - 176, 25);
+    add("heading", "4. Ways to Strengthen the Bond");
+    add("summary", data.summaryImprove);
+    add("p", data.detailImprove);
 
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 17.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, "Score Guide: " + SCORE_SCALE_TEXT, 88, y, width - 176, 24);
+    add("heading", "5. Messages You Can Send & Habits to Avoid");
+    add("summary", data.summaryAction);
+    add("subheading", "Messages You Can Send");
+    for (var i = 0; i < msgs.length; i++) add("item", msgs[i]);
+    add("subheading", "Habits to Avoid");
+    for (var j = 0; j < avoids.length; j++) add("item", avoids[j]);
 
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
-    ctx.stroke();
-    y += 24;
-
-    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
-    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
-    const flowLine = (data.summaryFlow || "").replace(/^Summary:\s*/, "");
-    const fitLine = (data.summaryFit || "").replace(/^Summary:\s*/, "");
-    const cautionLine = (data.summaryCaution || "").replace(/^Summary:\s*/, "");
-    const improveLine = (data.summaryImprove || "").replace(/^Summary:\s*/, "");
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("1. Relationship Flow & Score", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, flowLine, 88, y, width - 176, 25) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("2. Where You Click", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, fitLine, 88, y, width - 176, 25) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("3. Friction & Timing", 88, y);
-    y += 27;
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, cautionLine, 88, y, width - 176, 25) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("4. Strengthening the Bond", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, improveLine, 88, y, width - 176, 25) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("5. Starter Messages (3)", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18px " + fontFamily;
-    for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 24) + 3;
-    }
-    y += 5;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("Habits to Avoid (4)", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18px " + fontFamily;
-    for (let j = 0; j < Math.min(4, avoids.length); j++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 24) + 3;
-    }
-
-    return canvas;
+    add("subheading", svStr(data.pairTitle) + " - Key Summary");
+    add("legend", SCORE_SCALE_TEXT);
+    add("p", "Relationship Flow & Score: " + stripPrefix(data.summaryFlow));
+    add("p", "Where You Click: " + stripPrefix(data.summaryFit));
+    add("p", "Friction & Timing: " + stripPrefix(data.summaryCaution));
+    add("p", "Strengthening the Bond: " + stripPrefix(data.summaryImprove));
+    add("p", "3 Starter Messages:");
+    for (var k = 0; k < msgs.length; k++) add("item", msgs[k]);
+    add("p", "4 Habits to Avoid:");
+    for (var m = 0; m < avoids.length; m++) add("item", avoids[m]);
+    return blocks;
   }
 
-  function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryStr.charCodeAt(i);
-    }
-    return bytes;
-  }
-
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
-
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
-
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
-
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj1).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj2).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj3).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj4Header).length +
-      jpegBytes.length +
-      encoder.encode(obj4Footer).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj5Header).length +
-      contentBytes.length +
-      encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
-    }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
-
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
-    }
-    return merged;
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
   }
 
   function downloadCompatOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("Complete checkout first to download the One-Page Summary PDF.");
+      alert("Complete checkout first to download the Souvenir PDF.");
       return;
     }
-
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String((currentReportData.personA && currentReportData.personA.name) || "compatibility").replace(/[^a-zA-Z0-9_-]/g, "_");
-    const fileName = safeName + "_Compatibility_Summary.pdf";
-
+    var data = currentReportData;
+    var a = data.personA || {};
+    var b = data.personB || {};
+    var statusEl = document.getElementById("mobileSaveStatus");
+    var safeNameA = pdfFileSafePart(a.name, "compatibility");
+    var safeNameB = pdfFileSafePart(b.name, "compatibility");
+    var fileName = safeNameA + "_" + safeNameB + "_Compatibility_Reading_SajuImo.pdf";
+    var info = {
+      lang: "en",
+      font: "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+      brand: "Saju Imo · Traditional Saju Reading",
+      title: svStr(a.name) + " & " + svStr(b.name) + "'s Compatibility Reading",
+      birthText: svStr(a.name) + " — " + svBirthTextSingle("en", a.dateStr) + " · " + svStr(b.name) + " — " + svBirthTextSingle("en", b.dateStr),
+      dateTime: "Reading Date · " + svDateTimeText("en"),
+      dedicationLines: [
+        "This reading was crafted exclusively for " + svStr(a.name) + " & " + svStr(b.name) + ".",
+        "Please treasure it for years to come."
+      ],
+      footerText: svStr(a.name) + " & " + svStr(b.name) + " · " + svDateShort() + " · Saju Imo",
+      disclaimer: "This reading is for reference only. Please make important decisions using your own judgment.",
+      blocks: svBuildCompatEnBlocks(data)
+    };
     try {
-      const canvas = renderCompatSummaryCardToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
-
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = fileName;
-      link.rel = "noopener";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      const ua = navigator.userAgent || "";
-      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
-      if (isIosOrInApp) {
-        setTimeout(function () {
-          try {
-            window.open(blobUrl, "_blank", "noopener");
-          } catch (e) {}
-        }, 250);
-      }
-
-      setTimeout(function () {
-        URL.revokeObjectURL(blobUrl);
-      }, 20000);
-
-      if (statusEl) {
-        statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          " KB) generated and download started.";
-      }
+      svDownloadPdf(info, fileName, statusEl, "English");
     } catch (err) {
-      if (statusEl) {
-        statusEl.innerHTML =
-          "Could not generate the PDF file. Please try again in Safari or Chrome.";
-      }
+      if (statusEl) statusEl.innerHTML = "Could not generate the PDF file. Please try again in Safari or Chrome.";
     }
   }
 
@@ -1387,18 +3008,144 @@
     numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
   }
 
+  const SAME_PERSON_CONFIRM_TEXT = "Person A and Person B have the same name and birth date. Please confirm they are two different people (such as twins), not the same person.";
+
+  const NAME_LETTER_RE = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+
+  function hasNameLetter(name) {
+    return NAME_LETTER_RE.test(String(name || ""));
+  }
+
+  function hasForbiddenNameContent(name) {
+    const s = String(name === undefined || name === null ? "" : name);
+    return /[<>@]/.test(s) || /script/i.test(s) || /javascript:/i.test(s) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s);
+  }
+
+  function getNameError(rawName, personLabel) {
+    const raw = String(rawName === undefined || rawName === null ? "" : rawName);
+    const trimmedName = raw.trim();
+    if (raw.length > 0 && trimmedName === "") {
+      return personLabel + ": Name cannot be only spaces. Please enter a name.";
+    }
+    if (!trimmedName) return personLabel + ": Please enter a name or nickname.";
+    if (hasForbiddenNameContent(trimmedName)) {
+      return personLabel + ": The name cannot contain <, >, @, script, javascript:, or an email address.";
+    }
+    if (trimmedName.length > 20) {
+      return personLabel + ": Please keep the name or nickname to 20 characters or fewer.";
+    }
+    if (!hasNameLetter(trimmedName)) {
+      return personLabel + ": Please include at least one letter in the name.";
+    }
+    return "";
+  }
+
+  function getPairNameError() {
+    const rawA = String(document.getElementById("userNameA").value || "");
+    const rawB = String(document.getElementById("userNameB").value || "");
+    const errA = getNameError(rawA, "Person 1");
+    if (errA) return errA;
+    const errB = getNameError(rawB, "Person 2");
+    if (errB) return errB;
+    if (rawA.trim() === "" || rawB.trim() === "") return "Please enter a name or nickname for both Person 1 and Person 2.";
+    return "";
+  }
+
+  function getCompatFieldError() {
+    const gA = document.getElementById("genderA").value;
+    const gB = document.getElementById("genderB").value;
+    const hA = document.getElementById("birthHourA").value;
+    const hB = document.getElementById("birthHourB").value;
+    if (gA !== "F" && gA !== "M") return "Input error: Please select a valid gender for Person 1.";
+    if (gB !== "F" && gB !== "M") return "Input error: Please select a valid gender for Person 2.";
+    if (hA !== "unknown" && !/^(?:[0-9]|1[01])$/.test(hA)) return "Input error: Please select a valid birth time for Person 1.";
+    if (hB !== "unknown" && !/^(?:[0-9]|1[01])$/.test(hB)) return "Input error: Please select a valid birth time for Person 2.";
+    return "";
+  }
+
+  function normalizePersonName(name) {
+    return String(name || "").trim().toLowerCase();
+  }
+
+  function isSamePersonPair(personA, personB) {
+    if (!personA || !personB) return false;
+    const nameA = normalizePersonName(personA.name);
+    const nameB = normalizePersonName(personB.name);
+    const dateA = String(personA.dateStr || "").trim();
+    const dateB = String(personB.dateStr || "").trim();
+    return nameA !== "" && nameA === nameB && dateA !== "" && dateA === dateB;
+  }
+
+  function openCompatSameConfirmModal() {
+    const titleEl = document.getElementById("compatSameConfirmTitle");
+    if (titleEl) titleEl.innerText = SAME_PERSON_CONFIRM_TEXT;
+    const detailEl = document.getElementById("compatSameConfirmDetail");
+    if (detailEl && currentReportData && currentReportData.personA && currentReportData.personB) {
+      detailEl.innerText = "Entered: " + currentReportData.personA.name + " (" + currentReportData.personA.dateStr + ")";
+    }
+    document.getElementById("compatSameConfirmModal").style.display = "flex";
+  }
+
+  function closeCompatSameConfirmModal() {
+    const modal = document.getElementById("compatSameConfirmModal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function focusBackToPairInput() {
+    closeCompatSameConfirmModal();
+    const container = document.getElementById("inputSection");
+    if (container && container.scrollIntoView) container.scrollIntoView({ behavior: "smooth", block: "start" });
+    const nameA = document.getElementById("userNameA");
+    if (nameA && nameA.focus) nameA.focus();
+  }
+
+  function confirmCompatSameAndOpenPayModal() {
+    if (isReportUnlocked) { closeCompatSameConfirmModal(); return; }
+    closeCompatSameConfirmModal();
+    openPayModal();
+  }
+
+  function handleOpenPayModalClick() {
+    if (isReportUnlocked) return;
+    const nameError = getPairNameError();
+    if (nameError) {
+      clearInvalidResult(nameError);
+      return;
+    }
+    if (currentReportData && currentReportData.personA && currentReportData.personB &&
+        isSamePersonPair(currentReportData.personA, currentReportData.personB)) {
+      openCompatSameConfirmModal();
+      return;
+    }
+    openPayModal();
+  }
+
   function openPayModal() {
+    if (isReportUnlocked) return;
+    const nameError = getPairNameError();
+    if (nameError) {
+      clearInvalidResult(nameError);
+      return;
+    }
+    const fieldError = getCompatFieldError();
+    if (fieldError) {
+      clearInvalidResult(fieldError);
+      return;
+    }
     if (!currentReportData || !currentReportData.personA || !currentReportData.personB) {
       alert("Please preview your compatibility reading first.");
       return;
     }
-    if (isRestrictedUnder18(currentReportData.personA.dateStr) || isRestrictedUnder18(currentReportData.personB.dateStr)) {
-      alert("Detailed compatibility readings are not available for anyone aged 17 or younger.");
+    if (isRestrictedUnder17(currentReportData.personA.dateStr) || isRestrictedUnder17(currentReportData.personB.dateStr)) {
+      alert("Detailed compatibility readings are not available for anyone under age 17.");
       return;
     }
     document.getElementById("modalBuyerInfo").innerText =
       "Couple: " + currentReportData.personA.name + " & " + currentReportData.personB.name;
     syncPaymentPanels();
+    isPaying = false;
+    const payBtnForModal = document.getElementById("confirmPayBtn");
+    if (payBtnForModal && !isReportUnlocked) payBtnForModal.disabled = false;
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1417,18 +3164,38 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
+    const payBtnGuard = document.getElementById("confirmPayBtn");
+    if (isPaying || isReportUnlocked) return;
+    if (payBtnGuard && payBtnGuard.disabled) return;
+    if (payBtnGuard) payBtnGuard.disabled = true;
+    function releasePayGuard() {
+      isPaying = false;
+      if (payBtnGuard) payBtnGuard.disabled = false;
+    }
+    /*PAY_GUARD_SET*/
+    const nameError = getPairNameError();
+    if (nameError) {
+      closePayModal();
+      clearInvalidResult(nameError);
+      releasePayGuard(); return;
+    }
+    const fieldError = getCompatFieldError();
+    if (fieldError) {
+      closePayModal();
+      clearInvalidResult(fieldError);
+      releasePayGuard(); return;
+    }
     if (!currentReportData || !currentReportData.personA || !currentReportData.personB) {
       alert("Please preview your compatibility reading first.");
-      return;
+      releasePayGuard(); return;
     }
-    if (isRestrictedUnder18(currentReportData.personA.dateStr) || isRestrictedUnder18(currentReportData.personB.dateStr)) {
-      alert("Detailed compatibility readings are not available for anyone aged 17 or younger.");
-      return;
+    if (isRestrictedUnder17(currentReportData.personA.dateStr) || isRestrictedUnder17(currentReportData.personB.dateStr)) {
+      alert("Detailed compatibility readings are not available for anyone under age 17.");
+      releasePayGuard(); return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("Please confirm the digital delivery and refund terms.");
-      return;
+      releasePayGuard(); return;
     }
 
     let pwVal = "";
@@ -1441,7 +3208,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
     } else if (selectedPayMethod === "EASY_PAY") {
@@ -1449,14 +3216,14 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("Enter the 2-digit test PIN prefix (00).");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = "Express Pay (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("Enter the 2-digit test PIN prefix (00).");
-        return;
+        releasePayGuard(); return;
       }
       if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
         extraInfo = document.getElementById("generatedVirtualAccount").innerText;
@@ -1467,7 +3234,7 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("The test PIN prefix is 00. Please enter 00.");
-      return;
+      releasePayGuard(); return;
     }
 
     isPaying = true;
@@ -1503,8 +3270,6 @@
     unlockReportUI(true);
     alert("Payment completed. Your full compatibility reading is now unlocked.");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
     confirmBtn.innerText = "Pay Now";
   }
 
@@ -1538,7 +3303,7 @@
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
         "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable One-Page Summary PDF. Detailed readings are restricted for anyone aged 17 or younger.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable Souvenir PDF. Detailed readings are restricted for anyone under age 17.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
         "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
         "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1565,9 +3330,12 @@
     syncCoreFlowHeading(false);
 
     document.getElementById("previewBtn").addEventListener("click", runPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
+    document.getElementById("compatSameConfirmCancelBtn").addEventListener("click", focusBackToPairInput);
+    document.getElementById("compatSameConfirmOkBtn").addEventListener("click", confirmCompatSameAndOpenPayModal);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    attachFormRelockListeners();
     document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
     document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadCompatOnePagePdf);
@@ -1596,10 +3364,8 @@
           savedReport &&
           savedReport.personA &&
           savedReport.personB &&
-          isValidCalendarDate(savedReport.personA.dateStr) &&
-          isValidCalendarDate(savedReport.personB.dateStr) &&
-          !isRestrictedUnder18(savedReport.personA.dateStr) &&
-          !isRestrictedUnder18(savedReport.personB.dateStr)
+          validateBirthDate(savedReport.personA.dateStr) === null &&
+          validateBirthDate(savedReport.personB.dateStr) === null
         ) {
           currentReportData = savedReport;
           document.getElementById("userNameA").value = savedReport.personA.name || "";

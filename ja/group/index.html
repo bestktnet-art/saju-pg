@@ -155,7 +155,7 @@
 
     <div id="membersContainer"></div>
 
-    <div class="helper-note">ご本人を含め、友だちや同僚を2〜5名足して合計3〜6名にしてください。ニックネームでも大丈夫です（各30文字以内）。名前／ニックネーム・性別・生まれ年だけの入力でOKです。</div>
+    <div class="helper-note">ご本人を含め、友だちや同僚を2〜5名足して合計3〜6名にしてください。ニックネームでも大丈夫です（各20文字以内）。名前／ニックネーム・性別・生まれ年だけの入力でOKです。</div>
     <div class="helper-note" id="rosterLockNotice" style="display:none;">お支払いが完了しました。お支払い完了後は、人数やメンバー情報を変更できません。</div>
     <button type="button" class="btn-primary" id="previewBtn">グループ相性をプレビュー（¥2,000）</button>
     <div class="validation-alert" id="validationAlertBox" role="alert"></div>
@@ -210,7 +210,7 @@
             <ul class="advice-list" id="avoidActionsList"></ul>
 
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">グループ相性 1枚まとめ</div>
+              <div class="one-sheet-title" id="oneSheetTitle">グループ相性 鑑定まとめ</div>
               <div class="one-sheet-row" id="sheetMembers"></div>
               <div class="one-sheet-row" id="sheetScoreScale"></div>
               <div class="one-sheet-row" id="sheetOutlook"></div>
@@ -222,19 +222,20 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <div class="reference-disclaimer" id="referenceDisclaimer" style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #E2D4C0; text-align: center; font-size: 12.5px; line-height: 1.6; color: #7A634E;">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</div>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p id="paywallHeadline">グループ相性の全編と1枚まとめPDFのロックを解除 — ¥2,000</p>
-        <span>収録内容：1) グループの調和スコアと3年以上の見通し 2) メンバーごとのひとことスタイル 3) 長続きさせる3つの方法＋難しくなる理由 4) つながりを保つ実践的な習慣3つ 5) 気まずさを和らげるひと言3つ＋避けたい習慣＋1枚まとめPDF</span>
+        <p id="paywallHeadline">グループ相性の全編と記念PDFのロックを解除 — ¥2,000</p>
+        <span>収録内容：1) グループの調和スコアと3年以上の見通し 2) メンバーごとのひとことスタイル 3) 長続きさせる3つの方法＋難しくなる理由 4) つながりを保つ実践的な習慣3つ 5) 気まずさを和らげるひと言3つ＋避けたい習慣＋記念PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">全編を見る（¥2,000）</button>
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">1枚まとめPDFをダウンロード</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          メンバー全員の名前、グループのスコア、スコアの目盛りをまとめた1枚PDFを生成します。アプリ内ブラウザでは保存しづらい場合があるので、SafariやChromeで開いてダウンロードフォルダをご確認ください。
+          メンバー全員の名前、グループのスコア、スコアの目盛りをまとめた記念PDFを生成します。アプリ内ブラウザでは保存しづらい場合があるので、SafariやChromeで開いてダウンロードフォルダをご確認ください。
         </div>
       </div>
     </div>
@@ -243,7 +244,7 @@
       <strong>サービス・返金について</strong>
       - 人数別料金：3名 ¥2,000、4名 ¥2,500、5名 ¥3,000、6名 ¥3,500（1名追加ごとに＋¥500）。<br>
       - お支払い方法：クレジットカード、銀行振込、仮想口座振込、スマホ決済に対応しています。<br>
-      - 本サービスは画面上で読むデジタル鑑定とダウンロードできる1枚まとめPDFをお届けするもので、現物の配送はありません。<br>
+      - 本サービスは画面上で読むデジタル鑑定とダウンロードできる記念PDFをお届けするもので、現物の配送はありません。<br>
       - 鑑定は会話のきっかけとしての参考情報であり、専門のカウンセリングや法律・金融の助言に代わるものではありません。<br>
       - オーダーメイドの鑑定を閲覧・受け取りになる前はキャンセルのご相談を承ります。閲覧・提供後は、関連する消費者法制に基づき返金が制限される場合がありますが、二重決済・決済エラー・システム障害の場合はこの限りではありません。
     </div>
@@ -263,11 +264,26 @@
   </footer>
 </div>
 
+<div class="modal-backdrop" id="groupAgeConfirmModal">
+  <div class="modal">
+    <h3 id="groupAgeConfirmTitle">全員満17歳以上でお間違いありませんか？</h3>
+    <p id="groupAgeConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    <div id="groupDuplicateConfirmBlock" style="display:none; margin-top: 4px;">
+      <h3 id="groupDuplicateConfirmTitle" style="margin-top: 4px;">同じ名前と生まれ年が重複しているメンバーがいます。別々のご本人でお間違いありませんか？</h3>
+      <p id="groupDuplicateConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="groupAgeConfirmCancelBtn">戻って修正</button>
+      <button type="button" class="btn-confirm-pay" id="groupAgeConfirmOkBtn">確認する</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>安全なお支払い</h3>
     <div class="order-summary">
-      <div><strong>商品：</strong>グループ相性の詳細鑑定（デジタルレポート＋1枚まとめPDF）</div>
+      <div><strong>商品：</strong>グループ相性の詳細鑑定（デジタルレポート＋記念PDF）</div>
       <div id="modalAmountLine"><strong>お支払い金額：</strong>¥2,000</div>
       <div id="modalMembersLine"><strong>人数：</strong>3名</div>
       <div><strong>含まれる内容：</strong>グループのスコアと3年以上の見通し・メンバーのスタイル・長続きのコツ3つと注意点・維持の習慣3つ・ひと言3つと避けたい習慣</div>
@@ -391,7 +407,7 @@
 (function () {
   const MIN_MEMBERS = 3;
   const MAX_MEMBERS = 6;
-  const MAX_NAME_LEN = 30;
+  const MAX_NAME_LEN = 20;
   const TEST_PW_PREFIX = "00";
   const SCORE_SCALE_TEXT = "90〜100点 最高 ・ 80〜89点 高め ・ 70〜79点 やや高め ・ 60〜69点 標準 ・ 59点以下 低め";
   const PREVIEW_TITLE = "【無料プレビュー】グループのリズムのヒント";
@@ -399,7 +415,6 @@
   const SESSION_PAYMENT_KEY = "saju_group_ja_verified_payment";
   const SESSION_REPORT_KEY = "saju_group_ja_report_data";
   const ORDER_ID_PREFIX = "GROUP_JA_";
-  const PDF_FILE_NAME = "みんなの相性占い_1枚まとめ.pdf";
 
   const DEFAULT_ROSTER = [
     { name: "ハル", gender: "F", birthYear: "1991" },
@@ -552,54 +567,18 @@
 
   // 生まれ年（birthYear）だけで決まる12種類の固有プロフィール（どの組み合わせに入れても同じ年は常に同じ説明）
   const MEMBER_PROFILES = [
-    {
-      strength: "温かみがあり、グループの日常的な雰囲気を親しみやすくしてくれます",
-      caution: "ただし、波風を立てまいと小さな違和感を我慢して、疲れてしまうことがあります"
-    },
-    {
-      strength: "実用的な細部に気づき、アイデアを具体的な計画に変えていきます",
-      caution: "ただし、忙しいときは言葉がやや事務的に聞こえることがあります"
-    },
-    {
-      strength: "話を丁寧に聞き、人の気持ちの微妙な変化によく気づきます",
-      caution: "ただし、場の空気がどちらに傾いているか分からないとき、長く黙り込んでしまうことがあります"
-    },
-    {
-      strength: "着実なエネルギーを加え、グループを前へ進めてくれます",
-      caution: "ただし、周りがすぐには合わせられない速さで物事を進めたがることがあります"
-    },
-    {
-      strength: "軸をしっかり保ち、落ち着いたバランスの良い視点を添えます",
-      caution: "ただし、自分の仕事に集中しているときは少し距離を感じさせることがあります"
-    },
-    {
-      strength: "人と人をつなぎ、誰もが居場所だと感じられるようにしてくれます",
-      caution: "ただし、約束を引き受けすぎて後から負担に感じてしまうことがあります"
-    },
-    {
-      strength: "新しいアイデアと活気を吹き込み、グループに爽やかな風を起こします",
-      caution: "ただし、興が乗ると周りのペースを見落とすことがあります"
-    },
-    {
-      strength: "細やかに気を配り、グループの小さな部分まで見逃しません",
-      caution: "ただし、気にすることが多すぎて疲れてしまうことがあります"
-    },
-    {
-      strength: "率直でさわやかな言葉で、グループの空気を明快に整えます",
-      caution: "ただし、ストレートな表現が誰かにはきつく響くことがあります"
-    },
-    {
-      strength: "安定感のある態度で、グループが揺らぐときも軸を保ってくれます",
-      caution: "ただし、変化を試みるときは慎重になりすぎて決断が遅れることがあります"
-    },
-    {
-      strength: "楽天的な態度で、グループに笑いと余裕を添えます",
-      caution: "ただし、大切なことを軽く流して後で慌てることがあります"
-    },
-    {
-      strength: "責任感をもって任されたことを最後までやり遂げ、グループの信頼を築きます",
-      caution: "ただし、一人で抱え込んで他のメンバーの参加を逃すことがあります"
-    }
+    { strength: "温かみで場を和ませます", caution: "我慢しすぎて疲れます" },
+    { strength: "細部を押さえて計画に変えます", caution: "忙しいと言葉が硬いです" },
+    { strength: "丁寧に聞き気持ちの変化に気づきます", caution: "確信がないと黙ります" },
+    { strength: "着実に集まりを前に進めます", caution: "ペースが速いことがあります" },
+    { strength: "軸を保ちバランスを添えます", caution: "集中すると距離を感じさせます" },
+    { strength: "人をつなぎ居場所を作ります", caution: "抱えすぎて負担になります" },
+    { strength: "新しいアイデアと活気を足します", caution: "興が乗るとペースを逃します" },
+    { strength: "細やかに配り見逃しません", caution: "気にしすぎて疲れます" },
+    { strength: "率直な言葉で空気を整えます", caution: "表現がきつく響くことがあります" },
+    { strength: "安定感で集まりの軸を保ちます", caution: "決断が遅れがちです" },
+    { strength: "楽天的に笑いと余裕を添えます", caution: "大事なことを流しがちです" },
+    { strength: "任されたことをやり遂げます", caution: "抱え込み参加を逃しがちです" }
   ];
 
   let rosterState = DEFAULT_ROSTER.map(function (m) { return Object.assign({}, m); });
@@ -629,6 +608,8 @@
     const locked = isRosterFrozen();
     const addBtn = document.getElementById("addMemberBtn");
     if (addBtn) addBtn.disabled = locked || rosterState.length >= MAX_MEMBERS;
+    const openPayBtn = document.getElementById("openPayModalBtn");
+    if (openPayBtn) openPayBtn.disabled = locked;
     const notice = document.getElementById("rosterLockNotice");
     if (notice) notice.style.display = locked ? "block" : "none";
   }
@@ -638,7 +619,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function formatNumber(n) {
@@ -664,7 +646,7 @@
     if (previewBtn) previewBtn.innerText = "グループ相性をプレビュー（" + formatPrice(price) + "）";
 
     const payHeadline = document.getElementById("paywallHeadline");
-    if (payHeadline) payHeadline.innerText = "グループ相性の全編と1枚まとめPDFのロックを解除 — " + formatPrice(price);
+    if (payHeadline) payHeadline.innerText = "グループ相性の全編と記念PDFのロックを解除 — " + formatPrice(price);
 
     const openPayBtn = document.getElementById("openPayModalBtn");
     if (openPayBtn) openPayBtn.innerText = "全編を見る（" + formatPrice(price) + "）";
@@ -710,19 +692,20 @@
           '</div>' +
           '<div class="member-grid">' +
             '<div class="field">' +
-              '<label for="memberName_' + idx + '">名前／ニックネーム（最大30文字）</label>' +
-              '<input type="text" id="memberName_' + idx + '" maxlength="30" placeholder="ニックネーム可" value="' + escapeHtml(m.name) + '"' + (locked ? ' disabled' : '') + '>' +
+              '<label for="memberName_' + idx + '">名前／ニックネーム（最大20文字）</label>' +
+              '<input type="text" id="memberName_' + idx + '" maxlength="20" placeholder="ニックネーム可" value="' + escapeHtml(m.name) + '"' + (locked ? ' disabled' : '') + '>' +
             '</div>' +
             '<div class="field">' +
               '<label for="memberGender_' + idx + '">性別</label>' +
               '<select id="memberGender_' + idx + '"' + (locked ? ' disabled' : '') + '>' +
+                '<option value=""' + (m.gender !== "F" && m.gender !== "M" ? " selected" : "") + '>性別を選択</option>' +
                 '<option value="F"' + (m.gender === "F" ? " selected" : "") + '>女性</option>' +
                 '<option value="M"' + (m.gender === "M" ? " selected" : "") + '>男性</option>' +
               '</select>' +
             '</div>' +
             '<div class="field">' +
               '<label for="memberYear_' + idx + '">生まれ年</label>' +
-              '<input type="number" id="memberYear_' + idx + '" min="1920" max="2026" step="1" placeholder="例：1992" value="' + escapeHtml(m.birthYear) + '"' + (locked ? ' disabled' : '') + '>' +
+              '<input type="number" id="memberYear_' + idx + '" min="1920" max="' + (new Date().getFullYear() - 17) + '" step="1" placeholder="例：1992" value="' + escapeHtml(m.birthYear) + '"' + (locked ? ' disabled' : '') + '>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -736,6 +719,7 @@
 
       if (nameEl) {
         nameEl.addEventListener("input", function () {
+          if (isReportUnlocked) { rosterState[idx].name = nameEl.value; lockUnlockedReportDueToChange(); return; }
           if (isRosterFrozen()) return;
           rosterState[idx].name = nameEl.value;
           handleRosterInputChange();
@@ -743,13 +727,15 @@
       }
       if (genEl) {
         genEl.addEventListener("change", function () {
+          if (isReportUnlocked) { rosterState[idx].gender = genEl.value; lockUnlockedReportDueToChange(); return; }
           if (isRosterFrozen()) return;
-          rosterState[idx].gender = genEl.value === "M" ? "M" : "F";
+          rosterState[idx].gender = genEl.value;
           handleRosterInputChange();
         });
       }
       if (yrEl) {
         yrEl.addEventListener("input", function () {
+          if (isReportUnlocked) { rosterState[idx].birthYear = yrEl.value; lockUnlockedReportDueToChange(); return; }
           if (isRosterFrozen()) return;
           rosterState[idx].birthYear = yrEl.value;
           handleRosterInputChange();
@@ -759,6 +745,7 @@
 
     container.querySelectorAll(".btn-remove").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (isReportUnlocked) { lockUnlockedReportDueToChange(); return; }
         if (isRosterFrozen()) return;
         if (rosterState.length <= MIN_MEMBERS) return;
         const rIdx = Number(btn.getAttribute("data-remove-idx"));
@@ -812,54 +799,114 @@
   }
 
   function handleRosterInputChange() {
-    if (isRosterFrozen()) return;
-    if (isReportUnlocked && paidRosterSignature) {
-      const nowSig = buildSignatureFromMembers(rosterState);
-      if (nowSig !== paidRosterSignature) {
-        lockUnlockedReportDueToChange();
-      }
+    if (isReportUnlocked) {
+      lockUnlockedReportDueToChange();
     }
   }
 
   function addMember() {
+    if (isReportUnlocked) { lockUnlockedReportDueToChange(); return; }
     if (isRosterFrozen()) return;
     if (rosterState.length >= MAX_MEMBERS) return;
-    const preset = EXTRA_PRESETS[(rosterState.length - MIN_MEMBERS) % EXTRA_PRESETS.length];
     rosterState.push({
-      name: preset.name,
-      gender: preset.gender,
-      birthYear: preset.birthYear
+      name: "",
+      gender: "",
+      birthYear: ""
     });
     syncPriceUI();
     renderRosterCards();
     handleRosterInputChange();
   }
 
+  const NAME_LETTER_RE = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  function hasNameLetter(name) {
+    return NAME_LETTER_RE.test(String(name || ""));
+  }
+  function hasForbiddenNameContent(name) {
+    const s = String(name === undefined || name === null ? "" : name);
+    return /[<>@]/.test(s) || /script/i.test(s) || /javascript:/i.test(s) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s);
+  }
+
+  function syncRosterFromDOM() {
+    for (let i = 0; i < rosterState.length; i++) {
+      const nameEl = document.getElementById("memberName_" + i);
+      const genEl = document.getElementById("memberGender_" + i);
+      const yrEl = document.getElementById("memberYear_" + i);
+      if (nameEl) rosterState[i].name = nameEl.value;
+      if (genEl) rosterState[i].gender = genEl.value;
+      if (yrEl) rosterState[i].birthYear = yrEl.value;
+    }
+  }
+
+  function normalizeMemberKeyName(name) {
+    return String(name || "").trim().toLowerCase();
+  }
+
+  function getDuplicateMembers() {
+    const groups = {};
+    const order = [];
+    for (let i = 0; i < rosterState.length; i++) {
+      const m = rosterState[i];
+      const key = normalizeMemberKeyName(m.name) + "|" + String(m.birthYear || "").trim();
+      if (!groups[key]) {
+        groups[key] = { name: String(m.name || "").trim(), birthYear: String(m.birthYear || "").trim(), indices: [] };
+        order.push(key);
+      }
+      groups[key].indices.push(i);
+    }
+    const duplicates = [];
+    for (let k = 0; k < order.length; k++) {
+      const g = groups[order[k]];
+      if (g.indices.length >= 2) duplicates.push(g);
+    }
+    return duplicates;
+  }
+
   function validateRoster() {
     if (rosterState.length < MIN_MEMBERS || rosterState.length > MAX_MEMBERS) {
       return "グループの人数は3〜6名で入力してください。";
     }
+    syncRosterFromDOM();
     for (let i = 0; i < rosterState.length; i++) {
       const personLabel = i === 0 ? "1番目（ご本人）" : (i + 1) + "番目";
       const m = rosterState[i];
-      const trimmedName = String(m.name || "").trim();
+      const rawNameVal = String(m.name === undefined || m.name === null ? "" : m.name);
+      const trimmedName = rawNameVal.trim();
       const rawYear = String(m.birthYear || "").trim();
 
+      if (rawNameVal.length > 0 && trimmedName === "") {
+        return personLabel + "の名前／ニックネームは空白のみで入力できません。お名前を入力してください。";
+      }
       if (!trimmedName) {
         return "入力漏れ：" + personLabel + "の名前／ニックネームを入力してください。";
       }
+      if (hasForbiddenNameContent(trimmedName)) {
+        return personLabel + "の名前／ニックネームには <, >, @, script, javascript:, メールアドレス形式は入力できません。";
+      }
       if (trimmedName.length > MAX_NAME_LEN) {
-        return personLabel + "の名前／ニックネームは30文字以内で入力してください。";
+        return personLabel + "の名前／ニックネームは" + MAX_NAME_LEN + "文字以内で入力してください。";
+      }
+      if (!hasNameLetter(trimmedName)) {
+        return personLabel + "のお名前には文字を1文字以上含めてください。";
       }
       if (m.gender !== "F" && m.gender !== "M") {
-        return "入力漏れ：" + personLabel + "の性別を選択してください。";
+        if (m.gender === "") return "入力漏れ：" + personLabel + "の性別を選択してください。";
+        return "入力エラー：" + personLabel + "の性別の値を正しく選択してください。";
       }
       if (!rawYear) {
         return "入力漏れ：" + personLabel + "の生まれ年を入力してください。";
       }
       const yrNum = Number(rawYear);
-      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920 || yrNum > 2026) {
-        return "入力エラー：" + personLabel + "の生まれ年は4桁の数字（1920〜2026）で入力してください。";
+      const curYear = new Date().getFullYear();
+      const maxAllowedYear = curYear - 17;
+      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920) {
+        return "入力エラー：" + personLabel + "の生まれ年は4桁の数字（1920〜" + maxAllowedYear + "）で入力してください。";
+      }
+      if (yrNum > curYear) {
+        return "入力エラー：" + personLabel + "の生まれ年（" + yrNum + "年）は未来の年です。" + curYear + "年以下で入力してください。";
+      }
+      if (yrNum > maxAllowedYear) {
+        return "利用制限：" + personLabel + "の生まれ年（" + yrNum + "年）はご利用いただけません。" + maxAllowedYear + "年生まれ以前のみご利用いただけます。";
       }
     }
     return "";
@@ -931,6 +978,891 @@
     return MEMBER_PROFILES[idx % MEMBER_PROFILES.length];
   }
 
+  /* ===== グループ別カスタム鑑定エンジン：生まれ年の年干支五行・役割分担・集まりの時期・具体的な行動 ===== */
+  const G_ELEMS = ["木", "火", "土", "金", "水"];
+  const G_ELEM_HANJA = ["木", "火", "土", "金", "水"];
+  const G_ELEM_LABEL = ["木(もく)", "火(か)", "土(ど)", "金(きん)", "水(すい)"];
+  const G_STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const G_STEM_HANJA = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const G_ANIMALS = ["ねずみ", "うし", "とら", "うさぎ", "たつ", "へび", "うま", "ひつじ", "さる", "とり", "いぬ", "いのしし"];
+  const G_PERIODS = ["上旬", "中旬", "下旬"];
+  const G_PERIOD_DAYS = ["1〜10日", "11〜20日", "21〜28日"];
+  const G_WEEKDAYS = ["日曜", "月曜", "火曜", "水曜", "木曜", "金曜", "土曜"];
+  const G_WEEKDAYS_SHORT = ["日", "月", "火", "水", "木", "金", "土"];
+  const G_ROLES = [
+    { elem: 0, title: "企画・場所", duty: "場所候補1か所を5日前にアップ" },
+    { elem: 1, title: "雰囲気・写真", duty: "写真3枚・乾杯1回" },
+    { elem: 2, title: "会計・支払い", duty: "予約1件・会費精算" },
+    { elem: 3, title: "時間・ルール", duty: "10分前確認・時間厳守" },
+    { elem: 4, title: "日程・連絡", duty: "日程調整・案内2回" }
+  ];
+  const G_TIME_BY_ELEM = [
+    ["午前11時ごろ", "昼12時ごろ", "午前10時30分ごろ"],
+    ["夜7時ごろ", "夜8時ごろ", "夜6時30分ごろ"],
+    ["昼12時30分ごろ", "午後1時ごろ", "昼12時ごろ"],
+    ["午後5時30分ごろ", "夜6時30分ごろ", "午後6時ごろ"],
+    ["午後3時ごろ", "午後4時ごろ", "午後3時30分ごろ"]
+  ];
+  const G_DOM_TRAIT = [
+    ["新しい場所とアイデアが先に出ます", "新しい試みと場所が先行します"],
+    ["話と笑いがすぐ広がります", "場の雰囲気がすぐ温まります"],
+    ["約束と席が一度決まると安定します", "一度決めた席が崩れにくいです"],
+    ["ルールと精算がはっきりします", "役割と会費が明確です"],
+    ["話と感情が深くなります", "会話が深く率直になります"]
+  ];
+  const G_DOM_RISK = [
+    ["新しい場所を探すうちに行きつけの店がなく毎回約束を取り直します", "場所候補が毎回変わり予約が遅れます", "新しい場所ばかり探して結局よく行く店がありません"],
+    ["雰囲気に流されて静かなメンバーが話せず時間が延びます", "冗談が過ぎて静かなメンバーが口を閉ざします", "話の多いメンバー中心に流れて静かな人が抜けます"],
+    ["いつもの席だけを守って新しいメンバーが入りにくくなります", "席の変化がなく若いメンバーが飽きます", "同じ場所ばかりで新しいメンバーが入る余地がありません"],
+    ["ルールと精算の話ばかりが先に出て集まりが会議のようになります", "時間と精算だけに集中して集まりが堅くなります", "手順と会費の話が長引いて雰囲気が固まります"],
+    ["感情の話が長引いて90分を超え疲れます", "深い話の後にまとめがなく気まずく終わります", "重い話が続いて場が沈みます"]
+  ];
+  const G_MISS_RISK = [
+    ["新しい場所の提案がなく毎回同じ店になってしまいます", "新しい試みが途切れて集まりが単調になります", "新しい活動を出す人がいなくて席がそのまま固まります"],
+    ["場が静かに沈んで写真1枚もなく解散しがちです", "笑いが足りず食事が事務的に終わりやすいです", "盛り上がりに欠け乾杯1回もなく終わりがちです"],
+    ["待ち合わせ場所が毎回変わり予約なしで会うことになります", "定期の枠が決まらず日程がよく流れます", "行きつけの店がなく毎回場所を決め直します"],
+    ["会費の精算と時間の約束がうやむやに延びます", "ルールがなく精算と時間管理が揺らぎます", "精算日と時間の約束がよくずれます"],
+    ["近況の連絡が途切れ1か月があっという間に過ぎます", "集まりの後のやり取りが切れて次の約束が遅れがちです", "連絡係がおらず次の約束が2か月後にずれます"]
+  ];
+  const G_MISS_FIX = [
+    ["席に緑の観葉植物を1つ置くか、近くの公園60分コースを組み込んでください", "植物園か公園の散歩道1か所を予定に入れて緑の小物を1つ置きましょう", "木の多いカフェの席か公園30分コースを選んでください"],
+    ["キャンドル1つか暖かい照明の夜の席を選んでください", "夜7時以降の暖かい照明の店を予約しましょう", "テーブルに小さなランプかキャンドル1つを置いて乾杯を1回入れてください"],
+    ["いつもの行きつけの店1か所を決めて毎月同じ席を予約してください", "近所の定食屋1か所を決めて4人席を毎月同じ時間に取りましょう", "毎月同じ日・同じ席で予約できる行きつけの店を今決めてください"],
+    ["精算・役割のルールを書いたメモ1枚を集まる前に共有してください", "会費と役割表を書いた紙1枚を集まる前に回しましょう", "役割分担と会費を書いたルールカード1枚を作って共有してください"],
+    ["川辺・湖側のカフェ席を取るか、お茶2杯を先に注文してください", "水辺のカフェの窓際でお茶2杯を分けて飲みましょう", "集まる前にお茶か飲み物2杯を先に頼んで水辺の席を選んでください"]
+  ];
+  const G_MISS_FIX_SHORT = [
+    ["公園60分散歩か緑の観葉植物1つ", "植物園コース1か所か緑の小物1つ", "木の多いカフェか公園30分コース"],
+    ["キャンドル1つか暖かい照明", "暖かい照明の夜の席", "小さなランプ1つと乾杯"],
+    ["行きつけの店1か所の定期予約", "同じ時間同じ席の予約", "毎月同じ席の行きつけの店"],
+    ["精算ルールメモ1枚", "役割・会費表の紙1枚", "役割・会費のルールカード1枚"],
+    ["川辺カフェの席かお茶2杯", "水辺カフェの窓際", "先に頼むお茶2杯"]
+  ];
+  const G_ACTIVITY = [
+    ["近くの公園を60分散歩してブランチカフェへ行くこと", "植物園の70分コースを歩いてお茶1杯を飲むこと", "木の多いカフェで90分話して公園を一周すること"],
+    ["90分の夜ごはんを予約すること", "キャンドルのある落ち着いた店で90分夜ごはんを食べること", "夜7時に焼き肉店のテーブル1卓を予約すること"],
+    ["行きつけの店の同じ席を予約すること", "近所の定食屋の4人席を毎月同じ時間に予約すること", "毎月同じ席になる行きつけの店を決めること"],
+    ["静かな店で80分食事して15分で精算すること", "静かなカフェの4人テーブルで90分精算兼食事をすること", "静かな店で80分食事して10分で締めること"],
+    ["川辺のカフェで90分お茶2杯と散歩をすること", "湖側のカフェの窓際で100分話すこと", "水辺の散歩道を30分歩いてカフェでお茶2杯を飲むこと"]
+  ];
+  const G_TOPICS = [
+    "今月一番忙しかった日とその理由",
+    "3年後この集まりで一緒にやりたいこと1つ",
+    "この1年で一番ありがたかった人1人",
+    "今一番大切にしている物1つ",
+    "また行きたい場所1か所",
+    "今年必ず叶えたい目標1つ",
+    "最近ハマっている趣味やドラマ1つ",
+    "この集まりで一番印象に残った瞬間1つ",
+    "最近買って満足した物1つ",
+    "子どもの頃好きだった遊びや場所1つ",
+    "最近一番の悩みごと1つ",
+    "この集まりに感謝した瞬間1つ",
+    "今週いちばんうれしかった瞬間1つ",
+    "今月自由な時間ができたらやってみたいこと",
+    "最近考えが変わったこと1つ",
+    "この1年でいちばんおいしかった食事",
+    "続けられている良い習慣1つ",
+    "いちばん好きな季節とその理由",
+    "最近おすすめしたい本やドラマ",
+    "近ごろ楽しみにしている小さなこと1つ",
+    "子どもの頃の記憶に残る場所1か所",
+    "去年いちばん印象に残った旅1か所",
+    "人に知っておいてほしい自分の一面1つ",
+    "集まりで安心できると感じる瞬間",
+    "今年ぜひ一緒にやってみたいこと1つ",
+    "聞くとあの頃に戻る歌や映画",
+    "来月いちばん楽しみなこと1つ",
+    "今も覚えている人生の言葉1つ"
+  ];
+  const G_AVOID_DOM = [
+    ["新しい場所を毎回変えて行きつけの店が1つもできないようにする", "場所を決めるたびに1人だけに候補選びを押し付ける", "新しい場所を決めかけて当日に急に場所を決める", "予約を当日まで延ばして席を探し回る", "思いつきで場所を変えて常連の店ができない"],
+    ["1人が話を独占して静かなメンバーが話せないようにする", "盛り上がると2次まで続けて翌日の予定を台無しにする", "大きな笑いだけで静かなメンバーの順番を飛ばす", "声の大きい人の話だけで時間が過ぎるようにする", "冗談のつもりで相手の話を遮る"],
+    ["いつもの席だけにこだわって新しいメンバーや好みを入れない", "予約した席を連絡なしに変える", "同じ席ばかりで新しい提案を無視する", "同じ店ばかりで新しい提案を黙って流す", "初めて来た人を端の席に固まらせる"],
+    ["ルールと精算の話ばかりで集まりを会議のようにする", "予約した席を連絡なしに変える", "会費と順番を気にして食事の時間を全部使う", "遅刻を連絡なしで当たり前にする", "精算の話で食事の時間をほとんど使う"],
+    ["感情の話が長引いて90分を超えさせる", "深い話を出したまままとめずに終える", "重い話で場を沈ませる", "暗い話題のまま解散して気まずく終える", "長い愚痴で場の空気を重くする"]
+  ];
+  const G_AVOID_MISS = [
+    ["毎回同じ定食屋ばかりで新しい場所・活動を出さない", "新しい場所の提案を毎回次の機会に延ばす", "新しい活動の話が出ても結局同じ店に決める", "新しいことを試さずいつもの店で済ませる", "せっかくの提案を次回に持ち越して忘れる"],
+    ["食事の後、写真1枚もなく笑いもなく解散する", "乾杯も写真もなく静かに解散する", "笑いなしで食事だけしてすぐ帰る", "乾杯もなく静かに食事を終えて帰る", "記念写真を撮らずにそのまま解散する"],
+    ["待ち合わせ場所を毎回変えて予約なしで会う", "行きつけの店がなく毎回即興で場所を決める", "予約なしで会って毎回席を待つ", "毎回ぶっつけ本番で席を探す", "予約を取らずに当日ふらりと店に行く"],
+    ["会費の精算と時間の約束をうやむやにする", "会費と役割をその都度口約束だけで決める", "精算日を毎回次の集まりに延ばす", "会費の締切を毎月うやむやにする", "役割を決めずにその場で押し付け合う"],
+    ["近況の連絡を延ばして2か月も音信不通にする", "集まりの後にお礼も言わず連絡を切る", "次の約束の案内を前日にしか送らない", "次の連絡を前日まで放置する", "集まりの後そのまま音信不通になる"]
+  ];
+
+  const G_SUPPORT = [
+    "新しい場所の候補を1か所足す",
+    "写真3枚のうち1枚を渡す",
+    "会費の入金確認を1回手伝う",
+    "開始10分前の声かけを1回手伝う",
+    "欠席したメンバーに近況の連絡を1回送る"
+  ];
+  const G_MEMBER_TIPS = [
+    [
+      "初回の前に散歩コースを1か所決めておくと話が弾みます",
+      "新しい場所の候補は2か所だけ持って行くと選ぶ時間が短くなります",
+      "名札とペンを用意すると初対面のメンバー同士の緊張がほぐれます",
+      "集まりの前日に軽い近況メッセージを1通送ってみましょう",
+      "テーブルに緑の小物を1つ置くと雰囲気がやわらぎます",
+      "次の場所はその席で候補2か所からすぐ決めましょう",
+      "進行役を先に決めておくとスムーズです",
+      "持ち物を書いたメモ1枚を持って行きましょう",
+      "前日に会場の周りを一度調べておきましょう",
+      "話が止まったら散歩の話を振ってみましょう"
+    ],
+    [
+      "写真は始まって20分以内に3枚撮っておくと後で慌てません",
+      "乾杯のひと言は短い一文だけ準備しておきましょう",
+      "笑いが大きくなったら隣の人に話を振ってみましょう",
+      "前日に明るい照明の席かどうかを一度確認しましょう",
+      "温かいお茶を1杯先に頼むと会話が早く始まります",
+      "記念写真は途中で1回、終わり際にもう1回撮りましょう",
+      "今日の主役を1人決めてひとこと褒めてみましょう",
+      "デザートを1つ分け合うと場が和みます",
+      "始めに写真を撮る場所を決めておきましょう",
+      "笑いのきっかけを1つ用意していきましょう"
+    ],
+    [
+      "予約確認のメッセージは3日前に1回送れば十分です",
+      "会費の入金記録はその日のうちに印をつけておきましょう",
+      "開始10分前に着いて席を先に確認してみましょう",
+      "メニューは2候補に絞って事前に共有すると注文が早いです",
+      "精算は終了15分前から始めましょう",
+      "次の日程はその場でカレンダーに入れましょう",
+      "予約確認の電話は1回で確実に済ませましょう",
+      "支払いは1人がまとめるほうが楽です",
+      "席の配置は事前に頼んでおくと安心です",
+      "レシートは写真に残しておきましょう"
+    ],
+    [
+      "約束の10分前に通知を合わせておきましょう",
+      "話す順番を決めておくと1人だけ長く話しません",
+      "集まりのルールは1つ決めるだけでも十分です",
+      "会費と役割を書いたメモ1枚を用意してみましょう",
+      "開始時刻と終了時刻の両方を先に決めておきましょう",
+      "精算額を先に計算しておくと締めがすっきりします",
+      "始める前に今日の順番を一行書いておきましょう",
+      "スマホの通知は静かにしておきましょう",
+      "時間が余ったら次の議題を早めに出してみましょう",
+      "長引きそうなら10分前に知らせましょう"
+    ],
+    [
+      "翌日に近況メッセージを1通送ると関係が長続きします",
+      "次の日程の候補を2つカレンダーから拾ってきましょう",
+      "写真3枚をグループのトークにすぐ共有してみましょう",
+      "来られないメンバーにはその日に短い連絡を残しましょう",
+      "話は深くても90分以内でまとめると心地よいです",
+      "集まりの感想を一行残すだけでも次回が楽になります",
+      "次の日程は候補を2つ以上決めてみましょう",
+      "写真は最後にまとめて分けて見せましょう",
+      "ありがたいと思ったことをひとこと伝えてみましょう",
+      "集まりの後に短い感想をグループに残しましょう"
+    ]
+  ];
+  const G_OPERATION_TIPS = [
+    "遅れる人がいても決めた時間に始める",
+    "最初の30分はスマホを1か所にまとめる",
+    "料理はみんなで分けられるように注文する",
+    "テーブルの上のかばんと上着を片づける",
+    "料理が来る前に終了時刻を決める",
+    "いちばん静かな人に最初の話題を任せる",
+    "席を立つ前に集合写真を1枚撮る",
+    "割り勘はその場で精算する",
+    "その日の夜に短い感想メッセージを送る",
+    "予約のときにテーブルの人数を確認する",
+    "住所は近くの建物も添えて送る",
+    "締切の前日に予約しておく",
+    "小さなルール1つだけ決めて毎月守る",
+    "新しく来た人を真ん中の席に座らせる",
+    "始まりと終わりに1回ずつ乾杯する",
+    "遅れて来る人のために駅の近くで選ぶ",
+    "スマホなしの10分を別に取る",
+    "集まりの最後に次の日程を言ってから解散する"
+  ];
+  const G_VENUE_IDEAS = [
+    "静かな角の席",
+    "暖かい照明の窓際",
+    "会話が聞き取りやすいボックス席",
+    "6名以上入れる個室",
+    "公園の入口近くの席",
+    "駅から徒歩5分の場所",
+    "夜の混雑前の早い時間",
+    "混雑を過ぎた遅い時間",
+    "長い相席テーブルのあるカフェ",
+    "決まったコース料理のある店",
+    "駐車場のあるレストラン",
+    "週末の午後は静かな喫茶店",
+    "うるさすぎない屋上",
+    "メッセージで予約できる店"
+  ];
+  const G_MEMBER_MISSIONS = [
+    "今週いちばんよかったことを聞いてみる",
+    "最初の話題を選んでもらう",
+    "光のいい席を取っておく",
+    "予定が合うか2回確認する",
+    "帰る前に名前を呼んでお礼を言う",
+    "最初の乾杯を任せる",
+    "一緒に写真を1枚撮ろうと誘う",
+    "まだ食べていない料理を分ける",
+    "今回は楽な役割を任せる",
+    "来月楽しみなことを聞いてみる",
+    "次の場所を提案してもらう",
+    "前日に住所を送っておく",
+    "音楽か席を選んでもらう",
+    "帰りに駅まで一緒に歩く",
+    "計画について正直な意見を聞く",
+    "席の近くに水を1杯置いておく",
+    "次の集まりに友だちを誘ってもらう",
+    "最後のデザートをゆずる"
+  ];
+
+  function gElemLabel(e) { return G_ELEM_LABEL[e]; }
+  function gGrade(score) {
+    if (score >= 90) return "最高";
+    if (score >= 80) return "高め";
+    if (score >= 70) return "やや高め";
+    if (score >= 60) return "標準";
+    return "低め";
+  }
+  function gStemInfo(year) {
+    var y = Number(year) || 0;
+    var stemIdx = (((y - 4) % 10) + 10) % 10;
+    var branchIdx = (((y - 4) % 12) + 12) % 12;
+    return { stemIdx: stemIdx, elemIdx: Math.floor(stemIdx / 2), branchIdx: branchIdx };
+  }
+  function gAssignRoles(members, info, seed) {
+    var n = members.length;
+    var used = {};
+    var out = [];
+    for (var r = 0; r < G_ROLES.length; r++) {
+      var e = G_ROLES[r].elem;
+      var cands = [];
+      var i;
+      for (i = 0; i < n; i++) if (info[i].elemIdx === e) cands.push(i);
+      var pick = -1;
+      var exact = false;
+      if (cands.length) {
+        var free = [];
+        for (i = 0; i < cands.length; i++) if (!used[cands[i]]) free.push(cands[i]);
+        var pool = free.length ? free : cands;
+        pick = pool[(seed + r * 7 + (seed >>> 12)) % pool.length];
+        exact = true;
+      } else {
+        var gen = (e + 4) % 5;
+        var c2 = [];
+        for (i = 0; i < n; i++) if (info[i].elemIdx === gen) c2.push(i);
+        var pool2 = [];
+        for (i = 0; i < c2.length; i++) if (!used[c2[i]]) pool2.push(c2[i]);
+        if (!pool2.length) pool2 = c2;
+        if (!pool2.length) {
+          for (i = 0; i < n; i++) if (!used[i]) pool2.push(i);
+        }
+        if (!pool2.length) pool2 = [0, 1, 2, 3, 4, 5].slice(0, n);
+        pick = pool2[(seed + r * 5 + (seed >>> 10)) % pool2.length];
+        exact = false;
+      }
+      used[pick] = true;
+      out.push({ roleIdx: r, memberIdx: pick, member: members[pick], exact: exact });
+    }
+    return out;
+  }
+
+  /* ===== 나이 인간화: 전원 20세 미만 또는 전원 75세 이상이면 모임 표현을 차 한잔 표현으로 바꿉니다. (20~74세·혼합 연령은 기존 문구 그대로) ===== */
+  var G_TEA_WORDING_RULES = [["盛り上がりに欠け乾杯1回もなく終わりがちです", "盛り上がりに欠け、温かいお茶を一杯飲む間もなく終わりがちです"], ["テーブルに小さなランプかキャンドル1つを置いて乾杯を1回入れてください", "テーブルに小さなランプかキャンドル1つを置いて温かいお茶を一杯注文してください"], ["小さなランプ1つと乾杯", "小さなランプ1つと温かいお茶を一杯"], ["写真3枚・乾杯1回", "写真3枚・温かいお茶を一杯"], ["乾杯も写真もなく静かに解散する", "お茶を一杯飲むこともなく写真もなく静かに解散する"], ["乾杯もなく静かに食事を終えて帰る", "お茶を一杯飲むこともなく静かに食事を終えて帰る"], ["乾杯のひと言は短い一文だけ準備しておきましょう", "温かいお茶を一杯飲みながら交わすひと言を短い一文だけ準備しておきましょう"], ["始まりと終わりに1回ずつ乾杯する", "始まりと終わりに1回ずつ温かいお茶を一杯飲む"], ["最初の乾杯を任せる", "最初に温かいお茶を一杯頼むのを任せる"], ["遅れた月は次の集まりで乾杯の1杯をごちそうしましょう", "遅れた月は次の集まりで温かいお茶を一杯をごちそうしましょう"], ["遅れた月は次の集まりの乾杯1杯でチャラにしましょう", "遅れた月は次の集まりの温かいお茶を一杯でチャラにしましょう"], ["2次会なしで締めましょう", "お茶を一杯飲んで締めましょう"], ["2次会なしで締めて", "お茶を一杯飲んで締めて"], ["2次会なしで解散", "お茶を一杯飲んで解散"], ["2次会なしで締めよう", "お茶を一杯飲んで締めよう"], ["2次会なしにしよう", "お茶を一杯飲んで締めよう"], ["2次会はなしで。", "温かいお茶を一杯飲んで。"]];
+  function gTeaModeActive(members) {
+    var curY = new Date().getFullYear();
+    var maxAge = -1, minAge = 999;
+    for (var i = 0; i < members.length; i++) {
+      var b = Number(members[i] && members[i].birthYear);
+      if (!b) continue;
+      var age = curY - b;
+      if (age > maxAge) maxAge = age;
+      if (age < minAge) minAge = age;
+    }
+    return (maxAge >= 0 && maxAge < 20) || (minAge < 999 && minAge >= 75);
+  }
+  function gTeaWordText(text) {
+    var s = String(text === undefined || text === null ? "" : text);
+    for (var i = 0; i < G_TEA_WORDING_RULES.length; i++) {
+      var pair = G_TEA_WORDING_RULES[i];
+      if (s.indexOf(pair[0]) !== -1) s = s.split(pair[0]).join(pair[1]);
+    }
+    return s;
+  }
+  function gTeaWordValue(v) {
+    if (typeof v === "string") return gTeaWordText(v);
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      var arr = [];
+      for (var i = 0; i < v.length; i++) arr.push(gTeaWordValue(v[i]));
+      return arr;
+    }
+    if (v && typeof v === "object") {
+      var o = {};
+      for (var k in v) {
+        if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = gTeaWordValue(v[k]);
+      }
+      return o;
+    }
+    return v;
+  }
+  var G_TEA_ENSURE_PHRASES = ["温かいお茶を一杯"];
+  var G_TEA_ENSURE_SENTENCE = " 集まりの席は温かいお茶を一杯楽しめる場所を選びましょう。";
+  function gEnsureTeaPhrasing(reading) {
+    var all = "";
+    for (var k in reading) {
+      if (!Object.prototype.hasOwnProperty.call(reading, k)) continue;
+      var v = reading[k];
+      if (typeof v === "string") all += " " + v;
+      else if (Object.prototype.toString.call(v) === "[object Array]") {
+        for (var i = 0; i < v.length; i++) if (typeof v[i] === "string") all += " " + v[i];
+      }
+    }
+    var low = all.toLowerCase();
+    var missing = false;
+    for (var p = 0; p < G_TEA_ENSURE_PHRASES.length; p++) {
+      if (low.indexOf(String(G_TEA_ENSURE_PHRASES[p]).toLowerCase()) === -1) { missing = true; break; }
+    }
+    if (missing) {
+      reading.detailOutlook = String(reading.detailOutlook || "") + G_TEA_ENSURE_SENTENCE;
+    }
+    reading.previewLine = String(reading.previewLine || "") + G_TEA_ENSURE_SENTENCE;
+    return reading;
+  }
+  function buildGroupReading(members, comboKey, comboSeed, score, isSustainable3Plus) {
+    var n = members.length;
+    var seed = comboSeed >>> 0;
+    function gPick(arr, salt) {
+      var h = (seed ^ Math.imul((salt + 1) | 0, 0x9e3779b1)) >>> 0;
+      h = (h ^ (h >>> 15)) >>> 0;
+      h = Math.imul(h, 0x85ebca6b) >>> 0;
+      h = (h ^ (h >>> 13)) >>> 0;
+      return arr[h % arr.length];
+    }
+    function gPickList(pool, count, salt) {
+      var out = [], used = {}, k = 0;
+      while (out.length < count && k < pool.length * 2) {
+        var v = gPick(pool, salt + k * 13);
+        if (!used[v]) { used[v] = true; out.push(v); }
+        k++;
+      }
+      return out;
+    }
+    var info = [];
+    var counts = [0, 0, 0, 0, 0];
+    var i;
+    for (i = 0; i < n; i++) {
+      var si = gStemInfo(members[i].birthYear);
+      info.push(si);
+      counts[si.elemIdx]++;
+    }
+    var maxC = 0, minC = 99;
+    for (i = 0; i < 5; i++) { if (counts[i] > maxC) maxC = counts[i]; if (counts[i] < minC) minC = counts[i]; }
+    var domCands = [], weakCands = [], missing = [];
+    for (i = 0; i < 5; i++) {
+      if (counts[i] === maxC) domCands.push(i);
+      if (counts[i] === minC) weakCands.push(i);
+      if (counts[i] === 0) missing.push(i);
+    }
+    var dominant = gPick(domCands, 1);
+    var weakest = gPick(weakCands, 2);
+    var missingMain = missing.length ? gPick(missing, 3) : weakest;
+    var domCount = counts[dominant];
+    var hasMissing = missing.length > 0;
+    var missLabels = missing.map(function (e) { return gElemLabel(e); }).join("・");
+    var domLabel = gElemLabel(dominant);
+    var domWord = G_ELEMS[dominant];
+    var missLabel = gElemLabel(missingMain);
+    var missWord = G_ELEMS[missingMain];
+    var missKind = hasMissing ? "補い" : "補強";
+
+    var roles = gAssignRoles(members, info, seed);
+    var roleByKey = {};
+    for (i = 0; i < roles.length; i++) roleByKey[G_ROLES[roles[i].roleIdx].elem] = roles[i];
+    var treasury = roleByKey[2].member.name;
+    var treasuryExact = roleByKey[2].exact;
+    var mood = roleByKey[1].member.name;
+    var plan = roleByKey[0].member.name;
+    var rule = roleByKey[3].member.name;
+    var contact = roleByKey[4].member.name;
+
+    var periodIdx = (seed >>> 2) % 3;
+    var period = G_PERIODS[periodIdx];
+    var periodDays = G_PERIOD_DAYS[periodIdx];
+    var weekdayIdx = (seed + dominant * 2 + missingMain * 3) % 7;
+    var weekday = G_WEEKDAYS[weekdayIdx];
+    var timeText = gPick(G_TIME_BY_ELEM[missingMain], 4);
+
+    var now = new Date();
+    var yr = now.getFullYear(), mo = now.getMonth() + 1, day = now.getDate();
+    var curPeriod = day <= 10 ? 0 : (day <= 20 ? 1 : 2);
+    var tY = yr, tM = mo + (curPeriod > periodIdx ? 1 : 0);
+    if (tM > 12) { tM -= 12; tY += 1; }
+    var startDay = [1, 11, 21][periodIdx], endDay = [10, 20, 28][periodIdx];
+    var foundDay = -1, dd;
+    for (dd = startDay; dd <= endDay; dd++) {
+      if (new Date(tY, tM - 1, dd).getDay() === weekdayIdx) { foundDay = dd; break; }
+    }
+    if (foundDay >= 0 && new Date(tY, tM - 1, foundDay) < new Date(yr, mo - 1, day)) {
+      tM += 1;
+      if (tM > 12) { tM -= 12; tY += 1; }
+      for (dd = startDay; dd <= endDay; dd++) {
+        if (new Date(tY, tM - 1, dd).getDay() === weekdayIdx) { foundDay = dd; break; }
+      }
+    }
+    var nextDateText = (tY !== yr ? tY + "年" : "") + tM + "月" + foundDay + "日(" + G_WEEKDAYS_SHORT[weekdayIdx] + ")前後";
+    var anchorMonth = gPick([2, 3, 5, 8, 9, 11], 5);
+    var anchorPeriod = gPick(G_PERIODS, 6);
+    var anchorText = (yr + 3) + "年" + anchorMonth + "月" + anchorPeriod + "週末";
+
+    var perPersonNum = 2800 + gPick([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 7) * 100;
+    var totalBudget = perPersonNum * n;
+    var perText = formatNumber(perPersonNum) + "円";
+    var totalText = formatNumber(totalBudget) + "円";
+    var duration = n <= 4 ? "90分" : "120分";
+    var tableText = n <= 4 ? n + "人テーブル1卓" : n + "人用円卓1卓";
+    var activity = gPick(G_ACTIVITY[dominant], 8);
+    var topic1 = gPick(G_TOPICS, 9);
+    var topic2 = gPick(G_TOPICS, 10);
+    if (topic2 === topic1) topic2 = G_TOPICS[(G_TOPICS.indexOf(topic1) + 3) % G_TOPICS.length];
+    var missRisk = gPick(G_MISS_RISK[missingMain], 11);
+    var missFix = gPick(G_MISS_FIX[missingMain], 12);
+    var missFixShort = gPick(G_MISS_FIX_SHORT[missingMain], 13);
+    var domRisk = gPick(G_DOM_RISK[dominant], 14);
+
+    var oldest = members[0], youngest = members[0];
+    for (i = 1; i < n; i++) {
+      if (members[i].birthYear < oldest.birthYear) oldest = members[i];
+      if (members[i].birthYear > youngest.birthYear) youngest = members[i];
+    }
+    var span = youngest.birthYear - oldest.birthYear;
+    var spanText = span >= 20
+      ? gPick([
+          "一番若い" + youngest.name + "さん(" + youngest.birthYear + "年生まれ)との差が" + span + "歳あるので、若いメンバーの予定を先に聞きましょう。",
+          youngest.name + "さん(" + youngest.birthYear + "年生まれ)と" + oldest.name + "さん(" + oldest.birthYear + "年生まれ)は" + span + "歳差なので、年代別の予定を別々に確認しましょう。"
+        ], 28)
+      : gPick([
+          youngest.name + "さん(" + youngest.birthYear + "年生まれ)が忙しい月は" + weekday + "の約束が流れやすいので、3週間前に日付を決めましょう。",
+          "一番若い" + youngest.name + "さん(" + youngest.birthYear + "年生まれ)の予定を先に確認して" + weekday + "の日付を取りましょう。"
+        ], 28);
+
+    var sorted = [];
+    for (i = 0; i < 5; i++) if (counts[i] > 0) sorted.push(i);
+    sorted.sort(function (a, b) { return counts[b] - counts[a] || a - b; });
+    var breakdown = sorted.map(function (e) { return gElemLabel(e) + " " + counts[e] + "名"; }).join("、");
+    var namesYears = members.map(function (m) { return m.name + " " + m.birthYear + "年生まれ"; }).join("、");
+
+    var domTrait = gPick(G_DOM_TRAIT[dominant], 47);
+    var domSentence = gPick([
+      domLabel + "の気が" + domCount + "名で一番多く、" + domTrait + "。",
+      domLabel + "の気" + domCount + "名が中心なので、" + domTrait + "。",
+      "一番多いのは" + domLabel + "の気(" + domCount + "名)で、" + domTrait + "。",
+      domWord + "の気が" + domCount + "名と多いので、" + domTrait + "。"
+    ], 29);
+    var missSentence = hasMissing
+      ? gPick([
+          missLabels + "の気がないので、" + missRisk + "。",
+          missLabels + "の気が空いているため、" + missRisk + "。",
+          "五行に" + missLabels + "の気がないぶん、" + missRisk + "。",
+          missLabels + "の気が抜けているので、" + missRisk + "。"
+        ], 30)
+      : gPick([
+          "五行がそろっている代わりに" + gElemLabel(weakest) + "の気(" + counts[weakest] + "名)を意識するのが鍵です。",
+          "五行はそろっていますが" + gElemLabel(weakest) + "の気が" + counts[weakest] + "名だけで弱い輪です。",
+          "五行は全部ありますが、" + gElemLabel(weakest) + "(" + counts[weakest] + "名)が薄く、そこが要注意です。",
+          "欠けている気はありませんが、" + gElemLabel(weakest) + "の気が" + counts[weakest] + "名で一番弱いです。"
+        ], 30);
+    var sustainSentence = isSustainable3Plus
+      ? gPick([
+          "調和スコア" + score + "点のこの集まりは、" + domWord + "中心の構成に" + missWord + "の気を" + missFixShort + "で補えば3年以上続きます。",
+          "調和スコア" + score + "点。毎月" + period + "の" + weekday + "の" + timeText + "の約束と役割分担を守れば3年以上安定して続きます。",
+          "調和スコア" + score + "点の見通しは明るいです。" + domWord + "の気に" + missWord + "の気の" + missKind + "(" + missFixShort + ")を足せば十分です。",
+          "調和スコア" + score + "点のこの" + n + "名は、" + domWord + "の気を活かして" + period + "の" + weekday + "の定期枠を保てば3年以上続きます。",
+          "調和スコア" + score + "点。毎月" + period + "の" + weekday + "の" + timeText + "に" + missFixShort + "を足すだけで、3年以上続く見込みです。",
+          "調和スコア" + score + "点なら、" + perText + "の会費ルールと役割分担を決めておけば3年後も十分に続きます。",
+          "調和スコア" + score + "点。" + domWord + "の気を活かし、" + missWord + "の気の" + missKind + "を毎月の習慣にすれば3年以上もちます。"
+        ], 15)
+      : gPick([
+          "調和スコア" + score + "点。ただし" + missWord + "の気が足りず" + missRisk + "。3年を超えるには毎月" + period + "の" + weekday + "の" + timeText + "を守る必要があります。",
+          "調和スコア" + score + "点でも、" + domLabel + " " + domCount + "名だけでは3年を支えきれません。" + missWord + "の気の" + missKind + "(" + missFixShort + ")と役割分担が必要です。",
+          "調和スコア" + score + "点。1人に任せると疲れた瞬間に止まるので、" + period + "の" + weekday + "の定期枠を先に押さえましょう。",
+          "調和スコア" + score + "点のこの集まりは、" + missWord + "の気が足りず" + missRisk + "。3年を超えるには" + period + "の" + weekday + "の約束と役割分担が要ります。",
+          "調和スコア" + score + "点。弱点は" + missWord + "の気: " + missRisk + "。3年のためには" + missFixShort + "と固定枠が欠かせません。",
+          "調和スコア" + score + "点でも、" + missWord + "の気の" + missKind + "と" + perText + "の会費ルールがなければ3年は難しいです。",
+          "調和スコア" + score + "点。3年以上を目指すなら、" + missWord + "の気の" + missKind + "と役割分担、" + period + "の" + weekday + "の固定枠をそろえましょう。"
+        ], 15);
+    var headlineSentence = isSustainable3Plus
+      ? gPick([
+          "毎月" + period + "の" + weekday + "の" + timeText + "の約束と役割分担で3年以上も十分です。",
+          domLabel + " " + domCount + "名の中心に" + missWord + "の気の" + missKind + "を足せば3年以上続きます。",
+          "役割を分けて" + period + "の" + weekday + "の枠を守れば3年以上も可能です。",
+          "調和スコア" + score + "点。毎月" + period + "の" + weekday + "の" + timeText + "と役割分担があれば、3年以上も現実的です。",
+          "調和スコア" + score + "点なら、" + missWord + "の気の" + missKind + "を足して役割を分ければ3年を超えます。",
+          "調和スコア" + score + "点の" + domWord + "中心グループは、" + period + "の" + weekday + "の習慣が続けば3年以上もちます。",
+          "調和スコア" + score + "点。役割を5つに分けて" + period + "の" + weekday + "の枠を守れば、3年以上も十分です。"
+        ], 16)
+      : gPick([
+          "3年以上続けるには" + missWord + "の気の" + missKind + "と役割分担が欠かせません。",
+          "今の構成では3年を超えにくいので、毎月" + period + "の" + weekday + "の約束を新しく取りましょう。",
+          treasury + "さん1人に背負わせず役割を分けてこそ3年以上続きます。",
+          "調和スコア" + score + "点。今のままでは" + missWord + "の気が足りず、3年を超えるには" + missFixShort + "が必要です。",
+          "調和スコア" + score + "点でも、" + missWord + "の気の" + missKind + "と" + period + "の" + weekday + "の定期枠がなければ3年は難しいです。",
+          "調和スコア" + score + "点。会計役を1人に集めず、毎月" + period + "の" + weekday + "の約束を先に決めましょう。",
+          "調和スコア" + score + "点は、役割分担と" + missWord + "の気の" + missKind + "で3年に届くかが決まります。"
+        ], 16);
+
+    // ===== 補強：3か月の実行カレンダー・干支/十干構成・会費予算表・進行順（グループごとに異なる値） =====
+    function gFmtMd(dt) {
+      var ws = ["日", "月", "火", "水", "木", "金", "土"];
+      return (dt.getFullYear() !== yr ? dt.getFullYear() + "年" : "") + (dt.getMonth() + 1) + "月" + dt.getDate() + "日(" + ws[dt.getDay()] + ")";
+    }
+    function gSlotInMonth(addMonths) {
+      var mm = tM + addMonths, yy = tY;
+      while (mm > 12) { mm -= 12; yy += 1; }
+      var sd = [1, 11, 21][periodIdx], ed = [10, 20, 28][periodIdx], fd = sd;
+      for (var d2 = sd; d2 <= ed; d2++) {
+        if (new Date(yy, mm - 1, d2).getDay() === weekdayIdx) { fd = d2; break; }
+      }
+      return (yy !== yr ? yy + "年" : "") + mm + "月" + fd + "日(" + G_WEEKDAYS_SHORT[weekdayIdx] + ")";
+    }
+    var baseMeetDate = new Date(tY, tM - 1, foundDay);
+    var reserveDateText = gFmtMd(new Date(baseMeetDate.getTime() - 7 * 86400000));
+    var dueDateText = gFmtMd(new Date(baseMeetDate.getTime() - 3 * 86400000));
+    var secondDateText = gSlotInMonth(1);
+    var thirdDateText = gSlotInMonth(2);
+    var gAnimalCount = {}, gAnimalOrder = [];
+    for (i = 0; i < n; i++) {
+      var gAn = G_ANIMALS[info[i].branchIdx];
+      if (!gAnimalCount[gAn]) { gAnimalCount[gAn] = 0; gAnimalOrder.push(gAn); }
+      gAnimalCount[gAn]++;
+    }
+    var gTopAnimal = gAnimalOrder[0];
+    for (i = 1; i < gAnimalOrder.length; i++) if (gAnimalCount[gAnimalOrder[i]] > gAnimalCount[gTopAnimal]) gTopAnimal = gAnimalOrder[i];
+    var gAnimalSummary = gAnimalOrder.map(function (a) { return a + "年 " + gAnimalCount[a] + "名"; }).join("、");
+    var gStemSeen = {}, gStemList = [];
+    for (i = 0; i < n; i++) {
+      var gSt = G_STEMS[info[i].stemIdx];
+      if (!gStemSeen[gSt]) { gStemSeen[gSt] = true; gStemList.push(gSt); }
+    }
+    var gStemsJoined = gStemList.join("・");
+    var depositNum = Math.round(perPersonNum / 2 / 100) * 100;
+    var balanceNum = perPersonNum - depositNum;
+    var depositText = formatNumber(depositNum) + "円";
+    var balanceText = formatNumber(balanceNum) + "円";
+    var totalDepositText = formatNumber(depositNum * n) + "円";
+    var balanceTotalText = formatNumber(balanceNum * n) + "円";
+    var gCalendarText = gPick([
+      "実行カレンダー：1回目 " + nextDateText + " " + timeText + "、2回目 " + secondDateText + "、3回目 " + thirdDateText + "です。予約は1回目の7日前にあたる" + reserveDateText + "までに" + plan + "さんが、会費" + perText + "の入金は3日前の" + dueDateText + "までに" + treasury + "さんが担当します。",
+      "3か月の予定表は " + nextDateText + " → " + secondDateText + " → " + thirdDateText + " の順で、どれも" + period + "の" + weekday + "の" + timeText + "に置きます。" + reserveDateText + "までに" + tableText + "を予約し、" + dueDateText + "までに1人" + perText + "を精算してください。",
+      "近い順に見ると1回目 " + nextDateText + "（予約締切 " + reserveDateText + "）、2回目 " + secondDateText + "、3回目 " + thirdDateText + "です。会費1人" + perText + "は" + dueDateText + "までに" + treasury + "さんへ送り、3年記念の集まりは" + anchorText + "に空けておきましょう。",
+      "カレンダーには " + nextDateText + "、" + secondDateText + "、" + thirdDateText + " の3つの日付を先に記しておきましょう。各回7日前の予約（" + reserveDateText + "）、3日前の会費" + perText + "締切（" + dueDateText + "）、5日前の場所共有（" + plan + "さん）の順なら抜ける月がありません。",
+      "3か月の集まりカレンダー：" + nextDateText + " / " + secondDateText + " / " + thirdDateText + "。どれも" + timeText + "開始で" + duration + "以内に終え、予約は" + plan + "さんが" + reserveDateText + "まで、会費" + perText + "の精算は" + treasury + "さんが" + dueDateText + "までに済ませます。",
+      "3回分の日付は" + nextDateText + "、" + secondDateText + "、" + thirdDateText + "。予約は" + plan + "さんが" + reserveDateText + "まで、会費" + perText + "は" + treasury + "さんが" + dueDateText + "までに集めます。",
+      "次回" + nextDateText + "（" + timeText + "）から3回分：" + secondDateText + "、" + thirdDateText + "。予約締切" + reserveDateText + "、会費締切" + dueDateText + "。"
+    ], 52);
+    var gAnimalText = gPick([
+      "干支の構成は" + gAnimalSummary + "、十干は" + gStemsJoined + "です。" + gTopAnimal + "年のメンバーが一番多いので、その予定を先に確認すると日程が早く決まります。",
+      "生まれ年の十干は" + gStemsJoined + "、干支は" + gAnimalSummary + "の組み合わせです。" + gTopAnimal + "年（" + gAnimalCount[gTopAnimal] + "名）が中心なので、決める前にこの人たちの予定を聞きましょう。",
+      "干支別では" + gAnimalSummary + "、十干別では" + gStemsJoined + "に分かれています。同じ" + gTopAnimal + "年のメンバー同士は好みが近く、場所選びが楽です。",
+      "メンバーの干支は" + gAnimalSummary + "、十干は" + gStemsJoined + "です。" + gTopAnimal + "年の" + gAnimalCount[gTopAnimal] + "名と別の干支のメンバーが組むと話のテーマが広がります。",
+      "生まれ年の干支は" + gAnimalSummary + "、十干は" + gStemsJoined + "。" + gTopAnimal + "年のメンバーを中心に日程を決めると早いです。",
+      gAnimalSummary + "（干支）、" + gStemsJoined + "（十干）の組み合わせ。一番多い" + gTopAnimal + "年の希望を先に聞きましょう。"
+    ], 53);
+    var gBudgetText = gPick([
+      "会費の内訳は1人" + perText + " × " + n + "名 ＝ 計" + totalText + "です。予約金" + depositText + "は" + plan + "さんが予約時に、残金" + balanceText + "は当日" + treasury + "さんが受け取ります。",
+      "予算表：1人" + perText + "（計" + totalText + "）のうち予約金" + totalDepositText + "は予約時に、残りの" + balanceTotalText + "は当日に精算します。入金は" + treasury + "さんの口座1つにまとめましょう。",
+      "費用は1人" + perText + "を基準に、予約金" + depositText + "と当日の残金" + balanceText + "に分けて払います。" + n + "名の合計は" + totalText + "で、領収書と入金記録は" + treasury + "さんが保管します。",
+      "1人" + perText + "の会費は予約金" + depositText + "（計" + totalDepositText + "）と残金" + balanceText + "に分け、予約金は" + plan + "さんが" + reserveDateText + "までに払います。総額は" + totalText + "です。",
+      "会費の予算は1人" + perText + "（計" + totalText + "）。予約時に" + depositText + "、当日に" + balanceText + "を" + treasury + "さんへ。'",
+      "1人" + perText + " × " + n + "名で計" + totalText + "。予約金" + depositText + "は" + plan + "さん、残りの" + balanceText + "は当日に集めます。"
+    ], 54);
+    var gOrderText = gPick([
+      "進行は計" + duration + "で、0〜10分は挨拶と注文、10〜40分は「" + topic1 + "」、40〜70分は「" + topic2 + "」、最後の20分は精算・写真3枚・次の日程決めです。",
+      "当日は挨拶10分、「" + topic1 + "」30分、「" + topic2 + "」30分、" + missLabel + "の気の" + missKind + "（" + missFixShort + "）、精算の順で" + duration + "以内に終えます。",
+      "時間配分は注文と挨拶10分、「" + topic1 + "」と「" + topic2 + "」の話を各25分、写真3枚と精算15分、締め5分で" + duration + "にちょうど収まります。",
+      "進行案：最初の10分は挨拶、真ん中の50分は「" + topic1 + "」・「" + topic2 + "」の話、最後の15分は" + treasury + "さんの精算と" + plan + "さんの次回予約案内です。",
+      "進行は" + duration + "。最初の10分で挨拶、次の25分で「" + topic1 + "」、さらに25分で「" + topic2 + "」、最後に精算と写真3枚です。",
+      "当日の流れ：挨拶10分 → 「" + topic1 + "」25分 → 「" + topic2 + "」25分 → " + treasury + "さんの精算と次回日程の確認。"
+    ], 55);
+    var gQPool = G_TOPICS.filter(function (x) { return x !== topic1 && x !== topic2; });
+    var gMoreTopics = gPickList(gQPool, 3, 71);
+    var gOpTips = gPickList(G_OPERATION_TIPS, 3, 72);
+    var gVenues = gPickList(G_VENUE_IDEAS, 2, 73);
+    var gQuestionText = gPick([
+      "追加の話題3つ：「" + gMoreTopics[0] + "」「" + gMoreTopics[1] + "」「" + gMoreTopics[2] + "」。",
+      "話が落ち着いたら、こんな質問をどうぞ — " + gMoreTopics[0] + " / " + gMoreTopics[1] + " / " + gMoreTopics[2] + "。",
+      "質問を3つ用意しておきましょう：" + gMoreTopics.join("・") + "。",
+      "話のネタにもう3つ：「" + gMoreTopics[0] + "」「" + gMoreTopics[1] + "」「" + gMoreTopics[2] + "」。",
+      "沈んだらこの3つ：" + gMoreTopics[0] + "、" + gMoreTopics[1] + "、" + gMoreTopics[2] + "。"
+    ], 56);
+    var gOpTipText = gPick([
+      "運営のコツ：" + gOpTips.join("、") + "。",
+      "小さな習慣3つ：" + gOpTips[0] + "、" + gOpTips[1] + "、" + gOpTips[2] + "。",
+      "こんな進め方も：" + gOpTips.join(" / ") + "。",
+      "運営のポイント：" + gOpTips[0] + "、" + gOpTips[1] + "、" + gOpTips[2] + "。",
+      "続けやすい工夫：" + gOpTips.join(" / ") + "。"
+    ], 57);
+    var gVenueText = gPick([
+      "お店の候補：" + gVenues[0] + "、または" + gVenues[1] + "。",
+      "予約のときは" + gVenues[0] + "や" + gVenues[1] + "を考えてみましょう。",
+      "場所の選択肢2つ：" + gVenues.join("、") + "。",
+      "お店は" + gVenues[0] + "、" + gVenues[1] + "などがおすすめです。",
+      "候補は" + gVenues[0] + "か" + gVenues[1] + "。"
+    ], 58);
+    var gExtraOutlook = gCalendarText + " " + gAnimalText + " " + gBudgetText + " " + gOrderText + " " + gQuestionText + " " + gOpTipText + " " + gVenueText;
+
+    var summaryOutlook = "まとめ：" + score + "点(" + gGrade(score) + ") — " + headlineSentence;
+    var detailOutlook = gPick([
+      "グループの調和スコア" + score + "点(" + gGrade(score) + ")。メンバー" + n + "名(" + namesYears + ")の生まれた年の年干支で見ると" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年記念の集まりは" + anchorText + "に決めておきましょう。",
+      "調和スコアは" + score + "点(" + gGrade(score) + ")。" + n + "名の年干支五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年後の記念の集まりは" + anchorText + "に決めておくと良いです。",
+      score + "点(" + gGrade(score) + ") — " + n + "名(" + namesYears + ")の生まれ年の五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 目安として3年記念の集まり(" + anchorText + ")をカレンダーに記しておきましょう。",
+      "総合スコア" + score + "点(" + gGrade(score) + ")の" + n + "名(" + namesYears + ")。生まれ年の五行は" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年記念の集まりは" + anchorText + "に置きましょう。",
+      "調和は" + score + "点(" + gGrade(score) + ")。" + n + "名の年干支五行は" + breakdown + "で、" + domSentence + " " + missSentence + " " + sustainSentence + " 3年後の記念日は" + anchorText + "がおすすめです。",
+      score + "点(" + gGrade(score) + ")。" + namesYears + "の年干支を見ると" + breakdown + "です。" + domSentence + " " + missSentence + " " + sustainSentence + " 3年記念は" + anchorText + "に決めておきましょう。"
+    ], 31) + " " + gExtraOutlook;
+
+    var missShortText = hasMissing ? missLabels + "の気が空いています" : gElemLabel(weakest) + "の気が一番少ないです";
+    var previewLine = gPick([
+      n + "名中、" + domLabel + "の気が" + domCount + "名で一番強く、" + missShortText + "。毎月" + period + "の" + weekday + "の" + timeText + "が合い、会計は" + treasury + "さんです。全編で役割分担と3年の見通しを確認してください。",
+      "生まれ年で見ると" + domLabel + " " + domCount + "名、" + missShortText + "。" + n + "名の集まりには毎月" + period + "の" + weekday + "の" + timeText + "と「" + activity + "」がよく合います。",
+      "五行で見ると" + domLabel + "が" + domCount + "名で厚く、" + missShortText + "。一番合う時期は毎月" + period + "の" + weekday + "の" + timeText + "です。",
+      n + "名の年干支で見ると" + domLabel + " " + domCount + "名で" + missShortText + "。" + period + "の" + weekday + "の" + timeText + "が一番楽で、1人" + perText + "の予算で足ります。",
+      "ひとことで言うと、" + domLabel + " " + domCount + "名、" + missShortText + "。おすすめは毎月" + period + "の" + weekday + "の" + timeText + "です。",
+      "構図だけ先に言うと、" + n + "名中" + domLabel + " " + domCount + "名、" + missShortText + "。" + timeText + "の集まりが合います。",
+      "生まれ年で見ると" + domLabel + "が" + domCount + "名で強く、" + missShortText + "。毎月" + period + "の" + weekday + "の" + timeText + "がちょうどいいです。",
+      domLabel + " " + domCount + "名、" + missShortText + "。最初の集まりは" + period + "の" + weekday + "の" + timeText + "、予算は1人" + perText + "で十分です。"
+    ], 17);
+
+    var treasuryLine = treasuryExact ? gPick([treasury + "さん(土の気)", treasury + "さん（土の気）", treasury + "さん＝土の気"], 43) : gPick([treasury + "さん(火の気で兼務)", treasury + "さんが火の気で兼務", treasury + "さん(火の気が助ける)"], 43);
+    var summaryTraits = gPick([
+      "まとめ：" + score + "点の" + n + "名の年干支五行は" + breakdown + "、会計は" + treasuryLine + "。役割は下のメンバー別に。",
+      "まとめ：" + score + "点の" + n + "名、五行は" + breakdown + "。役割は企画・雰囲気・会計・ルール・連絡の5つで、会計は" + treasuryLine + "。",
+      "まとめ：五行" + breakdown + "の構成に合わせて役割を分けました（" + score + "点）。会計は" + treasuryLine + "、ほかの役割はメンバー別を参照。",
+      "まとめ：" + domLabel + " " + domCount + "名中心の" + score + "点グループ。五行(" + breakdown + ")に合わせて役割を割り当て、会計は" + treasuryLine + "。",
+      "まとめ：" + n + "名の年干支は" + breakdown + "。スコア" + score + "点に合わせた役割分担は下にあり、会計は" + treasuryLine + "。",
+      "まとめ：" + score + "点の" + n + "名は" + breakdown + "。会計は" + treasuryLine + "で、役割は下のメンバー別に。",
+      "まとめ：" + breakdown + "（" + score + "点）の構成に合わせ、" + treasuryLine + "が会計を担当します。",
+      "まとめ：年干支五行" + breakdown + "、" + score + "点。" + treasuryLine + "が会計、ほかの役割は下に記載しています。"
+    ], 32);
+
+    var memberTraitLines = members.map(function (m, idx) {
+      var prof = getMemberProfile(m.birthYear);
+      var s = info[idx];
+      var traitStyle = gPick([0, 1, 2], 33 + idx * 7);
+      var gMemberTip = gPick(G_MEMBER_TIPS[s.elemIdx], 61 + idx * 11);
+      var gMemberMission = gPick(G_MEMBER_MISSIONS, 62 + idx * 9);
+      var myRoles = [];
+      for (var ri = 0; ri < roles.length; ri++) if (roles[ri].memberIdx === idx) myRoles.push(roles[ri]);
+      var base = m.birthYear + "年生まれ " + m.genderLabel + "・" + G_STEMS[s.stemIdx] + "(" + G_ELEMS[s.elemIdx] + "の気)・" + G_ANIMALS[s.branchIdx] + "年";
+      var roleTitle = myRoles.length ? myRoles.map(function (x) { return G_ROLES[x.roleIdx].title; }).join("・") : "サポーター";
+      var roleDuty = myRoles.length ? myRoles.map(function (x) { return G_ROLES[x.roleIdx].duty; }).join(" / ") : G_SUPPORT[s.elemIdx];
+      if (traitStyle === 0) {
+        return m.name + "（" + base + "）— " + prof.strength + "。" + prof.caution + "。役割：" + roleTitle + " — " + roleDuty + "。" + gMemberTip + "。初回ミッション：" + gMemberMission + "。";
+      }
+      if (traitStyle === 1) {
+        return m.name + " — " + base + "。" + prof.strength + "。" + prof.caution + "。役割：" + roleTitle + "。" + gMemberTip + "。初回ミッション：" + gMemberMission + "。";
+      }
+      return m.name + "(" + base + "): " + prof.strength + "。" + prof.caution + "。役割：" + roleTitle + "。" + gMemberTip + "。初回ミッション：" + gMemberMission + "。";
+    });
+
+    var summarySustainability = gPick([
+      "まとめ：スコア" + score + "点の" + n + "名が3年以上続けるには毎月" + period + "の" + weekday + "の" + timeText + "の定期枠、1人" + perText + "の会費、役割分担を守ることです。",
+      "まとめ：3年以上の維持条件は" + period + "の" + weekday + "の" + timeText + "の約束と" + perText + "の会費ルール、" + missWord + "の気の" + missKind + "です。",
+      "まとめ：" + n + "名" + domLabel + "中心の" + score + "点集まりの3年条件は" + perText + "の会費ルールと" + period + "の" + weekday + "固定です。",
+      "まとめ：3年を超えるには" + missWord + "の気の" + missKind + "と" + perText + "の会費、毎月" + period + "の" + weekday + "の" + timeText + "の約束が鍵（" + score + "点）。",
+      "まとめ：スコア" + score + "点の" + n + "名は、" + perText + "の会費と" + period + "の" + weekday + "の定期枠、" + missWord + "の気の" + missKind + "が3年の鍵です。",
+      "まとめ：3年続けるには毎月" + period + "の" + weekday + "の" + timeText + "、" + perText + "の会費、" + missFixShort + "の3つを守ることです（" + score + "点）。",
+      "まとめ：スコア" + score + "点の" + n + "名が長く続く条件は、" + perText + "の会費ルールと" + missWord + "の気の" + missKind + "、固定の" + period + "の" + weekday + "枠です。",
+      "まとめ：3年のカギは" + period + "の" + weekday + "の約束、" + perText + "の会費、" + missWord + "の気の" + missKind + "の3点です。"
+    ], 34);
+
+    var keepThree = [
+      gPick([
+        "毎月" + period + "(" + periodDays + ")の" + weekday + "の" + timeText + "を定期枠にして、" + n + "名が座れる" + tableText + "を3日前に予約してください。集まりは" + activity + "で進めます。",
+        "次の集まりは" + nextDateText + "で押さえ、" + n + "名が座れる" + tableText + "を3日前に予約してください。「" + activity + "」で進め、毎月" + period + "の" + weekday + "の" + timeText + "を定期枠に固定しましょう。",
+        period + "の" + weekday + "の" + timeText + "に" + n + "名が集まって「" + activity + "」 — このリズムを毎月繰り返し、" + nextDateText + "には" + tableText + "を予約してください。",
+        "毎月" + period + "の" + weekday + "の" + timeText + "を固定枠にして" + tableText + "を3日前に予約し、「" + activity + "」で集まりましょう。",
+        "次回は" + nextDateText + "。3日前までに" + tableText + "を予約し、「" + activity + "」で進めます。以後は毎月" + period + "の" + weekday + "の" + timeText + "です。",
+        period + "の" + weekday + "の" + timeText + "に集まって「" + activity + "」を楽しみ、" + nextDateText + "の" + tableText + "は早めに押さえましょう。",
+        "まず" + nextDateText + "の" + tableText + "を3日前に予約し、" + activity + "を予定に。以後は毎月" + period + "の" + weekday + "の" + timeText + "に固定です。"
+      ], 19),
+      gPick([
+        "会費は1人" + perText + "(" + n + "名で計" + totalText + ")と決めて、3日前までに会計" + treasury + "さんへ入金してください。" + (treasuryExact ? treasury + "さんは土の気で予約と精算を担当します。" : treasury + "さんは土の気がないので火の気で予約と精算を兼務します。"),
+        gPick([
+          "役割分担 — 企画・場所 " + plan + "さん、雰囲気・写真 " + mood + "さん、会計・支払い " + treasury + "さん、時間・ルール " + rule + "さん、日程・連絡 " + contact + "さん。会費1人" + perText + "は3日前までに" + treasury + "さんへ。",
+          "役割は会計・支払い " + treasury + "さん / 日程・連絡 " + contact + "さん / 企画・場所 " + plan + "さん / 雰囲気・写真 " + mood + "さん / 時間・ルール " + rule + "さんに分けます。会費1人" + perText + "(計" + totalText + ")。",
+          "会計 " + treasury + "さん・日程 " + contact + "さん・場所 " + plan + "さん・雰囲気 " + mood + "さん・ルール " + rule + "さんで役割を分け、1人" + perText + "ずつ3日前に精算します。"
+        ], 42),
+        "集まりの5日前に" + plan + "さんが場所候補を1か所出し、3日前に" + contact + "さんが出席確認を送り、当日" + treasury + "さんが1人" + perText + "の会費を精算します。",
+        "予約と精算は会計" + treasury + "さん、日程連絡は" + contact + "さん、場所の提案は" + plan + "さんが担当します。会費は1人" + perText + "(計" + totalText + ")に決めます。",
+        "会費1人" + perText + "（計" + totalText + "）は" + treasury + "さんへ3日前までに。予約は" + plan + "さん、日程は" + contact + "さんです。",
+        "1人" + perText + "（計" + totalText + "）を3日前までに" + treasury + "さんへ集め、" + contact + "さんが日程、" + plan + "さんが場所を担当します。",
+        "役割は" + treasury + "さん（会計）、" + contact + "さん（日程）、" + plan + "さん（場所）、" + mood + "さん（写真）、" + rule + "さん（時間）。会費1人" + perText + "。",
+        plan + "さんが場所、" + contact + "さんが日程、" + treasury + "さんが会費を担当。1人" + perText + "（計" + totalText + "）を3日前までに集めます。"
+      ], 20),
+      gPick([
+        "話のテーマ2つ(" + topic1 + "、" + topic2 + ")、スマホ30分、そして" + missLabel + "の気の" + missKind + "：" + missFix + "。",
+        missWord + "の気の" + missKind + "：" + missFix + "。話のテーマ2つ(" + topic1 + "、" + topic2 + ")を回して" + duration + "以内に終え、2次会なしで締めましょう。始める時間は" + rule + "さんが守ります。",
+        "話のテーマは「" + topic1 + "」「" + topic2 + "」の2つに決めて、" + missLabel + "の気の" + missKind + "：" + missFix + "。",
+        "話のテーマは「" + topic1 + "」と「" + topic2 + "」の2つ。" + missLabel + "の気の" + missKind + "：" + missFix + "。",
+        missLabel + "の気の" + missKind + "：" + missFix + "。あわせてスマホ30分しまい、話のテーマ2つ(「" + topic1 + "」「" + topic2 + "」)を話しましょう。",
+        "話のテーマ2つ(「" + topic1 + "」「" + topic2 + "」)を決めて、" + missFix + "で" + missLabel + "の気を" + missKind + "。",
+        "話のテーマ2つ(「" + topic1 + "」「" + topic2 + "」)と" + duration + "以内の終了、" + missFix + "を決めましょう。"
+      ], 21)
+    ];
+
+    var hardReasons = hasMissing
+      ? gPick([
+          "スコア" + score + "点のこの集まりで一番の壁は" + missLabels + "の気がないことです。" + missRisk + "。特に" + treasury + "さんが会計を1人で抱えて疲れると予約と精算が止まります。" + n + "名のうち1人が抜ける月は" + domRisk + "。" + spanText,
+          "この集まりは" + missLabels + "の気が空いていて" + missRisk + "。" + n + "名のうち1人が抜けると" + domRisk + "。" + treasury + "さんが疲れないよう役割を分けましょう。" + spanText,
+          missLabels + "の気の不足が" + score + "点グループの最大の弱点です。" + missRisk + "。" + domRisk + "。これも注意が必要で、会計" + treasury + "さんが疲れた瞬間に予約と精算が止まります。" + spanText,
+          "弱点は" + missLabels + "の気がないこと。それで" + missRisk + "。" + treasury + "さんが1人で会計を抱えると止まりやすく、" + n + "名のうち1人が抜ける月は" + domRisk + "。" + spanText,
+          "スコア" + score + "点でも" + missLabels + "の気がないのが痛いところです。" + missRisk + "。" + treasury + "さん1人に会計を任せると止まり、" + domRisk + "。" + spanText,
+          "調和スコア" + score + "点のこの集まりは" + missLabels + "の気がなく、" + missRisk + "。" + n + "名のうち1人が抜けると" + domRisk + "。" + treasury + "さんが1人で会計を抱えないよう注意しましょう。" + spanText,
+          "最大の弱点は" + missLabels + "の気がないこと。" + missRisk + "。" + domRisk + "。" + treasury + "さんが疲れると予約も精算も止まります。" + spanText,
+          "スコア" + score + "点でも、" + missLabels + "の気がないため" + missRisk + "。" + treasury + "さんが1人で会計を抱えると止まりやすく、" + domRisk + "。" + spanText
+        ], 35)
+      : gPick([
+          "五行はそろっていますが" + gElemLabel(weakest) + "の気が" + counts[weakest] + "名だけで、薄くなる時" + missRisk + "。特に" + treasury + "さんが会計を1人で抱えて疲れると予約と精算が止まります。" + domRisk + "。" + spanText,
+          gElemLabel(weakest) + "の気が" + counts[weakest] + "名で一番少なく、その気が抜けると" + missRisk + "。" + domRisk + "。会計" + treasury + "さんが1人で疲れないようにしましょう。" + spanText,
+          "五行はそろっていますが、" + gElemLabel(weakest) + "の気が" + counts[weakest] + "名だけで薄いです。" + missRisk + "。" + domRisk + "。" + treasury + "さんの会計を1人に任せないでください。" + spanText,
+          "薄いのは" + gElemLabel(weakest) + "の気(" + counts[weakest] + "名)。抜けると" + missRisk + "。" + domRisk + "。" + treasury + "さんを支える役割分担が必要です。" + spanText,
+          "弱点は" + gElemLabel(weakest) + "の気が" + counts[weakest] + "名と少ないことです。" + missRisk + "。" + domRisk + "。会計" + treasury + "さんの負担を減らしましょう。" + spanText
+        ], 35);
+
+    var summaryMaintenance = gPick([
+      "まとめ：" + score + "点の" + n + "名の集まりを保つ習慣3つ — 毎月" + period + "の" + weekday + "の" + timeText + "固定、1人" + perText + "の会費、" + duration + "以内に終えること。",
+      "まとめ：" + n + "名の" + domWord + "の気を活かす習慣は" + period + "の" + weekday + "の" + timeText + "固定と" + perText + "の会費、" + duration + "の時間制限です。",
+      "まとめ：" + n + "名の集まりを近く保つには" + period + "の" + weekday + "の" + timeText + "の約束、" + missWord + "の気の" + missKind + "、" + perText + "の会費ルールを守りましょう。",
+      "まとめ：親しさ維持の鍵は" + perText + "の会費と" + period + "の" + weekday + "の" + timeText + "の定期枠、" + duration + "の時間制限です。",
+      "まとめ：スコア" + score + "点の" + n + "名を近く保つには" + duration + "以内の集まり、" + perText + "の会費、" + period + "の" + weekday + "の固定です。",
+      "まとめ：" + score + "点の" + n + "名が近くい続けるには、" + period + "の" + weekday + "の" + timeText + "、" + perText + "の会費、" + duration + "以内の3つです。",
+      "まとめ：" + n + "名を近く保つ習慣は" + perText + "の会費、" + period + "の" + weekday + "の固定、" + missFixShort + "の3つです。",
+      "まとめ：スコア" + score + "点、" + perText + "の会費と" + duration + "の時間制限、" + period + "の" + weekday + "の固定が維持のカギです。"
+    ], 36);
+
+    var maintainThree = [
+      gPick([
+        "集まりの日は毎月" + period + "(" + periodDays + ")の" + weekday + "の" + timeText + "に固定し、次の集まりは" + nextDateText + "で押さえて3か月分をカレンダーに入れましょう。3年記念の集まりは" + anchorText + "です。",
+        "次の集まり" + nextDateText + "を皮切りに" + period + "の" + weekday + "の" + timeText + "を毎月繰り返しましょう。3か月分の日付を今カレンダーに入れ、3年記念の集まり(" + anchorText + ")も一緒に記しておきましょう。",
+        period + "の" + weekday + "の" + timeText + "を固定枠にして" + nextDateText + "から毎月集まりましょう。" + anchorText + "には3年記念の集まりを入れておくと張り合いが出ます。",
+        "次の集まりは" + nextDateText + "。以後は毎月" + period + "の" + weekday + "の" + timeText + "に集まり、" + anchorText + "の3年記念の集まりも予定に入れておきましょう。",
+        "次の集まりは" + nextDateText + "。" + period + "の" + weekday + "の" + timeText + "を毎月の固定枠にして、3か月分をカレンダーに入れましょう。3年記念は" + anchorText + "です。",
+        period + "の" + weekday + "の" + timeText + "を定例にして" + nextDateText + "から始め、3か月先まで日付を入れます。" + anchorText + "は3年記念として空けておきましょう。",
+        "まず" + nextDateText + "をカレンダーに入れ、以後は毎月" + period + "の" + weekday + "の" + timeText + "。3年記念の" + anchorText + "も一緒に記しておきましょう。",
+        "毎月" + period + "の" + weekday + "の" + timeText + "を定例にし、" + nextDateText + "から3か月分の日付を保存。" + anchorText + "を3年記念の候補にしておきましょう。"
+      ], 37),
+      gPick([
+        "会費1人" + perText + "(計" + totalText + ")は3日前までに" + treasury + "さんへ。遅れたら次の集まりで飲み物1杯を出す程度の軽いルールを1つだけ置きましょう。",
+        "1人" + perText + "の会費は3日前に" + treasury + "さんの口座へ、入金メモには名前だけ残しましょう。厳しい月は次の集まりの飲み物1杯で代わりにします。",
+        "集まりの3日前までに" + treasury + "さんへ1人" + perText + "を入金し、遅れても次の集まりで飲み物1杯程度の軽い罰だけにしましょう。",
+        "会費は1人" + perText + "、合計" + totalText + "。3日前までに" + treasury + "さんへ送り、遅刻代わりに次の集まりで飲み物1杯を出しましょう。",
+        "1人" + perText + "は3日前が締め切りです。" + treasury + "さんの口座に入れ、遅れた月は次の集まりで乾杯の1杯をごちそうしましょう。",
+        "会費1人" + perText + "（計" + totalText + "）は3日前までに" + treasury + "さんへ。遅れたら次の集まりで飲み物1杯をごちそうしましょう。",
+        treasury + "さんの口座に3日前までに1人" + perText + "を入れ、遅れた月は次の集まりの乾杯1杯でチャラにしましょう。",
+        "1人" + perText + "を3日前までに" + treasury + "さんへ送り、遅れても次の集まりで飲み物1杯だけ。気軽なルールにしましょう。"
+      ], 38),
+      gPick([
+        "集まりは「" + activity + "」を基本にして" + duration + "以内に終え、「" + topic1 + "」の話1つとスマホ30分しまうことを入れましょう。",
+        "「" + activity + "」を軸に会い、" + duration + "の後は2次会なしで締めて、席で「" + topic1 + "」か「" + topic2 + "」のどちらか1つを出してみましょう。",
+        mood + "さんが写真3枚を残し、" + missLabel + "の" + missKind + "：" + missFix + " " + duration + "以内に終えましょう。",
+        "集まりは「" + activity + "」を中心にし、" + duration + "以内に終えて、「" + topic1 + "」の話を1つ入れましょう。",
+        "「" + activity + "」で会い、" + duration + "を過ぎたら2次会なしで解散。「" + topic1 + "」か「" + topic2 + "」の話を1つ出しましょう。",
+        "集まりは「" + activity + "」で" + duration + "以内。" + missLabel + "の" + missKind + "：" + missFix + "。",
+        mood + "さんが写真3枚を撮り、「" + topic1 + "」の話題を1つ入れて" + duration + "以内に終えましょう。"
+      ], 22)
+    ];
+
+    var summaryAction = gPick([
+      "まとめ：" + missWord + "の気の" + missKind + "ひとこと3つと、" + n + "名の集まりで避けたい行動4つです。",
+      "まとめ：" + missLabel + "の" + missKind + "に合わせたひとこと3つと、" + n + "名が避けたい行動4つです。",
+      "まとめ：" + score + "点の" + n + "名の集まりの雰囲気を守るひとこと3つ、そして" + missWord + "の気を損なう行動4つです。",
+      "まとめ：この集まりですぐ使えるひとこと3つと、" + missWord + "の気を損なわないために避けたい行動4つです。",
+      "まとめ：スコア" + score + "点のこの集まりで使うひとこと3つと、避けたい行動4つです。",
+      "まとめ：" + score + "点の" + n + "名がすぐ使えるひとこと3つと、" + missWord + "の気を損なわないための避けたい行動4つです。",
+      "まとめ：" + missLabel + "の" + missKind + "向けのひとこと3つと、" + n + "名で避けたい行動4つです。",
+      "まとめ：スコア" + score + "点の集まりで使えるひとこと3つ、そして" + missWord + "の気を落とす行動4つです。"
+    ], 39);
+
+    var phrasesThree = [
+      gPick([
+        "今月の集まりは" + nextDateText + "。" + timeText + "に集まって「" + activity + "」はどう？" + tableText + "を予約したよ、1人" + perText + "。",
+        "次の集まり" + nextDateText + "はどう？" + timeText + "に集まって「" + activity + "」、1人" + perText + "の予定。",
+        nextDateText + "の" + timeText + "に「" + activity + "」で集まろう。" + n + "名なら1人" + perText + "で足りるよ。",
+        "次の集まりは" + nextDateText + "、" + timeText + "から。「" + activity + "」でどう？1人" + perText + "くらい。",
+        "今月は" + nextDateText + " " + timeText + "に「" + activity + "」で集まらない？" + tableText + "を予約しておくね。",
+        "次回" + nextDateText + "（" + timeText + "）に「" + activity + "」なんてどう？1人" + perText + "の予定です。",
+        nextDateText + " " + timeText + "から「" + activity + "」で集まりましょう。" + n + "名で1人" + perText + "ほどです。"
+      ], 23),
+      gPick([
+        "会費1人" + perText + "(計" + totalText + ")、3日前までに" + treasury + "さんへ入金するね。予約ありがとう！",
+        "今回は1人" + perText + "。3日前までに" + treasury + "さんに送るね、予約とお会計ありがとう！",
+        treasury + "さん、1人" + perText + "ずつ3日前までに入金するね。席を取ってくれてありがとう！",
+        "会費は1人" + perText + "だね。3日前までに" + treasury + "さんに払うよ、幹事ありがとう！",
+        "1人" + perText + "、3日前までに" + treasury + "さんへ送金するね。お店を決めてくれて助かった！",
+        "会費1人" + perText + "、3日前までに" + treasury + "さんへ送るね。場所の手配ありがとう！",
+        treasury + "さん、1人" + perText + "を3日前までに入金するね。席を取ってくれてありがとう！",
+        "1人" + perText + "（計" + totalText + "）、3日前までに" + treasury + "さんへ入金するね。予約ありがとう！",
+        "私の分" + perText + "は3日前までに" + treasury + "さんへ送るね。お店を探してくれて助かった！"
+      ], 40),
+      gPick([
+        missFixShort + "を用意しよう。" + duration + "だけ集まって2次会なしで締めよう。",
+        missWord + "の気を補うために" + missFixShort + "を準備するね。" + rule + "さん、開始は" + timeText + "だよ。",
+        "今回は" + missFixShort + "を入れて" + duration + "以内に終わろう。" + mood + "さん、写真3枚もよろしく。",
+        missFixShort + "を持っていくね。" + duration + "だけ集まって、2次会なしで締めよう。",
+        "今度の席には" + missFixShort + "を足すね。" + rule + "さん、時間は" + timeText + "スタートでいい？",
+        "次回は" + missFixShort + "を用意するね。" + duration + "以内に終えて2次会なしにしよう。",
+        missFixShort + "を持っていくね。" + rule + "さん、" + timeText + "に始められる？",
+        missWord + "の気の" + missKind + "に" + missFixShort + "を入れよう。" + duration + "だけ集まって、2次会はなしで。",
+        "今回は" + missFixShort + "をプラス。" + mood + "さん、写真3枚もお願い。" + duration + "以内に締めよう。"
+      ], 24)
+    ];
+
+    var avoids = [
+      gPick(G_AVOID_DOM[dominant], 25),
+      gPick(G_AVOID_MISS[missingMain], 26),
+      gPick([
+        "会費1人" + perText + "を3日前までに精算せず延ばす",
+        "会計" + treasury + "さん1人に予約・入金・連絡を全部押し付ける",
+        "1人" + perText + "の会費を口約束だけで決めて入金日を決めない"
+      ], 27),
+      n <= 3
+        ? gPick([
+            "3名のうち1人欠けた日は集まりをそのまま中止する — 2人でも" + period + "の" + weekday + "の" + timeText + "に会いましょう",
+            "3名だが1人欠けたからと翌月に延ばす — " + timeText + "に2人で短く会いましょう"
+          ], 41)
+        : (n === 4
+          ? gPick([
+              "4名の席を2人ずつ分けて座り、残りの2人が会話に入れないようにする",
+              "4名のうち2人だけで話し、あとの2人はスマホだけ見させる"
+            ], 41)
+          : gPick([
+              n + "名なのに2人席に分かれて座り、会話が2つに割れるままにする",
+              n + "名の席を事前に取らず、着いてから席を分けさせる"
+            ], 41))
+    ];
+
+    var gReadingResult = {
+      previewLine: previewLine,
+      summaryOutlook: summaryOutlook,
+      detailOutlook: detailOutlook,
+      summaryTraits: summaryTraits,
+      memberTraitLines: memberTraitLines,
+      summarySustainability: summarySustainability,
+      keepThree: keepThree,
+      hardReasons: hardReasons,
+      summaryMaintenance: summaryMaintenance,
+      maintainThree: maintainThree,
+      summaryAction: summaryAction,
+      phrasesThree: phrasesThree,
+      avoidedHabits: avoids
+    };
+    if (gTeaModeActive(members)) {
+      gReadingResult = gTeaWordValue(gReadingResult);
+      gReadingResult = gEnsureTeaPhrasing(gReadingResult);
+    }
+    return gReadingResult;
+  }
+
   function runPreview() {
     const errMsg = validateRoster();
     if (errMsg) {
@@ -970,28 +1902,7 @@
     const price = calcPriceForCount(normalizedMembers.length);
     const isSustainable3Plus = (score >= 62) ? ((comboSeed % 5) !== 0) : ((comboSeed % 4) === 0);
 
-    const memberTraitLines = normalizedMembers.map(function (m) {
-      const prof = getMemberProfile(m.birthYear);
-      return m.name + "（" + m.birthYear + "年生・" + m.genderLabel + "）— " + prof.strength + "。" + prof.caution + "。";
-    });
-
-    const P = ADVICE_POOLS;
-    const seedOf = function (tag) { return hashString(comboKey + "|" + tag); };
-    const keepThree = pickMany(P.keepGoing, 3, seedOf("keepGoing"));
-    const hardReason = pickOne(P.hardReasons, seedOf("hardReasons#2"));
-    const maintainThree = pickMany(P.maintainTips, 3, seedOf("maintainTips"));
-    const phrasesThree = pickMany(P.phrases, 3, seedOf("phrases"));
-    const avoidedHabits = pickMany(P.avoids, 4, seedOf("avoids"));
-    const previewLine = pickOne(P.previews, seedOf("previews2"));
-    const outlookSentence = isSustainable3Plus ? pickOne(P.outlookYes, seedOf("outlookYes")) : pickOne(P.outlookNo, seedOf("outlookNo"));
-    const headlineSentence = isSustainable3Plus ? pickOne(P.headlineYes, seedOf("headlineYes")) : pickOne(P.headlineNo, seedOf("headlineNo"));
-    const closingSentence = pickOne(P.closing, seedOf("closing"));
-
-    const outlookHeadline = "まとめ：スコア " + score + "点 — " + headlineSentence;
-    const outlookDetail =
-      "グループの調和スコア：" + score + "点（" + SCORE_SCALE_TEXT + "）。" +
-      outlookSentence + closingSentence;
-
+    const reading = buildGroupReading(normalizedMembers, comboKey, comboSeed, score, isSustainable3Plus);
     const namesJoined = normalizedMembers.map(function (m) { return m.name; }).join("、");
     const metaText =
       normalizedMembers.length + "名（" + namesJoined + "）・" + formatPrice(price);
@@ -1002,20 +1913,20 @@
       price: price,
       score: score,
       isSustainable3Plus: isSustainable3Plus,
-      previewLine: previewLine,
+      previewLine: reading.previewLine,
       metaText: metaText,
-      summaryOutlook: outlookHeadline,
-      detailOutlook: outlookDetail,
-      summaryTraits: "まとめ：メンバー" + normalizedMembers.length + "名全員のひとこと強みと、さりげない注意点です。",
-      memberTraitLines: memberTraitLines,
-      summarySustainability: "まとめ：グループを長続きさせる3つの方法と、継続が難しくなりがちな主な理由です。",
-      keepThree: keepThree,
-      hardReasons: hardReason,
-      summaryMaintenance: "まとめ：月に一度の全員の近況確認など、つながりを保つ実践的な習慣3つです。",
-      maintainThree: maintainThree,
-      summaryAction: "まとめ：気まずさを和らげるひと言3つと、避けたい習慣4つです。",
-      phrasesThree: phrasesThree,
-      avoidedHabits: avoidedHabits
+      summaryOutlook: reading.summaryOutlook,
+      detailOutlook: reading.detailOutlook,
+      summaryTraits: reading.summaryTraits,
+      memberTraitLines: reading.memberTraitLines,
+      summarySustainability: reading.summarySustainability,
+      keepThree: reading.keepThree,
+      hardReasons: reading.hardReasons,
+      summaryMaintenance: reading.summaryMaintenance,
+      maintainThree: reading.maintainThree,
+      summaryAction: reading.summaryAction,
+      phrasesThree: reading.phrasesThree,
+      avoidedHabits: reading.avoidedHabits
     };
 
     try {
@@ -1116,7 +2027,7 @@
     }).join("");
 
     const namesOnly = data.members.map(function (m) { return m.name + "（" + m.birthYear + "年生）"; }).join("、");
-    document.getElementById("oneSheetTitle").innerText = "グループ相性 1枚まとめ";
+    document.getElementById("oneSheetTitle").innerText = "グループ相性 鑑定まとめ";
     document.getElementById("sheetMembers").innerHTML = "<strong>メンバー：</strong>" + escapeHtml(namesOnly);
     document.getElementById("sheetScoreScale").innerHTML =
       "<strong>グループスコア：</strong>" + escapeHtml(String(data.score)) + "点・<strong>目安：</strong>" + escapeHtml(SCORE_SCALE_TEXT);
@@ -1172,208 +2083,553 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const str = String(text || "");
-    let line = "";
-    let curY = y;
+  function pdfLeadName(data) {
+    var members = data.members || [];
+    return (members[0] && members[0].name) ? String(members[0].name) : "グループ";
+  }
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+  function pdfFileName(data) {
+    return pdfFileSafePart(pdfLeadName(data), "グループ") + "_みんなの相性占い_サジュイモ.pdf";
+  }
+  function pdfCoverTitle(data) {
+    return pdfLeadName(data) + "様グループの相性占い";
+  }
+  function pdfCoverBirthText(data) {
+    var members = data.members || [];
+    return members.map(function (m) {
+      return m.name + " " + m.birthYear + "年生まれ";
+    }).join("・");
+  }
+  function pdfCoverDedicationLines(data) {
+    return [
+      "この鑑定書は" + pdfLeadName(data) + "様のためににお作りしました。",
+      "末永く大切にお持ちください。"
+    ];
+  }
+  function pdfFooterName(data) {
+    return pdfLeadName(data);
+  }
+  function pdfBodyBlocks(data) {
+    var blocks = [];
+    function push(type, text) {
+      if (text !== undefined && text !== null && String(text).trim() !== "") {
+        blocks.push({ type: type, text: String(text) });
+      }
+    }
+    push("heading", "1. グループの調和スコアと3年以上の見通し");
+    push("summary", data.summaryOutlook);
+    push("body", data.detailOutlook);
 
-    for (let i = 0; i < str.length; i++) {
-      const ch = str[i];
-      if (ch === "\n") {
-        ctx.fillText(line, x, curY);
-        line = "";
-        curY += lineHeight;
-        continue;
-      }
-      const testLine = line + ch;
-      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
-        ctx.fillText(line, x, curY);
-        line = ch;
-        curY += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    if (line !== "") {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+    push("heading", "2. メンバーそれぞれのスタイルをひと目で");
+    push("summary", data.summaryTraits);
+    var traits = data.memberTraitLines || [];
+    for (var i = 0; i < traits.length; i++) push("item", "・" + traits[i]);
+
+    push("heading", "3. 3年以上続けるための工夫と難しくなる理由");
+    push("summary", data.summarySustainability);
+    push("subheading", "グループを長続きさせる3つの方法");
+    var keep = data.keepThree || [];
+    for (var j = 0; j < keep.length; j++) push("item", (j + 1) + ") " + keep[j]);
+    push("subheading", "グループの継続が難しくなりがちな理由");
+    push("body", data.hardReasons);
+
+    push("heading", "4. つながりを保つ実践的な習慣");
+    push("summary", data.summaryMaintenance);
+    var maint = data.maintainThree || [];
+    for (var k = 0; k < maint.length; k++) push("item", (k + 1) + ") " + maint[k]);
+
+    push("heading", "5. 気まずさを和らげるひと言と避けたい習慣");
+    push("summary", data.summaryAction);
+    push("subheading", "気まずさを和らげるひと言 3つ");
+    var phrases = data.phrasesThree || [];
+    for (var p = 0; p < phrases.length; p++) push("item", (p + 1) + ") " + phrases[p]);
+    push("subheading", "避けたい習慣 4つ");
+    var avoids = data.avoidedHabits || [];
+    for (var a = 0; a < avoids.length; a++) push("item", (a + 1) + ") " + avoids[a]);
+    return blocks;
+  }
+  /* ================= 기념 PDF (표지 1쪽 + 전체 상세 풀이 본문) ================= */
+  var PDF_PAGE_W = 1240;
+  var PDF_PAGE_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_FONT_FAMILY = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
+  var PDF_LANG = "ja";
+  var PDF_COVER_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var PDF_FOOTER_BRAND = "サジュイモ";
+  var PDF_HEADER_LINE = "みんなの相性占い · 詳細鑑定";
+  var PDF_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+
+  function pdfStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function pdfPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+
+  function pdfEnsureCtx(ctx) {
+    if (!ctx) throw new Error("Canvas context unavailable");
+    var noop = function () {};
+    try {
+      if (typeof ctx.fillRect !== "function") ctx.fillRect = noop;
+      if (typeof ctx.strokeRect !== "function") ctx.strokeRect = noop;
+      if (typeof ctx.beginPath !== "function") ctx.beginPath = noop;
+      if (typeof ctx.moveTo !== "function") ctx.moveTo = noop;
+      if (typeof ctx.lineTo !== "function") ctx.lineTo = noop;
+      if (typeof ctx.stroke !== "function") ctx.stroke = noop;
+      if (typeof ctx.fillText !== "function") ctx.fillText = noop;
+      if (typeof ctx.measureText !== "function") ctx.measureText = function () { return { width: 0 }; };
+    } catch (e) {}
+    return ctx;
   }
 
-  function renderGroupSummaryToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  function pdfMeasureWidth(ctx, text) {
+    try {
+      var m = ctx.measureText(String(text));
+      return (m && typeof m.width === "number") ? m.width : 0;
+    } catch (e) { return 0; }
+  }
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas unavailable");
-
-    const fontFamily = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 32px " + fontFamily;
-    ctx.fillText("みんなの相性占い — スコア：" + data.score + "点", 88, 104);
-
-    const memberNamesStr = "メンバー：" + data.members.map(function (m) {
-      return m.name + "（" + m.birthYear + "年生）";
-    }).join("、");
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 19px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, memberNamesStr, 88, 144, width - 176, 27);
-
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 17px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, "目安：" + SCORE_SCALE_TEXT, 88, y, width - 176, 25);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
-    ctx.stroke();
-    y += 28;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("1. 3年以上の見通し", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "19px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, data.detailOutlook || "", 88, y, width - 176, 27) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("2. メンバーのスタイル", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let i = 0; i < (data.memberTraitLines || []).length; i++) {
-      y = drawWrappedCanvasText(ctx, "• " + data.memberTraitLines[i], 104, y, width - 192, 26) + 3;
+  function pdfFormatDateTime(date) {
+    var d = date || new Date();
+    if (PDF_LANG === "ko") {
+      var h = d.getHours();
+      var period = h < 12 ? "오전" : (h < 18 ? "오후" : (h < 21 ? "저녁" : "밤"));
+      var h12 = h % 12; if (h12 === 0) h12 = 12;
+      return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + period + " " + h12 + "시 " + d.getMinutes() + "분";
     }
-    y += 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("3. 長続きさせる法と難しい理由", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let j = 0; j < (data.keepThree || []).length; j++) {
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + data.keepThree[j], 104, y, width - 192, 26) + 3;
+    if (PDF_LANG === "ja") {
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pdfPad2(d.getHours()) + "時" + pdfPad2(d.getMinutes()) + "分";
     }
-    y = drawWrappedCanvasText(ctx, "難しい点：" + (data.hardReasons || ""), 88, y + 2, width - 176, 27) + 8;
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var hh = d.getHours();
+    var ampm = hh < 12 ? "AM" : "PM";
+    var h12e = hh % 12; if (h12e === 0) h12e = 12;
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12e + ":" + pdfPad2(d.getMinutes()) + " " + ampm;
+  }
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("4. つながりを保つ実践的な習慣", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let k = 0; k < (data.maintainThree || []).length; k++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (k + 1) + ". " + data.maintainThree[k], 104, y, width - 192, 26) + 3;
+  function pdfFormatYmd(date) {
+    var d = date || new Date();
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  /* CJK는 글자 단위, 영문은 단어 단위로 나누어 줄바꿈 토큰을 만든다. */
+  function pdfTokenize(para) {
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < para.length; i++) {
+      var ch = para.charAt(i);
+      var c = para.charCodeAt(i);
+      var isCjk = (c >= 0x1100 && c <= 0x11FF) || (c >= 0x2E80 && c <= 0xA4CF) ||
+        (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0xF900 && c <= 0xFAFF) ||
+        (c >= 0xFE30 && c <= 0xFE4F) || (c >= 0xFF00 && c <= 0xFFEF) || c === 0x3000;
+      if (isCjk) {
+        if (buf !== "") { out.push(buf); buf = ""; }
+        out.push(ch);
+      } else if (ch === " ") {
+        buf += ch;
+        out.push(buf);
+        buf = "";
+      } else {
+        buf += ch;
+      }
     }
+    if (buf !== "") out.push(buf);
+    return out;
+  }
 
+  /* 텍스트를 maxWidth 안에서 줄바꿈해 모든 줄을 반환한다(줄 수 제한 없음, 문장 잘림 없음). */
+  function pdfWrapLines(ctx, text, maxWidth, font) {
+    if (font) ctx.font = font;
+    var str = pdfStr(text);
+    var out = [];
+    var paras = str.split("\n");
+    for (var pi = 0; pi < paras.length; pi++) {
+      var para = paras[pi];
+      if (para === "") { out.push(""); continue; }
+      var tokens = pdfTokenize(para);
+      var line = "";
+      for (var ti = 0; ti < tokens.length; ti++) {
+        var tk = tokens[ti];
+        if (line !== "" && pdfMeasureWidth(ctx, line + tk) > maxWidth) {
+          out.push(line.replace(/\s+$/, ""));
+          line = tk.replace(/^\s+/, "");
+        } else {
+          line = line + tk;
+        }
+        while (line.length > 1 && pdfMeasureWidth(ctx, line) > maxWidth) {
+          var cut = line.length - 1;
+          while (cut > 1 && pdfMeasureWidth(ctx, line.slice(0, cut)) > maxWidth) cut--;
+          out.push(line.slice(0, cut));
+          line = line.slice(cut);
+        }
+      }
+      out.push(line.replace(/\s+$/, ""));
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  function pdfParseYmd(ymd) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(ymd || ""));
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCoverDateText(now) {
+    var d = now || new Date();
+    if (PDF_LANG === "ko") return "풀이한 날 " + pdfFormatDateTime(d);
+    if (PDF_LANG === "ja") return "鑑定日時 " + pdfFormatDateTime(d);
+    return "Reading Date · " + pdfFormatDateTime(d);
+  }
+
+  function pdfFitFontSize(ctx, text, startSize, weight, maxWidth, minSize) {
+    var size = startSize;
+    var prefix = weight ? (weight + " ") : "";
+    while (size > minSize) {
+      ctx.font = prefix + size + "px " + PDF_FONT_FAMILY;
+      if (pdfMeasureWidth(ctx, text) <= maxWidth) break;
+      size -= 2;
+    }
+    return prefix + size + "px " + PDF_FONT_FAMILY;
+  }
+
+  /* Sample souvenir cover: #F8F1E3 background, thin double #9E866B border,
+     all text centered with textAlign = "center" at x = W / 2. No icons/cards/boxes. */
+  function pdfRenderCoverCanvas(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = pdfEnsureCtx(canvas.getContext("2d"));
+
+    // Background: soft light beige filling 100% of page 1
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double brown border: thin crisp lines
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+
+    ctx.textAlign = "center";
+    var CX = W / 2;
+    var SAFE_W = 0.80 * W;
+
+    // 1. Top small text (y = 0.19H), muted brown
+    ctx.fillStyle = "#7A634E";
+    ctx.font = pdfFitFontSize(ctx, PDF_COVER_TOP, 24, "", SAFE_W, 14);
+    ctx.textAlign = "center";
+    ctx.fillText(PDF_COVER_TOP, CX, 0.19 * H);
+
+    // 2. Center large bold dark brown title (y = 0.32H)
+    var title = pdfCoverTitle(data);
+    ctx.fillStyle = "#4A3321";
+    ctx.font = pdfFitFontSize(ctx, title, 56, "bold", SAFE_W, 26);
+    ctx.textAlign = "center";
+    ctx.fillText(title, CX, 0.32 * H);
+
+    // 3. Birth date(s) (y = 0.385H), medium brown
+    var birthText = pdfCoverBirthText(data);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, birthText, 27, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(birthText, CX, 0.385 * H);
+
+    // 4. Reading generated date and time (y = 0.425H), medium brown
+    var dateText = pdfCoverDateText(now);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, dateText, 24, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(dateText, CX, 0.425 * H);
+
+    // 5. Bottom dedication: 2 lines (y = 0.84H and 0.875H), muted brown
+    var dedLines = pdfCoverDedicationLines(data);
+    var bottomYs = [0.84 * H, 0.875 * H];
+    ctx.fillStyle = "#7A634E";
+    for (var i = 0; i < dedLines.length && i < 2; i++) {
+      var line = String(dedLines[i] || "");
+      ctx.font = pdfFitFontSize(ctx, line, 21, "", SAFE_W, 12);
+      ctx.textAlign = "center";
+      ctx.fillText(line, CX, bottomYs[i]);
+    }
     return canvas;
   }
 
+  function pdfStyleFor(type) {
+    var FF = PDF_FONT_FAMILY;
+    var headSize = (PDF_LANG === "en") ? 31 : 35;
+    if (type === "heading") {
+      return { font: "bold " + headSize + "px " + FF, lineHeight: 48, color: "#2b1e38", spaceBefore: 32, spaceAfter: 12, indent: 0, keepWithNext: true };
+    }
+    if (type === "subheading") {
+      return { font: "bold 28px " + FF, lineHeight: 41, color: "#5b2c83", spaceBefore: 15, spaceAfter: 4, indent: 0, keepWithNext: true };
+    }
+    if (type === "summary") {
+      return { font: "bold 26px " + FF, lineHeight: 38, color: "#5b2c83", spaceBefore: 0, spaceAfter: 8, indent: 0, keepWithNext: false };
+    }
+    if (type === "item") {
+      return { font: "24px " + FF, lineHeight: 36, color: "#222222", spaceBefore: 0, spaceAfter: 4, indent: 34, keepWithNext: false };
+    }
+    return { font: "24px " + FF, lineHeight: 36, color: "#333333", spaceBefore: 0, spaceAfter: 10, indent: 0, keepWithNext: false };
+  }
+
+  function pdfRenderBodyPages(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var FF = PDF_FONT_FAMILY;
+    var LEFT = 92;
+    var RIGHT = W - 92;
+    var CONTENT_W = RIGHT - LEFT;
+    var HEADER_Y = 118;
+    var HEADER_RULE_Y = 136;
+    var TOP_Y = 182;
+    var BOTTOM_Y = H - 246;
+    var DISCLAIMER_Y = H - 192;
+    var FOOTER_Y = H - 122;
+    var FOOTER_RULE_Y = H - 164;
+    var blocks = pdfBodyBlocks(data) || [];
+    var pages = [];
+    var ctx = null, y = TOP_Y, hasContent = false;
+
+    function startPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      ctx = pdfEnsureCtx(canvas.getContext("2d"));
+      // 표지와 같은 시각 스타일: #F8F1E3 베이지 배경 + #9E866B 이중 갈색 테두리
+      ctx.fillStyle = PDF_COVER_BG;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+      ctx.fillStyle = PDF_BROWN;
+      ctx.font = "bold 22px " + FF;
+      ctx.fillText(PDF_HEADER_LINE, LEFT, HEADER_Y);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(LEFT, HEADER_RULE_Y);
+      ctx.lineTo(RIGHT, HEADER_RULE_Y);
+      ctx.stroke();
+      pages.push({ canvas: canvas, ctx: ctx });
+      y = TOP_Y;
+      hasContent = false;
+    }
+
+    startPage();
+
+    var prevKeepWithNext = false;
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var block = blocks[bi];
+      var st = pdfStyleFor(block.type);
+      var maxW = CONTENT_W - st.indent;
+      var lines = pdfWrapLines(ctx, block.text, maxW, st.font);
+      var spaceBefore = hasContent ? st.spaceBefore : 0;
+      var by = y + spaceBefore;
+      var blockEnd = by + (lines.length - 1) * st.lineHeight;
+
+      // 제목/부제목이 페이지 맨 아래에 혼자 남지 않도록 다음 내용 2줄까지 함께 들어갈 때만 배치
+      if (st.keepWithNext) {
+        var needNext = st.spaceAfter;
+        var nbi = bi + 1;
+        var chainGuard = 0;
+        while (nbi < blocks.length && chainGuard < 4) {
+          var nextBlock = blocks[nbi];
+          var nst = pdfStyleFor(nextBlock.type);
+          var nlines = pdfWrapLines(ctx, nextBlock.text, CONTENT_W - nst.indent, nst.font);
+          if (nst.keepWithNext) {
+            needNext += nlines.length * nst.lineHeight + nst.spaceAfter;
+            nbi++;
+            chainGuard++;
+            continue;
+          }
+          needNext += (nlines.length <= 10 ? nlines.length : Math.min(nlines.length, 2)) * nst.lineHeight;
+          break;
+        }
+        if (hasContent && (blockEnd > BOTTOM_Y || blockEnd + needNext > BOTTOM_Y)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      // 문단 전체가 현재 페이지에 안 들어가면(그리고 새 페이지에 통째로 들어가면) 통째로 다음 페이지로
+      if (blockEnd > BOTTOM_Y && hasContent) {
+        var freshEnd = TOP_Y + (lines.length - 1) * st.lineHeight;
+        var remainingLines = Math.floor((BOTTOM_Y - by) / st.lineHeight) + 1;
+        if (freshEnd <= BOTTOM_Y && (lines.length <= 10 || remainingLines < 2)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      for (var li = 0; li < lines.length; li++) {
+        if (by > BOTTOM_Y) {
+          startPage();
+          by = TOP_Y;
+        }
+        ctx.fillStyle = st.color;
+        ctx.font = st.font;
+        ctx.fillText(lines[li], LEFT + st.indent, by);
+        hasContent = true;
+        by += st.lineHeight;
+      }
+      y = by + st.spaceAfter;
+      prevKeepWithNext = !!st.keepWithNext;
+    }
+
+    // 본문 모든 페이지 하단 푸터
+    var footerName = pdfFooterName(data);
+    var ymd = pdfFormatYmd(now);
+    var footerText = footerName + " · " + ymd + " · " + PDF_FOOTER_BRAND;
+    var totalPages = pages.length + 1;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var pctx = pages[pi].ctx;
+      pctx.strokeStyle = PDF_COVER_BORDER;
+      pctx.lineWidth = 1;
+      pctx.beginPath();
+      pctx.moveTo(LEFT, FOOTER_RULE_Y);
+      pctx.lineTo(RIGHT, FOOTER_RULE_Y);
+      pctx.stroke();
+      pctx.fillStyle = PDF_BROWN;
+      pctx.font = "22px " + FF;
+      pctx.fillText(footerText, LEFT, FOOTER_Y);
+      var pgLabel = String(pi + 2) + " / " + String(totalPages);
+      var pgW = pdfMeasureWidth(pctx, pgLabel);
+      pctx.fillText(pgLabel, RIGHT - pgW, FOOTER_Y);
+    }
+
+    // 마지막 본문 페이지: 푸터 위에 참고용 안내 문구(작은 갈색 글씨, 가운데 정렬)
+    var lastCtx = pages[pages.length - 1].ctx;
+    lastCtx.fillStyle = "#7A634E";
+    lastCtx.font = pdfFitFontSize(lastCtx, PDF_DISCLAIMER, 20, "", CONTENT_W, 12);
+    lastCtx.textAlign = "center";
+    lastCtx.fillText(PDF_DISCLAIMER, W / 2, DISCLAIMER_Y);
+    lastCtx.textAlign = "left";
+    return pages.map(function (p) { return p.canvas; });
+  }
+
+  function pdfRenderSouvenirCanvases(data) {
+    var now = new Date();
+    var cover = pdfRenderCoverCanvas(data, now);
+    var body = pdfRenderBodyPages(data, now);
+    return [cover].concat(body);
+  }
+
   function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
     return bytes;
   }
 
-  function buildPdfFromJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+  /* 1장 이상의 캔버스 이미지를 담는 PDF (페이지마다 DCTDecode JPEG 1장) */
+  function buildPdfWithEmbeddedJpegs(pageImages) {
+    var pages = (pageImages && pageImages.length) ? pageImages : [];
+    if (pages.length === 0) throw new Error("No PDF pages to build");
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var encoder = new TextEncoder();
+    function enc(str) { return encoder.encode(str); }
 
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
+    var parts = [];
+    var total = 0;
+    var objOffsets = {};
+    function append(arr) { parts.push(arr); total += arr.length; }
+    function startObject(num, text) {
+      objOffsets[num] = total;
+      append(enc(text));
+    }
 
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header = "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
+    append(enc("%PDF-1.4\n"));
+    startObject(1, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    var kids = [];
+    for (var k = 0; k < pages.length; k++) kids.push((3 + k * 3) + " 0 R");
+    startObject(2,
+      "2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>\nendobj\n");
 
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
+    for (var p = 0; p < pages.length; p++) {
+      var pg = pages[p];
+      var pageObj = 3 + p * 3;
+      var imgObj = pageObj + 1;
+      var contentObj = pageObj + 2;
+      var imgName = "Im" + (p + 1);
+      var scale = Math.min(maxW / pg.imgWidth, maxH / pg.imgHeight);
+      var drawW = (pg.imgWidth * scale).toFixed(2);
+      var drawH = (pg.imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentBytes = enc("q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/" + imgName + " Do\nQ\n");
 
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
+      startObject(pageObj,
+        pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /" + imgName + " " + imgObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>\nendobj\n");
 
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
+      objOffsets[imgObj] = total;
+      append(enc(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgWidth + " /Height " + pg.imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      append(pg.jpegBytes);
+      append(enc("\nendstream\nendobj\n"));
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+      startObject(contentObj, contentObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n");
+      append(contentBytes);
+      append(enc("\nendstream\nendobj\n"));
+    }
+
+    var objCount = 2 + pages.length * 3;
+    var xrefOffset = total;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var idx = 1; idx <= objCount; idx++) {
+      tailStr += String(objOffsets[idx] || 0).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    append(enc(tailStr));
+
+    var merged = new Uint8Array(total);
+    var pos = 0;
+    for (var m = 0; m < parts.length; m++) {
+      merged.set(parts[m], pos);
+      pos += parts[m].length;
     }
     return merged;
   }
 
   function downloadGroupOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("1枚まとめPDFをダウンロードするには、先にお支払いを完了してください。");
+      alert("記念PDFをダウンロードするには、先にお支払いを完了してください。");
       return;
     }
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const fileName = PDF_FILE_NAME;
+    var statusEl = document.getElementById("mobileSaveStatus");
+    const fileName = pdfFileName(currentReportData);
     try {
-      const canvas = renderGroupSummaryToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
+      var canvases = pdfRenderSouvenirCanvases(currentReportData);
+      var pdfPages = [];
+      for (var ci = 0; ci < canvases.length; ci++) {
+        var jpegDataUrl = canvases[ci].toDataURL("image/jpeg", 0.92);
+        pdfPages.push({
+          jpegBytes: dataUrlToUint8Array(jpegDataUrl),
+          imgWidth: canvases[ci].width,
+          imgHeight: canvases[ci].height
+        });
+      }
+      var pdfBytes = buildPdfWithEmbeddedJpegs(pdfPages);
+      var blob = new Blob([pdfBytes], { type: "application/pdf" });
+      var blobUrl = URL.createObjectURL(blob);
 
-      const link = document.createElement("a");
+      var link = document.createElement("a");
       link.href = blobUrl;
       link.download = fileName;
       link.rel = "noopener";
@@ -1381,10 +2637,10 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
+      
       setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
       if (statusEl) {
-        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB）を生成し、ダウンロードを開始しました。";
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) + "KB・" + canvases.length + "ページ）表紙と詳細鑑定をまとめた記念PDFを生成し、ダウンロードを開始しました。";
       }
     } catch (e) {
       if (statusEl) statusEl.innerText = "PDFファイルを作成できませんでした。SafariやChromeで再度お試しください。";
@@ -1442,9 +2698,127 @@
     numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
   }
 
-  function openPayModal() {
+  const AGE_CONFIRM_MAIN_TEXT = "全員満17歳以上でお間違いありませんか？";
+  const DUP_CONFIRM_MAIN_TEXT = "同じ名前と生まれ年が重複しているメンバーがいます。別々のご本人でお間違いありませんか？";
+
+  function getAge17Members() {
+    const thresholdYear = new Date().getFullYear() - 17;
+    return rosterState.filter(function (m) {
+      return Number(String(m.birthYear || "").trim()) === thresholdYear;
+    });
+  }
+
+  function formatDuplicateConfirmDetail(duplicates) {
+    return "重複メンバー：" + duplicates.map(function (g) {
+      const labels = g.indices.map(function (idx) { return (idx + 1) + "番目"; }).join("、");
+      return g.name + "（" + g.birthYear + "年生まれ・" + labels + "）";
+    }).join("、");
+  }
+
+  function openGroupAgeConfirmModal(age17Members, duplicateMembers) {
+    const thresholdYear = new Date().getFullYear() - 17;
+    const hasAge17 = !!(age17Members && age17Members.length > 0);
+    const hasDup = !!(duplicateMembers && duplicateMembers.length > 0);
+    const titleEl = document.getElementById("groupAgeConfirmTitle");
+    const detailEl = document.getElementById("groupAgeConfirmDetail");
+    const dupBlockEl = document.getElementById("groupDuplicateConfirmBlock");
+    const dupTitleEl = document.getElementById("groupDuplicateConfirmTitle");
+    const dupDetailEl = document.getElementById("groupDuplicateConfirmDetail");
+
+    const ageDetailText = hasAge17
+      ? thresholdYear + "年生まれのメンバー：" + age17Members.map(function (m) { return String(m.name || "").trim() || "名前なし"; }).join("、")
+      : "";
+    const dupDetailText = hasDup ? formatDuplicateConfirmDetail(duplicateMembers) : "";
+
+    if (dupBlockEl) dupBlockEl.style.display = (hasDup && !hasAge17) ? "block" : "none";
+    if (dupTitleEl) dupTitleEl.innerText = DUP_CONFIRM_MAIN_TEXT;
+    if (dupDetailEl) dupDetailEl.innerText = dupDetailText;
+
+    if (titleEl) {
+      if (hasAge17) {
+        titleEl.innerText = AGE_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "block";
+      } else if (hasDup) {
+        titleEl.innerText = DUP_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "none";
+      } else {
+        titleEl.innerText = AGE_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "block";
+      }
+    }
+    if (detailEl) {
+      const parts = [];
+      if (hasAge17) {
+        parts.push(ageDetailText);
+        if (hasDup) {
+          parts.push(DUP_CONFIRM_MAIN_TEXT);
+          parts.push(dupDetailText);
+        }
+      } else if (hasDup) {
+        parts.push(dupDetailText);
+      }
+      detailEl.innerText = parts.join("\n");
+      detailEl.style.whiteSpace = "pre-line";
+      detailEl.style.display = hasAge17 ? "block" : "none";
+    }
+    document.getElementById("groupAgeConfirmModal").style.display = "flex";
+  }
+
+  function closeGroupAgeConfirmModal() {
+    const modal = document.getElementById("groupAgeConfirmModal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function focusBackToRosterInput() {
+    closeGroupAgeConfirmModal();
+    const duplicateMembers = getDuplicateMembers();
+    let targetIdx = 0;
+    if (duplicateMembers.length > 0) {
+      targetIdx = duplicateMembers[0].indices[0];
+    } else {
+      const thresholdYear = new Date().getFullYear() - 17;
+      for (let i = 0; i < rosterState.length; i++) {
+        if (Number(String(rosterState[i].birthYear || "").trim()) === thresholdYear) { targetIdx = i; break; }
+      }
+    }
+    const container = document.getElementById("membersContainer");
+    if (container && container.scrollIntoView) container.scrollIntoView({ behavior: "smooth", block: "start" });
+    const yearInput = document.getElementById("memberYear_" + targetIdx);
+    if (yearInput && yearInput.focus) yearInput.focus();
+  }
+
+  function confirmGroupAgeAndOpenPayModal() {
+    if (isReportUnlocked || hasVerifiedPayment()) { closeGroupAgeConfirmModal(); return; }
+    closeGroupAgeConfirmModal();
+    openPayModal();
+  }
+
+  function handleOpenPayModalClick() {
+    if (isReportUnlocked || hasVerifiedPayment()) return;
     const errMsg = validateRoster();
     if (errMsg || !currentReportData) {
+      openPayModal();
+      return;
+    }
+    const nowSig = buildSignatureFromMembers(rosterState);
+    if (nowSig !== currentReportData.sig) {
+      openPayModal();
+      return;
+    }
+    const age17Members = getAge17Members();
+    const duplicateMembers = getDuplicateMembers();
+    if (age17Members.length > 0 || duplicateMembers.length > 0) {
+      openGroupAgeConfirmModal(age17Members, duplicateMembers);
+      return;
+    }
+    openPayModal();
+  }
+
+  function openPayModal() {
+    if (isReportUnlocked || hasVerifiedPayment()) return;
+    const errMsg = validateRoster();
+    if (errMsg || !currentReportData) {
+      if (errMsg) setValidationAlert(errMsg);
       alert(errMsg || "先にグループ相性をプレビューしてください。");
       return;
     }
@@ -1459,6 +2833,9 @@
     document.getElementById("modalMembersLine").innerHTML =
       "<strong>メンバー（" + currentReportData.members.length + "名）：</strong>" + escapeHtml(namesSummary);
     syncPaymentPanels();
+    isPaying = false;
+    const payBtnForModal = document.getElementById("confirmPayBtn");
+    if (payBtnForModal && !isReportUnlocked) payBtnForModal.disabled = false;
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1475,20 +2852,29 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
+    const payBtnGuard = document.getElementById("confirmPayBtn");
+    if (isPaying || isReportUnlocked || hasVerifiedPayment()) return;
+    if (payBtnGuard && payBtnGuard.disabled) return;
+    if (payBtnGuard) payBtnGuard.disabled = true;
+    function releasePayGuard() {
+      isPaying = false;
+      if (payBtnGuard) payBtnGuard.disabled = false;
+    }
+    /*PAY_GUARD_SET*/
     const errMsg = validateRoster();
     if (errMsg || !currentReportData) {
+      if (errMsg) setValidationAlert(errMsg);
       alert(errMsg || "先にグループ相性をプレビューしてください。");
-      return;
+      releasePayGuard(); return;
     }
     const nowSig = buildSignatureFromMembers(rosterState);
     if (nowSig !== currentReportData.sig) {
       lockUnlockedReportDueToChange();
-      return;
+      releasePayGuard(); return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("デジタル提供および返金の条件に同意してください。");
-      return;
+      releasePayGuard(); return;
     }
 
     let pwVal = "";
@@ -1500,7 +2886,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("16桁のカード番号、有効期限、暗証番号の先頭2桁（テスト 00）を入力してください。");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
     } else if (selectedPayMethod === "EASY_PAY") {
@@ -1508,14 +2894,14 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("暗証番号の先頭2桁（テスト 00）を入力してください。");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = "スマホ決済 (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("暗証番号の先頭2桁（テスト 00）を入力してください。");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = selectedPayMethod === "VIRTUAL_ACCOUNT"
         ? document.getElementById("generatedVirtualAccount").innerText
@@ -1524,7 +2910,7 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("テスト用暗証番号の先頭は 00 です。00 を入力してください。");
-      return;
+      releasePayGuard(); return;
     }
 
     isPaying = true;
@@ -1554,8 +2940,6 @@
     unlockReportUI(true);
     alert("お支払いが完了しました（" + formatPrice(dueAmount) + "）。グループ相性の詳細がすべて表示されました。");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
     syncPriceUI();
   }
 
@@ -1586,7 +2970,7 @@
       titleEl.innerText = "利用規約（바이트빈）";
       bodyEl.innerText =
         "第1条（目的）\n本規約は、바이트빈（ByteBean、以下「当社」）が提供するグループ相性鑑定サービスの利用条件を定めるものです。\n\n" +
-        "第2条（サービスおよび料金）\n1. グループ相性鑑定は3〜6名を対象とし、料金は3名 ¥2,000、4名 ¥2,500、5名 ¥3,000、6名 ¥3,500です。画面上の結果とダウンロードできる1枚まとめPDFをお届けします。\n2. 鑑定は会話のきっかけとしての参考情報であり、専門のカウンセリングや法律・金融の助言に代わるものではありません。\n\n" +
+        "第2条（サービスおよび料金）\n1. グループ相性鑑定は3〜6名を対象とし、料金は3名 ¥2,000、4名 ¥2,500、5名 ¥3,000、6名 ¥3,500です。画面上の結果とダウンロードできる記念PDFをお届けします。\n2. 鑑定は会話のきっかけとしての参考情報であり、専門のカウンセリングや法律・金融の助言に代わるものではありません。\n\n" +
         "第3条（キャンセル・返金）\nオーダーメイドのデジタル鑑定を閲覧する前はキャンセルのご相談を承ります。閲覧・提供後は、関連する消費者法制に基づき返金が制限される場合がありますが、二重決済・決済エラー・システム障害の場合はこの限りではありません。\n\n" +
         "第4条（お問い合わせ）\n바이트빈（ByteBean）・bytebean.contact@gmail.com・010-9878-9918";
     } else {
@@ -1603,6 +2987,37 @@
     document.getElementById("policyModal").style.display = "none";
   }
 
+  function handleAnyFormInputChange() {
+    if (!isReportUnlocked) return;
+    lockUnlockedReportDueToChange();
+  }
+
+  function attachFormRelockListeners() {
+    const ids = ["cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el || typeof el.addEventListener !== "function") return;
+      el.addEventListener("input", handleAnyFormInputChange);
+      el.addEventListener("change", handleAnyFormInputChange);
+    });
+    if (document.querySelectorAll) {
+      document.querySelectorAll("input, select, textarea").forEach(function (el) {
+        if (!el || typeof el.addEventListener !== "function") return;
+        el.addEventListener("input", handleAnyFormInputChange);
+        el.addEventListener("change", handleAnyFormInputChange);
+      });
+    }
+    const membersContainerEl = document.getElementById("membersContainer");
+    if (membersContainerEl) {
+      membersContainerEl.addEventListener("input", function () {
+        if (isReportUnlocked) lockUnlockedReportDueToChange();
+      });
+      membersContainerEl.addEventListener("change", function () {
+        if (isReportUnlocked) lockUnlockedReportDueToChange();
+      });
+    }
+  }
+
   window.addEventListener("DOMContentLoaded", function () {
     syncPriceUI();
     renderRosterCards();
@@ -1610,9 +3025,12 @@
 
     document.getElementById("addMemberBtn").addEventListener("click", addMember);
     document.getElementById("previewBtn").addEventListener("click", runPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    attachFormRelockListeners();
+    document.getElementById("groupAgeConfirmCancelBtn").addEventListener("click", focusBackToRosterInput);
+    document.getElementById("groupAgeConfirmOkBtn").addEventListener("click", confirmGroupAgeAndOpenPayModal);
     document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
     document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadGroupOnePagePdf);

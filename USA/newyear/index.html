@@ -37,6 +37,7 @@
   .locked-content h4:first-child { margin-top: 0; }
   .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
   .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .locked-content p.ref-disclaimer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e6dff0; font-size: 12px; line-height: 1.6; color: #7a7a7a; text-align: center; }
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
   .month-list { margin: 8px 0 12px; padding-left: 18px; font-size: 13px; color: #333; }
@@ -75,7 +76,7 @@
     <div class="row-2">
       <div class="field">
         <label for="userName">Name or Nickname</label>
-        <input type="text" id="userName" maxlength="30" placeholder="e.g., Taylor">
+        <input type="text" id="userName" maxlength="20" placeholder="e.g., Taylor">
       </div>
       <div class="field">
         <label for="gender">Gender</label>
@@ -112,7 +113,7 @@
         </select>
       </div>
     </div>
-    <div class="helper-note">All fields are required. Detailed readings are restricted for ages 17 and under.</div>
+    <div class="helper-note">All fields are required. Detailed readings are restricted for users under age 17.</div>
     <div class="error-banner" id="inputErrorBanner" role="alert"></div>
     <button type="button" class="btn-primary" id="previewBtn">Preview 2027 Reading</button>
   </div>
@@ -124,8 +125,8 @@
     <div class="meta-line" id="metaText"></div>
 
     <div class="restricted-box" id="restrictedBox">
-      <h3>Age Restriction Notice (17 &amp; Under)</h3>
-      <p>Detailed 2027 readings are not available for users aged 17 or younger.</p>
+      <h3>Age Restriction Notice (Under Age 17)</h3>
+      <p>Detailed 2027 readings are not available for users under age 17.</p>
     </div>
 
     <div id="normalReportWrap">
@@ -156,7 +157,7 @@
         <div class="unlocked-details">
           <p id="detailHealth"></p>
           <div class="one-sheet-card">
-            <div class="one-sheet-title" id="oneSheetTitle">2027 Reading One-Page Summary</div>
+            <div class="one-sheet-title" id="oneSheetTitle">2027 Reading Key Summary</div>
             <div class="one-sheet-row" id="sheetOverall"></div>
             <div class="one-sheet-row" id="sheetWindows"></div>
             <div class="one-sheet-row" id="sheetLove"></div>
@@ -164,6 +165,7 @@
             <div class="one-sheet-row" id="sheetHealth"></div>
           </div>
         </div>
+        <p class="ref-disclaimer" id="refDisclaimer">This reading is for reference only. Please make important decisions using your own judgment.</p>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
@@ -172,7 +174,7 @@
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Save Souvenir PDF</button>
       </div>
     </div>
   </div>
@@ -220,122 +222,200 @@
   const ZODIAC = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
   const ELEMENTS = ["Wood","Fire","Earth","Metal","Water"];
 
-  const HEADLINES = [
-    "Prune obligations early, then press your advantage after spring.",
-    "Build quiet leverage in Q1 and let visible payoffs arrive in late summer.",
-    "Tighten your boundaries first; 2027 rewards subtraction over noise.",
-    "Slow down in the opening stretch so you can close decisively in autumn.",
-    "Turn finished work into pricing power instead of chasing every lead.",
-    "Protect cash discipline in winter, then expand where proof already exists."
+  /* ==================== 2027 EN 개인화 풀이 엔진 (오행·일간·신강약 기반 구체화) ==================== */
+  const NY_ELS = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const NY_OHANG_BY_GAN = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  const NY_OHANG_BY_JI = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+  const NY_JI_MAIN_GAN = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  const NY_SAENG = [1, 2, 3, 4, 0];
+  const NY_GEUK = [2, 3, 4, 0, 1];
+  const NY_SAENG_BY = [4, 0, 1, 2, 3];
+  const NY_GEUK_BY = [3, 4, 0, 1, 2];
+  const NY_JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+  const NY_GAN_SHORT = ["Jia Wood (甲木)", "Yi Wood (乙木)", "Bing Fire (丙火)", "Ding Fire (丁火)", "Wu Earth (戊土)", "Ji Earth (己土)", "Geng Metal (庚金)", "Xin Metal (辛金)", "Ren Water (壬水)", "Gui Water (癸水)"];
+  const NY_GAN_IMG = ["a tall, straight tree", "a climbing vine", "the bright overhead sun", "a small warm candle flame", "a broad, heavy mountain", "a well-kept field", "formed steel", "a fine clear gem", "a deep wide river", "quiet morning dew"];
+  const NY_TIMES = ["morning hours (6–8 am)", "late morning (9–11 am)", "early afternoon (1–3 pm)", "evening hours (6–8 pm)", "night hours (9–11 pm)"];
+  const NY_SEASON = ["deep winter", "late winter", "early spring", "mid-spring", "late spring", "early summer", "high summer", "late summer", "early autumn", "mid-autumn", "late autumn", "early winter"];
+  const NY_SEASON_FOOD = ["cabbage and radish", "spinach and shepherd's purse", "shepherd's purse and wild garlic", "wild greens and strawberries", "water parsley and cabbage", "cucumber and lettuce", "tomatoes and eggplant", "corn and peaches", "mushrooms and sweet potato", "apples and pears", "pumpkin and spinach", "tangerines and radish"];
+  const NY_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const NY_HOUR_TIP = [
+    "born in the Rat hour (11pm–1am), wind down earlier and dim bright light at that time.",
+    "born in the Ox hour (1–3am), keep the room cool if you wake in the small hours.",
+    "born in the Tiger hour (3–5am), take four slow breaths before going back to sleep.",
+    "born in the Rabbit hour (5–7am), an early start suits you — get 10 minutes of daylight.",
+    "born in the Dragon hour (7–9am), rising within that window steadies your morning.",
+    "born in the Snake hour (9–11am), your energy peaks late morning — sleep well the night before.",
+    "born in the Horse hour (11am–1pm), sleepiness dips midday — keep naps under 15 minutes.",
+    "born in the Goat hour (1–3pm), a 10-minute walk after lunch resets your afternoon.",
+    "born in the Monkey hour (3–5pm), schedule your rhythm around a late-afternoon lift.",
+    "born in the Rooster hour (5–7pm), finishing dinner early makes sleep easier.",
+    "born in the Dog hour (7–9pm), wrapping up activity by then deepens your night.",
+    "born in the Pig hour (9–11pm), winding down in that window suits you best."
   ];
+  const NY_GAN_BAL_TRAIT = [
+    "the urge to take on too many plans", "quiet worries that tighten your neck", "heat that lingers past sunset", "sharpness to small light and sound", "a heavy, slow feeling in the body",
+    "a bloated, uneven appetite", "shallow breath and dry air", "light sleep and tuned-up senses", "thoughts that run on late at night", "cold hands and feet"
+  ];
+  const NY_GAN_SLEEP_TRAIT = [
+    "waking before dawn with a busy mind", "worries that climb into bed with you", "daytime heat that stays into the night", "sleep that thins at the smallest light", "daytime thoughts that follow you to bed",
+    "a heavy stomach when dinner runs late", "sleep broken by dry air", "sleep that thins at small sounds", "thoughts that flow on like water", "cold feet that slow sleep"
+  ];
+  const NY_GAN_FOOD_TRAIT = [
+    "a habit of skipping breakfast", "a habit of settling for cold food", "a habit of eating hot spicy food too fast", "a habit of letting coffee and sweets replace dinner", "a habit of eating at uneven times",
+    "a habit of craving sweets and flour snacks", "a habit of eating dry food and forgetting water", "a habit of craving spicy food and fried dishes", "a habit of leaning on soup and salty sides", "a habit of reaching for cold drinks and cold dairy"
+  ];
+  const NY_GAN_HABIT_TRAIT = [
+    "a habit of piling on several plans at once", "a habit of putting other people's tasks before your own exercise", "a habit of letting sweaty workouts run long", "a habit of sticking to one routine too long", "a habit of staying seated once you sit",
+    "a habit of sitting still after meals", "a habit of chasing heavier weights and faster speeds", "a habit of getting pulled deep into rhythmic workouts", "a habit of letting thoughts crowd out movement", "a habit of moving less as the body cools"
+  ];
+  const NY_OVER_BAL = ["plans branch out faster than you can finish them", "daytime heat lingers past sundown", "thoughts settle heavily in the body", "breath gets shallow and the air feels dry", "thoughts keep flowing and the body feels cold and heavy"];
+  const NY_UNDER_BAL = ["the body stiffens and is slow to open in the morning", "the inner warmth runs low and energy dips", "meals drift off schedule and your center wobbles", "breath is shallow and skin feels dry", "hands and feet cool and sleep runs late"];
+  const NY_OVER_SLEEP = ["plans keep the mind up late", "residual heat makes sleep shallow", "thoughts turn heavy and you toss in bed", "dry air keeps breaking your sleep", "flowing thoughts keep you awake late"];
+  const NY_UNDER_SLEEP = ["you wake stiff and unrefreshed", "late light delays your sleep rhythm", "hunger pulls you to snacks before bed", "a dry nose and throat make the bed feel sharp", "cold feet make falling asleep slow"];
+  const NY_OVER_FOOD = ["you rush meals between plans", "you eat spicy food in a hurry", "meals run late and portions grow", "you eat dry food and forget water", "soup and salty dishes call louder"];
+  const NY_UNDER_FOOD = ["morning energy rises slowly", "the stomach feels cold and low", "three meals wobble off schedule", "the mouth dries and the table feels dry", "the body cools and hunger returns at night"];
+  const NY_OVER_HABIT = ["you add workouts faster than you recover", "you keep the body warm late into the evening", "sitting stretches long", "you push too hard on weights", "thinking crowds out movement"];
+  const NY_UNDER_HABIT = ["it is hard to open the body in the morning", "it is hard to work up a light sweat", "skipped walks leave you bloated", "too little long-breath cardio leaves breathing shallow", "weak legs make stairs feel steep"];
+  const NY_MIN_FOOD = ["leafy greens and fresh fruit", "red vegetables and warm tea", "mixed-grain rice, pumpkin and sweet potato", "pear, radish and bellflower root", "black beans, seaweed and black sesame"];
 
-  const ARC_OPENERS = [
-    "In 2027, the smartest move is clearing old commitments before taking on new weight.",
-    "Early 2027 sets a measured tone where quiet pruning beats loud announcements.",
-    "Expect your sharpest leverage this year to arrive after spring routines settle.",
-    "This year favors clean boundaries first, then decisive follow-through in the second half.",
-    "Rather than forcing an instant pivot, 2027 rewards turning finished work into proof.",
-    "A steadier calendar in 2027 gives you room to negotiate from strength instead of urgency."
-  ];
+  const NY_OVER_BAL2 = ["too many open loops keep the body wired", "daytime heat stays in the system past sunset", "the body carries a heavy, slow weight", "the air feels dry and breath stays shallow", "the system cools down and slows right down"];
+  const NY_UNDER_BAL2 = ["stiff mornings make the body slow to open", "inner warmth dips and motivation thins", "meal times slip and balance wobbles", "breath goes shallow and skin feels tight", "extremities chill and bedtime slips later"];
+  const NY_OVER_SLEEP2 = ["late-night plans keep the mind spinning", "leftover heat makes sleep light", "a heavy head keeps you turning over", "dry air keeps waking you up", "a busy mind runs on into the night"];
+  const NY_UNDER_SLEEP2 = ["mornings feel stiff and unrefreshed", "late light pushes your rhythm back", "pre-bed snacking creeps in", "a dry throat makes the bed uncomfortable", "cold feet slow down sleep"];
+  const NY_OVER_FOOD2 = ["meals get rushed between plans", "spicy food goes down too fast", "dinners drift late and portions grow", "dry meals come with too little water", "salty soups keep calling"];
+  const NY_UNDER_FOOD2 = ["mornings start on low fuel", "the stomach feels cool and flat", "three meals slide out of rhythm", "the mouth dries and meals feel dry", "the body cools and night hunger returns"];
+  const NY_OVER_HABIT2 = ["workouts pile up faster than recovery", "the body stays warm too late", "sitting stretches longer than planned", "weights get pushed too hard", "thinking crowds out moving"];
+  const NY_UNDER_HABIT2 = ["mornings feel stiff and hard to open", "working up a light sweat is hard", "skipped walks leave the belly heavy", "long-breath cardio is too rare", "stairs feel steeper than they should"];
+  const NY_ALT_PICK = function (seed, key, a, b) { return (nyIndex(seed + "|alt|" + key, 2) === 0 ? a : b); };
 
-  const ARCS = [
-    "The first quarter of 2027 favors auditing commitments and clearing half-finished tasks. Once May approaches, decision-making gets cleaner and a practical opening holds.",
-    "Expect a deliberate start where small administrative corrections prevent bigger friction later. By late summer, people who already know your standards become your strongest allies.",
-    "Rather than forcing a dramatic pivot in January, treat early 2027 as calibration. The second half brings stronger traction for projects and relationships with clear terms.",
-    "You will feel less tolerance for vague arrangements this year. Setting expectations upfront early in 2027 frees up real bandwidth for your highest-margin move in Q3.",
-    "Early 2027 rewards quiet finishing over loud launches. Closing old loops before mid-year lets you enter autumn with clean leverage and fewer distractions.",
-    "Your sharpest gains in 2027 come from sequencing: stabilize routines in the opening months, test one focused bet in spring, and consolidate after August."
-  ];
-
-  const LOVE_POOL = [
-    "In 2027, consistency matters far more than chemistry spikes. Low-pressure introductions outperform dating-app marathons.",
-    "Your standards sharpen noticeably this year, which may make early-year dating feel quiet before summer warms up.",
-    "Expect fewer mixed signals once you stop over-interpreting delays. Shared routines anchor the year best.",
-    "Relationship tension in 2027 usually traces back to unstated schedules; settle logistics early.",
-    "Warmth grows fastest through unhurried check-ins rather than grand gestures in the first half.",
-    "Honest boundaries filter out mismatched timing early, leaving room for calmer autumn conversations."
-  ];
-
-  const WEALTH_CORE = [
-    "Treat 2027 as a margin-first year: trim recurring leaks before adding new software or fixed costs.",
-    "Cash flow arrives in stepped waves rather than a flat climb, so keep reserves liquid between payouts.",
-    "Your strongest financial edge in 2027 comes from simplifying offers and closing lingering receivables.",
-    "Avoid chasing noisy side bets; steady reinvestment into your highest-converting channel compounds faster.",
-    "Q1–Q2 rewards auditing contracts, pricing tiers, and billing cycles before autumn volume picks up.",
-    "Document proof of results early—2027 pays premiums for verifiable outcomes over broad promises."
-  ];
-
-  const WEALTH_EMPLOYEE = [
-    "For employees: track measurable wins monthly so you enter mid-year or annual reviews with hard numbers, not vague effort.",
-    "For employees: volunteer to fix one recurring team bottleneck—visible ownership positions you for stronger pay bands or better scope.",
-    "For employees: lock in role expectations in writing before absorbing extra duties after reorganizations.",
-    "For employees: compare total compensation (bonus, flexibility, commute cost) rather than headline base salary alone.",
-    "For employees: invest time in one portable skill that directly cuts manual work for your department.",
-    "For employees: automate routine reporting early in the quarter so you free up capacity for higher-visibility projects."
-  ];
-
-  const WEALTH_BUSINESS = [
-    "For business owners & freelancers: standardize your core package, collect deposits upfront, and drop low-margin custom requests.",
-    "For business owners & freelancers: review vendor renewals 30 days early and test a modest price lift on your top-performing offer.",
-    "For business owners & freelancers: separate tax and reserve accounts so seasonal dips never interrupt marketing or fulfillment.",
-    "For business owners & freelancers: prioritize repeat buyers and referral loops over expensive cold ad experiments.",
-    "For business owners & freelancers: write clear revision limits into every scope so scope creep does not quietly erase profits.",
-    "For business owners & freelancers: cut underperforming SKUs or retainers by summer and double down on what already sells cleanly."
-  ];
-
-  const OPENING_SENTENCES = [
-    "Greenlight client proposals and lock in pricing terms before mid-month.",
-    "Lean into visibility, warm introductions, and partnership pitches.",
-    "Negotiate renewals, scope upgrades, and retainer schedules while momentum is high.",
-    "Publish flagship work, run live demos, and convert warm leads.",
-    "Expand distribution channels and test a focused offer with real buyers.",
-    "Schedule executive reviews, team alignment sessions, and hiring calls.",
-    "Turn travel or event appearances into follow-up contracts.",
-    "Collect overdue invoices, close pending orders, and clear open quotes.",
-    "Launch educational assets, workshops, or referral incentives.",
-    "Raise rates on proven packages and highlight recent case studies.",
-    "Bundle complementary services into higher-value agreements.",
-    "Settle year-end accounts early and lock in next year's priorities."
-  ];
-
-  const CAUTION_SENTENCES = [
-    "Audit auto-renewals, SaaS seats, and fine print before approving spend.",
-    "Double-check bookings, cancellation rules, and transit buffers before traveling.",
-    "Hold signatures until deliverables, ownership, and revisions are written down.",
-    "Wait 48 hours before buying gear or committing to non-refundable upgrades.",
-    "Verify tax reserves, withholding estimates, and filing deadlines early.",
-    "Avoid locking group commitments while schedules are still shifting.",
-    "Inspect quotes for hidden setup, shipping, or onboarding fees.",
-    "Trim low-value meetings and defend an uninterrupted afternoon block.",
-    "Confirm permits, compliance checks, and platform rules before publishing.",
-    "Skip informal loans, verbal IOUs, or uncollateralized guarantees.",
-    "Test links, back up files, and verify recipients before sending.",
-    "Cap holiday outlays and leave breathing room between back-to-back events."
-  ];
-
-  const MIXED_SENTENCES = [
-    "Clear inbox backlogs first, then negotiate final terms in the back half.",
-    "Cut low-margin chores early, then book high-stakes outreach later.",
-    "Fix workflow bottlenecks in week one before scaling ad spend.",
-    "Collect early feedback, then finalize edits once objections surface.",
-    "Reconcile receipts early and save major calls for the final stretch.",
-    "Review conversion metrics first, then expand only the top channel.",
-    "Handle routine upkeep early and hold bold launches for later.",
-    "Align stakeholders quietly first, then announce updates after mid-month.",
-    "Organize documentation early before opening new client capacity.",
-    "Run small pilots first, then commit budget after proof lands.",
-    "Close support tickets early and renegotiate terms in the second half.",
-    "Wrap lingering tasks early and map next-quarter goals late."
-  ];
-
-  const HEALTH_POOL = [
-    "Guard sleep consistency and lower-back mobility during heavy screen weeks.",
-    "Watch stress-skipping meals and jaw tension; short daylight walks reset focus.",
-    "Prioritize hydration, stretching, and an earlier wind-down window before travel.",
-    "Keep recovery non-negotiable after intense sprints to prevent burnout.",
-    "Protect eye strain and neck posture with hourly standing breaks.",
-    "Steady evening routines and light core work keep stamina even through Q4."
-  ];
+  const NY_TAG = "e9";
+  function nySeed(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function nyRng(seedStr) {
+    let s = nySeed(seedStr);
+    return function () {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function nyIndex(seedStr, n) { return Math.floor(nyRng(seedStr)() * n) % n; }
+  function nyPick(seedStr, arr) { return arr[nyIndex(seedStr, arr.length)]; }
+  function nyFill(tpl, vars) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m;
+    });
+  }
+  function nyOrd(n) {
+    const t = n % 100;
+    if (t >= 11 && t <= 13) return n + "th";
+    if (n % 10 === 1) return n + "st";
+    if (n % 10 === 2) return n + "nd";
+    if (n % 10 === 3) return n + "rd";
+    return n + "th";
+  }
+  function nyTenGod(dGan, targetGan) {
+    const me = NY_OHANG_BY_GAN[dGan];
+    const tg = NY_OHANG_BY_GAN[targetGan];
+    const same = (dGan % 2) === (targetGan % 2);
+    if (tg === me) return same ? "Peer" : "Rival";
+    if (NY_SAENG[me] === tg) return same ? "Expression" : "Output";
+    if (NY_GEUK[me] === tg) return same ? "Indirect Wealth" : "Direct Wealth";
+    if (NY_SAENG_BY[me] === tg) return same ? "Indirect Resource" : "Direct Resource";
+    if (NY_GEUK_BY[me] === tg) return same ? "Pressure" : "Authority";
+    return "";
+  }
+  function nyComputeSaju(dateStr, hourVal) {
+    const parts = String(dateStr).split("-").map(Number);
+    const y = parts[0], m = parts[1], d = parts[2];
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+    const jDay = NY_JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+    const isHourUnknown = (hourVal === "unknown" || hourVal === "" || hourVal === undefined || hourVal === null);
+    let hourNum = 6;
+    if (!isHourUnknown) {
+      hourNum = parseInt(hourVal, 10);
+      if (isNaN(hourNum)) hourNum = 6;
+      hourNum = ((hourNum % 12) + 12) % 12;
+    }
+    const hGan = ((dGan % 5) * 2 + hourNum) % 10;
+    const stems = isHourUnknown ? [yGan, mGan, dGan] : [yGan, mGan, dGan, hGan];
+    const jis = isHourUnknown ? [yJi, mJi, dJi] : [yJi, mJi, dJi, hourNum];
+    const counts = [0, 0, 0, 0, 0];
+    for (let i = 0; i < stems.length; i++) counts[NY_OHANG_BY_GAN[stems[i]]] += 1;
+    for (let j = 0; j < jis.length; j++) counts[NY_OHANG_BY_JI[jis[j]]] += 1;
+    const me = NY_OHANG_BY_GAN[dGan];
+    const support = counts[me] + counts[NY_SAENG_BY[me]];
+    const drain = counts[NY_SAENG[me]] + counts[NY_GEUK[me]] + counts[NY_GEUK_BY[me]];
+    const strength = support > drain ? "Strong" : (drain > support ? "Gentle" : "Balanced");
+    let maxEl = 0, minEl = 0;
+    for (let k = 0; k < 5; k++) {
+      if (counts[k] > counts[maxEl]) maxEl = k;
+      if (counts[k] < counts[minEl]) minEl = k;
+    }
+    const isEven = counts[maxEl] === counts[minEl];
+    if (isEven) { maxEl = me; minEl = me; }
+    return {
+      y: y, m: m, d: d, yGan: yGan, yJi: yJi, mGan: mGan, mJi: mJi, dGan: dGan, dJi: dJi,
+      hGan: hGan, hourNum: hourNum, isHourUnknown: isHourUnknown, counts: counts, me: me,
+      support: support, drain: drain, strength: strength, maxEl: maxEl, minEl: minEl, isEven: isEven,
+      letters: stems.length + jis.length
+    };
+  }
+  function nyMonthPillar(year, month) {
+    const yGan = ((year - 4) % 10 + 10) % 10;
+    const mJi = month % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (month >= 2) ? (month - 2) : (month + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    return { gan: mGan, ji: mJi };
+  }
+  function nyPickSpaced(sorted, count, accept, excludeAbs) {
+    const picked = [];
+    const blocked = (excludeAbs || []).slice();
+    const usedAbs = [];
+    for (let i = 0; i < sorted.length && picked.length < count; i++) {
+      const m = sorted[i];
+      if (!accept(m)) continue;
+      const abs = m.year * 12 + m.month;
+      if (blocked.indexOf(abs) !== -1) continue;
+      let tooClose = false;
+      for (let k = 0; k < usedAbs.length; k++) { if (Math.abs(usedAbs[k] - abs) < 2) { tooClose = true; break; } }
+      if (tooClose) continue;
+      picked.push(m); usedAbs.push(abs);
+    }
+    if (picked.length < count) {
+      for (let i = 0; i < sorted.length && picked.length < count; i++) {
+        const m = sorted[i];
+        if (!accept(m)) continue;
+        if (picked.indexOf(m) !== -1) continue;
+        if (blocked.indexOf(m.year * 12 + m.month) !== -1) continue;
+        picked.push(m);
+      }
+    }
+    picked.sort(function (a, b) { return (a.year - b.year) || (a.month - b.month); });
+    return picked;
+  }
 
   const COLORS = [
     "Deep Slate Blue","Forest Sage","Warm Terracotta","Muted Charcoal","Soft Amber","Brushed Pewter",
@@ -359,6 +439,7 @@
   let currentReport = null;
   let paidRecordsBySig = loadPaidMap();
   let isUnlocked = false;
+  let isPaying = false;
 
   function loadPaidMap() {
     try {
@@ -402,6 +483,56 @@
   function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+  /* Name validation: block names with no letters (digits/symbols only) */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "Please include at least one letter in the name.";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "Please keep your name or nickname to 20 characters or fewer.";
+  const NAME_BLOCKED_ERROR = "The name contains characters or patterns that are not allowed (<, >, @, script, or an email address).";
+  const NAME_SPACES_ONLY_ERROR = "Please enter a name with at least one letter, not spaces only.";
+  const NAME_REQUIRED_ERROR = "Please enter your name or nickname.";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M", "N"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (raw.length > 0 && trimmed === "") return NAME_SPACES_ONLY_ERROR;
+    if (trimmed === "") return NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "Please select a valid gender from the list.";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "Please select a valid calendar type from the list.";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "Please select a valid birth time from the list.";
+    }
+    return "";
+  }
+  function releasePayButton() {
+    const btn = document.getElementById("confirmPayBtn");
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "Confirm $20 Payment";
+    }
+  }
+
   function readInput() {
     return {
       name: (document.getElementById("userName").value || "").trim(),
@@ -422,12 +553,67 @@
     el.style.display = "none";
   }
 
-  function isUnder18(dateStr) {
-    const [y, m, d] = dateStr.split("-").map(Number);
+  function isValidCalendarDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function getBirthDateInputError(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return "Please enter a valid birth date before previewing.";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!m) return "Please enter the birth date as year-month-day (for example, 1990-02-22).";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900) return "Please enter a birth date on or after January 1, 1900.";
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    if (!(dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da)) {
+      return "This date does not exist on the calendar. Please check your birth date.";
+    }
     const now = new Date();
-    let age = now.getFullYear() - y;
-    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
-    return age <= 17;
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (dt.getTime() > todayUtc) {
+      return "Future dates cannot be used as a birth date. Please enter today or an earlier date.";
+    }
+    return "";
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return false;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  /* ==================== Age-aware wording (17-19 / 70+) ==================== */
+  function computeAgeYears(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return 0;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+    return age;
+  }
+  function getAgeGroup(dateStr) {
+    const a = computeAgeYears(dateStr);
+    if (a >= 70) return "senior";
+    if (a >= 17 && a <= 19) return "youth";
+    return "adult";
   }
 
   function pickUniqueSentence(pool, seedHash, usedSet, fallbackIdx) {
@@ -442,66 +628,602 @@
     return pool[fallbackIdx % pool.length];
   }
 
+  function nyJoin(arr) {
+    if (!arr || !arr.length) return "";
+    if (arr.length === 1) return arr[0];
+    if (arr.length === 2) return arr[0] + " and " + arr[1];
+    return arr.slice(0, -1).join(", ") + ", and " + arr[arr.length - 1];
+  }
+  function nyCap(s) { s = String(s || ""); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
   function buildReport(inp) {
-    const key = [inp.birthDate, inp.birthHour, inp.gender].join("|");
-    const rMain = rngFrom("main|" + key);
-    const rArcOpen = rngFrom("arcOpen|" + key + "|" + inp.birthDate);
-    const rArc = rngFrom("arc|" + key);
-    const rLove = rngFrom("love|" + key);
-    const rWCore = rngFrom("wCore|" + key);
-    const rWEmp = rngFrom("wEmp|" + key + "|" + inp.birthDate);
-    const rWBiz = rngFrom("wBiz|" + key + "|" + inp.birthHour);
-    const rHealth = rngFrom("health|" + key);
-    const rColor = rngFrom("color|" + key + "|" + inp.birthHour);
-    const rItem = rngFrom("item|" + key);
     const [y, m, d] = inp.birthDate.split("-").map(Number);
+    const saju = nyComputeSaju(inp.birthDate, inp.birthHour);
+    const ageGroup = getAgeGroup(inp.birthDate);
+    const me = saju.me, maxEl = saju.maxEl, minEl = saju.minEl, dGan = saju.dGan, strength = saju.strength;
+    const seed = NY_TAG + "|" + [inp.birthDate, inp.birthHour, inp.gender, dGan].join("|");
+    const bm = m, bd = d;
+    const isM = inp.gender === "M", isF = inp.gender === "F";
+    const vPick = function (salt, arr) { return arr[nyIndex(seed + "|" + salt, arr.length)]; };
+    const pk = function (salt, arr) { return arr[nyIndex(seed + "|" + salt, arr.length)]; };
+    const rArc = function (salt, arr) { return arr[nyIndex(seed + "|arc|" + salt, arr.length)]; };
+    const rLove = function (salt, arr) { return arr[nyIndex(seed + "|love|" + salt, arr.length)]; };
+    const rWealth = function (salt, arr) { return arr[nyIndex(seed + "|wealth|" + salt, arr.length)]; };
+    const rHealth = function (salt, arr) { return arr[nyIndex(seed + "|health|" + salt, arr.length)]; };
 
-    const openings = [];
-    const cautions = [];
-    const usedMonthSentences = new Set();
+    /* 숫자·창(window) 계획 */
+    const screenOff = vPick("off", [45, 60, 90, 120]);
+    const bedTime = vPick("bed", ["around 10 pm", "around 10:30 pm", "around 11 pm", "around 11:30 pm"]);
+    const wakeTime = vPick("wake", ["around 6 am", "around 6:30 am", "around 7 am", "around 7:30 am"]);
+    const sleepHours = strength === "Gentle" ? "8 hours" : (strength === "Balanced" ? "7.5 hours" : "7 hours");
+    const waterL = (({ 0: 1.8, 1: 1.5, 2: 1.6, 3: 1.7, 4: 1.3 })[me] + (strength === "Strong" ? 0.2 : 0.1) + ((bd % 3) * 0.1)).toFixed(1) + "L";
+    const walkMin = vPick("walkmin", [15, 20, 25, 30]);
+    const walkFreq = vPick("walkfreq", [2, 3, 4, 5]);
+    const walkFreqTxt = walkFreq + " times a week";
+    const stretchMin = vPick("stretch", [5, 10, 15]);
+    const dinnerBefore = vPick("dinner", [3, 4]);
+    const napMin = vPick("nap", [10, 15, 20]);
+    const steps = vPick("steps", [6000, 6500, 7000, 7500, 8000]);
+    const breathRep = vPick("breath", [4, 5]);
+    const cutoff = vPick("cutoff", ["1 pm", "2 pm", "3 pm"]);
+    const cutPct = strength === "Strong" ? 30 : (strength === "Balanced" ? 20 : 25);
+    const a = 1 + nyIndex(seed + "|careA", 9);
+    const b = 17 + nyIndex(seed + "|careB", 10);
+    const careShort = nyOrd(a) + " & " + nyOrd(b);
+    const careDays = "the " + careShort + " of each month";
+    const winMin = vPick("win", [5, 10]);
+    const portion = vPick("portion", ["70%", "80%", "75%"]);
+    const mealMin = vPick("meal", [15, 20, 25]);
+    const d1 = NY_WEEKDAYS[nyIndex(seed + "|wdA", 7)];
+    const d2raw = NY_WEEKDAYS[nyIndex(seed + "|wdB", 7)];
+    const d2 = d2raw === d1 ? NY_WEEKDAYS[(NY_WEEKDAYS.indexOf(d1) + 2) % 7] : d2raw;
+    const walkDays = d1 + " & " + d2;
+    const focusDay = NY_WEEKDAYS[nyIndex(seed + "|focus", 7)];
+    const meTime = NY_TIMES[me], maxTime = NY_TIMES[maxEl], minTime = NY_TIMES[minEl];
+    const meSlot = walkDays + ", " + meTime;
+    const minSlot = focusDay + ", " + minTime;
+    const maxSlot = focusDay + ", " + maxTime;
+    const bmSeason = NY_SEASON[bm - 1], bmOpp = ((bm + 5) % 12) + 1;
+    const minFood = NY_MIN_FOOD[minEl];
+    const color = vPick("color", COLORS);
+    const item = vPick("item", ITEMS);
+    const hourWord = saju.isHourUnknown ? "unknown" : "known";
+    const countsShort = "Wood " + saju.counts[0] + ", Fire " + saju.counts[1] + ", Earth " + saju.counts[2] + ", Metal " + saju.counts[3] + ", Water " + saju.counts[4];
+    const gTrait = NY_GAN_BAL_TRAIT[dGan], sleepTrait = NY_GAN_SLEEP_TRAIT[dGan], foodTrait = NY_GAN_FOOD_TRAIT[dGan], habitTrait = NY_GAN_HABIT_TRAIT[dGan];
+    const altPick = function (key, a, b) { return nyIndex(seed + "|alt|" + key, 2) === 0 ? a : b; };
+    const overBal = altPick("ob", NY_OVER_BAL[maxEl], NY_OVER_BAL2[maxEl]), underBal = altPick("ub", NY_UNDER_BAL[minEl], NY_UNDER_BAL2[minEl]);
+    const overSleep = altPick("os", NY_OVER_SLEEP[maxEl], NY_OVER_SLEEP2[maxEl]), underSleep = altPick("us", NY_UNDER_SLEEP[minEl], NY_UNDER_SLEEP2[minEl]);
+    const overFood = altPick("of", NY_OVER_FOOD[maxEl], NY_OVER_FOOD2[maxEl]), underFood = altPick("uf", NY_UNDER_FOOD[minEl], NY_UNDER_FOOD2[minEl]);
+    const overHabit = altPick("oh", NY_OVER_HABIT[maxEl], NY_OVER_HABIT2[maxEl]), underHabit = altPick("uh", NY_UNDER_HABIT[minEl], NY_UNDER_HABIT2[minEl]);
+    const maxName = NY_ELS[maxEl], minName = NY_ELS[minEl], meName = NY_ELS[me];
+    const hh = function (k) { return nyIndex(seed + "|ah|" + k, 1000); };
+    const anchorList = [];
+    for (let k = 0; k < 9; k++) {
+      const am = ((bm - 1 + k * 5 + dGan + bd) % 12) + 1;
+      const ad = 1 + (hh(k) % 27);
+      anchorList.push({ m: am, d: ad });
+    }
+    anchorList.sort(function (a, b) { return a.m - b.m; });
+    const anchorByMonth = {};
+    anchorList.forEach(function (x) { anchorByMonth[x.m] = x.d; });
+    const anchorTxt = anchorList.map(function (x) { return MONTHS[x.m - 1].slice(0, 3) + " " + x.d; }).join(", ");
+    const luckyNums = [];
+    let lseed = 0;
+    while (luckyNums.length < 4 && lseed < 40) {
+      const n = 2 + (hh(20 + lseed) % 48);
+      if (luckyNums.indexOf(n) === -1) luckyNums.push(n);
+      lseed++;
+    }
+    luckyNums.sort(function (a, b) { return a - b; });
+    const luckyTxt = luckyNums.join(", ");
 
-    const monthly = MONTHS.map((month, idx) => {
-      const h = hash(`${key}|m|${idx}|${y}|${m}|${d}`);
-      const roll = (h % 100) / 100;
-      let kind = "Mixed";
-      let pool = MIXED_SENTENCES;
-      if (roll < 0.35) {
-        kind = "Caution";
-        pool = CAUTION_SENTENCES;
-        cautions.push(month);
-      } else if (roll < 0.80) {
-        kind = "Opening";
-        pool = OPENING_SENTENCES;
-        openings.push(month);
+    /* 2027 월운: 조심 3개월·회복 2개월 */
+    const months2027 = [];
+    for (let mm = 1; mm <= 12; mm++) {
+      const mp = nyMonthPillar(2027, mm);
+      const e1 = NY_OHANG_BY_GAN[mp.gan], e2 = NY_OHANG_BY_JI[mp.ji];
+      let cs = 0, os = 0;
+      if (e1 === maxEl) cs += 2;
+      if (e2 === maxEl) cs += 2;
+      if (e1 === minEl) os += 2;
+      if (e2 === minEl) os += 2;
+      if (e1 === me) cs += 0.5;
+      if (e2 === me) cs += 0.5;
+      months2027.push({ year: 2027, month: mm, cs: cs, os: os });
+    }
+    const cautionSorted = months2027.slice().sort(function (a, b) { return (b.cs - a.cs) || (a.month - b.month); });
+    const openingSorted = months2027.slice().sort(function (a, b) { return (b.os - a.os) || (a.month - b.month); });
+    const cautionMonths = nyPickSpaced(cautionSorted, 3, function (x) { return x.cs >= 2; }, []);
+    const cautionAbs = cautionMonths.map(function (x) { return x.year * 12 + x.month; });
+    const openingMonths = nyPickSpaced(openingSorted, 2, function (x) { return x.os >= 2; }, cautionAbs);
+    const cautSet = {}, openSet = {};
+    cautionMonths.forEach(function (x) { cautSet[x.month] = true; });
+    openingMonths.forEach(function (x) { openSet[x.month] = true; });
+    function partOf(month) { return ["early", "mid", "late"][nyIndex(seed + "|part|" + month, 3)]; }
+    function mWin(month) { const p = partOf(month); return (p === "mid" ? "mid-" : p + " ") + MONTHS[month - 1]; }
+    const cautWins = cautionMonths.map(function (x) { return mWin(x.month); });
+    const openWins = openingMonths.map(function (x) { return mWin(x.month); });
+    const cautWin1 = cautWins[0], openWin1 = openWins[0];
+    const cautText = nyJoin(cautWins), openText = nyJoin(openWins);
+    const openings = openingMonths.map(function (x) { return MONTHS[x.month - 1]; });
+    const cautions = cautionMonths.map(function (x) { return MONTHS[x.month - 1]; });
+    const seasonOf = function (month) { return NY_SEASON[month - 1]; };
+
+    /* 월별 흐름 12줄 */
+    const monthList = MONTHS.map(function (monthName, idx) {
+      const mm = idx + 1;
+      const when = (partOf(mm) === "mid" ? "mid-" : partOf(mm) + " ") + monthName;
+      const season = seasonOf(mm);
+      const baseVars = {
+        mon: monthName, when: when, season: season, bedTime: bedTime,
+        maxEl: maxName, minEl: minName, meEl: meName,
+        meTime: meTime, minTime: minTime, maxTime: maxTime, meSlot: meSlot, minSlot: minSlot, maxSlot: maxSlot,
+        walkMin: walkMin, walkFreqTxt: walkFreqTxt, stretch: stretchMin, off: screenOff, waterL: waterL,
+        cut: cutPct, careDays: careDays, careShort: careShort, dinnerBefore: dinnerBefore, cutoff: cutoff,
+        sleepHours: sleepHours, napMin: napMin, winMin: winMin, portion: portion, n: 2 + (dGan % 2),
+        overTrait: (mm % 2 ? overBal : overHabit), underTrait: (mm % 2 ? underBal : underHabit),
+        minFood: minFood
+      };
+      let kind, pool;
+      if (cautSet[mm]) {
+        kind = "Caution"; pool = [
+          "cut {cut}% of plans; stretch {stretch} min in {meSlot}",
+          "walk {walkMin} min; screens off {off} min before bed",
+          "trim {cut}%; drink {waterL}; guard {meSlot}",
+          "ease off {cut}%; caffeine before {cutoff}; bed {bedTime}",
+          "say no to one project; {walkMin}-min walk in {meSlot}",
+          "skip new starts; stretch {stretch} min hourly; {meSlot} rest",
+          "light week: {cut}% fewer plans; {waterL} water; early bed",
+          "{maxEl} heavy — {walkMin}-min walk in {meSlot}; {stretch}-min stretch",
+          "fewer plans; {waterL} water; early night around {bedTime}",
+          "pause new starts; {cut}% lighter week; {walkMin}-min walk in {meSlot}",
+          "keep {meSlot} clear; stretch {stretch} min; log mood on {careShort}"
+        ];
+      } else if (openSet[mm]) {
+        kind = "Opening"; pool = [
+          "start one {minEl} habit in {minSlot}; {walkMin}-min walk",
+          "begin {minEl} routine in {meSlot}; {waterL} water; {stretch}-min stretch",
+          (ageGroup === "youth" ? "study or start a small habit in {meSlot}; {minFood} + {walkMin}-min walk" : (ageGroup === "senior" ? "begin a gentle routine or restart in {meSlot}; {minFood} + {walkMin}-min walk" : "pitch or restart in {meSlot}; {minFood} + {walkMin}-min walk")),
+          "launch in {meSlot}; rest {sleepHours}; review {careShort}",
+          "new {minEl} habit: {walkMin}-min walk {walkFreqTxt}",
+          "{minFood} on the plate; walk {walkMin} min in {minSlot}",
+          "restart in {meSlot}; {waterL} water; 3 deep breaths",
+          "{minEl} opens — begin in {minSlot}; {stretch}-min stretch daily",
+          "fresh start in {meSlot}; {waterL} water; {sleepHours} sleep",
+          "open a {minEl} routine in {meSlot}; {minFood} on the plate",
+          "restart now; {walkMin}-min walk {walkFreqTxt}; review {careShort}"
+        ];
+      } else {
+        const mixed = nyIndex(seed + "|kind|" + mm, 2) === 1;
+        kind = mixed ? "Mixed" : "Steady";
+        pool = mixed ? [
+          "one old task first; nothing new yet",
+          "half the tasks now; re-plan {careShort}",
+          "{maxEl} heavy, {minEl} light — protect {meSlot}",
+          "admin early, one focused bet in {meSlot}",
+          "{waterL} water; {sleepHours} sleep; tidy {n} ends",
+          "important task first in {meSlot}; {walkMin}-min walk",
+          "start nothing new; {walkMin}-min walk in {meSlot}",
+          "steady admin only; {waterL} water; {stretch}-min stretch",
+          "one small finish; {sleepHours} sleep; protect {meSlot}",
+          "hold the line; {minFood} on the plate; {cut}% fewer plans"
+        ] : [
+          "{sleepHours} sleep; {waterL} water; {walkMin}-min walk {walkFreqTxt}",
+          "deep block in {meSlot}; dinner {dinnerBefore} h before bed",
+          "caffeine before {cutoff}; {stretch}-min stretch hourly",
+          "tidy {n} small tasks; hold {sleepHours} sleep",
+          "protect {meSlot}; finish one lingering task",
+          "level pace: {walkMin}-min walk in {meSlot}",
+          "sort, don't launch; {waterL} water; {stretch}-min stretch",
+          "steady pace; {walkMin}-min walk in {meSlot}; {sleepHours} sleep",
+          "one task at a time; {stretch}-min stretch hourly; {waterL} water",
+          "keep {meSlot} for deep work; dinner {dinnerBefore} h before bed"
+        ];
       }
-      const sentence = pickUniqueSentence(pool, h, usedMonthSentences, idx);
-      const d1 = 2 + ((h >>> 16) % 14);
-      const d2 = Math.min(28, d1 + 6 + ((h >>> 20) % 4));
-      return `${month} (days ${d1}–${d2}) — ${kind}: ${sentence}`;
+      const tpl = nyFill(nyPick(seed + "|mo|" + mm + "|" + kind, pool), baseVars);
+      return when + " · " + kind + " · " + careShort + " — " + tpl + ".";
     });
 
-    const color = pick(rColor, COLORS);
-    const item = pick(rItem, ITEMS);
-    const opener = pick(rArcOpen, ARC_OPENERS);
-    const arcBody = pick(rArc, ARCS);
-    const wealthText = `${pick(rWCore, WEALTH_CORE)} ${pick(rWEmp, WEALTH_EMPLOYEE)} ${pick(rWBiz, WEALTH_BUSINESS)}`;
+    /* 종합 아크 */
+    const godGan = nyTenGod(dGan, ((2027 - 4) % 10 + 10) % 10);
+    const godJi = nyTenGod(dGan, NY_JI_MAIN_GAN[((2027 - 4) % 12 + 12) % 12]);
+    const arcBase = {
+      meEl: meName, minEl: minName, maxEl: maxName, ganShort: NY_GAN_SHORT[dGan], ganImg: NY_GAN_IMG[dGan],
+      strength: strength.toLowerCase(), countsShort: countsShort, letters: saju.letters, hourWord: hourWord,
+      sup: saju.support, drain: saju.drain, godGan: godGan, godJi: godJi,
+      cautWin: cautText, openWin: openText, cautWin1: cautWin1, openWin1: openWin1,
+      cut: cutPct, walkMin: walkMin, walkFreqTxt: walkFreqTxt, stretch: stretchMin, waterL: waterL, off: screenOff,
+      meTime: meTime, meSlot: meSlot, minTime: minTime, minSlot: minSlot, careDays: careDays,
+      bmName: MONTHS[bm - 1], bdOrd: nyOrd(bd), bmOppName: MONTHS[bmOpp - 1], bmSeason: bmSeason, sleepHours: sleepHours,
+      dinnerBefore: dinnerBefore, bmOpp: bmOpp, maxSlot: maxSlot, minSlot: minSlot, bedTime: bedTime,
+      cutoff: cutoff, napMin: napMin, winMin: winMin, portion: portion, mealMin: mealMin, steps: steps, breathRep: breathRep,
+      wakeTime: wakeTime, careShort: careShort, maxTime: maxTime, walkFreq: walkFreq
+    };
+    const headline = nyFill(pk("headline", [
+      "Your cleanest opening arrives in {openWin1}; protect {meSlot} and clear about {cut}% of old commitments first.",
+      "2027 rewards quiet subtraction for this {meEl} chart: trim around {cautWin1}, then press in {openWin1} with {meTime} kept free.",
+      "Lead with {meSlot}: your strongest window is {openWin1}, when thinner {minEl} support arrives to steady this {meEl} chart.",
+      "{openWin1} is your clean runway ({meTime}); until then, cut {cut}% of obligations and keep screens off {off} minutes before bed.",
+      "Plan the hard push for {openWin1} in {meSlot}, and keep {cautWin1} light — about {cut}% fewer commitments.",
+      "2027 favors a {meEl} pace: steady {meSlot} habits, a {cut}% cut around {cautWin1}, and a fresh start in {openWin1}.",
+      "A {meEl} chart does best in {meTime} this year, with {cut}% fewer commitments in {cautWin1} and a clean restart in {openWin1}.",
+      "Trim {cut}% around {cautWin1} first; by {openWin1} your {meEl} chart opens up — keep {meSlot} free for what matters."
+    ]), arcBase);
+    const arc1 = nyFill(rArc("s1", [
+      "Born {bmName} {bdOrd} ({letters} characters, birth time {hourWord}), your counts read {countsShort}. Your day master is {ganShort}, {ganImg}, with {sup} supporting and {drain} draining points — a {strength} chart.",
+      "Your {ganShort} day master, {ganImg}, sits on a spread of {countsShort} across {letters} characters. With {sup} support against {drain} draining points, the chart runs {strength}.",
+      "Counts come out {countsShort} over {letters} characters ({hourWord} birth time); your day stem is {ganShort} ({ganImg}), and the balance reads {strength}.",
+      "This is a {ganShort} chart — {ganImg} — with {countsShort} across {letters} characters and a {strength} balance ({sup} supporting, {drain} draining).",
+      "{letters} characters, birth time {hourWord}: your {ganShort} day master ({ganImg}) carries {sup} supporting and {drain} draining points, a {strength} reading.",
+      "Across {letters} characters your elements read {countsShort}; the day stem is {ganShort} ({ganImg}), and {sup} against {drain} makes it {strength}."
+    ]), arcBase);
+    const arc2 = nyFill(rArc("s2", [
+      "2027 is Ding-Wei (丁未): the Ding fire enters as {godGan} and the Wei earth as {godJi} for your {ganShort} day master.",
+      "In 2027's Ding-Wei year, the Ding fire meets your {ganShort} chart as {godGan} while the Wei earth arrives as {godJi}.",
+      "The 2027 Ding-Wei year brings {godGan} through the Ding fire and {godJi} through the Wei earth to your {ganShort} day master.",
+      "2027 (Ding-Wei) sends Ding fire as {godGan} and Wei earth as {godJi} into your {ganShort} chart.",
+      "Your {ganShort} day master meets 2027's Ding-Wei energy as {godGan} from the fire and {godJi} from the earth.",
+      "Ding fire reads as {godGan} and Wei earth as {godJi} in 2027 for a {ganShort} day master."
+    ]), arcBase);
+    const arc3 = nyFill(rArc("s3", [
+      "Expect caution around {cautWin}; a cleaner runway opens in {openWin}. In caution months cut about {cut}% of commitments, and in opening months start one {minEl} habit in {minTime}.",
+      "Your caution windows fall in {cautWin} and your opening windows in {openWin}: trim {cut}% of commitments first, then begin a small {minEl} habit in {minTime}.",
+      "Watch the load in {cautWin} and use {openWin} to start something new in {minTime} — a {walkMin}-minute walk {walkFreqTxt} is enough to begin.",
+      "Plan around two sets of months: ease off in {cautWin} (cut {cut}%) and start fresh in {openWin} with one {minEl} routine in {minTime}.",
+      "Caution months are {cautWin}; opening months are {openWin}. Trim {cut}% first, then build a {minEl} habit in {minTime} with a {walkMin}-minute walk {walkFreqTxt}.",
+      "Use {cautWin} for subtraction — about {cut}% fewer commitments — and {openWin} for one new {minEl} habit in {minTime}."
+    ]), arcBase);
+    const arc4 = nyFill(rArc("s4", [
+      "Born in {bmName} ({bmSeason}), reset routines each {bmName} and {bmOppName}, and keep a check-in on {careDays}.",
+      "Your birth month ({bmName}, {bmSeason}) and birth day ({bdOrd}) point to resetting rhythm in {bmName} and {bmOppName}, with a check-in on {careDays}.",
+      "Every {bmName} and {bmOppName}, adjust your routine one notch; around {careDays} is a good time to log how you feel.",
+      "Being born in {bmName} ({bmSeason}) suggests re-tuning your schedule in {bmName} and {bmOppName}; {careDays} make a good review point.",
+      "Mark {bmName} and {bmOppName} on the calendar for a routine tune-up, and use {careDays} to check your energy — your birth month is {bmName} ({bmSeason}).",
+      "{bdOrd} of {bmName} is your birth day; let {bmName} and {bmOppName} be your reset months and {careDays} your log days."
+    ]), arcBase);
+    const arc5 = nyFill(rArc("s5", [
+      "{meSlot} is your strongest stretch: keep a {walkMin}-minute walk {walkFreqTxt}, stretch {stretch} minutes each hour, and sip {waterL} of water.",
+      "Protect {meSlot} for a {walkMin}-minute walk {walkFreqTxt}; add a {stretch}-minute stretch break every hour and {waterL} of water daily.",
+      "In {meSlot}, get a {walkMin}-minute walk {walkFreqTxt} and a {stretch}-minute stretch; keep screens off {off} minutes before bed.",
+      "Daily basics that suit your chart: a {walkMin}-minute walk {walkFreqTxt} in {meTime}, {stretch} minutes of stretching hourly, {waterL} of water.",
+      "Anchor your week with {meSlot} walks ({walkMin} minutes, {walkFreqTxt}) and {stretch}-minute stretch breaks; keep {waterL} of water within reach.",
+      "Build the day around a {walkMin}-minute walk {walkFreqTxt} in {meSlot}, {stretch} minutes of stretching each hour, and {waterL} of water."
+    ]), arcBase);
+    const arc6 = nyFill(pk("anch", ["Key dates for you: {an}. Lucky numbers: {ln}.", "Dates to keep in view: {an}. Lucky numbers: {ln}.", "Your 2027 anchor dates: {an}. Lucky numbers: {ln}.", "Mark these dates: {an}. Lucky numbers: {ln}."]), { an: anchorTxt, ln: luckyTxt });
+    const arc = arc1 + " " + arc2 + " " + arc3 + " " + arc4 + " " + arc5 + " " + arc6;
+
+    /* 연애 */
+    const loveBase = Object.assign({}, arcBase, {
+      weekDays: walkDays, focusDay: focusDay,
+      loveStyle: [
+        ["slow, consistent contact", "steady small check-ins and honest texts", "clear plans made a week ahead"],
+        ["shared routines and plain talk", "a warm, playful rhythm with clear plans", "small daily rituals and direct words"],
+        ["bright, honest plans and a little play", "open conversation with a playful edge", "fun plans and no guessing games"],
+        ["quiet evenings and small gestures", "calm nights in and thoughtful notes", "slow evenings and little acts of care"],
+        ["long walks and open conversation", "deep talks on long walks", "open talks and unhurried time together"]
+      ][me][nyIndex(seed + "|lstyle", 3)],
+      genderStance: isF ? ["You tend to read mixed signals first, so ask directly instead of guessing", "You notice tone quickly, so name what you need early on", "You pick up on small shifts, so ask a clear question rather than wait"][nyIndex(seed + "|gstance", 3)] : (isM ? ["You tend to over-extend early, so let the other person close the first gap", "You give a lot at first, so keep some space for them to step in", "You move fast early, so let the pace even out"][nyIndex(seed + "|gstance", 3)] : ["You do best when the pace stays mutual", "You thrive when both people set the pace together", "You do best when plans are shared equally"][nyIndex(seed + "|gstance", 3)]),
+      loveAction: ["reply within 48 hours rather than sitting on a message", "plan a 90-minute walk instead of a formal dinner", "keep three low-pressure coffee meets rather than one big night", "state your weekly schedule in the first week", "book a shared class or walk you both enjoy", "send one specific plan instead of a vague maybe", "keep the first two dates short and daytime", "share one small weekly ritual and stick to it"][nyIndex(seed + "|laction", 8)]
+    });
+    const love1 = nyFill(rLove("1", [
+      "As a {meEl} day master, you connect through {loveStyle}. {genderStance}.",
+      "In love, a {meEl} chart wants {loveStyle}. {genderStance}.",
+      "Relationships grow for you through {loveStyle}. {genderStance}.",
+      "Your {meEl} chart pairs best with {loveStyle}. {genderStance}.",
+      "You love through {loveStyle}. {genderStance}.",
+      "A {meEl} heart works through {loveStyle}. {genderStance}."
+    ]), loveBase);
+    const love2 = nyFill(rLove("2", [
+      "Your best window for new introductions is {openWin1} — aim for weekend afternoons or early evenings.",
+      "Try meeting people in {openWin1}, ideally in the evening.",
+      "Avoid forcing talks during {cautWin1}; plan introductions for {openWin1}.",
+      "{openWin1} brings warmer introductions; keep things slower through {cautWin1}.",
+      "Plan new introductions for {openWin1}; keep {cautWin1} for quiet check-ins instead.",
+      "The warmest window for meeting someone is {openWin1} (weekend afternoons work well); through {cautWin1}, keep the pace easy.",
+      "Put first dates in {openWin1}, ideally a weekend afternoon, and let {cautWin1} stay low-key.",
+      "{openWin1} is when introductions land best; aim for a late-afternoon coffee in {meSlot}."
+    ]), loveBase);
+    const love3 = nyFill(rLove("3", [
+      "Use {careDays} for a low-pressure date, and {loveAction}.",
+      "The {careDays} are good for a second date, and {loveAction}.",
+      "Plan a date around {careDays}; {loveAction}.",
+      "Book something low-key around {careDays} and {loveAction}.",
+      "A date on {careDays} sets a calm pace — and {loveAction}.",
+      "Pick a day around {careDays} for a simple plan; {loveAction}.",
+      "Keep a date on {careDays} easy and fun; {loveAction}."
+    ]), loveBase);
+    const love4 = nyCap(rLove("4", strength === "Strong" ? [
+      "keep one evening a week open for yourself so momentum does not crowd out closeness.",
+      "give space first — you do better when the pace is not rushed.",
+      "keep your own rhythm first; closeness follows when you are not over-scheduled.",
+      "schedule one slow evening a week and let the other person lead it."
+    ] : (strength === "Balanced" ? [
+      "steady weekly check-ins suit you better than grand gestures.",
+      "keep a weekly rhythm of small check-ins rather than big gestures.",
+      "set a fixed weekly time to talk and keep it small and regular.",
+      "regularity beats intensity for you this year."
+    ] : [
+      "go slower at first and protect your rest days.",
+      "let things warm up slowly and keep your rest days.",
+      "choose low-pressure daytime dates first and keep your evenings restful.",
+      "let the bond build in small weekly steps."
+    ])));
+    const love = love1 + " " + love2 + " " + love3 + " " + love4;
+
+    /* 재물 */
+    const wealthBase = Object.assign({}, arcBase, {
+      savePct: [10, 12, 15, 18, 20][(dGan + bd) % 5] + "%",
+      budgetDays: 21 + ((dGan + bd) % 3) * 7,
+      raisePct: [5, 7, 8, 10][(dGan + bd) % 4] + "%",
+      wealthStyle: [
+        ["build steadily like a tree — repeat offers beat sudden pivots", "grow in layers — one proven offer at a time", "compound quietly through repeat customers"],
+        ["earn best when you stick to one bright flagship offer", "earn most from one clear, visible offer", "put your energy into a single standout package"],
+        ["steady recurring income suits you better than one-off wins", "recurring income steadies you more than one big sale", "monthly retainers suit you better than one-off deals"],
+        ["tighten pricing and terms and your margin follows", "clean pricing and clear terms lift your margin", "firm terms and tidy pricing do the work for you"],
+        ["follow a few strong channels and let the rest go", "focus on two strong channels and drop the rest", "pick a few channels that convert and ignore the noise"]
+      ][me][nyIndex(seed + "|wstyle", 3)],
+      strengthWealth: strength === "Strong" ? ["keep reinvestment boring and slow", "reinvest slowly and keep it dull", "keep expansion measured and predictable"][nyIndex(seed + "|sw", 3)] : (strength === "Balanced" ? ["keep the split between saving and spending steady", "balance saving and spending week to week", "keep a steady split between save and spend"][nyIndex(seed + "|sw", 3)] : ["protect the reserve before you expand", "build the reserve first, then expand", "keep reserves safe before any growth step"][nyIndex(seed + "|sw", 3)]),
+      genderWealth: isF ? ["As a woman, ask for the number in writing before you say yes.", "As a woman, get the fee confirmed in writing first."][nyIndex(seed + "|gw", 2)] : (isM ? ["As a man, let proof of results — not hours — set your price.", "As a man, price from results, not from hours worked."][nyIndex(seed + "|gw", 2)] : ["Let written proof of results set your price.", "Price from documented results, not effort."][nyIndex(seed + "|gw", 2)]),
+      emp: (ageGroup === "youth"
+        ? ["For students and part-timers:", "If you study or work part-time:", "At school or work:", "As a student:"]
+        : (ageGroup === "senior"
+          ? ["On steady fixed income:", "If you live on steady fixed income:", "With steady fixed income:", "For steady fixed income:"]
+          : ["For employees:", "If you are employed:", "On the job:", "As an employee:"]))[nyIndex(seed + "|emp", 4)],
+      biz: (ageGroup === "youth"
+        ? ["For your own small income:", "If you take on small paid work:", "On your own projects:", "As a young earner:"]
+        : (ageGroup === "senior"
+          ? ["For your own steady work:", "If you take on occasional paid work:", "On the personal projects side:", "As your own manager:"]
+          : ["For business owners:", "If you run a business:", "On the business side:", "As an owner:"]))[nyIndex(seed + "|biz", 4)]
+    });
+    const w1 = nyFill(rWealth("1", [
+      "Money in 2027 favors a {meEl} approach: {wealthStyle}.",
+      "Your {meEl} chart builds value this way: {wealthStyle}.",
+      "Treat 2027 as a margin-first year. {wealthStyleC}.",
+      "Financially, this {meEl} year comes down to one habit: {wealthStyle}.",
+      "In 2027 your {meEl} money style is simple: {wealthStyle}.",
+      "{genderWealth} Keep the money approach {meEl}: {wealthStyle}."
+    ]), Object.assign({}, wealthBase, { wealthStyleC: nyCap(wealthBase.wealthStyle) }));
+    const w2 = nyFill(rWealth("2", ageGroup === "youth" ? [
+      "Put {savePct} of every allowance aside and keep a {budgetDays}-day buffer in reserve.",
+      "Save {savePct} of each allowance, hold a {budgetDays}-day buffer, and review your spending on {careDays}.",
+      "Move {savePct} of every allowance into a reserve that covers {budgetDays} days.",
+      "Auto-transfer {savePct} of each allowance and let {budgetDays} days of expenses sit untouched.",
+      "Set aside {savePct} of each allowance and keep {budgetDays} days of expenses in reserve; review your spending on {careDays}.",
+      "A {budgetDays}-day buffer and {savePct} saved from every allowance keep the year calm; check in on {careDays}."
+    ] : (ageGroup === "senior" ? [
+      "Put {savePct} of every fixed income payment aside and keep a {budgetDays}-day buffer in reserve.",
+      "Save {savePct} of each fixed income payment, hold a {budgetDays}-day buffer, and review your bills on {careDays}.",
+      "Move {savePct} of every fixed income payment into a reserve that covers {budgetDays} days.",
+      "Auto-transfer {savePct} of each fixed income payment and let {budgetDays} days of expenses sit untouched.",
+      "Set aside {savePct} of each fixed income payment and keep {budgetDays} days of expenses in reserve; review your bills on {careDays}.",
+      "A {budgetDays}-day buffer and {savePct} saved from every fixed income payment keep the year calm; check in on {careDays}."
+    ] : [
+      "Put {savePct} of every payout aside and keep a {budgetDays}-day buffer in reserve.",
+      "Save {savePct} of each payout, hold a {budgetDays}-day buffer, and collect receivables on {careDays}.",
+      "Move {savePct} of every payout into a reserve that covers {budgetDays} days.",
+      "Auto-transfer {savePct} of each payout and let {budgetDays} days of expenses sit untouched.",
+      "Set aside {savePct} of each payout and keep {budgetDays} days of expenses in reserve; collect receivables on {careDays}.",
+      "A {budgetDays}-day buffer and {savePct} saved from every payout keep the year calm; invoice on {careDays}."
+    ])), wealthBase);
+    const w3 = nyFill(rWealth("3", ageGroup === "youth" ? [
+      "{emp} keep one small win each month — a class, a project, or a part-time shift all count.",
+      "{emp} take on one visible task this term and write down what you learned.",
+      "{emp} list one study or work skill each month that you can carry forward.",
+      "{emp} keep a simple record of what you finish each month and what it taught you.",
+      "{emp} pick one thing at school or work to improve and note the result.",
+      "{emp} agree on hours and pay in writing before taking on extra work."
+    ] : (ageGroup === "senior" ? [
+      "{emp} log one steady income source each month and review any change calmly.",
+      "{emp} check one letter or statement each month for anything you can trim or cancel.",
+      "{emp} keep a simple list of fixed income and fixed costs, and review it monthly.",
+      "{emp} review automatic payments once a quarter and keep only what you truly use.",
+      "{emp} get the terms in writing before any extra commitment.",
+      "{emp} note one steady win each month — a bill trimmed or a subscription canceled."
+    ] : [
+      "{emp} log one measurable win each month so reviews carry numbers, not effort.",
+      "{emp} volunteer for one visible fix before review season and compare total pay.",
+      "{emp} put role expectations in writing and track one portable skill.",
+      "{emp} write down one measurable win each month and one skill that travels with you.",
+      "{emp} fix one visible bottleneck and bring numbers — not hours — to your review.",
+      "{emp} get scope and pay bands in writing before taking on extra duties."
+    ])), wealthBase);
+    const w4 = nyFill(rWealth("4", ageGroup === "youth" ? [
+      "{biz} review any paid arrangement 30 days early and lift your rate by {raisePct}.",
+      "{biz} drop the tasks that pay least by {openWin1} and ask {raisePct} more for the rest.",
+      "{biz} agree on payment upfront, set revision limits in writing, and test a {raisePct} lift.",
+      "{biz} pick your best small service, ask for payment first, and test a {raisePct} lift.",
+      "{biz} drop the weakest task by {openWin1} and lift your main rate by {raisePct}.",
+      "{biz} confirm terms 30 days early, cap revisions in writing, and test a {raisePct} lift."
+    ] : (ageGroup === "senior" ? [
+      "{biz} review any recurring arrangement 30 days early and lift your rate by {raisePct}.",
+      "{biz} drop the least useful commitment by {openWin1} and test a {raisePct} adjustment.",
+      "{biz} confirm terms upfront, limit changes in writing, and test a {raisePct} lift.",
+      "{biz} keep your best arrangement simple, confirm terms first, and test a {raisePct} lift.",
+      "{biz} drop the weakest arrangement by {openWin1} and adjust your main rate by {raisePct}.",
+      "{biz} review terms 30 days early, cap changes in writing, and test a {raisePct} lift."
+    ] : [
+      "{biz} review renewals 30 days early and raise your top offer by {raisePct}.",
+      "{biz} drop low-margin custom requests by {openWin1} and test a {raisePct} price lift.",
+      "{biz} collect deposits upfront, limit revisions in writing, and test a {raisePct} lift.",
+      "{biz} standardize your best package, collect deposits first, and test a {raisePct} lift.",
+      "{biz} drop the weakest offer by {openWin1} and raise your flagship price by {raisePct}.",
+      "{biz} review renewals 30 days early, cap revisions in writing, and test a {raisePct} lift."
+    ])), wealthBase);
+    const w5 = nyFill(rWealth("5", ageGroup === "youth" ? [
+      "Start a small try-out in {openWin1}; freeze non-essentials during {cautWin1}, and collect any payments on {careDays}.",
+      "Openings land in {openWin1}; keep spending tight in {cautWin1}.",
+      "Schedule try-outs and payments around {careDays}, with starts in {openWin1} and a spend freeze in {cautWin1}.",
+      "Book try-outs for {openWin1}, hold a spend freeze in {cautWin1}, and collect payments on {careDays}.",
+      "Launch in {openWin1}; in {cautWin1} sign nothing new; collect payments around {careDays}.",
+      "Use {openWin1} for new efforts and {cautWin1} for trimming costs; payments come in around {careDays}."
+    ] : (ageGroup === "senior" ? [
+      "Begin a small routine in {openWin1}; freeze non-essentials during {cautWin1}, and collect any payments on {careDays}.",
+      "Openings land in {openWin1}; keep spending tight in {cautWin1}.",
+      "Schedule starts and payments around {careDays}, with fresh starts in {openWin1} and a spend freeze in {cautWin1}.",
+      "Plan starts for {openWin1}, hold a spend freeze in {cautWin1}, and collect payments on {careDays}.",
+      "Launch in {openWin1}; in {cautWin1} sign nothing new; collect payments around {careDays}.",
+      "Use {openWin1} for new efforts and {cautWin1} for trimming costs; payments come in around {careDays}."
+    ] : [
+      "Pitch in {openWin1}; freeze non-essentials during {cautWin1}, and collect open invoices on {careDays}.",
+      "Openings land in {openWin1}; keep spending tight in {cautWin1}.",
+      "Schedule pitches and invoices around {careDays}, with launches in {openWin1} and a spend freeze in {cautWin1}.",
+      "Book pitches for {openWin1}, hold a spend freeze in {cautWin1}, and chase invoices on {careDays}.",
+      "Launch in {openWin1}; in {cautWin1} sign nothing new; collect payments around {careDays}.",
+      "Use {openWin1} for offers and {cautWin1} for trimming costs; invoices go out on {careDays}."
+    ])), wealthBase);
+    const w6 = nyFill(rWealth("6", [
+      "Your birth month ({bmName}, {bmSeason}) suggests revisiting prices and budgets in {bmName} and {bmOppName}.",
+      "{genderWealth}",
+      "Around the {careShort}, review subscriptions and recurring costs.",
+      "Born in {bmName} ({bmSeason}), revisit your prices each {bmName} and {bmOppName}.",
+      "Use {careShort} to review subscriptions and recurring costs.",
+      "Around your birth month ({bmName}) and {bmOppName}, rebalance savings and fixed costs."
+    ]), wealthBase);
+    const wealthAgeLead = ageGroup === "youth"
+      ? "At this stage, study, part-time work, and allowance lead the year — keep a small savings habit and use the evening hours for study and rest. "
+      : (ageGroup === "senior" ? "At this stage, steady fixed income and a daily rhythm lead the year — keep the evening hours calm and protect what you already have. " : "");
+    const wealth = wealthAgeLead + w1 + " " + w2 + " " + w3 + " " + w4 + " " + w5 + " " + w6;
+
+    /* 건강 */
+    const healthBase = Object.assign({}, arcBase, {
+      gTrait: gTrait, sleepTrait: sleepTrait, foodTrait: foodTrait, habitTrait: habitTrait,
+      overBal: overBal, underBal: underBal, overSleep: overSleep, underSleep: underSleep,
+      overFood: overFood, underFood: underFood, overHabit: overHabit, underHabit: underHabit,
+      minFood: minFood,
+      genderHealth: isM ? ["As a man, add a short set of squats (15 × 3) once a week", "As a man, add 15 bodyweight squats three sets once a week"][nyIndex(seed + "|gh", 2)] : (isF ? ["As a woman, add a warm stretch and a cup of tea in the evening", "As a woman, close the day with 10 minutes of stretching and a warm cup"][nyIndex(seed + "|gh", 2)] : ["Keep one gentle mobility session a week", "Add one slow mobility session each week"][nyIndex(seed + "|gh", 2)])
+    });
+    const h1 = nyFill(rHealth("1", [
+      "A {meEl} day master tends toward {gTrait}. Your chart's thickest thread is {maxEl} ({overBal}) and its thinnest is {minEl} ({underBal}).",
+      "With {maxEl} as your heaviest element ({overSleep}) and {minEl} as your lightest ({underSleep}), this is a year for steady care rather than pushing through.",
+      "Your {meEl} chart reads {gTrait}, with {maxEl} running thick ({overFood}) and {minEl} thin ({underFood}).",
+      "Your chart runs {maxEl} heavy ({overHabit}) and {minEl} light ({underHabit}); a {meEl} body does best when you trim the excess first.",
+      "Your {meEl} chart runs {maxEl} thick ({overFood}) and {minEl} thin ({underFood}); trim the excess first.",
+      "A {meEl} day master tends toward {gTrait}; {maxEl} is your heaviest thread ({overHabit}) and {minEl} your lightest ({underHabit})."
+    ]), healthBase);
+    const h2 = nyFill(rHealth("2", [
+      "Keep screens off {off} minutes before bed, sleep {sleepHours}, and drink {waterL} of water.",
+      "Set screens off {off} minutes before bed, aim for {sleepHours} of sleep between {bedTime} and {wakeTime}, and sip {waterL} of water.",
+      "Bed at {bedTime}, screens off {off} minutes before, {sleepHours} of sleep, and {waterL} of water a day.",
+      "Protect {sleepHours} of sleep with a {off}-minute screen-free wind-down and {waterL} of water daily.",
+      "Aim for {sleepHours} of sleep with screens off {off} minutes before bed; keep {waterL} of water going all day.",
+      "Keep {waterL} of water beside you, a {off}-minute screen-free wind-down, and {sleepHours} of sleep.",
+      "{waterL} of water, {sleepHours} of sleep, and a {off}-minute screen-free run-up to bed.",
+      "Screens off for {off} minutes before bed; {sleepHours} of sleep and {waterL} of water through the day."
+    ]), healthBase);
+    const h3 = nyFill(rHealth("3", [
+      "Keep caffeine before {cutoff} and finish dinner {dinnerBefore} hours before bed, with {minFood} on the plate.",
+      "Try a warm {minFood} meal in {minTime}, and keep caffeine before {cutoff}.",
+      "Eat {minFood} once a day, stop caffeine after {cutoff}, and close dinner {dinnerBefore} hours before bed.",
+      "Add {minFood} to one meal, keep dinner {dinnerBefore} hours before bed, and cut caffeine after {cutoff}.",
+      "Keep dinner {dinnerBefore} hours before bed, caffeine before {cutoff}, and {minFood} on the table.",
+      "Add {minFood} once a day; stop caffeine after {cutoff} and close the kitchen {dinnerBefore} hours before bed."
+    ]), healthBase);
+    const h4 = nyFill(rHealth("4", [
+      "Walk {walkMin} minutes {walkFreqTxt} in {meTime} and stretch {stretch} minutes each hour.",
+      "Try {walkMin}-minute walks {walkFreqTxt} in {meTime}, with a {stretch}-minute stretch break every hour.",
+      "A {walkMin}-minute walk {walkFreqTxt} and {stretch}-minute stretch breaks keep the week even.",
+      "Get a {walkMin}-minute walk {walkFreqTxt} in {minTime} and a {stretch}-minute stretch every hour.",
+      "Move for {walkMin} minutes {walkFreqTxt} in {meTime}, and stretch {stretch} minutes each hour.",
+      "Keep a {walkMin}-minute walk {walkFreqTxt} in {meTime} plus {stretch}-minute stretch breaks.",
+      "In {meSlot}, {walkMin} minutes of walking {walkFreqTxt}; add {stretch} minutes of stretching every hour.",
+      "{stretch} minutes of stretching each hour and {walkMin}-minute walks {walkFreqTxt} keep you steady."
+    ]), healthBase);
+    const h5 = nyFill(rHealth("5", [
+      "Ease the pace in {cautWin1}; use {openWin1} to reset. {genderHealth} — check in on {careDays}.",
+      "Cut {cut}% of commitments in {cautWin1} and restart a gentle routine in {openWin1}. {genderHealth}; log how you feel on {careDays}.",
+      "Born in {bmName}, adjust your sleep and meals each {bmName} and {bmOppName}. {genderHealth} — check in on {careDays}.",
+      "In {cautWin1} trim {cut}% of plans; in {openWin1} begin again. {genderHealth}, and check in on {careDays}.",
+      "Slow down in {cautWin1} (cut {cut}%) and start fresh in {openWin1}. {genderHealth}; check in on {careDays}.",
+      "In {cautWin1} cut {cut}% of plans; in {openWin1} restart gently. Born in {bmName}, you do best checking in on {careDays}. {genderHealth}."
+    ]), healthBase);
+    const health = h1 + " " + h2 + " " + h3 + " " + h4 + " " + h5 + " Lucky color: " + color + ". Key item: " + item + ".";
+
+    /* 요약 라인 */
+    const lTip = isF ? "ask directly, don't guess" : (isM ? "don't over-extend early" : "keep the pace mutual");
+    const monthlySummary = pk("sm", [
+      "Key openings: " + (openText || "none") + " · Caution: " + (cautText || "none") + " · check-ins: " + careShort,
+      "Openings " + (openText || "none") + " | Caution " + (cautText || "none") + " | check-in " + careShort,
+      "Best months: " + (openText || "none") + " · Careful: " + (cautText || "none") + " · log days: " + careShort,
+      "Watch " + (cautText || "none") + "; open up in " + (openText || "none") + "; review on " + careShort,
+      "Active windows " + (openText || "none") + " — go slow in " + (cautText || "none") + " — check in on " + careShort
+    ]);
+    const loveSummary = pk("sl", [
+      "Romance: " + openWin1 + " window · dates around the " + careShort + " · " + lTip + ".",
+      "Love: best window " + openWin1 + ", dates around the " + careShort + " — " + lTip + ".",
+      "Romance opens in " + openWin1 + "; try a date on the " + careShort + " and " + lTip + ".",
+      "Best dating window: " + openWin1 + " · plan around the " + careShort + " · " + lTip + ".",
+      "Heart windows line up in " + openWin1 + "; keep dates near " + careShort + " — " + lTip + "."
+    ]);
+    const wealthSummaryBase = pk("sw", ageGroup === "youth" ? [
+      "Wealth: save " + wealthBase.savePct + " · " + wealthBase.budgetDays + "-day buffer · allowance +" + wealthBase.raisePct + " · try out " + openWin1 + " · freeze " + cautWin1 + " · check-ins " + careShort,
+      "Money: keep a " + wealthBase.budgetDays + "-day cushion, save " + wealthBase.savePct + " of your allowance and part-time pay; start something small in " + openWin1 + ", hold spending in " + cautWin1 + ".",
+      "Money plan: " + wealthBase.savePct + " saved, " + wealthBase.budgetDays + "-day buffer, allowance up " + wealthBase.raisePct + " — start " + openWin1 + ", trim " + cautWin1 + ", review on the " + careShort + ".",
+      "Money moves: put aside " + wealthBase.savePct + ", hold a " + wealthBase.budgetDays + "-day cushion, lift your part-time pay by " + wealthBase.raisePct + "; push in " + openWin1 + ", pause spending in " + cautWin1 + ".",
+      "Budget notes: " + wealthBase.savePct + " saved each time money comes in, " + wealthBase.budgetDays + "-day safety net, part-time pay up " + wealthBase.raisePct + " — start in " + openWin1 + ", review on the " + careShort + "."
+    ] : (ageGroup === "senior" ? [
+      "Wealth: save " + wealthBase.savePct + " · " + wealthBase.budgetDays + "-day buffer · fixed income +" + wealthBase.raisePct + " · begin " + openWin1 + " · freeze " + cautWin1 + " · check-ins " + careShort,
+      "Money: keep a " + wealthBase.budgetDays + "-day reserve, save " + wealthBase.savePct + " of steady fixed income, trim costs by " + wealthBase.raisePct + "; begin " + openWin1 + ", hold spending " + cautWin1 + ".",
+      "Wealth plan: " + wealthBase.savePct + " saved, " + wealthBase.budgetDays + "-day buffer, fixed income +" + wealthBase.raisePct + " — begin " + openWin1 + ", trim " + cautWin1 + ", review on the " + careShort + ".",
+      "Money moves: put aside " + wealthBase.savePct + ", hold a " + wealthBase.budgetDays + "-day cushion, keep steady fixed income steady; push in " + openWin1 + ", pause spending in " + cautWin1 + ".",
+      "Budget notes: " + wealthBase.savePct + " saved from each steady fixed income payment, " + wealthBase.budgetDays + "-day safety net — begin " + openWin1 + ", review in " + careShort + "."
+    ] : [
+      "Wealth: save " + wealthBase.savePct + " · " + wealthBase.budgetDays + "-day buffer · top offer +" + wealthBase.raisePct + " · pitch " + openWin1 + " · freeze " + cautWin1 + " · invoices " + careShort,
+      "Money: keep a " + wealthBase.budgetDays + "-day reserve, save " + wealthBase.savePct + ", raise your best price by " + wealthBase.raisePct + "; pitch " + openWin1 + ", hold spending " + cautWin1 + ".",
+      "Wealth plan: " + wealthBase.savePct + " saved, " + wealthBase.budgetDays + "-day buffer, price +" + wealthBase.raisePct + " — launch " + openWin1 + ", trim " + cautWin1 + ", invoice on the " + careShort + ".",
+      "Money moves: put aside " + wealthBase.savePct + ", hold a " + wealthBase.budgetDays + "-day cushion, lift your top offer by " + wealthBase.raisePct + "; push in " + openWin1 + ", pause spending in " + cautWin1 + ".",
+      "Budget notes: " + wealthBase.savePct + " saved each payout, " + wealthBase.budgetDays + "-day safety net, price up " + wealthBase.raisePct + " — sell in " + openWin1 + ", collect in " + careShort + "."
+    ]));
+    const wealthAgeSummary = ageGroup === "youth"
+      ? " Focus on study, part-time work, and allowance, and keep the evening hours for study and rest."
+      : (ageGroup === "senior" ? " Keep steady fixed income and a daily rhythm, with the evening hours kept calm." : "");
+    const wealthSummary = wealthSummaryBase + (/[.!?]$/.test(wealthSummaryBase) ? "" : ".") + wealthAgeSummary;
+    const windowSheet = pk("swn", [
+      "Openings: " + (openText || "none") + " | Caution: " + (cautText || "none") + " | Check-ins: " + careShort,
+      "Open " + (openText || "none") + " · Ease " + (cautText || "none") + " · Log days " + careShort,
+      "Good months: " + (openText || "none") + " / Slow months: " + (cautText || "none") + " / Review: " + careShort,
+      "Push in " + (openText || "none") + " · Hold back in " + (cautText || "none") + " · Check in on " + careShort,
+      "Windows — start: " + (openText || "none") + "; watch: " + (cautText || "none") + "; log: " + careShort
+    ]);
+    const healthSummary = pk("sh", [
+      "Health: sleep " + sleepHours + ", screens off " + screenOff + " min, water " + waterL + ", " + walkMin + "-min walk " + walkFreqTxt + " in " + meTime + ", stretch " + stretchMin + " min hourly, check-in " + careShort + ". Lucky color: " + color + "; key item: " + item + ".",
+      "Body basics: " + waterL + " water, " + sleepHours + " sleep, " + screenOff + "-min screen curfew, " + walkMin + "-min walk " + walkFreqTxt + " (" + meTime + "), " + stretchMin + "-min stretch hourly; log on the " + careShort + ". Color: " + color + ", item: " + item + ".",
+      "Care plan: " + sleepHours + " sleep, " + screenOff + " screen-free min before bed, " + waterL + " water, " + walkMin + "-min walk " + walkFreqTxt + " in " + meTime + ", stretch " + stretchMin + " min hourly, check-in " + careShort + ". Lucky color: " + color + "; key item: " + item + ".",
+      "Daily rhythm: " + waterL + " water, " + sleepHours + " sleep, screens off " + screenOff + " min before bed, " + walkMin + "-min walk " + walkFreqTxt + " (" + meTime + "), stretch " + stretchMin + " min hourly; log " + careShort + ". Color " + color + ", item " + item + ".",
+      "Body basics: sleep " + sleepHours + ", screen curfew " + screenOff + " min, water " + waterL + ", " + walkMin + "-min walks " + walkFreqTxt + " in " + meTime + ", hourly " + stretchMin + "-min stretch; check in " + careShort + ". Lucky color: " + color + "; key item: " + item + ".",
+      "Health checklist: " + sleepHours + " sleep, " + screenOff + "-min screen-free run-up, " + waterL + " water, " + walkMin + "-min walk " + walkFreqTxt + " (" + meTime + "), " + stretchMin + "-min stretch hourly, log " + careShort + ". Color " + color + ", item " + item + "."
+    ]);
+
+    const loveSheet = loveSummary.replace(/^[A-Za-z ]+:\s*/, "");
+    const wealthSheet = wealthSummary.replace(/^[A-Za-z ]+:\s*/, "");
+    const healthSheet = healthSummary.replace(/^[A-Za-z ]+:\s*/, "");
+
     const hourText = inp.birthHour === "unknown" ? "I don't know" : document.querySelector(`#birthHour option[value="${inp.birthHour}"]`).textContent;
     const genderText = inp.gender === "M" ? "Male" : inp.gender === "N" ? "Non-binary" : "Female";
 
     return {
       name: inp.name,
-      badge: `${ZODIAC[((y - 4) % 12 + 12) % 12]} Chart · ${ELEMENTS[hash(key) % 5]} Tone · 2027`,
+      badge: `${ZODIAC[((y - 4) % 12 + 12) % 12]} Chart · ${NY_ELS[me]} Tone · 2027`,
       meta: `${genderText} · Born ${inp.birthDate} · Birth Time: ${hourText}`,
-      headline: pick(rMain, HEADLINES),
-      arc: `${opener} ${arcBody}`,
-      monthly,
+      headline,
+      arc,
+      monthly: monthList,
       openings,
       cautions,
-      love: pick(rLove, LOVE_POOL),
-      wealth: wealthText,
-      health: `${pick(rHealth, HEALTH_POOL)} Lucky color: ${color}. Lucky item: ${item}.`,
+      love,
+      wealth,
+      health,
       color,
-      item
+      item,
+      monthlySummary,
+      loveSummary,
+      wealthSummary,
+      windowSheet,
+      healthSummary,
+      loveSheet,
+      wealthSheet,
+      healthSheet,
+      ageGroup,
+      wealthHeading: ageGroup === "youth" ? "2027 Money, Study & Part-Time Focus" : (ageGroup === "senior" ? "2027 Money & Steady Income Focus" : "2027 Money & Career Focus (Employees & Business Owners)")
     };
   }
 
@@ -524,21 +1246,21 @@
 
     document.getElementById("summaryOverall").textContent = rep.headline;
     document.getElementById("detailOverall").textContent = rep.arc;
-    document.getElementById("summaryMonthly").textContent = `Key openings: ${openText}`;
+    document.getElementById("summaryMonthly").textContent = rep.monthlySummary || `Key openings: ${openText}`;
     document.getElementById("monthlyList").innerHTML = rep.monthly.map(l => `<li>${esc(l)}</li>`).join("");
-    document.getElementById("summaryLove").textContent = "2027 Romance Focus";
+    document.getElementById("summaryLove").textContent = rep.loveSummary || "2027 Romance Focus";
     document.getElementById("detailLove").textContent = rep.love;
-    document.getElementById("summaryWealth").textContent = "2027 Money & Career Focus (Employees & Business Owners)";
+    document.getElementById("summaryWealth").textContent = rep.wealthSummary || rep.wealthHeading || "2027 Money & Career Focus (Employees & Business Owners)";
     document.getElementById("detailWealth").textContent = rep.wealth;
     document.getElementById("summaryHealth").textContent = `Lucky Color: ${rep.color} · Item: ${rep.item}`;
     document.getElementById("detailHealth").textContent = rep.health;
 
-    document.getElementById("oneSheetTitle").textContent = `${rep.name} — 2027 One-Page Summary`;
+    document.getElementById("oneSheetTitle").textContent = `${rep.name} — 2027 Key Summary`;
     document.getElementById("sheetOverall").innerHTML = `<strong>1. Arc:</strong> ${esc(rep.headline)}`;
-    document.getElementById("sheetWindows").innerHTML = `<strong>2. Openings:</strong> ${esc(openText)} | <strong>Caution:</strong> ${esc(cautText)}`;
-    document.getElementById("sheetLove").innerHTML = `<strong>3. Love:</strong> ${esc(rep.love)}`;
-    document.getElementById("sheetWealth").innerHTML = `<strong>4. Wealth:</strong> ${esc(rep.wealth)}`;
-    document.getElementById("sheetHealth").innerHTML = `<strong>5. Health:</strong> ${esc(rep.health)}`;
+    document.getElementById("sheetWindows").innerHTML = `<strong>2. Windows:</strong> ${esc(rep.windowSheet || ("Openings: " + openText + " | Caution: " + cautText))}`;
+    document.getElementById("sheetLove").innerHTML = `<strong>3. Love:</strong> ${esc(rep.loveSheet || rep.love)}`;
+    document.getElementById("sheetWealth").innerHTML = `<strong>4. Wealth:</strong> ${esc(rep.wealthSheet || rep.wealth)}`;
+    document.getElementById("sheetHealth").innerHTML = `<strong>5. Health:</strong> ${esc(rep.healthSheet || rep.health)}`;
   }
 
   function syncPaidStateForInput(inp) {
@@ -575,8 +1297,37 @@
     if (!inp.name || !inp.gender || !inp.birthDate || !inp.birthHour) {
       return showErr("Please fill in your name, gender, birth date, and birth time (or \"I don't know\").");
     }
+    const rawUserNameValue = document.getElementById("userName").value || "";
+    const previewValidationError = getNameValidationError(rawUserNameValue) || getSelectValidationError();
+    if (previewValidationError) {
+      currentReport = null;
+      isUnlocked = false;
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      return showErr(previewValidationError);
+    }
+    if (!hasNameLetter(inp.name)) {
+      currentReport = null;
+      isUnlocked = false;
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      return showErr(NAME_LETTER_ERROR);
+    }
+    const dateInputError = getBirthDateInputError(inp.birthDate);
+    if (dateInputError) {
+      currentReport = null;
+      isUnlocked = false;
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      return showErr(dateInputError);
+    }
     document.getElementById("resultSection").style.display = "block";
-    if (isUnder18(inp.birthDate)) {
+    if (isRestrictedUnder17(inp.birthDate)) {
+      currentReport = null;
+      isUnlocked = false;
       document.getElementById("restrictedBox").style.display = "block";
       document.getElementById("normalReportWrap").style.display = "none";
       return;
@@ -587,82 +1338,648 @@
   }
 
   function onPayConfirm() {
-    if (!currentInput || !currentReport) return;
-    if (document.getElementById("cardPwInput").value.trim() !== "00") return alert("Test PIN prefix must be 00.");
+    if (isPaying || isUnlocked) return;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    isPaying = true;
+    if (!currentInput || !currentReport) {
+      isPaying = false;
+      releasePayButton();
+      return;
+    }
+    if (getBirthDateInputError(currentInput.birthDate) || isRestrictedUnder17(currentInput.birthDate)) {
+      isPaying = false;
+      releasePayButton();
+      return;
+    }
+    const liveInpForPay = readInput();
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    const liveSelectError = getSelectValidationError();
+    if (liveNameError || liveSelectError) {
+      const liveErr = liveNameError || liveSelectError;
+      showErr(liveErr);
+      alert(liveErr);
+      isPaying = false;
+      releasePayButton();
+      return;
+    }
+    if (!hasNameLetter(liveInpForPay.name)) {
+      showErr(NAME_LETTER_ERROR);
+      isPaying = false;
+      releasePayButton();
+      return;
+    }
+    if (document.getElementById("cardPwInput").value.trim() !== "00") {
+      alert("Test PIN prefix must be 00.");
+      isPaying = false;
+      releasePayButton();
+      return;
+    }
     const rep = buildReport(currentInput);
     paidRecordsBySig[sig(currentInput)] = { input: Object.assign({}, currentInput), report: rep, paidAt: Date.now() };
     savePaidMap();
     document.getElementById("payModal").style.display = "none";
     document.getElementById("resultSection").style.display = "block";
     syncPaidStateForInput(currentInput);
+    isPaying = false;
+    if (confirmBtn) confirmBtn.disabled = true;
   }
 
-  function drawWrapped(ctx, text, x, y, maxW, lh) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    let line = "", curY = y;
-    for (let i = 0; i < words.length; i++) {
-      const test = line ? `${line} ${words[i]}` : words[i];
-      if (ctx.measureText(test).width > maxW && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lh;
-      } else {
-        line = test;
+  /* ==================== 기념품 PDF 생성기 (표지 1페이지 + 상세 본문 다중 페이지) ==================== */
+  var SV_W = 1240;
+  var SV_H = 1754;
+  var SV_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function svStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function svFont(size, bold, family) {
+    return (bold ? "bold " : "") + size + "px " + (family || "sans-serif");
+  }
+  function svMeasure(ctx, str) {
+    var s = svStr(str);
+    if (s === "") return 0;
+    var w = 0;
+    var ok = false;
+    try {
+      if (ctx && typeof ctx.measureText === "function") {
+        var m = ctx.measureText(s);
+        if (m && typeof m.width === "number" && !isNaN(m.width)) { w = m.width; ok = true; }
+      }
+    } catch (e) {}
+    if (!ok || w <= 0) {
+      var px = 25;
+      try {
+        var fm = /(\d+(?:\.\d+)?)px/.exec(svStr(ctx && ctx.font));
+        if (fm) px = Number(fm[1]);
+      } catch (e2) {}
+      w = 0;
+      for (var i = 0; i < s.length; i++) {
+        var code = s.charCodeAt(i);
+        if (code === 32) w += px * 0.28;
+        else if (code < 128) w += px * 0.56;
+        else w += px * 1.0;
       }
     }
-    if (line) {
-      ctx.fillText(line, x, curY);
-      curY += lh;
-    }
-    return curY;
+    return w;
   }
-
-  function buildRealPdfFromJpeg(jpegBytes, imgW, imgH) {
-    const pageW = 595, pageH = 842, margin = 20;
-    const scale = Math.min((pageW - margin * 2) / imgW, (pageH - margin * 2) / imgH);
-    const drawW = (imgW * scale).toFixed(2);
-    const drawH = (imgH * scale).toFixed(2);
-    const drawX = (margin + (pageW - margin * 2 - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (pageH - margin * 2 - Number(drawH)) / 2).toFixed(2);
-
-    const enc = new TextEncoder();
-    const contentStream = `q\n${drawW} 0 0 ${drawH} ${drawX} ${drawY} cm\n/Im1 Do\nQ\n`;
-    const contentBytes = enc.encode(contentStream);
-
-    const header = enc.encode("%PDF-1.4\n");
-    const o1 = enc.encode("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-    const o2 = enc.encode("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-    const o3 = enc.encode(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-    const o4Head = enc.encode(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
-    const o4Tail = enc.encode("\nendstream\nendobj\n");
-    const o5Head = enc.encode(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
-    const o5Tail = enc.encode("\nendstream\nendobj\n");
-
-    const chunks = [header, o1, o2, o3, o4Head, jpegBytes, o4Tail, o5Head, contentBytes, o5Tail];
-    const offsets = [0];
-    let pos = header.length;
-
-    offsets.push(pos); pos += o1.length;
-    offsets.push(pos); pos += o2.length;
-    offsets.push(pos); pos += o3.length;
-    offsets.push(pos); pos += o4Head.length + jpegBytes.length + o4Tail.length;
-    offsets.push(pos); pos += o5Head.length + contentBytes.length + o5Tail.length;
-
-    let xref = `xref\n0 6\n0000000000 65535 f \n`;
-    for (let i = 1; i <= 5; i++) {
-      xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+  function svFillText(ctx, str, x, y) {
+    if (ctx && typeof ctx.fillText === "function") ctx.fillText(svStr(str), x, y);
+  }
+  function svFillRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.fillRect === "function") ctx.fillRect(x, y, w, h);
+  }
+  function svStrokeRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.strokeRect === "function") ctx.strokeRect(x, y, w, h);
+  }
+  function svLine(ctx, x1, y1, x2, y2) {
+    if (!ctx) return;
+    if (typeof ctx.beginPath === "function") ctx.beginPath();
+    if (typeof ctx.moveTo === "function") ctx.moveTo(x1, y1);
+    if (typeof ctx.lineTo === "function") ctx.lineTo(x2, y2);
+    if (typeof ctx.stroke === "function") ctx.stroke();
+  }
+  function svEscape(s) {
+    return svStr(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function svPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+  function svPad10(n) {
+    var s = String(Math.round(Number(n) || 0));
+    while (s.length < 10) s = "0" + s;
+    return s;
+  }
+  function svLocalParts() {
+    /* buyer's device local time: local getters only (no KST offset) */
+    var now = new Date();
+    return {
+      y: now.getFullYear(),
+      m: now.getMonth() + 1,
+      d: now.getDate(),
+      hh: now.getHours(),
+      mm: now.getMinutes()
+    };
+  }
+  function svDateShort() {
+    var p = svLocalParts();
+    return p.y + "-" + svPad2(p.m) + "-" + svPad2(p.d);
+  }
+  function svDateTimeText(lang) {
+    var p = svLocalParts();
+    var h = p.hh;
+    var mi = p.mm;
+    if (lang === "ko") {
+      var period = "오전";
+      if (h >= 18 && h <= 20) period = "저녁";
+      else if (h >= 21) period = "밤";
+      else if (h >= 12) period = "오후";
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      return p.y + "년 " + p.m + "월 " + p.d + "일 " + period + " " + h12 + "시 " + mi + "분";
     }
-    xref += `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${pos}\n%%EOF`;
-    chunks.push(enc.encode(xref));
-
-    const totalLen = chunks.reduce((sum, arr) => sum + arr.length, 0);
-    const out = new Uint8Array(totalLen);
-    let offset = 0;
-    for (const c of chunks) {
-      out.set(c, offset);
-      offset += c.length;
+    if (lang === "ja") {
+      return p.y + "年" + p.m + "月" + p.d + "日 " + svPad2(h) + "時" + svPad2(mi) + "分";
+    }
+    var h12e = h % 12;
+    if (h12e === 0) h12e = 12;
+    return SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y + ", " + h12e + ":" + svPad2(mi) + " " + (h < 12 ? "AM" : "PM");
+  }
+  function svYmdParts(dateStr) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(svStr(dateStr));
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+  }
+  function svBirthTextSingle(lang, dateStr) {
+    var p = svYmdParts(dateStr);
+    if (!p) return svStr(dateStr);
+    if (lang === "ja") return p.y + "年" + p.m + "月" + p.d + "日生";
+    if (lang === "en") return "Born " + SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y;
+    return p.y + "년 " + p.m + "월 " + p.d + "일생";
+  }
+  function svIsCjk(code) {
+    return (code >= 0x1100 && code <= 0x11FF) || (code >= 0x2E80 && code <= 0xA4CF) ||
+      (code >= 0xAC00 && code <= 0xD7A3) || (code >= 0xF900 && code <= 0xFAFF) ||
+      (code >= 0xFE30 && code <= 0xFE4F) || (code >= 0xFF00 && code <= 0xFFEF) ||
+      (code >= 0x3000 && code <= 0x30FF);
+  }
+  function svWrapLines(ctx, text, maxWidth) {
+    var str = svStr(text);
+    var out = [];
+    var paras = str.split(/\n/);
+    var noStart = "、。，．・：；？！）］｝」』】〉》”’,.:;?!)]}";
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p].replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (para === "") { out.push(""); continue; }
+      var lead = "";
+      if (para.indexOf("• ") === 0) { lead = "• "; para = para.slice(2); }
+      var words = para.split(" ");
+      if (lead !== "" && words.length) words[0] = lead + words[0];
+      var line = "";
+      for (var wi = 0; wi < words.length; wi++) {
+        var word = words[wi];
+        if (!word) continue;
+        var candidate = line === "" ? word : line + " " + word;
+        if (svMeasure(ctx, candidate) <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line !== "") {
+          out.push(line);
+          line = "";
+        }
+        if (svMeasure(ctx, word) <= maxWidth) {
+          line = word;
+          continue;
+        }
+        var chunk = "";
+        for (var ci = 0; ci < word.length; ci++) {
+          var ch = word.charAt(ci);
+          var test = chunk + ch;
+          if (chunk !== "" && svMeasure(ctx, test) > maxWidth) {
+            if (noStart.indexOf(ch) >= 0) {
+              chunk = test;
+            } else {
+              out.push(chunk);
+              chunk = ch;
+            }
+          } else {
+            chunk = test;
+          }
+        }
+        line = chunk;
+      }
+      if (line !== "") out.push(line);
+    }
+    return out.length ? out : [""];
+  }
+  function svHtmlToLines(html) {
+    var s = svStr(html);
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<ul[^>]*>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "• ");
+    s = s.replace(/<\/(p|div|li|h[1-6]|tr|ul)>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/g, " ");
+    s = s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'");
+    var raw = s.split(/\n/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var ln = raw[i].replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (ln !== "") out.push(ln);
     }
     return out;
+  }
+  function svNewCanvas() {
+    var canvas = document.createElement("canvas");
+    canvas.width = SV_W;
+    canvas.height = SV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+    return { canvas: canvas, ctx: ctx };
+  }
+  function svFitCentered(ctx, text, cx, y, maxW, startSize, minSize, bold, font) {
+    var s = svStr(text);
+    var size = startSize;
+    ctx.font = svFont(size, bold, font);
+    while (size > minSize && svMeasure(ctx, s) > maxW) {
+      size -= 2;
+      ctx.font = svFont(size, bold, font);
+    }
+    svFillText(ctx, s, cx, y);
+  }
+  function svDrawCover(info) {
+    var W = SV_W, H = SV_H;
+    var pc = svNewCanvas();
+    var ctx = pc.ctx;
+    var font = info.font;
+
+    /* 1. soft light beige background filling the entire page (#F8F1E3) */
+    ctx.fillStyle = "#F8F1E3";
+    svFillRect(ctx, 0, 0, W, H);
+
+    /* 2. double brown border: thin crisp lines (#9E866B), exact sample geometry */
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    svStrokeRect(ctx, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1;
+    svStrokeRect(ctx, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+
+    /* all cover text centered horizontally: textAlign = 'center', x = W / 2 */
+    ctx.textAlign = "center";
+    var cx = W / 2;
+
+    /* 3. top small muted brown brand text at y = 0.19H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.brand, cx, Math.round(H * 0.19), W * 0.80, 32, 18, false, font);
+
+    /* 4. center large bold dark brown title at y = 0.32H */
+    ctx.fillStyle = "#4A3321";
+    svFitCentered(ctx, info.title, cx, Math.round(H * 0.32), W * 0.86, 78, 24, true, font);
+
+    /* 5. medium brown birth date(s) at y = 0.385H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.birthText, cx, Math.round(H * 0.385), W * 0.86, 36, 18, false, font);
+
+    /* 6. medium brown reading date/time at y = 0.425H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.dateTime, cx, Math.round(H * 0.425), W * 0.86, 36, 18, false, font);
+
+    /* 7. two-line dedication at y = 0.84H and 0.875H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.dedicationLines[0], cx, Math.round(H * 0.84), W * 0.84, 26, 16, false, font);
+    svFitCentered(ctx, info.dedicationLines[1], cx, Math.round(H * 0.875), W * 0.84, 26, 16, false, font);
+
+    return pc;
+  }
+  function svRenderBody(blocks, opts) {
+    var W = SV_W, H = SV_H;
+    var M = 96;
+    var TOP = 118;
+    var BOTTOM = 1530;
+    var maxW = W - M * 2;
+    var font = opts.font;
+    var disclaimer = svStr(opts.disclaimer);
+    var pages = [];
+    var curCtx = null;
+    var y = TOP;
+
+    function startPage() {
+      var pc = svNewCanvas();
+      var c = pc.ctx;
+      /* unified souvenir body style: same #F8F1E3 beige background + #9E866B double brown border as the cover */
+      c.fillStyle = "#F8F1E3";
+      svFillRect(c, 0, 0, W, H);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1.5;
+      svStrokeRect(c, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1;
+      svStrokeRect(c, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+      pages.push(pc);
+      curCtx = c;
+      y = TOP;
+    }
+    startPage();
+
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var b = blocks[bi] || {};
+      var type = b.type || "p";
+      var text = svStr(b.text);
+      if (text === "") continue;
+      var lines, i, lh, fontCss;
+
+      if (type === "heading") {
+        fontCss = svFont(34, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 42;
+        var need = lines.length * lh + 84;
+        if (bi + 1 < blocks.length && blocks[bi + 1] && blocks[bi + 1].type === "summary" && svStr(blocks[bi + 1].text) !== "") {
+          curCtx.font = svFont(25, true, font);
+          var nextSumLines = svWrapLines(curCtx, svStr(blocks[bi + 1].text), maxW - 44);
+          var nextSumBox = nextSumLines.length * 32 + 20;
+          var needWithSum = lines.length * lh + 10 + 6 + nextSumBox + 30;
+          if (needWithSum > need) need = needWithSum;
+        }
+        if (y > TOP) y += 18;
+        if (y + need > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#6B4C35";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 34);
+          y += lh;
+        }
+        curCtx.strokeStyle = "#D8C7B4";
+        curCtx.lineWidth = 2;
+        svLine(curCtx, M, y + 3, W - M, y + 3);
+        y += 10;
+        continue;
+      }
+
+      if (type === "subheading") {
+        fontCss = svFont(27, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 32;
+        if (y > TOP) y += 10;
+        if (y + lines.length * lh + 58 > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#3B2A1C";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 27);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      if (type === "summary") {
+        fontCss = svFont(25, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW - 44);
+        lh = 32;
+        var boxH = lines.length * lh + 20;
+        if (y > TOP) y += 6;
+        if (y + boxH + 30 > BOTTOM) startPage();
+        curCtx.fillStyle = "#FFFBF4";
+        svFillRect(curCtx, M, y, maxW, boxH);
+        curCtx.strokeStyle = "#E3D5BE";
+        curCtx.lineWidth = 1.5;
+        svStrokeRect(curCtx, M, y, maxW, boxH);
+        curCtx.fillStyle = "#6B4C35";
+        svFillRect(curCtx, M, y, 5, boxH);
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#5A4230";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M + 24, y + 36 + i * lh);
+        }
+        y += boxH + 10;
+        continue;
+      }
+
+      if (type === "item") {
+        fontCss = svFont(24, false, font);
+        lh = 32;
+        var hang = 30;
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, "• " + text, maxW - hang - 8);
+        if (y > TOP) y += 0;
+        if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+        for (i = 0; i < lines.length; i++) {
+          if (y + lh > BOTTOM) startPage();
+          curCtx.font = fontCss;
+          curCtx.fillStyle = "#222222";
+          if (i === 0) svFillText(curCtx, lines[i], M + 8, y + 29);
+          else svFillText(curCtx, lines[i], M + 8 + hang - 6, y + 29);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      /* paragraph */
+      fontCss = svFont(25, false, font);
+      lh = 34;
+      curCtx.font = fontCss;
+      lines = svWrapLines(curCtx, text, maxW);
+      if (y > TOP) y += 2;
+      if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+      for (i = 0; i < lines.length; i++) {
+        if (y + lh > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#222222";
+        svFillText(curCtx, lines[i], M, y + 30);
+        y += lh;
+      }
+      y += 6;
+    }
+
+    /* 11. footer at the bottom of every body page */
+    var total = pages.length;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var fc = pages[pi].ctx;
+      fc.strokeStyle = "#D8C7B4";
+      fc.lineWidth = 2;
+      svLine(fc, M, 1612, W - M, 1612);
+      fc.fillStyle = "#6B4C35";
+      fc.font = svFont(23, false, font);
+      var fw = svMeasure(fc, opts.footerText);
+      svFillText(fc, opts.footerText, Math.round((W - fw) / 2), 1656);
+      fc.fillStyle = "#8A735B";
+      fc.font = svFont(21, false, font);
+      var pageLabel = (pi + 2) + " / " + (total + 1);
+      var pwid = svMeasure(fc, pageLabel);
+      svFillText(fc, pageLabel, W - M - pwid, 1656);
+    }
+    /* 12. reference disclaimer: small muted text at the bottom of the LAST body page (above the footer) */
+    if (disclaimer !== "") {
+      var lastCtx = pages[pages.length - 1].ctx;
+      lastCtx.fillStyle = "#8A735B";
+      lastCtx.font = svFont(20, false, font);
+      var dLines = svWrapLines(lastCtx, disclaimer, maxW);
+      for (var di = 0; di < dLines.length; di++) {
+        var dW = svMeasure(lastCtx, dLines[di]);
+        var dY = 1584 - (dLines.length - 1 - di) * 27;
+        svFillText(lastCtx, dLines[di], Math.round((W - dW) / 2), dY);
+      }
+    }
+    return pages;
+  }
+  function svDataUrlToBytes(dataUrl) {
+    var s = svStr(dataUrl);
+    var idx = s.indexOf(",");
+    var b64 = idx >= 0 ? s.slice(idx + 1) : s;
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var lookup = {};
+    for (var i = 0; i < chars.length; i++) lookup[chars.charAt(i)] = i;
+    var clean = b64.replace(/[^A-Za-z0-9+/=]/g, "");
+    var out = [];
+    var buffer = 0;
+    var bits = 0;
+    for (var j = 0; j < clean.length; j++) {
+      var ch = clean.charAt(j);
+      if (ch === "=") break;
+      var val = lookup[ch];
+      if (val === undefined) continue;
+      buffer = ((buffer << 6) | val) & 0xFFFFFF;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        out.push((buffer >> bits) & 0xff);
+      }
+    }
+    return new Uint8Array(out);
+  }
+  function svAsciiBytes(str) {
+    var s = svStr(str);
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+    return out;
+  }
+  function svBuildPdf(jpegPages) {
+    var pageW = 595;
+    var pageH = 842;
+    var chunks = [];
+    var offsets = [];
+    var totalObjs = 2 + jpegPages.length * 3;
+    function curLen() {
+      var t = 0;
+      for (var i = 0; i < chunks.length; i++) t += chunks[i].length;
+      return t;
+    }
+    function push(b) { chunks.push(b); }
+
+    push(svAsciiBytes("%PDF-1.4\n"));
+    offsets[1] = curLen();
+    push(svAsciiBytes("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"));
+
+    var kids = [];
+    for (var k = 0; k < jpegPages.length; k++) kids.push((3 + 3 * k) + " 0 R");
+    offsets[2] = curLen();
+    push(svAsciiBytes("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + jpegPages.length + " >>\nendobj\n"));
+
+    for (var p = 0; p < jpegPages.length; p++) {
+      var pg = jpegPages[p];
+      var pageObj = 3 + 3 * p;
+      var imgObj = 4 + 3 * p;
+      var contObj = 5 + 3 * p;
+      var contentStr = "q\n" + pageW + " 0 0 " + pageH + " 0 0 cm\n/Im1 Do\nQ\n";
+      var contentBytes = svAsciiBytes(contentStr);
+      offsets[pageObj] = curLen();
+      push(svAsciiBytes(pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\nendobj\n"));
+      offsets[imgObj] = curLen();
+      push(svAsciiBytes(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgW + " /Height " + pg.imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      push(pg.jpegBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+      offsets[contObj] = curLen();
+      push(svAsciiBytes(contObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n"));
+      push(contentBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+    }
+
+    var xrefOffset = curLen();
+    var tail = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= totalObjs; n++) {
+      tail += svPad10(offsets[n]) + " 00000 n \n";
+    }
+    tail += "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    push(svAsciiBytes(tail));
+
+    var total = curLen();
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (var c = 0; c < chunks.length; c++) {
+      out.set(chunks[c], pos);
+      pos += chunks[c].length;
+    }
+    return out;
+  }
+  function svDownloadPdf(info, fileName, statusEl, statusLabel) {
+    var cover = svDrawCover(info);
+    var bodyPages = svRenderBody(info.blocks, { font: info.font, footerText: info.footerText, disclaimer: info.disclaimer });
+    var pageObjs = [cover].concat(bodyPages);
+    var jpegPages = [];
+    for (var i = 0; i < pageObjs.length; i++) {
+      var pc = pageObjs[i];
+      var dataUrl = pc.canvas.toDataURL("image/jpeg", 0.92);
+      jpegPages.push({ jpegBytes: svDataUrlToBytes(dataUrl), imgW: pc.canvas.width, imgH: pc.canvas.height });
+    }
+    var pdfBytes = svBuildPdf(jpegPages);
+    var blob = new Blob([pdfBytes], { type: "application/pdf" });
+    var blobUrl = URL.createObjectURL(blob);
+
+    var link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    var ua = navigator.userAgent || "";
+    var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+    if (isIosOrInApp) {
+      setTimeout(function () {
+        try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+      }, 250);
+    }
+    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+    if (statusEl) {
+      statusEl.innerHTML =
+        "<strong>" + svEscape(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+        "KB · 표지 포함 총 " + pageObjs.length + "페이지) 표지와 상세 풀이 전체가 담긴 PDF를 생성해 다운로드를 실행했습니다. 각 페이지는 이미지로 내장되어 다른 기기·뷰어에서도 " + svEscape(statusLabel) + "가 그대로 보입니다.";
+    }
+    return pageObjs.length;
+  }
+  function svPushBlock(blocks, type, text) {
+    if (text === undefined || text === null) return;
+    var s = String(text);
+    if (s.replace(/\s+/g, "") === "") return;
+    blocks.push({ type: type, text: s });
+  }
+
+
+  function svBuildNewyearBlocks(r) {
+    var blocks = [];
+    function add(t, s) { svPushBlock(blocks, t, s); }
+    var openText = (r.openings && r.openings.length) ? r.openings.join(", ") : "None flagged";
+    var cautText = (r.cautions && r.cautions.length) ? r.cautions.join(", ") : "None flagged";
+
+    add("heading", "1. 2027 Overall Arc");
+    add("summary", r.headline);
+    add("p", r.arc);
+
+    add("heading", "2. Month-by-Month Flow");
+    add("summary", "Key openings: " + openText);
+    add("p", "Caution months: " + cautText);
+    var monthly = Array.isArray(r.monthly) ? r.monthly : [];
+    for (var i = 0; i < monthly.length; i++) add("item", monthly[i]);
+
+    add("heading", "3. Love & Relationships in 2027");
+    add("summary", "2027 Romance Focus");
+    add("p", r.love);
+
+    add("heading", "4. Wealth & Career in 2027");
+    add("summary", r.wealthHeading || "2027 Money & Career Focus (Employees & Business Owners)");
+    add("p", r.wealth);
+
+    add("heading", "5. Health in 2027, Lucky Color & Key Item");
+    add("summary", "Lucky Color: " + svStr(r.color) + " · Item: " + svStr(r.item));
+    add("p", r.health);
+
+    add("subheading", svStr(r.name) + " — 2027 Key Summary");
+    add("p", "Arc: " + svStr(r.headline));
+    add("p", "Openings: " + openText + " | Caution: " + cautText);
+    add("p", "Love: " + svStr(r.love));
+    add("p", "Wealth: " + svStr(r.wealth));
+    add("p", "Health: " + svStr(r.health));
+    return blocks;
+  }
+
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
   }
 
   function onPdf() {
@@ -670,80 +1987,54 @@
     const saved = paidRecordsBySig[sig(inp)];
     if (!isUnlocked || !saved) return alert("Complete checkout for your current inputs first.");
     const r = saved.report;
-
-    const canvas = document.createElement("canvas");
-    canvas.width = 1240;
-    canvas.height = 1754;
-    const ctx = canvas.getContext("2d");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 30px Arial, sans-serif";
-    ctx.fillText(`${r.name} — 2027 Yearly Horoscope Summary`, 78, 96);
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 17px Arial, sans-serif";
-    let y = drawWrapped(ctx, `${r.badge} | ${r.meta}`, 78, 132, 1084, 24) + 10;
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(78, y); ctx.lineTo(1162, y); ctx.stroke();
-    y += 26;
-
-    const drawSection = (title, body, fontSize, lineH) => {
-      ctx.fillStyle = "#2b1e38";
-      ctx.font = "bold 20px Arial, sans-serif";
-      ctx.fillText(title, 78, y);
-      y += 26;
-      ctx.fillStyle = "#222222";
-      ctx.font = `${fontSize}px Arial, sans-serif`;
-      y = drawWrapped(ctx, body, 78, y, 1084, lineH) + 12;
+    const birthDate = inp.birthDate || (saved.input && saved.input.birthDate) || "";
+    const fileName = `${pdfFileSafePart(r.name, "Guest")}_2027_Yearly_Saju_Reading_SajuImo.pdf`;
+    const info = {
+      lang: "en",
+      font: "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+      brand: "Saju Imo · Traditional Saju Reading",
+      title: `${r.name}'s 2027 Yearly Saju Reading`,
+      birthText: svBirthTextSingle("en", birthDate),
+      dateTime: "Reading Date · " + svDateTimeText("en"),
+      dedicationLines: [
+        "This reading was crafted exclusively for " + r.name + ".",
+        "Please treasure it for years to come."
+      ],
+      footerText: `${r.name} · ${svDateShort()} · Saju Imo`,
+      disclaimer: "This reading is for reference only. Please make important decisions using your own judgment.",
+      blocks: svBuildNewyearBlocks(r)
     };
-
-    drawSection("1. 2027 Overall Arc", `${r.headline} ${r.arc}`, 16, 23);
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 20px Arial, sans-serif";
-    ctx.fillText("2. Month-by-Month Windows", 78, y);
-    y += 24;
-    ctx.fillStyle = "#222222";
-    ctx.font = "14.5px Arial, sans-serif";
-    for (const line of r.monthly) {
-      y = drawWrapped(ctx, `• ${line}`, 84, y, 1072, 20) + 3;
+    try {
+      svDownloadPdf(info, fileName, null, "");
+    } catch (err) {
+      alert("Could not generate the PDF file. Please try again in Safari or Chrome.");
     }
-    y += 10;
-
-    drawSection("3. Love & Relationships in 2027", r.love, 16, 23);
-    drawSection("4. Wealth & Career (Employees & Business Owners)", r.wealth, 15.5, 22);
-    drawSection("5. Health in 2027, Lucky Color & Key Item", r.health, 16, 23);
-
-    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    const binStr = atob(dataUrl.split(",")[1]);
-    const jpegBytes = new Uint8Array(binStr.length);
-    for (let i = 0; i < binStr.length; i++) jpegBytes[i] = binStr.charCodeAt(i);
-
-    const pdfBytes = buildRealPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${r.name.replace(/[^a-zA-Z0-9_-]/g, "_")}_2027_Reading.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
 
   window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("previewBtn").addEventListener("click", onPreview);
     document.getElementById("openPayModalBtn").addEventListener("click", () => {
+      if (isUnlocked) return;
+      const liveInpForPay = readInput();
+      const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+      const liveSelectError = getSelectValidationError();
+      if (liveNameError || liveSelectError) {
+        document.getElementById("payModal").style.display = "none";
+        return showErr(liveNameError || liveSelectError);
+      }
+      if (!hasNameLetter(liveInpForPay.name)) {
+        document.getElementById("payModal").style.display = "none";
+        return showErr(NAME_LETTER_ERROR);
+      }
       if (!currentReport) return showErr("Preview your reading first.");
       document.getElementById("modalBuyerInfo").textContent = `${currentReport.name} (${currentReport.meta})`;
+      if (!isUnlocked) {
+        const confirmBtn = document.getElementById("confirmPayBtn");
+        if (confirmBtn) {
+          confirmBtn.disabled = false;
+          confirmBtn.innerText = "Confirm $20 Payment";
+        }
+      }
       document.getElementById("payModal").style.display = "flex";
     });
     document.getElementById("closePayModalBtn").addEventListener("click", () => {
@@ -765,15 +2056,46 @@
       document.getElementById("policyModal").style.display = "flex";
     });
 
-    ["userName","gender","birthDate","birthHour"].forEach(id => {
+    function relockAfterAnyInputChange() {
+      if (!isUnlocked) return;
+      isUnlocked = false;
+      paidRecordsBySig = {};
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.getElementById("lockedContent").classList.remove("unlocked");
+      document.getElementById("paywallOverlay").style.display = "block";
+      document.getElementById("downloadArea").style.display = "none";
+      document.getElementById("paidCompletedBanner").style.display = "none";
+      document.getElementById("freePreviewBox").style.display = "block";
+      const confirmBtn = document.getElementById("confirmPayBtn");
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
+    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "cardPwInput"];
+    const relockControls = [];
+    relockControlIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(el => {
       const handler = () => {
+        relockAfterAnyInputChange();
         currentInput = readInput();
         if (document.getElementById("resultSection").style.display === "block") {
           syncPaidStateForInput(currentInput);
         }
       };
-      document.getElementById(id).addEventListener("input", handler);
-      document.getElementById(id).addEventListener("change", handler);
+      el.addEventListener("input", handler);
+      el.addEventListener("change", handler);
     });
   });
 })();

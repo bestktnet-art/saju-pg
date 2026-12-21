@@ -24,6 +24,11 @@
   .btn-primary:hover { background: #471f69; }
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; }
+  .confirm-sentence { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 800; margin: 14px 0 0; text-align: center; line-height: 1.55; }
+  .order-summary .confirm-sentence { margin: 10px 0 0; font-size: 13.5px; }
+  .pet-confirm-details { white-space: pre-line; background: #faf8fc; border: 1px solid #e6dff0; border-radius: 10px; padding: 14px; font-size: 14.5px; font-weight: 700; line-height: 1.7; color: #2b1e38; }
+  .pet-confirm-warning { background: #fff7e6; border: 1px solid #f0b44c; color: #8a5300; margin: 12px 0 0; text-align: left; font-size: 13.5px; white-space: pre-line; }
 
   /* 結果エリア */
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
@@ -56,7 +61,7 @@
   .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
   .avoid-list li { margin-bottom: 6px; line-height: 1.65; }
 
-  /* 1枚まとめカード */
+  /* 鑑定まとめカード */
   .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
   .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
   .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.6; }
@@ -133,7 +138,7 @@
   <div class="header">
     <h1>うちの子、今どんな気持ち？</h1>
     <p>生まれ年の干支や五行の流れ、飼い主さんとの相性から、今の心地よい過ごし方をやさしく読み解きます。</p>
-    <div class="header-scope">2,000円（税込） · 全5セクション ＋ 1枚まとめPDF付き</div>
+    <div class="header-scope">2,000円（税込） · 全5セクション ＋ 記念PDF付き</div>
   </div>
 
   <!-- ペットおよび飼い主情報入力 -->
@@ -181,7 +186,7 @@
         </div>
         <div class="field">
           <label for="petAge">年齢（歳）</label>
-          <input type="number" id="petAge" min="0" max="35" step="1" placeholder="例：8" value="8">
+          <input type="number" id="petAge" min="0" step="1" placeholder="例：8" value="8">
         </div>
       </div>
       <div class="helper-note">※ 生年月日がわからない場合は年齢だけご入力ください。年齢から推定した生まれ年と干支・五行の流れをもとに読み解きます。</div>
@@ -202,6 +207,7 @@
     </div>
 
     <button type="button" class="btn-primary" id="previewBtn">うちの子のヒントを見る（無料プレビュー）</button>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
   </div>
 
   <!-- 結果・プレビュー・ロック -->
@@ -251,9 +257,9 @@
             <div class="msg-list" id="recommendedMessagesList"></div>
             <ul class="avoid-list" id="avoidActionsList"></ul>
 
-            <!-- 1枚まとめカード -->
+            <!-- 鑑定まとめカード -->
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">1枚まとめ</div>
+              <div class="one-sheet-title" id="oneSheetTitle">鑑定まとめ</div>
               <div class="one-sheet-row" id="sheetPersonality"></div>
               <div class="one-sheet-row" id="sheetEnv"></div>
               <div class="one-sheet-row" id="sheetHealth"></div>
@@ -262,20 +268,23 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <div class="reference-disclaimer" id="referenceDisclaimer" style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #E2D4C0; text-align: center; font-size: 12.5px; line-height: 1.6; color: #7A634E;">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</div>
         </div>
       </div>
 
+      <div class="confirm-sentence" id="previewConfirmSentence" style="display:none;" role="status" aria-live="polite"></div>
+
       <div class="paywall-box" id="paywallOverlay">
-        <p>2,000円（税込）で全5セクションと1枚まとめPDFをご覧いただけます</p>
-        <span>含まれる内容：① 性格と今の流れ ② 環境・遊びの工夫 ③ 体調の流れと気をつけたい時期 ④ 飼い主さんとの相性とラッキーカラー ⑤ すぐ使えるひと言（3つ・コピー可）＋ 避けたい行動（4つ）＋ 1枚まとめPDF</span>
+        <p>2,000円（税込）で全5セクションと記念PDFをご覧いただけます</p>
+        <span>含まれる内容：① 性格と今の流れ ② 環境・遊びの工夫 ③ 体調の流れと気をつけたい時期 ④ 飼い主さんとの相性とラッキーカラー ⑤ すぐ使えるひと言（3つ・コピー可）＋ 避けたい行動（4つ）＋ 記念PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
       </div>
 
-      <!-- お支払い完了後の1枚まとめPDFダウンロード -->
+      <!-- お支払い完了後の記念PDFダウンロード -->
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">1枚まとめPDFをダウンロード</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          ※ 入力フォームとフッターを除いた1枚まとめPDFがダウンロードされます。Instagram・YouTube等のアプリ内ブラウザやSafari・Chromeで保存しづらい場合は、ブラウザのメニューから外部ブラウザで開いてお試しください。
+          ※ 入力フォームとフッターを除いた記念PDFがダウンロードされます。Instagram・YouTube等のアプリ内ブラウザやSafari・Chromeで保存しづらい場合は、ブラウザのメニューから外部ブラウザで開いてお試しください。
         </div>
       </div>
     </div>
@@ -307,14 +316,28 @@
 </div>
 
 <!-- 決済モーダル -->
+<!-- 決済前の入力内容確認モーダル -->
+<div class="modal-backdrop" id="petConfirmModal">
+  <div class="modal">
+    <h3>入力内容をご確認ください</h3>
+    <div class="pet-confirm-details" id="petConfirmDetails"></div>
+    <div class="confirm-sentence pet-confirm-warning" id="petConfirmWarning" style="display:none;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="petConfirmCancelBtn">戻って修正</button>
+      <button type="button" class="btn-confirm-pay" id="petConfirmOkBtn">確認する</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>お支払い方法の選択</h3>
     <div class="order-summary">
-      <div><strong>商品名：</strong>ペット鑑定の詳細レポート（2,000円・税込／1枚まとめPDF付き）</div>
+      <div><strong>商品名：</strong>ペット鑑定の詳細レポート（2,000円・税込／記念PDF付き）</div>
       <div><strong>お支払い金額：</strong>2,000円（税込）</div>
-      <div><strong>収録内容：</strong>全5セクション（性格と流れ・環境と遊び・体調の時期・飼い主さんとの相性とラッキーカラー・ひと言3つ＆避けたい行動4つ）＋ 1枚まとめPDF</div>
+      <div><strong>収録内容：</strong>全5セクション（性格と流れ・環境と遊び・体調の時期・飼い主さんとの相性とラッキーカラー・ひと言3つ＆避けたい行動4つ）＋ 記念PDF</div>
       <div id="modalBuyerInfo"></div>
+      <div class="confirm-sentence" id="modalConfirmSentence" style="display:none;"></div>
     </div>
 
     <div class="test-hint">
@@ -469,7 +492,7 @@
   const PREVIEW_HINTS_JP = [
     "生まれ年の干支と五行の流れから、今の過ごし方のヒントをお届けします。詳しい流れやラッキーカラー、ひと言メッセージは詳細鑑定でご覧いただけます。",
     "年齢と干支が重なる現在のリズムをそっとご案内します。飼い主さんとの相性やラッキーカラーのアイテムは、詳細鑑定でお確かめください。",
-    "今の穏やかな時間に向けたヒントです。気をつけたい日付の目安や避けたい行動、1枚まとめPDFは詳細鑑定で表示されます。"
+    "今の穏やかな時間に向けたヒントです。気をつけたい日付の目安や避けたい行動、記念PDFは詳細鑑定で表示されます。"
   ];
 
   const SECTION_HINTS_JP = {
@@ -524,6 +547,25 @@
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
 
+  function hasVerifiedPetPayment() {
+    try {
+      const raw = sessionStorage.getItem("saju_pet_ja_verified_payment");
+      if (!raw) return false;
+      const obj = JSON.parse(raw);
+      return !!(obj && obj.ok === true);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isPetUnlockedOrPaid() {
+    return isReportUnlocked || hasVerifiedPetPayment();
+  }
+
+  function isPersistentlyUnlockedForUi() {
+    return isReportUnlocked || hasVerifiedPetPayment();
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -552,6 +594,139 @@
     const wrap = document.getElementById("customBreedWrap");
     if (!breedSelect || !wrap) return;
     wrap.style.display = (breedSelect.value === "その他") ? "block" : "none";
+  }
+
+  function setValidationAlert(message) {
+    const box = document.getElementById("validationAlertBox");
+    if (!box) return;
+    if (!message) {
+      box.style.display = "none";
+      box.innerText = "";
+      return;
+    }
+    box.innerText = message;
+    box.style.display = "block";
+  }
+
+  function parseStrictYmd(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").trim());
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1) return null;
+    const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    const dims = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (d > dims[mo - 1]) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  function compareYmd(a, b) {
+    if (a.y !== b.y) return a.y - b.y;
+    if (a.m !== b.m) return a.m - b.m;
+    return a.d - b.d;
+  }
+
+  function calcFullAgeFromYmd(ymd) {
+    const now = new Date();
+    let age = now.getFullYear() - ymd.y;
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < ymd.m || (curM === ymd.m && curD < ymd.d)) age -= 1;
+    return age;
+  }
+
+  function validatePetBirthDateValue(value) {
+    if (!String(value || "").trim()) return "";
+    const ymd = parseStrictYmd(value);
+    if (!ymd) return "ペットの生年月日が正しい日付ではありません。例：2020-05-01";
+    if (compareYmd(ymd, { y: 1900, m: 1, d: 1 }) < 0) return "ペットの生年月日は1900-01-01以降の日付を入力してください。";
+    const now = new Date();
+    const today = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    if (compareYmd(ymd, today) > 0) return "ペットの生年月日は今日より後の未来の日付は入力できません。";
+    return "";
+  }
+
+  const PET_AGE_CHECK_THRESHOLD = 30;
+  const PET_AGE_OVER_THIRTY_MESSAGE = "⚠️ ペットの年齢が30歳を超えています。飼い主とペットの情報を逆に入力していないかもう一度ご確認ください。";
+  const OWNER_AGE_CHECK_THRESHOLD = 17;
+
+  function getOwnerAgeFromData(data) {
+    if (!data) return null;
+    const ownerYmd = parseStrictYmd(data.ownerBirthDate || "");
+    if (!ownerYmd) return null;
+    return calcFullAgeFromYmd(ownerYmd);
+  }
+
+  function getOwnerAgeYoungWarningMessage(data) {
+    const ownerAge = getOwnerAgeFromData(data);
+    if (ownerAge === null || ownerAge >= OWNER_AGE_CHECK_THRESHOLD) return "";
+    return "⚠️ 飼い主の年齢が" + ownerAge + "歳（17歳未満）です。飼い主の生年月日でお間違いありませんか？ペットの情報と逆に入力していないかご確認ください。";
+  }
+
+  function isPetAgeOverThirty(data) {
+    if (!data) return false;
+    const ageNum = Number(data.age);
+    if (Number.isFinite(ageNum) && ageNum > PET_AGE_CHECK_THRESHOLD) return true;
+    const petYmd = parseStrictYmd(data.petBirthDate || "");
+    if (petYmd && calcFullAgeFromYmd(petYmd) > PET_AGE_CHECK_THRESHOLD) return true;
+    return false;
+  }
+
+  function getConfirmSentence(data) {
+    if (!data) return "";
+    return "飼い主：" + (data.ownerName || "") + "、ペット：" + (data.petName || "") + " でお間違いありませんか？";
+  }
+
+  function getPetConfirmModalDetails(data) {
+    if (!data) return "";
+    const speciesWord = data.species === "dog" ? "犬" : "猫";
+    return "飼い主：" + (data.ownerName || "") + "（" + (data.ownerBirthDate || "") + "）" +
+      "\n" + "ペット：" + (data.petName || "") + "（" + speciesWord + "、" + data.age + "歳）" +
+      "\n" + "お間違いありませんか？";
+  }
+
+  function validateOwnerBirthDateValue(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "飼い主の生年月日を入力してください。";
+    const ymd = parseStrictYmd(raw);
+    if (!ymd) return "飼い主の生年月日が正しい日付ではありません。例：1994-01-01";
+    if (compareYmd(ymd, { y: 1900, m: 1, d: 1 }) < 0) return "飼い主の生年月日は1900-01-01以降の日付を入力してください。";
+    const now = new Date();
+    const today = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    if (compareYmd(ymd, today) > 0) return "飼い主の生年月日は今日より後の未来の日付は入力できません。";
+    return "";
+  }
+
+  function clearPreviousResultOnInvalidInput(messageText) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem("saju_pet_ja_report_data");
+      sessionStorage.removeItem("saju_pet_ja_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("petMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) { previewConfirmEl.innerText = ""; previewConfirmEl.style.display = "none"; }
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) { modalConfirmEl.innerText = ""; modalConfirmEl.style.display = "none"; }
+    const petConfirmModalEl = document.getElementById("petConfirmModal");
+    if (petConfirmModalEl) petConfirmModalEl.style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    document.getElementById("previewBtn").innerText = "うちの子のヒントを見る（無料プレビュー）";
+    syncCoreFlowHeading(false);
+    setValidationAlert(messageText || "");
+    if (messageText) alert(messageText);
   }
 
   function deriveAgeFromBirthDate(dateStr) {
@@ -719,6 +894,8 @@
     const banner = document.getElementById("paidCompletedBanner");
     if (!banner) return;
     banner.style.display = isReportUnlocked ? "block" : "none";
+    const openPayBtn = document.getElementById("openPayModalBtn");
+    if (openPayBtn) openPayBtn.disabled = isPersistentlyUnlockedForUi();
   }
 
   function syncFreePreviewVisibility() {
@@ -770,7 +947,156 @@
     document.getElementById("previewBtn").innerText = "うちの子のヒントを見る（無料プレビュー）";
     syncCoreFlowHeading(false);
 
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) { previewConfirmEl.innerText = ""; previewConfirmEl.style.display = "none"; }
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) { modalConfirmEl.innerText = ""; modalConfirmEl.style.display = "none"; }
+    const petConfirmModalEl = document.getElementById("petConfirmModal");
+    if (petConfirmModalEl) petConfirmModalEl.style.display = "none";
+
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* 名前検証：空白のみ・20文字超・スクリプト/HTML/メール・記号のみの入力をブロック */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "お名前には文字を1文字以上含めてください。";
+  const NAME_SPACES_ONLY_ERROR = "お名前は空白のみでは入力できません。";
+  const PET_NAME_REQUIRED_ERROR = "ペットの名前を入力してください。";
+  const OWNER_NAME_REQUIRED_ERROR = "飼い主さんのお名前（またはニックネーム）を入力してください。";
+  const NAME_TOO_LONG_ERROR = "お名前は20文字以内でご入力ください。";
+  const NAME_FORBIDDEN_PATTERN = /[<>@]|script|javascript:|[^\s@]+@[^\s@]+\.[^\s@]+/i;
+  const NAME_FORBIDDEN_ERROR = "お名前には <、>、@、script などの文字やメールアドレスは使えません。";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  function getSingleNameError(rawValue, requiredError) {
+    const raw = String(rawValue === undefined || rawValue === null ? "" : rawValue);
+    if (raw.length > 0 && raw.trim() === "") return NAME_SPACES_ONLY_ERROR;
+    const trimmed = raw.trim();
+    if (!trimmed) return requiredError || "お名前を入力してください。";
+    if (NAME_FORBIDDEN_PATTERN.test(trimmed)) return NAME_FORBIDDEN_ERROR;
+    if (!hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    if (Array.from(trimmed).length > 20) return NAME_TOO_LONG_ERROR;
+    return "";
+  }
+  function getPetNameLetterError() {
+    const petNameErr = getSingleNameError(document.getElementById("petName").value, PET_NAME_REQUIRED_ERROR);
+    if (petNameErr) return petNameErr;
+    const ownerNameErr = getSingleNameError(document.getElementById("ownerName").value, OWNER_NAME_REQUIRED_ERROR);
+    if (ownerNameErr) return ownerNameErr;
+    return "";
+  }
+
+  /* ペットの年齢検証：0〜40歳の整数のみ許可（生年月日からの逆算年齢も含む） */
+  const PET_AGE_MIN = 0;
+  const PET_AGE_MAX = 40;
+  const PET_AGE_RANGE_ERROR = "ペットの年齢は0歳から40歳まで入力できます。生年月日と年齢をご確認ください。";
+  const PET_SELECT_ERROR = "選択値が正しくありません。動物の種類と性別をもう一度お選びください。";
+  function validatePetAgeInput(rawAgeInput, petBirthDate) {
+    const rawAgeStr = String(rawAgeInput === undefined || rawAgeInput === null ? "" : rawAgeInput).trim();
+    if (rawAgeStr !== "") {
+      if (!/^\d+$/.test(rawAgeStr)) return PET_AGE_RANGE_ERROR;
+      const parsedAge = parseInt(rawAgeStr, 10);
+      if (!Number.isInteger(parsedAge) || parsedAge < PET_AGE_MIN || parsedAge > PET_AGE_MAX) return PET_AGE_RANGE_ERROR;
+      if (petBirthDate) {
+        const dateErr = validatePetBirthDateValue(petBirthDate);
+        if (dateErr) return dateErr;
+        const derivedAge = deriveAgeFromBirthDate(petBirthDate);
+        if (derivedAge === null || derivedAge < PET_AGE_MIN || derivedAge > PET_AGE_MAX) return PET_AGE_RANGE_ERROR;
+      }
+      return "";
+    }
+    if (petBirthDate) {
+      const dateErr = validatePetBirthDateValue(petBirthDate);
+      if (dateErr) return dateErr;
+      const derivedAge = deriveAgeFromBirthDate(petBirthDate);
+      if (derivedAge === null || derivedAge < PET_AGE_MIN || derivedAge > PET_AGE_MAX) return PET_AGE_RANGE_ERROR;
+      return "";
+    }
+    return "生年月日がわからない場合は年齢をご入力ください。";
+  }
+  function getPetSelectError() {
+    const speciesVal = String(document.getElementById("animalSpecies").value || "");
+    if (speciesVal !== "cat" && speciesVal !== "dog") return PET_SELECT_ERROR;
+    const genderVal = String(document.getElementById("petGender").value || "");
+    if (genderVal !== "F" && genderVal !== "M") return PET_SELECT_ERROR;
+    return "";
+  }
+  /* 品種検証: リストにない改変値と「その他」直接入力の空白のみ・数字/記号のみ・禁止文字・20文字超を遮断 */
+  const PET_BREED_SELECT_ERROR = "選択された品種が正しくありません。リストから品種をもう一度お選びください。";
+  const PET_BREED_CUSTOM_REQUIRED_ERROR = "その他を選ばれた場合は、品種名を直接入力してください。";
+  const PET_BREED_SPACES_ONLY_ERROR = "品種名には空白のみ入力できません。";
+  const PET_BREED_FORBIDDEN_ERROR = "品種名には <、>、@、script などの文字やメールアドレスは使えません。";
+  const PET_BREED_LETTER_ERROR = "品種名には文字を1文字以上含めてください。";
+  const PET_BREED_TOO_LONG_ERROR = "品種名は20文字以内で入力してください。";
+  const PET_BREED_OTHER_VALUE = "その他";
+  function getPetCustomBreedError(rawValue) {
+    const raw = String(rawValue === undefined || rawValue === null ? "" : rawValue);
+    if (raw.length > 0 && raw.trim() === "") return PET_BREED_SPACES_ONLY_ERROR;
+    const trimmed = raw.trim();
+    if (!trimmed) return PET_BREED_CUSTOM_REQUIRED_ERROR;
+    if (/[\u0000-\u001F\u007F]/.test(trimmed)) return PET_BREED_FORBIDDEN_ERROR;
+    if (NAME_FORBIDDEN_PATTERN.test(trimmed)) return PET_BREED_FORBIDDEN_ERROR;
+    if (!hasNameLetter(trimmed)) return PET_BREED_LETTER_ERROR;
+    if (Array.from(trimmed).length > 20) return PET_BREED_TOO_LONG_ERROR;
+    return "";
+  }
+  function getPetBreedError() {
+    const speciesVal = String(document.getElementById("animalSpecies").value || "");
+    if (speciesVal !== "cat" && speciesVal !== "dog") return PET_SELECT_ERROR;
+    const breedList = speciesVal === "dog" ? DOG_BREEDS : CAT_BREEDS;
+    const breedVal = String(document.getElementById("petBreed").value || "");
+    if (breedList.indexOf(breedVal) === -1) return PET_BREED_SELECT_ERROR;
+    if (breedVal === PET_BREED_OTHER_VALUE) return getPetCustomBreedError(document.getElementById("customBreedInput").value);
+    return "";
+  }
+  function getPetFormError() {
+    const nameErr = getPetNameLetterError();
+    if (nameErr) return nameErr;
+    const selectErr = getPetSelectError();
+    if (selectErr) return selectErr;
+    const breedErr = getPetBreedError();
+    if (breedErr) return breedErr;
+    const ageErr = validatePetAgeInput(
+      document.getElementById("petAge").value,
+      document.getElementById("petBirthDate").value
+    );
+    if (ageErr) return ageErr;
+    const ownerDateErr = validateOwnerBirthDateValue(document.getElementById("ownerBirthDate").value);
+    if (ownerDateErr) return ownerDateErr;
+    return "";
+  }
+  function lockAfterInputChangePet() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    currentReportData = null;
+    try {
+      sessionStorage.removeItem("saju_pet_ja_report_data");
+      sessionStorage.removeItem("saju_pet_ja_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("petMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) { previewConfirmEl.innerText = ""; previewConfirmEl.style.display = "none"; }
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) { modalConfirmEl.innerText = ""; modalConfirmEl.style.display = "none"; }
+    const petConfirmModalEl = document.getElementById("petConfirmModal");
+    if (petConfirmModalEl) petConfirmModalEl.style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("previewBtn").innerText = "うちの子のヒントを見る（無料プレビュー）";
+    syncCoreFlowHeading(false);
+    setValidationAlert("入力情報が変わったため、鑑定が再びロックされました。新しい情報でもう一度プレビューをご確認ください。");
+  }
+  function handlePetInputChange() {
+    if (!isReportUnlocked) return;
+    lockAfterInputChangePet();
   }
 
   function runPreview() {
@@ -778,6 +1104,11 @@
     const speciesLabel = species === "dog" ? "犬" : "猫";
     const petGenderCode = document.getElementById("petGender").value === "M" ? "M" : "F";
     const petGenderLabel = petGenderCode === "M" ? "オス" : "メス";
+    const petFormError = getPetFormError();
+    if (petFormError) {
+      clearPreviousResultOnInvalidInput(petFormError);
+      return;
+    }
     const petName = (document.getElementById("petName").value || "").trim() || "うちの子";
     const selectedBreed = document.getElementById("petBreed").value || (species === "dog" ? DOG_BREEDS[0] : CAT_BREEDS[0]);
     const customBreed = (document.getElementById("customBreedInput").value || "").trim();
@@ -785,16 +1116,12 @@
 
     const petBirthDate = document.getElementById("petBirthDate").value;
     const rawAgeInput = document.getElementById("petAge").value;
+    const rawAgeStr = String(rawAgeInput || "").trim();
     let age = null;
-    if (rawAgeInput !== "" && !isNaN(Number(rawAgeInput))) {
-      age = Math.max(0, parseInt(rawAgeInput, 10));
+    if (rawAgeStr !== "") {
+      age = parseInt(rawAgeStr, 10);
     } else if (petBirthDate) {
       age = deriveAgeFromBirthDate(petBirthDate);
-    }
-
-    if (age === null && !petBirthDate) {
-      alert("生年月日がわからない場合は年齢をご入力ください。");
-      return;
     }
 
     const now = new Date();
@@ -810,6 +1137,17 @@
 
     const ownerName = (document.getElementById("ownerName").value || "").trim() || "飼い主さん";
     const ownerBirthDate = document.getElementById("ownerBirthDate").value;
+
+    const petDateErr = validatePetBirthDateValue(petBirthDate);
+    if (petDateErr) {
+      clearPreviousResultOnInvalidInput(petDateErr);
+      return;
+    }
+    const ownerDateErr = validateOwnerBirthDateValue(ownerBirthDate);
+    if (ownerDateErr) {
+      clearPreviousResultOnInvalidInput(ownerDateErr);
+      return;
+    }
 
     let ownerEto = "";
     let ownerOhang = "";
@@ -978,6 +1316,12 @@
       data.petName + "さん（" + data.resolvedBreed + "）＆ " + data.ownerName + "さんの鑑定";
     document.getElementById("petMetaText").innerText = data.metaLine;
     document.getElementById("previewSummaryLine").innerText = data.previewHint;
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) {
+      const confirmText = getConfirmSentence(data);
+      previewConfirmEl.innerText = confirmText;
+      previewConfirmEl.style.display = confirmText ? "block" : "none";
+    }
 
     if (!includeFullDetails) {
       document.getElementById("summaryPersonality").innerText = SECTION_HINTS_JP.personality;
@@ -1031,7 +1375,7 @@
     }).join("");
 
     document.getElementById("oneSheetTitle").innerText =
-      data.petName + "さん（" + data.resolvedBreed + "）＆ " + data.ownerName + "さん 1枚まとめ";
+      data.petName + "さん（" + data.resolvedBreed + "）＆ " + data.ownerName + "さん 鑑定まとめ";
     document.getElementById("sheetPersonality").innerHTML =
       "<strong>1. 性格と今の流れ：</strong>" + escapeHtml((data.summaryPersonality || "").replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetEnv").innerHTML =
@@ -1087,255 +1431,545 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const str = String(text || "");
-    let line = "";
-    let curY = y;
+  function pdfOwnerName(data) { return data.ownerName ? String(data.ownerName) : "飼い主さん"; }
+  function pdfPetName(data) { return data.petName ? String(data.petName) : "ペット"; }
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+  function pdfCoverTitle(data) {
+    return pdfOwnerName(data) + "様＆" + pdfPetName(data) + "のペット鑑定";
+  }
+  function pdfCoverBirthText(data) {
+    var ob = pdfParseYmd(data.ownerBirthDate);
+    var ownerTxt = ob ? (ob.y + "年" + ob.m + "月" + ob.d + "日生") : "生年月日未入力";
+    var pb = pdfParseYmd(data.petBirthDate);
+    var petTxt = pb
+      ? (pdfPetName(data) + " " + pb.y + "年" + pb.m + "月" + pb.d + "日生（" + data.age + "歳）")
+      : (pdfPetName(data) + " " + (data.yearPrefix ? String(data.yearPrefix) : (data.birthYear + "年生まれ")) + "（" + data.age + "歳）");
+    return "飼い主さん " + ownerTxt + "・" + petTxt;
+  }
+  function pdfCoverDedicationLines(data) {
+    return [
+      "この鑑定書は" + pdfOwnerName(data) + "様のためににお作りしました。",
+      "末永く大切にお持ちください。"
+    ];
+  }
+  function pdfFooterName(data) {
+    return pdfOwnerName(data) + "＆" + pdfPetName(data);
+  }
+  function pdfBodyBlocks(data) {
+    var blocks = [];
+    function push(type, text) {
+      if (text !== undefined && text !== null && String(text).trim() !== "") {
+        blocks.push({ type: type, text: String(text) });
+      }
+    }
+    push("heading", "1. 性格と今の流れ");
+    push("summary", data.summaryPersonality);
+    push("body", data.detailPersonality);
 
-    for (let i = 0; i < str.length; i++) {
-      const ch = str[i];
-      if (ch === "\n") {
-        ctx.fillText(line, x, curY);
-        line = "";
-        curY += lineHeight;
-        continue;
-      }
-      const testLine = line + ch;
-      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
-        ctx.fillText(line, x, curY);
-        line = ch;
-        curY += lineHeight;
-      } else {
-        line = testLine;
+    push("heading", "2. 環境・遊びの工夫");
+    push("summary", data.summaryEnv);
+    push("body", data.detailEnv);
+
+    push("heading", "3. 体調の流れと気をつけたい時期");
+    push("summary", data.summaryHealth);
+    push("body", data.detailHealth);
+
+    push("heading", "4. 飼い主さんとの相性とラッキーカラー");
+    push("summary", data.summaryBond);
+    push("body", data.detailBond);
+    var cPlan = data.colorPlan || {};
+    if (cPlan.colorName || cPlan.itemNamesText) {
+      push("subheading", "ラッキーカラー：「" + (cPlan.colorName || "") + "」");
+      push("body", "おすすめの色：" + (cPlan.colorName || "") + (cPlan.itemNamesText ? "・取り入れやすいアイテム：" + cPlan.itemNamesText : ""));
+      var items = Array.isArray(cPlan.items) ? cPlan.items : [];
+      for (var ci = 0; ci < items.length; ci++) {
+        push("item", "・" + items[ci].item + "（" + (cPlan.colorName || "") + "）：" + items[ci].reason);
       }
     }
-    if (line !== "") {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+
+    push("heading", "5. すぐ使えるひと言と避けたい行動");
+    push("summary", data.summaryAction);
+    push("subheading", "すぐ使えるひと言 3つ");
+    var msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
+    for (var m = 0; m < msgs.length; m++) push("item", (m + 1) + ") " + msgs[m]);
+    push("subheading", "避けたい行動 4つ");
+    var avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
+    for (var a = 0; a < avoids.length; a++) push("item", (a + 1) + ") " + avoids[a]);
+    return blocks;
+  }
+  /* ================= 기념 PDF (표지 1쪽 + 전체 상세 풀이 본문) ================= */
+  var PDF_PAGE_W = 1240;
+  var PDF_PAGE_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_FONT_FAMILY = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
+  var PDF_LANG = "ja";
+  var PDF_COVER_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var PDF_FOOTER_BRAND = "サジュイモ";
+  var PDF_HEADER_LINE = "ペット四柱鑑定 · 詳細鑑定";
+  var PDF_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+
+  function pdfStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function pdfPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+
+  function pdfEnsureCtx(ctx) {
+    if (!ctx) throw new Error("Canvas context unavailable");
+    var noop = function () {};
+    try {
+      if (typeof ctx.fillRect !== "function") ctx.fillRect = noop;
+      if (typeof ctx.strokeRect !== "function") ctx.strokeRect = noop;
+      if (typeof ctx.beginPath !== "function") ctx.beginPath = noop;
+      if (typeof ctx.moveTo !== "function") ctx.moveTo = noop;
+      if (typeof ctx.lineTo !== "function") ctx.lineTo = noop;
+      if (typeof ctx.stroke !== "function") ctx.stroke = noop;
+      if (typeof ctx.fillText !== "function") ctx.fillText = noop;
+      if (typeof ctx.measureText !== "function") ctx.measureText = function () { return { width: 0 }; };
+    } catch (e) {}
+    return ctx;
   }
 
-  function renderPetJpSummaryCardCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  function pdfMeasureWidth(ctx, text) {
+    try {
+      var m = ctx.measureText(String(text));
+      return (m && typeof m.width === "number") ? m.width : 0;
+    } catch (e) { return 0; }
+  }
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      throw new Error("Canvas context unavailable");
+  function pdfFormatDateTime(date) {
+    var d = date || new Date();
+    if (PDF_LANG === "ko") {
+      var h = d.getHours();
+      var period = h < 12 ? "오전" : (h < 18 ? "오후" : (h < 21 ? "저녁" : "밤"));
+      var h12 = h % 12; if (h12 === 0) h12 = 12;
+      return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + period + " " + h12 + "시 " + d.getMinutes() + "분";
     }
-
-    const fontFamily = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 30px " + fontFamily;
-    ctx.fillText((data.petName || "うちの子") + "さん（" + (data.resolvedBreed || "") + "）＆ " + (data.ownerName || "飼い主さん") + " 1枚まとめ", 88, 102);
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 18px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 136, width - 176, 25);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 5);
-    ctx.lineTo(width - 88, y + 5);
-    ctx.stroke();
-    y += 22;
-
-    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
-    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
-    const cPlan = data.colorPlan || { colorName: "マスタード", items: [] };
-    const persLine = (data.summaryPersonality || "").replace(/^ひとことまとめ：/, "");
-    const envLine = (data.summaryEnv || "").replace(/^ひとことまとめ：/, "");
-    const healthLine = (data.summaryHealth || "").replace(/^ひとことまとめ：/, "");
-    const bondSummaryLine = (data.summaryBond || "").replace(/^ひとことまとめ：/, "");
-    const bondItemsLine = (cPlan.items || []).map(function (it) {
-      return "・" + it.item + "（" + cPlan.colorName + "）：" + it.reason;
-    }).join(" ");
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("1. 性格と今の流れ", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 24.5) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("2. 環境・遊びの工夫", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 24.5) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("3. 体調の流れと気をつけたい時期", 88, y);
-    y += 26;
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 24.5) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("4. 飼い主さんとの相性とラッキーカラー", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, bondSummaryLine + " " + bondItemsLine, 88, y, width - 176, 24.5) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("5. すぐ使えるひと言（3つ）", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 24.5) + 2;
+    if (PDF_LANG === "ja") {
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pdfPad2(d.getHours()) + "時" + pdfPad2(d.getMinutes()) + "分";
     }
-    y += 4;
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var hh = d.getHours();
+    var ampm = hh < 12 ? "AM" : "PM";
+    var h12e = hh % 12; if (h12e === 0) h12e = 12;
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12e + ":" + pdfPad2(d.getMinutes()) + " " + ampm;
+  }
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("避けたい行動（4つ）", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let j = 0; j < Math.min(4, avoids.length); j++) {
-      if (y > height - 70) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 24.5) + 2;
+  function pdfFormatYmd(date) {
+    var d = date || new Date();
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  /* CJK는 글자 단위, 영문은 단어 단위로 나누어 줄바꿈 토큰을 만든다. */
+  function pdfTokenize(para) {
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < para.length; i++) {
+      var ch = para.charAt(i);
+      var c = para.charCodeAt(i);
+      var isCjk = (c >= 0x1100 && c <= 0x11FF) || (c >= 0x2E80 && c <= 0xA4CF) ||
+        (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0xF900 && c <= 0xFAFF) ||
+        (c >= 0xFE30 && c <= 0xFE4F) || (c >= 0xFF00 && c <= 0xFFEF) || c === 0x3000;
+      if (isCjk) {
+        if (buf !== "") { out.push(buf); buf = ""; }
+        out.push(ch);
+      } else if (ch === " ") {
+        buf += ch;
+        out.push(buf);
+        buf = "";
+      } else {
+        buf += ch;
+      }
     }
+    if (buf !== "") out.push(buf);
+    return out;
+  }
 
+  /* 텍스트를 maxWidth 안에서 줄바꿈해 모든 줄을 반환한다(줄 수 제한 없음, 문장 잘림 없음). */
+  function pdfWrapLines(ctx, text, maxWidth, font) {
+    if (font) ctx.font = font;
+    var str = pdfStr(text);
+    var out = [];
+    var paras = str.split("\n");
+    for (var pi = 0; pi < paras.length; pi++) {
+      var para = paras[pi];
+      if (para === "") { out.push(""); continue; }
+      var tokens = pdfTokenize(para);
+      var line = "";
+      for (var ti = 0; ti < tokens.length; ti++) {
+        var tk = tokens[ti];
+        if (line !== "" && pdfMeasureWidth(ctx, line + tk) > maxWidth) {
+          out.push(line.replace(/\s+$/, ""));
+          line = tk.replace(/^\s+/, "");
+        } else {
+          line = line + tk;
+        }
+        while (line.length > 1 && pdfMeasureWidth(ctx, line) > maxWidth) {
+          var cut = line.length - 1;
+          while (cut > 1 && pdfMeasureWidth(ctx, line.slice(0, cut)) > maxWidth) cut--;
+          out.push(line.slice(0, cut));
+          line = line.slice(cut);
+        }
+      }
+      out.push(line.replace(/\s+$/, ""));
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  function pdfParseYmd(ymd) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(ymd || ""));
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCoverDateText(now) {
+    var d = now || new Date();
+    if (PDF_LANG === "ko") return "풀이한 날 " + pdfFormatDateTime(d);
+    if (PDF_LANG === "ja") return "鑑定日時 " + pdfFormatDateTime(d);
+    return "Reading Date · " + pdfFormatDateTime(d);
+  }
+
+  function pdfFitFontSize(ctx, text, startSize, weight, maxWidth, minSize) {
+    var size = startSize;
+    var prefix = weight ? (weight + " ") : "";
+    while (size > minSize) {
+      ctx.font = prefix + size + "px " + PDF_FONT_FAMILY;
+      if (pdfMeasureWidth(ctx, text) <= maxWidth) break;
+      size -= 2;
+    }
+    return prefix + size + "px " + PDF_FONT_FAMILY;
+  }
+
+  /* Sample souvenir cover: #F8F1E3 background, thin double #9E866B border,
+     all text centered with textAlign = "center" at x = W / 2. No icons/cards/boxes. */
+  function pdfRenderCoverCanvas(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = pdfEnsureCtx(canvas.getContext("2d"));
+
+    // Background: soft light beige filling 100% of page 1
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double brown border: thin crisp lines
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+
+    ctx.textAlign = "center";
+    var CX = W / 2;
+    var SAFE_W = 0.80 * W;
+
+    // 1. Top small text (y = 0.19H), muted brown
+    ctx.fillStyle = "#7A634E";
+    ctx.font = pdfFitFontSize(ctx, PDF_COVER_TOP, 24, "", SAFE_W, 14);
+    ctx.textAlign = "center";
+    ctx.fillText(PDF_COVER_TOP, CX, 0.19 * H);
+
+    // 2. Center large bold dark brown title (y = 0.32H)
+    var title = pdfCoverTitle(data);
+    ctx.fillStyle = "#4A3321";
+    ctx.font = pdfFitFontSize(ctx, title, 56, "bold", SAFE_W, 26);
+    ctx.textAlign = "center";
+    ctx.fillText(title, CX, 0.32 * H);
+
+    // 3. Birth date(s) (y = 0.385H), medium brown
+    var birthText = pdfCoverBirthText(data);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, birthText, 27, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(birthText, CX, 0.385 * H);
+
+    // 4. Reading generated date and time (y = 0.425H), medium brown
+    var dateText = pdfCoverDateText(now);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, dateText, 24, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(dateText, CX, 0.425 * H);
+
+    // 5. Bottom dedication: 2 lines (y = 0.84H and 0.875H), muted brown
+    var dedLines = pdfCoverDedicationLines(data);
+    var bottomYs = [0.84 * H, 0.875 * H];
+    ctx.fillStyle = "#7A634E";
+    for (var i = 0; i < dedLines.length && i < 2; i++) {
+      var line = String(dedLines[i] || "");
+      ctx.font = pdfFitFontSize(ctx, line, 21, "", SAFE_W, 12);
+      ctx.textAlign = "center";
+      ctx.fillText(line, CX, bottomYs[i]);
+    }
     return canvas;
   }
 
-  function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryStr.charCodeAt(i);
+  function pdfStyleFor(type) {
+    var FF = PDF_FONT_FAMILY;
+    var headSize = (PDF_LANG === "en") ? 31 : 35;
+    if (type === "heading") {
+      return { font: "bold " + headSize + "px " + FF, lineHeight: 52, color: "#2b1e38", spaceBefore: 38, spaceAfter: 14, indent: 0, keepWithNext: true };
     }
+    if (type === "subheading") {
+      return { font: "bold 28px " + FF, lineHeight: 44, color: "#5b2c83", spaceBefore: 18, spaceAfter: 6, indent: 0, keepWithNext: true };
+    }
+    if (type === "summary") {
+      return { font: "bold 26px " + FF, lineHeight: 41, color: "#5b2c83", spaceBefore: 0, spaceAfter: 10, indent: 0, keepWithNext: false };
+    }
+    if (type === "item") {
+      return { font: "24px " + FF, lineHeight: 39, color: "#222222", spaceBefore: 0, spaceAfter: 6, indent: 34, keepWithNext: false };
+    }
+    return { font: "24px " + FF, lineHeight: 39, color: "#333333", spaceBefore: 0, spaceAfter: 14, indent: 0, keepWithNext: false };
+  }
+
+  function pdfRenderBodyPages(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var FF = PDF_FONT_FAMILY;
+    var LEFT = 92;
+    var RIGHT = W - 92;
+    var CONTENT_W = RIGHT - LEFT;
+    var HEADER_Y = 118;
+    var HEADER_RULE_Y = 136;
+    var TOP_Y = 182;
+    var BOTTOM_Y = H - 246;
+    var DISCLAIMER_Y = H - 192;
+    var FOOTER_Y = H - 122;
+    var FOOTER_RULE_Y = H - 164;
+    var blocks = pdfBodyBlocks(data) || [];
+    var pages = [];
+    var ctx = null, y = TOP_Y, hasContent = false;
+
+    function startPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      ctx = pdfEnsureCtx(canvas.getContext("2d"));
+      // 표지와 같은 시각 스타일: #F8F1E3 베이지 배경 + #9E866B 이중 갈색 테두리
+      ctx.fillStyle = PDF_COVER_BG;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+      ctx.fillStyle = PDF_BROWN;
+      ctx.font = "bold 22px " + FF;
+      ctx.fillText(PDF_HEADER_LINE, LEFT, HEADER_Y);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(LEFT, HEADER_RULE_Y);
+      ctx.lineTo(RIGHT, HEADER_RULE_Y);
+      ctx.stroke();
+      pages.push({ canvas: canvas, ctx: ctx });
+      y = TOP_Y;
+      hasContent = false;
+    }
+
+    startPage();
+
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var block = blocks[bi];
+      var st = pdfStyleFor(block.type);
+      var maxW = CONTENT_W - st.indent;
+      var lines = pdfWrapLines(ctx, block.text, maxW, st.font);
+      var spaceBefore = hasContent ? st.spaceBefore : 0;
+      var by = y + spaceBefore;
+      var blockEnd = by + (lines.length - 1) * st.lineHeight;
+
+      // 제목/부제목이 페이지 맨 아래에 혼자 남지 않도록 다음 내용 2줄까지 함께 들어갈 때만 배치
+      if (st.keepWithNext) {
+        var nextBlock = blocks[bi + 1];
+        var needNext = 0;
+        if (nextBlock) {
+          var nst = pdfStyleFor(nextBlock.type);
+          var nlines = pdfWrapLines(ctx, nextBlock.text, CONTENT_W - nst.indent, nst.font);
+          needNext = Math.min(nlines.length, 2) * nst.lineHeight;
+        }
+        if (hasContent && (blockEnd > BOTTOM_Y || blockEnd + st.spaceAfter + needNext > BOTTOM_Y)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      // 문단 전체가 현재 페이지에 안 들어가면(그리고 새 페이지에 통째로 들어가면) 통째로 다음 페이지로
+      if (blockEnd > BOTTOM_Y && hasContent) {
+        var freshEnd = TOP_Y + (lines.length - 1) * st.lineHeight;
+        var remainingLines = Math.floor((BOTTOM_Y - by) / st.lineHeight) + 1;
+        if (freshEnd <= BOTTOM_Y && (lines.length <= 10 || remainingLines < 2)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      for (var li = 0; li < lines.length; li++) {
+        if (by > BOTTOM_Y) {
+          startPage();
+          by = TOP_Y;
+        }
+        ctx.fillStyle = st.color;
+        ctx.font = st.font;
+        ctx.fillText(lines[li], LEFT + st.indent, by);
+        hasContent = true;
+        by += st.lineHeight;
+      }
+      y = by + st.spaceAfter;
+    }
+
+    // 본문 모든 페이지 하단 푸터
+    var footerName = pdfFooterName(data);
+    var ymd = pdfFormatYmd(now);
+    var footerText = footerName + " · " + ymd + " · " + PDF_FOOTER_BRAND;
+    var totalPages = pages.length + 1;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var pctx = pages[pi].ctx;
+      pctx.strokeStyle = PDF_COVER_BORDER;
+      pctx.lineWidth = 1;
+      pctx.beginPath();
+      pctx.moveTo(LEFT, FOOTER_RULE_Y);
+      pctx.lineTo(RIGHT, FOOTER_RULE_Y);
+      pctx.stroke();
+      pctx.fillStyle = PDF_BROWN;
+      pctx.font = "22px " + FF;
+      pctx.fillText(footerText, LEFT, FOOTER_Y);
+      var pgLabel = String(pi + 2) + " / " + String(totalPages);
+      var pgW = pdfMeasureWidth(pctx, pgLabel);
+      pctx.fillText(pgLabel, RIGHT - pgW, FOOTER_Y);
+    }
+
+    // 마지막 본문 페이지: 푸터 위에 참고용 안내 문구(작은 갈색 글씨, 가운데 정렬)
+    var lastCtx = pages[pages.length - 1].ctx;
+    lastCtx.fillStyle = "#7A634E";
+    lastCtx.font = pdfFitFontSize(lastCtx, PDF_DISCLAIMER, 20, "", CONTENT_W, 12);
+    lastCtx.textAlign = "center";
+    lastCtx.fillText(PDF_DISCLAIMER, W / 2, DISCLAIMER_Y);
+    lastCtx.textAlign = "left";
+    return pages.map(function (p) { return p.canvas; });
+  }
+
+  function pdfRenderSouvenirCanvases(data) {
+    var now = new Date();
+    var cover = pdfRenderCoverCanvas(data, now);
+    var body = pdfRenderBodyPages(data, now);
+    return [cover].concat(body);
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
     return bytes;
   }
 
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+  /* 1장 이상의 캔버스 이미지를 담는 PDF (페이지마다 DCTDecode JPEG 1장) */
+  function buildPdfWithEmbeddedJpegs(pageImages) {
+    var pages = (pageImages && pageImages.length) ? pageImages : [];
+    if (pages.length === 0) throw new Error("No PDF pages to build");
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var encoder = new TextEncoder();
+    function enc(str) { return encoder.encode(str); }
 
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
-
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
-
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj1).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj2).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj3).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj4Header).length +
-      jpegBytes.length +
-      encoder.encode(obj4Footer).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj5Header).length +
-      contentBytes.length +
-      encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    var parts = [];
+    var total = 0;
+    var objOffsets = {};
+    function append(arr) { parts.push(arr); total += arr.length; }
+    function startObject(num, text) {
+      objOffsets[num] = total;
+      append(enc(text));
     }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+    append(enc("%PDF-1.4\n"));
+    startObject(1, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    var kids = [];
+    for (var k = 0; k < pages.length; k++) kids.push((3 + k * 3) + " 0 R");
+    startObject(2,
+      "2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>\nendobj\n");
+
+    for (var p = 0; p < pages.length; p++) {
+      var pg = pages[p];
+      var pageObj = 3 + p * 3;
+      var imgObj = pageObj + 1;
+      var contentObj = pageObj + 2;
+      var imgName = "Im" + (p + 1);
+      var scale = Math.min(maxW / pg.imgWidth, maxH / pg.imgHeight);
+      var drawW = (pg.imgWidth * scale).toFixed(2);
+      var drawH = (pg.imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentBytes = enc("q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/" + imgName + " Do\nQ\n");
+
+      startObject(pageObj,
+        pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /" + imgName + " " + imgObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>\nendobj\n");
+
+      objOffsets[imgObj] = total;
+      append(enc(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgWidth + " /Height " + pg.imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      append(pg.jpegBytes);
+      append(enc("\nendstream\nendobj\n"));
+
+      startObject(contentObj, contentObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n");
+      append(contentBytes);
+      append(enc("\nendstream\nendobj\n"));
+    }
+
+    var objCount = 2 + pages.length * 3;
+    var xrefOffset = total;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var idx = 1; idx <= objCount; idx++) {
+      tailStr += String(objOffsets[idx] || 0).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    append(enc(tailStr));
+
+    var merged = new Uint8Array(total);
+    var pos = 0;
+    for (var m = 0; m < parts.length; m++) {
+      merged.set(parts[m], pos);
+      pos += parts[m].length;
     }
     return merged;
   }
 
   function downloadPetJpSummaryPdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("お支払い完了後に1枚まとめPDFをダウンロードいただけます。");
+      alert("お支払い完了後に記念PDFをダウンロードいただけます。");
       return;
     }
-
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String(currentReportData.petName || "ペット鑑定").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf_-]/g, "_");
-    const fileName = safeName + "_ペット鑑定_1枚まとめ.pdf";
-
+    var statusEl = document.getElementById("mobileSaveStatus");
+    const ownerPart = pdfFileSafePart(currentReportData.ownerName, "飼い主さん");
+    const petPart = pdfFileSafePart(currentReportData.petName, "ペット");
+    const fileName = ownerPart + "_" + petPart + "_ペット四柱鑑定_サジュイモ.pdf";
     try {
-      const canvas = renderPetJpSummaryCardCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+      var canvases = pdfRenderSouvenirCanvases(currentReportData);
+      var pdfPages = [];
+      for (var ci = 0; ci < canvases.length; ci++) {
+        var jpegDataUrl = canvases[ci].toDataURL("image/jpeg", 0.92);
+        pdfPages.push({
+          jpegBytes: dataUrlToUint8Array(jpegDataUrl),
+          imgWidth: canvases[ci].width,
+          imgHeight: canvases[ci].height
+        });
+      }
+      var pdfBytes = buildPdfWithEmbeddedJpegs(pdfPages);
+      var blob = new Blob([pdfBytes], { type: "application/pdf" });
+      var blobUrl = URL.createObjectURL(blob);
 
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
+      var link = document.createElement("a");
       link.href = blobUrl;
       link.download = fileName;
       link.rel = "noopener";
@@ -1343,31 +1977,21 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
-      const ua = navigator.userAgent || "";
-      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      
+      var ua = navigator.userAgent || "";
+      var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
       if (isIosOrInApp) {
         setTimeout(function () {
-          try {
-            window.open(blobUrl, "_blank", "noopener");
-          } catch (e) {}
+          try { window.open(blobUrl, "_blank", "noopener"); } catch (err) {}
         }, 250);
       }
 
-      setTimeout(function () {
-        URL.revokeObjectURL(blobUrl);
-      }, 20000);
-
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
       if (statusEl) {
-        statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          "KB）のダウンロードを実行しました。1枚まとめ画像が埋め込まれているため、別の端末やビューアでも日本語がそのまま表示されます。";
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) + "KB・" + canvases.length + "ページ）表紙と詳細鑑定をまとめた記念PDFを生成し、ダウンロードを開始しました。";
       }
-    } catch (err) {
-      if (statusEl) {
-        statusEl.innerHTML =
-          "PDFの作成中に問題が発生しました。SafariやChromeなどの外部ブラウザで再度お試しください。";
-      }
+    } catch (e) {
+      if (statusEl) statusEl.innerText = "PDFの作成中に問題が発生しました。SafariやChromeなどの外部ブラウザで再度お試しください。";
     }
   }
 
@@ -1424,14 +2048,80 @@
   }
 
   function openPayModal() {
+    if (isPetUnlockedOrPaid()) return;
+    const liveNameError = getPetFormError();
+    if (liveNameError) {
+      clearPreviousResultOnInvalidInput(liveNameError);
+      return;
+    }
     if (!currentReportData || !currentReportData.petName) {
       alert("先にうちの子のヒント（無料プレビュー）をご確認ください。");
       return;
     }
     document.getElementById("modalBuyerInfo").innerText =
       "お申し込み者：" + currentReportData.ownerName + "（" + currentReportData.petName + "・" + currentReportData.speciesLabel + "）";
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) {
+      const confirmText = getConfirmSentence(currentReportData);
+      modalConfirmEl.innerText = confirmText;
+      modalConfirmEl.style.display = confirmText ? "block" : "none";
+    }
+    isPaying = false;
+    const openGuardBtn = document.getElementById("confirmPayBtn");
+    if (openGuardBtn) { openGuardBtn.disabled = false; openGuardBtn.innerText = "お支払いへ進む"; }
     syncPaymentPanels();
     document.getElementById("payModal").style.display = "flex";
+  }
+
+  function openPetConfirmModal() {
+    if (isPetUnlockedOrPaid()) return;
+    const liveNameError = getPetFormError();
+    if (liveNameError) {
+      clearPreviousResultOnInvalidInput(liveNameError);
+      return;
+    }
+    if (!currentReportData || !currentReportData.petName) {
+      alert("先にうちの子のヒント（無料プレビュー）をご確認ください。");
+      return;
+    }
+    const detailsEl = document.getElementById("petConfirmDetails");
+    if (detailsEl) detailsEl.innerText = getPetConfirmModalDetails(currentReportData);
+    const warningEl = document.getElementById("petConfirmWarning");
+    if (warningEl) {
+      const warningMessages = [];
+      const ownerAgeYoungMessage = getOwnerAgeYoungWarningMessage(currentReportData);
+      if (ownerAgeYoungMessage) warningMessages.push(ownerAgeYoungMessage);
+      if (isPetAgeOverThirty(currentReportData)) warningMessages.push(PET_AGE_OVER_THIRTY_MESSAGE);
+      if (warningMessages.length > 0) {
+        warningEl.innerText = warningMessages.join("\n");
+        warningEl.style.display = "block";
+      } else {
+        warningEl.innerText = "";
+        warningEl.style.display = "none";
+      }
+    }
+    document.getElementById("petConfirmModal").style.display = "flex";
+  }
+
+  function closePetConfirmModal() {
+    const modalEl = document.getElementById("petConfirmModal");
+    if (modalEl) modalEl.style.display = "none";
+  }
+
+  function cancelPetConfirmModal() {
+    closePetConfirmModal();
+    const inputSection = document.getElementById("inputSection");
+    if (inputSection && inputSection.scrollIntoView) {
+      inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const previewBtn = document.getElementById("previewBtn");
+    if (previewBtn && previewBtn.focus) previewBtn.focus();
+  }
+
+  function confirmPetConfirmModal() {
+    if (isPetUnlockedOrPaid()) { closePetConfirmModal(); return; }
+    closePetConfirmModal();
+    openPayModal();
   }
 
   function closePayModal() {
@@ -1449,12 +2139,28 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
+    if (isPaying || isPetUnlockedOrPaid()) return;
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    function resetPayGuard() {
+      isPaying = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
+    const liveNameError = getPetFormError();
+    if (liveNameError) {
+      resetPayGuard();
+      clearPreviousResultOnInvalidInput(liveNameError);
+      closePayModal();
+      return;
+    }
     if (!currentReportData || !currentReportData.petName) {
+      resetPayGuard();
       alert("先にうちの子のヒント（無料プレビュー）をご確認ください。");
       return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
+      resetPayGuard();
       alert("利用規約・返金規定・プライバシーポリシーへの同意にチェックを入れてください。");
       return;
     }
@@ -1468,6 +2174,7 @@
       const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
+        resetPayGuard();
         alert("カード番号16桁、有効期限、テスト用確認コード（テスト：00）を入力してください。");
         return;
       }
@@ -1476,6 +2183,7 @@
       pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
+        resetPayGuard();
         alert("テスト用確認コード（テスト：00）を入力してください。");
         return;
       }
@@ -1483,6 +2191,7 @@
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
+        resetPayGuard();
         alert("テスト用確認コード（テスト：00）を入力してください。");
         return;
       }
@@ -1490,12 +2199,11 @@
     }
 
     if (pwVal !== TEST_PW_PREFIX) {
+      resetPayGuard();
       alert("テスト用確認コードは 00 です。00 を入力してください。");
       return;
     }
 
-    isPaying = true;
-    const confirmBtn = document.getElementById("confirmPayBtn");
     confirmBtn.disabled = true;
     confirmBtn.innerText = "処理中...";
 
@@ -1525,9 +2233,9 @@
     unlockReportUI(true);
     alert("お支払いが完了しました。ペット鑑定の詳細をご覧いただけます。");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
-    confirmBtn.innerText = "お支払いへ進む";
+    // 連続クリック（ダブルクリック）の再入を防ぐため、成功後もボタンをロックしたままにする。
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "お支払い完了";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -1541,6 +2249,8 @@
     document.getElementById("resultSection").style.display = "block";
     document.getElementById("lockedContent").classList.add("unlocked");
     document.getElementById("paywallOverlay").style.display = "none";
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) previewConfirmEl.style.display = "none";
     document.getElementById("downloadArea").style.display = "block";
     document.getElementById("previewBtn").innerText = "ペット鑑定の詳細を見る";
     syncCoreFlowHeading(true);
@@ -1560,7 +2270,7 @@
       titleEl.innerText = "利用規約（(주) 바이트빈）";
       bodyEl.innerText =
         "第1条（目的）\n本規約は、(주) 바이트빈（以下「当社」）が提供するオンライン鑑定デジタルレポートサービスの利用条件を定めるものです。\n\n" +
-        "第2条（サービス内容・お支払い）\n1. ご入力いただいたペットおよび飼い主さんの情報をもとに鑑定コンテンツを画面および1枚まとめPDF形式で提供します。\n2. クレジットカード、コンビニ決済・銀行振込などの現金決済、スマホ決済に対応します（振込先：KB국민은행 839202-04-142885）。\n3. 鑑定内容は占術・統計データに基づく読み物であり、獣医師による診断や治療、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
+        "第2条（サービス内容・お支払い）\n1. ご入力いただいたペットおよび飼い主さんの情報をもとに鑑定コンテンツを画面および記念PDF形式で提供します。\n2. クレジットカード、コンビニ決済・銀行振込などの現金決済、スマホ決済に対応します（振込先：KB국민은행 839202-04-142885）。\n3. 鑑定内容は占術・統計データに基づく読み物であり、獣医師による診断や治療、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
         "第3条（キャンセル・返金）\n1. 閲覧前のキャンセルはご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金できません。\n2. 二重決済やシステム不具合など当社起因の事案が確認された場合は、速やかに返金または再提供いたします。\n\n" +
         "第4条（権利およびお問い合わせ）\n文章・画面構成の無断転載・再配布を禁じます。連絡先：bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1592,8 +2302,16 @@
       syncBreedOptions(this.value, null);
     });
     document.getElementById("petBreed").addEventListener("change", syncCustomBreedVisibility);
+    ["animalSpecies", "petGender", "petName", "petBreed", "customBreedInput", "petBirthDate", "petAge", "ownerName", "ownerBirthDate"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", handlePetInputChange);
+      el.addEventListener("change", handlePetInputChange);
+    });
     document.getElementById("previewBtn").addEventListener("click", runPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPetConfirmModal);
+    document.getElementById("petConfirmOkBtn").addEventListener("click", confirmPetConfirmModal);
+    document.getElementById("petConfirmCancelBtn").addEventListener("click", cancelPetConfirmModal);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
     document.getElementById("cashMethodSelect").addEventListener("change", updateCashCodePreview);

@@ -42,6 +42,7 @@
   .locked-content h4:first-child { margin-top: 0; }
   .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
   .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+  .locked-content p.ref-disclaimer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e6dff0; font-size: 12px; line-height: 1.6; color: #7a7a7a; text-align: center; }
 
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
@@ -194,7 +195,7 @@
         </select>
       </div>
     </div>
-    <div class="helper-note">※ 닉네임만 있으면 됩니다. 실명은 받지 않아요. 태어난 시간을 모르면 '모름'을 선택해 주세요(삼주 기준으로 풀이). 1~2월 초순(입춘 전) 출생자는 명리 연도 기준 전년도 띠가 적용됩니다. 만 17세 이하(남녀 모두)는 풀이가 제한됩니다.</div>
+    <div class="helper-note">※ 닉네임만 있으면 됩니다. 실명은 받지 않아요. 태어난 시간을 모르면 '모름'을 선택해 주세요(삼주 기준으로 풀이). 1~2월 초순(입춘 전) 출생자는 명리 연도 기준 전년도 띠가 적용됩니다. 만 17세 미만(남녀 모두)은 풀이가 제한됩니다.</div>
 
     <button type="button" class="btn-primary" id="previewBtn">건강운 미리보기</button>
     <div class="validation-alert" id="validationAlertBox" role="alert"></div>
@@ -208,10 +209,10 @@
     <div class="meta-line" id="sajuMetaText"></div>
     <div class="relock-notice" id="relockNotice" role="alert"></div>
 
-    <!-- 만 17세 이하 이용 제한 안내 -->
+    <!-- 만 17세 미만 이용 제한 안내 -->
     <div class="restricted-box" id="restrictedBox">
-      <h3>만 17세 이하 사주 풀이 불가 안내</h3>
-      <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 사주 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+      <h3>만 17세 미만 사주 풀이 불가 안내</h3>
+      <p>본 서비스는 만 17세 미만 이용자(남성·여성 모두)에 대해 사주 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
     </div>
 
     <div id="normalReportWrap">
@@ -263,9 +264,9 @@
             <p id="detailHabit"></p>
             <ul class="tip-list" id="tipList"></ul>
 
-            <!-- 한 장 요약 카드 -->
+            <!-- 핵심 요약 카드 -->
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">건강운 한 장 요약</div>
+              <div class="one-sheet-title" id="oneSheetTitle">건강운 핵심 요약</div>
               <div class="one-sheet-row" id="sheetBalance"></div>
               <div class="one-sheet-row" id="sheetTiming"></div>
               <div class="one-sheet-row" id="sheetSleep"></div>
@@ -273,20 +274,21 @@
               <div class="one-sheet-row" id="sheetHabit"></div>
             </div>
           </div>
+          <p class="ref-disclaimer" id="refDisclaimer">이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.</p>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>결제를 하시면 상세한 건강운 풀이와 한 장 요약 PDF를 드립니다</p>
+        <p>결제를 하시면 상세한 건강운 풀이와 기념 PDF를 드립니다</p>
         <span>타고난 오행 균형 · 2027년 조심할 시기와 회복 시기 · 수면 습관 · 식습관 · 운동·휴식 습관과 오늘의 실천 3가지 전체 열람</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 
-      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
+      <!-- 결제 완료 후 기념 PDF 다운로드 버튼 -->
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">기념 PDF 저장</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          ※ 입력 폼과 푸터를 제외한 건강운 한 장 요약 PDF(.pdf)가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
+          ※ 입력 폼과 푸터를 제외한 건강운 기념 PDF(.pdf)가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
         </div>
       </div>
     </div>
@@ -296,7 +298,7 @@
       <strong>이용 및 환불 안내</strong>
       · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
       · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
-      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 한 장 요약 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 기념 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
       · 건강운 풀이는 전통 명리의 오행 균형을 생활 습관의 참고로 풀어낸 콘텐츠이며, 질병을 예측하거나 의학적으로 진단·치료하지 않습니다. 전문적인 의료·법률·투자 판단을 대체하지 않으며, 몸에 불편한 곳이 이어지면 의료기관에서 상담하세요.<br>
       · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
     </div>
@@ -488,7 +490,7 @@
   ];
   const PREVIEW_DETAILS = [
     "[무료 맛보기]에서는 방향만 안내합니다. 오행 균형 해설, 2027년 조심할 시기와 회복에 좋은 시기, 수면·식사·운동·휴식 습관은 결제 후 상세 풀이에서 확인하실 수 있습니다.",
-    "[무료 맛보기]입니다. 두터운 기운과 얇은 기운에 맞춘 조심할 시기와 생활 습관은 결제 후 상세 풀이와 한 장 요약 PDF에서 확인하실 수 있습니다.",
+    "[무료 맛보기]입니다. 두터운 기운과 얇은 기운에 맞춘 조심할 시기와 생활 습관은 결제 후 상세 풀이와 기념 PDF에서 확인하실 수 있습니다.",
     "[무료 맛보기]에서는 사주 정보와 방향만 보여 드립니다. 오행 분포에 따른 구체적인 컨디션 관리 안내는 결제 후 열립니다."
   ];
 
@@ -1296,7 +1298,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function applyTextTemplate(tpl, vars) {
@@ -1330,18 +1333,56 @@
     };
   }
 
-  function isRestrictedUnder18(dateStr) {
-    if (!dateStr) return false;
-    const parts = dateStr.split("-").map(Number);
-    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
-    const now = new Date();
-    let age = now.getFullYear() - parts[0];
-    const curM = now.getMonth() + 1;
-    const curD = now.getDate();
-    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
-      age -= 1;
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function getTodayDateStr() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+  }
+
+  function isValidCalendarDate(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var da = Number(m[3]);
+    var dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function computeAgeYears(dateStr) {
+    var parts = String(dateStr).split("-").map(Number);
+    var now = new Date();
+    var age = now.getFullYear() - parts[0];
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+    return age;
+  }
+
+  // 만 17세 미만(age < 17)만 이용 제한. 만 17세(age === 17)부터 허용.
+  function isRestrictedUnder17(dateStr) {
+    if (!isValidCalendarDate(dateStr)) return false;
+    return computeAgeYears(dateStr) < 17;
+  }
+
+  // 유효한 생년월일이면 null, 아니면 사용자 안내용 오류 메시지를 돌려준다.
+  // calendarType === "lunar"이면 음력 월(1~12)·일(1~30) 범위로 검사한다.
+  function validateBirthDate(dateStr, personLabel, calendarType) {
+    var prefix = personLabel ? personLabel + "의 " : "";
+    var s = String(dateStr || "").trim();
+    if (!s) return prefix + "생년월일을 입력해 주세요.";
+    var invalidMsg = prefix + "생년월일이 실제 달력에 없는 날짜입니다. 생년월일을 다시 확인해 주세요.";
+    if (calendarType === "lunar") {
+      var fm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      if (!fm || Number(fm[2]) < 1 || Number(fm[2]) > 12 || Number(fm[3]) < 1 || Number(fm[3]) > 30) return invalidMsg;
+    } else if (!isValidCalendarDate(s)) {
+      return invalidMsg;
     }
-    return age <= 17;
+    if (s > getTodayDateStr()) return prefix + "생년월일은 오늘 이후의 미래 날짜로 입력할 수 없습니다.";
+    if (s < "1900-01-01") return prefix + "생년월일은 1900년 1월 1일 이후 날짜로 입력해 주세요.";
+    if (computeAgeYears(s) < 17) return prefix + "생년월일은 만 17세 미만(남녀 모두)에 해당해 상세 풀이를 이용할 수 없습니다. 만 17세 이상부터 이용할 수 있어요.";
+    return null;
   }
 
   function tenGod(dayGan, targetGan) {
@@ -1485,13 +1526,223 @@
     return "인성";
   }
 
-  function buildHealthTiming(saju) {
+  /* ============================ 깊이·구체화 개인화 헬퍼 ============================ */
+  const H_TAG = "v4";
+  function josaJ(word, withJong, withoutJong) {
+    const s = String(word || "").replace(/\s*\([^)]*\)\s*$/, "");
+    return josa(s, withJong, withoutJong);
+  }
+  function hHash(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function hSeed(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function hRng(seedStr) {
+    let s = hSeed(seedStr);
+    return function () {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hPick(rnd, arr) { return arr[Math.floor(rnd() * arr.length) % arr.length]; }
+  function hIndex(seedStr, n) {
+    const r = hRng(seedStr)();
+    return Math.floor(r * n) % n;
+  }
+  function hPicker(P, salt) {
+    let i = 0;
+    return function (arr) {
+      return arr[hIndex(P.seed + "|" + salt + "|" + (i++), arr.length)];
+    };
+  }
+  function hFill(tpl, vars) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m;
+    });
+  }
+
+  const H_SEASON = ["한겨울", "늦겨울", "이른 봄", "봄 한복판", "늦봄", "초여름", "한여름", "늦여름", "초가을", "가을 한복판", "늦가을", "초겨울"];
+  const H_TIME_BY_EL = { 목: "아침 6시~8시", 화: "오전 9시~11시", 토: "오후 4시~6시", 금: "저녁 6시~8시", 수: "밤 9시~11시" };
+  const H_GAN_TRAIT = [
+    "서두르는 마음", "잔걱정", "밤까지 남는 열기", "작은 빛과 소리에 대한 예민함", "몸의 무거움",
+    "더부룩한 속", "얕아지는 숨", "얕아지는 잠", "밤늦게 이어지는 생각", "차가운 손발"
+  ];
+  const H_OVER_PHRASE = {
+    목: "기운이 가지처럼 뻗어 나가 일정을 여러 개 벌이기 쉽고",
+    화: "낮의 열기가 밤까지 남아 머리가 늦게까지 깨어 있기 쉽고",
+    토: "생각이 몸에 무겁게 쌓여 굼떠지기 쉽고",
+    금: "호흡이 얕아지고 실내 공기가 건조하게 느껴지기 쉽고",
+    수: "생각이 이어져 밤늦게까지 멈추지 않기 쉽고"
+  };
+  const H_UNDER_PHRASE = {
+    목: "몸이 굳어 아침에 잘 펴지지 않기 쉽고",
+    화: "활동의 온기가 부족해 기운이 쉽게 가라앉고",
+    토: "중심이 흔들려 식사 시간이 들쭉날쭉해지기 쉽고",
+    금: "숨이 얕고 피부가 건조해지기 쉽고",
+    수: "손발이 차고 잠드는 시간이 밀리기 쉽고"
+  };
+  const H_FOOD_MIN = {
+    목: "녹색 채소와 신선한 과일", 화: "붉은색 채소와 따뜻한 차", 토: "잡곡밥·단호박·고구마",
+    금: "배·무·도라지", 수: "검은콩·미역·검은깨"
+  };
+  const H_SEASON_FOOD = ["무와 배추", "시금치와 냉이", "냉이와 달래", "취나물과 딸기", "미나리와 양배추", "오이와 상추", "토마토와 가지", "옥수수와 복숭아", "버섯과 고구마", "사과와 배", "단호박과 시금치", "귤과 무"];
+  const H_HOUR_TIP = [
+    "자시(밤 11시~1시)에 깨어 있는 시간을 줄이고 그 시간대의 밝은 빛을 피하세요.",
+    "축시(새벽 1시~3시)에 잠이 얕아지기 쉬우니 방 온도를 서늘하게 유지하세요.",
+    "인시(새벽 3시~5시)에 깨더라도 호흡을 4번 고른 뒤 다시 누우세요.",
+    "묘시(아침 5시~7시)에 일어나는 리듬이 잘 맞으니 아침 햇빛을 10분 쬐어 주세요.",
+    "진시(아침 7시~9시)에 일어나면 오전 리듬이 안정되니 기상 시간을 그 안으로 맞춰 보세요.",
+    "사시(오전 9시~11시)에 활동이 잘 풀리니 전날 밤 충분히 자 두세요.",
+    "오시(낮 11시~1시)에 잠이 몰리기 쉬우니 낮잠은 15분 이내로 줄이세요.",
+    "미시(낮 1시~3시)에 피로가 오기 쉬우니 점심 뒤 10분 걷기로 깨워 주세요.",
+    "신시(오후 3시~5시)에 기운이 오르니 이 시간대에 수면 리듬을 맞추세요.",
+    "유시(저녁 5시~7시)에 저녁을 마치면 잠이 한결 편안해집니다.",
+    "술시(저녁 7시~9시)에 활동을 마무리하면 밤잠이 깊어집니다.",
+    "해시(밤 9시~11시)에 잠자리에 드는 리듬이 잘 맞습니다."
+  ];
+
+  const H_GAN_BAL_TRAIT = [
+    "어깨가 뻣뻣해지는 느낌", "목 주변이 굳는 느낌", "머리가 늦게까지 깨어 있는 느낌", "예민함이 커지는 느낌", "몸이 굼떠지는 느낌",
+    "속이 더부룩해지는 느낌", "숨이 얕아지는 느낌", "잠이 얕아지는 느낌", "생각이 길어지는 느낌", "손발이 차가워지는 느낌"
+  ];
+  const H_GAN_SLEEP_TRAIT = [
+    "새벽에 머리가 먼저 깨는 경향", "잔걱정이 베개에 오르는 경향", "낮의 열기가 밤까지 남는 경향", "작은 빛에 잠이 얕아지는 경향", "낮의 생각이 잠자리까지 따라오는 경향",
+    "저녁 식사가 늦으면 속이 불편해지는 경향", "건조하면 잠이 자주 끊기는 경향", "작은 소음에 잠이 얕아지는 경향", "생각이 물결처럼 이어지는 경향", "발이 차면 잠들기 어려운 경향"
+  ];
+  const H_GAN_FOOD_TRAIT = [
+    "아침을 거르기 쉬운 입맛", "찬 음식으로 때우기 쉬운 입맛", "뜨거운 음식을 서둘러 먹기 쉬운 입맛", "커피와 단 간식으로 저녁을 대신하기 쉬운 입맛", "식사 시간이 들쭉날쭉해지기 쉬운 입맛",
+    "단 음식과 밀가루 간식이 당기기 쉬운 입맛", "마른 음식만 먹고 물을 잊기 쉬운 입맛", "매운 맛과 튀김이 당기기 쉬운 입맛", "국물과 짠 음식에 익숙해지기 쉬운 입맛", "찬 유제품과 찬 음료를 찾기 쉬운 입맛"
+  ];
+  const H_GAN_HABIT_TRAIT = [
+    "계획을 여럿 벌이기 쉬운 습관", "남의 일을 먼저 챙기느라 내 운동이 밀리는 습관", "땀 흘리는 활동이 길어지기 쉬운 습관", "한 가지 운동에 오래 매달리기 쉬운 습관", "한번 앉으면 잘 일어나지 않는 습관",
+    "식사 뒤에도 앉아 있기 쉬운 습관", "무게 들기나 속도 내기에 욕심이 나는 습관", "리듬 운동에 푹 빠지기 쉬운 습관", "생각이 많아 움직임이 줄어드는 습관", "움직임이 줄어 몸이 냉해지기 쉬운 습관"
+  ];
+  const H_OVER_BAL = {
+    목: "일정을 여러 개 벌이기 쉽고", 화: "낮의 열기가 밤까지 남기 쉽고", 토: "생각이 몸에 무겁게 쌓이기 쉽고",
+    금: "호흡이 얕아지고 건조해지기 쉽고", 수: "생각이 이어지고 몸이 차게 가라앉기 쉽고"
+  };
+  const H_UNDER_BAL = {
+    목: "몸이 굳어 아침에 잘 펴지지 않기 쉽고", 화: "활동의 온기가 부족해 기운이 가라앉기 쉽고", 토: "중심이 흔들려 식사 시간이 들쭉날쭉해지기 쉽고",
+    금: "숨이 얕고 피부가 건조해지기 쉽고", 수: "손발이 차고 잠드는 시간이 밀리기 쉽고"
+  };
+  const H_OVER_SLEEP = {
+    목: "생각이 뻗어 잠이 늦어지기 쉽고", 화: "열기가 남아 잠이 얕아지기 쉽고", 토: "생각이 무거워 잠자리에서 뒤척이기 쉽고",
+    금: "공기가 건조해 잠이 끊기기 쉽고", 수: "생각이 이어져 밤늦게까지 깨어 있기 쉽고"
+  };
+  const H_UNDER_SLEEP = {
+    목: "몸이 굳어 잠에서 깬 뒤 개운하지 않기 쉽고", 화: "낮 햇빛이 모자라 잠의 리듬이 늦어지기 쉽고", 토: "배가 허전해 자기 전 군것질을 찾기 쉽고",
+    금: "코와 목이 건조해 잠자리가 예민하기 쉽고", 수: "손발이 차가워 잠드는 데 오래 걸리기 쉽고"
+  };
+  const H_OVER_FOOD = {
+    목: "일정을 벌여 끼니를 빨리 때우기 쉽고", 화: "자극적인 음식을 서둘러 먹기 쉽고", 토: "식사 시간이 늦어지고 양이 늘기 쉽고",
+    금: "마른 음식만 먹고 물을 잊기 쉽고", 수: "국물과 짠 음식이 당기기 쉽고"
+  };
+  const H_UNDER_FOOD = {
+    목: "오전 기운이 잘 오르지 않기 쉽고", 화: "속이 차게 느껴지기 쉽고", 토: "세 끼가 흔들려 중심이 잡히지 않기 쉽고",
+    금: "입이 마르고 밥상이 건조하기 쉽고", 수: "몸이 냉해지고 밤에 허기가 지기 쉽고"
+  };
+  const H_OVER_HABIT = {
+    목: "운동량을 갑자기 늘리기 쉽고", 화: "늦은 저녁까지 몸을 데우기 쉽고", 토: "앉아 있는 시간이 길어지기 쉽고",
+    금: "무리해서 무게를 들기 쉽고", 수: "생각이 많아 움직임이 줄기 쉽고"
+  };
+  const H_UNDER_HABIT = {
+    목: "아침에 몸을 펴기 어렵기 쉽고", 화: "땀을 살짝 낼 만한 움직임이 잘 안 되기 쉽고", 토: "식후 걷기와 코어 운동이 줄어 배가 더부룩하기 쉽고",
+    금: "숨을 길게 쓰는 유산소가 부족해 호흡이 얕기 쉽고", 수: "허리와 다리 근력이 얇아 계단이 힘겹기 쉽고"
+  };
+
+  function buildHealthPlan(saju, genderCode, dateStr, hourVal) {
+    const seed = H_TAG + "|" + [dateStr, hourVal, genderCode, saju.dGan].join("|");
+    const bd = Number(String(dateStr).split("-")[2]) || 15;
+    const bm = Number(String(dateStr).split("-")[1]) || 1;
+    const me = saju.me;
+    const dGan = saju.dGan;
+    const strength = saju.strength;
+    const isM = genderCode === "M";
+    const strIdx = strength === "신강" ? 1 : (strength === "중화" ? 2 : 0);
+    const vPick = function (salt, arr) { return arr[hIndex("v|" + seed + "|" + salt, arr.length)]; };
+    const screenOff = vPick("off", [60, 90, 120]);
+    const bedTime = vPick("bed", ["밤 10시 30분 전후", "밤 11시 전후", "밤 11시 30분 전후"]);
+    const wakeTime = vPick("wake", ["아침 6시 30분 전후", "아침 7시 전후", "아침 7시 30분 전후"]);
+    const sleepHours = strength === "신약" ? "8시간" : (strength === "중화" ? "7시간 30분" : "7시간");
+    const waterBase = { 목: 1.8, 화: 1.5, 토: 1.6, 금: 1.7, 수: 1.3 };
+    const waterL = (waterBase[me] + (strength === "신강" ? 0.2 : 0.1) + (((bd + dGan) % 2) * 0.1)).toFixed(1) + "L";
+    const walkMin = vPick("walkmin", [20, 25, 30]);
+    const walkFreq = vPick("walkfreq", [3, 4, 5]);
+    const stretchMin = vPick("stretch", [5, 10]);
+    const dinnerBefore = vPick("dinner", [3, 4]);
+    const napMin = vPick("nap", [10, 15, 20]);
+    const steps = vPick("steps", [6000, 6500, 7000, 7500, 8000]);
+    const breathRep = vPick("breath", [4, 5]);
+    const cutoff = vPick("cutoff", ["오후 1시", "오후 2시", "오후 3시"]);
+    const cutPct = strength === "신강" ? 30 : (strength === "중화" ? 20 : 25);
+    const rCare = hRng("care|" + seed);
+    const a = 1 + Math.floor(rCare() * 9);
+    const b = 17 + Math.floor(rCare() * 10);
+    const careDays = a + "·" + b + "일";
+    const rDays = hRng("days|" + seed);
+    const DAY_KO = ["월", "화", "수", "목", "금", "토", "일"];
+    const d1 = Math.floor(rDays() * 7);
+    const d2raw = Math.floor(rDays() * 7);
+    const d2 = d2raw === d1 ? (d1 + 2) % 7 : d2raw;
+    const wLo = Math.min(d1, d2), wHi = Math.max(d1, d2);
+    const walkDays = DAY_KO[wLo] + "·" + DAY_KO[wHi] + "요일";
+    const focusDay = DAY_KO[Math.floor(rDays() * 7)] + "요일";
+    const winMin = vPick("win", [5, 10]);
+    const portion = vPick("portion", ["70%", "80%", "75%"]);
+    const mealMin = vPick("meal", [15, 20, 25]);
+    const meTime = H_TIME_BY_EL[me];
+    const maxTime = H_TIME_BY_EL[saju.maxEl];
+    const minTime = H_TIME_BY_EL[saju.minEl];
+    const meSlot = walkDays + " " + meTime;
+    const minSlot = focusDay + " " + minTime;
+    const maxSlot = focusDay + " " + maxTime;
+    function monthPart(m, salt) {
+      const rr = hRng("hpart|" + seed + "|" + m + "|" + (salt || ""));
+      return ["초", "중순", "하순"][Math.floor(rr() * 3) % 3];
+    }
+    function monthWin(m, salt) {
+      return m + "월 " + monthPart(m, salt);
+    }
+    return {
+      seed: seed, bd: bd, bm: bm, isM: isM, strIdx: strIdx, dGan: dGan,
+      screenOff: screenOff, bedTime: bedTime, wakeTime: wakeTime, sleepHours: sleepHours,
+      waterL: waterL, walkMin: walkMin, walkFreq: walkFreq, stretchMin: stretchMin,
+      dinnerBefore: dinnerBefore, napMin: napMin, steps: steps, breathRep: breathRep,
+      cutoff: cutoff, cutPct: cutPct, careDays: careDays, winMin: winMin, portion: portion, mealMin: mealMin,
+      meTime: meTime, maxTime: maxTime, minTime: minTime,
+      walkDays: walkDays, focusDay: focusDay, meSlot: meSlot, minSlot: minSlot, maxSlot: maxSlot,
+      bmSeason: H_SEASON[bm - 1], bmOpp: ((bm + 5) % 12) + 1, seasonFood: H_SEASON_FOOD[bm - 1],
+      hourNum: saju.hourNum, isHourUnknown: saju.isHourUnknown,
+      monthPart: monthPart, monthWin: monthWin
+    };
+  }
+
+  function buildHealthTiming(saju, P, ageYears) {
     const maxEl = saju.maxEl;
     const minEl = saju.minEl;
     const dGan = saju.dGan;
     const strength = saju.strength;
     const ganLabel = GAN_LABEL[dGan];
     const subj = ganLabel + " 일간";
+    /* 나이 인간화: 만 17~19세 또는 만 70세 이상에게는 "퇴근 후" 대신 "저녁 시간"을 쓴다. */
+    const ageSafeWording = (Number(ageYears) >= 17 && Number(ageYears) <= 19) || Number(ageYears) >= 70;
+    const seed = P.seed;
+    const pickRow = hPicker(P, 2);
     const months = [];
     for (let mm = 1; mm <= 12; mm++) {
       const mp = monthPillar(2027, mm);
@@ -1507,50 +1758,80 @@
       if (e2 === saju.me) cautionScore += 0.5;
       months.push({ year: 2027, month: mm, gan: mp.gan, ji: mp.ji, e1: e1, e2: e2, cautionScore: cautionScore, recoveryScore: recoveryScore });
     }
-
     const cautionSorted = months.slice().sort(function (a, b) {
       return (b.cautionScore - a.cautionScore) || (a.month - b.month);
     });
     const recoverySorted = months.slice().sort(function (a, b) {
       return (b.recoveryScore - a.recoveryScore) || (a.month - b.month);
     });
-
     const caution = pickSpaced(cautionSorted, 3, function (m) { return m.cautionScore >= 2; }, []);
     const cautionAbs = caution.map(function (m) { return m.year * 12 + m.month; });
     const recovery = pickSpaced(recoverySorted, 2, function (m) { return m.recoveryScore >= 2; }, cautionAbs);
 
-    function label(m) {
-      return m.year + "년 " + m.month + "월 (" + CHEONGAN_KR[m.gan] + JIJI_KR[m.ji] + "월)";
-    }
+    const varMap = {
+      subj: subj, maxK: OHANG_KR[maxEl], maxShort: OHANG_SHORT[maxEl], minK: OHANG_KR[minEl], minShort: OHANG_SHORT[minEl],
+      ganTrait: H_GAN_TRAIT[dGan], overPhrase: H_OVER_PHRASE[maxEl], underPhrase: H_UNDER_PHRASE[minEl],
+      cut: P.cutPct, n: 2 + (saju.dGan % 2), stretch: P.stretchMin, off: P.screenOff, waterL: P.waterL,
+      walkMin: P.walkMin, walkFreqTxt: P.walkFreq + "회", careDays: P.careDays, meTime: P.meTime, maxTime: P.maxTime, minTime: P.minTime,
+      meSlot: P.meSlot, maxSlot: P.maxSlot, minSlot: P.minSlot, walkDays: P.walkDays, focusDay: P.focusDay, dGan: dGan,
+      napMin: P.napMin, wake: P.wakeTime, winMin: P.winMin, sleepHours: P.sleepHours, ganLabel: ganLabel
+    };
 
-    function monthTail(m) {
-      return " " + ganLabel + " 일간의 " + m.month + "월은 " + MONTH_NOTE[m.month - 1] +
-        " " + GAN_TIMING[dGan] +
-        " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_TIMING[strength];
-    }
+    const CAUTION_TPL = [
+      "{when}({season} 무렵)에는 {maxK} 기운이 겹쳐 {ganTrait}이 커지기 쉬우니, 일정을 {cut}% 줄이고 {meSlot}에 {stretch}분 몸을 펴 주세요. 자기 전에는 {off}분 전 화면 끄기를 지켜 보세요.",
+      "{when} 무렵은 {subj}에게 {maxK} 기운이 보태지는 달입니다. {ganTrait}이 오르기 쉬우니 약속을 {n}개 이하로 줄이고, {meSlot}마다 {stretch}분 일어나 걸어 주세요.",
+      "{season}의 {when}은 {maxK} 기운이 두 겹으로 들어오는 구간입니다. {overPhrase} 잠들기 {off}분 전 화면을 끄고 {meSlot}에 {stretch}분 호흡을 길게 쉬어 주세요.",
+      ageSafeWording
+        ? "{subj}의 {when}({season} 무렵)은 {maxK} 기운이 앞서는 때라 {ganTrait}이 먼저 느껴지기 쉽습니다. 그 달은 저녁 시간에는 일정을 비우고 {meSlot}에 {waterL} 물을 조금씩 나누어 마셔 보세요."
+        : "{subj}의 {when}({season} 무렵)은 {maxK} 기운이 앞서는 때라 {ganTrait}이 먼저 느껴지기 쉽습니다. 그 달은 퇴근 후 일정을 비우고 {meSlot}에 {waterL} 물을 조금씩 나누어 마셔 보세요.",
+      "{when}에는 {maxK} 기운이 더해져 {overPhrase} 일정을 {cut}% 덜어 내고 {meSlot}에 {walkMin}분 가벼운 걷기로 흐름을 틔워 주세요.",
+      "{when}({season} 무렵)에는 {maxShort} 기운이 보태져 {ganTrait}이 오르기 쉬우니, 그 달은 약속을 {n}개로 줄이고 {meSlot}에 {stretch}분 스트레칭을 넣으세요.",
+      "{subj}의 {when}은 {maxK} 기운이 겹치는 시기라 {overPhrase} — 일정을 {cut}% 덜고 {off}분 전 화면 끄기를 지켜 보세요."
+    ];
+    const RECOVERY_TPL = [
+      "{when}({season} 무렵)에는 얇은 {minK} 기운이 채워지니, {minSlot}에 {walkMin}분 걷기를 주 {walkFreqTxt} 넣고 매월 {careDays}에는 컨디션을 기록해 보세요.",
+      "{when}은 {subj}에게 {minK} 기운이 들어오는 달입니다. {minSlot} 루틴을 새로 붙이기 좋으니 하루 {waterL} 물 마시기와 {stretch}분 스트레칭을 함께 시작해 보세요.",
+      "{season} {when}에는 {minK} 기운이 보태지니 {underPhrase} {minSlot}에 {napMin}분 이내 낮잠이나 {walkMin}분 산책으로 회복을 도와주세요.",
+      "{when} 무렵은 {minK} 기운을 채우기 좋은 시기입니다. {wake}에 일어나 창을 {winMin}분 열고, {minSlot}에 {stretch}분 스트레칭을 해 보세요.",
+      "{subj}에게 {when}({season} 무렵)은 {minK} 기운이 회복을 받쳐 주는 달입니다. 매월 {careDays}에 {walkMin}분 걷기로 몸 상태를 확인하고 {waterL} 수분을 챙겨 보세요.",
+      "{when}({season} 무렵)에는 {minK} 기운이 채워지니, {minSlot}에 {walkMin}분 걷기를 주 {walkFreqTxt} 시작하고 매월 {careDays}에 기록하세요.",
+      "{subj}에게 {when}은 {minK} 기운이 들어오는 달이라 {underPhrase} — {minSlot}에 {stretch}분 스트레칭으로 회복 리듬을 잡아 보세요."
+    ];
 
+    function rowVars(m) {
+      const part = P.monthPart(m.month, "row");
+      return Object.assign({}, varMap, {
+        when: m.month + "월 " + part,
+        season: H_SEASON[m.month - 1]
+      });
+    }
     const cautionRows = caution.map(function (m) {
+      const v = rowVars(m);
+      const part = P.monthPart(m.month, "row");
       return {
         kind: "caution",
-        label: label(m),
-        when: m.year + "년 " + m.month + "월",
-        text: subj + "에게 " + OHANG_KR[maxEl] + " 기운이 보태지는 달이라 " + GAN_MONTH_CAUTION[dGan] + " — " + CAUTION_ADVICE[maxEl] + monthTail(m),
+        label: m.year + "년 " + m.month + "월 (" + CHEONGAN_KR[m.gan] + JIJI_KR[m.ji] + "월) " + part + " 무렵",
+        when: m.month + "월 " + part,
+        text: hFill(pickRow(CAUTION_TPL), v),
         sortKey: m.year * 12 + m.month
       };
     });
     const recoveryRows = recovery.map(function (m) {
+      const v = rowVars(m);
+      const part = P.monthPart(m.month, "row");
       return {
         kind: "good",
-        label: label(m),
-        when: m.year + "년 " + m.month + "월",
-        text: subj + "에게 " + OHANG_KR[minEl] + " 기운이 들어오는 달은 " + GAN_MONTH_RECOVERY[dGan] + " — " + RECOVERY_ADVICE[minEl] + monthTail(m),
+        label: m.year + "년 " + m.month + "월 (" + CHEONGAN_KR[m.gan] + JIJI_KR[m.ji] + "월) " + part + " 무렵",
+        when: m.month + "월 " + part,
+        text: hFill(pickRow(RECOVERY_TPL), v),
         sortKey: m.year * 12 + m.month
       };
     });
-    const allRows = cautionRows.concat(recoveryRows).sort(function (a, b) {
-      return a.sortKey - b.sortKey;
-    });
+    const allRows = cautionRows.concat(recoveryRows).sort(function (a, b) { return a.sortKey - b.sortKey; });
+    const cWins = cautionRows.map(function (r) { return r.when; });
+    const rWins = recoveryRows.map(function (r) { return r.when; });
 
+    const pickYear = hPicker(P, 3);
     function yearReading(year) {
       const yGan = ((year - 4) % 10 + 10) % 10;
       const yJi = ((year - 4) % 12 + 12) % 12;
@@ -1559,54 +1840,91 @@
       const godGan = tenGod(dGan, yGan);
       const godJi = tenGod(dGan, JI_MAIN_GAN[yJi]);
       const roFor = function (w) { return (w === "겁재" || w === "편재" || w === "정재") ? "로" : "으로"; };
-      const is27 = (year === 2027);
-      let s;
-      if (is27) {
-        s = "2027년 정미(丁未)년은 화(火)·토(土)의 해이고, 해의 천간 정(丁)화는 " + ganLabel + " 일간에게 " + godGan + roFor(godGan) + ", 해의 지지 미(未)토는 " + godJi + roFor(godJi) + " 들어옵니다. ";
-      } else {
-        s = "2028년 무신(戊申)년은 토(土)·금(金)의 해이고, 해의 천간 무(戊)토는 " + ganLabel + " 일간에게 " + godGan + roFor(godGan) + ", 해의 지지 신(申)금은 " + godJi + roFor(godJi) + " 들어옵니다. ";
-      }
-      if (saju.isEven) {
-        s += is27
-          ? "오행이 고르게 퍼진 분포라 " + subj + "은 2027년에는 수면·식사 시간을 일정하게 지키는 것만으로도 큰 흔들림 없이 지나갑니다."
-          : "오행이 고르게 퍼진 분포라 " + subj + "은 2028년에는 2027년에 만든 생활 시간표를 그대로 이어 가며 계절 변화에 맞춰 옷차림만 조절하면 좋습니다.";
-      } else {
-        const hasMax = (e1 === maxEl || e2 === maxEl);
-        const hasMin = (e1 === minEl || e2 === minEl);
-        if (hasMax && hasMin) {
-          s += is27
-            ? "두터운 " + OHANG_KR[maxEl] + " 기운과 얇은 " + OHANG_KR[minEl] + " 기운이 2027년 한 해에 함께 움직이니, " + subj + "은 상반기에는 두터운 쪽을 덜어내는 데 집중하고 하반기에는 얇은 쪽을 보태는 습관을 붙이세요."
-            : "2028년에는 두터운 " + OHANG_KR[maxEl] + " 기운과 얇은 " + OHANG_KR[minEl] + " 기운이 나란히 들어오니, " + subj + "은 두터운 쪽은 활동량으로 흘려보내고 얇은 쪽은 저녁 루틴에서 채워 보세요.";
-        } else if (hasMax) {
-          s += is27
-            ? "두터운 " + OHANG_KR[maxEl] + " 기운이 해의 흐름에서 다시 보태지니, " + subj + "은 활동량을 조절하고 회복 시간을 먼저 달력에 넣어 두는 것이 좋습니다."
-            : "다시 두터운 " + OHANG_KR[maxEl] + " 기운이 보태지는 해이니, " + subj + "은 앞서 세운 회복 리듬을 그대로 이어 가고 새로운 일정은 하나씩만 더하세요.";
-        } else if (hasMin) {
-          s += is27
-            ? "얇은 " + OHANG_KR[minEl] + " 기운이 해의 흐름에서 채워지니, " + subj + "은 부족한 리듬을 보태기에 좋은 해입니다."
-            : "얇은 " + OHANG_KR[minEl] + " 기운이 2028년에 이어서 채워지니, " + subj + "은 지난해 시작한 보충 습관을 한 단계 더 다져 보기 좋습니다.";
+      const vv = { g: ganLabel, gg: godGan, ro1: roFor(godGan), gj: godJi, ro2: roFor(godJi), bm: P.bm, bmo: P.bmOpp, bd: P.bd, care: P.careDays, cut: P.cutPct, minSlot: P.minSlot, walkMin: P.walkMin, off: P.screenOff, cw: "", rw: "" };
+      if (year === 2027) {
+        const head = hFill(pickYear([
+          "2027년 정미(丁未)년, 천간 정화는 {gg}, 지지 미토는 {gj}{ro2} 들어옵니다.",
+          "2027년은 화·토의 정미(丁未)년 — {gg}, 그리고 {gj}{ro2} 흐름이 더해집니다.",
+          "2027년 정미년은 {g} 일간에 {gg}·{gj}{ro2} 작용하는 해입니다."
+        ]), vv);
+        let mid;
+        if (saju.isEven) {
+          mid = pickYear([
+            "오행이 고른 분포라 수면·식사 시간을 지키면 큰 흔들림 없이 지나갑니다.",
+            "오행이 고른 편이라 같은 시간에 자고 먹는 습관만 지켜도 한 해가 안정됩니다."
+          ]);
         } else {
-          s += is27
-            ? "두터운 기운이나 얇은 기운이 크게 보태지는 해는 아니어서 " + subj + "은 평소의 리듬을 지키기 좋습니다."
-            : "2028년은 두터운 쪽도 얇은 쪽도 크게 흔들리지 않으니, " + subj + "은 지금의 수면·식사 시간표를 그대로 유지하는 것이 가장 좋습니다.";
+          const hasMax = (e1 === maxEl || e2 === maxEl);
+          const hasMin = (e1 === minEl || e2 === minEl);
+          if (hasMax && hasMin) {
+            mid = hFill(pickYear([
+              "두터운 {maxK} 기운과 얇은 {minK} 기운이 한 해에 함께 움직이니, 상반기에는 두터운 쪽을 덜어 내고 하반기에는 얇은 쪽을 보태 보세요.",
+              "{maxK} 기운과 {minK} 기운이 번갈아 들어오니 {maxSlot}에는 활동을 줄이고 {minSlot}에는 보충 루틴을 두세요."
+            ]), Object.assign({}, vv, { maxK: OHANG_KR[maxEl], minK: OHANG_KR[minEl], maxSlot: P.maxSlot }));
+          } else if (hasMax) {
+            mid = hFill(pickYear([
+              "두터운 {maxK} 기운이 해의 흐름에서 다시 보태지니 활동량을 조절하고 회복 시간을 먼저 달력에 넣어 두세요.",
+              "{maxK} 기운이 한 해 내내 보태지는 해라 {maxSlot} 일정은 {cut}% 줄이고 잠들기 {off}분 전 화면 끄기를 지키세요.",
+              "해의 흐름이 {maxK} 쪽으로 기우니 무리한 확장보다 {cut}% 덜어 내는 선택이 몸을 지켜 줍니다."
+            ]), Object.assign({}, vv, { maxK: OHANG_KR[maxEl], maxSlot: P.maxSlot }));
+          } else if (hasMin) {
+            mid = hFill(pickYear([
+              "얇은 {minK} 기운이 해의 흐름에서 채워지니 부족한 리듬을 보태기에 좋은 해입니다.",
+              "{minK} 기운이 2027년에 채워지니 {minSlot}에 {walkMin}분 걷기와 수분 섭취를 새 습관으로 붙여 보세요.",
+              "{minK} 기운이 해를 타고 들어오니 {minSlot} 루틴을 하나씩 늘려 가기 좋습니다."
+            ]), Object.assign({}, vv, { minK: OHANG_KR[minEl] }));
+          } else {
+            mid = pickYear([
+              "두터운 기운이나 얇은 기운이 크게 보태지는 해는 아니어서 평소의 리듬을 지키기 좋습니다.",
+              "해의 기운이 크게 기울지 않아 평소의 수면·식사 시간표를 그대로 이어 가기 좋습니다."
+            ]);
+          }
         }
+        const tail = hFill(pickYear([
+          "조심 시기인 {cw}에는 일정을 {cut}% 줄이고, 회복 시기인 {rw}에는 {minSlot} 루틴을 새로 시작해 보세요.",
+          "{cut}% 일정을 덜어 내기 좋은 달은 {cw}이고, {minSlot}에 {walkMin}분 걷기를 붙이기 좋은 달은 {rw}입니다.",
+          "컨디션을 살필 달은 {cw}, 기운을 채우기 좋은 달은 {rw}입니다. 매월 {care}에는 한 줄 메모를 남겨 보세요."
+        ]), Object.assign({}, vv, { cw: cWins.join("·"), rw: rWins.join("·") }));
+        return head + " " + mid + " " + tail;
       }
-      s += " " + (is27 ? GAN_YEAR_2027[dGan] : GAN_YEAR_2028[dGan]);
-      return s;
+      const head28 = hFill(pickYear([
+        "2028년 무신(戊申)년은 토·금의 해로, 무토는 {gg}, 신금은 {gj}{ro2} 들어옵니다.",
+        "2028년 무신년에는 {gg}·{gj}{ro2} 기운이 {g} 일간에 흐릅니다.",
+        "2028년 무신(戊申)년의 천간 무토는 {gg}{ro1}, 지지 신금은 {gj}{ro2} 작용합니다."
+      ]), vv);
+      const tail28 = hFill(pickYear([
+        "{bm}월과 {bmo}월에는 루틴을 새로 넓히기보다 지금의 습관을 지키고, 매월 {care}에 수면·식사 시간을 점검하세요.",
+        "2028년에는 {bm}월과 {bmo}월을 기준으로 루틴을 다시 맞추고, 매월 {care}에는 {g} 일간의 회복 시간을 먼저 확보하세요.",
+        "새 일정은 하나씩만 더하고, {bd}일 전후와 매월 {care}에는 컨디션을 기록해 두세요."
+      ]), vv);
+      return head28 + " " + tail28;
     }
+    const yearText = yearReading(2027) + " " + yearReading(2028);
+    const ganTimingLine = pickYear([
+      ganLabel + " 일간은 " + P.meSlot + "에 무게를 두고, 조심 시기에는 약속을 " + P.cutPct + "% 줄여 주세요.",
+      ganLabel + " 일간은 " + P.meTime + " 리듬을 지키고, " + P.careDays + "마다 컨디션을 기록하면 좋습니다.",
+      ganLabel + " 일간의 핵심 시간은 " + P.meTime + "이며, 조심 시기에는 " + P.stretchMin + "분 스트레칭을 먼저 넣어 주세요."
+    ]);
 
     return {
       rows: allRows,
       cautionRows: cautionRows,
       recoveryRows: recoveryRows,
-      yearText: yearReading(2027) + " " + yearReading(2028),
-      sheetTiming: "조심: " + cautionRows.map(function (r) { return r.when; }).join("·") + " / 회복: " + recoveryRows.map(function (r) { return r.when; }).join("·"),
+      yearText: yearText,
+      sheetTiming: "조심: " + cWins.join("·") + " / 회복: " + rWins.join("·"),
+      cautionWins: cWins, recoveryWins: rWins,
       pdfTiming: allRows.map(function (r) {
         return r.label + " — " + (r.kind === "caution" ? "컨디션 관리 구간: " : "회복에 좋은 구간: ") + r.text;
       }),
-      summaryTiming: "한 줄 요약: " + ganLabel + " 일간에게 " + cautionRows.map(function (r) { return r.when; }).join("·") +
-        "은 일정을 줄이고 회복을 먼저 챙기면 좋은 시기이고, " + recoveryRows.map(function (r) { return r.when; }).join("·") +
-        "은 얇은 기운을 채우기 좋은 시기입니다. " + ganLabel + " 일간(" + strength + ")은 " + GAN_TIMING_SHORT[dGan] + "에 무게를 두세요. " + STRENGTH_SUMMARY[strength].replace("{gan}", ganLabel)
+      summaryTiming: hFill(pickYear([
+        "한 줄 요약: 조심 시기 {cw}에는 일정을 {cut}% 줄이고, 회복 시기 {rw}에는 {minSlot} 루틴으로 얇은 {minShort} 기운을 채우세요. {gtl}",
+        "조심 시기 {cw}엔 약속을 {cut}% 덜고, 회복 시기 {rw}엔 {minSlot}에 {walkMin}분 걷기를 붙이세요. {gtl}",
+        "{cwJ} 일정을 {cut}% 줄일 때이고, {rwJ} {minSlot} 루틴을 시작할 때입니다. {gtl}",
+        "한 줄 요약: {cw}에는 약속을 {cut}% 덜어 내고, {rw}에는 {minSlot}에 몸을 움직여 {minShort} 기운을 보태 보세요. {gtl}",
+        "컨디션을 살필 때는 {cw}, 기운을 채울 때는 {rw}입니다. 조심 시기엔 일정을 {cut}% 줄이고 회복 시기엔 {minSlot} 루틴을 지켜 보세요. {gtl}",
+        "{cw}에는 무리한 계획을 {cut}% 접고, {rw}에는 {walkMin}분 걷기나 {minSlot} 루틴으로 얇은 {minShort} 기운을 채우세요. {gtl}"
+      ]), { cw: cWins.join("·"), rw: rWins.join("·"), cwJ: cWins.join("·") + josa(cWins.join("·"), "은", "는"), rwJ: rWins.join("·") + josa(rWins.join("·"), "은", "는"), cut: P.cutPct, minSlot: P.minSlot, minShort: OHANG_SHORT[minEl], walkMin: P.walkMin, gtl: ganTimingLine }),
+      ganTimingLine: ganTimingLine
     };
   }
 
@@ -1622,6 +1940,25 @@
     const subj = ganLabel + " 일간";
     const relMax = ohangRelation(me, maxEl);
     const relMin = ohangRelation(me, minEl);
+    const P = buildHealthPlan(saju, genderCode, dateStr, hourVal);
+    /* 나이 맞춤 운동 안전: 만 65세 이상은 저강도 운동만, 만 75세 이상은 더 가볍게 */
+    const ageYears = computeAgeYears(dateStr);
+    const isSenior65 = ageYears >= 65;
+    const isSenior75 = ageYears >= 75;
+    if (isSenior75) {
+      P.walkMin = [10, 15][hIndex(P.seed + "|s75|walk", 2)];
+      P.stretchMin = 5;
+      if (P.walkFreq > 3) P.walkFreq = 3;
+    } else if (isSenior65) {
+      P.walkMin = [15, 20][hIndex(P.seed + "|s65|walk", 2)];
+      if (P.walkFreq > 4) P.walkFreq = 4;
+    }
+    const seed = P.seed;
+    const pickBal = hPicker(P, 1);
+    const pickSleep = hPicker(P, 4);
+    const pickFood = hPicker(P, 5);
+    const pickHabit = hPicker(P, 6);
+    const pickSum = hPicker(P, 7);
 
     const hourText = saju.isHourUnknown
       ? "태어난 시: 모름(삼주 기준 풀이)"
@@ -1646,29 +1983,89 @@
     const detailIdx = (saju.dGan + saju.mJi + saju.dJi + (saju.isHourUnknown ? 1 : saju.hourNum)) % PREVIEW_DETAILS.length;
     const previewSummaryLine = applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " + PREVIEW_DETAILS[detailIdx];
 
+    /* 공통 치환 값 */
+    const common = {
+      gan: ganLabel, img: ganImg, subj: subj, strength: strength,
+      maxK: OHANG_KR[maxEl], maxShort: OHANG_SHORT[maxEl], minK: OHANG_KR[minEl], minShort: OHANG_SHORT[minEl],
+      maxTime: P.maxTime, minTime: P.minTime, meTime: P.meTime,
+      maxSlot: P.maxSlot, minSlot: P.minSlot, meSlot: P.meSlot, walkDays: P.walkDays, focusDay: P.focusDay,
+      off: P.screenOff, bed: P.bedTime, wake: P.wakeTime, sleepHours: P.sleepHours,
+      waterL: P.waterL, walkMin: P.walkMin, walkFreq: P.walkFreq, walkFreqTxt: P.walkFreq + "회", stretch: P.stretchMin,
+      dinnerBefore: P.dinnerBefore, napMin: P.napMin, steps: P.steps, breathRep: P.breathRep,
+      cutoff: P.cutoff, cut: P.cutPct, careDays: P.careDays, winMin: P.winMin,
+      portion: P.portion, mealMin: P.mealMin, minFood: H_FOOD_MIN[minEl],
+      minFoodEul: H_FOOD_MIN[minEl] + josa(H_FOOD_MIN[minEl], "을", "를"),
+      bm: P.bm, bd: P.bd, bmSeason: P.bmSeason, bmOpp: P.bmOpp, seasonFood: P.seasonFood,
+      seasonFoodEul: P.seasonFood + josa(P.seasonFood, "을", "를"),
+      dayGanJi: String(saju.dayGanJi).replace(/\([^)]*\)/g, ""), dji: JIJI[saju.dJi], mji: JIJI[saju.mJi],
+      letters: saju.letters, hourKind: saju.isHourUnknown ? "여섯 글자" : "여덟 글자"
+    };
+
     /* 1. 타고난 오행 균형 */
     const spread = saju.maxCount - saju.minCount;
     const shapeText = spread >= 3 ? "한쪽으로 치우침이 큰 분포" : (spread <= 1 ? "고르게 퍼진 분포" : "약간 치우친 분포");
-    const branchSentence = "태어난 달의 지지는 " + JIJI[saju.mJi] + josa(JIJI_KR[saju.mJi], "이라", "라") + " " + MJI_NOTE[saju.mJi] + "이고, " + subj + "의 일지 " + JIJI[saju.dJi] + josa(JIJI_KR[saju.dJi], "은", "는") + " " + DJI_NOTE[saju.dJi] + "입니다.";
+    const branchSentence = hFill(pickBal([
+      "태어난 달의 지지는 {mjiR} {mnote}이고, 일지 {djiN} {dnote}입니다.",
+      "월지 {mji}의 계절 결은 {mnote}이고, 일지 {djiN} {dnote}입니다."
+    ]), { mji: JIJI[saju.mJi], mjiR: JIJI[saju.mJi] + josaJ(JIJI[saju.mJi], "이라", "라"), mnote: MJI_NOTE[saju.mJi], dji: JIJI[saju.dJi], djiN: JIJI[saju.dJi] + josaJ(JIJI[saju.dJi], "은", "는"), dnote: DJI_NOTE[saju.dJi] });
+    const balTrait = H_GAN_BAL_TRAIT[dGan];
+    const balVars = Object.assign({}, common, {
+      counts: countsLine, sup: saju.support, drain: saju.drain, spread: spread, shape: shapeText,
+      balTrait: balTrait, balTraitIs: balTrait + josa(balTrait, "이", "가"),
+      overBal: H_OVER_BAL[maxEl], underBal: H_UNDER_BAL[minEl],
+      balanceCore: ganLabel + "(" + ganImg + ") 일간 · " + strength + " · " + OHANG_KR[maxEl] + " 두터움 / " + OHANG_KR[minEl] + " 얇음",
+      balanceCoreShort: ganLabel + " 일간(" + strength + ") · " + OHANG_SHORT[maxEl] + " 두터움·" + OHANG_SHORT[minEl] + " 얇음"
+    });
+
     let detailBalance;
     let summaryBalance;
     if (saju.isEven) {
-      detailBalance =
-        "사주 " + saju.letters + "글자의 오행 분포는 " + countsLine + "으로 모두 같습니다. 일간은 " + ganLabel + josa(ganLabel, "으로", "로") + ", " + ganImg + "에 비유되는 결입니다. 일간을 돕는 기운이 " + saju.support + "개, 소모하는 기운이 " + saju.drain + "개로 " + strength + " 성향이 보이며, " + GAN_EVEN_LENS[dGan] + " " + branchSentence + " " + BALANCED_TEXT;
-      summaryBalance = "한 줄 요약: " + ganLabel + "(" + ganImg + ") 일간(" + strength + ") · 오행 " + countsLine + " — 모든 오행이 고르게 놓인 균형형이며, " + GAN_SUM_BALANCE_TAIL[dGan];
+      detailBalance = hFill(pickBal([
+        "사주 {letters}글자의 오행은 {counts}로 모두 같습니다. 일간은 {gan}({img})으로 {strength} 성향이며, {meSlot}과 {minSlot}의 리듬을 고르게 나누면 좋습니다. 태어난 달 {bm}월({bmSeason})과 {bd}일을 기준으로 매월 {bd}일 전후에 리듬을 점검해 보세요. {branch}",
+        "오행이 {counts}로 고르게 퍼져 있습니다. {gan}({img}) 일간은 {strength} 성향이고, 매월 {careDays}에 {meSlot} 리듬을 점검해 보세요. {bm}월생이라 {bm}월과 {bmOpp}월에는 옷차림을 먼저 바꿔 주세요. {branch}"
+      ]), Object.assign({}, balVars, { branch: branchSentence }));
+      summaryBalance = "한 줄 요약: " + balVars.balanceCoreShort + " — " + ganLabel + " 일간은 " + P.meTime + "과 " + P.minTime + "을 고르게 나누고 매월 " + P.careDays + "에 점검하세요.";
     } else {
-      detailBalance =
-        "사주 " + saju.letters + "글자(태어난 시간 모름 시 여섯 글자)를 오행으로 나누면 " + countsLine + "이고, 일간은 " + ganLabel + josa(ganLabel, "으로", "로") + ", " + ganImg + "에 비유되는 결입니다. " +
-        ganLabel + " 일간을 돕는 기운은 " + saju.support + "개, 소모하는 기운은 " + saju.drain + "개로 " + strength + " 성향이 보이며, " + GAN_STRENGTH_LENS[dGan] + " " +
-        "가장 두터운 기운과 가장 얇은 기운의 차이는 " + spread + "개로 " + shapeText + "이고, " + GAN_SPREAD_LENS[dGan] + " " +
-        branchSentence + " " +
-        subj + "은 가장 두터운 " + OHANG_KR[maxEl] + " 기운이 더해지면 " + GAN_REL_OVER[dGan][relMax] + " — " + OVER_ADVICE[maxEl] + " " +
-        "반대로 가장 얇은 " + OHANG_KR[minEl] + " 기운이 모자라면 " + subj + "은 " + GAN_REL_UNDER[dGan][relMin] + " — " + UNDER_ADVICE[minEl];
-      const balanceCore = ganLabel + "(" + ganImg + ") 일간(" + strength + ") · 오행 " + countsLine + " — " +
-        OHANG_KR[maxEl] + " 기운(" + relMax + ")이 가장 두텁고 " + OHANG_KR[minEl] + " 기운(" + relMin + ")이 가장 얇습니다.";
-      summaryBalance = (strength === "신약")
-        ? "한 줄 요약: 먼저 " + GAN_SUM_BALANCE_TAIL[dGan] + " " + balanceCore
-        : "한 줄 요약: " + balanceCore + " " + GAN_SUM_BALANCE_TAIL[dGan];
+      const s1 = hFill(pickBal([
+        "사주 {hourKind}를 오행으로 나누면 {counts}입니다. 일간은 {gan}({img})으로 {strength} 성향이고, 일간을 돕는 기운 {sup}개·소모하는 기운 {drain}개입니다.",
+        "오행 분포는 {counts}이며, 일간 {gan}({img})은 돕는 기운 {sup}개와 소모하는 기운 {drain}개를 비교해 {strength} 쪽으로 기웁니다.",
+        "{counts} — 이것이 태어난 {hourKind}의 오행 분포입니다. {gan}({img}) 일간은 {strength} 성향으로, 가장 두터운 기운과 가장 얇은 기운의 차이는 {spread}개({shape})입니다.",
+        "태어난 {hourKind}의 오행은 {counts}입니다. {gan}({img}) 일간은 {strength} 성향이며, 돕는 기운 {sup}개·소모하는 기운 {drain}개로 계산됩니다."
+      ]), balVars);
+      const s2 = hFill(pickBal([
+        "가장 두터운 {maxK} 기운이 겹치면 {balTraitIs} 먼저 드러나기 쉬우니, {maxSlot}에는 앉아 있는 시간을 줄이고 {stretch}분씩 자리에서 일어나 몸을 펴 주세요.",
+        "{maxK} 기운이 두터운 결이라 {balTraitIs} 쌓이기 쉬운데, 이럴 때일수록 {maxSlot}에 {stretch}분 스트레칭과 가벼운 걷기로 흐름을 틔워 주세요.",
+        "두터운 {maxK} 기운이 더해지면 {overBal} — 일정을 {cut}% 덜어 내고 {maxSlot}에 {stretch}분 몸을 펴는 시간을 먼저 달력에 넣어 두세요.",
+        "가장 두터운 {maxK} 기운이 겹칠 때는 {balTraitIs} 커지기 쉬우니, {maxSlot}에 {stretch}분 일어나 걷고 일정을 {cut}% 덜어 보세요.",
+        "두터운 {maxK} 기운이 더해지면 {balTraitIs} 쉽게 올라오니, 하루 {stretch}분씩 {maxSlot}에 몸을 펴 주세요."
+      ]), balVars);
+      const s3 = hFill(pickBal([
+        "가장 얇은 {minK} 기운이 모자라면 {underBal} — {minSlot}에 {waterL} 물을 나누어 마시고 {walkMin}분 걷기로 부족한 쪽을 채워 주세요.",
+        "얇은 {minK} 기운이 보태지지 않으면 {underBal} — 매월 {careDays}에는 {minSlot}에 {stretch}분 스트레칭으로 컨디션을 점검해 보세요.",
+        "{minK} 기운이 얇아 {underBal} — {minSlot}에 {walkMin}분 가벼운 산책과 {waterL} 수분 섭취를 기본으로 삼아 보세요.",
+        "가장 얇은 {minK} 기운이 모자라면 {underBal} — {minSlot}에 {waterL} 물과 {minFoodEul} 함께 챙겨 보세요.",
+        "얇은 {minK} 기운이 보태지지 않으면 {underBal} — {minSlot}에 {walkMin}분 걷기로 부족한 쪽을 채워 보세요."
+      ]), balVars);
+      const birthLine = hFill(pickBal([
+        "태어난 달이 {bm}월({bmSeason})이라 매년 {bm}월과 {bmOpp}월에는 계절 변화에 맞춰 옷차림과 수면 시간을 먼저 조정해 보세요.",
+        "태어난 달 {bm}월의 결({bmSeason})을 기준으로 보면, 해가 바뀌는 {bm}월과 {bmOpp}월에 몸의 리듬을 새로 맞추는 것이 좋습니다.",
+        "{bm}월생이라 환절기인 {bm}월과 {bmOpp}월에는 일정을 조금 비우고 컨디션을 먼저 챙기면 한 해가 편안합니다."
+      ]), common);
+      const dayLine = hFill(pickBal([
+        "태어난 날이 {bd}일이니 매월 {bd}일 전후에는 일정을 조금 여유 있게 잡아 주세요.",
+        "매월 {bd}일 무렵에는 하루 일정을 10% 줄이고 몸 상태를 한 줄 메모해 두면 흐름을 읽기 좋습니다."
+      ]), common);
+      const dayPillarLine = hFill(pickBal([
+        "태어난 날의 간지는 {dayGanJi}이고, 매월 {bd}일 전후에는 그 결에 맞춰 일정을 가볍게 잡아 보세요.",
+        "일주 {dayGanJi}의 결에 맞춰 {bd}일 전후에는 아침을 조금 늦게 시작하고 몸을 먼저 펴 보세요.",
+        "{dayGanJi} 일주의 리듬을 보면 {bd}일 전후에 컨디션을 한 번 점검하는 것이 잘 맞습니다."
+      ]), common);
+      detailBalance = s1 + " " + birthLine + " " + s2 + " " + s3 + " " + dayLine + " " + dayPillarLine + " " + branchSentence;
+      summaryBalance = "한 줄 요약: " + balVars.balanceCoreShort + " — " + hFill(pickBal([
+        "{maxK} 기운은 {maxSlot}에 흘려보내고, 얇은 {minK} 기운은 {minSlot} 루틴으로 채우세요.",
+        "{maxSlot}에는 일정을 {cut}% 줄이고, {minSlot}에는 {walkMin}분 걷기와 {waterL} 수분을 챙기세요.",
+        "{maxK} 기운을 덜어 내는 {stretch}분 스트레칭과 {minK} 기운을 보태는 {walkMin}분 걷기를 함께 챙기세요."
+      ]), common);
     }
 
     const ohangChips = OHANG_ORDER.map(function (el) {
@@ -1682,89 +2079,386 @@
     });
 
     /* 2. 조심할 시기 */
-    const timing = buildHealthTiming(saju);
-    const detailTiming = "조심할 시기와 회복에 좋은 시기는 2027년 정미년 월운(달)의 오행이 내 사주에서 가장 두터운 기운·가장 얇은 기운과 겹치는 달을 기준으로 정리했고, 2028년 무신년은 세운(해)의 흐름을 " + ganLabel + " 일간에 맞추어 따로 풀이했습니다. 노란색 상자는 컨디션 관리가 먼저인 달, 초록색 상자는 얇은 기운을 채우기 좋은 달이며, " + GAN_TIMING_NOTE[dGan];
+    const timing = buildHealthTiming(saju, P, ageYears);
+    const detailTiming = hFill(pickBal([
+      "조심할 시기와 회복 시기는 2027년 월운의 오행이 가장 두터운 {maxK} 기운·가장 얇은 {minK} 기운과 겹치는 달로 골랐습니다. 조심 시기에는 약속을 {cut}% 줄이고, 회복 시기에는 {minSlot}에 {walkMin}분 걷기처럼 새 습관을 하나씩 붙여 보세요. 노란 상자는 컨디션 관리가 먼저인 달, 초록 상자는 회복에 좋은 달입니다.",
+      "2027년 정미년의 달별 오행과 내 사주의 {maxK}·{minK} 기운이 겹치는 달을 기준으로 정리했습니다. {maxK} 기운이 겹치는 달은 일정을 {cut}% 덜어 내고, {minK} 기운이 들어오는 달은 {minSlot} 루틴을 시작하기 좋습니다. 노란 달은 조심, 초록 달은 회복에 쓰세요.",
+      "가장 두터운 {maxK} 기운이 월운에서 다시 겹치는 달을 조심 시기로, 가장 얇은 {minK} 기운이 채워지는 달을 회복 시기로 보았습니다. 조심 시기에는 {stretch}분 스트레칭과 {off}분 전 화면 끄기를 먼저 챙기고, 회복 시기에는 매월 {careDays} 점검을 붙여 보세요.",
+      "{maxK} 기운이 달의 흐름과 겹치는 달에는 {cut}% 일정을 덜고 {stretch}분 스트레칭을 먼저 넣으세요. {minK} 기운이 채워지는 달에는 {minSlot}에 {walkMin}분 걷기를 시작하기 좋고, 매월 {careDays}에 한 번씩 리듬을 점검해 보세요.",
+      "월운에서 두터운 {maxK} 쪽이 다시 오르는 달은 조심 시기로, 얇은 {minK} 쪽이 보태지는 달은 회복 시기로 보았습니다. 조심 시기에는 약속을 {cut}% 줄이고, 회복 시기에는 {walkMin}분 걷기와 {waterL} 수분을 새로 챙겨 보세요."
+    ]), common) + " " + hFill(pickBal([
+      "태어난 달 {bm}월과 {bd}일생 기준으로는 {bm}월과 {bmOpp}월에도 컨디션 변화를 미리 메모해 두면 좋습니다.",
+      "태어난 날 {bd}일 전후와 {bm}월({bmSeason})에는 일정을 {cut}% 줄이는 날을 하나 정해 보세요.",
+      "일주 {dayGanJi}의 결을 보면 {bm}월에는 잠을 30분 더 챙기고 {bd}일 전후에는 무리한 일정을 피하는 것이 잘 맞습니다."
+    ]), common);
 
     /* 3. 수면 */
-    let detailSleep;
-    let summarySleep;
-    if (saju.isEven) {
-      detailSleep = "오행이 고르게 놓여 " + subj + "은 계절 변화에 적응하는 힘이 비교적 좋은 편입니다. " +
-        "한 가지 더, " + subj + "은 잠자리에서 " + SLEEP_ME[me] + " " + GAN_SLEEP[dGan] + " " +
-        "기운의 강약을 보면 " + subj + "은 " + STRENGTH_SLEEP[strength];
-      summarySleep = "한 줄 요약: " + ganLabel + " 일간의 수면 습관은 「" + SLEEP_ME_SHORT[me] + "」와 「" + GAN_SLEEP_SHORT[dGan] + "」 두 가지를 함께 챙기는 것이 핵심입니다 — " + GAN_SLEEP_SUM_END[dGan];
-    } else {
-      detailSleep = GAN_SLEEP[dGan] + " " +
-        subj + "은 가장 두터운 " + OHANG_KR[maxEl] + " 기운이 더해지면 " + GAN_SLEEP_OVER[dGan] + " — " + SLEEP_OVER_ADVICE[maxEl] + " " +
-        "반대로 가장 얇은 " + OHANG_KR[minEl] + " 기운이 모자라면 " + subj + "은 " + GAN_SLEEP_UNDER[dGan] + " — " + SLEEP_UNDER_ADVICE[minEl] + " " +
-        "한 가지 더, " + subj + "은 잠자리에서 " + SLEEP_ME[me] + " " +
-        "기운의 강약을 보면 " + subj + "은 " + STRENGTH_SLEEP[strength];
-      summarySleep = "한 줄 요약: 수면 습관은 「" + SLEEP_SHORT[maxEl] + "」, 「" + SLEEP_UNDER_SHORT[minEl] + "」, 「" + GAN_SLEEP_SHORT[dGan] + "」 세 가지를 함께 챙기는 것이 핵심입니다 — " + GAN_SLEEP_SUM_END[dGan];
-    }
+    const sleepTrait = H_GAN_SLEEP_TRAIT[dGan];
+    const sleepVars = Object.assign({}, common, {
+      sleepTrait: sleepTrait, sleepTraitIs: sleepTrait + josa(sleepTrait, "이", "가"),
+      overSleep: H_OVER_SLEEP[maxEl], underSleep: H_UNDER_SLEEP[minEl]
+    });
+    const sSleep1 = hFill(pickSleep([
+      "잠자리에서 {sleepTraitIs} 느껴지는 편이라, {bed}에는 잠들기 {off}분 전부터 화면과 밝은 불을 끄고 {wake}에 일어나 창을 {winMin}분 열어 주세요.",
+      "수면 리듬은 {sleepTraitIs} 나타나기 쉬운 결이니, 자기 {off}분 전 화면을 끄고 하루 {sleepHours} 수면을 기준으로 {bed} 취침·{wake} 기상을 지켜 보세요.",
+      "{subj}의 잠자리는 {sleepTraitIs} 먼저 올라오기 쉬운 편입니다. 잠들기 {off}분 전에는 따뜻한 물로 세수나 발을 씻고, {wake}에 일어나 낮 햇빛을 {winMin}분 쬐어 주세요.",
+      "잠자리에서 {sleepTraitIs} 느껴지는 날은 {off}분 일찍 화면을 끄고 {bed} 전에 방을 어둡게 해 보세요.",
+      "{subj}의 잠은 {sleepTraitIs} 영향을 받기 쉬우니, {bed} 취침과 {wake} 기상을 하루 {sleepHours} 수면에 맞춰 보세요."
+    ]), sleepVars);
+    const sSleep2 = hFill(pickSleep([
+      "가장 두터운 {maxK} 기운이 겹치는 날에는 {overSleep} — {maxSlot} 이후에는 카페인을 끊고 잠들기 {off}분 전 화면을 꺼 주세요.",
+      "{maxK} 기운이 두터운 달에는 {overSleep} — 자기 {off}분 전 조명을 낮추고 방 온도를 서늘하게 맞춰 보세요.",
+      "두터운 {maxK} 기운이 더해지면 {overSleep} — {bed} 전 {off}분 동안은 휴대폰을 다른 방에 두고 {breathRep}번 깊게 내쉬어 보세요.",
+      "가장 두터운 {maxK} 기운이 겹치는 날에는 {overSleep} — 평소보다 30분 일찍 눕고 {breathRep}번 깊게 내쉬세요.",
+      "{maxK} 기운이 두터운 기간에는 {overSleep} — 낮잠은 {napMin}분 이내로 줄이고 자기 전 화면을 꺼 두세요."
+    ]), sleepVars);
+    const sSleep3 = hFill(pickSleep([
+      "가장 얇은 {minK} 기운이 모자라면 {underSleep} — 잠자리에 드는 시간을 {bed}에 맞춰 일정하게 하고 낮에 {walkMin}분 걷기를 더해 주세요.",
+      "얇은 {minK} 기운을 보태려면 {wake}에 일어나 {winMin}분 햇빛을 보고, 잠들기 {off}분 전에는 미지근한 물을 한 모금만 마셔 보세요.",
+      "{minK} 기운이 얇은 날은 {underSleep} — 자기 전 {stretch}분 가벼운 스트레칭으로 몸을 풀고 낮잠은 {napMin}분 이내로 줄여 보세요.",
+      "얇은 {minK} 기운이 모자라면 {underSleep} — {bed}에 눕기 전 {stretch}분 스트레칭으로 몸을 데워 보세요.",
+      "{minK} 기운이 얇은 날은 {underSleep} — 낮에 {winMin}분 이상 햇빛을 보고 {walkMin}분 걷기를 더해 주세요."
+    ]), sleepVars);
+    const sSleep4 = pickSleep(strength === "신강" ? [
+      "기운이 넘치는 편이라 누워서 {napMin}분 안에 잠이 오지 않으면 일어나 조용히 앉아 있다가 다시 눕고, 낮잠은 {napMin}분 이내로 제한하세요.",
+      "기운이 강한 편이라 바쁜 날일수록 잠들기 {off}분 전 화면을 끄고 방을 어둡게 해 주세요. {wake} 기상은 그대로 지키세요.",
+      "기운이 넘치니 주말에 몰아 자기보다 {bd}일 전후에도 같은 시간에 자고 일어나 {sleepHours} 수면을 지키세요."
+    ] : (strength === "중화" ? [
+      "기운이 고른 편이니 잠자리에 드는 시간과 일어나는 시간을 매일 비슷하게 맞추면 잠의 리듬이 오래 유지됩니다. {bed} 취침·{wake} 기상을 기준으로 삼으세요.",
+      "기운이 고른 편이라 주말에도 기상 시간을 평일과 1시간 안쪽으로 맞추면 리듬이 흔들리지 않습니다. {winMin}분 창을 열어 낮 빛을 들이세요.",
+      "기운이 고른 편이라 {bm}월과 {bmOpp}월 환절기에만 잠자리 온도를 한 단계 조정하고, 평소에는 {sleepHours} 수면을 유지하세요."
+    ] : [
+      "기운이 약한 편이니 낮잠은 {napMin}분 이내로 줄이고, 밤에는 이른 시간에 불을 낮춰 누워 있는 시간을 충분히 확보하세요.",
+      "기운이 약한 편이라 무리한 날일수록 {bed}을 지키고 하루 {sleepHours} 수면을 먼저 확보하세요.",
+      "기운이 약하니 {wake}에 무리해서 일어나기보다 잠들기 {off}분 전 화면을 끄고 {sleepHours} 수면을 채우는 데 집중하세요."
+    ]));
+    const hourLine = P.isHourUnknown
+      ? hFill(pickSleep([
+        "태어난 시각을 모르니 {bm}월 {bd}일생의 세 기둥으로 풀이했고, 잠자리 루틴은 {bed}에 맞춰 주세요.",
+        "시각을 알 수 없어 {bm}월 {bd}일생의 세 기둥으로 보았습니다. 잠자리는 {bed} 취침을 기준으로 잡아 보세요.",
+        "출생 시각 미상이라 {bm}월 {bd}일생 기준 세 기둥으로 풀이했습니다. 잠드는 시간은 {bed}에 맞춰 주세요."
+      ]), sleepVars)
+      : hFill(pickSleep([
+        "{hourTip}",
+        "태어난 시각이 {hourName}시라면, {hourTip}"
+      ]), { hourName: JIJI[P.hourNum], hourTip: H_HOUR_TIP[P.hourNum] });
+    const detailSleep = sSleep1 + " " + hourLine + " " + sSleep2 + " " + sSleep3 + " " + hFill(sSleep4, sleepVars) + " 매월 " + P.careDays + "에는 취침 시간을 30분 앞당겨 점검해 보세요.";
+    const summarySleep = hFill(pickSum([
+      "한 줄 요약: 잠들기 {off}분 전 화면 끄기 · {bed} 취침 · 하루 {sleepHours} 수면 · {wake} 기상.",
+      "수면 핵심: {bed} 취침, 잠들기 {off}분 전 화면 끄기, 하루 {sleepHours} 수면.",
+      "{wake} 기상·{bed} 취침으로 하루 {sleepHours} 수면을 확보하고, 자기 {off}분 전 화면은 꺼 두세요.",
+      "잠자리 핵심: 자기 {off}분 전 화면 끄기, {bed} 취침, {wake}에 기상해 하루 {sleepHours} 자기.",
+      "한 줄 요약: {wake}에 일어나 하루 {sleepHours} 수면을 채우고, {bed}에는 잠자리에 들며 자기 {off}분 전부터 화면을 꺼 두세요.",
+      "수면 핵심: {bed} 전후 취침과 {wake} 전후 기상으로 하루 {sleepHours}를 자고, 잠들기 {off}분 전 화면은 멀리하세요.",
+      "잠들기 {off}분 전 화면 끄기와 {bed} 취침, {wake} 기상으로 하루 {sleepHours} 수면을 지키는 것이 이번 주 숙제입니다."
+    ]), sleepVars);
+    const sheetSleep = "<strong>수면 습관:</strong> " + hFill(pickSum([
+      "잠들기 {off}분 전 화면 끄기 · {bed} 취침 · {wake} 기상 · 하루 {sleepHours} 수면 · 매월 {careDays} 점검",
+      "{bed} 취침·{wake} 기상·하루 {sleepHours} 수면, 자기 {off}분 전 화면 끄기({careDays} 점검).",
+      "하루 {sleepHours} 수면 · {wake} 기상 · 잠들기 {off}분 전 화면 끄기 · {bed} 취침",
+      "자기 {off}분 전 화면 끄기 · {bed} 취침 · {wake} 기상 · 하루 {sleepHours} 수면",
+      "{bed} 취침 · {wake} 기상 · 하루 {sleepHours} 수면 · {careDays} 점검 · 자기 {off}분 전 화면 끄기"
+    ]), sleepVars);
 
     /* 4. 식습관 */
+    const foodTrait = H_GAN_FOOD_TRAIT[dGan];
+    const foodVars = Object.assign({}, common, {
+      foodTrait: foodTrait, foodTraitIs: foodTrait + josa(foodTrait, "이", "가"),
+      overFood: H_OVER_FOOD[maxEl], underFood: H_UNDER_FOOD[minEl]
+    });
+    const fFood1 = hFill(pickFood([
+      "식사 때는 {cutoff} 이후 카페인을 줄이고, 저녁은 잠들기 {dinnerBefore}시간 전에 마무리해 주세요. {foodTraitIs} 올라올 때일수록 천천히 씹는 것이 먼저입니다.",
+      "아침은 일어난 뒤 한 시간 안에 챙기고, 세 끼 사이를 너무 길게 비우지 마세요. {foodTraitIs} 심해질 때는 따뜻한 차 한 잔으로 입맛을 다스려 보세요.",
+      "하루 {waterL} 물을 한 번에 몰아 마시지 말고 식사 사이에 나누어 마셔 주세요. {foodTraitIs} 느껴지는 날은 저녁을 {dinnerBefore}시간 전에 담백하게 마치는 것이 좋습니다.",
+      "물은 하루 {waterL}을 식사 사이사이에 나누고, {cutoff} 이후 카페인은 줄여 주세요. {foodTraitIs} 나타날 때일수록 천천히 드세요.",
+      "{foodTraitIs} 생기기 쉬우니, 저녁은 잠들기 {dinnerBefore}시간 전에 마치고 {cutoff} 이후에는 따뜻한 차로 바꿔 보세요."
+    ]), foodVars);
+    const fFood2 = hFill(pickFood([
+      "가장 두터운 {maxK} 기운이 더해지면 {overFood} — {maxSlot} 식사는 가볍게 하고 {walkMin}분 산책으로 마무리하세요.",
+      "{maxK} 기운이 두터운 날은 {overFood} — {maxSlot} 이후 간식을 끊고, 저녁은 잠들기 {dinnerBefore}시간 전에 마쳐 주세요.",
+      "두터운 {maxK} 기운이 식사 쪽으로 쏠리기 쉬우니, 한 끼 양을 평소의 {portion} 정도로 줄이고 식후 {walkMin}분 걷기를 붙여 보세요.",
+      "가장 두터운 {maxK} 기운이 겹치는 날에는 {overFood} — 저녁을 평소의 {portion}만 담고 {walkMin}분 산책하세요.",
+      "{maxK} 기운이 더해지면 {overFood} — {maxSlot} 식사 뒤에는 간식을 건너뛰고 {walkMin}분 걸어 보세요."
+    ]), foodVars);
+    const fFood3 = hFill(pickFood([
+      "가장 얇은 {minK} 기운이 모자라면 {underFood} — {minSlot}에 {minFood} 한 가지를 곁들인 {mealMin}분 식사를 챙겨 보세요.",
+      "얇은 {minK} 기운을 보태려면 {minSlot}에 따뜻한 차 한 잔과 함께 {minFoodEul} 식탁에 올려 보세요.",
+      "{minK} 기운이 얇은 날은 {underFood} — 세 끼 시간을 정해 두고 {minFoodEul} 한 끼에 꼭 넣어 주세요.",
+      "얇은 {minK} 기운이 모자라면 {underFood} — {minSlot}에 {minFood} 한 접시와 따뜻한 물을 챙기세요.",
+      "{minK} 기운이 얇은 날은 {underFood} — {minSlot}에 {minFoodEul} 곁들인 {mealMin}분 식사를 해 보세요."
+    ]), foodVars);
     let foodExtra = "";
-    if (saju.counts["토"] === 0) foodExtra = " 특히 " + subj + "의 사주는 토(土) 기운이 0으로 드러나지 않아, 세 끼 시간을 일정하게 정해 두는 것이 식습관의 핵심입니다.";
-    else if (saju.counts["토"] >= 3) foodExtra = " 특히 " + subj + "의 사주는 토(土) 기운이 두터운 편이라, 식사량과 식사 시간이 흐트러지지 않게 하는 것이 무엇보다 중요합니다.";
-    let detailFood;
-    let summaryFood;
-    if (saju.isEven) {
-      detailFood = "한 가지 더, " + subj + "은 " + FOOD_ME[me] + foodExtra + " " + GAN_FOOD[dGan] + " " +
-        "기운의 강약을 보면 " + subj + "은 " + STRENGTH_FOOD[strength];
-      summaryFood = "한 줄 요약: 식습관은 「" + FOOD_ME_SHORT[me] + "」, 「" + GAN_FOOD_SHORT[dGan] + "」 두 가지를 함께 챙기는 것이 핵심이고 — " + GAN_FOOD_SUM_END[dGan];
-    } else {
-      detailFood = subj + "은 가장 두터운 " + OHANG_KR[maxEl] + " 기운이 더해지면 " + GAN_FOOD_OVER[dGan] + " — " + FOOD_OVER_ADVICE[maxEl] + " " +
-        "반대로 가장 얇은 " + OHANG_KR[minEl] + " 기운이 모자라면 " + subj + "은 " + GAN_FOOD_UNDER[dGan] + " — " + FOOD_UNDER_ADVICE[minEl] + " " +
-        "한 가지 더, " + subj + "은 " + FOOD_ME[me] + foodExtra + " " + GAN_FOOD[dGan] + " " +
-        "기운의 강약을 보면 " + subj + "은 " + STRENGTH_FOOD[strength];
-      summaryFood = "한 줄 요약: 식습관은 「" + FOOD_SHORT[maxEl] + "」, 「" + FOOD_UNDER_SHORT[minEl] + "」, 「" + GAN_FOOD_SHORT[dGan] + "」 세 가지를 함께 챙기는 것이 핵심이고 — " + GAN_FOOD_SUM_END[dGan];
-    }
+    if (saju.counts["토"] === 0) foodExtra = pickFood([
+      " 특히 사주에 토(土) 기운이 0으로 드러나지 않아 세 끼 시간을 일정하게 정하는 것이 식습관의 핵심입니다.",
+      " 토(土) 기운이 0이라 끼니를 거르지 않도록 알람을 맞춰 두는 것이 좋습니다."
+    ]);
+    else if (saju.counts["토"] >= 3) foodExtra = pickFood([
+      " 특히 토(土) 기운이 " + saju.counts["토"] + "개로 두터워 식사량과 식사 시간이 흐트러지지 않게 하는 것이 중요합니다.",
+      " 토(土) 기운이 " + saju.counts["토"] + "개로 많은 편이라 배부르면 숟가락을 먼저 내려놓는 습관이 잘 맞습니다."
+    ]);
+    const fFood4 = pickFood(strength === "신강" ? [
+      "기운이 강한 편이라 식사량이 늘기 쉬우니 그릇을 한 사이즈 작게 바꾸고 {portion}만 담아 보세요.",
+      "기운이 넘치는 편이라 저녁은 잠들기 {dinnerBefore}시간 전에 마치고 밤 간식을 줄여 주세요.",
+      "기운이 강하니 {bd}일 전후로 한 끼를 가볍게 비워 보며 {portion} 식사량을 익혀 보세요."
+    ] : (strength === "중화" ? [
+      "기운이 고른 편이라 평소 식사 리듬을 유지하되 많이 먹은 날 다음 끼니를 가볍게 조절하세요.",
+      "기운이 고른 편이라 세 끼 시간을 비슷하게 유지하고 물 {waterL}을 나누어 마시면 좋습니다.",
+      "기운이 고르니 {bm}월과 {bmOpp}월에만 식사 시간을 30분씩 조정하고 평소에는 지금의 리듬을 지키세요."
+    ] : [
+      "기운이 약한 편이라 끼니를 거르지 말고 단백질 반찬을 한 가지씩 꼭 챙겨 드세요.",
+      "기운이 약한 편이라 아침을 거르지 말고 따뜻한 한 끼로 하루를 열어 주세요.",
+      "기운이 약하니 {minFoodEul} 한 끼에 꼭 넣고, {cutoff} 이후에는 간식 대신 따뜻한 차를 드세요."
+    ]));
+    const fFood5 = P.isM ? pickFood([
+      "남성은 점심에 달걀·두부 같은 단백질 반찬을 한 가지 더하면 오후 기운이 단단해집니다.",
+      "남성은 운동한 날 저녁에 따뜻한 국물이나 두부 한 모를 곁들이면 회복이 빨라집니다."
+    ]) : pickFood([
+      "여성은 저녁에 따뜻한 국물이나 생강차 한 잔을 곁들이면 몸이 편안해집니다.",
+      "여성은 아침에 따뜻한 곡물죽이나 죽 한 그릇을 챙기면 오전이 가볍습니다."
+    ]);
+    const seasonLine = hFill(pickFood([
+      "태어난 달 {bm}월의 제철 재료({seasonFood})를 한 끼에 꼭 넣어 보세요.",
+      "{bm}월생이라 {bm}월에는 제철인 {seasonFoodEul} 식탁에 자주 올리면 좋습니다.",
+      "제철이 돌아오는 {bm}월에는 {seasonFoodEul} 미리 사 두고 반찬으로 돌려 드세요."
+    ]), common);
+    const shopLine = hFill(pickFood([
+      "매월 {bd}일 전후에 장을 보아 식재료를 채워 두면 저녁을 거르는 날이 줄어듭니다.",
+      "매월 {bd}일 무렵 장바구니를 채워 두고, 저녁은 잠들기 {dinnerBefore}시간 전에 마무리해 보세요.",
+      "{bd}일 전후로 식료품을 한 번에 사 두면 {cutoff} 이후 간식도 자연히 줄어듭니다."
+    ]), common);
+    const detailFood = fFood1 + " " + fFood2 + " " + fFood3 + " " + hFill(fFood4, foodVars) + foodExtra + " " + seasonLine + " " + shopLine + " " + fFood5;
+    const summaryFood = hFill(pickSum([
+      "한 줄 요약: 수분 {waterL} · 저녁은 잠들기 {dinnerBefore}시간 전 · {cutoff} 이후 카페인 줄이기 · {minFood} 곁들이기.",
+      "식사 핵심: 하루 {waterL} 수분, 잠들기 {dinnerBefore}시간 전 저녁, {cutoff} 이후 카페인은 쉬기.",
+      "{cutoff} 이후 카페인을 줄이고, 하루 {waterL} 물과 {minFoodEul} 챙기며 저녁은 잠들기 {dinnerBefore}시간 전에 마치세요.",
+      "한 줄 요약: 하루 {waterL} 수분을 나누어 마시고, {cutoff} 이후 카페인은 쉬며, 저녁은 잠들기 {dinnerBefore}시간 전에 끝내고 {minFood}를 곁들이세요.",
+      "식사 핵심: 물 {waterL}, 잠들기 {dinnerBefore}시간 전 저녁, {cutoff} 이후 카페인 줄이기, 한 끼에 {minFood} 더하기.",
+      "수분 {waterL}을 식사 사이에 나누어 마시고 저녁은 잠들기 {dinnerBefore}시간 전에 마무리한 뒤, {minFoodEul} 한 끼에 챙겨 보세요."
+    ]), foodVars);
+    const sheetFood = "<strong>식습관:</strong> " + hFill(pickSum([
+      "수분 {waterL} · 저녁은 잠들기 {dinnerBefore}시간 전 · {cutoff} 이후 카페인 줄이기 · {minFood} 곁들이기",
+      "하루 {waterL} 수분 · {cutoff} 이후 카페인 금지 · {dinnerBefore}시간 전 저녁 · {minFood}",
+      "{minFoodEul} 한 끼에 · 물 {waterL} · {cutoff} 이후 카페인 줄이기 · 저녁은 잠들기 {dinnerBefore}시간 전",
+      "물 {waterL} · 저녁은 잠들기 {dinnerBefore}시간 전 · {cutoff} 이후 카페인 줄이기 · {minFood}",
+      "수분 {waterL} · {minFoodEul} 곁들이기 · {cutoff} 이후 카페인 쉬기 · 저녁은 잠들기 {dinnerBefore}시간 전"
+    ]), foodVars);
 
     /* 5. 운동·휴식 + 실천 3가지 */
-    let detailHabit;
-    let summaryHabit;
-    let checklist;
-    if (saju.isEven) {
-      detailHabit = subj + "은 가장 얇은 " + OHANG_KR[minEl] + " 기운이 모자라면 " + GAN_EXERCISE_UNDER[dGan] + " — " + EXERCISE_UNDER_ADVICE[minEl] + " " +
-        GAN_REST_LENS[dGan] + " — " + REST_ADVICE[maxEl] + " " +
-        GAN_HABIT[dGan] + " " +
-        "기운의 강약을 보면 " + subj + "은 " + STRENGTH_HABIT[strength];
-      summaryHabit = "한 줄 요약: 운동은 「" + EXERCISE_SHORT[minEl] + "」, 휴식은 「" + REST_SHORT[maxEl] + "」, 그리고 「" + GAN_HABIT_SHORT[dGan] + "」까지 함께 챙기고 — " + GAN_HABIT_SUM_END[dGan];
+    const habitTrait = H_GAN_HABIT_TRAIT[dGan];
+    const H_OVER_HABIT_SENIOR = {
+      목: "운동량을 갑자기 늘리기 쉽고", 화: "늦은 저녁까지 몸을 데우기 쉽고", 토: "앉아 있는 시간이 길어지기 쉽고",
+      금: "무리해서 힘을 쓰기 쉽고", 수: "생각이 많아 움직임이 줄기 쉽고"
+    };
+    const H_UNDER_HABIT_SENIOR = {
+      목: "아침에 몸을 펴기 어렵기 쉽고", 화: "몸을 움직이는 시간이 잘 안 되기 쉽고", 토: "식후 걷기와 몸을 펴는 동작이 줄어 배가 더부룩하기 쉽고",
+      금: "숨을 길게 쉬는 연습이 부족해 호흡이 얕기 쉽고", 수: "허리와 다리 기운이 얇아 평지 걷기가 힘겹게 느껴지기 쉽고"
+    };
+    const habitVars = Object.assign({}, common, {
+      habitTrait: habitTrait, habitTraitIs: habitTrait + josa(habitTrait, "이", "가"),
+      overHabit: isSenior65 ? H_OVER_HABIT_SENIOR[maxEl] : H_OVER_HABIT[maxEl],
+      underHabit: isSenior65 ? H_UNDER_HABIT_SENIOR[minEl] : H_UNDER_HABIT[minEl]
+    });
+    let hHabit1, hHabit2, hHabit3, hHabit4, hHabit5, hHabit5f, hHabit6, habitBirthLine, detailHabit, summaryHabit, checklist, sheetHabit;
+
+    if (!isSenior65) {
+      hHabit1 = hFill(pickHabit([
+        "{meSlot}에 {walkMin}분 빠르게 걷기나 계단 오르기를 주 {walkFreqTxt} 하고, 한 시간마다 {stretch}분 일어나 어깨를 펴 주세요. 하루 {steps}보를 목표로 하면 {gan} 일간의 리듬이 고르게 잡힙니다.",
+        "{gan} 일간은 {meSlot} 운동이 잘 받는 편이니, 주 {walkFreqTxt} {walkMin}분 걷기와 {stretch}분 스트레칭을 한 세트로 묶어 보세요. 앉아 있는 시간이 이어지면 한 시간마다 3분씩은 꼭 일어나 주세요.",
+        "{subj}의 몸은 {habitTraitIs} 쌓이기 쉬우니, {meSlot}에 {walkMin}분 걷고 휴식 때는 창밖을 {winMin}분 바라보거나 눈을 감고 숨을 {breathRep}번 세어 보세요.",
+        "하루 {steps}보를 목표로 {meSlot}에 {walkMin}분 걷고, 한 시간마다 {stretch}분씩 일어나 몸을 펴 보세요.",
+        "{meSlot} {walkMin}분 걷기를 주 {walkFreqTxt} 하고, 휴식 때는 창밖을 {winMin}분 바라보며 숨을 {breathRep}번 세어 보세요."
+      ]), habitVars);
+      hHabit2 = hFill(pickHabit([
+        "가장 두터운 {maxK} 기운이 겹치는 날에는 {overHabit} — 강도 높은 운동을 {walkMin}분 이내로 줄이고 {maxSlot} 이후에는 몸을 차분히 식혀 주세요.",
+        "{maxK} 기운이 두터우면 {overHabit} — 주 {walkFreqTxt} 루틴을 지키고 {maxSlot}에는 {stretch}분 스트레칭으로 마무리하세요.",
+        "두터운 {maxK} 기운이 더해지는 기간에는 땀을 많이 내는 운동보다 {meSlot}의 {walkMin}분 걷기와 깊은 날숨 {breathRep}번을 택하세요.",
+        "가장 두터운 {maxK} 기운이 겹치는 날에는 {overHabit} — {maxSlot} 이후에는 강도를 낮추고 {stretch}분 스트레칭으로 마무리하세요.",
+        "{maxK} 기운이 두터운 기간에는 {overHabit} — {meSlot}의 {walkMin}분 걷기와 깊은 날숨 {breathRep}번으로 바꿔 보세요."
+      ]), habitVars);
+      hHabit3 = hFill(pickHabit([
+        "가장 얇은 {minK} 기운이 모자라면 {underHabit} — {minSlot}에 {walkMin}분 가벼운 걷기나 스트레칭으로 부족한 쪽을 채워 주세요.",
+        "얇은 {minK} 기운을 보태려면 {minSlot}에 {stretch}분 몸을 늘이고, 하루 {steps}보 중 절반은 오전에 채우는 게 좋습니다.",
+        "{minK} 기운이 얇은 날일수록 무리한 운동보다 {meSlot} 걷기 {walkMin}분과 규칙적인 휴식을 먼저 챙겨 주세요.",
+        "얇은 {minK} 기운이 모자라면 {underHabit} — {minSlot}에 {stretch}분 스트레칭이나 {walkMin}분 걷기를 해 보세요.",
+        "{minK} 기운이 얇은 날은 {underHabit} — {meSlot}에 {walkMin}분 걷기로 부족한 쪽을 채워 보세요."
+      ]), habitVars);
+      hHabit4 = pickHabit(strength === "신강" ? [
+        "기운이 강한 편이라 운동은 짧고 자주, 휴식은 미리 시간을 정해 두어야 과열되지 않습니다.",
+        "기운이 넘치는 편이니 주 {walkFreqTxt} 루틴을 넘겨 운동하지 말고 휴식 시간을 먼저 달력에 적어 두세요.",
+        "기운이 강하니 {steps}보를 넘겨 걷기보다 {meSlot}에 {walkMin}분으로 짧게 끊어 하고 충분히 쉬세요."
+      ] : (strength === "중화" ? [
+        "기운이 고른 편이라 주 3회 운동과 하루 한 번 산책을 기본으로 삼으면 좋습니다.",
+        "기운이 고른 편이라 주 {walkFreqTxt} 운동과 매일 {stretch}분 스트레칭을 이어 가면 좋습니다.",
+        "기운이 고르니 {bm}월과 {bmOpp}월에만 운동 강도를 한 단계 조정하고 평소 루틴은 그대로 유지하세요."
+      ] : [
+        "기운이 약한 편이라 고강도 운동보다 가벼운 걷기와 스트레칭으로 회복을 먼저 챙기세요.",
+        "기운이 약한 편이니 주 {walkMin}분 걷기 {walkFreqTxt}처럼 가벼운 루틴부터 시작하세요.",
+        "기운이 약하니 무리한 운동 대신 {meSlot}에 {walkMin}분 걷기와 {breathRep}번 깊은 호흡으로 회복을 챙기세요."
+      ]));
+      hHabit5 = P.isM ? pickHabit([
+        "남성은 {meSlot}에 스쿼트 15회×3세트 같은 짧은 근력 운동을 한 가지 더하면 기운의 바탕이 단단해집니다.",
+        "남성은 {meSlot}에 계단 3층 오르기를 한 번 더하면 하체 리듬이 잡힙니다."
+      ]) : pickHabit([
+        "여성은 저녁 {stretch}분 스트레칭과 따뜻한 차 한 잔으로 몸의 온도를 지켜 주면 좋습니다.",
+        "여성은 {meSlot}에 골반·허리를 천천히 풀어 주는 요가 {stretch}분을 더해 보세요."
+      ]);
+      hHabit5f = hFill(hHabit5, habitVars);
+      hHabit6 = "잠들기 전에는 4초 들이쉬고 6초 내쉬는 호흡을 " + P.breathRep + "번 반복해 몸을 가라앉히세요.";
+      habitBirthLine = hFill(pickHabit([
+        "태어난 달 {bm}월에는 운동 강도를 한 단계 낮춰 시작하고, {bmOpp}월에는 다시 끌어올려 보세요.",
+        "{bm}월생의 환절기인 {bm}월과 {bmOpp}월에는 루틴을 새로 늘리기보다 지금의 주 {walkFreqTxt} 걷기를 유지하는 데 무게를 두세요.",
+        "매월 {bd}일 전후에는 {walkMin}분 걷기를 하루 더 늘려 보세요.",
+        "{bm}월과 {bmOpp}월에는 {steps}보 목표를 10% 낮춰 무리 없는 리듬으로 조정해 보세요."
+      ]), habitVars);
+      detailHabit = hHabit1 + " " + hHabit2 + " " + hHabit3 + " " + hFill(hHabit4, habitVars) + " " + hHabit5f + " " + hHabit6 + " " + habitBirthLine;
+      summaryHabit = hFill(pickSum([
+        "한 줄 요약: {walkMin}분 빠른 걷기 주 {walkFreqTxt} · 한 시간마다 {stretch}분 스트레칭 · 하루 {steps}보 · {meTime} 운동.",
+        "운동 핵심: 주 {walkFreqTxt} {walkMin}분 걷기, 한 시간마다 {stretch}분 스트레칭, 하루 {steps}보.",
+        "{meSlot}에 {walkMin}분 걷기 주 {walkFreqTxt}와 {stretch}분 스트레칭으로 하루 {steps}보를 채워 보세요.",
+        "한 줄 요약: {meSlot} {walkMin}분 걷기를 주 {walkFreqTxt} 하고, 한 시간마다 {stretch}분 스트레칭으로 하루 {steps}보를 채우세요.",
+        "운동 핵심: {meTime}에 {walkMin}분 걷기 주 {walkFreqTxt}, 한 시간마다 {stretch}분 스트레칭, 하루 {steps}보 목표.",
+        "하루 {steps}보를 위해 {walkMin}분 걷기를 주 {walkFreqTxt} 하고, {meSlot} 운동 뒤에는 {stretch}분 스트레칭으로 마무리하세요."
+      ]), habitVars);
+
       checklist = [
-        "(" + GAN_BEST_TIME[dGan] + ") " + GAN_CHECK_UNDER[dGan] + " — 얇은 " + OHANG_SHORT[minEl] + " 기운을 보탭니다.",
-        GAN_CHECK[dGan] + " — " + ganLabel + " 일간(" + strength + ")의 리듬을 지킵니다.",
-        "아침 기상 후 물 한 잔과 5분 스트레칭 — " + ganLabel + " 일간의 하루를 여는 습관"
+        hFill(pickSum([
+          "실천 ① {meSlot}: {walkMin}분 걸음으로 하루를 열기 (주 {walkFreqTxt})",
+          "실천 ① {walkDays} {meTime}에 {walkMin}분 빠르게 걷기",
+          "실천 ① {meSlot} {walkMin}분 걷기 — 주 {walkFreqTxt} 지키기"
+        ]), habitVars),
+        hFill(pickSum([
+          "실천 ② {minSlot}: {minFoodEul} 한 끼에 곁들이고 물 {waterL} 챙기기",
+          "실천 ② {minSlot}에 {minFood} + 물 {waterL} — 얇은 {minShort} 기운 보태기",
+          "실천 ② {minFood} 한 가지와 물 {waterL}, {minSlot} 루틴으로 시작"
+        ]), habitVars),
+        hFill(pickSum([
+          "실천 ③ 잠들기 {off}분 전 화면 끄고 {bed} 취침 — 매월 {careDays}에 점검",
+          "실천 ③ {bed}에 눕기 {off}분 전 화면 끄기, 매월 {careDays}는 일찍 자기",
+          "실천 ③ 자기 {off}분 전 화면 끄기 · {bed} 취침 · 매월 {careDays} 점검"
+        ]), habitVars)
       ];
+
+      sheetHabit = "<strong>운동·휴식 습관:</strong> " + hFill(pickSum([
+        "{walkMin}분 걷기 주 {walkFreqTxt} · 한 시간마다 {stretch}분 스트레칭 · 하루 {steps}보",
+        "주 {walkFreqTxt} {walkMin}분 걷기 · {stretch}분 스트레칭(한 시간마다) · 하루 {steps}보"
+      ]), habitVars) +
+        '<ul class="one-sheet-sublist">' + checklist.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>";
+
     } else {
-      detailHabit = subj + "은 가장 두터운 " + OHANG_KR[maxEl] + " 기운이 더해지면 " + GAN_EXERCISE_OVER[dGan] + " — " + EXERCISE_OVER_ADVICE[maxEl] + " " +
-        "반대로 가장 얇은 " + OHANG_KR[minEl] + " 기운이 모자라면 " + subj + "은 " + GAN_EXERCISE_UNDER[dGan] + " — " + EXERCISE_UNDER_ADVICE[minEl] + " " +
-        GAN_REST_LENS[dGan] + " — " + REST_ADVICE[maxEl] + " " +
-        GAN_HABIT[dGan] + " " +
-        "기운의 강약을 보면 " + subj + "은 " + STRENGTH_HABIT[strength];
-      summaryHabit = "한 줄 요약: 운동은 「" + EXERCISE_SHORT[maxEl] + "」, 휴식은 「" + REST_SHORT[maxEl] + "」, 그리고 「" + GAN_HABIT_SHORT[dGan] + "」까지 함께 챙기고 — " + GAN_HABIT_SUM_END[dGan];
+      /* 만 65세 이상: 고강도 운동을 모두 빼고 저강도 안전 운동으로 대체 */
+      const SENIOR_SAFETY_NOTICE = "통증이나 어지러움이 느껴지면 바로 멈추고 의사와 상담하세요.";
+      const seniorHabitVars = Object.assign({}, habitVars, {
+        steps: [isSenior75 ? "2500" : "4000", isSenior75 ? "3000" : "5000", isSenior75 ? "3500" : "6000"][hIndex(P.seed + "|senior|steps", 3)],
+        walkTxt: isSenior75 ? "평지 천천히 걷기 10~15분" : ("평지 천천히 걷기 " + P.walkMin + "분"),
+        wallTxt: isSenior75 ? "5분 벽 스트레칭" : ("벽 스트레칭 " + P.stretchMin + "분"),
+        chairTxt: "의자 잡고 앉았다 일어서기 천천히 " + (isSenior75 ? "5~8회" : "8~10회")
+      });
+      hHabit1 = hFill(pickHabit([
+        "{meSlot}에 {walkTxt}을 주 {walkFreqTxt} 하고, 한 시간마다 일어나 {wallTxt}으로 어깨를 펴 주세요. 하루 {steps}보 안팎을 목표로 하면 {gan} 일간의 리듬이 고르게 잡힙니다.",
+        "{gan} 일간은 {meSlot}에 {walkTxt}을 주 {walkFreqTxt} 하고, 이어서 {wallTxt}을 한 세트로 묶어 보세요. 앉아 있는 시간이 이어지면 한 시간마다 일어나 몸을 펴 주세요.",
+        "{subj}의 몸은 {habitTraitIs} 쌓이기 쉬우니, {meSlot}에 {walkTxt}을 하고 휴식 때는 창밖을 {winMin}분 바라보거나 눈을 감고 숨을 {breathRep}번 세어 보세요.",
+        "하루 {steps}보 안팎을 목표로 {meSlot}에 {walkTxt}을 하고, 한 시간마다 {wallTxt}으로 몸을 펴 보세요.",
+        "{meSlot} {walkTxt}을 주 {walkFreqTxt} 하고, 휴식 때는 {wallTxt}을 하고 창밖을 {winMin}분 바라보며 숨을 {breathRep}번 세어 보세요.",
+        "{meSlot}에는 무리가 없는 {walkTxt}이 잘 받는 편이니, 주 {walkFreqTxt} 이어 가고 {wallTxt}으로 어깨와 허리를 함께 풀어 주세요.",
+        "앉아 있는 시간이 길어지기 쉬우니 한 시간마다 일어나 {wallTxt}을 하고, {meSlot}에는 {walkTxt}을 주 {walkFreqTxt} 해 보세요."
+      ]), seniorHabitVars);
+      hHabit2 = hFill(pickHabit([
+        "가장 두터운 {maxK} 기운이 겹치는 날에는 {overHabit} — 운동은 가벼운 걷기 {walkMin}분 이내로 하고 {maxSlot} 이후에는 몸을 차분히 풀어 주세요.",
+        "{maxK} 기운이 두터우면 {overHabit} — 주 {walkFreqTxt} 루틴을 지키고 {maxSlot}에는 스트레칭 {stretch}분으로 마무리하세요.",
+        "두터운 {maxK} 기운이 더해지는 기간에는 무리한 운동보다 {meSlot}의 가벼운 걷기 {walkMin}분과 깊은 날숨 {breathRep}번을 택하세요.",
+        "가장 두터운 {maxK} 기운이 겹치는 날에는 {overHabit} — {maxSlot} 이후에는 운동을 멈추고 스트레칭 {stretch}분으로 몸을 풀어 주세요.",
+        "{maxK} 기운이 두터운 기간에는 {overHabit} — {meSlot}의 가벼운 걷기 {walkMin}분과 깊은 날숨 {breathRep}번으로 바꿔 보세요.",
+        "{maxK} 기운이 두터운 날은 {overHabit} — 일정을 {cut}% 덜고 {maxSlot}에는 {wallTxt}으로 몸을 펴 주세요.",
+        "{maxK} 기운이 겹치는 날에는 운동을 욕심내지 말고 {meSlot}의 가벼운 걷기 {walkMin}분과 휴식으로 채워 주세요."
+      ]), seniorHabitVars);
+      hHabit3 = hFill(pickHabit([
+        "가장 얇은 {minK} 기운이 모자라면 {underHabit} — {minSlot}에 가벼운 걷기 {walkMin}분이나 스트레칭 {stretch}분으로 부족한 쪽을 채워 주세요.",
+        "얇은 {minK} 기운을 보태려면 {minSlot}에 스트레칭 {stretch}분으로 몸을 늘이고, 하루 {steps}보 중 절반은 오전에 채우는 게 좋습니다.",
+        "{minK} 기운이 얇은 날일수록 무리한 운동보다 {meSlot} 가벼운 걷기 {walkMin}분과 규칙적인 휴식을 먼저 챙겨 주세요.",
+        "얇은 {minK} 기운이 모자라면 {underHabit} — {minSlot}에 스트레칭 {stretch}분이나 가벼운 걷기 {walkMin}분을 해 보세요.",
+        "{minK} 기운이 얇은 날은 {underHabit} — {meSlot}에 가벼운 걷기 {walkMin}분으로 부족한 쪽을 채워 보세요.",
+        "{minK} 기운이 얇은 날은 {underHabit} — {minSlot}에 {wallTxt}으로 굳은 어깨와 허리를 천천히 풀어 주세요.",
+        "{minK} 기운을 보태려면 {meSlot}의 가벼운 걷기 {walkMin}분을 무리하지 않는 선에서 이어 가 보세요."
+      ]), seniorHabitVars);
+      hHabit4 = pickHabit(strength === "신강" ? [
+        "기운이 강한 편이라 운동은 짧고 자주, 휴식은 미리 시간을 정해 두어야 과열되지 않습니다.",
+        "기운이 넘치는 편이니 주 {walkFreqTxt} 루틴을 넘겨 운동하지 말고 휴식 시간을 먼저 달력에 적어 두세요.",
+        "기운이 강하니 욕심내어 더 걷기보다 {meSlot}에 가벼운 걷기 {walkMin}분으로 짧게 끊어 하고 충분히 쉬세요.",
+        "기운이 강한 편이라 짧게 여러 번 나누어 움직이고, 한 번에 오래 하는 운동은 피하세요."
+      ] : (strength === "중화" ? [
+        "기운이 고른 편이라 주 {walkFreqTxt} 가벼운 걷기 {walkMin}분과 하루 한 번 스트레칭 {stretch}분을 기본으로 삼으면 좋습니다.",
+        "기운이 고른 편이라 주 {walkFreqTxt} 가벼운 걷기 {walkMin}분과 매일 스트레칭 {stretch}분을 이어 가면 좋습니다.",
+        "기운이 고르니 {bm}월과 {bmOpp}월에만 걷는 시간을 한 단계 짧게 조정하고 평소 루틴은 그대로 유지하세요.",
+        "기운이 고른 편이라 매일 같은 시간에 가볍게 걷고 스트레칭하는 습관이 잘 맞습니다."
+      ] : [
+        "기운이 약한 편이라 무리한 운동보다 가벼운 걷기 {walkMin}분과 스트레칭 {stretch}분으로 회복을 먼저 챙기세요.",
+        "기운이 약한 편이니 주 {walkFreqTxt} 가볍게 걷기 {walkMin}분부터 시작하세요.",
+        "기운이 약하니 무리한 운동 대신 {meSlot}에 가벼운 걷기 {walkMin}분과 {breathRep}번 깊은 호흡으로 회복을 챙기세요.",
+        "기운이 약한 편이라 힘든 날에는 집에서 스트레칭만 가볍게 하고 충분히 쉬어 주세요."
+      ]));
+      hHabit5 = P.isM ? pickHabit([
+        "남성은 {meSlot}에 {chairTxt}를 한 가지 더하면 다리의 기운이 한결 든든해집니다.",
+        "남성은 {meSlot}에 {chairTxt}를 한 뒤 {wallTxt}으로 몸을 풀어 주면 하체 리듬이 잡힙니다.",
+        "남성은 {meSlot}에 {chairTxt}를 더하고, 한 시간마다 {wallTxt}으로 허리를 펴 주면 좋습니다."
+      ]) : pickHabit([
+        "여성은 {meSlot}에 {chairTxt}를 곁들이고 저녁에는 {wallTxt}과 따뜻한 차 한 잔으로 몸의 온도를 지켜 주면 좋습니다.",
+        "여성은 {meSlot}에 {chairTxt}를 천천히 하고, 허리와 다리를 {wallTxt}으로 부드럽게 풀어 보세요.",
+        "여성은 {meSlot}에 {chairTxt}를 가볍게 하고, 잠들기 전 {wallTxt}으로 몸을 따뜻하게 풀어 주세요."
+      ]);
+      hHabit5f = hFill(hHabit5, seniorHabitVars);
+      hHabit6 = "잠들기 전에는 4초 들이쉬고 6초 내쉬는 호흡을 " + P.breathRep + "번 반복해 몸을 가라앉히세요.";
+      habitBirthLine = hFill(pickHabit([
+        "태어난 달 {bm}월에는 걷는 시간을 한 단계 짧게 시작하고, {bmOpp}월에는 컨디션을 보며 한 주씩 조금씩 늘려 보세요.",
+        "{bm}월생의 환절기인 {bm}월과 {bmOpp}월에는 루틴을 새로 늘리기보다 지금의 주 {walkFreqTxt} {walkTxt}을 유지하는 데 무게를 두세요.",
+        "매월 {bd}일 전후에는 {walkTxt}을 하루 더 해 보세요.",
+        "{bm}월과 {bmOpp}월에는 목표 걸음을 10% 낮춰 무리 없는 리듬으로 조정해 보세요.",
+        "{bm}월에는 걷는 시간을 그대로 두고, {bmOpp}월에는 컨디션이 좋은 날에만 {walkTxt}을 해 보세요.",
+        "매월 {bd}일 전후에는 {chairTxt}를 한두 번 더해 보며 다리 기운을 살펴보세요."
+      ]), seniorHabitVars);
+      detailHabit = hHabit1 + " " + hHabit2 + " " + hHabit3 + " " + hFill(hHabit4, seniorHabitVars) + " " + hHabit5f + " " + hHabit6 + " " + habitBirthLine + (isSenior75 ? " " + SENIOR_SAFETY_NOTICE : "");
+      summaryHabit = hFill(pickSum([
+        "한 줄 요약: {walkTxt} 주 {walkFreqTxt} · 한 시간마다 {wallTxt} · 하루 {steps}보 안팎 · {meTime} 운동.",
+        "운동 핵심: 주 {walkFreqTxt} {walkTxt}, 한 시간마다 {wallTxt}, 하루 {steps}보 안팎.",
+        "{meSlot}에 {walkTxt} 주 {walkFreqTxt}와 {wallTxt}으로 하루 {steps}보 안팎을 채워 보세요.",
+        "한 줄 요약: {meSlot} {walkTxt}을 주 {walkFreqTxt} 하고, 한 시간마다 {wallTxt}으로 하루 {steps}보 안팎을 채우세요.",
+        "운동 핵심: {meTime}에 {walkTxt} 주 {walkFreqTxt}, 한 시간마다 {wallTxt}, 하루 {steps}보 안팎 목표.",
+        "하루 {steps}보 안팎을 위해 {walkTxt}을 주 {walkFreqTxt} 하고, {meSlot} 운동 뒤에는 {wallTxt}으로 마무리하세요.",
+        "운동 요약: {meSlot} {walkTxt} 주 {walkFreqTxt} · 한 시간마다 {wallTxt} · 하루 {steps}보 안팎.",
+        "{meTime}에는 {walkTxt}을 주 {walkFreqTxt} 하고, 틈틈이 {wallTxt}으로 몸을 펴세요. 하루 {steps}보 안팎이면 충분합니다."
+      ]), seniorHabitVars);
       checklist = [
-        "오늘부터 실천 ① (" + GAN_BEST_TIME[dGan] + ") " + GAN_CHECK_OVER[dGan] + " — 두터운 " + OHANG_SHORT[maxEl] + " 기운을 덜어냅니다.",
-        "오늘부터 실천 ② (" + GAN_BEST_TIME[dGan] + ") " + GAN_CHECK_UNDER[dGan] + " — 얇은 " + OHANG_SHORT[minEl] + " 기운을 보탭니다.",
-        "오늘부터 실천 ③ " + GAN_CHECK[dGan] + " — " + ganLabel + " 일간(" + strength + ")의 리듬을 지킵니다."
+        hFill(pickSum([
+          "실천 ① {meSlot}: {walkTxt} (주 {walkFreqTxt})",
+          "실천 ① {walkDays} {meTime}에 {walkTxt}",
+          "실천 ① {meSlot} {walkTxt} — 주 {walkFreqTxt} 지키기",
+          "실천 ① 오늘은 {meSlot}에 {walkTxt}을 해 보기",
+          "실천 ① {meSlot}: {walkTxt}으로 가볍게 시작 (주 {walkFreqTxt})"
+        ]), seniorHabitVars),
+        hFill(pickSum([
+          "실천 ② {minSlot}: {minFoodEul} 한 끼에 곁들이고 물 {waterL} 챙기기",
+          "실천 ② {minSlot}에 {minFood} + 물 {waterL} — 얇은 {minShort} 기운 보태기",
+          "실천 ② {minFood} 한 가지와 물 {waterL}, {minSlot} 루틴으로 시작"
+        ]), seniorHabitVars),
+        hFill(pickSum([
+          "실천 ③ 잠들기 {off}분 전 화면 끄고 {bed} 취침 — 매월 {careDays}에 점검",
+          "실천 ③ {bed}에 눕기 {off}분 전 화면 끄기, 매월 {careDays}는 일찍 자기",
+          "실천 ③ 자기 {off}분 전 화면 끄기 · {bed} 취침 · 매월 {careDays} 점검"
+        ]), seniorHabitVars)
       ];
+      if (isSenior75) checklist.push("실천 ④ " + SENIOR_SAFETY_NOTICE);
+      sheetHabit = "<strong>운동·휴식 습관:</strong> " + hFill(pickSum([
+        "{walkTxt} 주 {walkFreqTxt} · 한 시간마다 {wallTxt} · {chairTxt}",
+        "주 {walkFreqTxt} {walkTxt} · {wallTxt}(한 시간마다) · {chairTxt}",
+        "{meSlot} {walkTxt} · {wallTxt} · {chairTxt} · 하루 {steps}보",
+        "하루 {steps}보 목표 · {walkTxt} 주 {walkFreqTxt} · {chairTxt}와 {wallTxt}"
+      ]), seniorHabitVars) +
+        '<ul class="one-sheet-sublist">' + checklist.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>";
     }
 
-    const sheetHabit = "<strong>운동·휴식 습관:</strong> " + (saju.isEven ? EXERCISE_SHORT[minEl] : EXERCISE_SHORT[maxEl]) + " · " + REST_SHORT[maxEl] +
-      " · " + ganLabel + " — " + GAN_HABIT_SHORT[dGan] +
-      '<ul class="one-sheet-sublist">' + checklist.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>";
-
-    const pdfBalance = saju.isEven
-      ? "오행 분포 " + countsLine + " · " + ganLabel + "(" + ganImg + ") 일간(" + strength + "). " + subj + "은 " + BALANCED_TEXT + " " + GAN_PDF_BALANCE[dGan]
-      : "오행 분포 " + countsLine + " · " + ganLabel + "(" + ganImg + ") 일간(" + strength + "). " + subj + "은 " + OVER_PDF[maxEl] + " 반대로 " + subj + "은 " + UNDER_PDF[minEl] + " " + GAN_PDF_BALANCE[dGan];
-    const pdfSleep = saju.isEven
-      ? ("한 가지 더, " + subj + "은 잠자리에서 " + SLEEP_ME[me] + " " + GAN_SLEEP[dGan] + " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_SLEEP[strength])
-      : (GAN_SLEEP[dGan] + " " + subj + "은 " + SLEEP_OVER_ADVICE[maxEl] + " 반대로 " + subj + "은 " + SLEEP_UNDER_ADVICE[minEl] + " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_SLEEP[strength]);
-    const pdfFood = saju.isEven
-      ? ("한 가지 더, " + subj + "은 " + FOOD_ME[me] + foodExtra + " " + GAN_FOOD[dGan] + " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_FOOD[strength])
-      : (GAN_FOOD[dGan] + " " + subj + "은 " + FOOD_OVER_ADVICE[maxEl] + " 반대로 " + subj + "은 " + FOOD_UNDER_ADVICE[minEl] + foodExtra + " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_FOOD[strength]);
-    const pdfHabit = saju.isEven
-      ? (GAN_HABIT[dGan] + " " + subj + "은 " + EXERCISE_UNDER_ADVICE[minEl] + " 그리고 " + subj + "은 " + REST_ADVICE[maxEl] + " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_HABIT[strength])
-      : (GAN_HABIT[dGan] + " " + subj + "은 " + EXERCISE_OVER_ADVICE[maxEl] + " 반대로 " + subj + "은 " + EXERCISE_UNDER_ADVICE[minEl] + " 그리고 " + subj + "은 " + REST_ADVICE[maxEl] + " 기운의 강약을 보면 " + subj + "은 " + STRENGTH_HABIT[strength]);
+    const pdfBalance = detailBalance;
+    const pdfSleep = detailSleep;
+    const pdfFood = detailFood;
+    const pdfHabit = detailHabit;
 
     return {
       name: name,
@@ -1789,26 +2483,39 @@
       summaryBalance: summaryBalance,
       detailBalance: detailBalance,
       ohangChips: ohangChips,
-      sheetBalance: "<strong>오행 균형:</strong> " + countsLine + " · " + ganLabel + "(" + ganImg + ") 일간(" + strength + ")" +
-        (saju.isEven ? " → 고른 균형형" : " → " + OHANG_KR[maxEl] + " 두터움 · " + OHANG_KR[minEl] + " 얇음"),
+      sheetBalance: "<strong>오행 균형:</strong> " + hFill(pickSum([
+        "{counts} · {gan} 일간({strength})" + (saju.isEven ? " → 고른 균형형" : " → {maxShort} 두터움·{minShort} 얇음") + " · 매월 {careDays} 점검",
+        "{gan}({img}) 일간({strength}) · {counts}" + (saju.isEven ? " · 고른 균형형" : " · {maxK} 두터움, {minK} 얇음") + " · {careDays} 점검"
+      ]), balVars),
       pdfBalance: pdfBalance,
 
       summaryTiming: timing.summaryTiming,
       detailTimingYear: timing.yearText,
       timingRows: timing.rows,
       detailTiming: detailTiming,
-      sheetTiming: "<strong>2027년 조심·회복 시기:</strong> " + timing.sheetTiming + " · " + ganLabel + " 일간은 " + GAN_TIMING_SHORT[dGan],
+      sheetTiming: "<strong>2027년 조심·회복 시기:</strong> " + hFill(pickSum([
+        "조심: {cw} / 회복: {rw} · {gtl}",
+        "컨디션 관리 {cw} · 회복에 좋은 때 {rw} · {gtl}",
+        "2027년 조심 시기 {cw}, 회복 시기 {rw}입니다. {gtl}",
+        "쉬어 가야 할 때 {cw} · 기운을 채울 때 {rw} · {gtl}",
+        "컨디션 관리 {cw} / 회복 {rw} — {gtl}"
+      ]), { cw: timing.cautionWins.join("·"), rw: timing.recoveryWins.join("·"), gtl: timing.ganTimingLine }),
       pdfTiming: timing.pdfTiming,
       sheetTimingShort: timing.sheetTiming,
+      unlockMessage: hFill(pickSum([
+        "결제가 완료되어 {gan} 일간({strength}) 맞춤 풀이가 열렸습니다. 조심 {cw} / 회복 {rw} 해설과 매월 {careDays} 체크리스트, 기념 PDF를 확인해 주세요.",
+        "{gan} 일간({strength}) 건강운이 열렸습니다 — 조심 시기 {cw}, 회복 시기 {rw}, 매월 {careDays} 실천 항목과 기념 PDF를 아래에서 보세요.",
+        "결제 완료: {strength} {gan} 일간 풀이입니다. 조심 {cw}·회복 {rw} 안내와 {careDays} 체크리스트, 기념 PDF가 열렸습니다."
+      ]), { gan: ganLabel, strength: strength, cw: timing.cautionWins.join("·"), rw: timing.recoveryWins.join("·"), careDays: P.careDays }),
 
       summarySleep: summarySleep,
       detailSleep: detailSleep,
-      sheetSleep: "<strong>수면 습관:</strong> " + (saju.isEven ? SLEEP_ME_SHORT[me] : (SLEEP_SHORT[maxEl] + " / " + SLEEP_UNDER_SHORT[minEl])) + " · " + ganLabel + " — " + GAN_SLEEP_SHORT[dGan],
+      sheetSleep: sheetSleep,
       pdfSleep: pdfSleep,
 
       summaryFood: summaryFood,
       detailFood: detailFood,
-      sheetFood: "<strong>식습관:</strong> " + (saju.isEven ? FOOD_ME_SHORT[me] : (FOOD_SHORT[maxEl] + " / " + FOOD_UNDER_SHORT[minEl])) + " · " + ganLabel + " — " + GAN_FOOD_SHORT[dGan],
+      sheetFood: sheetFood,
       pdfFood: pdfFood,
 
       summaryHabit: summaryHabit,
@@ -1912,7 +2619,7 @@
     setText("userSummaryTitle", data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 건강운 풀이");
     setText("sajuMetaText", data.saju);
     setText("previewSummaryLine", includeFullDetails
-      ? "결제가 완료되어 건강운 상세 풀이와 실천 항목, 한 장 요약 PDF가 모두 열렸습니다. 아래에서 확인해 주세요."
+      ? (data.unlockMessage || "결제가 완료되어 건강운 상세 풀이와 실천 항목, 기념 PDF가 모두 열렸습니다. 아래에서 확인해 주세요.")
       : data.previewSummaryLine);
 
     if (!includeFullDetails) {
@@ -1959,7 +2666,7 @@
       }).join("");
     }
 
-    setText("oneSheetTitle", data.name + "님 건강운 한 장 요약");
+    setText("oneSheetTitle", data.name + "님 건강운 핵심 요약");
     const sheetBalanceEl = document.getElementById("sheetBalance");
     if (sheetBalanceEl) sheetBalanceEl.innerHTML = data.sheetBalance;
     const sheetTimingEl = document.getElementById("sheetTiming");
@@ -2035,38 +2742,126 @@
     }
   }
 
+  function handleAnyFormInputChange() {
+    if (!isReportUnlocked) return;
+    lockReportDueToInputChange();
+  }
+
+  function attachFormRelockListeners() {
+    const ids = ["userName", "gender", "calendarType", "birthDate", "birthHour", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el || typeof el.addEventListener !== "function") return;
+      el.addEventListener("input", handleAnyFormInputChange);
+      el.addEventListener("change", handleAnyFormInputChange);
+    });
+    if (document.querySelectorAll) {
+      document.querySelectorAll("input, select, textarea").forEach(function (el) {
+        if (!el || typeof el.addEventListener !== "function") return;
+        el.addEventListener("input", handleAnyFormInputChange);
+        el.addEventListener("change", handleAnyFormInputChange);
+      });
+    }
+  }
+
+  // 날짜 검증 실패: 인라인 안내만 표시하고 결과 영역과 결제를 모두 막는다.
+  function blockPreviewWithMessage(message) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem(SESSION_REPORT_KEY);
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    syncPaidBanner();
+    const relockEl = document.getElementById("relockNotice");
+    if (relockEl) relockEl.style.display = "none";
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    setText("userSummaryTitle", "");
+    setText("sajuMetaText", "");
+    setText("previewSummaryLine", "");
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showValidation(message || "");
+  }
+
   /* ============================ 미리보기 실행 ============================ */
+  /* 이름 검증: 공백만 / 20자 초과 / HTML·스크립트·이메일 / 숫자·기호만 입력 차단 */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "이름에는 한글이나 영문 등 글자를 1자 이상 포함해 주세요.";
+  const NAME_MAX_LEN = 20;
+  const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  function hasForbiddenNameContent(name) {
+    const s = String(name === undefined || name === null ? "" : name);
+    return /[<>@]/.test(s) || /script/i.test(s) || /javascript:/i.test(s) || EMAIL_PATTERN.test(s);
+  }
+  function getNameError(rawName, options) {
+    const opts = options || {};
+    const label = opts.label ? opts.label + " " : "";
+    const raw = String(rawName === undefined || rawName === null ? "" : rawName);
+    const trimmed = raw.trim();
+    if (raw.length > 0 && trimmed === "") {
+      return label + "이름에는 공백만 입력할 수 없습니다. 이름을 입력해 주세요.";
+    }
+    if (opts.required && trimmed === "") {
+      return label + "필수 입력이 비어 있습니다 — 닉네임 칸을 채워 주세요. 닉네임이면 충분하고 실명은 필요 없어요.";
+    }
+    if (trimmed === "") return "";
+    if (hasForbiddenNameContent(trimmed)) {
+      return label + "이름에는 <, >, @, script, javascript:, 이메일 형식을 입력할 수 없습니다.";
+    }
+    if (trimmed.length > NAME_MAX_LEN) {
+      return label + "이름은 " + NAME_MAX_LEN + "자 이내로 입력해 주세요.";
+    }
+    if (!hasNameLetter(trimmed)) {
+      return label + NAME_LETTER_ERROR;
+    }
+    return "";
+  }
+  function getIdentitySelectError() {
+    const gender = document.getElementById("gender").value;
+    const cal = document.getElementById("calendarType").value;
+    const hour = document.getElementById("birthHour").value;
+    if (gender !== "F" && gender !== "M") return "입력 오류: 성별 값을 올바르게 선택해 주세요.";
+    if (cal !== "solar" && cal !== "lunar") return "입력 오류: 양력/음력 값을 올바르게 선택해 주세요.";
+    if (hour !== "unknown" && !/^(?:[0-9]|1[01])$/.test(hour)) return "입력 오류: 태어난 시간 값을 올바르게 선택해 주세요.";
+    return "";
+  }
+
   function runPreview() {
     const inp = readInputs();
     const dateStr = inp.dateStr;
 
-    const missing = [];
-    if (!inp.rawName) missing.push("닉네임");
-    if (!dateStr) missing.push("생년월일");
-    if (missing.length > 0) {
-      let msg = "필수 입력이 비어 있습니다 — " + missing.join(", ") + " 칸을 채워 주세요.";
-      if (!inp.rawName) msg += " 닉네임이면 충분하고 실명은 필요 없어요.";
-      if (!dateStr) msg += " 생년월일을 선택하면 풀이를 시작합니다.";
-      showValidation(msg);
+    const nameErr = getNameError(document.getElementById("userName").value, { required: true });
+    if (nameErr) {
+      blockPreviewWithMessage(nameErr);
+      return;
+    }
+    const fieldErr = getIdentitySelectError();
+    if (fieldErr) {
+      blockPreviewWithMessage(fieldErr);
+      return;
+    }
+    if (!dateStr) {
+      blockPreviewWithMessage("필수 입력이 비어 있습니다 — 생년월일 칸을 채워 주세요. 생년월일을 선택하면 풀이를 시작합니다.");
       return;
     }
     showValidation("");
 
-    if (isRestrictedUnder18(dateStr)) {
-      currentReportData = null;
-      isReportUnlocked = false;
-      paidCustomerSignature = "";
-      clearDetailedDOM();
-      applyHintSummaries();
-      syncPaidBanner();
-      document.getElementById("relockNotice").style.display = "none";
-      document.getElementById("matchBadgeArea").innerHTML = '<div class="tag-match">이용 제한 안내</div>';
-      setText("userSummaryTitle", inp.name + "님 (" + inp.gender + ")");
-      setText("sajuMetaText", "생년월일: " + inp.calendarLabel + " " + dateStr + " · 만 17세 이하 풀이 제한");
-      document.getElementById("restrictedBox").style.display = "block";
-      document.getElementById("normalReportWrap").style.display = "none";
-      document.getElementById("resultSection").style.display = "block";
-      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    const dateError = validateBirthDate(dateStr, null, inp.calendarType);
+    if (dateError) {
+      blockPreviewWithMessage(dateError);
       return;
     }
 
@@ -2105,251 +2900,639 @@
     document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ============================ PDF (한 장 요약) ============================ */
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const str = String(text || "");
-    let line = "";
-    let curY = y;
-    for (let i = 0; i < str.length; i++) {
-      const ch = str[i];
-      if (ch === "\n") {
-        ctx.fillText(line, x, curY);
-        line = "";
-        curY += lineHeight;
+    /* ==================== 기념품 PDF 생성기 (표지 1페이지 + 상세 본문 다중 페이지) ==================== */
+  var SV_W = 1240;
+  var SV_H = 1754;
+  var SV_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function svStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function svFont(size, bold, family) {
+    return (bold ? "bold " : "") + size + "px " + (family || "sans-serif");
+  }
+  function svMeasure(ctx, str) {
+    var s = svStr(str);
+    if (s === "") return 0;
+    var w = 0;
+    var ok = false;
+    try {
+      if (ctx && typeof ctx.measureText === "function") {
+        var m = ctx.measureText(s);
+        if (m && typeof m.width === "number" && !isNaN(m.width)) { w = m.width; ok = true; }
+      }
+    } catch (e) {}
+    if (!ok || w <= 0) {
+      var px = 25;
+      try {
+        var fm = /(\d+(?:\.\d+)?)px/.exec(svStr(ctx && ctx.font));
+        if (fm) px = Number(fm[1]);
+      } catch (e2) {}
+      w = 0;
+      for (var i = 0; i < s.length; i++) {
+        var code = s.charCodeAt(i);
+        if (code === 32) w += px * 0.28;
+        else if (code < 128) w += px * 0.56;
+        else w += px * 1.0;
+      }
+    }
+    return w;
+  }
+  function svFillText(ctx, str, x, y) {
+    if (ctx && typeof ctx.fillText === "function") ctx.fillText(svStr(str), x, y);
+  }
+  function svFillRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.fillRect === "function") ctx.fillRect(x, y, w, h);
+  }
+  function svStrokeRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.strokeRect === "function") ctx.strokeRect(x, y, w, h);
+  }
+  function svLine(ctx, x1, y1, x2, y2) {
+    if (!ctx) return;
+    if (typeof ctx.beginPath === "function") ctx.beginPath();
+    if (typeof ctx.moveTo === "function") ctx.moveTo(x1, y1);
+    if (typeof ctx.lineTo === "function") ctx.lineTo(x2, y2);
+    if (typeof ctx.stroke === "function") ctx.stroke();
+  }
+  function svEscape(s) {
+    return svStr(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function svPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+  function svPad10(n) {
+    var s = String(Math.round(Number(n) || 0));
+    while (s.length < 10) s = "0" + s;
+    return s;
+  }
+  function svLocalParts() {
+    /* buyer's device local time: local getters only (no KST offset) */
+    var now = new Date();
+    return {
+      y: now.getFullYear(),
+      m: now.getMonth() + 1,
+      d: now.getDate(),
+      hh: now.getHours(),
+      mm: now.getMinutes()
+    };
+  }
+  function svDateShort() {
+    var p = svLocalParts();
+    return p.y + "-" + svPad2(p.m) + "-" + svPad2(p.d);
+  }
+  function svDateTimeText(lang) {
+    var p = svLocalParts();
+    var h = p.hh;
+    var mi = p.mm;
+    if (lang === "ko") {
+      var period = "오전";
+      if (h >= 18 && h <= 20) period = "저녁";
+      else if (h >= 21) period = "밤";
+      else if (h >= 12) period = "오후";
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      return p.y + "년 " + p.m + "월 " + p.d + "일 " + period + " " + h12 + "시 " + mi + "분";
+    }
+    if (lang === "ja") {
+      return p.y + "年" + p.m + "月" + p.d + "日 " + svPad2(h) + "時" + svPad2(mi) + "分";
+    }
+    var h12e = h % 12;
+    if (h12e === 0) h12e = 12;
+    return SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y + ", " + h12e + ":" + svPad2(mi) + " " + (h < 12 ? "AM" : "PM");
+  }
+  function svYmdParts(dateStr) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(svStr(dateStr));
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+  }
+  function svBirthTextSingle(lang, dateStr) {
+    var p = svYmdParts(dateStr);
+    if (!p) return svStr(dateStr);
+    if (lang === "ja") return p.y + "年" + p.m + "月" + p.d + "日生";
+    if (lang === "en") return "Born " + SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y;
+    return p.y + "년 " + p.m + "월 " + p.d + "일생";
+  }
+  function svIsCjk(code) {
+    return (code >= 0x1100 && code <= 0x11FF) || (code >= 0x2E80 && code <= 0xA4CF) ||
+      (code >= 0xAC00 && code <= 0xD7A3) || (code >= 0xF900 && code <= 0xFAFF) ||
+      (code >= 0xFE30 && code <= 0xFE4F) || (code >= 0xFF00 && code <= 0xFFEF) ||
+      (code >= 0x3000 && code <= 0x30FF);
+  }
+  function svWrapLines(ctx, text, maxWidth) {
+    var str = svStr(text);
+    var out = [];
+    var paras = str.split(/\n/);
+    var noStart = "、。，．・：；？！）］｝」』】〉》”’,.:;?!)]}";
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p].replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (para === "") { out.push(""); continue; }
+      var lead = "";
+      if (para.indexOf("• ") === 0) { lead = "• "; para = para.slice(2); }
+      var words = para.split(" ");
+      if (lead !== "" && words.length) words[0] = lead + words[0];
+      var line = "";
+      for (var wi = 0; wi < words.length; wi++) {
+        var word = words[wi];
+        if (!word) continue;
+        var candidate = line === "" ? word : line + " " + word;
+        if (svMeasure(ctx, candidate) <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line !== "") {
+          out.push(line);
+          line = "";
+        }
+        if (svMeasure(ctx, word) <= maxWidth) {
+          line = word;
+          continue;
+        }
+        var chunk = "";
+        for (var ci = 0; ci < word.length; ci++) {
+          var ch = word.charAt(ci);
+          var test = chunk + ch;
+          if (chunk !== "" && svMeasure(ctx, test) > maxWidth) {
+            if (noStart.indexOf(ch) >= 0) {
+              chunk = test;
+            } else {
+              out.push(chunk);
+              chunk = ch;
+            }
+          } else {
+            chunk = test;
+          }
+        }
+        line = chunk;
+      }
+      if (line !== "") out.push(line);
+    }
+    return out.length ? out : [""];
+  }
+  function svHtmlToLines(html) {
+    var s = svStr(html);
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<ul[^>]*>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "• ");
+    s = s.replace(/<\/(p|div|li|h[1-6]|tr|ul)>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/g, " ");
+    s = s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'");
+    var raw = s.split(/\n/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var ln = raw[i].replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (ln !== "") out.push(ln);
+    }
+    return out;
+  }
+  function svNewCanvas() {
+    var canvas = document.createElement("canvas");
+    canvas.width = SV_W;
+    canvas.height = SV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+    return { canvas: canvas, ctx: ctx };
+  }
+  function svFitCentered(ctx, text, cx, y, maxW, startSize, minSize, bold, font) {
+    var s = svStr(text);
+    var size = startSize;
+    ctx.font = svFont(size, bold, font);
+    while (size > minSize && svMeasure(ctx, s) > maxW) {
+      size -= 2;
+      ctx.font = svFont(size, bold, font);
+    }
+    svFillText(ctx, s, cx, y);
+  }
+  function svDrawCover(info) {
+    var W = SV_W, H = SV_H;
+    var pc = svNewCanvas();
+    var ctx = pc.ctx;
+    var font = info.font;
+
+    /* 1. soft light beige background filling the entire page (#F8F1E3) */
+    ctx.fillStyle = "#F8F1E3";
+    svFillRect(ctx, 0, 0, W, H);
+
+    /* 2. double brown border: thin crisp lines (#9E866B), exact sample geometry */
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    svStrokeRect(ctx, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1;
+    svStrokeRect(ctx, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+
+    /* all cover text centered horizontally: textAlign = 'center', x = W / 2 */
+    ctx.textAlign = "center";
+    var cx = W / 2;
+
+    /* 3. top small muted brown brand text at y = 0.19H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.brand, cx, Math.round(H * 0.19), W * 0.80, 32, 18, false, font);
+
+    /* 4. center large bold dark brown title at y = 0.32H */
+    ctx.fillStyle = "#4A3321";
+    svFitCentered(ctx, info.title, cx, Math.round(H * 0.32), W * 0.86, 78, 24, true, font);
+
+    /* 5. medium brown birth date(s) at y = 0.385H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.birthText, cx, Math.round(H * 0.385), W * 0.86, 36, 18, false, font);
+
+    /* 6. medium brown reading date/time at y = 0.425H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.dateTime, cx, Math.round(H * 0.425), W * 0.86, 36, 18, false, font);
+
+    /* 7. two-line dedication at y = 0.84H and 0.875H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.dedicationLines[0], cx, Math.round(H * 0.84), W * 0.84, 26, 16, false, font);
+    svFitCentered(ctx, info.dedicationLines[1], cx, Math.round(H * 0.875), W * 0.84, 26, 16, false, font);
+
+    return pc;
+  }
+  function svRenderBody(blocks, opts) {
+    var W = SV_W, H = SV_H;
+    var M = 96;
+    var TOP = 118;
+    var BOTTOM = 1530;
+    var maxW = W - M * 2;
+    var font = opts.font;
+    var disclaimer = svStr(opts.disclaimer);
+    var pages = [];
+    var curCtx = null;
+    var y = TOP;
+
+    function startPage() {
+      var pc = svNewCanvas();
+      var c = pc.ctx;
+      /* unified souvenir body style: same #F8F1E3 beige background + #9E866B double brown border as the cover */
+      c.fillStyle = "#F8F1E3";
+      svFillRect(c, 0, 0, W, H);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1.5;
+      svStrokeRect(c, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1;
+      svStrokeRect(c, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+      pages.push(pc);
+      curCtx = c;
+      y = TOP;
+    }
+    startPage();
+
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var b = blocks[bi] || {};
+      var type = b.type || "p";
+      var text = svStr(b.text);
+      if (text === "") continue;
+      var lines, i, lh, fontCss;
+
+      if (type === "heading") {
+        fontCss = svFont(34, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 42;
+        var need = lines.length * lh + 84;
+        if (bi + 1 < blocks.length && blocks[bi + 1] && blocks[bi + 1].type === "summary" && svStr(blocks[bi + 1].text) !== "") {
+          curCtx.font = svFont(25, true, font);
+          var nextSumLines = svWrapLines(curCtx, svStr(blocks[bi + 1].text), maxW - 44);
+          var nextSumBox = nextSumLines.length * 32 + 20;
+          var needWithSum = lines.length * lh + 10 + 6 + nextSumBox + 30;
+          if (needWithSum > need) need = needWithSum;
+        }
+        if (y > TOP) y += 18;
+        if (y + need > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#6B4C35";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 34);
+          y += lh;
+        }
+        curCtx.strokeStyle = "#D8C7B4";
+        curCtx.lineWidth = 2;
+        svLine(curCtx, M, y + 3, W - M, y + 3);
+        y += 10;
         continue;
       }
-      const testLine = line + ch;
-      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
-        ctx.fillText(line, x, curY);
-        line = ch;
-        curY += lineHeight;
-      } else {
-        line = testLine;
+
+      if (type === "subheading") {
+        fontCss = svFont(27, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 32;
+        if (y > TOP) y += 10;
+        if (y + lines.length * lh + 58 > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#3B2A1C";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 27);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      if (type === "summary") {
+        fontCss = svFont(25, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW - 44);
+        lh = 32;
+        var boxH = lines.length * lh + 20;
+        if (y > TOP) y += 6;
+        if (y + boxH + 30 > BOTTOM) startPage();
+        curCtx.fillStyle = "#FFFBF4";
+        svFillRect(curCtx, M, y, maxW, boxH);
+        curCtx.strokeStyle = "#E3D5BE";
+        curCtx.lineWidth = 1.5;
+        svStrokeRect(curCtx, M, y, maxW, boxH);
+        curCtx.fillStyle = "#6B4C35";
+        svFillRect(curCtx, M, y, 5, boxH);
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#5A4230";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M + 24, y + 36 + i * lh);
+        }
+        y += boxH + 10;
+        continue;
+      }
+
+      if (type === "item") {
+        fontCss = svFont(24, false, font);
+        lh = 32;
+        var hang = 30;
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, "• " + text, maxW - hang - 8);
+        if (y > TOP) y += 0;
+        if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+        for (i = 0; i < lines.length; i++) {
+          if (y + lh > BOTTOM) startPage();
+          curCtx.font = fontCss;
+          curCtx.fillStyle = "#222222";
+          if (i === 0) svFillText(curCtx, lines[i], M + 8, y + 29);
+          else svFillText(curCtx, lines[i], M + 8 + hang - 6, y + 29);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      /* paragraph */
+      fontCss = svFont(25, false, font);
+      lh = 34;
+      curCtx.font = fontCss;
+      lines = svWrapLines(curCtx, text, maxW);
+      if (y > TOP) y += 2;
+      if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+      for (i = 0; i < lines.length; i++) {
+        if (y + lh > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#222222";
+        svFillText(curCtx, lines[i], M, y + 30);
+        y += lh;
+      }
+      y += 6;
+    }
+
+    /* 11. footer at the bottom of every body page */
+    var total = pages.length;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var fc = pages[pi].ctx;
+      fc.strokeStyle = "#D8C7B4";
+      fc.lineWidth = 2;
+      svLine(fc, M, 1612, W - M, 1612);
+      fc.fillStyle = "#6B4C35";
+      fc.font = svFont(23, false, font);
+      var fw = svMeasure(fc, opts.footerText);
+      svFillText(fc, opts.footerText, Math.round((W - fw) / 2), 1656);
+      fc.fillStyle = "#8A735B";
+      fc.font = svFont(21, false, font);
+      var pageLabel = (pi + 2) + " / " + (total + 1);
+      var pwid = svMeasure(fc, pageLabel);
+      svFillText(fc, pageLabel, W - M - pwid, 1656);
+    }
+    /* 12. reference disclaimer: small muted text at the bottom of the LAST body page (above the footer) */
+    if (disclaimer !== "") {
+      var lastCtx = pages[pages.length - 1].ctx;
+      lastCtx.fillStyle = "#8A735B";
+      lastCtx.font = svFont(20, false, font);
+      var dLines = svWrapLines(lastCtx, disclaimer, maxW);
+      for (var di = 0; di < dLines.length; di++) {
+        var dW = svMeasure(lastCtx, dLines[di]);
+        var dY = 1584 - (dLines.length - 1 - di) * 27;
+        svFillText(lastCtx, dLines[di], Math.round((W - dW) / 2), dY);
       }
     }
-    if (line !== "") {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
+    return pages;
+  }
+  function svDataUrlToBytes(dataUrl) {
+    var s = svStr(dataUrl);
+    var idx = s.indexOf(",");
+    var b64 = idx >= 0 ? s.slice(idx + 1) : s;
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var lookup = {};
+    for (var i = 0; i < chars.length; i++) lookup[chars.charAt(i)] = i;
+    var clean = b64.replace(/[^A-Za-z0-9+/=]/g, "");
+    var out = [];
+    var buffer = 0;
+    var bits = 0;
+    for (var j = 0; j < clean.length; j++) {
+      var ch = clean.charAt(j);
+      if (ch === "=") break;
+      var val = lookup[ch];
+      if (val === undefined) continue;
+      buffer = ((buffer << 6) | val) & 0xFFFFFF;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        out.push((buffer >> bits) & 0xff);
+      }
     }
-    return curY;
+    return new Uint8Array(out);
+  }
+  function svAsciiBytes(str) {
+    var s = svStr(str);
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+    return out;
+  }
+  function svBuildPdf(jpegPages) {
+    var pageW = 595;
+    var pageH = 842;
+    var chunks = [];
+    var offsets = [];
+    var totalObjs = 2 + jpegPages.length * 3;
+    function curLen() {
+      var t = 0;
+      for (var i = 0; i < chunks.length; i++) t += chunks[i].length;
+      return t;
+    }
+    function push(b) { chunks.push(b); }
+
+    push(svAsciiBytes("%PDF-1.4\n"));
+    offsets[1] = curLen();
+    push(svAsciiBytes("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"));
+
+    var kids = [];
+    for (var k = 0; k < jpegPages.length; k++) kids.push((3 + 3 * k) + " 0 R");
+    offsets[2] = curLen();
+    push(svAsciiBytes("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + jpegPages.length + " >>\nendobj\n"));
+
+    for (var p = 0; p < jpegPages.length; p++) {
+      var pg = jpegPages[p];
+      var pageObj = 3 + 3 * p;
+      var imgObj = 4 + 3 * p;
+      var contObj = 5 + 3 * p;
+      var contentStr = "q\n" + pageW + " 0 0 " + pageH + " 0 0 cm\n/Im1 Do\nQ\n";
+      var contentBytes = svAsciiBytes(contentStr);
+      offsets[pageObj] = curLen();
+      push(svAsciiBytes(pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\nendobj\n"));
+      offsets[imgObj] = curLen();
+      push(svAsciiBytes(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgW + " /Height " + pg.imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      push(pg.jpegBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+      offsets[contObj] = curLen();
+      push(svAsciiBytes(contObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n"));
+      push(contentBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+    }
+
+    var xrefOffset = curLen();
+    var tail = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= totalObjs; n++) {
+      tail += svPad10(offsets[n]) + " 00000 n \n";
+    }
+    tail += "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    push(svAsciiBytes(tail));
+
+    var total = curLen();
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (var c = 0; c < chunks.length; c++) {
+      out.set(chunks[c], pos);
+      pos += chunks[c].length;
+    }
+    return out;
+  }
+  function svDownloadPdf(info, fileName, statusEl, statusLabel) {
+    var cover = svDrawCover(info);
+    var bodyPages = svRenderBody(info.blocks, { font: info.font, footerText: info.footerText, disclaimer: info.disclaimer });
+    var pageObjs = [cover].concat(bodyPages);
+    var jpegPages = [];
+    for (var i = 0; i < pageObjs.length; i++) {
+      var pc = pageObjs[i];
+      var dataUrl = pc.canvas.toDataURL("image/jpeg", 0.92);
+      jpegPages.push({ jpegBytes: svDataUrlToBytes(dataUrl), imgW: pc.canvas.width, imgH: pc.canvas.height });
+    }
+    var pdfBytes = svBuildPdf(jpegPages);
+    var blob = new Blob([pdfBytes], { type: "application/pdf" });
+    var blobUrl = URL.createObjectURL(blob);
+
+    var link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    var ua = navigator.userAgent || "";
+    var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+    if (isIosOrInApp) {
+      setTimeout(function () {
+        try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+      }, 250);
+    }
+    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+    if (statusEl) {
+      statusEl.innerHTML =
+        "<strong>" + svEscape(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+        "KB · 표지 포함 총 " + pageObjs.length + "페이지) 표지와 상세 풀이 전체가 담긴 PDF를 생성해 다운로드를 실행했습니다. 각 페이지는 이미지로 내장되어 다른 기기·뷰어에서도 " + svEscape(statusLabel) + "가 그대로 보입니다.";
+    }
+    return pageObjs.length;
+  }
+  function svPushBlock(blocks, type, text) {
+    if (text === undefined || text === null) return;
+    var s = String(text);
+    if (s.replace(/\s+/g, "") === "") return;
+    blocks.push({ type: type, text: s });
   }
 
-  function renderSummaryCardToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      throw new Error("Canvas context unavailable");
+  function svBuildHealthBlocks(data) {
+    var blocks = [];
+    var name = svStr(data.name || "의뢰인");
+    function add(t, s) { svPushBlock(blocks, t, s); }
+    var chips = (data.ohangChips || []).map(function (c) { return svStr(c.text); }).join(" · ");
+
+    add("heading", "1. 타고난 오행 균형");
+    add("summary", data.summaryBalance);
+    add("p", data.detailBalance);
+    if (chips) add("p", "오행 분포: " + chips);
+
+    add("heading", "2. 조심할 시기와 회복에 좋은 시기 (2027)");
+    add("summary", data.summaryTiming);
+    add("p", data.detailTimingYear);
+    var rows = data.timingRows || [];
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      add("item", svStr(r.label) + " · " + (r.kind === "good" ? "회복에 좋은 구간" : "컨디션 관리 구간") + " — " + svStr(r.text));
     }
+    add("p", data.detailTiming);
 
-    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    add("heading", "3. 수면 습관");
+    add("summary", data.summarySleep);
+    add("p", data.detailSleep);
 
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
+    add("heading", "4. 식습관");
+    add("summary", data.summaryFood);
+    add("p", data.detailFood);
 
-    const cardTitleEl = document.getElementById("oneSheetTitle");
-    const titleText = (cardTitleEl && cardTitleEl.innerText)
-      ? cardTitleEl.innerText
-      : ((data.name || "의뢰인") + "님 건강운 한 장 요약");
+    add("heading", "5. 운동·휴식 습관과 오늘의 실천");
+    add("summary", data.summaryHabit);
+    add("p", data.detailHabit);
+    var checks = data.checklist || [];
+    for (var k = 0; k < checks.length; k++) add("item", checks[k]);
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 40px " + fontFamily;
-    ctx.fillText(titleText, 88, 122);
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 24px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 168, width - 176, 34);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 8);
-    ctx.lineTo(width - 88, y + 8);
-    ctx.stroke();
-    y += 42;
-
-    function sectionHeading(num, text) {
-      ctx.fillStyle = "#2b1e38";
-      ctx.font = "bold 28px " + fontFamily;
-      ctx.fillText(num + ". " + text, 88, y);
-      y += 38;
+    add("subheading", name + "님 건강운 핵심 요약");
+    var sheetRows = [data.sheetBalance, data.sheetTiming, data.sheetSleep, data.sheetFood, data.sheetHabit];
+    for (var s = 0; s < sheetRows.length; s++) {
+      var lines = svHtmlToLines(sheetRows[s]);
+      for (var l = 0; l < lines.length; l++) {
+        if (lines[l].indexOf("• ") === 0) add("item", lines[l].slice(2));
+        else add("p", lines[l]);
+      }
     }
-    function bodyLine(text, color, font, indent) {
-      ctx.fillStyle = color || "#222222";
-      ctx.font = font || ("25px " + fontFamily);
-      y = drawWrappedCanvasText(ctx, text, indent || 88, y, width - (indent || 88) - 88, 36) + 16;
-    }
-
-    sectionHeading(1, "타고난 오행 균형");
-    bodyLine(data.pdfBalance, "#222222", "25px " + fontFamily, 88);
-
-    sectionHeading(2, "조심할 시기와 회복에 좋은 시기 (2027)");
-    ctx.font = "23px " + fontFamily;
-    const timingRows = Array.isArray(data.pdfTiming) ? data.pdfTiming : [];
-    for (let j = 0; j < timingRows.length; j++) {
-      if (y > height - 560) break;
-      y = drawWrappedCanvasText(ctx, "• " + timingRows[j], 104, y, width - 192, 33) + 4;
-    }
-    y += 14;
-
-    sectionHeading(3, "수면 습관");
-    bodyLine(data.pdfSleep, "#222222", "24px " + fontFamily, 88);
-
-    sectionHeading(4, "식습관");
-    bodyLine(data.pdfFood, "#222222", "24px " + fontFamily, 88);
-
-    sectionHeading(5, "운동·휴식 습관과 오늘의 실천");
-    bodyLine(data.pdfHabit, "#222222", "24px " + fontFamily, 88);
-    const checks = Array.isArray(data.pdfChecklist) ? data.pdfChecklist : [];
-    ctx.font = "23px " + fontFamily;
-    for (let k = 0; k < checks.length; k++) {
-      if (y > height - 110) break;
-      y = drawWrappedCanvasText(ctx, "• " + checks[k], 104, y, width - 192, 33) + 4;
-    }
-
-    return canvas;
-  }
-
-  function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryStr.charCodeAt(i);
-    }
-    return bytes;
-  }
-
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
-
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
-
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
-
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
-    }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
-
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
-    }
-    return merged;
+    return blocks;
   }
 
   function downloadOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      alert("결제 완료 후 기념 PDF를 다운로드하실 수 있습니다.");
       return;
     }
-
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String(currentReportData.name || "건강운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
-    const fileName = safeName + "_건강운_한장요약.pdf";
-
+    var data = currentReportData;
+    var statusEl = document.getElementById("mobileSaveStatus");
+    var safeName = String(data.name || "건강운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    var fileName = safeName + "_건강운_사주이모.pdf";
+    var info = {
+      lang: "ko",
+      font: "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif",
+      brand: "사주이모 · 전통사주 풀이",
+      title: svStr(data.name) + "님의 건강운",
+      birthText: svBirthTextSingle("ko", data.dateStr),
+      dateTime: "풀이한 날 " + svDateTimeText("ko"),
+      dedicationLines: [
+        "이 풀이는 " + svStr(data.name) + "님 한 분을 위해 만들었습니다.",
+        "오래 간직해 주세요."
+      ],
+      footerText: svStr(data.name) + " · " + svDateShort() + " · 사주이모",
+      disclaimer: "이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.",
+      blocks: svBuildHealthBlocks(data)
+    };
     try {
-      const canvas = renderSummaryCardToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
-
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = fileName;
-      link.rel = "noopener";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      const ua = navigator.userAgent || "";
-      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
-      if (isIosOrInApp) {
-        setTimeout(function () {
-          try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
-        }, 250);
-      }
-
-      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
-
-      if (statusEl) {
-        statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
-      }
+      svDownloadPdf(info, fileName, statusEl, "한글");
     } catch (err) {
-      if (statusEl) {
-        statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
-      }
+      if (statusEl) statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
     }
   }
 
-  /* ============================ 결제 모달 ============================ */
+/* ============================ 결제 모달 ============================ */
   function updateVirtualAccountPreview() {
     const bankEl = document.getElementById("virtualBankSelect");
     const badgeEl = document.getElementById("generatedVirtualAccount");
@@ -2397,12 +3580,23 @@
   }
 
   function openPayModal() {
+    if (isReportUnlocked) return;
+    const liveNameErr = getNameError(document.getElementById("userName").value, { required: true });
+    if (liveNameErr) {
+      blockPreviewWithMessage(liveNameErr);
+      return;
+    }
+    const liveFieldErr = getIdentitySelectError();
+    if (liveFieldErr) {
+      blockPreviewWithMessage(liveFieldErr);
+      return;
+    }
     if (!currentReportData || !currentReportData.name) {
       alert("먼저 건강운 미리보기를 조회해 주세요.");
       return;
     }
-    if (isRestrictedUnder18(currentReportData.dateStr)) {
-      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("만 17세 미만(남녀 모두)은 사주 풀이가 제공되지 않습니다.");
       return;
     }
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
@@ -2410,6 +3604,9 @@
     document.getElementById("modalBuyerInfo").innerText =
       "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
     syncPaymentPanels();
+    isPaying = false;
+    const payBtnForModal = document.getElementById("confirmPayBtn");
+    if (payBtnForModal && !isReportUnlocked) payBtnForModal.disabled = false;
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -2428,18 +3625,38 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
+    const payBtnGuard = document.getElementById("confirmPayBtn");
+    if (isPaying || isReportUnlocked) return;
+    if (payBtnGuard && payBtnGuard.disabled) return;
+    if (payBtnGuard) payBtnGuard.disabled = true;
+    function releasePayGuard() {
+      isPaying = false;
+      if (payBtnGuard) payBtnGuard.disabled = false;
+    }
+    /*PAY_GUARD_SET*/
+    const liveNameErr = getNameError(document.getElementById("userName").value, { required: true });
+    if (liveNameErr) {
+      blockPreviewWithMessage(liveNameErr);
+      closePayModal();
+      releasePayGuard(); return;
+    }
+    const liveFieldErr = getIdentitySelectError();
+    if (liveFieldErr) {
+      blockPreviewWithMessage(liveFieldErr);
+      closePayModal();
+      releasePayGuard(); return;
+    }
     if (!currentReportData || !currentReportData.name) {
       alert("먼저 건강운 미리보기를 조회해 주세요.");
-      return;
+      releasePayGuard(); return;
     }
-    if (isRestrictedUnder18(currentReportData.dateStr)) {
-      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
-      return;
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("만 17세 미만(남녀 모두)은 사주 풀이가 제공되지 않습니다.");
+      releasePayGuard(); return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
-      return;
+      releasePayGuard(); return;
     }
 
     let pwVal = "";
@@ -2452,7 +3669,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
     } else if (selectedPayMethod === "EASY_PAY") {
@@ -2460,14 +3677,14 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = "간편결제 (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
-        return;
+        releasePayGuard(); return;
       }
       if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
         extraInfo = document.getElementById("generatedVirtualAccount").innerText;
@@ -2478,7 +3695,7 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
-      return;
+      releasePayGuard(); return;
     }
 
     isPaying = true;
@@ -2521,8 +3738,6 @@
     unlockReportUI(true);
     alert("결제가 완료되었습니다.");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
     confirmBtn.innerText = "결제하기";
   }
 
@@ -2562,7 +3777,7 @@
       titleEl.innerText = "이용약관 ((주) 바이트빈)";
       bodyEl.innerText =
         "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
-        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 닉네임·생년월일 및 선택 정보를 바탕으로 사주 분석 및 건강운(오행 균형·생활 리듬) 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 건강운 풀이는 전통 명리 오행 균형을 생활 습관의 참고로 풀어낸 콘텐츠이며, 질병을 예측하거나 의학적으로 진단·치료하지 않습니다. 의료인의 진료와 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 닉네임·생년월일 및 선택 정보를 바탕으로 사주 분석 및 건강운(오행 균형·생활 리듬) 풀이 콘텐츠를 웹 화면과 기념 PDF 형태로 제공합니다. 만 17세 미만(남녀 모두)은 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 건강운 풀이는 전통 명리 오행 균형을 생활 습관의 참고로 풀어낸 콘텐츠이며, 질병을 예측하거나 의학적으로 진단·치료하지 않습니다. 의료인의 진료와 전문적인 의료·법률·투자 판단을 대체하지 않습니다.\n\n" +
         "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
         "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -2616,6 +3831,8 @@
       el.addEventListener("change", handleIdentityInputChange);
     });
 
+    attachFormRelockListeners();
+
     try {
       const verifiedPaymentRaw = sessionStorage.getItem(SESSION_PAYMENT_KEY);
       const savedReportRaw = sessionStorage.getItem(SESSION_REPORT_KEY);
@@ -2633,7 +3850,7 @@
           Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
           savedReport &&
           savedReport.name &&
-          !isRestrictedUnder18(savedReport.dateStr) &&
+          validateBirthDate(savedReport.dateStr, null, savedReport.calendarType) === null &&
           (!verifiedPayment.buyerSignature || verifiedPayment.buyerSignature === savedSig)
         ) {
           currentReportData = savedReport;

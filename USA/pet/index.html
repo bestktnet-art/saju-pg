@@ -25,6 +25,10 @@
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 8px; line-height: 1.55; }
   .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; }
+  .confirm-sentence { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 800; margin: 14px 0 0; text-align: center; line-height: 1.55; }
+  .order-summary .confirm-sentence { margin: 10px 0 0; font-size: 13.5px; }
+  .pet-confirm-details { white-space: pre-line; background: #faf8fc; border: 1px solid #e6dff0; border-radius: 10px; padding: 14px; font-size: 14.5px; font-weight: 700; line-height: 1.7; color: #2b1e38; }
+  .pet-confirm-warning { background: #fff7e6; border: 1px solid #f0b44c; color: #8a5300; margin: 12px 0 0; text-align: left; font-size: 13.5px; white-space: pre-line; }
 
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
@@ -41,6 +45,7 @@
   .locked-content h4:first-child { margin-top: 0; }
   .locked-content .one-line-summary { font-size: 12.5px; font-weight: 700; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
   .locked-content p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #333; }
+  .locked-content p.reading-disclaimer { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #e3d7c4; font-size: 12px; line-height: 1.65; color: #7a634e; text-align: center; }
 
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
@@ -127,7 +132,7 @@
   <div class="header">
     <h1>What Is Your Pet Feeling Right Now?</h1>
     <p>Explore your pet's personality rhythm, daily care and play tips, wellness windows, and bond with you—made to share and enjoy.</p>
-    <div class="header-scope">Full Reading $20 · 5 Sections + One-Page Summary PDF</div>
+    <div class="header-scope">Full Reading $20 · 5 Sections + Souvenir PDF</div>
   </div>
 
   <div class="section" id="inputSection">
@@ -173,7 +178,7 @@
         </div>
         <div class="field">
           <label for="petAge">Age (Years)</label>
-          <input type="number" id="petAge" min="0" max="35" step="1" placeholder="e.g., 8" value="8">
+          <input type="number" id="petAge" min="0" step="1" placeholder="e.g., 8" value="8">
         </div>
       </div>
       <div class="helper-note">If you do not know the exact birth date, enter the age in years. We estimate the birth year and cycle rhythm from the age.</div>
@@ -242,7 +247,7 @@
             <ul class="avoid-list" id="avoidActionsList"></ul>
 
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">Pet Reading One-Page Summary</div>
+              <div class="one-sheet-title" id="oneSheetTitle">Pet Reading Key Summary</div>
               <div class="one-sheet-row" id="sheetPersonality"></div>
               <div class="one-sheet-row" id="sheetEnv"></div>
               <div class="one-sheet-row" id="sheetHealth"></div>
@@ -251,19 +256,22 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <p class="reading-disclaimer" id="readingDisclaimer">This reading is for reference only. Please make important decisions using your own judgment.</p>
         </div>
       </div>
 
+      <div class="confirm-sentence" id="previewConfirmSentence" style="display:none;" role="status" aria-live="polite"></div>
+
       <div class="paywall-box" id="paywallOverlay">
-        <p>Unlock the full pet reading and One-Page Summary PDF for $20</p>
-        <span>Includes: 1) Personality and current rhythm 2) Environment and play tips 3) Wellness flow and dates to watch 4) Bond with you and 3-4 lucky color items 5) 3 sweet notes and 4 habits to avoid + One-Page Summary PDF</span>
+        <p>Unlock the full pet reading and Souvenir PDF for $20</p>
+        <span>Includes: 1) Personality and current rhythm 2) Environment and play tips 3) Wellness flow and dates to watch 4) Bond with you and 3-4 lucky color items 5) 3 sweet notes and 4 habits to avoid + Souvenir PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Save Souvenir PDF</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          Generates a One-Page Summary PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+          Generates a Souvenir PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
         </div>
       </div>
     </div>
@@ -272,7 +280,7 @@
       <strong>Service &amp; Refund Policy</strong>
       - Payment options: Card, bank transfer, virtual account, and supported express payment flows.<br>
       - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
-      - This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
+      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
       - Readings are reflective and lighthearted guidance and do not replace veterinary diagnosis, medical treatment, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
@@ -292,14 +300,28 @@
   </footer>
 </div>
 
+<!-- Pre-payment details confirmation modal -->
+<div class="modal-backdrop" id="petConfirmModal">
+  <div class="modal">
+    <h3>Please confirm your details</h3>
+    <div class="pet-confirm-details" id="petConfirmDetails"></div>
+    <div class="confirm-sentence pet-confirm-warning" id="petConfirmWarning" style="display:none;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="petConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="petConfirmOkBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>Item:</strong> Pet Reading Full Report (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Item:</strong> Pet Reading Full Report (Digital Report + Souvenir PDF)</div>
       <div><strong>Amount:</strong> $20</div>
       <div><strong>Included:</strong> Personality &amp; Rhythm · Care &amp; Play · Wellness Dates · Bond &amp; Lucky Items · 3 Notes &amp; 4 Habits to Avoid</div>
       <div id="modalBuyerInfo"></div>
+      <div class="confirm-sentence" id="modalConfirmSentence" style="display:none;"></div>
     </div>
 
     <div class="test-hint">
@@ -496,7 +518,7 @@
 
   const PREVIEW_HINTS = [
     "Here is a quick peek at your pet's current rhythm and care focus. Dates to watch, lucky color items, and sweet notes unlock after checkout.",
-    "Age and birth cycle shape how your pet settles into daily routines. Full care tips, lucky color items, and a One-Page Summary PDF are inside the full reading.",
+    "Age and birth cycle shape how your pet settles into daily routines. Full care tips, lucky color items, and a Souvenir PDF are inside the full reading.",
     "See how your pet's current mood and your rhythm with them line up. Unlock the full reading for dates to watch, lucky items, and habits to avoid."
   ];
 
@@ -511,7 +533,7 @@
   const PAYMENT_AMOUNT = 20;
   const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const TEST_PW_PREFIX = "00";
-  const MAX_NAME_LEN = 30;
+  const MAX_NAME_LEN = 20;
 
   let currentReportData = null;
   let selectedPayMethod = "CARD";
@@ -575,6 +597,96 @@
     const wrap = document.getElementById("customBreedWrap");
     if (!breedSelect || !wrap) return;
     wrap.style.display = (breedSelect.value === "Other") ? "block" : "none";
+  }
+
+  function parseStrictYmd(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").trim());
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1) return null;
+    const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    const dims = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (d > dims[mo - 1]) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  function compareYmd(a, b) {
+    if (a.y !== b.y) return a.y - b.y;
+    if (a.m !== b.m) return a.m - b.m;
+    return a.d - b.d;
+  }
+
+  function calcFullAgeFromYmd(ymd) {
+    const now = new Date();
+    let age = now.getFullYear() - ymd.y;
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < ymd.m || (curM === ymd.m && curD < ymd.d)) age -= 1;
+    return age;
+  }
+
+  function validatePetBirthDateValue(value) {
+    if (!String(value || "").trim()) return "";
+    const ymd = parseStrictYmd(value);
+    if (!ymd) return "Pet birth date is not a valid calendar date. Example: 2020-05-01";
+    if (compareYmd(ymd, { y: 1900, m: 1, d: 1 }) < 0) return "Pet birth date must be on or after 1900-01-01.";
+    const now = new Date();
+    const today = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    if (compareYmd(ymd, today) > 0) return "Pet birth date cannot be a future date after today.";
+    return "";
+  }
+
+  const PET_AGE_CHECK_THRESHOLD = 30;
+  const PET_AGE_OVER_THIRTY_MESSAGE = "⚠️ Your pet's age is over 30. Please double-check that you did not swap the owner and pet details.";
+  const OWNER_AGE_CHECK_THRESHOLD = 17;
+
+  function getOwnerAgeFromData(data) {
+    if (!data) return null;
+    const ownerYmd = parseStrictYmd(data.ownerBirthDate || "");
+    if (!ownerYmd) return null;
+    return calcFullAgeFromYmd(ownerYmd);
+  }
+
+  function getOwnerAgeYoungWarningMessage(data) {
+    const ownerAge = getOwnerAgeFromData(data);
+    if (ownerAge === null || ownerAge >= OWNER_AGE_CHECK_THRESHOLD) return "";
+    return "⚠️ The owner's age is " + ownerAge + " (under 17). Is the owner's birth date right? Please check that you did not swap it with your pet's details.";
+  }
+
+  function isPetAgeOverThirty(data) {
+    if (!data) return false;
+    const ageNum = Number(data.age);
+    if (Number.isFinite(ageNum) && ageNum > PET_AGE_CHECK_THRESHOLD) return true;
+    const petYmd = parseStrictYmd(data.petBirthDate || "");
+    if (petYmd && calcFullAgeFromYmd(petYmd) > PET_AGE_CHECK_THRESHOLD) return true;
+    return false;
+  }
+
+  function getConfirmSentence(data) {
+    if (!data) return "";
+    return "Owner: " + (data.ownerName || "") + ", Pet: " + (data.petName || "") + " — is this right?";
+  }
+
+  function getPetConfirmModalDetails(data) {
+    if (!data) return "";
+    const speciesWord = data.species === "dog" ? "Dog" : "Cat";
+    return "Owner: " + (data.ownerName || "") + " (" + (data.ownerBirthDate || "") + ")" +
+      "\n" + "Pet: " + (data.petName || "") + " (" + speciesWord + ", " + data.age + " years)" +
+      "\n" + "Is this correct?";
+  }
+
+  function validateOwnerBirthDateValue(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "Please enter your birth date.";
+    const ymd = parseStrictYmd(raw);
+    if (!ymd) return "Owner birth date is not a valid calendar date. Example: 1994-01-01";
+    if (compareYmd(ymd, { y: 1900, m: 1, d: 1 }) < 0) return "Owner birth date must be on or after 1900-01-01.";
+    const now = new Date();
+    const today = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    if (compareYmd(ymd, today) > 0) return "Owner birth date cannot be a future date after today.";
+    return "";
   }
 
   function deriveAgeFromBirthDate(dateStr) {
@@ -789,6 +901,8 @@
     currentReportData = null;
     isReportUnlocked = false;
     paidCustomerSignature = "";
+    const payBtnUnlockCleared = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockCleared) payBtnUnlockCleared.disabled = false;
     try {
       sessionStorage.removeItem("saju_pet_en_report_data");
       sessionStorage.removeItem("saju_pet_en_verified_payment");
@@ -800,6 +914,12 @@
     document.getElementById("userSummaryTitle").innerText = "";
     document.getElementById("petMetaText").innerText = "";
     document.getElementById("previewSummaryLine").innerText = "";
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) { previewConfirmEl.innerText = ""; previewConfirmEl.style.display = "none"; }
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) { modalConfirmEl.innerText = ""; modalConfirmEl.style.display = "none"; }
+    const petConfirmModalEl = document.getElementById("petConfirmModal");
+    if (petConfirmModalEl) petConfirmModalEl.style.display = "none";
     document.getElementById("lockedContent").classList.remove("unlocked");
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
@@ -810,6 +930,150 @@
     if (messageText) {
       alert(messageText);
     }
+  }
+
+  /* Name validation: spaces-only, over 20 chars, script/HTML/email, non-letter names are blocked */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "Please include at least one letter in the name.";
+  const NAME_SPACES_ONLY_ERROR = "Names cannot be only spaces.";
+  const NAME_EMPTY_ERROR = "Please enter a name before continuing.";
+  const NAME_TOO_LONG_ERROR = "Please keep names or nicknames to 20 characters or fewer.";
+  const NAME_FORBIDDEN_PATTERN = /[<>@]|script|javascript:|[^\s@]+@[^\s@]+\.[^\s@]+/i;
+  const NAME_FORBIDDEN_ERROR = "Names cannot include <, >, @, script, or an email address.";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  function getSingleNameError(rawValue, emptyMessage) {
+    const raw = String(rawValue === undefined || rawValue === null ? "" : rawValue);
+    if (raw.length > 0 && raw.trim() === "") return NAME_SPACES_ONLY_ERROR;
+    const trimmed = raw.trim();
+    if (!trimmed) return emptyMessage || NAME_EMPTY_ERROR;
+    if (NAME_FORBIDDEN_PATTERN.test(trimmed)) return NAME_FORBIDDEN_ERROR;
+    if (!hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    if (Array.from(trimmed).length > 20) return NAME_TOO_LONG_ERROR;
+    return "";
+  }
+  function getPetNameLetterError() {
+    const petNameErr = getSingleNameError(document.getElementById("petName").value, "Please enter your pet's name before continuing.");
+    if (petNameErr) return petNameErr;
+    const ownerNameErr = getSingleNameError(document.getElementById("ownerName").value, "Please enter your name or nickname before continuing.");
+    if (ownerNameErr) return ownerNameErr;
+    return "";
+  }
+
+  /* Pet age validation: only integers 0..40 allowed (including age derived from birth date) */
+  const PET_AGE_MIN = 0;
+  const PET_AGE_MAX = 40;
+  const PET_AGE_RANGE_ERROR = "Pet age must be between 0 and 40. Please check the birth date and age.";
+  const PET_SELECT_ERROR = "Invalid selection. Please choose the pet type and gender again.";
+  function validatePetAgeInput(rawAgeInput, petBirthDate) {
+    const rawAgeStr = String(rawAgeInput === undefined || rawAgeInput === null ? "" : rawAgeInput).trim();
+    if (rawAgeStr !== "") {
+      if (!/^\d+$/.test(rawAgeStr)) return PET_AGE_RANGE_ERROR;
+      const parsedAge = parseInt(rawAgeStr, 10);
+      if (!Number.isInteger(parsedAge) || parsedAge < PET_AGE_MIN || parsedAge > PET_AGE_MAX) return PET_AGE_RANGE_ERROR;
+      if (petBirthDate) {
+        const dateErr = validatePetBirthDateValue(petBirthDate);
+        if (dateErr) return dateErr;
+        const derivedAge = deriveAgeFromBirthDate(petBirthDate);
+        if (derivedAge === null || derivedAge < PET_AGE_MIN || derivedAge > PET_AGE_MAX) return PET_AGE_RANGE_ERROR;
+      }
+      return "";
+    }
+    if (petBirthDate) {
+      const dateErr = validatePetBirthDateValue(petBirthDate);
+      if (dateErr) return dateErr;
+      const derivedAge = deriveAgeFromBirthDate(petBirthDate);
+      if (derivedAge === null || derivedAge < PET_AGE_MIN || derivedAge > PET_AGE_MAX) return PET_AGE_RANGE_ERROR;
+      return "";
+    }
+    return "Please enter your pet's age or birth date before previewing.";
+  }
+  function getPetSelectError() {
+    const speciesVal = String(document.getElementById("animalSpecies").value || "");
+    if (speciesVal !== "cat" && speciesVal !== "dog") return PET_SELECT_ERROR;
+    const genderVal = String(document.getElementById("petGender").value || "");
+    if (genderVal !== "F" && genderVal !== "M") return PET_SELECT_ERROR;
+    return "";
+  }
+  /* Breed validation: blocks tampered select values and custom-breed input that is
+     empty / spaces-only / digits-only / symbols-only / < > @ script / over 20 chars */
+  const PET_BREED_SELECT_ERROR = "Invalid breed selection. Please choose a breed from the list again.";
+  const PET_BREED_CUSTOM_REQUIRED_ERROR = "Please enter the breed name when you choose Other.";
+  const PET_BREED_SPACES_ONLY_ERROR = "Breed names cannot be only spaces.";
+  const PET_BREED_FORBIDDEN_ERROR = "Breed names cannot include <, >, @, script, or an email address.";
+  const PET_BREED_LETTER_ERROR = "Please include at least one letter in the breed name.";
+  const PET_BREED_TOO_LONG_ERROR = "Please keep the breed name to 20 characters or fewer.";
+  const PET_BREED_OTHER_VALUE = "Other";
+  function getPetCustomBreedError(rawValue) {
+    const raw = String(rawValue === undefined || rawValue === null ? "" : rawValue);
+    if (raw.length > 0 && raw.trim() === "") return PET_BREED_SPACES_ONLY_ERROR;
+    const trimmed = raw.trim();
+    if (!trimmed) return PET_BREED_CUSTOM_REQUIRED_ERROR;
+    if (/[\u0000-\u001F\u007F]/.test(trimmed)) return PET_BREED_FORBIDDEN_ERROR;
+    if (NAME_FORBIDDEN_PATTERN.test(trimmed)) return PET_BREED_FORBIDDEN_ERROR;
+    if (!hasNameLetter(trimmed)) return PET_BREED_LETTER_ERROR;
+    if (Array.from(trimmed).length > 20) return PET_BREED_TOO_LONG_ERROR;
+    return "";
+  }
+  function getPetBreedError() {
+    const speciesVal = String(document.getElementById("animalSpecies").value || "");
+    if (speciesVal !== "cat" && speciesVal !== "dog") return PET_SELECT_ERROR;
+    const breedList = speciesVal === "dog" ? DOG_BREEDS : CAT_BREEDS;
+    const breedVal = String(document.getElementById("petBreed").value || "");
+    if (breedList.indexOf(breedVal) === -1) return PET_BREED_SELECT_ERROR;
+    if (breedVal === PET_BREED_OTHER_VALUE) return getPetCustomBreedError(document.getElementById("customBreedInput").value);
+    return "";
+  }
+  function getPetFormError() {
+    const nameErr = getPetNameLetterError();
+    if (nameErr) return nameErr;
+    const selectErr = getPetSelectError();
+    if (selectErr) return selectErr;
+    const breedErr = getPetBreedError();
+    if (breedErr) return breedErr;
+    const ageErr = validatePetAgeInput(
+      document.getElementById("petAge").value,
+      document.getElementById("petBirthDate").value
+    );
+    if (ageErr) return ageErr;
+    const ownerDateErr = validateOwnerBirthDateValue(document.getElementById("ownerBirthDate").value);
+    if (ownerDateErr) return ownerDateErr;
+    return "";
+  }
+  function lockAfterInputChangePet() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    const payBtnRelock = document.getElementById("openPayModalBtn");
+    if (payBtnRelock) payBtnRelock.disabled = false;
+    currentReportData = null;
+    try {
+      sessionStorage.removeItem("saju_pet_en_report_data");
+      sessionStorage.removeItem("saju_pet_en_verified_payment");
+    } catch (e) {}
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    document.getElementById("userSummaryTitle").innerText = "";
+    document.getElementById("petMetaText").innerText = "";
+    document.getElementById("previewSummaryLine").innerText = "";
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) { previewConfirmEl.innerText = ""; previewConfirmEl.style.display = "none"; }
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) { modalConfirmEl.innerText = ""; modalConfirmEl.style.display = "none"; }
+    const petConfirmModalEl = document.getElementById("petConfirmModal");
+    if (petConfirmModalEl) petConfirmModalEl.style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("previewBtn").innerText = "Preview Pet Reading";
+    syncCoreFlowHeading(false);
+    setValidationAlert("Your inputs changed, so the reading was locked again. Please preview again with the updated details.");
+  }
+  function handlePetInputChange() {
+    if (!isReportUnlocked) return;
+    lockAfterInputChangePet();
   }
 
   function runPreview() {
@@ -827,36 +1091,62 @@
     const ownerName = (document.getElementById("ownerName").value || "").trim();
     const ownerBirthDate = document.getElementById("ownerBirthDate").value;
 
+    const selectError = getPetSelectError();
+    if (selectError) {
+      clearPreviousResultOnEmptyInput(selectError);
+      return;
+    }
+    const breedError = getPetBreedError();
+    if (breedError) {
+      clearPreviousResultOnEmptyInput(breedError);
+      return;
+    }
     if (!petName) {
       clearPreviousResultOnEmptyInput("Please enter your pet's name before previewing.");
       return;
     }
-    if (petName.length > MAX_NAME_LEN || ownerName.length > MAX_NAME_LEN) {
-      clearPreviousResultOnEmptyInput("Please keep names or nicknames to 30 characters or fewer.");
+    const petNameError = getSingleNameError(petName);
+    if (petNameError) {
+      clearPreviousResultOnEmptyInput(petNameError);
       return;
     }
     if (selectedBreed === "Other" && !resolvedBreed) {
       clearPreviousResultOnEmptyInput("Please enter a custom breed name before previewing.");
       return;
     }
-
-    let age = null;
-    if (rawAgeInput !== "" && !isNaN(Number(rawAgeInput))) {
-      age = Math.max(0, Math.min(35, parseInt(rawAgeInput, 10)));
-    } else if (petBirthDate) {
-      age = deriveAgeFromBirthDate(petBirthDate);
-    }
-
-    if (age === null && !petBirthDate) {
-      clearPreviousResultOnEmptyInput("Please enter your pet's age or birth date before previewing.");
-      return;
-    }
     if (!ownerName) {
       clearPreviousResultOnEmptyInput("Please enter your name or nickname before previewing.");
       return;
     }
+    const ownerNameError = getSingleNameError(ownerName);
+    if (ownerNameError) {
+      clearPreviousResultOnEmptyInput(ownerNameError);
+      return;
+    }
     if (!ownerBirthDate) {
       clearPreviousResultOnEmptyInput("Please enter your birth date before previewing.");
+      return;
+    }
+    const ageError = validatePetAgeInput(rawAgeInput, petBirthDate);
+    if (ageError) {
+      clearPreviousResultOnEmptyInput(ageError);
+      return;
+    }
+    let age = null;
+    const rawAgeStr = String(rawAgeInput || "").trim();
+    if (rawAgeStr !== "") {
+      age = parseInt(rawAgeStr, 10);
+    } else if (petBirthDate) {
+      age = deriveAgeFromBirthDate(petBirthDate);
+    }
+    const petDateErr = validatePetBirthDateValue(petBirthDate);
+    if (petDateErr) {
+      clearPreviousResultOnEmptyInput(petDateErr);
+      return;
+    }
+    const ownerDateErr = validateOwnerBirthDateValue(ownerBirthDate);
+    if (ownerDateErr) {
+      clearPreviousResultOnEmptyInput(ownerDateErr);
       return;
     }
 
@@ -918,6 +1208,13 @@
     };
 
     const pairSig = JSON.stringify(draftData);
+    // If the inputs exactly match the already-paid report, stay unlocked (no relock and no re-payment).
+    if (isReportUnlocked && paidCustomerSignature && pairSig === paidCustomerSignature && currentReportData && currentReportData.pairSig === pairSig) {
+      renderReportToDOM(currentReportData, true);
+      document.getElementById("resultSection").style.display = "block";
+      unlockReportUI(false);
+      return;
+    }
     if (isReportUnlocked && paidCustomerSignature && pairSig !== paidCustomerSignature) {
       isReportUnlocked = false;
       clearDetailedDOM();
@@ -1008,6 +1305,8 @@
     } catch (e) {}
 
     isReportUnlocked = false;
+    const payBtnUnlockPreview = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockPreview) payBtnUnlockPreview.disabled = false;
     syncPaidBanner();
     syncFreePreviewVisibility();
     document.getElementById("lockedContent").classList.remove("unlocked");
@@ -1029,6 +1328,12 @@
       data.petName + " (" + badgeSpecies + " · " + data.resolvedBreed + ") & " + data.ownerName + " Pet Reading";
     document.getElementById("petMetaText").innerText = data.metaLine;
     document.getElementById("previewSummaryLine").innerText = data.previewHint;
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) {
+      const confirmText = getConfirmSentence(data);
+      previewConfirmEl.innerText = confirmText;
+      previewConfirmEl.style.display = confirmText ? "block" : "none";
+    }
 
     if (!includeFullDetails) {
       document.getElementById("summaryPersonality").innerText = SECTION_HINTS.personality;
@@ -1082,7 +1387,7 @@
     }).join("");
 
     document.getElementById("oneSheetTitle").innerText =
-      data.petName + " (" + badgeSpecies + " · " + data.resolvedBreed + ") & " + data.ownerName + " - One-Page Summary";
+      data.petName + " (" + badgeSpecies + " · " + data.resolvedBreed + ") & " + data.ownerName + " - Key Summary";
     document.getElementById("sheetPersonality").innerHTML =
       "<strong>1. Personality &amp; Rhythm:</strong> " + escapeHtml((data.summaryPersonality || "").replace(/^Summary:\s*/, ""));
     document.getElementById("sheetEnv").innerHTML =
@@ -1138,243 +1443,613 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    let line = "";
-    let curY = y;
+  // ============================================================
+  // Souvenir PDF: dedicated cover page (page 1) + the full detailed
+  // reading (page 2+), auto-paginated with no clipped sentences.
+  // ============================================================
+  var SOUV_W = 1240;
+  var SOUV_H = 1754;
+  var SOUV_BG = "#F8F1E3";
+  var SOUV_BROWN_LINE = "#9E866B";
+  var SOUV_BROWN = "#7A634E";
+  var SOUV_BROWN_DEEP = "#5C432D";
+  var SOUV_INK = "#4A3321";
+  var SOUV_BODY = "#3A3027";
+  var SOUV_FONT = "'Helvetica Neue', Arial, 'Malgun Gothic', sans-serif";
+  var SOUV_BRAND_TOP = "Saju Imo · Traditional Saju Reading";
+  var SOUV_BRAND_FOOTER = "Saju Imo";
+  var SOUV_DISCLAIMER = "This reading is for reference only. Please make important decisions using your own judgment.";
+  var SOUV_LEFT = 96;
+  var SOUV_RIGHT = SOUV_W - 96;
+  var SOUV_WIDTH = SOUV_RIGHT - SOUV_LEFT;
+  var SOUV_CONT_TOP = 196;
+  var SOUV_CONTENT_BOTTOM = SOUV_H - 170;
+  var SOUV_FOOTER_RULE_Y = SOUV_H - 134;
+  var SOUV_FOOTER_Y = SOUV_H - 94;
+  var SOUV_NO_LINE_START = "、。，．・：；？！）」』】〉》〕］｝»”’ー…‥—–,.;:!?)]}%";
+  var SOUV_NO_LINE_END = "（「『【〈《〔［｛«“‘([{";
 
-    for (let i = 0; i < words.length; i++) {
-      const testLine = line ? (line + " " + words[i]) : words[i];
-      if (ctx.measureText(testLine).width > maxWidth && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    if (line) {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+  function souvFont(size, bold) {
+    return (bold ? "bold " : "") + size + "px " + SOUV_FONT;
+  }
+  function souvPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function souvYmd(d) {
+    return d.getFullYear() + "-" + souvPad2(d.getMonth() + 1) + "-" + souvPad2(d.getDate());
   }
 
-  function renderPetSummaryCardToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  var SOUV_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function souvEnYmd(ymd) {
+    var p = String(ymd || "").split("-").map(Number);
+    if (p.length < 3 || !p[0] || !p[1] || !p[2]) return String(ymd || "");
+    return SOUV_MONTHS[p[1] - 1] + " " + p[2] + ", " + p[0];
+  }
+  function souvFormatDateTime(d) {
+    var h = d.getHours();
+    var ampm = h < 12 ? "AM" : "PM";
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return "Reading Date · " + SOUV_MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12 + ":" + souvPad2(d.getMinutes()) + " " + ampm;
+  }
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      throw new Error("Canvas context unavailable");
+  // Latin words stay whole; CJK characters wrap one by one.
+  function souvTokenize(str) {
+    var units = [];
+    var i = 0;
+    while (i < str.length) {
+      var ch = str.charAt(i);
+      if (/[A-Za-z0-9]/.test(ch)) {
+        var j = i + 1;
+        while (j < str.length && /[A-Za-z0-9_'’\-\.\/]/.test(str.charAt(j))) j++;
+        units.push(str.slice(i, j));
+        i = j;
+      } else {
+        units.push(ch);
+        i++;
+      }
+    }
+    return units;
+  }
+
+  // Wraps every line of the whole text without any line-count or length cap.
+  function souvWrap(ctx, text, maxWidth, font) {
+    ctx.font = font;
+    var src = String(text === undefined || text === null ? "" : text);
+    var out = [];
+    var paras = src.split("\n");
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p];
+      if (para === "") { out.push(""); continue; }
+      var units = souvTokenize(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        // A single token longer than a line is split into characters.
+        if (line === "" && unit.length > 1 && ctx.measureText(unit).width > maxWidth) {
+          var pieces = unit.split("");
+          for (var q = 0; q < pieces.length; q++) units.splice(u + 1 + q, 0, pieces[q]);
+          unit = units[u];
+        }
+        if (line !== "" && ctx.measureText(line + unit).width > maxWidth) {
+          var lastCh = line.charAt(line.length - 1);
+          if (unit.length === 1 && SOUV_NO_LINE_START.indexOf(unit) !== -1) {
+            if (line.length > 1 && !/[A-Za-z0-9]/.test(lastCh)) {
+              out.push(line.slice(0, -1));
+              line = lastCh + unit;
+            } else {
+              out.push(line + unit);
+              line = "";
+            }
+            continue;
+          }
+          if (line.length > 1 && SOUV_NO_LINE_END.indexOf(lastCh) !== -1) {
+            out.push(line.slice(0, -1));
+            line = lastCh + unit;
+            continue;
+          }
+          out.push(line);
+          line = unit;
+        } else {
+          line += unit;
+        }
+      }
+      if (line !== "") out.push(line);
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  // Page 1: dedicated souvenir cover, matching the exact sample layout:
+  //   #F8F1E3 full-page background, thin double #9E866B border, centered text only
+  //   (no icons, no cards, no boxes).
+  // opts: { brandTop, title, birthText, dateTimeText, dedicationLines: [line1, line2] }
+  function souvFitSize(ctx, text, maxWidth, startSize, minSize, bold) {
+    var size = startSize;
+    while (size > minSize) {
+      ctx.font = souvFont(size, bold);
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 1;
+    }
+    ctx.font = souvFont(size, bold);
+    return size;
+  }
+
+  function souvDrawCover(opts) {
+    var canvas = document.createElement("canvas");
+    canvas.width = SOUV_W;
+    canvas.height = SOUV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+
+    // 1) background: #F8F1E3 fills 100% of page 1
+    ctx.fillStyle = "#F8F1E3";
+    ctx.fillRect(0, 0, SOUV_W, SOUV_H);
+
+    // 2) double brown border: thin crisp lines, #9E866B
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+
+    // every line of cover text is centered horizontally
+    ctx.textAlign = "center";
+    var cx = SOUV_W / 2;
+    var maxTextW = SOUV_W * 0.84;
+
+    // 3) y = 0.19H: small muted brown top text
+    ctx.fillStyle = "#7A634E";
+    ctx.font = souvFont(30, false);
+    ctx.fillText(opts.brandTop, cx, 0.19 * SOUV_H);
+
+    // 4) y = 0.32H: large bold dark brown title (buyer name + product name)
+    ctx.fillStyle = "#4A3321";
+    var titleSize = souvFitSize(ctx, opts.title, maxTextW, 78, 30, true);
+    var titleFont = souvFont(titleSize, true);
+    var titleLines = souvWrap(ctx, opts.title, maxTextW + 60, titleFont);
+    ctx.font = titleFont;
+    if (titleLines.length <= 1) {
+      ctx.fillText(opts.title, cx, 0.32 * SOUV_H);
+    } else {
+      var tLH = Math.round(titleSize * 1.25);
+      var tStart = 0.32 * SOUV_H - ((titleLines.length - 1) * tLH) / 2;
+      for (var ti = 0; ti < titleLines.length; ti++) {
+        ctx.fillText(titleLines[ti], cx, tStart + ti * tLH);
+      }
     }
 
-    const fontFamily = "Arial, 'Helvetica Neue', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    // 5) y = 0.385H: medium brown birth date
+    ctx.fillStyle = "#5C432D";
+    var bSize = souvFitSize(ctx, opts.birthText, maxTextW, 38, 18, false);
+    ctx.font = souvFont(bSize, false);
+    ctx.fillText(opts.birthText, cx, 0.385 * SOUV_H);
 
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
+    // 6) y = 0.425H: medium brown reading date and time
+    ctx.fillStyle = "#5C432D";
+    var dSize = souvFitSize(ctx, opts.dateTimeText, maxTextW, 34, 18, false);
+    ctx.font = souvFont(dSize, false);
+    ctx.fillText(opts.dateTimeText, cx, 0.425 * SOUV_H);
 
-    const badgeSpecies = data.species === "dog" ? "Dog" : "Cat";
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 32px " + fontFamily;
-    ctx.fillText((data.petName || "Pet") + " (" + badgeSpecies + " · " + (data.resolvedBreed || "") + ") Summary", 88, 106);
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 18px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.metaLine || "", 88, 144, width - 176, 25);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
-    ctx.stroke();
-    y += 24;
-
-    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
-    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
-    const cPlan = data.colorPlan || { colorName: "Mustard", items: [] };
-
-    const persLine = (data.summaryPersonality || "").replace(/^Summary:\s*/, "");
-    const envLine = (data.summaryEnv || "").replace(/^Summary:\s*/, "");
-    const healthLine = (data.summaryHealth || "").replace(/^Summary:\s*/, "");
-    const bondSummaryLine = (data.summaryBond || "").replace(/^Summary:\s*/, "");
-    const bondReasonsLine = (cPlan.items || []).map(function (it) { return it.reason; }).join(" ");
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("1. Personality & Rhythm", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, persLine, 88, y, width - 176, 25) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("2. Care & Play", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, envLine, 88, y, width - 176, 25) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("3. Wellness Dates", 88, y);
-    y += 27;
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, healthLine, 88, y, width - 176, 25) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("4. Bond & Lucky Color Items", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, bondSummaryLine + " " + bondReasonsLine, 88, y, width - 176, 25) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("5. Sweet Notes (3)", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18px " + fontFamily;
-    for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 24) + 3;
-    }
-    y += 5;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 21.5px " + fontFamily;
-    ctx.fillText("Habits to Avoid (4)", 88, y);
-    y += 27;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18px " + fontFamily;
-    for (let j = 0; j < Math.min(4, avoids.length); j++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 24) + 3;
+    // 7) y = 0.84H and y = 0.875H: two-line small muted brown dedication
+    ctx.fillStyle = "#7A634E";
+    var dedLines = opts.dedicationLines || [];
+    var dedYs = [0.84 * SOUV_H, 0.875 * SOUV_H];
+    for (var d = 0; d < dedLines.length && d < dedYs.length; d++) {
+      var sSize = souvFitSize(ctx, dedLines[d], maxTextW, 30, 16, false);
+      ctx.font = souvFont(sSize, false);
+      ctx.fillText(dedLines[d], cx, dedYs[d]);
     }
 
     return canvas;
   }
 
-  function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryStr.charCodeAt(i);
+  // Body pages (page 2+): flows the whole detailed reading onto pages.
+  // opts: { title, sajuText, footLeft }
+  function souvCreateBodyFlow(opts) {
+    var pages = [];
+    var ctx = null;
+    var y = 0;
+    var contentTop = 0;
+    var hasContent = false;
+
+    function beginPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = SOUV_W;
+      canvas.height = SOUV_H;
+      var c = canvas.getContext("2d");
+      if (!c) throw new Error("Canvas context unavailable");
+      c.fillStyle = SOUV_BG;
+      c.fillRect(0, 0, SOUV_W, SOUV_H);
+      c.strokeStyle = SOUV_BROWN_LINE;
+      c.lineWidth = 1.5;
+      c.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+      c.lineWidth = 1;
+      c.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+      c.textAlign = "left";
+      pages.push({ canvas: canvas, ctx: c });
+      ctx = c;
+      return c;
     }
+
+    function startFirstBodyPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_INK;
+      var headFont = souvFont(40, true);
+      var titleLines = souvWrap(c, opts.title, SOUV_WIDTH, headFont);
+      var hy = 132;
+      c.font = headFont;
+      for (var i = 0; i < titleLines.length; i++) {
+        c.fillText(titleLines[i], SOUV_LEFT, hy);
+        hy += 52;
+      }
+      hy += 6;
+      if (opts.sajuText) {
+        var sajuFont = souvFont(21, false);
+        var sajuLines = souvWrap(c, opts.sajuText, SOUV_WIDTH, sajuFont);
+        c.fillStyle = SOUV_BROWN;
+        c.font = sajuFont;
+        for (var s = 0; s < sajuLines.length; s++) {
+          c.fillText(sajuLines[s], SOUV_LEFT, hy);
+          hy += 30;
+        }
+      }
+      hy += 18;
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, hy);
+      c.lineTo(SOUV_RIGHT, hy);
+      c.stroke();
+      y = hy + 56;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    function newContinuationPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_BROWN;
+      c.font = souvFont(22, true);
+      c.textAlign = "left";
+      c.fillText(opts.title, SOUV_LEFT, 112);
+      c.textAlign = "right";
+      c.font = souvFont(20, false);
+      c.fillText(SOUV_BRAND_FOOTER, SOUV_RIGHT, 112);
+      c.textAlign = "left";
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, 134);
+      c.lineTo(SOUV_RIGHT, 134);
+      c.stroke();
+      y = SOUV_CONT_TOP;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    function styleFor(kind) {
+      if (kind === "heading") return { size: 30, bold: true, lh: 44, color: SOUV_INK, sb: 26, sa: 8, indent: 0, keepNext: true };
+      if (kind === "subheading") return { size: 24, bold: true, lh: 36, color: SOUV_INK, sb: 14, sa: 4, indent: 0, keepNext: true };
+      if (kind === "summary") return { size: 24, bold: true, lh: 35, color: SOUV_BROWN_DEEP, sb: 0, sa: 10, indent: 14 };
+      if (kind === "item") return { size: 21.5, bold: false, lh: 32, color: "#3A3027", sb: 0, sa: 5, indent: 26 };
+      if (kind === "note") return { size: 20, bold: false, lh: 30, color: "#6A5847", sb: 4, sa: 6, indent: 14 };
+      return { size: 22, bold: false, lh: 33, color: SOUV_BODY, sb: 0, sa: 12, indent: 0 };
+    }
+
+    function measureBlocks(blocks) {
+      var out = [];
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        var text = String(b.text === undefined || b.text === null ? "" : b.text);
+        if (text.replace(/\s+/g, "") === "") continue;
+        var st = styleFor(b.kind);
+        var font = souvFont(st.size, st.bold);
+        var x = SOUV_LEFT + st.indent;
+        var w = SOUV_WIDTH - st.indent;
+        var lines = souvWrap(ctx, text, w, font);
+        out.push({ b: b, st: st, font: font, x: x, lines: lines, lh: st.lh });
+      }
+      return out;
+    }
+
+    function drawAll(blocks) {
+      startFirstBodyPage();
+      var measured = measureBlocks(blocks);
+      for (var i = 0; i < measured.length; i++) {
+        var m = measured[i];
+        var st = m.st;
+        var next = measured[i + 1] || null;
+        var sb = hasContent ? st.sb : 0;
+
+        // Never leave a heading alone at the bottom of a page: the heading
+        // must fit together with the first two lines of what follows it.
+        if (st.keepNext && next) {
+          var afterHeading = y + sb + m.lines.length * m.lh + st.sa + next.st.sb;
+          var nextFitsFresh = (next.lines.length - 1) * next.lh <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP;
+          // If the next block fits on a fresh page, require all of it after the heading;
+          // otherwise require at least the first two lines.
+          var needBottom = nextFitsFresh
+            ? afterHeading + (next.lines.length - 1) * next.lh
+            : afterHeading + (Math.min(2, next.lines.length) - 1) * next.lh;
+          if (hasContent && needBottom > SOUV_CONTENT_BOTTOM) {
+            newContinuationPage();
+            sb = 0;
+          }
+        }
+
+        // A block that fits on a fresh page is never split: move it whole.
+        var blockLastOffset = (m.lines.length - 1) * m.lh;
+        if (hasContent && y + sb + blockLastOffset > SOUV_CONTENT_BOTTOM &&
+            blockLastOffset <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP) {
+          newContinuationPage();
+          sb = 0;
+        }
+
+        y += sb;
+        for (var li = 0; li < m.lines.length; li++) {
+          if (hasContent && y > SOUV_CONTENT_BOTTOM) newContinuationPage();
+          ctx.font = m.font;
+          ctx.fillStyle = st.color;
+          ctx.fillText(m.lines[li], m.x, y);
+          y += m.lh;
+          hasContent = true;
+        }
+        y += st.sa;
+      }
+
+      // Footer on every body page: {name} · {YYYY-MM-DD} · {brand} + page label
+      var totalPages = pages.length + 1; // + the cover page
+      for (var p = 0; p < pages.length; p++) {
+        var fc = pages[p].ctx;
+        fc.strokeStyle = "#D8C6AC";
+        fc.lineWidth = 2;
+        fc.beginPath();
+        fc.moveTo(SOUV_LEFT, SOUV_FOOTER_RULE_Y);
+        fc.lineTo(SOUV_RIGHT, SOUV_FOOTER_RULE_Y);
+        fc.stroke();
+        fc.textAlign = "left";
+        fc.fillStyle = "#7A634E";
+        fc.font = souvFont(20, false);
+        fc.fillText(opts.footLeft, SOUV_LEFT, SOUV_FOOTER_Y);
+        fc.textAlign = "right";
+        fc.fillText((p + 2) + " / " + totalPages, SOUV_RIGHT, SOUV_FOOTER_Y);
+        fc.textAlign = "left";
+      }
+
+      // Reference disclaimer: small muted text at the very bottom of the last body page (above the footer).
+      if (SOUV_DISCLAIMER && pages.length) {
+        var discCtx = pages[pages.length - 1].ctx;
+        var discFont = souvFont(16, false);
+        var discLines = souvWrap(discCtx, SOUV_DISCLAIMER, SOUV_WIDTH, discFont);
+        discCtx.font = discFont;
+        discCtx.fillStyle = "#7A634E";
+        discCtx.textAlign = "center";
+        var discLineH = 24;
+        var discBaseY = SOUV_FOOTER_RULE_Y - 10;
+        var discTopY = discBaseY - (discLines.length - 1) * discLineH;
+        for (var dli = 0; dli < discLines.length; dli++) {
+          discCtx.fillText(discLines[dli], SOUV_W / 2, discTopY + dli * discLineH);
+        }
+        discCtx.textAlign = "left";
+      }
+
+      var out = [];
+      for (var c = 0; c < pages.length; c++) out.push(pages[c].canvas);
+      return out;
+    }
+
+    return { drawAll: drawAll };
+  }
+
+  function souvDataUrlToBytes(dataUrl) {
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
     return bytes;
   }
 
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+  // Builds a valid %PDF-1.4 file with one DCTDecode JPEG image per page.
+  // pageImages: [{ bytes: Uint8Array(JPEG), width, height }]
+  function souvBuildPdf(pageImages) {
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var pageCount = pageImages.length;
+    if (!pageCount) throw new Error("No PDF pages");
+    var encoder = new TextEncoder();
+    var chunks = [];
+    var totalLen = 0;
+    var offsets = {};
 
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
-
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
-
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj1).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj2).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj3).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj4Header).length +
-      jpegBytes.length +
-      encoder.encode(obj4Footer).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj5Header).length +
-      contentBytes.length +
-      encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    function pushChunk(data) {
+      var arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
     }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
+    function beginObj(num) { offsets[num] = totalLen; pushChunk(num + " 0 obj\n"); }
+    function endObj() { pushChunk("endobj\n"); }
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    var kids = [];
+    for (var ki = 0; ki < pageCount; ki++) kids.push((3 + ki * 3) + " 0 R");
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (var i = 0; i < pageCount; i++) {
+      var page = pageImages[i];
+      var jpegBytes = page.bytes;
+      var imgWidth = page.width;
+      var imgHeight = page.height;
+      var scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      var drawW = (imgWidth * scale).toFixed(2);
+      var drawH = (imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      var contentBytes = encoder.encode(contentStr);
+
+      var pageObj = 3 + i * 3;
+      var imgObj = 4 + i * 3;
+      var contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    var objCount = 2 + pageCount * 3;
+    var xrefOffset = totalLen;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    var merged = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
     }
     return merged;
   }
 
+  function souvBuildPdfFromCanvases(canvases) {
+    var pageImages = [];
+    for (var i = 0; i < canvases.length; i++) {
+      pageImages.push({
+        bytes: souvDataUrlToBytes(canvases[i].toDataURL("image/jpeg", 0.92)),
+        width: canvases[i].width,
+        height: canvases[i].height
+      });
+    }
+    return souvBuildPdf(pageImages);
+  }
+
+  function souvPetTitle(data) {
+    return (data.ownerName || "Owner") + " & " + (data.petName || "Pet") + "'s Pet Reading";
+  }
+
+  function souvStripSummaryPrefix(t) {
+    return String(t || "").replace(/^Summary:\s*/, "");
+  }
+
+  function souvPetBirthText(data) {
+    var s = "Born " + (data.ownerBirthDate ? souvEnYmd(data.ownerBirthDate) : "-");
+    var species = data.speciesLabel || (data.species === "dog" ? "Dog" : "Cat");
+    var pet = (data.petName || "Pet") + " (" + species + ")";
+    if (data.petBirthDate) pet += " · Born " + souvEnYmd(data.petBirthDate);
+    if (data.age !== null && data.age !== undefined) {
+      pet += " · " + data.age + (String(data.age) === "1" ? " year" : " years") + " old";
+    }
+    if (!data.petBirthDate && data.birthYear) pet += " (born approx. " + data.birthYear + ")";
+    return s + " · " + pet;
+  }
+
+  function souvCollectBlocks(data) {
+    var blocks = [];
+    function heading(t) { blocks.push({ kind: "heading", text: t }); }
+    function sub(t) { blocks.push({ kind: "subheading", text: t }); }
+    function summary(t) { if (t) blocks.push({ kind: "summary", text: t }); }
+    function text(t) { if (t) blocks.push({ kind: "text", text: t }); }
+    function item(t) { if (t) blocks.push({ kind: "item", text: t }); }
+
+    heading("1. Personality & Current Rhythm");
+    summary(souvStripSummaryPrefix(data.summaryPersonality));
+    text(data.detailPersonality || "");
+
+    heading("2. Environment & Play Tips");
+    summary(souvStripSummaryPrefix(data.summaryEnv));
+    text(data.detailEnv || "");
+
+    heading("3. Wellness Flow & Dates to Watch");
+    summary(souvStripSummaryPrefix(data.summaryHealth));
+    text(data.detailHealth || "");
+
+    heading("4. Bond With You & Lucky Color Items");
+    summary(souvStripSummaryPrefix(data.summaryBond));
+    text(data.detailBond || "");
+
+    heading("5. Sweet Notes to Say & Habits to Avoid");
+    summary(souvStripSummaryPrefix(data.summaryAction));
+    var msgs = data.recommendedMessages || [];
+    if (msgs.length) {
+      sub("Sweet notes to say:");
+      for (var m = 0; m < msgs.length; m++) item((m + 1) + ". " + msgs[m]);
+    }
+    var avoids = data.avoidActions || [];
+    if (avoids.length) {
+      sub("Habits to avoid:");
+      for (var a = 0; a < avoids.length; a++) item((a + 1) + ". " + avoids[a]);
+    }
+
+    return blocks;
+  }
+
+  function renderSouvenirPdfPages(data) {
+    var now = new Date();
+    var ownerName = data.ownerName || "Owner";
+    var cover = souvDrawCover({
+      brandTop: SOUV_BRAND_TOP,
+      title: souvPetTitle(data),
+      birthText: souvPetBirthText(data),
+      dateTimeText: souvFormatDateTime(now),
+      dedicationLines: ["This reading was crafted exclusively for " + ownerName + ".", "Please treasure it for years to come."]
+    });
+    var flow = souvCreateBodyFlow({
+      title: souvPetTitle(data),
+      sajuText: data.metaLine || "",
+      footLeft: ownerName + " · " + souvYmd(now) + " · " + SOUV_BRAND_FOOTER
+    });
+    var body = flow.drawAll(souvCollectBlocks(data));
+    return [cover].concat(body);
+  }
+
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+
   function downloadPetOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("Complete checkout first to download the One-Page Summary PDF.");
+      alert("Complete checkout first to save the Souvenir PDF.");
       return;
     }
 
     const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String(currentReportData.petName || "pet_reading").replace(/[^a-zA-Z0-9_-]/g, "_");
-    const fileName = safeName + "_Pet_Reading_Summary.pdf";
+    const safeOwner = pdfFileSafePart(currentReportData.ownerName, "Owner");
+    const safePet = pdfFileSafePart(currentReportData.petName, "Pet");
+    const fileName = safeOwner + "_" + safePet + "_Pet_Reading_SajuImo.pdf";
 
     try {
-      const canvas = renderPetSummaryCardToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pdfBytes = souvBuildPdfFromCanvases(canvases);
 
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
       const blobUrl = URL.createObjectURL(blob);
@@ -1392,25 +2067,20 @@
       const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
       if (isIosOrInApp) {
         setTimeout(function () {
-          try {
-            window.open(blobUrl, "_blank", "noopener");
-          } catch (e) {}
+          try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
         }, 250);
       }
 
-      setTimeout(function () {
-        URL.revokeObjectURL(blobUrl);
-      }, 20000);
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
 
       if (statusEl) {
         statusEl.innerHTML =
           "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          " KB) generated and download started.";
+          " KB, " + canvases.length + " pages) generated and download started.";
       }
     } catch (err) {
       if (statusEl) {
-        statusEl.innerHTML =
-          "Could not generate the PDF file. Please try again in Safari or Chrome.";
+        statusEl.innerHTML = "Could not generate the PDF file. Please try again in Safari or Chrome.";
       }
     }
   }
@@ -1467,14 +2137,80 @@
   }
 
   function openPayModal() {
+    // Once unlocked by payment, block any re-payment. (Payment becomes available again only after an input change re-locks the page.)
+    if (isReportUnlocked) { closePayModal(); return; }
+    const liveNameError = getPetFormError();
+    if (liveNameError) {
+      clearPreviousResultOnEmptyInput(liveNameError);
+      return;
+    }
     if (!currentReportData || !currentReportData.petName) {
       alert("Please preview your pet reading first.");
       return;
     }
     document.getElementById("modalBuyerInfo").innerText =
       "Applicant: " + currentReportData.ownerName + " (" + currentReportData.petName + " · " + currentReportData.speciesLabel + ")";
+    const modalConfirmEl = document.getElementById("modalConfirmSentence");
+    if (modalConfirmEl) {
+      const confirmText = getConfirmSentence(currentReportData);
+      modalConfirmEl.innerText = confirmText;
+      modalConfirmEl.style.display = confirmText ? "block" : "none";
+    }
+    isPaying = false;
+    const openGuardBtn = document.getElementById("confirmPayBtn");
+    if (openGuardBtn) { openGuardBtn.disabled = false; openGuardBtn.innerText = "Pay Now"; }
     syncPaymentPanels();
     document.getElementById("payModal").style.display = "flex";
+  }
+
+  function openPetConfirmModal() {
+    if (isReportUnlocked) { closePetConfirmModal(); return; }
+    const liveNameError = getPetFormError();
+    if (liveNameError) {
+      clearPreviousResultOnEmptyInput(liveNameError);
+      return;
+    }
+    if (!currentReportData || !currentReportData.petName) {
+      alert("Please preview your pet reading first.");
+      return;
+    }
+    const detailsEl = document.getElementById("petConfirmDetails");
+    if (detailsEl) detailsEl.innerText = getPetConfirmModalDetails(currentReportData);
+    const warningEl = document.getElementById("petConfirmWarning");
+    if (warningEl) {
+      const warningMessages = [];
+      const ownerAgeYoungMessage = getOwnerAgeYoungWarningMessage(currentReportData);
+      if (ownerAgeYoungMessage) warningMessages.push(ownerAgeYoungMessage);
+      if (isPetAgeOverThirty(currentReportData)) warningMessages.push(PET_AGE_OVER_THIRTY_MESSAGE);
+      if (warningMessages.length > 0) {
+        warningEl.innerText = warningMessages.join("\n");
+        warningEl.style.display = "block";
+      } else {
+        warningEl.innerText = "";
+        warningEl.style.display = "none";
+      }
+    }
+    document.getElementById("petConfirmModal").style.display = "flex";
+  }
+
+  function closePetConfirmModal() {
+    const modalEl = document.getElementById("petConfirmModal");
+    if (modalEl) modalEl.style.display = "none";
+  }
+
+  function cancelPetConfirmModal() {
+    closePetConfirmModal();
+    const inputSection = document.getElementById("inputSection");
+    if (inputSection && inputSection.scrollIntoView) {
+      inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const previewBtn = document.getElementById("previewBtn");
+    if (previewBtn && previewBtn.focus) previewBtn.focus();
+  }
+
+  function confirmPetConfirmModal() {
+    closePetConfirmModal();
+    openPayModal();
   }
 
   function closePayModal() {
@@ -1492,12 +2228,30 @@
   }
 
   function requestPayment() {
+    // Do not allow paying again while the report is already unlocked.
+    if (isReportUnlocked) { closePayModal(); return; }
     if (isPaying) return;
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    function resetPayGuard() {
+      isPaying = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
+    const liveNameError = getPetFormError();
+    if (liveNameError) {
+      resetPayGuard();
+      clearPreviousResultOnEmptyInput(liveNameError);
+      closePayModal();
+      return;
+    }
     if (!currentReportData || !currentReportData.petName) {
+      resetPayGuard();
       alert("Please preview your pet reading first.");
       return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
+      resetPayGuard();
       alert("Please confirm the digital delivery and refund terms.");
       return;
     }
@@ -1511,6 +2265,7 @@
       const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
+        resetPayGuard();
         alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
         return;
       }
@@ -1519,6 +2274,7 @@
       pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
+        resetPayGuard();
         alert("Enter the 2-digit test PIN prefix (00).");
         return;
       }
@@ -1526,6 +2282,7 @@
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
+        resetPayGuard();
         alert("Enter the 2-digit test PIN prefix (00).");
         return;
       }
@@ -1537,12 +2294,11 @@
     }
 
     if (pwVal !== TEST_PW_PREFIX) {
+      resetPayGuard();
       alert("The test PIN prefix is 00. Please enter 00.");
       return;
     }
 
-    isPaying = true;
-    const confirmBtn = document.getElementById("confirmPayBtn");
     confirmBtn.disabled = true;
     confirmBtn.innerText = "Processing...";
 
@@ -1574,13 +2330,15 @@
     unlockReportUI(true);
     alert("Payment completed. Your full pet reading is now unlocked.");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
-    confirmBtn.innerText = "Pay Now";
+    // Keep the button disabled after success so a double-click cannot re-enter payment.
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "Paid";
   }
 
   function unlockReportUI(shouldScrollTop) {
     isReportUnlocked = true;
+    const payBtnLock = document.getElementById("openPayModalBtn");
+    if (payBtnLock) payBtnLock.disabled = true;
     if (currentReportData) {
       paidCustomerSignature = currentReportData.pairSig || "";
       renderReportToDOM(currentReportData, true);
@@ -1590,6 +2348,8 @@
     document.getElementById("resultSection").style.display = "block";
     document.getElementById("lockedContent").classList.add("unlocked");
     document.getElementById("paywallOverlay").style.display = "none";
+    const previewConfirmEl = document.getElementById("previewConfirmSentence");
+    if (previewConfirmEl) previewConfirmEl.style.display = "none";
     document.getElementById("downloadArea").style.display = "block";
     document.getElementById("previewBtn").innerText = "View Pet Reading";
     syncCoreFlowHeading(true);
@@ -1609,7 +2369,7 @@
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
         "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online pet reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted pet and owner details, readings are displayed on screen along with a downloadable One-Page Summary PDF.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace veterinary diagnosis, medical treatment, legal, or financial advice.\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted pet and owner details, readings are displayed on screen along with a downloadable Souvenir PDF.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace veterinary diagnosis, medical treatment, legal, or financial advice.\n\n" +
         "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
         "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1641,8 +2401,16 @@
       syncBreedOptions(this.value, null);
     });
     document.getElementById("petBreed").addEventListener("change", syncCustomBreedVisibility);
+    ["animalSpecies", "petGender", "petName", "petBreed", "customBreedInput", "petBirthDate", "petAge", "ownerName", "ownerBirthDate"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", handlePetInputChange);
+      el.addEventListener("change", handlePetInputChange);
+    });
     document.getElementById("previewBtn").addEventListener("click", runPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPetConfirmModal);
+    document.getElementById("petConfirmOkBtn").addEventListener("click", confirmPetConfirmModal);
+    document.getElementById("petConfirmCancelBtn").addEventListener("click", cancelPetConfirmModal);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
     document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);

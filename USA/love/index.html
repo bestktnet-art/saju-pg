@@ -22,6 +22,7 @@
   .btn-primary:hover { background: #471f69; }
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
 
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
@@ -128,14 +129,14 @@
   <div class="header">
     <h1>When Will Your Right Match Draw Closer?</h1>
     <p>Using your birth month rhythm and personal daily cycle, see when a genuine connection builds momentum, who fits your pace, and easy ways to start talking.</p>
-    <div class="header-scope">Full Reading $20 · 5 Sections + One-Page Summary PDF</div>
+    <div class="header-scope">Full Reading $20 · 5 Sections + Souvenir PDF</div>
   </div>
 
   <div class="section" id="inputSection">
     <div class="row-2">
       <div class="field">
-        <label for="userName">Name or Nickname (up to 30 chars)</label>
-        <input type="text" id="userName" maxlength="30" placeholder="e.g., Sam or Taylor" value="Taylor">
+        <label for="userName">Name or Nickname (up to 20 chars)</label>
+        <input type="text" id="userName" maxlength="20" placeholder="e.g., Sam or Taylor" value="Taylor">
       </div>
       <div class="field">
         <label for="gender">Gender</label>
@@ -170,8 +171,9 @@
         </select>
       </div>
     </div>
-    <div class="helper-note">Nicknames are welcome (up to 30 characters). Detailed readings are restricted for users aged 17 or younger.</div>
+    <div class="helper-note">Nicknames are welcome (up to 30 characters). Detailed readings are restricted for users under age 17.</div>
 
+    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
     <button type="button" class="btn-primary" id="previewBtn">Preview Love Reading</button>
   </div>
 
@@ -182,8 +184,8 @@
     <div class="meta-line" id="sajuMetaText"></div>
 
     <div class="restricted-box" id="restrictedBox">
-      <h3>Age Restriction Notice (17 &amp; Under)</h3>
-      <p>Detailed love readings are not available for users aged 17 or younger. Please verify your birth date.</p>
+      <h3>Age Restriction Notice (Under Age 17)</h3>
+      <p>Detailed love readings are not available for users under age 17. Please verify your birth date.</p>
     </div>
 
     <div id="normalReportWrap">
@@ -225,7 +227,7 @@
             <ul class="avoid-list" id="avoidActionsList"></ul>
 
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">Love Reading One-Page Summary</div>
+              <div class="one-sheet-title" id="oneSheetTitle">Love Reading Key Summary</div>
               <div class="one-sheet-row" id="sheetEnergy"></div>
               <div class="one-sheet-row" id="sheetTiming"></div>
               <div class="one-sheet-row" id="sheetMatch"></div>
@@ -234,19 +236,20 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">This reading is for reference only. Please make important decisions using your own judgment.</p>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>Unlock the full love reading and One-Page Summary PDF for $20</p>
-        <span>Includes: 1) Current love energy and flow 2) Timing window when connection opens 3) Partner traits and meeting spots 4) Signals to step forward or pause 5) 3 starter messages and 3 habits to avoid + One-Page Summary PDF</span>
+        <p>Unlock the full love reading and Souvenir PDF for $20</p>
+        <span>Includes: 1) Current love energy and flow 2) Timing window when connection opens 3) Partner traits and meeting spots 4) Signals to step forward or pause 5) 3 starter messages and 3 habits to avoid + Souvenir PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Save Souvenir PDF</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          Generates a One-Page Summary PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+          Generates a Souvenir PDF excluding the input form and footer. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
         </div>
       </div>
     </div>
@@ -255,7 +258,7 @@
       <strong>Service &amp; Refund Policy</strong>
       - Payment options: Credit/debit card, bank transfer, virtual account, and supported express payment flows.<br>
       - Settlement account: KB Kookmin Bank 839202-04-142885 (Account holder: ByteBean Co., Ltd.)<br>
-      - This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
+      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
       - Readings are for reflective guidance and do not replace medical, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
@@ -279,7 +282,7 @@
   <div class="modal">
     <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>Item:</strong> Love Reading Full Report (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Item:</strong> Love Reading Full Report (Digital Report + Souvenir PDF)</div>
       <div><strong>Amount:</strong> $20</div>
       <div><strong>Included:</strong> Current Flow · Timing Window · Partner Traits &amp; Spots · Signals · 3 Messages &amp; 3 Habits to Avoid</div>
       <div id="modalBuyerInfo"></div>
@@ -442,236 +445,1050 @@
     8: "Water", 9: "Water"
   };
 
-  const TIMING_CANDIDATES_EN = [
-    { y: 2027, m: 3, d: 6, phrase: "shifting seasonal momentum clears old hesitation into a steadier rhythm" },
-    { y: 2027, m: 3, d: 18, phrase: "spring energy settles into a warmer, more natural pace" },
-    { y: 2027, m: 4, d: 5, phrase: "early-spring tension eases and social energy feels lighter" },
-    { y: 2027, m: 4, d: 17, phrase: "mid-spring balance supports easier, more open conversations" },
-    { y: 2027, m: 5, d: 5, phrase: "early-summer warmth helps new connections feel natural" },
-    { y: 2027, m: 5, d: 19, phrase: "steady late-spring momentum makes genuine interest easier to spot" },
-    { y: 2027, m: 6, d: 6, phrase: "early-summer shifts open room for relaxed, honest talks" },
-    { y: 2027, m: 6, d: 18, phrase: "mid-year balance brings clearer emotional chemistry" }
+  /* ===== Love reading depth engine (day element, strongest/weakest element, strength, gender) ===== */
+  const LOVE_EL_WORD = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const LOVE_EL_MARK = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const LOVE_STRENGTH_IDX = { strong: 0, balanced: 1, weak: 2 };
+  const LOVE_SEED_A = 19;
+  const LOVE_SEED_B = 0;
+  const LOVE_BR_HIDDEN = [
+    [[4, 1.0]],
+    [[2, 1.0], [4, 0.5], [3, 0.3]],
+    [[0, 1.0], [1, 0.5], [2, 0.3]],
+    [[0, 1.0]],
+    [[2, 1.0], [0, 0.5], [4, 0.3]],
+    [[1, 1.0], [3, 0.5], [2, 0.3]],
+    [[1, 1.0], [2, 0.5]],
+    [[2, 1.0], [1, 0.5], [0, 0.3]],
+    [[3, 1.0], [4, 0.5], [2, 0.3]],
+    [[3, 1.0]],
+    [[2, 1.0], [3, 0.5], [1, 0.3]],
+    [[4, 1.0], [0, 0.5]]
   ];
+  const LOVE_WEEKDAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const LOVE_GOOD_DAYS = [[4, 1, 6], [2, 0, 4], [6, 3, 1], [5, 6, 0], [3, 4, 2]];
+  const LOVE_LUCKY_TIMES = ["morning", "lunch hour", "afternoon", "after work", "evening", "early evening"];
+  const LOVE_WINDOW_SLOTS = ["on a weekday evening", "after work", "on a weekend afternoon", "on a weekend late morning", "around lunchtime", "in the evening"];
+  const LOVE_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const LOVE_MONTH_PARTS = ["early", "mid", "late"];
+  const LOVE_NUM_PAIRS = [[3, 8], [2, 7], [5, 10], [4, 9], [1, 6]];
+  const LOVE_SEASON_MONTHS = [[2, 3, 4], [5, 6, 7], [4, 7, 10], [9, 10, 12], [11, 12, 1]];
+  const LOVE_JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
 
-  const PARTNER_TRAITS_FEMALE_VIEW = [
-    "a man whose words and actions stay consistent and whose everyday judgment feels grounded",
-    "a man who keeps small promises reliably and shows up steadily in daily life",
-    "a man who listens without rushing and leaves room for calm conversation",
-    "a man practical in follow-through whose daily routine feels steady and unhurried",
-    "a man with clear everyday standards and thoughtful care for how others feel",
-    "a man who treats small commitments seriously and takes steady responsibility",
-    "a man with a calm, gentle tone who puts you at ease when talking",
-    "a man who reads situations carefully and avoids jumping to hasty judgments",
-    "a man whose daily rhythm stays even and who values honest follow-through",
-    "a man who pairs sensible everyday habits with genuine warmth"
-  ];
-
-  const PARTNER_TRAITS_MALE_VIEW = [
-    "a woman whose words and actions stay consistent and whose everyday judgment feels grounded",
-    "a woman who keeps small promises reliably and shows up steadily in daily life",
-    "a woman who listens without rushing and leaves room for calm conversation",
-    "a woman practical in follow-through whose daily routine feels steady and unhurried",
-    "a woman with clear everyday standards and thoughtful care for how others feel",
-    "a woman who treats small commitments seriously and takes steady responsibility",
-    "a woman with a calm, gentle tone who puts you at ease when talking",
-    "a woman who reads situations carefully and avoids jumping to hasty judgments",
-    "a woman whose daily rhythm stays even and who values honest follow-through",
-    "a woman who pairs sensible everyday habits with genuine warmth"
-  ];
-
-  const PARTNER_REASONS_EN = [
-    "Steady follow-through helps you relax and trust the connection naturally.",
-    "Actions matching words keeps small misunderstandings from building up.",
-    "Shared everyday habits make conversation flow without emotional strain.",
-    "Quiet consistency carries more weight than flashy gestures over time.",
-    "Giving space instead of rushing lets real warmth show up naturally.",
-    "Practical steadiness paired with kindness creates lasting comfort.",
-    "Respecting the weight of words builds trust step by step.",
-    "An unhurried approach makes it easier to open up honestly.",
-    "Evenness over time keeps warmth alive long after the first spark.",
-    "Balancing grounded habits with warmth helps both sides feel at ease."
-  ];
-
-  const PLACES_EN = [
-    { place: "a quiet corner table at a neighborhood cafe", why: "Less background noise makes it easier to talk calmly and notice real personality." },
-    { place: "a small book club or casual study group", why: "Shared interests and how someone thinks show up naturally without pressure." },
-    { place: "a relaxed dinner with a couple of close friends", why: "An informal setting lets you notice quiet sincerity that might get missed at a noisy party." },
-    { place: "a weekend daytime walk followed by tea nearby", why: "Walking side by side takes the edge off and makes everyday chat feel effortless." },
-    { place: "a hands-on workshop or local craft class", why: "Working on something side by side reveals patience and genuine care." },
-    { place: "a calm gallery or independent bookstore cafe", why: "A slower pace gives room to see how your values and daily rhythms align." }
-  ];
-
-  const MSG_A_POOL = [
-    "Hope your day has been treating you kindly - no rush at all, just wanted to say hello when you have a quiet moment.",
-    "A topic we talked about recently came to mind today; hope your week has been going smoothly.",
-    "If timing feels easy sometime soon, I'd love to grab a quiet cup of tea and catch up.",
-    "Hope you're getting some real breathing room between busy days - how have things been lately?",
-    "Our last chat stayed with me today; take all the time you need to reply whenever suits you.",
-    "Whenever a relaxed afternoon opens up, a casual coffee or short walk could be really nice.",
-    "Just wanted to check in gently and hope you've been taking good care of yourself this week.",
-    "Saw something today that reminded me of our conversation - wishing you a calm, steady week.",
-    "No need to hurry back at all; I just hoped your week has felt light and enjoyable."
-  ];
-
-  const MSG_B_POOL = [
-    "Was wondering how your week has been going - reply whenever suits your schedule, no rush.",
-    "Talking with you felt really easy; I'd be glad to catch up again when the timing lines up.",
-    "It's rare to find such an easygoing check-in, so I wanted to send a warm hello.",
-    "Hope today went well for you - no need to rush back, just sending a quick note.",
-    "A thought of you crossed my mind today; have you been getting enough rest lately?",
-    "On an unhurried day, meeting at a quiet neighborhood cafe would be really nice.",
-    "I appreciate how straightforward and comfortable our conversation felt - write back anytime.",
-    "How has your pace been feeling lately? Hope you haven't been stretching yourself too thin.",
-    "Whenever schedules line up comfortably, a low-key catch-up could be fun if you're up for it."
-  ];
-
-  const AVOID_A_POOL = [
-    "Pushing for a relationship label right away and rushing the other person's pace.",
-    "Sending repeated follow-up texts whenever a reply takes a little longer.",
-    "Ruling someone out on first impressions alone and missing steady sincerity nearby.",
-    "Putting your own daily rhythm and comfort aside just to match someone else's schedule.",
-    "Assuming what a short message means and closing off room for easy conversation.",
-    "Speeding up the pace without breathing room and urging quick answers.",
-    "Guessing what the other person thinks and pulling back before talking things through.",
-    "Walking away over early shyness instead of giving a grounded connection a fair chance.",
-    "Putting your own timetable ahead of their everyday bandwidth when suggesting plans.",
-    "Jumping ahead of what they are saying before the conversation has room to settle.",
-    "Letting heavy moods set the tone on tiring days and breaking an easy flow.",
-    "Hiding what feels comfortable out of outside pressure and blurring your boundaries."
-  ];
-
-  const AVOID_B_POOL = [
-    "Judging solely by brief wording and overlooking genuine reliability close by.",
-    "Letting fatigue or mood swings push a hasty read on how they responded.",
-    "Growing anxious over a slower reply pace and losing patience for natural space.",
-    "Holding yourself to strained standards just to keep up and wearing yourself down.",
-    "Passing on a good match over early reserve before seeing how a calm talk goes.",
-    "Pushing for quick answers around your own timing without checking theirs.",
-    "Asking for big commitments early and crowding out time to build real trust.",
-    "Building worst-case stories during quiet stretches and closing the door early.",
-    "Stacking dates while your own routine feels off-balance and overextending.",
-    "Demanding instant clarity when feelings are still growing and making the mood tense.",
-    "Over-reading minor phrasing differences and missing consistent care.",
-    "Over-accommodating at your own expense and carrying quiet resentment later."
-  ];
-
-  const PREVIEW_A_POOL = [
-    "Keeping your everyday routine relaxed helps natural chemistry build without pressure.",
-    "Giving new conversations room to breathe makes it easier for real warmth to show up.",
-    "An unhurried pace lets people see your genuine charm rather than surface small talk.",
-    "Starting with easy, low-pressure chats keeps you open to grounded connections nearby.",
-    "Letting small moments unfold naturally works better than forcing quick answers.",
-    "A steady daily rhythm makes it easier to spot someone whose energy truly matches yours.",
-    "Leaving room for easy humor helps a casual meeting turn into real interest.",
-    "When your own week feels balanced, warm attention tends to come your way naturally.",
-    "Listening closely without rushing gives quiet attraction time to grow.",
-    "Staying true to what feels comfortable helps the right connection stand out clearly."
-  ];
-
-  const PREVIEW_B_POOL = [
-    "Paying attention to everyday follow-through helps you spot someone worth your time.",
-    "Staying true to your own daily pace attracts people who value steady connection.",
-    "A warm, simple check-in goes further than overthinking first impressions.",
-    "Noticing who shows up consistently in small ways points toward lasting chemistry.",
-    "Keeping your standards clear while staying approachable opens better doors.",
-    "Giving quiet, reliable people a second look often reveals the strongest match.",
-    "Letting actions speak louder than big promises saves you from mixed signals.",
-    "A calm, unhurried conversation style draws out people who want something real.",
-    "Checking how someone treats everyday commitments tells you more than charm alone.",
-    "Protecting your peace of mind makes it easier to recognize genuine mutual interest."
-  ];
-
-  function indefiniteArticleFor(nounPhrase) {
-    const firstWord = String(nounPhrase || "").trim().split(/\s+/)[0].toLowerCase();
-    if (/^(hour|honest|honor|honour|heir|herb)/.test(firstWord)) return "an ";
-    if (/^(uni|use|usu|user|usur|euro|one|once|ewe|ubiq|ukulele|utop)/.test(firstWord)) return "a ";
-    if (/^[aeiou]/.test(firstWord)) return "an ";
-    return "a ";
+  function loveHash(n) {
+    let x = (n | 0) ^ 0x9e3779b9;
+    x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+    x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+    return (x ^ (x >>> 16)) >>> 0;
+  }
+  function lovePick(arr, n) { return arr[(n >>> 0) % arr.length]; }
+  function loveOrdinal(n) {
+    if (n === 1) return "1st";
+    if (n === 2) return "2nd";
+    if (n === 3) return "3rd";
+    return n + "th";
+  }
+  function loveWindowText(m, part) {
+    const mn = LOVE_MONTHS_EN[m - 1];
+    if (part === 0) return "early " + mn + " 2027";
+    if (part === 1) return "mid-" + mn + " 2027";
+    return "late " + mn + " 2027";
   }
 
-  const DICT_A_60 = {};
-  const DICT_B_60 = {};
-
-  for (let idx = 0; idx < 60; idx++) {
-    const gIdx = idx % 10;
-    const jIdx = idx % 12;
-    const gShort = CHEONGAN_KR[gIdx] + JIJI_KR[jIdx];
-    const rhythmName = DAY_RHYTHM_NAMES[idx];
-    const elem = ELEMENT_NAMES[gIdx] || "Earth";
-    const elemArticle = indefiniteArticleFor(elem);
-
-    const paF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_FEMALE_VIEW.length];
-    const paM = PARTNER_TRAITS_MALE_VIEW[(idx * 3 + gIdx) % PARTNER_TRAITS_MALE_VIEW.length];
-    const paW = PARTNER_REASONS_EN[(idx * 5 + jIdx + 1) % PARTNER_REASONS_EN.length];
-    const plaA = PLACES_EN[(idx * 7 + gIdx) % PLACES_EN.length];
-
-    const msgsA = [
-      MSG_A_POOL[(idx * 3 + 0) % MSG_A_POOL.length],
-      MSG_A_POOL[(idx * 3 + 1) % MSG_A_POOL.length],
-      MSG_A_POOL[(idx * 3 + 2) % MSG_A_POOL.length]
-    ];
-    const avoidsA = [
-      AVOID_A_POOL[(idx * 3 + 0) % AVOID_A_POOL.length],
-      AVOID_A_POOL[(idx * 3 + 1) % AVOID_A_POOL.length],
-      AVOID_A_POOL[(idx * 3 + 2) % AVOID_A_POOL.length]
-    ];
-
-    DICT_A_60[gShort] = {
-      index: idx,
-      rhythmName: rhythmName,
-      soft: "On your " + rhythmName + " (" + elemArticle + elem + " tone) rhythm, adding a warm, low-pressure close to your messages helps new connections open up comfortably.",
-      eyeFemale: "Look around your everyday circle—a man whose practical sense and daily pace align with yours may already be nearby, even if he seemed understated at first glance.",
-      eyeMale: "Look around your everyday circle—a woman whose practical sense and daily pace align with yours may already be nearby, even if she seemed understated at first glance.",
-      partnerFemale: "A great fit for you is " + paF + ". " + paW,
-      partnerMale: "A great fit for you is " + paM + ". " + paW,
-      place: "An easy spot to connect is " + plaA.place + ". " + plaA.why,
-      msgs: msgsA,
-      avoids: avoidsA,
-      sumEnergy: "Summary: Keep your tone warm and notice steady sincerity close to your daily life.",
-      sumMatch: "Summary: Talk without pressure with someone who shares your pace at " + plaA.place + ".",
-      sumStance: "Summary: Step closer when replies stay even, and pause when space stretches out.",
-      sumAction: "Summary: Open with a light hello and avoid rushing labels or chasing fast replies.",
-      sheetEnergy: "Add warm, unhurried phrasing and look closely at steady people already nearby.",
-      sheetMatchFemale: "A great fit for you is " + paF + ". Meet at " + plaA.place + ".",
-      sheetMatchMale: "A great fit for you is " + paM + ". Meet at " + plaA.place + ".",
-      sheetStance: "Move closer when reply rhythms stay steady; give room when quiet stretches last."
+  function loveBuildProfile(o) {
+    const counts = [0, 0, 0, 0, 0];
+    function addPillar(gan, ji) {
+      counts[Math.floor(gan / 2)] += 1.0;
+      const hid = LOVE_BR_HIDDEN[ji] || [];
+      for (let i = 0; i < hid.length; i++) counts[hid[i][0]] += hid[i][1];
+    }
+    addPillar(o.yGan, o.yJi);
+    addPillar(o.mGan, o.mJi);
+    addPillar(o.dGan, o.dJi);
+    if (!o.isHourUnknown) {
+      const hJi = ((o.hourNum % 12) + 12) % 12;
+      const hGan = ((o.dGan % 5) * 2 + hJi) % 10;
+      addPillar(hGan, hJi);
+    }
+    const dayEl = Math.floor(o.dGan / 2);
+    const rc = [];
+    for (let i = 0; i < 5; i++) rc.push(Math.round(counts[i] * 10));
+    let maxEl = 0, minEl = 0;
+    for (let i = 1; i < 5; i++) {
+      if (rc[i] > rc[maxEl]) maxEl = i;
+      if (rc[i] < rc[minEl]) minEl = i;
+    }
+    const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+    const ratio = (counts[dayEl] + counts[(dayEl + 4) % 5]) / total;
+    const strength = ratio >= 0.46 ? "strong" : (ratio < 0.30 ? "weak" : "balanced");
+    const genderOffset = o.genderCode === "M" ? 1 : 0;
+    const hourSeed = o.isHourUnknown ? 3 : (o.hourNum + 1);
+    const baseSeed = (o.dayCycle * 131 + o.y * 17 + o.m * 29 + o.d * 37 + hourSeed * 41 + genderOffset * 53 + o.nameSeed) % 1000000007;
+    const seed = (baseSeed * LOVE_SEED_A + LOVE_SEED_B) % 1000000007;
+    return {
+      dayEl: dayEl, maxEl: maxEl, minEl: minEl,
+      relMax: (maxEl - dayEl + 5) % 5, relMin: (minEl - dayEl + 5) % 5,
+      strength: strength, ratio: ratio,
+      genderCode: o.genderCode, seed: seed, dayCycle: o.dayCycle,
+      dayJiIdx: o.dayCycle % 12, rawM: o.m, rawD: o.d,
+      ageYears: o.ageYears
     };
+  }
 
-    const pbF = PARTNER_TRAITS_FEMALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_FEMALE_VIEW.length];
-    const pbM = PARTNER_TRAITS_MALE_VIEW[(idx * 7 + jIdx + 2) % PARTNER_TRAITS_MALE_VIEW.length];
-    const pbW = PARTNER_REASONS_EN[(idx * 11 + gIdx + 4) % PARTNER_REASONS_EN.length];
-    const plb = PLACES_EN[(idx * 3 + jIdx + 2) % PLACES_EN.length];
+  function loveWindows(p) {
+    const months = LOVE_SEASON_MONTHS[p.dayEl];
+    const h1 = loveHash(p.seed + 811);
+    const h2 = loveHash(p.seed + 1733);
+    const h3 = loveHash(p.seed + 2591);
+    const mA = months[h1 % months.length];
+    const partA = (h1 >>> 5) % 3;
+    const slotA = loveAgeHumanizeWording(LOVE_WINDOW_SLOTS[(h1 >>> 9) % LOVE_WINDOW_SLOTS.length], p.ageYears);
+    let mB = months[(h2 >>> 3) % months.length];
+    let partB = (h2 >>> 7) % 3;
+    if (mB === mA && partB === partA) { partB = (partB + 1) % 3; }
+    if (mB === mA && partB === partA) { mB = (mB % 12) + 1; partB = 0; }
+    const slotB = loveAgeHumanizeWording(LOVE_WINDOW_SLOTS[(h2 >>> 12) % LOVE_WINDOW_SLOTS.length], p.ageYears);
+    let mAvoid = (mB % 12) + 1;
+    if (mAvoid === mA && partB === partA) mAvoid = (mAvoid % 12) + 1;
+    const partAvoid = (h3 >>> 4) % 3;
+    const dp = LOVE_NUM_PAIRS[p.dayEl];
+    const mp = LOVE_NUM_PAIRS[p.maxEl];
+    const wd = LOVE_WEEKDAYS_EN[lovePick(LOVE_GOOD_DAYS[p.dayEl], loveHash(p.seed + 3701))];
+    const tm = loveAgeHumanizeWording(lovePick(LOVE_LUCKY_TIMES, loveHash(p.seed + 4111)), p.ageYears);
+    const dist = 8 + (loveHash(p.seed + 4657) % 10);
+    const replyH = lovePick([48, 72, 96], loveHash(p.seed + 5003));
+    const backDays = lovePick([5, 7], loveHash(p.seed + 5477));
+    const gapDays = 4 + (loveHash(p.seed + 5903) % 4);
+    const w1Base = loveWindowText(mA, partA);
+    const w2Base = loveWindowText(mB, partB);
+    const avoidBase = loveWindowText(mAvoid, partAvoid);
+    return {
+      w1: w1Base + ", " + slotA, w2: w2Base + ", " + slotB, avoid: avoidBase + " or so",
+      w1Base: w1Base, w2Base: w2Base,
+      monthly: "around the " + loveOrdinal(dp[0]) + " and " + loveOrdinal(dp[1]) + " of each month",
+      monthly2: "around the " + loveOrdinal(mp[0]) + " and " + loveOrdinal(mp[1]) + " of each month",
+      weekday: wd, time: tm, dist: dist, replyH: replyH, backDays: backDays, gapDays: gapDays
+    };
+  }
 
-    const msgsB = [
-      MSG_B_POOL[(idx * 3 + 0) % MSG_B_POOL.length],
-      MSG_B_POOL[(idx * 3 + 1) % MSG_B_POOL.length],
-      MSG_B_POOL[(idx * 3 + 2) % MSG_B_POOL.length]
-    ];
-    const avoidsB = [
-      AVOID_B_POOL[(idx * 3 + 0) % AVOID_B_POOL.length],
-      AVOID_B_POOL[(idx * 3 + 1) % AVOID_B_POOL.length],
-      AVOID_B_POOL[(idx * 3 + 2) % AVOID_B_POOL.length]
-    ];
+  /* 1) Current love energy: day element x strength */
+  const LOVE_MOOD_EN = [
+  [
+      "With Wood energy running high right now, you move the moment something catches your interest. That drive is magnetic, but when you pull someone into your plan without waiting for their pace, the connection can feel one-sided.",
+      "Wood energy is pushing forward hard now, so you speak to new people first with plenty of nerve. The momentum is great, yet without leaving room for the other person to respond, interest can turn into pressure.",
+      "Wood energy is surging now, so you are quick to suggest plans and eager to take the lead. That energy wins attention — just slow down enough that the other person can say what they want too.",
+      "With Wood energy running high, you feel a pull to grow, start, and reach out first. Channel that momentum into one shared plan rather than three, and the interest lands gently.",
+      "Wood energy is balanced right now, giving you both the courage to start a conversation and the patience to wait for the other person's pace. Keep that balance and good impressions build quickly and naturally.",
+      "With Wood energy rising evenly, your learning and your relationships move at the same speed. Take it one step at a time, checking the other person's rhythm, and a good connection lasts.",
+      "Wood energy is sitting right at its sweet spot, giving you a natural balance between moving first and waiting. Trust that pace and conversations keep opening on their own.",
+      "Your Wood energy is even right now, so curiosity and patience work hand in hand. A small class or a shared hobby is a natural place for something new to begin.",
+      "Wood energy is thin right now, so you hesitate to approach first and only open up after someone reaches out two or three times. A partner who gently takes the lead suits you especially well in this period.",
+      "With Wood energy fading, fatigue arrives before motivation and you may feel lukewarm about new connections. Instead of forcing yourself out, try places with a clear purpose, like a class or a hobby group, where meeting people happens naturally.",
+      "Wood energy is slight these days, so you may feel stuck between wanting to try and hesitating to start. Let someone else suggest the first step and your interest returns.",
+      "With Wood energy running low, the urge to grow feels quiet and plans take longer to form. A little morning walk and one small decision can coax the spark back."
+    ],
+  [
+      "Fire energy is blazing now, so your feelings show on your face and in your words, and affection rises fast. The key is adjusting the pace so a spark that started brightly does not burn out.",
+      "Fire energy is spreading brightly, so you cannot hide a crush and say it first. That honesty is charming, but leave time for the other person to catch up and it lasts longer.",
+      "Fire energy is blazing, and your feelings show before you can think twice. That brightness draws people in — give a beat for the other person's warmth to catch up.",
+      "With Fire energy rising fast, you say what you feel with real enthusiasm. It is charming; just remember that a steady flame feels safer than a sudden flare.",
+      "Fire energy is glowing softly now, so expression and restraint are mixed just right: you share warmth and still read the other person's reaction.",
+      "With Fire energy rising evenly, the temperature of your conversations is warm and people approach you first. Add a little more laughter and eye contact and a connection draws close quickly.",
+      "Fire energy is glowing evenly, so you express affection warmly without overpowering anyone. This is a good stretch for honest, gentle conversations.",
+      "Your Fire energy is balanced right now, letting you share joy easily and read the mood at the same time. Make room for dinner or a walk in good company.",
+      "Fire energy is low now, so expressing feelings takes time and a lukewarm response can make you lose heart fast. Staying near warm-hearted people replenishes your heat and keeps a connection alive.",
+      "Since Fire energy is thin right now, things feel less exciting than you hoped and interest fades easily. Seeing each other briefly but often keeps the temperature steady.",
+      "Fire energy is running low, so the heart that usually leaps now takes time to warm. Keep close to cheerful people and your own light comes back.",
+      "With Fire energy dim, you may feel less excited than usual and slow to show affection. Short, frequent moments together keep the ember alive."
+    ],
+  [
+      "Earth energy is thick now, so your everyday standards are firm and you choose carefully who stays close for long. Just do not insist on stability alone, or the room for new connections narrows.",
+      "Earth energy is sitting heavy right now, so you take a long time to let people in and rarely reopen once closed. Allow yourself to say yes to one small, low-stakes plan.",
+      "Earth energy is heavy now, so you value steadiness and like to know where things stand. That reliability is attractive, as long as you leave a little room for surprise.",
+      "With Earth energy thick, you take responsibilities seriously and rarely change your mind quickly. Let one small plan shift without worry and the mood loosens.",
+      "Earth energy is settled and balanced now, giving you the skill to bridge stability and change. You build trust well, and once you open your heart it lasts.",
+      "With Earth energy evenly grounded, you have a warmth that puts people beside you at ease. Slow, steady relationships suit you best.",
+      "Earth energy is centered, giving you a calm, comforting presence. People relax around you, and slow, honest trust builds without effort.",
+      "With Earth energy settled evenly, you handle everyday matters gracefully and make others feel safe. A simple meal or a quiet walk is where your charm shows most.",
+      "Earth energy is thin right now, so it is hard to keep the center of a relationship and easy to be swept up in the other person's schedule. Set your own daily rhythm first and the connection will not wobble.",
+      "With Earth energy weakened, your heart sways easily and small remarks make you want to close a relationship. Delaying decisions by a day supports that weak energy.",
+      "Earth energy is thin now, so you may feel ungrounded and easily swayed by other people's schedules. Anchor your day with one small routine of your own.",
+      "With Earth energy weak, little comments can unsettle you more than they should. Keep your evenings slow and your decisions small until the steadiness returns."
+    ],
+  [
+      "Metal energy is sharp now, so you draw clear lines and judge by principle. That decisiveness is attractive, but scoring someone too closely on a first meeting puts them on edge.",
+      "Metal energy is running straight now, so you know what you like and say no quickly. Wrap that honesty in a softer tone and trust builds fast.",
+      "Metal energy is cutting clean now, so you know exactly what you want and what you will not accept. That clarity is magnetic — soften the delivery and it becomes trust.",
+      "With Metal energy sharp, you speak plainly and value promises that are kept. Be generous with one small compliment and people stop holding back.",
+      "Metal energy is evenly polished now, so your taste and standards are clear while you can let a small flaw go gently. Neat connections stay near you naturally.",
+      "With Metal energy settled, your conversations are crisp and trustworthy. Meeting in a tidy place keeps a good impression going cleanly.",
+      "Metal energy is polished, so your taste is clear without being rigid. You appreciate quality and still forgive small imperfections, which draws tidy, dependable people.",
+      "With Metal energy balanced, your words are crisp and fair. A well-kept cafe and a simple plan show off your easy elegance.",
+      "Metal energy is weak right now, so you struggle to say no and the boundary of a relationship blurs. You need to write a line like 'this weekend is my own time' out loud.",
+      "With Metal energy thinning, you accept plans you do not really want and later feel drained enough to go quiet. Try postponing one burdensome invitation.",
+      "Metal energy is low, so saying no feels awkward and boundaries blur. Set one clear, kind limit this week and notice how much lighter you feel.",
+      "With Metal energy thin, you may say yes to plans you do not want and feel drained later. Give yourself permission to decline one thing without apology."
+    ],
+  [
+      "Water energy is pooling deep now, so thought and intuition are sharp and you turn over a single remark for a long time. To keep imagination from building worries, practice saying what you noticed out loud and checking it.",
+      "As Water energy deepens, your heart grows delicate: you remember kind words long, but small remarks sink you easily. Ask once before deciding anything alone.",
+      "Water energy is deep now, so you sense every undercurrent in a conversation. That intuition is a gift — just say your thoughts out loud instead of turning them over alone.",
+      "With Water energy surging, feelings run deep and memories stay vivid. Share one honest sentence with a trusted person and the tide eases.",
+      "Water energy is flowing clear now, so you read feelings deeply yet know how to let them pass. Leaving room in a conversation draws good connections to you for longer.",
+      "With Water energy flowing evenly, you read people's moods well and make them comfortable. Waiting for them to speak without hurrying is your greatest charm.",
+      "Water energy is flowing evenly, so you read people's moods well and stay steady in them. A quiet conversation by the window is where you shine.",
+      "With Water energy calm and clear, you feel deeply without drowning in it. Let someone in slowly and they find your presence soothing.",
+      "Water energy is dry right now, so there is too little time to sort out your mind and small things tire you. Twenty quiet minutes alone each day brings back the energy to meet people.",
+      "With Water energy thin, your thoughts go in circles and the same worry repeats. Putting the phone down for ten quiet minutes before bed clears your head.",
+      "Water energy is drying up, so your mind feels crowded and small things wear you out. Twenty quiet minutes alone will do more for you than another plan.",
+      "With Water energy low, worries circle and sleep feels light. Put your phone away early, take a warm shower, and let your thoughts settle."
+    ]
+  ];
+  const LOVE_MAX_EN = [
+  [
+      "Your strongest energy is also {x}, the same current as your day element, so the key is pacing yourself so the momentum does not tip to one side.",
+      "Because your strongest energy is {x} like your day element, confidence runs high, but listening to another opinion is where balance is decided.",
+      "With {x} doubling up as both your strongest energy and your day element, you trust your own read quickly; letting another view in is what keeps it balanced.",
+      "Your strongest element is {x}, matching your day element — a strong inner compass, as long as you do not rush your own pace.",
+      "Because {x} doubles your strongest and day energy, you lean on your own judgment; check in with one other voice to stay even."
+    ],
+  [
+      "Your strongest energy is {x}, the energy of outward expression, so your presence reaches people through words and actions first.",
+      "Your strongest energy is {x}, which pushes ideas outward, so affection shows in your words and face before you say it.",
+      "Your strongest energy is {x}, the outward-moving current, so you make an impression through speech and gesture before anything else.",
+      "Your strongest energy is {x}, the force that sends feelings outward, so your face and voice do the talking before you think.",
+      "With {x} as your strongest current, warmth and ideas move outward fast; let a pause make them land."
+    ],
+  [
+      "Your strongest energy is {x}, which deals with reality and results, so you tend to check someone's practical sense and life details carefully.",
+      "Because your strongest energy is {x}, even in dating you want to confirm practical plans and outcomes first.",
+      "Your strongest energy is {x}, the current of real-world results, so you notice quickly whether someone's daily life adds up.",
+      "Your strongest energy is {x}, the current of everyday reality, so you notice quickly whether words and actions line up.",
+      "Since {x} is your strongest energy, you feel safest when plans and effort turn into something you can see."
+    ],
+  [
+      "Your strongest energy is {x}, the energy that disciplines you, so responsibility leads and you keep promises and rules in a relationship too.",
+      "Your strongest energy is {x}, so you quietly expect others to hold the same standards you hold yourself to.",
+      "Your strongest energy is {x}, the current that keeps you in line, so duty comes first and you want clear rules even in love.",
+      "Your strongest energy is {x}, the energy of discipline, so you keep your own standards high and expect reliability in return.",
+      "With {x} strongest in your chart, routines and promises matter; a little flexibility keeps warmth from turning to rules."
+    ],
+  [
+      "Your strongest energy is {x}, the energy that supports you, so your learning and thought run deep and your heart is warm, though decisions come slowly.",
+      "Your strongest energy is {x}, so you consider others' circumstances first but tend to put your own feelings last.",
+      "Your strongest energy is {x}, the current that supports you, so you think and care deeply and take your time deciding.",
+      "Your strongest energy is {x}, the current that nourishes you, so you think deeply and care quietly before showing it.",
+      "Because {x} is strongest and it feeds you, patience and warmth come easily; deciding faster keeps chances from slipping."
+    ]
+  ];
+  const LOVE_MIN_EN = [
+  [
+      "Your weakest energy is {y}, the same current as your day element, so when it runs thin you doubt yourself easily; rest first when you feel shaky.",
+      "Weak {y} overlapping your day element means that on low-energy days a small remark can sting more than it should.",
+      "Your weakest energy is {y}, the same current as your day element, so when it dips you second-guess yourself; rest first.",
+      "Your weakest energy is {y}, the same as your day element, so your confidence dips when it runs low — rest is not laziness, it is maintenance.",
+      "With {y} weak and tied to your day element, you feel a passing remark longer than others do; give yourself a day before responding."
+    ],
+  [
+      "Your weakest energy is {y}, the energy of expression, so you feel plenty but cannot quite put it into words and get misread.",
+      "With {y} as your weakest energy, showing affection takes time and you end up wishing the other person would notice first.",
+      "Your weakest energy is {y}, the current of expression, so the feeling is there but words come late and misunderstanding follows.",
+      "Your weakest energy is {y}, the current of expression, so the feeling is strong while the words arrive late; write one line first and send it.",
+      "With {y} as your weakest energy, saying it is harder than feeling it; a simple text clears more than a perfect speech."
+    ],
+  [
+      "Your weakest energy is {y}, the energy of practical reality, so the longer a relationship goes the more you may ask the other person to meet practical terms.",
+      "With {y} as your weakest energy, you tend to carry dating costs and schedules alone and wear yourself out.",
+      "Your weakest energy is {y}, the current of practical matters, so the longer you date the more you want reality to line up your way.",
+      "Your weakest energy is {y}, the energy of practical matters, so schedules and shared costs can quietly wear you down; split them early.",
+      "With {y} weakest, you tend to handle everyday logistics alone; say one practical wish out loud this week."
+    ],
+  [
+      "Your weakest energy is {y}, the energy that sets boundaries, so meeting times and personal lines are easy to blur.",
+      "With {y} as your weakest energy, you may miss the line another person drew and move too close, or pull away too far.",
+      "Your weakest energy is {y}, the current of boundaries, so timing and personal lines blur easily.",
+      "Your weakest energy is {y}, the energy of lines and limits, so it is easy to drift too close or pull too far away; name your time.",
+      "With {y} as your weakest energy, boundaries blur without you noticing; pick one clear line and keep it kindly."
+    ],
+  [
+      "Your weakest energy is {y}, the energy that cares for you, so after pouring energy into a relationship, recovery takes a long time.",
+      "With {y} as your weakest energy, after spending energy on messages you crave time alone.",
+      "Your weakest energy is {y}, the current of self-care, so after giving energy to a relationship you need a long time to recover.",
+      "Your weakest energy is {y}, the energy that looks after you, so after giving a lot to others you need real quiet to recover.",
+      "With {y} weakest in your chart, your reserves empty faster than you think; plan a slow evening before you need it."
+    ]
+  ];
+  const LOVE_ENERGY_ACT_EN = [
+    "This {wd}, take twenty minutes in the {time} to browse a neighborhood bookstore. The taste you show in picking a book becomes the topic of your next meeting.",
+    "This {wd}, take a fifteen-minute walk after dinner. Walking evens out your energy and brings back the name of the person you met that day.",
+    "For five minutes before bed each night, jot down one moment your heart moved today. That one line gets used as it is in your next conversation.",
+    "This {wd} in the {time}, put your phone down for thirty minutes and play three favorite songs in a row. You will head out to meet people with a softer face.",
+    "Twice a month on a {wd} afternoon, walk a street you have never taken. A new road becomes a passage that calls a new connection.",
+    "This weekend, write in a journal for thirty minutes in the {time}. Three moments your heart moved lately become topics for your next meeting.",
+    "Starting tonight, write two questions you want to ask the person you will meet tomorrow. Conversation becomes far more natural.",
+    "This {wd} around lunch, loop one block down a street you usually skip. You start to see spots in your own neighborhood where new people show up.",
+    "Write down three moments you laughed this past week. That list is your charm, exactly as it is.",
+    "This {wd} in the {time}, sip a favorite tea slowly and settle your mind. When hurry clears, your eyes open to people around you.",
+    "Pick one place nearby you have never entered and spend ten minutes there on {wd}. Novelty rubs off on your face.",
+    "Before bed, name three people you were glad to see today. Gratitude practice makes you easier to approach.",
+    "On {wd} {time}, clear one small clutter spot at home. A tidy corner quietly steadies how you meet people.",
+    "Take a different route home twice this week. Small changes in direction loosen the way you start conversations.",
+    "Spend twenty minutes on {wd} {time} with a hobby you genuinely enjoy. Talking about it later comes out with real sparkle."
+  ];
 
-    DICT_B_60[gShort] = {
-      index: idx,
-      rhythmName: rhythmName,
-      soft: "Following your " + rhythmName + " (" + elemArticle + elem + " tone) pattern, choosing a calm, unhurried rhythm over rushing words creates far more room for genuine chemistry.",
-      eyeFemale: "Pay attention to men who share your everyday standards—someone who felt quiet or reserved at first may hold the dependable warmth you actually want.",
-      eyeMale: "Pay attention to women who share your everyday standards—someone who felt quiet or reserved at first may hold the dependable warmth you actually want.",
-      partnerFemale: "A natural match for you is " + pbF + ". " + pbW,
-      partnerMale: "A natural match for you is " + pbM + ". " + pbW,
-      place: "A comfortable setting to meet is " + plb.place + ". " + plb.why,
-      msgs: msgsB,
-      avoids: avoidsB,
-      sumEnergy: "Summary: Protect a calm conversation pace and look past surface impressions.",
-      sumMatch: "Summary: Meet at " + plb.place + " where grounded habits and real talk come naturally.",
-      sumStance: "Summary: Take a step closer when mutual check-ins and easy conversation continue.",
-      sumAction: "Summary: Send a warm, simple message and skip hasty assumptions or nudging.",
-      sheetEnergy: "Use an unhurried tone and watch for quiet reliability beneath first impressions.",
-      sheetMatchFemale: "A natural match for you is " + pbF + ". Have an easy chat at " + plb.place + ".",
-      sheetMatchMale: "A natural match for you is " + pbM + ". Have an easy chat at " + plb.place + ".",
-      sheetStance: "Step forward when warmth is mutual; hold steady when hesitation lingers."
+  /* 2) When a connection draws near */
+  const LOVE_TIMING_W1_EN = [
+    "The first window, when the door of connection opens widest, is {w1}. Around then, unfamiliar places, gatherings, and introductions feel lighter than usual.",
+    "{w1} is when conversation with someone new is most likely to keep going. Keep that weekend free in advance.",
+    "Your first golden window is {w1}. You find yourself greeting even the connections you would normally walk past.",
+    "{w1} is when a new connection reaches out to you first. If an invitation comes, do not decline; show your face at least once.",
+    "The first opening is {w1}. Around then, send a message to someone you have not talked to in a while and ask how they are.",
+    "{w1} is a time when your heart is more open than usual. Step into an unfamiliar place once and an unexpected connection may be waiting.",
+    "The seeds of a connection fall around {w1}. Do not wave off even small plans you make around then.",
+    "{w1} is when the gate of conversation opens wide. Even a casual gathering is worth showing up to without pressure.",
+    "Around {w1}, strangers feel easier to talk to. Start one small conversation with someone new that week.",
+    "{w1} is the first opening of the year for you. Say yes to one invitation you would normally think twice about.",
+    "If someone asks you out around {w1}, accept. The season is on your side.",
+    "{w1} is a good stretch for saying yes to plans. One small yes opens the whole month."
+  ];
+  const LOVE_TIMING_W2_EN = [
+    "The second window is {w2}. A connection you brushed past in the first window tends to pick up again then.",
+    "{w2} is when a second plan with someone you met once falls into place naturally.",
+    "The time a missed connection revives is {w2}. It is a good moment to scroll back through old contacts.",
+    "{w2} is when someone you already know looks different. Pay attention to a friend's introduction or a gathering once more.",
+    "The second opening is {w2}. Reach out lightly to someone you only felt a spark with before.",
+    "{w2} is when an old connection warms up again. Think of one name you had forgotten.",
+    "Connections reconnect around {w2}. When a friend mentions an introduction, listen with interest.",
+    "{w2} is an especially good moment for a second meeting. Fill in what fell short the first time.",
+    "A second chance opens around {w2}. Send a light hello to someone you liked but left hanging.",
+    "{w2} is when an old name feels warm again. Pick one contact and ask how they have been.",
+    "Around {w2}, a second meeting carries more weight than a new one. Go back to someone you already liked.",
+    "{w2} brings a quiet second chance. A light follow-up from you can turn into a real date.",
+    "Around {w2}, returning to someone familiar beats chasing someone new. Send one easy hello.",
+    "{w2} is made for a low-key second meeting. Suggest something simple and unhurried."
+  ];
+  const LOVE_TIMING_MONTHLY_EN = [
+  "If you miss the window, remember {monthly}. The plan you set on a {wd} {time} works out especially well.",
+  "The recurring good days are {monthly}, and the second stream is {monthly2}. A {wd} {time} is the best of all.",
+  "Small openings appear {monthly}. On that day, deliberately put one light plan on your {wd} {time}.",
+  "Short talks linger longer {monthly}. Sending a message first on a {wd} {time} also works well.",
+  "The monthly opening repeats {monthly}. A {wd} {time} plan sits right inside it.",
+  "Keep {monthly} in mind; the same goes for {monthly2}. A {wd} {time} works especially well.",
+  "A small door opens {monthly}, with a second at {monthly2}. Pick a {wd} {time} for it.",
+  "When the window feels far, {monthly} and {monthly2} are your steady openings. A {wd} {time} is a good bet."
+  ];
+  const LOVE_TIMING_TIP_EN = [
+    [
+      "With strong energy, you do better speaking first in this period. If there is no reply within {replyH} hours, do not push; wait {backDays} days.",
+      "With strong energy, in this period you are drawn to people you meet directly more than through introductions. Cut the first chat at ten minutes and send a light hello within {replyH} hours.",
+      "With strong energy, the lead can tip too far to one side around now. For your {wd} plan, let the other person choose the place.",
+      "With strong energy, you lean toward one person quickly in this period. Watch for two months and hold back an impulsive confession.",
+      "With strong energy, moving first too fast leaves the other person behind. After one message, count their pace instead.",
+      "With strong energy, you stand out at gatherings in this period. Collect only two contacts and leave the rest for after {wd}.",
+      "With strong energy, you may settle on one person too fast around now. Give it two months before calling it serious.",
+      "With strong energy, you tend to steer the conversation. Ask one open question and let the answer run for a minute.",
+      "With strong energy, this is a period for short, direct invitations. Say the day and place plainly and leave the rest to them.",
+      "With strong energy, you may feel like you are carrying the whole conversation. Let one silence sit for five seconds before filling it."
+    ],
+    [
+      "With balanced energy, introductions and gatherings may overlap around now, so choose the person you meet at the second one rather than the first.",
+      "With balanced energy, messages can arrive from two places at once in this period. Compare faces at a {gapDays}-day interval rather than rushing.",
+      "With balanced energy, your options widen around now. Remember the person who replies within {replyH} hours.",
+      "With balanced energy, experience both people's daily rhythms once before your heart tips to one side.",
+      "With balanced energy, plans pile up around now. Keep only one for a {wd} and move the rest to next week.",
+      "With balanced energy, you can trust your sense in this period, but judge by how you feel at the third meeting rather than the first impression.",
+      "With balanced energy, two good options may appear around now. Notice which one makes you feel calmer after you text.",
+      "With balanced energy, invitations stack up in this period. Pick the one you would keep even if you were tired.",
+      "With balanced energy, your first instinct about people is usually right this period. Notice how you feel an hour after each conversation.",
+      "With balanced energy, you give and take comfortably. One small favor from them is a good excuse to ask for a second meeting."
+    ],
+    [
+      "With softer energy, invitations increase around now, and the person who smiles at you first at that gathering is a good connection. Do not miss someone who approaches you first.",
+      "With softer energy, you do better moving with a friend in this period than going alone. Bring company to a {wd} gathering.",
+      "With softer energy, it is easy to let messages slip around now. Simply replying within {replyH} hours keeps a good connection going.",
+      "With softer energy, your heart shrinks easily in this period. Rather than forcing brightness, staying beside someone comfortable is enough.",
+      "With softer energy, introductions feel burdensome around now. Keep it to a short coffee.",
+      "With softer energy, small kindnesses feel large in this period. Put your thanks into words one more time.",
+      "With softer energy, you may talk yourself out of a good invitation around now. Accept first, worry later.",
+      "With softer energy, a familiar face is a better bridge than a stranger in this period. Ask a friend to introduce you.",
+      "With softer energy, you may want to stay home in this period. Go to one gathering for just forty minutes; that is enough.",
+      "With softer energy, a gentle message from you carries real warmth now. Send one to the person who made you feel easy last time."
+    ]
+  ];
+  const LOVE_TIMING_AVOID_EN = [
+    "Around {avoid}, the current is unsettled, so do not rush a confession or a big promise. In this stretch, tidy your own schedule rather than chasing replies.",
+    "Around {avoid}, do not force a decision; push a meeting back a week. Leave that weekend open for time alone to settle.",
+    "When the energy thins around {avoid}, do not seek an introduction or rush a confession. Leave {replyH} hours between messages and continue slowly.",
+    "{avoid} is a time when feelings run ahead and small words turn into arguments, so move any important talk to the following week.",
+    "Around {avoid}, judgment can cloud. Do not take their words at face value; check again {backDays} days later.",
+    "Around {avoid} you tire easily. Rest at home and refill your energy rather than making heavy plans.",
+    "Old misunderstandings can surface around {avoid}. It is better not to bring up past matters in that period.",
+    "Around {avoid}, disappointment can arrive before expectation, so do not pin big hopes on a new connection; watch it lightly.",
+    "Around {avoid}, old worries resurface. Do not make a decision about anyone in that stretch; give it a week.",
+    "{avoid} is a restless window. Keep plans simple and leave anything emotional for later."
+  ];
+
+  /* 3) The partner who draws you in and where to meet */
+  const LOVE_PARTNER_EN = [
+  [
+      "Their eyes change when they talk about learning something or starting something new. They speak quickly, write plans down on paper, and enjoy dates that move the body, like hiking or a morning run.",
+      "They take joy in learning new things and look up places to go before you do. Conversation picks up speed, and their many interests keep date ideas coming.",
+      "They light up around a new project or a class they just joined. They are curious first and cautious second, and they like a date that teaches you both something.",
+      "They have a list of places they want to see and add to it often. They ask questions as naturally as breathing and make you want to try things you had put off.",
+      "They believe people keep growing and you can feel it in how they talk about their plans. They walk quickly, read on the train, and suggest a trip for a third date.",
+      "They keep a running list of books, classes, and places to try and talk about them with bright eyes. They grow a little every month and enjoy company that grows with them.",
+      "They ask questions because they are genuinely curious, not to be polite. They walk briskly, notice new openings in town, and love a date that leaves you both knowing something new."
+    ],
+  [
+      "They laugh loudly and show feelings honestly. They gesture a lot when talking and naturally become the one who lifts the mood in a crowd. They enjoy taking photos and hunting for good restaurants.",
+      "You can read their likes and dislikes right on their face. Being with them lifts your energy, and they love finding a good place and taking you along.",
+      "They say what they feel right away and laugh with their whole face. They get excited about a good meal or a live show and pull you into the fun.",
+      "They warm a room the moment they walk in. They tell stories with their hands and eyes, and they remember to include everyone at the table.",
+      "They are easy to laugh and quick to say they like something. They plan surprises on ordinary days and take photos so the memory stays.",
+      "They are the first to laugh and the first to say they missed you. Their feelings are easy to read, and a simple dinner with them turns into a night that feels shorter than it is.",
+      "They speak with energy and their face tells the whole story. They like trying a new spot with you and will happily spend an afternoon making a small plan feel special."
+    ],
+  [
+      "They arrive five minutes early and wait. They speak slowly, talk comfortably about steady things like managing a home or saving, and enjoy a weekend daytime walk and a favorite local restaurant.",
+      "They dress comfortably, speak slowly, and keep going back to the same restaurant for years. They are clear about money and steady in daily life, so you feel at ease beside them.",
+      "They are the person who remembers your usual order. They like quiet routines, a home-cooked meal or a long walk on Sunday, and they never rush a decision.",
+      "They are calm in a way that steadies the people around them. They keep a tidy home, save a little every month, and show up when they say they will.",
+      "They speak of small things with care, like your commute or how you slept. They prefer a long dinner at home to a loud party and value reliability above romance.",
+      "They are unhurried and quietly attentive, remembering how you take your coffee and when you have a long day. They keep a calm home and show love through small, steady things.",
+      "They like a slow weekend morning, a familiar restaurant, and a conversation with no rush. You can count on them, and that calm makes everything around them feel easier."
+    ],
+  [
+      "They dress neatly and speak briefly and clearly. They keep appointments precisely, and conversation feels easy in a tidy space. They enjoy exhibitions and clean dessert cafes.",
+      "Their words and plans are crisp, and they draw clear lines. They are punctual and particular in taste, so walking beside them makes the world feel tidier.",
+      "They are organized, punctual, and direct in a kind way. They appreciate good design and a well-kept cafe, and they mean exactly what they say.",
+      "They keep their promises and their space in order. They notice quality in small things, like a good pen or a well-made cup, and they respect your time.",
+      "They have clear taste in clothes, food, and people. They dislike drama, say thank you precisely, and close plans with a firm yes or a clear no.",
+      "They are neat in dress and exact in speech, and their yes and no are easy to trust. They notice good craftsmanship and keep their word without making a fuss.",
+      "They plan ahead, arrive on time, and appreciate a clean table and a clear schedule. Their restraint can look cool at first, but their consistency feels like safety."
+    ],
+  [
+      "They say little, but a word they once offered stays with you. They hold eye contact well and enjoy books or films that give you something to think about. They suit a night walk or a place with quiet music.",
+      "They are quiet, yet they listen to the end and remember what you said for a long time. They like late evening walks and quiet music and keep close without many words.",
+      "They notice what you did not say. They prefer a slow talk over a loud party and a late walk along the water, and they open up once they trust you.",
+      "They are hard to read at first and then surprisingly warm. They like rain, old films, and long talks that last past midnight.",
+      "They take their time and miss nothing. They ask how you really feel, remember the answer, and would rather sit quietly with you than fill the silence.",
+      "They are quiet at first, watching more than they speak, and then ask the one question you have been waiting for. They remember details for years and prefer depth to noise.",
+      "They listen with their whole attention and enjoy a slow walk, rain on the window, and a film neither of you has seen. Once they trust you, they are steady as a tide."
+    ]
+  ];
+  const LOVE_PARTNER_SHORT_EN = [
+  [
+      "someone who learns and moves",
+      "someone growing",
+      "someone curious",
+      "someone always learning",
+      "someone curious and growing",
+      "someone who loves to learn"
+    ],
+  [
+      "someone openly expressive",
+      "someone with a big laugh",
+      "someone bright-eyed",
+      "someone warm and direct",
+      "someone warm and lively",
+      "someone with an easy laugh"
+    ],
+  [
+      "someone who arrives early",
+      "someone slow and steady",
+      "someone grounded",
+      "someone dependable",
+      "someone calm and steady",
+      "someone grounded and kind"
+    ],
+  [
+      "someone neat and clear",
+      "someone with crisp words",
+      "someone precise",
+      "someone well-kept",
+      "someone clear and dependable",
+      "someone neat and honest"
+    ],
+  [
+      "someone quiet who stays",
+      "someone thoughtful",
+      "someone calm",
+      "someone deep-hearted",
+      "someone deep and thoughtful",
+      "someone quiet and attentive"
+    ]
+  ];
+  const LOVE_PARTNER_HEAD_EN = [
+    "The person who draws you in is ",
+    "The one who puts you at ease is ",
+    "The connection headed your way is ",
+    "The one who stays beside you longest is ",
+    "The one your heart reaches for first is ",
+    "The one who overlaps with you like fate is ",
+    "The one who fits your pace is ",
+    "The one who shows up quietly in your life is ",
+    "The one whose rhythm matches yours is ",
+    "The one who keeps crossing your path is ",
+    "The one who feels familiar from the start is ",
+    "The one who makes ordinary days better is "
+  ];
+  const LOVE_STRENGTH_PARTNER_EN = [
+  [
+      "With strong energy, you prefer a relationship you lead rather than one being pulled along. At a first meeting, ask seven questions for every three stories of your own and a good connection lasts.",
+      "With strong energy, you easily take the lead, so at a first meeting let the other person choose the next place once.",
+      "With strong energy, you decide quickly. Hold off judgment until after your third meeting and watch how they live.",
+      "With strong energy, your expressions grow large once you like someone. Halve your pace so it does not weigh on them.",
+      "With strong energy, you are used to making decisions for both of you. For a {wd} plan, let the other person choose and watch.",
+      "With strong energy, you walk half a step ahead. Simply not cutting in before they finish a sentence raises their interest.",
+      "With strong energy, you like to have the answer ready. Leave one thing for them to teach you and the bond deepens.",
+      "With strong energy, your pace can set the whole date. Plan one slow section with nowhere to be.",
+      "With strong energy, you often set the direction without noticing. Once this month, follow their suggestion from start to finish.",
+      "With strong energy, your feelings land fast and loud. Ask one question before sharing your own opinion on a date."
+    ],
+  [
+      "With balanced energy, your charm flourishes when the lead alternates. Suggest the first plan and the second plan each once.",
+      "With balanced energy, the push and pull spacing matters. Text first, and let them set the day of the next plan.",
+      "With balanced energy, you do not tip either way, so your appeal lasts. Once a month, say something close to a confession first.",
+      "With balanced energy, you see strengths evenly. Naming what you appreciate deepens the relationship a level.",
+      "With balanced energy, either of you can lead comfortably. Still, take turns being the one who asks first.",
+      "With balanced energy, you match other people's speed well. Once a month, say lightly where you want to go and when.",
+      "With balanced energy, you keep things even without trying. Say what you felt at the last meeting and the connection sharpens.",
+      "With balanced energy, you read the room well. Still, state one preference out loud on the next date.",
+      "With balanced energy, you are comfortable either way, which makes you easy to like. Still, choose one place you really want and say so lightly.",
+      "With balanced energy, you read others well and forget your own preference. Write down one small wish before the next date."
+    ],
+  [
+      "With softer energy, an easy connection where the other person approaches first suits you. But when interest shows, answer first half the time so you do not look like the one always waiting.",
+      "With softer energy, receiving someone who approaches you comfortably is your best charm. Just do not leave all three turns to them; ask first once.",
+      "With softer energy, you think alone for a long time, so if a good person keeps in touch for more than {gapDays} days, mention it lightly to people around you.",
+      "With softer energy, your feelings do not show easily. A few more smiles carries your interest much better.",
+      "With softer energy, you tire of matching their words all the time. For your {wd} plan, name one place you want to go first.",
+      "With softer energy, you leave decisions to others. Starting with small choices makes your charm sharper.",
+      "With softer energy, you go along until you suddenly run out. Say 'not this week' once and see how relieved you feel.",
+      "With softer energy, you underestimate how much people already like you. Notice who keeps coming back.",
+      "With softer energy, you may wait to see what the other person wants first. Reply within a day and offer one simple option.",
+      "With softer energy, your interest shows quietly. A confident yes when a plan is proposed does more than you think."
+    ]
+  ];
+  const LOVE_COMPLEMENT_EN = [
+  [
+      "The Wood energy you lack is filled by your partner: someone with a habit of enjoying new things and growing a step at a time. If you see that quality at a first meeting, actively ask for a second date.",
+      "Your missing Wood current comes from the other person. Look for someone who loves learning and starts things without dragging their feet; when you spot it early, set the next date yourself.",
+      "A partner with Wood energy completes you. They are curious, always taking a class or planning a trip, and once you notice that spark, do not let the second meeting wait.",
+      "The Wood energy you lack comes from a partner who loves to learn and keeps starting small projects. When that curiosity in them makes you want to try, ask for the next date.",
+      "A partner strong in Wood fills your missing curiosity. They plan trips and sign up for classes on a whim; if you meet someone like that, let the second meeting happen soon.",
+      "A partner rich in Wood supplies the curiosity you lack. They are always enrolling, browsing, or planning a trip, so match their pace with one small new date.",
+      "The missing Wood in your chart meets its match in someone who keeps growing. They ask good questions and like learning together; when you feel that pull, ask for another meeting."
+    ],
+  [
+      "The Fire energy you lack is filled by your partner: someone bright in expression whose company lifts your energy. If you see that warmth at a first meeting, actively ask for a second date.",
+      "Your missing Fire current comes from the other person. Look for someone whose laughter rises easily and who warms the room; when you feel it, follow up while the glow is fresh.",
+      "A partner with Fire energy completes you. They say what they feel and laugh with their whole face, and if that lands on you at once, do not hesitate to plan the next meeting.",
+      "The Fire energy you lack comes from a partner who laughs easily and warms a room. When that openness makes you feel lighter, say yes to a second meeting.",
+      "A partner strong in Fire fills your missing warmth. They say what they feel without games and brighten ordinary days — keep close when you find them.",
+      "A partner warm with Fire supplies the glow you lack. Their laugh is quick and their words are open, so let their brightness lift you and plan a second date while it is fresh.",
+      "The missing Fire in your chart finds its match in someone expressive and sunny. They say what they feel plainly and bring energy to ordinary plans; keep them close."
+    ],
+  [
+      "The Earth energy you lack is filled by your partner: someone steady in daily life who keeps promises. If you see that steadiness at a first meeting, actively ask for a second date.",
+      "Your missing Earth current comes from the other person. Look for someone who arrives on time and speaks of ordinary things with ease; when you notice it, take the initiative for a second plan.",
+      "A partner with Earth energy completes you. They keep a calm routine and never treat a small promise lightly, so when that calm reaches you, lock in a second date.",
+      "The Earth energy you lack comes from a partner whose life is steady and whose word is reliable. When that calm makes you breathe easier, follow up the same day.",
+      "A partner strong in Earth fills your missing stability. They remember the small things and keep a gentle routine, so let them plan the next meal.",
+      "A partner grounded in Earth supplies the calm you lack. They keep routines and remember small promises; when you feel steadier beside them, move to the next meeting.",
+      "The missing Earth in your chart finds its match in someone practical and kind. They arrive on time and make everyday life feel easy; take the initiative when they appear."
+    ],
+  [
+      "The Metal energy you lack is filled by your partner: someone clear about principles and follow-through who earns trust. If you see that at a first meeting, actively ask for a second date.",
+      "Your missing Metal current comes from the other person. Look for someone whose words are crisp and whose yes means yes; when you catch that tone, ask for the next date without delay.",
+      "A partner with Metal energy completes you. They are punctual, tidy in speech, and clear about boundaries, so when you spot that clarity early, move the second meeting forward.",
+      "The Metal energy you lack comes from a partner who is clear, punctual, and fair. When you feel steadied by their honesty, suggest the second date right away.",
+      "A partner strong in Metal fills your missing structure. They respect time and speak straight, which makes them easy to trust — go ahead and ask again.",
+      "A partner with clear Metal supplies the structure you lack. They say what they mean and mean what they say; when that steadiness lands, ask for another date.",
+      "The missing Metal in your chart finds its match in someone neat and straightforward. They keep boundaries kindly and expect the same; trust that clarity and follow up."
+    ],
+  [
+      "The Water energy you lack is filled by your partner: someone who thinks deeply and listens to the end. If you see that at a first meeting, actively ask for a second date.",
+      "Your missing Water current comes from the other person. Look for someone who speaks little but hears everything; when you notice them listening that way, set up the next date yourself.",
+      "A partner with Water energy completes you. They are calm, thoughtful, and remember what you said days later, so when that stillness settles you, do not wait to ask again.",
+      "The Water energy you lack comes from a partner who listens deeply and speaks thoughtfully. When you feel oddly calm beside them, ask to see them again soon.",
+      "A partner strong in Water fills your missing stillness. They notice what you do not say and remember it later, so keep the conversation going.",
+      "A partner with deep Water supplies the stillness you lack. They listen without rushing and remember what matters; let their calm settle you and ask to meet again.",
+      "The missing Water in your chart finds its match in someone thoughtful and quiet. They notice what you leave unsaid and stay steady; open up a little more."
+    ]
+  ];
+  const LOVE_COMPLEMENT_SHORT_EN = [
+  [
+      "someone who learns and moves",
+      "someone growing",
+      "someone curious",
+      "someone curious",
+      "someone always learning"
+    ],
+  [
+      "someone brightly expressive",
+      "someone with warm laughter",
+      "someone who lifts your mood",
+      "someone warm and open",
+      "someone cheerful"
+    ],
+  [
+      "someone steady in daily life",
+      "someone who keeps promises",
+      "someone easygoing",
+      "someone steady",
+      "someone dependable"
+    ],
+  [
+      "someone clear about principles",
+      "someone who finishes cleanly",
+      "someone tidy in word and promise",
+      "someone clear and fair",
+      "someone punctual"
+    ],
+  [
+      "someone who listens well",
+      "someone thoughtful",
+      "someone calm",
+      "someone who listens",
+      "someone gentle"
+    ]
+  ];
+  const LOVE_VENUE_EN = [
+    [
+      { name: "the literary corner of a neighborhood bookstore", why: "your taste in books shows at once and conversation flows naturally." },
+      { name: "a greenhouse cafe at the botanical garden", why: "the greenery and the walking path loosen tension quickly." },
+      { name: "a morning riverside walkway", why: "walking side by side makes talking easy without eye contact." },
+      { name: "a neighborhood workshop table", why: "trying something new together brings out your curious side." }
+    ],
+    [
+      { name: "a sunlit window seat at a cafe", why: "in bright light your face relaxes and feelings come through clearly." },
+      { name: "the entrance of a small exhibition", why: "looking at something together makes a pause in talk feel natural." },
+      { name: "a dessert shop by the cinema", why: "movie talk is an easy way to open a first conversation." },
+      { name: "a sunny rooftop terrace", why: "open air and light make feelings come out easily." }
+    ],
+    [
+      { name: "a traditional tea house nearby", why: "the unhurried room lets you share everyday stories comfortably." },
+      { name: "a second-floor seat at a weekend bakery", why: "the regulars' atmosphere makes it feel easy." },
+      { name: "a park bench and walkway close by", why: "a short walk eases tension and conversation follows on its own." },
+      { name: "a favorite local restaurant", why: "an unpretentious table shows how someone treats everyday things." }
+    ],
+    [
+      { name: "a book cafe beside a gallery", why: "in a neat space your taste and standards show naturally." },
+      { name: "a quiet dessert cafe", why: "a tidy table keeps the shape of a conversation clean." },
+      { name: "a one-day craft workshop", why: "working with your hands reveals how someone approaches things." },
+      { name: "a quiet wine bar with a short menu", why: "a small, considered menu tells you a lot about shared taste." }
+    ],
+    [
+      { name: "a quiet cafe near the library", why: "a space where silence between words is not awkward." },
+      { name: "a riverside walk at sunset", why: "an hour when few words carry a lot." },
+      { name: "an evening bar with soft music", why: "low music fills the pauses in conversation." },
+      { name: "a lakeside bench at dusk", why: "still water makes it easy to say things that are hard to bring up." }
+    ]
+  ];
+  const LOVE_MATCH_PLACE_EN = [
+  "The place to meet is {venue}, {dist} minutes on foot. {why}",
+  "For a first date, try {venue}, {dist} minutes from home on foot. {why}",
+  "Meet at {venue}, {dist} minutes on foot. {why}",
+  "{venue} is also good, {dist} easy minutes on foot. {why}",
+  "Choose {venue}, {dist} minutes on foot. {why}",
+  "A good first spot is {venue}, about {dist} minutes away on foot. {why}",
+  "Try {venue} for the first meeting, {dist} minutes on foot. {why}",
+  "{venue}, {dist} minutes on foot, fits well. {why}"
+  ];
+  const LOVE_MATCH_TIP_EN = [
+    "Start the first meeting around {wd} {time} and keep it under 90 minutes. If a second plan lands {gapDays} days later, interest is continuing.",
+    "Meet on {wd} {time}, talk for about 80 minutes, then stand up. Keep a candidate day {gapDays} days out in mind for the next meeting.",
+    "Set the first plan for {wd} {time} and end within 100 minutes. Send a light hello on the way home and the second plan comes sooner.",
+    "Meet on {wd} {time} and part within 90 minutes to leave a little afterglow. A next plan {gapDays} days later feels natural.",
+    "At a first meeting, remember two things they like. When you meet on {wd} {time}, bring one of them up again.",
+    "For booking a plan, {wd} {time} feels lightest. While you talk, look once for the moment their face relaxes.",
+    "Splitting the first bill feels easy. Meet for about 90 minutes on {wd} {time} and share one thing you appreciated within {gapDays} days.",
+    "{wd} {time} is best at a place that is not crowded. If talk pauses, watch the view together and show you can wait comfortably.",
+    "Start the first date on {wd} {time} with a question about what they do for fun. Keep the last ten minutes free of phone glances.",
+    "When you meet on {wd} {time}, walk out together for ten minutes. Walking side by side eases people faster than sitting across a table."
+  ];
+
+  /* 4) Signs for stepping closer and for waiting */
+  const LOVE_STANCE_SIGNAL_EN = [
+    "If they ask first how you have been or bring up the next plan around {w1}, that is an open heart. Do not sit on the reply; show a date right away.",
+    "If any question is mixed into their message around {w1}, interest is growing. Suggest a light plan around then.",
+    "If they ask about your schedule first around {w1}, they have opened up. Set the second meeting {gapDays} days out at that point.",
+    "Around {w1}, look at the length of their replies. If they add a line or more to your story, that is a sign of interest.",
+    "Around {w1}, if they remember something you like and bring it up, their heart is open. Follow that thread and ask lightly about a next plan.",
+    "Around {w1}, watch their posture and gaze. If they angle toward you and listen to the end, it is fine to step closer.",
+    "If they laugh and repeat your words back around {w1}, interest is building. Send one line of thanks that day.",
+    "Around {w1}, whether they mentioned your chat to someone else is also a sign. If a mutual friend passes it on, their heart is open.",
+    "Around {w1}, if they send a photo or share something small from their day, that is interest. Answer with one of your own.",
+    "Around {w1}, a reply that comes back at the same hour on the same day is a quiet green light. Keep that rhythm.",
+    "Around {w1}, if they change their plan to fit yours, take it as a clear sign. Offer an alternative in return.",
+    "Around {w1}, if they remember a small detail from last time, they are paying attention. Note it and bring it up again."
+  ];
+  const LOVE_STANCE_REPLY_EN = [
+    "A reply within {replyH} hours after the first meeting reads as interest. If nothing comes by then, do not push; leave {backDays} days open.",
+    "Use {replyH} hours after you get home as the line. Reply inside it and suggest the next plan first; after that, hold back for {backDays} days.",
+    "The reply gap around {replyH} hours is the fork. Inside it means interest; {backDays} quiet days means respect their pace and wait.",
+    "A reply the same day or the next, at the latest within {replyH} hours, is a good sign. Past that line, wait {backDays} days.",
+    "A reply within {replyH} hours that runs long means an open heart. Short replies stretching {backDays} days mean do not suggest a plan yet.",
+    "Add one more question to a reply that arrives within {replyH} hours. If the answer returns within {replyH} hours again, ask for a second meeting.",
+    "A texting pace around {replyH} hours is good. When {backDays} days pass with no reply, leave one last message and wait.",
+    "A first reply within {replyH} hours means they remember you. If {backDays} days pass quietly, lower your pace a step.",
+    "Give the first message {replyH} hours to land. If the reply comes with a question of their own, move forward a step.",
+    "If the reply within {replyH} hours offers a reason for the delay, that is a good sign. Do not count the hours after that.",
+    "Reply within {replyH} hours and you are on the same rhythm. If {backDays} days go by with nothing, do not send a follow-up.",
+    "A short reply inside {replyH} hours is still a reply. Match its length, then ask one specific question."
+  ];
+  const LOVE_STANCE_CADENCE_EN = [
+    "Text long once rather than three or four times a day, two or three times a week. If replies gap by {backDays} days and plans slip, step back and watch for {backDays} days.",
+    "After meeting, send one thing you appreciated the same day. Long talks once or twice a week build more depth than many short texts.",
+    "A second plan within {gapDays} days and a third within two weeks after that is a natural flow. If replies break for {backDays} days at a time, slow down.",
+    "Short texts every {gapDays} days suit you better than one long talk. If they move a plan twice, leave {backDays} days open.",
+    "Set up the next plan within {gapDays} days after a meeting ends. If they postpone twice, do not text first for {backDays} days.",
+    "One long talk on the weekend and one short one on a weekday is good. If replies stop for more than {backDays} days, fill your own schedule first.",
+    "Send a light thank-you the day after meeting and ask about another plan {gapDays} days later. If all is quiet for {backDays} days or more, waiting is better.",
+    "Texting two or three times a week is enough. If they delay a reply by {backDays} days, match the same gap.",
+    "Keep the gap between meetings around {gapDays} days at first. Two dates in one week can burn the spark too fast.",
+    "After a meeting, wait a day before the next text. If their reply is quick and warm, ask for the next date within {gapDays} days.",
+    "Set the next date before you part if the mood is easy. If that feels too soon, follow up within {gapDays} days.",
+    "If they cancel once, offer a new day right away. If they cancel twice, leave the ball with them for {backDays} days."
+  ];
+
+  /* 5) Three lines to send and three habits to avoid */
+  const LOVE_MSG1_EN = [
+    "I have an errand near {venue} this {wd} {time} - if the timing works, would you like to grab tea? Reply whenever it is easy.",
+    "Could you spare a little time at {venue} around {wd} {time}? Just a short, easy chat would be nice.",
+    "I was wondering how you have been. It would be lovely to have tea at {venue} on {wd} {time} if you are free.",
+    "A nice seat opened up at {venue} lately. Would you like to go together on {wd} {time}?",
+    "I remembered our last chat. I have something to do near {venue} on {wd} {time} - would you stop by for a bit?",
+    "Hope things have felt easy lately. How about a light coffee at {venue} on {wd} {time}?",
+    "I have some business near {venue}. If {wd} {time} works for you, I would love to say a quick hello.",
+    "No special reason - you just crossed my mind. Could you do tea at {venue} on {wd} {time}?",
+    "I am heading to {venue} on {wd} {time}. Want to come along and turn it into a proper chat?",
+    "Something I saw today reminded me of you. Would {wd} {time} at {venue} work for a quick hello?",
+    "Hope your week is going gently. If you are around {venue} on {wd} {time}, I would love to say hi.",
+    "A friend recommended {venue}, and I thought of you. Shall we try it together on {wd} {time}?"
+  ];
+  const LOVE_MSG2_EN = [
+    "Something we talked about yesterday stayed with me today. If you are busy, reply whenever is easy within {replyH} hours.",
+    "One thing you mentioned last time keeps coming back to me. No rush - a reply within {replyH} hours is plenty.",
+    "How was your day? No hurry at all; reply only if it is easy within {replyH} hours.",
+    "The view from {venue} keeps coming to mind. When you have a moment, a reply within {replyH} hours would be lovely.",
+    "Our last conversation lingered longer than I expected. I know you are busy; reply when it suits you within {replyH} hours.",
+    "I have been curious how your days are going. No need to rush - a reply within {replyH} hours is fine.",
+    "That day's talk made my day lighter. Sending a thank-you hello once more.",
+    "One of the things you picked last time stayed with me. Reply within {replyH} hours whenever it is easy.",
+    "No need to write back right away. When you have {replyH} hours of breathing room, tell me how the week has been.",
+    "I keep smiling at something you said. A reply within {replyH} hours would make my day.",
+    "Hope you slept well. Whenever it is easy within {replyH} hours, let me know your week.",
+    "I tried something you once mentioned and thought of you. Tell me what you have been up to when you have a moment.",
+    "Hope the week has been kind to you. A reply inside {replyH} hours is plenty; I just wanted to say hello.",
+    "I walked past {venue} today and thought of our chat. No hurry at all - a note back within {replyH} hours would be nice."
+  ];
+  const LOVE_MSG3_EN = [
+    "How about {wd} {time} at {venue}? Just an hour, light and simple.",
+    "I would love to set the next plan for {wd} {time}. Is {venue} easy for you to reach?",
+    "I will prepare this time. Let us meet at {venue} on {wd} {time}.",
+    "Shall we meet in front of {venue} on {wd} {time}? If you are running late, just let me know.",
+    "Let us meet briefly on {wd} {time}. I will send you directions to {venue}.",
+    "How about {wd} {time} at {venue}? If it is not too hard, just tell me the date.",
+    "What about {wd} {time}? Tea at {venue} and a short walk.",
+    "Let us set the next meeting at {venue}. I will book a quiet table for {wd} {time}.",
+    "How about {wd} {time} again? {venue} this time, and I will keep it short.",
+    "I found a nice spot at {venue}. Shall we try {wd} {time}?",
+    "Let us do {wd} {time}. {venue} works for you, right?",
+    "Would {wd} {time} suit you? I will wait in front of {venue}.",
+    "Let us keep it simple: {wd} {time} at {venue}. Tell me if that day does not work.",
+    "I would like to see you again. {wd} {time} at {venue} is open on my side."
+  ];
+  const LOVE_AVOID_STRENGTH_EN = [
+    [
+      "Explaining your whole plan at a first meeting and rushing the other person to keep up",
+      "Trying to name the relationship before the third meeting just because you feel sure",
+      "Already setting next week's plan and announcing it before they have answered",
+      "Making the other person follow only the place and time you chose",
+      "Talking mostly about yourself and letting their words pass by",
+      "Confessing alone and pressing for an answer because you are impatient"
+    ],
+    [
+      "Sending message after message to chase a reply when you feel impatient",
+      "Deciding on your own and pulling back when their response feels lukewarm",
+      "Locking in a second date on the spot at the first meeting to test their interest",
+      "Assuming one side must always match the other when your paces differ",
+      "Texting heavily when your mood is up and going quiet when it dips",
+      "Taking their approach for granted and never saying thank you"
+    ],
+    [
+      "Accepting plans you do not really want and canceling on the day",
+      "Holding back affection so long that they give up on you",
+      "Never stepping forward first, however much they approach",
+      "Keeping two people half-warm because you cannot say no",
+      "Matching their words too much and then going silent when you burn out",
+      "Closing the door on a decent person early because you are not certain"
+    ]
+  ];
+  const LOVE_AVOID_ELEM_EN = [
+    "Swallowing affection and waiting until they ask a third time to show it",
+    "Keeping an upbeat face after feelings fade, then cutting contact all at once",
+    "Bringing up your own plan before their schedule and hurrying the meeting",
+    "Drawing a line from a first impression and walking past steady sincerity nearby",
+    "Putting off contact while waiting for certainty and leaving them waiting",
+    "Cutting into their words and turning every conversation back to yourself",
+    "Being so sparing with affection that they run out of patience",
+    "Reading their tone as a verdict and feeding a misunderstanding",
+    "Picking partners by too narrow a standard and missing the person right beside you",
+    "Not sorting out your own feelings after a meeting and moving to the next person",
+    "Taking their care for granted and never putting gratitude into words",
+    "Deciding alone what their silence means when they do not text",
+    "Ignoring your own daily rhythm and giving all your time to dating",
+    "Setting a plan around your own timetable without asking about theirs",
+    "Ending every conversation at your convenience and leaving the last message unanswered",
+    "Treating their kindness as a given and calling only when you need something",
+    "Assuming silence means rejection and closing the door without one question",
+    "Bringing up old arguments in the middle of a good evening",
+    "Waiting for the other person to plan everything and calling them unromantic",
+    "Comparing them to your ex out loud",
+    "Being late and acting like it does not matter"
+  ];
+  const LOVE_AVOID_CONCRETE_EN = [
+    "Not sending a thank-you or a hello until {replyH} hours have passed since the plan",
+    "Deciding it is over and giving up because a reply paused for {backDays} days",
+    "Confessing the day after a meeting or rushing to name the relationship",
+    "Asking about their past relationships at a first meeting",
+    "Planning every date cost and schedule yourself and telling them afterward",
+    "Booking a {wd} plan and changing the place only the night before",
+    "Sending a third message because they did not reply within {replyH} hours",
+    "Giving up because no second date landed within {gapDays} days",
+    "Pushing a drink and asking personal questions first at a first meeting",
+    "Commenting on their looks or status like an appraisal at a first meeting",
+    "Meeting at {venue} and talking only about yourself",
+    "Sending several long essays within {replyH} hours after a first meeting",
+    "Pushing your own taste without asking what they like",
+    "Not telling them within {replyH} hours of the plan that you will be late",
+    "Checking their phone or messages while they step away at a first meeting",
+    "Bringing up marriage or living together inside the first three dates",
+    "Talking about an ex in the first meeting without being asked",
+    "Turning every date into a job-interview style list of questions"
+  ];
+  const LOVE_PREVIEW_EN = [
+    "Your {el} energy is {str} right now. Conversation opens more easily around {wd} {time}; see the full reading for exact timing and the kind of partner headed your way.",
+    "This is a {str} {el} period. Put one light plan on your {wd} calendar and the thread of a connection shows. Dates and places unlock after checkout.",
+    "Lately your {el} energy leans {str}. Change the warmth of your phrasing and where you meet, and the flow shifts; the details continue in the full reading.",
+    "The more {str} your {el} energy, the more a small {wd} {time} plan becomes a seed. The month and place where a connection opens are in the full reading.",
+    "The {str} quality of your {el} energy is steering your social luck now. Take just one step without forcing it; timing and partner traits unlock after payment.",
+    "Your face lately carries the {str} light of {el} energy. One line you send on {wd} {time} changes the mood; the full reading opens after checkout.",
+    "In a {str} {el} period, your eye for people sharpens too. The door of connection opening on {wd} and the partner's traits are in the full reading.",
+    "Your love luck is flowing {str} on {el} energy now. A plan around the {time} opens a path; exact dates and places are in the full reading.",
+    "Before you take a step, remember your {el} energy is {str} now. A small {wd} meeting becomes a seed; the details continue after checkout.",
+    "With {el} energy {str} now, a {wd} {time} meeting stays in memory especially long. When a connection ripens and who it is are told in the full reading.",
+    "Your {el} energy is {str}, which means one honest sentence does more than ten careful ones. The timing and person to say it to are in the full reading.",
+    "Right now you carry a {str} {el} glow. A {wd} {time} hello opens a door; the map of where it leads is in the full reading.",
+    "This {str} {el} stretch rewards showing up casually. Try a {wd} {time} plan and see who reappears.",
+    "Your {el} current is {str} now, so small gestures land deeply. The full reading names the dates and the person who notices them."
+  ];
+  const LOVE_SUM_ENERGY_EN = [
+  "Summary: with {el} energy {str} now, lower your emotional temperature a notch on {wd} {time} and refill your {min} energy.",
+  "Summary: use your {str} {el} flow to set a light plan on {wd} {time} and top up your missing {min} energy in daily life.",
+  "Summary: {el} energy is {str} now, so on {wd} {time} do not hold back expression and spend twenty minutes filling your {min} energy.",
+  "Summary: while {el} runs {str}, a small plan on {wd} {time} works best — pair it with twenty minutes for your {min} energy.",
+  "Summary: your {el} current is {str}; keep {wd} {time} light and give your {min} side a little extra care.",
+  "Summary: lean on your {str} {el} mood this {wd} {time}, and make room for what your {min} energy has been missing.",
+  "Summary: with {el} {str} right now, say one warm line on {wd} {time} and restore your {min} energy in quiet moments.",
+  "Summary: {el} energy is {str}, so let {wd} {time} carry a simple plan and feed your {min} energy before the day ends.",
+  "Summary: this {str} {el} stretch favors gentle words on {wd} {time}; top up your {min} energy with a short walk or an early night.",
+  "Summary: keep your pace steady while {el} is {str} — {wd} {time} is a good moment to reach out, then refill your {min} energy."
+  ];
+  const LOVE_SUM_TIMING_EN = [
+  "Summary: {w1}, then {w2} open the door of connection, and {monthly} on a {wd} {time} is best of all.",
+  "Summary: the first window is {w1}, the second is {w2}, and set a small plan on a {wd} {time} {monthly}.",
+  "Summary: a golden window opens {w1} and {w2}, and a connection also reaches you {monthly} on a {wd} {time} in between.",
+  "Summary: watch for {w1}; if the door stays shut, {w2} brings a second opening — {monthly} at {wd} {time} is also strong.",
+  "Summary: {w1} is your first opening and {w2} your backup; a small {wd} {time} plan {monthly} adds another chance.",
+  "Summary: timing favors {w1} and again {w2}; between them, {monthly} on a {wd} {time} is worth marking.",
+  "Summary: the clearest window is {w1}, with {w2} close behind — and {monthly} at {wd} {time} gives a third opening.",
+  "Summary: put {w1} on your calendar first, {w2} second, and try {wd} {time} {monthly} for a lighter nudge.",
+  "Summary: openings cluster around {w1} and {w2}; a {wd} {time} plan {monthly} keeps the thread warm.",
+  "Summary: if you miss {w1}, {w2} opens the way again; {monthly} around {wd} {time} is a quiet extra window."
+  ];
+  const LOVE_SUM_MATCH_EN = [
+  "Summary: {short} is your best fit - meet at {venue}, {dist} minutes on foot, on {wd} {time}.",
+  "Summary: {short} suits you, so set a first date at {venue}, {dist} minutes on foot, on {wd} {time}.",
+  "Summary: your partner is {short}, and meeting at {venue} ({dist} minutes on foot) on {wd} {time} works well.",
+  "Summary: look for {short}; {venue} is an easy spot to meet, a {dist}-minute walk, {wd} {time}.",
+  "Summary: {short} pairs well with you — try {venue}, about {dist} minutes on foot, on {wd} {time}.",
+  "Summary: your best match is {short}, and {venue} on {wd} {time} (a {dist}-minute walk) sets the right tone.",
+  "Summary: a {short} partner fits your pace; keep the first meeting at {venue}, {dist} minutes on foot, {wd} {time}.",
+  "Summary: {short} is the kind of person who suits you, so choose {venue} for {wd} {time}, a short {dist}-minute walk away.",
+  "Summary: your partner shows the traits of {short}; meet at {venue}, {dist} minutes on foot, {wd} {time}.",
+  "Summary: expect someone {short} — {venue} is a comfortable meeting point on {wd} {time}, about {dist} minutes on foot."
+  ];
+  const LOVE_SUM_STANCE_EN = [
+  "Summary: a reply within {replyH} hours and a next plan within {gapDays} days are your cue to step closer; {backDays} days of silence means wait {backDays} more.",
+  "Summary: if they reply within {replyH} hours and set a next plan within {gapDays} days, step closer; {backDays} quiet days mean watch for {backDays} more.",
+  "Summary: a reply in {replyH} hours and a plan in {gapDays} days read as interest; {backDays} days or more of silence means give it {backDays} more.",
+  "Summary: reply within {replyH} hours and a follow-up plan within {gapDays} days means step forward; after {backDays} silent days, wait another {backDays}.",
+  "Summary: an answer inside {replyH} hours plus a next plan in {gapDays} days signals interest; {backDays} days with no word means pause for {backDays}.",
+  "Summary: take a reply within {replyH} hours and a plan within {gapDays} days as a green light; {backDays} days of quiet calls for {backDays} more days of patience.",
+  "Summary: if a reply arrives within {replyH} hours and a second meeting is proposed within {gapDays} days, move closer; if {backDays} days pass in silence, wait {backDays} more.",
+  "Summary: interest looks like a reply in {replyH} hours and a plan in {gapDays} days; silence lasting {backDays} days means hold off another {backDays} days.",
+  "Summary: step closer on a reply within {replyH} hours and a next plan within {gapDays} days; {backDays} unanswered days mean wait {backDays} longer.",
+  "Summary: a response within {replyH} hours and a plan within {gapDays} days are your green light; give it {backDays} quiet days, then {backDays} more before pushing."
+  ];
+  const LOVE_SUM_ACTION_EN = [
+  "Summary: set a light first plan at {venue} on {wd} {time}, and send one reply within {replyH} hours without pushing.",
+  "Summary: set a light plan at {venue} on {wd} {time} and send one grateful line within {replyH} hours.",
+  "Summary: keep the first date at {venue} on {wd} {time} under 90 minutes and reply within {replyH} hours.",
+  "Summary: keep it simple — one light plan at {venue} on {wd} {time}, one reply inside {replyH} hours.",
+  "Summary: suggest {venue} for {wd} {time}, keep the first date short, and answer within {replyH} hours.",
+  "Summary: book a brief first meeting at {venue} on {wd} {time}, then reply within {replyH} hours without overthinking it.",
+  "Summary: plan something easy at {venue} on {wd} {time}; an unhurried reply within {replyH} hours keeps it warm.",
+  "Summary: choose {venue} on {wd} {time} for a 90-minute first date at most, and write back within {replyH} hours.",
+  "Summary: keep the first plan light and close to home — {venue} on {wd} {time} — and reply inside {replyH} hours.",
+  "Summary: a short meeting at {venue} on {wd} {time} plus one calm reply within {replyH} hours is enough."
+  ];
+  const LOVE_SHEET_ENERGY_EN = [
+  "With {el} energy {str} now, your heart drifts toward {comp}. Take a twenty-minute walk on {wd} {time} to steady your rhythm, and slow down so {max} energy does not overrun you.",
+  "In this {str} {el} period, you relax beside {comp}. Walk just twenty minutes on {wd} {time} to drain the excess {max} energy.",
+  "{el} energy is {str} now. Notice {comp}, and take a twenty-minute walk on {wd} {time} to even out your energy.",
+  "Your {el} energy is {str} these days, drawing you to {comp}. A twenty-minute walk on {wd} {time} keeps {max} energy from tipping the scale.",
+  "While {el} runs {str}, {comp} feels especially soothing. Step out for twenty minutes on {wd} {time} to let {max} energy settle.",
+  "This {str} {el} season bends your heart toward {comp}; a quiet walk on {wd} {time} helps balance the strong {max} energy.",
+  "Lately {el} is {str}, so you lean toward {comp}. Make space for a twenty-minute walk on {wd} {time} and ease the pressure of {max}.",
+  "With {el} {str} right now, {comp} is where you feel at home. Use {wd} {time} for a short walk and slow the rush of {max} energy.",
+  "Because {el} is {str}, {comp} pulls at your heart. Twenty minutes outside on {wd} {time} keeps {max} energy in check.",
+  "You are in a {str} {el} stretch, and {comp} brings comfort. A twenty-minute walk on {wd} {time} gives your {max} energy room to breathe."
+  ];
+  const LOVE_SHEET_MATCH_EN = [
+  "Your partner is {short}. Meet at {venue} ({dist} minutes on foot) on {wd} {time}.",
+  "Your partner is {short}. Meet briefly at {venue} on {wd} {time}.",
+  "Set a first date with {short} at {venue} on {wd} {time}.",
+  "Look for {short}; {venue} on {wd} {time} makes an easy first meeting.",
+  "You fit well with {short} — try {venue} on {wd} {time}, about {dist} minutes on foot.",
+  "Your match is {short}; a short meeting at {venue} on {wd} {time} works nicely.",
+  "Plan something light with {short} at {venue} on {wd} {time}.",
+  "{short} suits you; {venue} ({dist} minutes on foot) on {wd} {time} is a natural spot.",
+  "The person for you is {short}. Start at {venue} on {wd} {time}.",
+  "Meet someone {short} at {venue} on {wd} {time} — keep it simple and short."
+  ];
+  const LOVE_SHEET_STANCE_EN = [
+  "A reply within {replyH} hours and a next plan within {gapDays} days are your cue to step closer; {backDays} days of silence means watch {backDays} more.",
+  "Step closer if they reply within {replyH} hours and suggest a next plan within {gapDays} days. If all is quiet for {backDays} days, wait {backDays} more.",
+  "A reply in {replyH} hours and a plan in {gapDays} days is the time to step closer; {backDays} days or more of silence means leave {backDays} days open.",
+  "If they reply within {replyH} hours and suggest a next plan within {gapDays} days, step closer; {backDays} quiet days mean wait {backDays} more.",
+  "Take a reply inside {replyH} hours and a plan inside {gapDays} days as a good sign; give {backDays} silent days another {backDays} of patience.",
+  "Reply within {replyH} hours plus a next plan within {gapDays} days means move forward; {backDays} days of silence means hold back {backDays} days.",
+  "See a reply in {replyH} hours and a plan in {gapDays} days? Step closer. {backDays} days without word? Wait {backDays} more.",
+  "Their reply within {replyH} hours and a next plan within {gapDays} days invite you closer; after {backDays} days quiet, wait {backDays} longer.",
+  "A reply inside {replyH} hours and a next date inside {gapDays} days says step closer; {backDays} quiet days say pause for {backDays}.",
+  "If a reply lands within {replyH} hours and a follow-up plan within {gapDays} days, approach; {backDays} silent days means wait {backDays} more before deciding."
+  ];
+
+  function loveFill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return map[k] === undefined ? m : map[k]; });
+  }
+  function loveWindowCache(p) {
+    if (!p.__win) p.__win = loveWindows(p);
+    return p.__win;
+  }
+
+  function loveSentenceCase(text) {
+    return String(text || "").replace(/(^|[.!?]\s+)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+
+  function buildLoveReadingEn(p) {
+    const W = loveWindowCache(p);
+    const sIdx = LOVE_STRENGTH_IDX[p.strength];
+    const h = function (salt) { return loveHash(p.seed + salt); };
+    const partnerWord = p.genderCode === "M" ? "a woman" : "a man";
+    const partnerNoun = p.genderCode === "M" ? "your female match" : "your male match";
+    const venue = lovePick(LOVE_VENUE_EN[p.dayEl], h(6101));
+    const map = {
+      x: LOVE_EL_MARK[p.maxEl], y: LOVE_EL_MARK[p.minEl],
+      wd: W.weekday, time: W.time, dist: W.dist, venue: venue.name,
+      why: venue.why.charAt(0).toUpperCase() + venue.why.slice(1),
+      w1: W.w1, w2: W.w2, avoid: W.avoid, monthly: W.monthly, monthly2: W.monthly2,
+      replyH: W.replyH, backDays: W.backDays, gapDays: W.gapDays,
+      el: LOVE_EL_MARK[p.dayEl], partner: partnerWord
+    };
+    const strWord = ["strong", "balanced", "light"][sIdx];
+    const map2 = {
+      el: LOVE_EL_MARK[p.dayEl], str: strWord, min: LOVE_EL_MARK[p.minEl], max: LOVE_EL_MARK[p.maxEl],
+      wd: W.weekday, time: W.time, dist: W.dist, venue: venue.name, replyH: W.replyH,
+      backDays: W.backDays, gapDays: W.gapDays, w1: W.w1, w2: W.w2, monthly: W.monthly,
+      noun: partnerNoun, short: lovePick(LOVE_COMPLEMENT_SHORT_EN[p.minEl], h(1307)),
+      comp: lovePick(LOVE_COMPLEMENT_SHORT_EN[p.minEl], h(2053))
+    };
+    const fill2 = function (tpl) { return loveFill(tpl, map2); };
+
+    /* 1. Energy */
+    const mood = LOVE_MOOD_EN[p.dayEl][sIdx * 4 + (h(101) % 4)];
+    const maxLine = loveFill(lovePick(LOVE_MAX_EN[p.relMax], h(211)), map);
+    const minLine = loveFill(lovePick(LOVE_MIN_EN[p.relMin], h(307)), map);
+    const energyAct = loveFill(lovePick(LOVE_ENERGY_ACT_EN, h(401)), map);
+    const summaryEnergy = fill2(lovePick(LOVE_SUM_ENERGY_EN, h(1447)));
+    /* Age-aware opening: 50-69 "Even in your middle years," / 70+ "Even in your senior years," */
+    const loveAgeYears = Number(p.ageYears) || 0;
+    const ageOpening = loveAgeYears >= 70
+      ? "Even in your senior years, "
+      : (loveAgeYears >= 50 ? "Even in your middle years, " : "");
+    const moodOpened = ageOpening ? (ageOpening + loveLowerLead(mood)) : mood;
+    const detailEnergy = moodOpened + " " + maxLine + " " + minLine + " " + energyAct;
+
+    /* 2. Timing */
+    const t1 = loveFill(lovePick(LOVE_TIMING_W1_EN, h(503)), map);
+    const t2 = loveFill(lovePick(LOVE_TIMING_W2_EN, h(601)), map);
+    const t3 = loveFill(lovePick(LOVE_TIMING_MONTHLY_EN, h(701)), map);
+    const t4 = loveFill(lovePick(LOVE_TIMING_TIP_EN[sIdx], h(733)), map);
+    const t5 = loveFill(lovePick(LOVE_TIMING_AVOID_EN, h(809)), map);
+    const summaryTiming = fill2(lovePick(LOVE_SUM_TIMING_EN, h(1531)));
+    const detailTiming = t1 + " " + t2 + " " + t3 + " " + t4 + " " + t5;
+
+    /* 3. Partner and place */
+    const pHead = lovePick(LOVE_PARTNER_HEAD_EN, h(907));
+    const partnerLine = loveAgeHumanizeWording(pHead + partnerWord + ". " + lovePick(LOVE_PARTNER_EN[p.dayEl], h(911)), p.ageYears);
+    const strengthLine = loveFill(lovePick(LOVE_STRENGTH_PARTNER_EN[sIdx], h(977)), map);
+    const compLine = loveFill(lovePick(LOVE_COMPLEMENT_EN[p.minEl], h(1203)), map);
+    const placeLine = loveFill(lovePick(LOVE_MATCH_PLACE_EN, h(1009)), map);
+    const matchTip = loveFill(lovePick(LOVE_MATCH_TIP_EN, h(1103)), map);
+    const summaryMatch = fill2(lovePick(LOVE_SUM_MATCH_EN, h(1619)));
+    const detailMatch = partnerLine + " " + strengthLine + " " + compLine + " " + placeLine + " " + matchTip;
+
+    /* 4. Signals */
+    const s1 = loveFill(lovePick(LOVE_STANCE_SIGNAL_EN, h(1201)), map);
+    const s2 = loveFill(lovePick(LOVE_STANCE_REPLY_EN, h(1301)), map);
+    const s3 = loveFill(lovePick(LOVE_STANCE_CADENCE_EN, h(1409)), map);
+    const summaryStance = fill2(lovePick(LOVE_SUM_STANCE_EN, h(1693)));
+    const detailStance = s1 + " " + s2 + " " + s3;
+
+    /* 5. Lines and habits */
+    const m1 = loveFill(lovePick(LOVE_MSG1_EN, h(1511)), map);
+    const m2 = loveFill(lovePick(LOVE_MSG2_EN, h(1601)), map);
+    const m3 = loveFill(lovePick(LOVE_MSG3_EN, h(1709)), map);
+    const a1 = lovePick(LOVE_AVOID_STRENGTH_EN[sIdx], h(1811));
+    const a2 = lovePick(LOVE_AVOID_ELEM_EN, h(1801));
+    const a3 = loveFill(lovePick(LOVE_AVOID_CONCRETE_EN, h(1901)), map);
+    const summaryAction = fill2(lovePick(LOVE_SUM_ACTION_EN, h(1747)));
+    const recommendedMessages = [m1, m2, m3];
+    const avoidActions = [a1, a2, a3];
+
+    /* One-sheet card */
+    const partnerShort = lovePick(LOVE_PARTNER_SHORT_EN[p.dayEl], h(2011));
+    map2.short = partnerShort;
+    const sheetEnergy = fill2(lovePick(LOVE_SHEET_ENERGY_EN, h(2039)));
+    const sheetMatch = fill2(lovePick(LOVE_SHEET_MATCH_EN, h(2069)));
+    const sheetStance = fill2(lovePick(LOVE_SHEET_STANCE_EN, h(2089)));
+    const previewSummaryLine = loveFill(lovePick(LOVE_PREVIEW_EN, h(2003)), map).replace("{str}", strWord);
+
+    const fix = function (t) { return loveSentenceCase(t); };
+    return {
+      summaryEnergy: fix(summaryEnergy), detailEnergy: fix(detailEnergy),
+      summaryTiming: fix(summaryTiming), detailTiming: fix(detailTiming),
+      summaryMatch: fix(summaryMatch), detailMatch: fix(detailMatch),
+      summaryStance: fix(summaryStance), detailStance: fix(detailStance),
+      summaryAction: fix(summaryAction),
+      sheetEnergyText: fix(sheetEnergy), sheetMatchText: fix(sheetMatch), sheetStanceText: fix(sheetStance),
+      recommendedMessages: recommendedMessages.map(fix), avoidActions: avoidActions.map(fix),
+      previewSummaryLine: fix(previewSummaryLine),
+      timingDisplay: W.w1
     };
   }
 
@@ -686,7 +1503,7 @@
   const PAYMENT_AMOUNT = 20;
   const DEPOSIT_BANK_INFO = "KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.)";
   const TEST_PW_PREFIX = "00";
-  const MAX_NAME_LEN = 30;
+  const MAX_NAME_LEN = 20;
 
   let currentReportData = null;
   let selectedPayMethod = "CARD";
@@ -701,21 +1518,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function isRestrictedUnder18(dateStr) {
-    if (!dateStr) return false;
-    const parts = String(dateStr).split("-").map(Number);
-    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
-    const now = new Date();
-    let age = now.getFullYear() - parts[0];
-    const curM = now.getMonth() + 1;
-    const curD = now.getDate();
-    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
-      age -= 1;
-    }
-    return age <= 17;
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function isValidCalendarDate(dateStr) {
@@ -724,9 +1528,91 @@
     const y = Number(m[1]);
     const mo = Number(m[2]);
     const da = Number(m[3]);
-    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    if (y < 1900 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
     const dt = new Date(Date.UTC(y, mo - 1, da));
     return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function getBirthDateInputError(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return "Please enter a valid birth date before previewing.";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!m) return "Please enter the birth date as year-month-day (for example, 1990-02-22).";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900) return "Please enter a birth date on or after January 1, 1900.";
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    if (!(dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da)) {
+      return "This date does not exist on the calendar. Please check your birth date.";
+    }
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (dt.getTime() > todayUtc) {
+      return "Future dates cannot be used as a birth date. Please enter today or an earlier date.";
+    }
+    return "";
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return false;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  function computeLoveAgeYears(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return 0;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  /* Age humanization: for ages 17-19 or 70+, replace day-job/commute wording
+     with neutral evening wording. Other ages (20-69) stay exactly as written. */
+  function loveAgeHumanizeWording(text, ageYears) {
+    const age = Number(ageYears) || 0;
+    if (!((age >= 17 && age <= 19) || age >= 70)) return text;
+    return String(text)
+      .replace("evening hours after work", "evening hours")
+      .replace("after work", "evening hours")
+      .replace("like your commute or how you slept", "like how your day went or how you slept")
+      .replace("your commute", "your day")
+      .replace("workday", "weekday");
+  }
+
+  function loveLowerLead(text) {
+    const s = String(text || "");
+    if (!s) return s;
+    const m = /^([A-Z][a-z]*)/.exec(s);
+    if (m && ["Wood", "Fire", "Earth", "Metal", "Water"].indexOf(m[1]) !== -1) return s;
+    return s.charAt(0).toLowerCase() + s.slice(1);
+  }
+
+  function showInputError(message) {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = message;
+    el.style.display = "block";
+  }
+
+  function clearInputError() {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = "";
+    el.style.display = "none";
   }
 
   function syncCoreFlowHeading(unlocked) {
@@ -795,12 +1681,14 @@
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
     if (messageText) {
+      showInputError(messageText);
       alert(messageText);
     }
   }
 
   function lockForRepurchase(messageText) {
     isReportUnlocked = false;
+    applyLockedSummaryHints();
     clearDetailedDOM();
     syncPaidBanner();
     syncFreePreviewVisibility();
@@ -837,56 +1725,122 @@
     return total;
   }
 
-  function buildTimingPlanEn(ganjiShort, elemName, dayCycle, seed) {
-    const dictRef = DICT_A_60[ganjiShort] || DICT_A_60["갑자"];
-    const idx = dictRef.index;
-    const win = TIMING_CANDIDATES_EN[(idx * 3 + seed) % TIMING_CANDIDATES_EN.length];
-    const openDt = new Date(win.y, win.m - 1, win.d);
-    const prevDt = new Date(openDt.getFullYear(), openDt.getMonth(), openDt.getDate() - 1);
-    const pStr = formatFullDateEn(prevDt);
-    const oStr = formatFullDateEn(openDt);
-    const elemArticle = indefiniteArticleFor(elemName);
-
-    return {
-      openDateStr: oStr,
-      summaryLine: "Summary: New connection momentum opens around " + oStr + ".",
-      detailText:
-        "Keep your everyday routine calm through " + pStr + ", with new connection momentum opening around " + oStr + ". " +
-        "Around that window, " + win.phrase + ". " +
-        "Even on the same date, " + elemArticle + elemName + "-leaning rhythm and " + indefiniteArticleFor(dictRef.rhythmName) + dictRef.rhythmName +
-        " feel the shift in their own way."
-    };
+  /* Name validation: block names with no letters (digits/symbols only) */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "Please include at least one letter in the name.";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "Please keep your name or nickname to 20 characters or fewer.";
+  const NAME_BLOCKED_ERROR = "The name contains characters or patterns that are not allowed (<, >, @, script, or an email address).";
+  const NAME_SPACES_ONLY_ERROR = "Please enter a name with at least one letter, not spaces only.";
+  const NAME_REQUIRED_ERROR = "Please enter a name or nickname.";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (trimmed === "") return raw.length > 0 ? NAME_SPACES_ONLY_ERROR : NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "Please select a valid gender from the list.";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "Please select a valid calendar type from the list.";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "Please select a valid birth time from the list.";
+    }
+    return "";
+  }
+  function releasePayButton() {
+    const btn = document.getElementById("confirmPayBtn");
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "Pay Now";
+    }
   }
 
+  function getLivePreviewMismatchMessage() {
+    if (!currentReportData) return "";
+    const liveName = (document.getElementById("userName").value || "").trim();
+    const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, document.getElementById("birthDate").value || "", document.getElementById("birthHour").value || "");
+    const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.dateStr, currentReportData.hourVal);
+    if (liveSig !== reportSig) return "Your inputs have changed. Please preview again before paying.";
+    return "";
+  }
+  function applyLockedSummaryHints() {
+    const se = document.getElementById("summaryEnergy"); if (se) se.innerText = SECTION_HINTS_EN.energy;
+    const st = document.getElementById("summaryTiming"); if (st) st.innerText = SECTION_HINTS_EN.timing;
+    const sm = document.getElementById("summaryMatch"); if (sm) sm.innerText = SECTION_HINTS_EN.match;
+    const ss = document.getElementById("summaryStance"); if (ss) ss.innerText = SECTION_HINTS_EN.stance;
+    const sa = document.getElementById("summaryAction"); if (sa) sa.innerText = SECTION_HINTS_EN.action;
+  }
+  function relockReportOnInputChange() {
+    if (!isReportUnlocked && !paidCustomerSignature) return;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    cachedPaidReportBySig = {};
+    try {
+      sessionStorage.removeItem("saju_love_en_verified_payment");
+    } catch (e) {}
+    applyLockedSummaryHints();
+    clearDetailedDOM();
+    syncPaidBanner();
+    syncFreePreviewVisibility();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+  }
   function runPreview() {
-    const rawNameInput = (document.getElementById("userName").value || "").trim();
+    const rawNameValue = document.getElementById("userName").value || "";
+    const rawNameInput = rawNameValue.trim();
     const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
     const gender = genderCode === "M" ? "Male" : "Female";
     const dateStr = document.getElementById("birthDate").value;
     const hourVal = document.getElementById("birthHour").value;
     const isHourUnknown = (hourVal === "unknown");
 
-    if (!rawNameInput && !dateStr) {
+    if (rawNameValue === "" && !dateStr) {
       clearPreviousResultOnInvalidInput("Please enter a name or nickname and select a valid birth date.");
       return;
     }
 
-    if (!rawNameInput) {
-      clearPreviousResultOnInvalidInput("Please enter a name or nickname before previewing.");
+    if (rawNameValue === "") {
+      clearPreviousResultOnInvalidInput(NAME_REQUIRED_ERROR);
       return;
     }
 
-    if (rawNameInput.length > MAX_NAME_LEN) {
-      clearPreviousResultOnInvalidInput("Please keep your name or nickname to 30 characters or fewer.");
+    const previewValidationError = getNameValidationError(rawNameValue) || getSelectValidationError();
+    if (previewValidationError) {
+      clearPreviousResultOnInvalidInput(previewValidationError);
       return;
     }
 
-    if (!dateStr || !isValidCalendarDate(dateStr)) {
-      clearPreviousResultOnInvalidInput("Please enter a valid birth date before previewing.");
+    const dateInputError = getBirthDateInputError(dateStr);
+    if (dateInputError) {
+      clearPreviousResultOnInvalidInput(dateInputError);
       return;
     }
+    clearInputError();
 
-    if (isRestrictedUnder18(dateStr)) {
+    if (isRestrictedUnder17(dateStr)) {
       currentReportData = null;
       isReportUnlocked = false;
       paidCustomerSignature = "";
@@ -896,7 +1850,7 @@
       document.getElementById("matchBadgeArea").innerHTML =
         '<div class="tag-match">Age Restriction</div>';
       document.getElementById("userSummaryTitle").innerText = rawNameInput + " (" + gender + ")";
-      document.getElementById("sajuMetaText").innerText = "Birth Date: " + dateStr + " · Restricted for 17 & under";
+      document.getElementById("sajuMetaText").innerText = "Birth Date: " + dateStr + " · Restricted under age 17";
       document.getElementById("restrictedBox").style.display = "block";
       document.getElementById("normalReportWrap").style.display = "none";
       document.getElementById("resultSection").style.display = "block";
@@ -939,44 +1893,28 @@
     const hourNum = isHourUnknown ? 6 : parseInt(hourVal, 10);
     const hourLabel = isHourUnknown ? "Birth Time: Not Set" : "Birth Time: " + CLOCK_TIMES[((hourNum % 12) + 12) % 12];
 
-    const isOddMonth = (m % 2 === 1);
-    const selectedDict = isOddMonth ? DICT_A_60 : DICT_B_60;
-    const rec = selectedDict[ganjiShort] || selectedDict["갑자"];
-
     const monthSign = ZODIAC_NAMES[(m + 1) % 12];
+    const rhythmName = DAY_RHYTHM_NAMES[dayCycle];
     const sajuText =
-      zodiac + " Year · " + monthSign + " Cycle · " + rec.rhythmName +
+      zodiac + " Year · " + monthSign + " Cycle · " + rhythmName +
       " (" + elemName + ") · " + gender + " (" + hourLabel + ")";
 
-    const genderOffset = (genderCode === "M") ? 1 : 0;
-    const hourSeed = isHourUnknown ? 3 : (hourNum + 1);
+    const yGanEn = ((cycleYear - 4) % 10 + 10) % 10;
+    const jDayEn = LOVE_JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonthEn = (d >= jDayEn) ? m : (m === 1 ? 12 : m - 1);
+    const mJiEn = solarMonthEn % 12;
+    const mGanStartEn = ((yGanEn % 5) * 2 + 2) % 10;
+    const mOffsetEn = (solarMonthEn >= 2) ? (solarMonthEn - 2) : (solarMonthEn + 10);
+    const mGanEn = (mGanStartEn + mOffsetEn) % 10;
     const nameSeed = getNameSeed(name);
-    const personalSeed = dayCycle * 7 + d * 5 + hourSeed * 11 + genderOffset * 13 + nameSeed;
-
-    const timingPlan = buildTimingPlanEn(ganjiShort, elemName, dayCycle, personalSeed);
-    const hintPool = isOddMonth ? PREVIEW_A_POOL : PREVIEW_B_POOL;
-    const previewSummaryLine = hintPool[(rec.index * 7 + d * 3 + m) % hintPool.length];
-
-    const partnerPart = (genderCode === "M") ? rec.partnerMale : rec.partnerFemale;
-    const eyePart = (genderCode === "M") ? rec.eyeMale : rec.eyeFemale;
-    const sheetMatchPart = (genderCode === "M") ? rec.sheetMatchMale : rec.sheetMatchFemale;
-
-    const summaryEnergy = rec.sumEnergy;
-    const detailEnergy = rec.soft + " " + eyePart;
-
-    const summaryTiming = timingPlan.summaryLine;
-    const detailTiming = timingPlan.detailText;
-
-    const summaryMatch = rec.sumMatch;
-    const detailMatch = partnerPart + " " + rec.place;
-
-    const summaryStance = rec.sumStance;
-    const detailStance =
-      "Around " + timingPlan.openDateStr + ", a steadier back-and-forth and easy check-ins from their side are good signs to take a small step closer. " +
-      "Bringing up future plans or shared interests naturally is another sign that comfort is building. " +
-      "When replies stretch out for days or conversations feel strained, step back and let things settle without forcing a push.";
-
-    const summaryAction = rec.sumAction;
+    const ageYears = computeLoveAgeYears(dateStr);
+    const loveProfile = loveBuildProfile({
+      y: y, m: m, d: d, yGan: yGanEn, yJi: yJi, mGan: mGanEn, mJi: mJiEn,
+      dGan: dGan, dJi: dJi, dayCycle: dayCycle, hourNum: hourNum,
+      isHourUnknown: isHourUnknown, genderCode: genderCode, nameSeed: nameSeed,
+      ageYears: ageYears
+    });
+    const loveReading = buildLoveReadingEn(loveProfile);
 
     currentReportData = {
       name: name,
@@ -987,26 +1925,26 @@
       hourVal: hourVal,
       zodiac: zodiac,
       ganjiShort: ganjiShort,
-      rhythmName: rec.rhythmName,
+      rhythmName: rhythmName,
       elemName: elemName,
       hourText: hourLabel,
       saju: sajuText,
-      previewSummaryLine: previewSummaryLine,
-      summaryEnergy: summaryEnergy,
-      detailEnergy: detailEnergy,
-      summaryTiming: summaryTiming,
-      detailTiming: detailTiming,
-      timingDisplay: timingPlan.openDateStr,
-      summaryMatch: summaryMatch,
-      detailMatch: detailMatch,
-      summaryStance: summaryStance,
-      detailStance: detailStance,
-      summaryAction: summaryAction,
-      sheetEnergyText: rec.sheetEnergy,
-      sheetMatchText: sheetMatchPart,
-      sheetStanceText: rec.sheetStance,
-      recommendedMessages: rec.msgs,
-      avoidActions: rec.avoids
+      previewSummaryLine: loveReading.previewSummaryLine,
+      summaryEnergy: loveReading.summaryEnergy,
+      detailEnergy: loveReading.detailEnergy,
+      summaryTiming: loveReading.summaryTiming,
+      detailTiming: loveReading.detailTiming,
+      timingDisplay: loveReading.timingDisplay,
+      summaryMatch: loveReading.summaryMatch,
+      detailMatch: loveReading.detailMatch,
+      summaryStance: loveReading.summaryStance,
+      detailStance: loveReading.detailStance,
+      summaryAction: loveReading.summaryAction,
+      sheetEnergyText: loveReading.sheetEnergyText,
+      sheetMatchText: loveReading.sheetMatchText,
+      sheetStanceText: loveReading.sheetStanceText,
+      recommendedMessages: loveReading.recommendedMessages,
+      avoidActions: loveReading.avoidActions
     };
 
     try {
@@ -1095,7 +2033,7 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
-    document.getElementById("oneSheetTitle").innerText = data.name + " - Love Reading One-Page Summary";
+    document.getElementById("oneSheetTitle").innerText = data.name + " - Love Reading Key Summary";
     document.getElementById("sheetEnergy").innerHTML =
       "<strong>Current Love Energy:</strong> " + escapeHtml(data.sheetEnergyText || "");
     document.getElementById("sheetTiming").innerHTML =
@@ -1149,126 +2087,816 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    let line = "";
-    let curY = y;
-
-    for (let i = 0; i < words.length; i++) {
-      const testLine = line ? (line + " " + words[i]) : words[i];
-      if (ctx.measureText(testLine).width > maxWidth && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lineHeight;
-      } else {
-        line = testLine;
+  /* ============================ 사주이모 소장용 기념품 PDF (표지 1장 + 전체 상세 풀이) ============================ */
+  var PDF_W = 1240;
+  var PDF_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_COVER_MUTED = "#7A634E";
+  var PDF_COVER_TITLE_COLOR = "#4A3321";
+  var PDF_COVER_DETAIL_COLOR = "#5C432D";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PDF_INK = "#2b231c";
+  var PDF_FONT = "Arial, 'Helvetica Neue', sans-serif";
+  var PDF_BRAND_TOP = "Saju Imo · Traditional Saju Reading";
+  var PDF_FOOTER_BRAND = "Saju Imo";
+  var PDF_DISCLAIMER = "This reading is for reference only. Please make important decisions using your own judgment.";
+  var PDF_PRODUCT_NAME = "Love Reading";
+  var PDF_FILE_LABEL = "Love Reading";
+  var PDF_FALLBACK_NAME = "Guest";
+  var PDF_SECTIONS = [
+    {
+      "title": "Current Love Energy & Flow",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryEnergy",
+          "field": "summaryEnergy"
+        },
+        {
+          "type": "detail",
+          "id": "detailEnergy",
+          "field": "detailEnergy"
+        }
+      ]
+    },
+    {
+      "title": "When a New Connection Draws Closer",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryTiming",
+          "field": "summaryTiming"
+        },
+        {
+          "type": "detail",
+          "id": "detailTiming",
+          "field": "detailTiming"
+        }
+      ]
+    },
+    {
+      "title": "Partner Traits That Fit & Places to Meet",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryMatch",
+          "field": "summaryMatch"
+        },
+        {
+          "type": "detail",
+          "id": "detailMatch",
+          "field": "detailMatch"
+        }
+      ]
+    },
+    {
+      "title": "Signals to Step Closer vs. Hold Back",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryStance",
+          "field": "summaryStance"
+        },
+        {
+          "type": "detail",
+          "id": "detailStance",
+          "field": "detailStance"
+        }
+      ]
+    },
+    {
+      "title": "Easy Conversation Starters & Habits to Avoid",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryAction",
+          "field": "summaryAction"
+        },
+        {
+          "type": "messages",
+          "id": "recommendedMessagesList",
+          "field": "recommendedMessages"
+        },
+        {
+          "type": "avoids",
+          "id": "avoidActionsList",
+          "field": "avoidActions"
+        }
+      ]
+    }
+  ];
+  var PDF_CARD_SPEC = {
+    "title": "Love Reading Key Summary",
+    "rows": [
+      {
+        "label": "Current Love Energy",
+        "kind": "field",
+        "field": "sheetEnergyText"
+      },
+      {
+        "label": "Timing Window",
+        "kind": "dom",
+        "id": "summaryTiming",
+        "field": "summaryTiming",
+        "stripPrefix": "Summary:"
+      },
+      {
+        "label": "Partner Fit & Meeting Spot",
+        "kind": "field",
+        "field": "sheetMatchText"
+      },
+      {
+        "label": "When to Step In vs. Pause",
+        "kind": "field",
+        "field": "sheetStanceText"
+      },
+      {
+        "label": "3 Starter Messages",
+        "kind": "items",
+        "id": "recommendedMessagesList",
+        "field": "recommendedMessages",
+        "numbered": true
+      },
+      {
+        "label": "3 Habits to Avoid",
+        "kind": "items",
+        "id": "avoidActionsList",
+        "field": "avoidActions",
+        "numbered": false
       }
-    }
-    if (line) {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+    ]
+  };
+  var PDF_MARGIN_X = 96;
+  var PDF_BODY_TOP = 128;
+  var PDF_BODY_BOTTOM = 1592;
+  var PDF_DISCLAIMER_Y = 1622;
+  var PDF_FOOTER_RULE_Y = 1640;
+  var PDF_FOOTER_TEXT_Y = 1666;
+  var PDF_NO_LINE_START = "、。，．・：；？！,.;:!?)]}）］｝〕〉》」』】”’";
+  var PDF_NO_LINE_END = "([{（［｛〔〈《「『【“‘";
+  var PDF_HEADING_STYLE = { font: "bold 33px " + PDF_FONT, lh: 46, color: PDF_BROWN, spaceBefore: 28, spaceAfter: 8 };
+  var PDF_SUMMARY_STYLE = { font: "bold 24px " + PDF_FONT, lh: 36, color: "#735538", spaceBefore: 0, spaceAfter: 6 };
+  var PDF_DETAIL_STYLE = { font: "25px " + PDF_FONT, lh: 39, color: PDF_INK, spaceBefore: 0, spaceAfter: 12 };
+  var PDF_MSGITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_BULLETITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDLABEL_STYLE = { font: "bold 23px " + PDF_FONT, lh: 34, color: PDF_BROWN, spaceBefore: 10, spaceAfter: 2 };
+  var PDF_CARDTEXT_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDITEM_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 6 };
+
+  function pdfPad2(n) {
+    return (n < 10 ? "0" : "") + n;
   }
 
-  function renderLoveSummaryCardToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  function pdfCoverDateText(d) {
+    var h = d.getHours(); var ap = h < 12 ? "AM" : "PM"; var h12 = h % 12; if (h12 === 0) h12 = 12; return "Reading Date · " + PDF_MONTHS_EN[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12 + ":" + pdfPad2(d.getMinutes()) + " " + ap;
+  }
 
-    const ctx = canvas.getContext("2d");
+  function pdfFooterDateText(d) {
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  function pdfCoverTitle(name) {
+    return name + "'s " + PDF_PRODUCT_NAME;
+  }
+
+  function pdfCoverBirthText(data) {
+    var p = pdfParseDateStr(data); if (p) return "Born " + PDF_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y; return "Born " + pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+  }
+
+  function pdfCoverDedication1(name) {
+    return "This reading was crafted exclusively for " + name + ".";
+  }
+
+  function pdfCoverDedication2(name) {
+    return "Please treasure it for years to come.";
+  }
+
+  function pdfParseDateStr(data) {
+    var ds = pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds);
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCleanText(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/\u00A0/g, " ").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
+  }
+
+  function pdfHtmlToText(html) {
+    var s = String(html || "");
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "\n");
+    s = s.replace(/<\/(p|div|li|h[1-6])>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+    s = s.replace(/[ \t]+/g, " ").replace(/\n\s+/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    return s;
+  }
+
+  function pdfDomText(id) {
+    try {
+      if (!id) return "";
+      var el = document.getElementById(id);
+      if (!el) return "";
+      var t = "";
+      if (typeof el.innerText === "string") t = el.innerText;
+      if (!t && typeof el.textContent === "string") t = el.textContent;
+      if (!t && el.innerHTML) t = pdfHtmlToText(el.innerHTML);
+      return pdfCleanText(t);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function pdfPick(id, fallback) {
+    var domText = pdfDomText(id);
+    if (domText) return domText;
+    return pdfCleanText(fallback);
+  }
+
+  function pdfPickList(domItems, dataItems) {
+    if (domItems && domItems.length) return domItems;
+    return Array.isArray(dataItems) ? dataItems : [];
+  }
+
+  function pdfDomHeadings() {
+    var out = [];
+    try {
+      if (document.querySelectorAll) {
+        var nodes = document.querySelectorAll("#lockedContent h4");
+        if (nodes && nodes.length) {
+          for (var i = 0; i < nodes.length; i++) {
+            var t = pdfCleanText(nodes[i].textContent || nodes[i].innerText || "");
+            if (t) out.push(t);
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomMsgTexts(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "recommendedMessagesList");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /class="msg-text"[^>]*>([\s\S]*?)<\/div>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomListItems(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /<li[^>]*>([\s\S]*?)<\/li>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfStripPrefix(text, prefix) {
+    var s = String(text === undefined || text === null ? "" : text).trim();
+    var p = String(prefix || "");
+    if (p && s.indexOf(p) === 0) {
+      return s.slice(p.length).replace(/^\s+/, "");
+    }
+    return s;
+  }
+
+  function pdfIsCjk(ch) {
+    var c = ch.charCodeAt(0);
+    return (
+      (c >= 0x1100 && c <= 0x11FF) ||
+      (c >= 0x2E80 && c <= 0x9FFF) ||
+      (c >= 0xAC00 && c <= 0xD7AF) ||
+      (c >= 0xF900 && c <= 0xFAFF) ||
+      (c >= 0xFF00 && c <= 0xFF60) ||
+      (c >= 0x3000 && c <= 0x30FF)
+    );
+  }
+
+  function pdfIsHangul(ch) {
+    var c = ch.charCodeAt(0);
+    return (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F);
+  }
+
+  function pdfSplitUnits(text) {
+    var units = [];
+    var buf = "";
+    function flushBuf() {
+      if (buf !== "") {
+        units.push(buf);
+        buf = "";
+      }
+    }
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === "\n") {
+        flushBuf();
+        units.push("\n");
+        continue;
+      }
+      if (ch === " " || ch === "\t") {
+        flushBuf();
+        units.push(" ");
+        continue;
+      }
+      if (pdfIsHangul(ch)) {
+        // Korean is wrapped by word (eojeol); a word wider than the line is hard-broken later.
+        buf += ch;
+      } else if (pdfIsCjk(ch)) {
+        flushBuf();
+        units.push(ch);
+      } else {
+        buf += ch;
+      }
+    }
+    flushBuf();
+    return units;
+  }
+
+  function pdfWrapText(ctx, text, maxWidth) {
+    var paragraphs = String(text === undefined || text === null ? "" : text).replace(/\r/g, "").split("\n");
+    var result = [];
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p];
+      if (para === "") {
+        continue;
+      }
+      var units = pdfSplitUnits(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        if (unit === "\n") {
+          if (line !== "") result.push(line.replace(/\s+$/, ""));
+          line = "";
+          continue;
+        }
+        if (unit === " ") {
+          if (line === "") continue;
+          line += " ";
+          continue;
+        }
+        if (ctx.measureText(unit).width > maxWidth) {
+          // A single word is wider than the line: hard-break it character by character.
+          if (line !== "") {
+            result.push(line.replace(/\s+$/, ""));
+            line = "";
+          }
+          for (var ci = 0; ci < unit.length; ci++) {
+            var chTest = line + unit.charAt(ci);
+            if (line !== "" && ctx.measureText(chTest).width > maxWidth) {
+              result.push(line);
+              line = unit.charAt(ci);
+            } else {
+              line = chTest;
+            }
+          }
+          continue;
+        }
+        var test = line + unit;
+        if (line !== "" && ctx.measureText(test).width > maxWidth) {
+          if (PDF_NO_LINE_START.indexOf(unit.charAt(0)) !== -1) {
+            // Punctuation that cannot begin a line stays at the end of the previous line.
+            result.push(test.replace(/\s+$/, ""));
+            line = "";
+            continue;
+          }
+          var carry = "";
+          var last = line.charAt(line.length - 1);
+          if (line.length > 1 && PDF_NO_LINE_END.indexOf(last) !== -1) {
+            carry = last;
+            line = line.slice(0, -1);
+          }
+          result.push(line.replace(/\s+$/, ""));
+          line = carry + unit;
+        } else {
+          line = test;
+        }
+      }
+      if (line !== "") result.push(line.replace(/\s+$/, ""));
+    }
+    return result;
+  }
+
+  function pdfSplitSentences(text) {
+    var s = String(text === undefined || text === null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      buf += ch;
+      var isEnd = (ch === "." || ch === "!" || ch === "?" || ch === "\u3002" || ch === "\uFF01" || ch === "\uFF1F");
+      if (isEnd) {
+        var next = (i + 1 < s.length) ? s.charAt(i + 1) : "";
+        if (next === "" || next === " ") {
+          while (i + 1 < s.length && /[\"”』）)\]」]/.test(s.charAt(i + 1))) {
+            i += 1;
+            buf += s.charAt(i);
+          }
+          out.push(buf.trim());
+          buf = "";
+        }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function pdfFitFontSizeLines(ctx, lines, weight, startSize, maxWidth, minSize) {
+    var size = startSize;
+    while (true) {
+      ctx.font = (weight ? weight + " " : "") + size + "px " + PDF_FONT;
+      var ok = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (ctx.measureText(lines[i]).width > maxWidth) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok || size <= minSize) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function pdfFitFontSize(ctx, text, weight, startSize, maxWidth, minSize) {
+    return pdfFitFontSizeLines(ctx, [text], weight, startSize, maxWidth, minSize);
+  }
+
+  function pdfBuildCoverCanvas(data, now) {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
     if (!ctx) {
       throw new Error("Canvas context unavailable");
     }
+    ctx.textBaseline = "alphabetic";
 
-    const fontFamily = "Arial, 'Helvetica Neue', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    // 1. soft light beige background filling 100% of the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
 
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
+    // 2. double thin crisp brown border (outer / inner), matching the sample cover
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 32px " + fontFamily;
-    ctx.fillText((data.name || "Guest") + " - Love Reading Summary", 88, 106);
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var centerX = PDF_W / 2;
+    var maxTextW = 0.84 * PDF_W;
+    ctx.textAlign = "center";
 
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 18.5px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 144, width - 176, 26);
+    // 3. top small muted brown text (y = 0.19H)
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 30px " + PDF_FONT;
+    ctx.fillText(PDF_BRAND_TOP, centerX, 0.19 * PDF_H);
 
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
-    ctx.stroke();
-    y += 26;
-
-    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
-    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
-    const energyLine = data.sheetEnergyText || "";
-    const timingLine = (data.summaryTiming || "").replace(/^Summary:\s*/, "");
-    const matchLine = data.sheetMatchText || "";
-    const stanceLine = data.sheetStanceText || "";
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("1. Current Love Energy & Flow", 88, y);
-    y += 28;
-    ctx.fillStyle = "#222222";
-    ctx.font = "19px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, energyLine, 88, y, width - 176, 26) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("2. Timing Window", 88, y);
-    y += 28;
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 19px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 26) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("3. Partner Fit & Meeting Spot", 88, y);
-    y += 28;
-    ctx.fillStyle = "#222222";
-    ctx.font = "19px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, matchLine, 88, y, width - 176, 26) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("4. Stepping In vs. Pausing", 88, y);
-    y += 28;
-    ctx.fillStyle = "#222222";
-    ctx.font = "19px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 26) + 10;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("5. Starter Messages (3)", 88, y);
-    y += 28;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 25) + 4;
-    }
-    y += 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("Habits to Avoid (3)", 88, y);
-    y += 28;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let j = 0; j < Math.min(3, avoids.length); j++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 25) + 4;
+    // 4. center large bold dark brown title: {name} + product name (y = 0.32H)
+    var title = pdfCoverTitle(name);
+    var titleSize = pdfFitFontSize(ctx, title, "bold", 72, maxTextW, 26);
+    ctx.font = "bold " + titleSize + "px " + PDF_FONT;
+    ctx.fillStyle = PDF_COVER_TITLE_COLOR;
+    var titleLines = pdfWrapText(ctx, title, maxTextW);
+    var titleLh = Math.round(titleSize * 1.22);
+    var titleY = 0.32 * PDF_H;
+    var titleStartY = titleY - (titleLines.length - 1) * titleLh / 2;
+    for (var i = 0; i < titleLines.length; i++) {
+      ctx.fillText(titleLines[i], centerX, titleStartY + i * titleLh);
     }
 
+    // 5. buyer birth date, medium brown (y = 0.385H)
+    ctx.fillStyle = PDF_COVER_DETAIL_COLOR;
+    ctx.font = "400 36px " + PDF_FONT;
+    ctx.fillText(pdfCoverBirthText(data || {}), centerX, 0.385 * PDF_H);
+
+    // 6. reading generated date and time with prefix, medium brown (y = 0.425H)
+    ctx.font = "400 33px " + PDF_FONT;
+    ctx.fillText(pdfCoverDateText(now), centerX, 0.425 * PDF_H);
+
+    // 7. two-line dedication at the bottom, small muted brown (y = 0.84H / 0.875H)
+    var ded1 = pdfCoverDedication1(name);
+    var ded2 = pdfCoverDedication2(name);
+    var dedSize = pdfFitFontSizeLines(ctx, [ded1, ded2], "", 32, maxTextW, 20);
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 " + dedSize + "px " + PDF_FONT;
+    ctx.fillText(ded1, centerX, 0.84 * PDF_H);
+    ctx.fillText(ded2, centerX, 0.875 * PDF_H);
+
+    ctx.textAlign = "left";
     return canvas;
+  }
+
+  function pdfCreateBodyPage() {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+    // Unified body page style: same beige background and double brown border as the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+    return { canvas: canvas, ctx: ctx };
+  }
+
+  function pdfCollectBlocks(data) {
+    data = data || {};
+    var blocks = [];
+    var secs = PDF_SECTIONS || [];
+    var titles = [];
+    for (var t = 0; t < secs.length; t++) titles.push(secs[t].title);
+
+    var headings = pdfDomHeadings();
+    if (headings.length === titles.length) {
+      for (var h = 0; h < headings.length; h++) {
+        var cleaned = String(headings[h]).replace(/^\s*[0-9０-９]+\s*[.)．、:：]\s*/, "").trim();
+        if (cleaned) titles[h] = cleaned;
+      }
+    }
+
+    var number = 0;
+    function addHeading(title) {
+      number += 1;
+      blocks.push({ kind: "heading", text: number + ". " + title });
+    }
+
+    for (var s = 0; s < secs.length; s++) {
+      addHeading(titles[s]);
+      var bl = secs[s].blocks || [];
+      for (var b = 0; b < bl.length; b++) {
+        var spec = bl[b];
+        if (spec.type === "summary") {
+          var st = pdfPick(spec.id, data[spec.field]);
+          if (st) blocks.push({ kind: "summary", text: st });
+        } else if (spec.type === "detail") {
+          var dt = pdfPick(spec.id, data[spec.field]);
+          if (dt) blocks.push({ kind: "detail", text: dt });
+        } else if (spec.type === "messages" || spec.type === "avoids") {
+          var domItems = (spec.type === "messages") ? pdfDomMsgTexts(spec.id) : pdfDomListItems(spec.id);
+          var items = pdfPickList(domItems, data[spec.field]);
+          for (var k = 0; k < items.length; k++) {
+            var it = pdfCleanText(items[k]);
+            if (!it) continue;
+            if (spec.type === "messages") {
+              blocks.push({ kind: "msgitem", index: k + 1, text: it });
+            } else {
+              blocks.push({ kind: "bulletitem", text: it });
+            }
+          }
+        }
+      }
+    }
+
+    /* Final numbered section: the one-sheet summary card inside #lockedContent */
+    if (PDF_CARD_SPEC && PDF_CARD_SPEC.rows && PDF_CARD_SPEC.rows.length) {
+      addHeading(PDF_CARD_SPEC.title);
+      var rows = PDF_CARD_SPEC.rows;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        if (row.kind === "items") {
+          var domList = pdfDomListItems(row.id || "");
+          var arr = pdfPickList(domList, data[row.field]);
+          blocks.push({ kind: "cardlabel", text: row.label });
+          for (var m = 0; m < arr.length; m++) {
+            var itemText = pdfCleanText(arr[m]);
+            if (!itemText) continue;
+            blocks.push({ kind: "carditem", index: row.numbered ? (m + 1) : 0, text: itemText });
+          }
+          continue;
+        }
+        var val = "";
+        if (row.kind === "field") {
+          val = pdfCleanText(data[row.field]);
+        } else {
+          val = pdfPick(row.id, data[row.field]);
+        }
+        if (row.stripPrefix) {
+          val = pdfStripPrefix(val, row.stripPrefix);
+        }
+        if (!val) continue;
+        blocks.push({ kind: "cardlabel", text: row.label });
+        blocks.push({ kind: "cardtext", text: val });
+      }
+    }
+    return blocks;
+  }
+
+  function pdfBuildChunks(measureCtx, blocks) {
+    var chunks = [];
+    var contentW = PDF_W - PDF_MARGIN_X * 2;
+    var itemX = PDF_MARGIN_X + 10;
+
+    function pushHeading(text) {
+      var style = PDF_HEADING_STYLE;
+      measureCtx.font = style.font;
+      var lines = pdfWrapText(measureCtx, text, contentW);
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+      chunks.push({
+        kind: "heading", lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter, keepWithNext: true
+      });
+    }
+
+    function pushParagraph(kind, text, style, noSplit) {
+      var sentences = noSplit ? [String(text)] : pdfSplitSentences(text);
+      for (var i = 0; i < sentences.length; i++) {
+        measureCtx.font = style.font;
+        var lines = pdfWrapText(measureCtx, sentences[i], contentW);
+        if (!lines.length) continue;
+        var lined = [];
+        for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+        chunks.push({
+          kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+          spaceBefore: (i === 0) ? style.spaceBefore : 0,
+          spaceAfter: (i === sentences.length - 1) ? style.spaceAfter : 0
+        });
+      }
+    }
+
+    function pushItem(kind, prefix, text, style) {
+      measureCtx.font = style.font;
+      var prefixW = measureCtx.measureText(prefix).width;
+      var wrapW = contentW - 10 - prefixW;
+      var lines = pdfWrapText(measureCtx, prefix + text, wrapW);
+      if (!lines.length) return;
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) {
+        lined.push({ text: lines[l], x: (l === 0) ? itemX : itemX + prefixW });
+      }
+      chunks.push({
+        kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter
+      });
+    }
+
+    for (var i = 0; i < blocks.length; i++) {
+      var blk = blocks[i];
+      if (blk.kind === "heading") {
+        pushHeading(blk.text);
+      } else if (blk.kind === "summary") {
+        pushParagraph("summary", blk.text, PDF_SUMMARY_STYLE);
+      } else if (blk.kind === "detail") {
+        pushParagraph("detail", blk.text, PDF_DETAIL_STYLE);
+      } else if (blk.kind === "msgitem") {
+        pushItem("msgitem", blk.index + ") ", blk.text, PDF_MSGITEM_STYLE);
+      } else if (blk.kind === "bulletitem") {
+        pushItem("bulletitem", "\u2022 ", blk.text, PDF_BULLETITEM_STYLE);
+      } else if (blk.kind === "cardlabel") {
+        pushParagraph("cardlabel", blk.text, PDF_CARDLABEL_STYLE, true);
+      } else if (blk.kind === "cardtext") {
+        pushParagraph("cardtext", blk.text, PDF_CARDTEXT_STYLE);
+      } else if (blk.kind === "carditem") {
+        if (blk.index > 0) {
+          pushItem("carditem", blk.index + ") ", blk.text, PDF_CARDITEM_STYLE);
+        } else {
+          pushItem("carditem", "\u2022 ", blk.text, PDF_CARDITEM_STYLE);
+        }
+      }
+    }
+    return chunks;
+  }
+
+  function pdfFlowBodyPages(chunks, firstBodyPage) {
+    var pages = [];
+    var cur = null;
+    var y = 0;
+
+    function startPage(initial) {
+      cur = initial || pdfCreateBodyPage();
+      pages.push(cur);
+      y = PDF_BODY_TOP;
+    }
+    function canFit(yStart, chunk) {
+      if (!chunk.lines.length) return true;
+      return (yStart + (chunk.lines.length - 1) * chunk.lh) <= PDF_BODY_BOTTOM;
+    }
+    startPage(firstBodyPage);
+
+    for (var i = 0; i < chunks.length; i++) {
+      var chunk = chunks[i];
+      if (!chunk.lines.length) continue;
+
+      var yWithSpace = (y > PDF_BODY_TOP) ? (y + chunk.spaceBefore) : y;
+      var needBreak = false;
+
+      if (!canFit(yWithSpace, chunk) && y > PDF_BODY_TOP) {
+        needBreak = true;
+      }
+      if (!needBreak && chunk.keepWithNext && i + 1 < chunks.length) {
+        var next = chunks[i + 1];
+        var yAfterHeading = yWithSpace + chunk.lines.length * chunk.lh + (chunk.spaceAfter || 0);
+        var firstNextLines = Math.min(next.lines.length, 2);
+        if (yAfterHeading + (firstNextLines - 1) * next.lh > PDF_BODY_BOTTOM) {
+          if (y > PDF_BODY_TOP) needBreak = true;
+        }
+      }
+      if (needBreak) {
+        startPage();
+        yWithSpace = y;
+      }
+
+      y = yWithSpace;
+      for (var li = 0; li < chunk.lines.length; li++) {
+        if (li > 0 && y > PDF_BODY_BOTTOM) {
+          startPage();
+          y = PDF_BODY_TOP;
+        }
+        var ctx = cur.ctx;
+        ctx.fillStyle = chunk.color;
+        ctx.font = chunk.font;
+        ctx.textAlign = "left";
+        ctx.fillText(chunk.lines[li].text, chunk.lines[li].x, y);
+        if (chunk.kind === "heading" && li === chunk.lines.length - 1) {
+          ctx.strokeStyle = "#D8C6B2";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(PDF_MARGIN_X, y + 14);
+          ctx.lineTo(PDF_W - PDF_MARGIN_X, y + 14);
+          ctx.stroke();
+        }
+        y += chunk.lh;
+      }
+      y += chunk.spaceAfter;
+    }
+    return pages;
+  }
+
+  function pdfDrawBodyFooters(bodyPages, totalPages, data, footerDate) {
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var leftText = name + " \u00B7 " + footerDate + " \u00B7 " + PDF_FOOTER_BRAND;
+    for (var i = 0; i < bodyPages.length; i++) {
+      var ctx = bodyPages[i].ctx;
+      if (i === bodyPages.length - 1) {
+        // Reference disclaimer at the bottom of the last body page, above the footer
+        ctx.fillStyle = "#7a6450";
+        var disclaimerSize = pdfFitFontSize(ctx, PDF_DISCLAIMER, "", 20, PDF_W - PDF_MARGIN_X * 2, 14);
+        ctx.font = disclaimerSize + "px " + PDF_FONT;
+        ctx.textAlign = "center";
+        ctx.fillText(PDF_DISCLAIMER, PDF_W / 2, PDF_DISCLAIMER_Y);
+        ctx.textAlign = "left";
+      }
+      ctx.strokeStyle = "#D8C6B2";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.lineTo(PDF_W - PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7a6450";
+      ctx.font = "22px " + PDF_FONT;
+      ctx.textAlign = "left";
+      ctx.fillText(leftText, PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "right";
+      ctx.fillText((i + 2) + " / " + totalPages, PDF_W - PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "left";
+    }
+  }
+
+  function renderSouvenirPdfPages(data) {
+    if (!data) {
+      throw new Error("Report data unavailable");
+    }
+    var now = new Date();
+    var coverCanvas = pdfBuildCoverCanvas(data, now);
+
+    var blocks = pdfCollectBlocks(data);
+    var firstBodyPage = pdfCreateBodyPage();
+    var chunks = pdfBuildChunks(firstBodyPage.ctx, blocks);
+    var bodyPages = pdfFlowBodyPages(chunks, firstBodyPage);
+    var totalPages = 1 + bodyPages.length;
+    pdfDrawBodyFooters(bodyPages, totalPages, data, pdfFooterDateText(now));
+
+    var canvases = [coverCanvas];
+    for (var i = 0; i < bodyPages.length; i++) {
+      canvases.push(bodyPages[i].canvas);
+    }
+    return canvases;
   }
 
   function dataUrlToUint8Array(dataUrl) {
@@ -1282,106 +2910,124 @@
     return bytes;
   }
 
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+  function buildPdfWithEmbeddedJpegPages(pageImages) {
     const pageW = 595;
     const pageH = 842;
     const margin = 24;
     const maxW = pageW - margin * 2;
     const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
-
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
+    const pageCount = pageImages.length;
     const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
 
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
+    const chunks = [];
+    let totalLen = 0;
+    const offsets = {};
 
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj1).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj2).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj3).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj4Header).length +
-      jpegBytes.length +
-      encoder.encode(obj4Footer).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj5Header).length +
-      contentBytes.length +
-      encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    function pushChunk(data) {
+      const arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
     }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
+    function beginObj(num) {
+      offsets[num] = totalLen;
+      pushChunk(num + " 0 obj\n");
+    }
+    function endObj() {
+      pushChunk("endobj\n");
+    }
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    const kids = [];
+    for (let pi = 0; pi < pageCount; pi++) {
+      kids.push((3 + pi * 3) + " 0 R");
+    }
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (let i = 0; i < pageCount; i++) {
+      const img = pageImages[i];
+      const jpegBytes = img.bytes;
+      const imgWidth = img.width;
+      const imgHeight = img.height;
+      const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      const drawW = (imgWidth * scale).toFixed(2);
+      const drawH = (imgHeight * scale).toFixed(2);
+      const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      const contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      const contentBytes = encoder.encode(contentStr);
+
+      const pageObj = 3 + i * 3;
+      const imgObj = 4 + i * 3;
+      const contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    const xrefOffset = totalLen;
+    const objCount = 2 + pageCount * 3;
+    let tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (let n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
     const merged = new Uint8Array(totalLen);
     let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+    for (let k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
     }
     return merged;
   }
 
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+
   function downloadLoveOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("Complete checkout first to download the One-Page Summary PDF.");
+      alert("Complete checkout first to download the Souvenir PDF.");
       return;
     }
 
     const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String(currentReportData.name || "love_reading").replace(/[^a-zA-Z0-9_-]/g, "_");
-    const fileName = safeName + "_Love_Reading_Summary.pdf";
+    const safeName = pdfFileSafePart(currentReportData.name, PDF_FALLBACK_NAME);
+    const fileName = safeName + "_Love_Reading_SajuImo.pdf";
 
     try {
-      const canvas = renderLoveSummaryCardToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pageImages = [];
+      for (let pi = 0; pi < canvases.length; pi++) {
+        const jpegDataUrl = canvases[pi].toDataURL("image/jpeg", 0.92);
+        pageImages.push({ bytes: dataUrlToUint8Array(jpegDataUrl), width: canvases[pi].width, height: canvases[pi].height });
+      }
+      const pdfBytes = buildPdfWithEmbeddedJpegPages(pageImages);
 
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
       const blobUrl = URL.createObjectURL(blob);
@@ -1410,14 +3056,11 @@
       }, 20000);
 
       if (statusEl) {
-        statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          " KB) generated and download started.";
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB · 1 cover page + " + (canvases.length - 1) + " reading pages, " + canvases.length + " pages in total) generated and download started. Keep it as a keepsake for years to come.";
       }
     } catch (err) {
       if (statusEl) {
-        statusEl.innerHTML =
-          "Could not generate the PDF file. Please try again in Safari or Chrome.";
+        statusEl.innerHTML = "Could not generate the PDF file. Please try again in Safari or Chrome.";
       }
     }
   }
@@ -1474,12 +3117,28 @@
   }
 
   function openPayModal() {
+    if (isReportUnlocked) { return; }
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      clearPreviousResultOnInvalidInput(liveNameError);
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      clearPreviousResultOnInvalidInput(liveSelectError);
+      return;
+    }
     if (!currentReportData || !currentReportData.name) {
       alert("Please preview your love reading first.");
       return;
     }
-    if (isRestrictedUnder18(currentReportData.dateStr)) {
-      alert("Detailed love readings are not available for users aged 17 or younger.");
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("Detailed love readings are not available for users under age 17.");
       return;
     }
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "Male" : "Female");
@@ -1487,6 +3146,13 @@
     document.getElementById("modalBuyerInfo").innerText =
       "Applicant: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
     syncPaymentPanels();
+    if (!isReportUnlocked) {
+      const confirmBtn = document.getElementById("confirmPayBtn");
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = "Pay Now";
+      }
+    }
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1505,17 +3171,42 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
-    if (!currentReportData || !currentReportData.name) {
-      alert("Please preview your love reading first.");
+    if (isPaying || isReportUnlocked) return;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      clearPreviousResultOnInvalidInput(liveNameError);
+      document.getElementById("payModal").style.display = "none";
+      releasePayButton();
       return;
     }
-    if (isRestrictedUnder18(currentReportData.dateStr)) {
-      alert("Detailed love readings are not available for users aged 17 or younger.");
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      clearPreviousResultOnInvalidInput(liveSelectError);
+      document.getElementById("payModal").style.display = "none";
+      releasePayButton();
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      releasePayButton();
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("Please preview your love reading first.");
+      releasePayButton();
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("Detailed love readings are not available for users under age 17.");
+      releasePayButton();
       return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("Please confirm the digital delivery and refund terms.");
+      releasePayButton();
       return;
     }
 
@@ -1529,6 +3220,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
+        releasePayButton();
         return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
@@ -1537,6 +3229,7 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("Enter the 2-digit test PIN prefix (00).");
+        releasePayButton();
         return;
       }
       extraInfo = "Express Pay (" + provider + ")";
@@ -1544,6 +3237,7 @@
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("Enter the 2-digit test PIN prefix (00).");
+        releasePayButton();
         return;
       }
       if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
@@ -1555,11 +3249,11 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("The test PIN prefix is 00. Please enter 00.");
+      releasePayButton();
       return;
     }
 
     isPaying = true;
-    const confirmBtn = document.getElementById("confirmPayBtn");
     confirmBtn.disabled = true;
     confirmBtn.innerText = "Processing...";
 
@@ -1599,7 +3293,7 @@
     alert("Payment completed. Your full love reading is now unlocked.");
 
     isPaying = false;
-    confirmBtn.disabled = false;
+    confirmBtn.disabled = true;
     confirmBtn.innerText = "Pay Now";
   }
 
@@ -1640,7 +3334,7 @@
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
         "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the online relationship reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable One-Page Summary PDF. Detailed readings are restricted for users aged 17 or younger.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
+        "Article 2 (Service Delivery & Settlement)\n1. Based on your submitted birth details, readings are displayed on screen along with a downloadable Souvenir PDF. Detailed readings are restricted for users under age 17.\n2. Supported payment methods include card, bank transfer, virtual account, and express payment flows settled via KB Kookmin Bank 839202-04-142885 (ByteBean Co., Ltd.).\n3. Readings offer reflective guidance and do not replace medical, legal, or financial advice.\n\n" +
         "Article 3 (Payments & Refunds)\n1. Before accessing or receiving a tailored reading, cancellation inquiries are available. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules.\n2. Duplicate charges, payment errors, or technical issues attributable to the Company will be refunded or re-delivered after verification.\n\n" +
         "Article 4 (Rights & Contact)\nUnauthorized reproduction or redistribution of content or layout is prohibited. Contact: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1682,6 +3376,27 @@
         selectMethod(el);
       });
     });
+    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    const relockControls = [];
+    relockControlIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(function (el) {
+      el.addEventListener("input", relockReportOnInputChange);
+      el.addEventListener("change", relockReportOnInputChange);
+    });
 
     try {
       const verifiedPaymentRaw = sessionStorage.getItem("saju_love_en_verified_payment");
@@ -1698,7 +3413,8 @@
           savedReport &&
           savedReport.name &&
           isValidCalendarDate(savedReport.dateStr) &&
-          !isRestrictedUnder18(savedReport.dateStr)
+          !getBirthDateInputError(savedReport.dateStr) &&
+          !isRestrictedUnder17(savedReport.dateStr)
         ) {
           currentReportData = savedReport;
           if (savedReport.name) document.getElementById("userName").value = savedReport.name;

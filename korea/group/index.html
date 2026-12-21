@@ -155,7 +155,7 @@
 
     <div id="membersContainer"></div>
 
-    <div class="helper-note">본인을 포함해 친구나 동료 2~5명을 더하면 총 3~6명입니다. 별명도 괜찮아요(각 30자 이내). 이름/별명, 성별, 태어난 해만 입력하면 됩니다.</div>
+    <div class="helper-note">본인을 포함해 친구나 동료 2~5명을 더하면 총 3~6명입니다. 별명도 괜찮아요(각 20자 이내). 이름/별명, 성별, 태어난 해만 입력하면 됩니다.</div>
     <div class="helper-note" id="rosterLockNotice" style="display:none;">결제가 완료되었습니다. 결제 완료 후에는 인원을 변경할 수 없습니다.</div>
     <button type="button" class="btn-primary" id="previewBtn">모임 운세 미리보기 (19,900원)</button>
     <div class="validation-alert" id="validationAlertBox" role="alert"></div>
@@ -210,7 +210,7 @@
             <ul class="advice-list" id="avoidActionsList"></ul>
 
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">모임 궁합 한 장 요약</div>
+              <div class="one-sheet-title" id="oneSheetTitle">모임 궁합 핵심 요약</div>
               <div class="one-sheet-row" id="sheetMembers"></div>
               <div class="one-sheet-row" id="sheetScoreScale"></div>
               <div class="one-sheet-row" id="sheetOutlook"></div>
@@ -222,19 +222,20 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <div class="reference-disclaimer" id="referenceDisclaimer" style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #E2D4C0; text-align: center; font-size: 12.5px; line-height: 1.6; color: #7A634E;">이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.</div>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p id="paywallHeadline">전체 모임 운세와 한 장 요약 PDF 잠금 해제 — 19,900원</p>
-        <span>포함 내용: 1) 모임 조화 점수와 3년 이상 전망 2) 멤버별 한 줄 스타일 3) 꾸준히 이어 가는 3가지 방법 + 어려워지는 이유 4) 가까움을 유지하는 실천 습관 3가지 5) 분위기를 풀어 주는 한마디 3개 + 피해야 할 행동 + 한 장 요약 PDF</span>
+        <p id="paywallHeadline">전체 모임 운세와 기념 PDF 잠금 해제 — 19,900원</p>
+        <span>포함 내용: 1) 모임 조화 점수와 3년 이상 전망 2) 멤버별 한 줄 스타일 3) 꾸준히 이어 가는 3가지 방법 + 어려워지는 이유 4) 가까움을 유지하는 실천 습관 3가지 5) 분위기를 풀어 주는 한마디 3개 + 피해야 할 행동 + 기념 PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">전체 운세 잠금 해제 (19,900원)</button>
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">기념 PDF 저장</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          모든 멤버의 이름, 모임 점수, 점수 구간이 담긴 한 장 요약 PDF를 생성합니다. 인앱 브라우저에서는 저장이 어려울 수 있으니 Safari나 Chrome에서 열어 다운로드 폴더를 확인해 주세요.
+          모든 멤버의 이름, 모임 점수, 점수 구간이 담긴 기념 PDF를 생성합니다. 인앱 브라우저에서는 저장이 어려울 수 있으니 Safari나 Chrome에서 열어 다운로드 폴더를 확인해 주세요.
         </div>
       </div>
     </div>
@@ -243,7 +244,7 @@
       <strong>서비스 및 환불 안내</strong>
       - 인원별 요금: 3명 19,900원, 4명 24,900원, 5명 29,900원, 6명 34,900원(1명 추가 시 +5,000원).<br>
       - 결제 수단: 신용카드, 계좌이체, 무통장입금(가상계좌), 간편결제를 지원합니다.<br>
-      - 본 서비스는 화면으로 보는 디지털 풀이와 다운로드 가능한 한 장 요약 PDF를 제공하며 실물 배송은 없습니다.<br>
+      - 본 서비스는 화면으로 보는 디지털 풀이와 다운로드 가능한 기념 PDF를 제공하며 실물 배송은 없습니다.<br>
       - 풀이는 대화를 위한 참고 자료이며, 전문 심리 상담이나 법률·재무 자문을 대신하지 않습니다.<br>
       - 맞춤형 풀이를 열람하거나 제공받기 전에는 취소 문의가 가능합니다. 맞춤형 디지털 콘텐츠를 열람하거나 제공받은 후에는 관련 소비자 법령에 따라 환불이 제한될 수 있으며, 이중 결제·결제 오류·시스템 장애의 경우에는 예외로 합니다.
     </div>
@@ -263,11 +264,26 @@
   </footer>
 </div>
 
+<div class="modal-backdrop" id="groupAgeConfirmModal">
+  <div class="modal">
+    <h3 id="groupAgeConfirmTitle">모두 만 17세 이상 맞나요?</h3>
+    <p id="groupAgeConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    <div id="groupDuplicateConfirmBlock" style="display:none; margin-top: 4px;">
+      <h3 id="groupDuplicateConfirmTitle" style="margin-top: 4px;">같은 이름과 태어난 해가 중복된 멤버가 있습니다. 서로 다른 사람이 맞나요?</h3>
+      <p id="groupDuplicateConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="groupAgeConfirmCancelBtn">취소</button>
+      <button type="button" class="btn-confirm-pay" id="groupAgeConfirmOkBtn">확인</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>안전 결제</h3>
     <div class="order-summary">
-      <div><strong>상품:</strong> 모임 궁합 전체 풀이 (디지털 리포트 + 한 장 요약 PDF)</div>
+      <div><strong>상품:</strong> 모임 궁합 전체 풀이 (디지털 리포트 + 기념 PDF)</div>
       <div id="modalAmountLine"><strong>금액:</strong> 19,900원</div>
       <div id="modalMembersLine"><strong>인원:</strong> 3명</div>
       <div><strong>포함:</strong> 모임 점수와 3년 이상 전망 · 멤버별 스타일 · 이어 가는 3가지 방법과 위험 요인 · 유지 습관 3가지 · 한마디 3개와 피해야 할 행동</div>
@@ -392,7 +408,7 @@
 (function () {
   const MIN_MEMBERS = 3;
   const MAX_MEMBERS = 6;
-  const MAX_NAME_LEN = 30;
+  const MAX_NAME_LEN = 20;
   const TEST_PW_PREFIX = "00";
   const SCORE_SCALE_TEXT = "90~100점 최상 · 80~89점 상 · 70~79점 중상 · 60~69점 중 · 59점 이하 하";
   const PREVIEW_TITLE = "[무료 미리보기] 모임의 호흡 힌트";
@@ -400,7 +416,6 @@
   const SESSION_PAYMENT_KEY = "saju_group_ko_verified_payment";
   const SESSION_REPORT_KEY = "saju_group_ko_report_data";
   const ORDER_ID_PREFIX = "GROUP_KO_";
-  const PDF_FILE_NAME = "우리_모임_운세_한장요약.pdf";
 
   const DEFAULT_ROSTER = [
     { name: "지우", gender: "F", birthYear: "1991" },
@@ -553,54 +568,18 @@
 
   // 태어난 해(birthYear)만으로 결정되는 12가지 고유 프로필 (어느 조합에 넣어도 같은 해는 항상 같은 설명)
   const MEMBER_PROFILES = [
-    {
-      strength: "따뜻함을 더해 모임의 일상 분위기를 편안하게 만듭니다",
-      caution: "다만 평화를 지키려고 작은 불편을 참다가 속으로 지칠 수 있습니다"
-    },
-    {
-      strength: "실용적인 디테일을 잘 짚고 아이디어를 구체적인 계획으로 바꿔 줍니다",
-      caution: "다만 바쁠 때는 말투가 다소 딱딱하게 들릴 수 있습니다"
-    },
-    {
-      strength: "이야기를 차분히 듣고 사람들의 미묘한 기분 변화를 잘 알아챕니다",
-      caution: "다만 분위기가 어디로 흘러가는지 확신이 없으면 너무 오래 조용히 있을 수 있습니다"
-    },
-    {
-      strength: "꾸준한 에너지를 더해 모임이 앞으로 나아가게 해 줍니다",
-      caution: "다만 다른 사람이 맞추기 어려운 속도로 일을 밀어붙일 때가 있습니다"
-    },
-    {
-      strength: "중심을 단단히 잡고 차분하고 균형 있는 시선을 보탭니다",
-      caution: "다만 자기 일에 집중할 때는 조금 거리감 있게 보일 수 있습니다"
-    },
-    {
-      strength: "사람들을 이어 주고 누구나 모임 안에서 환영받는다고 느끼게 합니다",
-      caution: "다만 약속을 너무 많이 떠안아 나중에 벅찬 느낌이 들 수 있습니다"
-    },
-    {
-      strength: "새로운 아이디어와 활기를 불어넣어 모임에 신선한 바람을 일으킵니다",
-      caution: "다만 흥이 앞서면 다른 사람의 속도를 놓칠 수 있습니다"
-    },
-    {
-      strength: "세심하게 챙겨 주어 모임의 작은 부분까지 놓치지 않게 합니다",
-      caution: "다만 너무 많은 것을 신경 쓰다 지칠 수 있습니다"
-    },
-    {
-      strength: "솔직하고 시원한 말로 모임의 분위기를 명쾌하게 정리합니다",
-      caution: "다만 직설적인 표현이 누군가에게는 세게 들릴 수 있습니다"
-    },
-    {
-      strength: "안정감 있는 태도로 모임이 흔들릴 때에도 중심을 지켜 줍니다",
-      caution: "다만 변화를 시도할 때 다소 신중해 결정이 늦어질 수 있습니다"
-    },
-    {
-      strength: "낙천적인 태도로 모임에 웃음과 여유를 더합니다",
-      caution: "다만 중요한 일을 가볍게 넘기다 나중에 서두를 수 있습니다"
-    },
-    {
-      strength: "책임감 있게 맡은 일을 끝까지 해내 모임의 신뢰를 쌓습니다",
-      caution: "다만 혼자 다 하려다 다른 멤버의 참여를 놓칠 수 있습니다"
-    }
+    { strength: "따뜻함으로 분위기를 편하게 합니다", caution: "참다가 지칠 수 있습니다" },
+    { strength: "디테일을 짚어 계획으로 바꿉니다", caution: "바쁠 때 말투가 딱딱합니다" },
+    { strength: "차분히 듣고 기분 변화를 알아챕니다", caution: "확신이 없으면 오래 조용합니다" },
+    { strength: "꾸준한 에너지로 앞으로 이끕니다", caution: "속도가 빠를 때가 있습니다" },
+    { strength: "중심을 잡고 균형을 보탭니다", caution: "집중하면 거리감이 있습니다" },
+    { strength: "사람을 이어 주고 환영받게 합니다", caution: "약속을 떠안아 벅찰 수 있습니다" },
+    { strength: "새 아이디어와 활기를 더합니다", caution: "흥이 앞서면 속도를 놓칩니다" },
+    { strength: "세심하게 챙겨 작은 부분을 놓치지 않습니다", caution: "신경 쓰다 지칠 수 있습니다" },
+    { strength: "솔직한 말로 분위기를 정리합니다", caution: "직설적 표현이 세게 들립니다" },
+    { strength: "안정감 있게 중심을 지켜 줍니다", caution: "결정이 늦어질 수 있습니다" },
+    { strength: "낙천적으로 웃음과 여유를 더합니다", caution: "중요한 일을 가볍게 넘깁니다" },
+    { strength: "책임감 있게 맡은 일을 해냅니다", caution: "혼자 다 하려다 참여를 놓칩니다" }
   ];
 
   let rosterState = DEFAULT_ROSTER.map(function (m) { return Object.assign({}, m); });
@@ -630,6 +609,8 @@
     const locked = isRosterFrozen();
     const addBtn = document.getElementById("addMemberBtn");
     if (addBtn) addBtn.disabled = locked || rosterState.length >= MAX_MEMBERS;
+    const openPayBtn = document.getElementById("openPayModalBtn");
+    if (openPayBtn) openPayBtn.disabled = locked;
     const notice = document.getElementById("rosterLockNotice");
     if (notice) notice.style.display = locked ? "block" : "none";
   }
@@ -639,7 +620,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function formatNumber(n) {
@@ -665,7 +647,7 @@
     if (previewBtn) previewBtn.innerText = "모임 운세 미리보기 (" + formatPrice(price) + ")";
 
     const payHeadline = document.getElementById("paywallHeadline");
-    if (payHeadline) payHeadline.innerText = "전체 모임 운세와 한 장 요약 PDF 잠금 해제 — " + formatPrice(price);
+    if (payHeadline) payHeadline.innerText = "전체 모임 운세와 기념 PDF 잠금 해제 — " + formatPrice(price);
 
     const openPayBtn = document.getElementById("openPayModalBtn");
     if (openPayBtn) openPayBtn.innerText = "전체 운세 잠금 해제 (" + formatPrice(price) + ")";
@@ -711,19 +693,20 @@
           '</div>' +
           '<div class="member-grid">' +
             '<div class="field">' +
-              '<label for="memberName_' + idx + '">이름 / 별명 (최대 30자)</label>' +
-              '<input type="text" id="memberName_' + idx + '" maxlength="30" placeholder="별명도 괜찮아요" value="' + escapeHtml(m.name) + '"' + (locked ? ' disabled' : '') + '>' +
+              '<label for="memberName_' + idx + '">이름 / 별명 (최대 20자)</label>' +
+              '<input type="text" id="memberName_' + idx + '" maxlength="20" placeholder="별명도 괜찮아요" value="' + escapeHtml(m.name) + '"' + (locked ? ' disabled' : '') + '>' +
             '</div>' +
             '<div class="field">' +
               '<label for="memberGender_' + idx + '">성별</label>' +
               '<select id="memberGender_' + idx + '"' + (locked ? ' disabled' : '') + '>' +
+                '<option value=""' + (m.gender !== "F" && m.gender !== "M" ? " selected" : "") + '>성별 선택</option>' +
                 '<option value="F"' + (m.gender === "F" ? " selected" : "") + '>여성</option>' +
                 '<option value="M"' + (m.gender === "M" ? " selected" : "") + '>남성</option>' +
               '</select>' +
             '</div>' +
             '<div class="field">' +
               '<label for="memberYear_' + idx + '">태어난 해</label>' +
-              '<input type="number" id="memberYear_' + idx + '" min="1920" max="2026" step="1" placeholder="예: 1992" value="' + escapeHtml(m.birthYear) + '"' + (locked ? ' disabled' : '') + '>' +
+              '<input type="number" id="memberYear_' + idx + '" min="1920" max="' + (new Date().getFullYear() - 17) + '" step="1" placeholder="예: 1992" value="' + escapeHtml(m.birthYear) + '"' + (locked ? ' disabled' : '') + '>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -737,6 +720,7 @@
 
       if (nameEl) {
         nameEl.addEventListener("input", function () {
+          if (isReportUnlocked) { rosterState[idx].name = nameEl.value; lockUnlockedReportDueToChange(); return; }
           if (isRosterFrozen()) return;
           rosterState[idx].name = nameEl.value;
           handleRosterInputChange();
@@ -744,13 +728,15 @@
       }
       if (genEl) {
         genEl.addEventListener("change", function () {
+          if (isReportUnlocked) { rosterState[idx].gender = genEl.value; lockUnlockedReportDueToChange(); return; }
           if (isRosterFrozen()) return;
-          rosterState[idx].gender = genEl.value === "M" ? "M" : "F";
+          rosterState[idx].gender = genEl.value;
           handleRosterInputChange();
         });
       }
       if (yrEl) {
         yrEl.addEventListener("input", function () {
+          if (isReportUnlocked) { rosterState[idx].birthYear = yrEl.value; lockUnlockedReportDueToChange(); return; }
           if (isRosterFrozen()) return;
           rosterState[idx].birthYear = yrEl.value;
           handleRosterInputChange();
@@ -760,6 +746,7 @@
 
     container.querySelectorAll(".btn-remove").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (isReportUnlocked) { lockUnlockedReportDueToChange(); return; }
         if (isRosterFrozen()) return;
         if (rosterState.length <= MIN_MEMBERS) return;
         const rIdx = Number(btn.getAttribute("data-remove-idx"));
@@ -813,54 +800,114 @@
   }
 
   function handleRosterInputChange() {
-    if (isRosterFrozen()) return;
-    if (isReportUnlocked && paidRosterSignature) {
-      const nowSig = buildSignatureFromMembers(rosterState);
-      if (nowSig !== paidRosterSignature) {
-        lockUnlockedReportDueToChange();
-      }
+    if (isReportUnlocked) {
+      lockUnlockedReportDueToChange();
     }
   }
 
   function addMember() {
+    if (isReportUnlocked) { lockUnlockedReportDueToChange(); return; }
     if (isRosterFrozen()) return;
     if (rosterState.length >= MAX_MEMBERS) return;
-    const preset = EXTRA_PRESETS[(rosterState.length - MIN_MEMBERS) % EXTRA_PRESETS.length];
     rosterState.push({
-      name: preset.name,
-      gender: preset.gender,
-      birthYear: preset.birthYear
+      name: "",
+      gender: "",
+      birthYear: ""
     });
     syncPriceUI();
     renderRosterCards();
     handleRosterInputChange();
   }
 
+  const NAME_LETTER_RE = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  function hasNameLetter(name) {
+    return NAME_LETTER_RE.test(String(name || ""));
+  }
+  function hasForbiddenNameContent(name) {
+    const s = String(name === undefined || name === null ? "" : name);
+    return /[<>@]/.test(s) || /script/i.test(s) || /javascript:/i.test(s) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s);
+  }
+
+  function syncRosterFromDOM() {
+    for (let i = 0; i < rosterState.length; i++) {
+      const nameEl = document.getElementById("memberName_" + i);
+      const genEl = document.getElementById("memberGender_" + i);
+      const yrEl = document.getElementById("memberYear_" + i);
+      if (nameEl) rosterState[i].name = nameEl.value;
+      if (genEl) rosterState[i].gender = genEl.value;
+      if (yrEl) rosterState[i].birthYear = yrEl.value;
+    }
+  }
+
+  function normalizeMemberKeyName(name) {
+    return String(name || "").trim().toLowerCase();
+  }
+
+  function getDuplicateMembers() {
+    const groups = {};
+    const order = [];
+    for (let i = 0; i < rosterState.length; i++) {
+      const m = rosterState[i];
+      const key = normalizeMemberKeyName(m.name) + "|" + String(m.birthYear || "").trim();
+      if (!groups[key]) {
+        groups[key] = { name: String(m.name || "").trim(), birthYear: String(m.birthYear || "").trim(), indices: [] };
+        order.push(key);
+      }
+      groups[key].indices.push(i);
+    }
+    const duplicates = [];
+    for (let k = 0; k < order.length; k++) {
+      const g = groups[order[k]];
+      if (g.indices.length >= 2) duplicates.push(g);
+    }
+    return duplicates;
+  }
+
   function validateRoster() {
     if (rosterState.length < MIN_MEMBERS || rosterState.length > MAX_MEMBERS) {
       return "모임 인원은 3~6명으로 입력해 주세요.";
     }
+    syncRosterFromDOM();
     for (let i = 0; i < rosterState.length; i++) {
       const personLabel = i === 0 ? "1번 (나)" : (i + 1) + "번";
       const m = rosterState[i];
-      const trimmedName = String(m.name || "").trim();
+      const rawNameVal = String(m.name === undefined || m.name === null ? "" : m.name);
+      const trimmedName = rawNameVal.trim();
       const rawYear = String(m.birthYear || "").trim();
 
+      if (rawNameVal.length > 0 && trimmedName === "") {
+        return personLabel + "의 이름/별명은 공백만 입력할 수 없습니다. 이름을 입력해 주세요.";
+      }
       if (!trimmedName) {
         return "입력 누락: " + personLabel + "의 이름/별명을 입력해 주세요.";
       }
+      if (hasForbiddenNameContent(trimmedName)) {
+        return personLabel + "의 이름/별명에는 <, >, @, script, javascript:, 이메일 형식을 입력할 수 없습니다.";
+      }
       if (trimmedName.length > MAX_NAME_LEN) {
-        return personLabel + "의 이름/별명은 30자 이내로 입력해 주세요.";
+        return personLabel + "의 이름/별명은 " + MAX_NAME_LEN + "자 이내로 입력해 주세요.";
+      }
+      if (!hasNameLetter(trimmedName)) {
+        return personLabel + " 이름에는 한글이나 영문 등 글자를 1자 이상 포함해 주세요.";
       }
       if (m.gender !== "F" && m.gender !== "M") {
-        return "입력 누락: " + personLabel + "의 성별을 선택해 주세요.";
+        if (m.gender === "") return "입력 누락: " + personLabel + "의 성별을 선택해 주세요.";
+        return "입력 오류: " + personLabel + "의 성별 값을 올바르게 선택해 주세요.";
       }
       if (!rawYear) {
         return "입력 누락: " + personLabel + "의 태어난 해를 입력해 주세요.";
       }
       const yrNum = Number(rawYear);
-      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920 || yrNum > 2026) {
-        return "입력 오류: " + personLabel + "의 태어난 해는 4자리 숫자(1920~2026)로 입력해 주세요.";
+      const curYear = new Date().getFullYear();
+      const maxAllowedYear = curYear - 17;
+      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920) {
+        return "입력 오류: " + personLabel + "의 태어난 해는 4자리 숫자(1920~" + maxAllowedYear + ")로 입력해 주세요.";
+      }
+      if (yrNum > curYear) {
+        return "입력 오류: " + personLabel + "의 태어난 해(" + yrNum + "년)는 미래 연도입니다. " + curYear + "년 이하로 입력해 주세요.";
+      }
+      if (yrNum > maxAllowedYear) {
+        return "이용 제한: " + personLabel + "의 태어난 해(" + yrNum + "년)는 이용할 수 없습니다. " + maxAllowedYear + "년생 이하만 모임 운세를 이용할 수 있습니다.";
       }
     }
     return "";
@@ -932,6 +979,890 @@
     return MEMBER_PROFILES[idx % MEMBER_PROFILES.length];
   }
 
+  /* ===== 모임 맞춤 풀이 엔진: 태어난 해 연간지 오행 · 역할 분담 · 모임 날짜 창 · 구체 실행안 ===== */
+  const G_ELEMS = ["목", "화", "토", "금", "수"];
+  const G_ELEM_HANJA = ["木", "火", "土", "金", "水"];
+  const G_STEMS = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+  const G_STEM_HANJA = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const G_ANIMALS = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
+  const G_PERIODS = ["초순", "중순", "하순"];
+  const G_PERIOD_DAYS = ["1~10일", "11~20일", "21~28일"];
+  const G_WEEKDAYS = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+  const G_WEEKDAYS_SHORT = ["일", "월", "화", "수", "목", "금", "토"];
+  const G_ROLES = [
+    { elem: 0, title: "기획·장소", duty: "장소 후보 1곳 5일 전 올리기" },
+    { elem: 1, title: "분위기·사진", duty: "사진 3장·건배사 1번" },
+    { elem: 2, title: "총무·결제", duty: "예약 1건·회비 정산" },
+    { elem: 3, title: "시간·규칙", duty: "10분 전 확인·시각 지키기" },
+    { elem: 4, title: "일정·연락", duty: "날짜 잡기·안내 2번" }
+  ];
+  const G_TIME_BY_ELEM = [
+    ["오전 11시경", "낮 12시경", "오전 10시 30분경"],
+    ["저녁 7시경", "저녁 8시경", "저녁 6시 30분경"],
+    ["낮 12시 30분경", "오후 1시경", "점심 12시경"],
+    ["오후 5시 30분경", "저녁 6시 30분경", "오후 6시경"],
+    ["오후 3시경", "오후 4시경", "오후 3시 30분경"]
+  ];
+  const G_DOM_TRAIT = [
+    ["새 장소와 아이디어가 먼저 나옵니다", "새로운 시도와 장소가 앞장섭니다"],
+    ["말과 웃음이 빨리 번집니다", "분위기가 빠르게 달아오릅니다"],
+    ["약속과 자리가 한번 잡히면 안정됩니다", "한번 정한 자리가 흔들리지 않습니다"],
+    ["규칙과 정산이 또렷합니다", "역할과 회비가 분명합니다"],
+    ["이야기와 감정이 깊어집니다", "대화가 깊고 솔직해집니다"]
+  ];
+  const G_DOM_RISK = [
+    ["새 장소를 찾다가 정작 단골집이 없어 약속을 매번 새로 잡습니다", "장소 후보가 매번 달라 예약이 늦어집니다", "새 장소만 찾다가 정작 자주 갈 곳이 없습니다"],
+    ["분위기에 휩쓸려 조용한 멤버가 말을 못 하고 시간이 길어집니다", "농담이 과해져 조용한 멤버가 말을 잃습니다", "말이 많은 멤버 중심으로 흘러 조용한 멤버가 빠집니다"],
+    ["익숙한 자리만 고집해 새 멤버가 끼기 어려워집니다", "자리 변화가 없어 어린 멤버가 지루해집니다", "늘 같은 장소라 새로운 멤버가 들어올 자리가 없습니다"],
+    ["규칙과 정산 이야기만 앞세워 모임이 회의처럼 굳습니다", "시간과 정산에만 집중해 모임이 딱딱해집니다", "절차와 회비 이야기가 길어져 분위기가 굳습니다"],
+    ["감정 이야기가 길어져 90분을 넘기고 피곤해집니다", "깊은 이야기 뒤 마무리가 없어 어색하게 끝납니다", "무거운 이야기가 이어져 자리가 침체됩니다"]
+  ];
+  const G_MISS_RISK = [
+    ["새 장소 제안이 없어 매번 같은 밥집만 가게 됩니다", "새로운 시도가 끊겨 모임이 단조로워집니다", "새 활동을 꺼내는 사람이 없어 자리가 그대로 굳습니다"],
+    ["자리가 조용히 가라앉아 사진 한 장 없이 헤어지게 됩니다", "웃음이 빠져 식사가 사무적으로 끝나기 쉽습니다", "분위기가 뜨지 않아 건배사 한 번 없이 끝나기 쉽습니다"],
+    ["약속 장소가 매번 바뀌어 예약 없이 만나게 됩니다", "정기 모임의 틀이 안 잡혀 날짜가 자주 밀립니다", "단골집이 없어 매번 장소를 새로 정해야 합니다"],
+    ["회비 정산과 시간 약속이 흐지부지 미뤄집니다", "규칙이 없어 정산과 시간 관리가 흔들립니다", "정산 날짜와 시간 약속이 자주 어긋납니다"],
+    ["안부 연락이 끊겨 한 달이 훌쩍 지나고 나서야 만나게 됩니다", "모임 뒤 소통이 끊겨 다음 약속이 늦어지기 쉽습니다", "연락 담당이 없어 다음 약속이 두 달 뒤로 밀립니다"]
+  ];
+  const G_MISS_FIX = [
+    ["모임 자리에 초록 화분 1개를 두거나 가까운 공원 60분 코스를 끼워 넣으세요", "수목원이나 공원 산책로 1곳을 일정에 넣고 초록 소품 1개를 두세요", "모임 전에 나무 많은 카페 자리나 공원 30분 코스를 고르세요"],
+    ["촛불 1개나 따뜻한 조명이 있는 저녁 자리를 고르세요", "저녁 7시 이후 따뜻한 조명의 식당을 예약하세요", "테이블에 작은 램프나 촛불 1개를 놓고 건배사 1번을 넣으세요"],
+    ["늘 같은 단골집 1곳을 정해 매달 같은 자리로 예약하세요", "동네 밥집 1곳을 정해 4인석을 매달 같은 시간에 잡으세요", "매달 같은 날 같은 자리로 예약되는 단골집 1곳을 지금 정하세요"],
+    ["정산·역할 규칙을 적은 메모 1장을 모임 전에 공유하세요", "회비와 역할표를 적은 종이 1장을 모임 전에 돌리세요", "역할 분담과 회비를 적은 규칙 카드 1장을 만들어 공유하세요"],
+    ["강변·호수 쪽 카페 자리를 잡거나 차 2잔을 미리 주문하세요", "물가 카페 창가 자리에서 차 2잔을 나눠 마시세요", "모임 전에 차나 음료 2잔을 미리 주문하고 물가 자리를 고르세요"]
+  ];
+  const G_MISS_FIX_SHORT = [
+    ["공원 60분 산책이나 초록 화분 1개", "수목원 코스 1곳이나 초록 소품 1개", "나무 많은 카페 자리나 공원 30분 코스"],
+    ["촛불 1개나 따뜻한 조명", "따뜻한 조명의 저녁 자리", "작은 램프 1개와 건배사"],
+    ["단골집 1곳 정기 예약", "같은 시간 같은 자리 예약", "매달 같은 자리 단골집"],
+    ["정산 규칙 메모 1장", "역할·회비표 종이 1장", "역할·회비 규칙 카드 1장"],
+    ["강변 카페 자리나 차 2잔", "물가 카페 창가 자리", "미리 주문하는 차 2잔"]
+  ];
+  const G_ACTIVITY = [
+    ["가까운 공원 60분 산책 뒤 브런치 카페 가기", "수목원 70분 코스 걷고 차 1잔 마시기", "나무 많은 카페에서 90분 이야기하고 공원 한 바퀴 걷기"],
+    ["90분 저녁 식사 예약하기", "촛불 있는 식당에서 90분 저녁 식사하기", "저녁 7시 불 맛집 테이블 1개 예약하기"],
+    ["단골집 같은 자리 예약하기", "동네 밥집 4인석 매달 같은 시간 예약하기", "매달 같은 자리로 단골집 예약해 두기"],
+    ["조용한 식당 80분 식사 뒤 15분 정산하기", "조용한 카페 4인 테이블에서 90분 정산 겸 식사하기", "조용한 식당에서 80분 식사하고 10분 정리하기"],
+    ["강변 카페에서 90분 차 2잔 마시고 산책하기", "호수 카페 창가 자리에서 100분 이야기하기", "물가 산책로 30분 걷고 카페에서 차 2잔 마시기"]
+  ];
+  const G_TOPICS = [
+    "이번 달 가장 바빴던 날과 그 이유",
+    "3년 뒤 이 모임에서 같이 하고 싶은 일 1가지",
+    "최근 1년 중 가장 고마웠던 사람 1명",
+    "지금 가장 아끼는 물건 1가지",
+    "다시 가고 싶은 장소 1곳",
+    "올해 꼭 이루고 싶은 목표 1가지",
+    "요즘 푹 빠진 취미나 드라마 1가지",
+    "이 모임에서 가장 기억에 남는 순간 1가지",
+    "최근에 산 것 중 만족한 물건 1가지",
+    "어릴 때 좋아했던 놀이나 장소 1가지",
+    "요즘 가장 큰 고민거리 1가지",
+    "이 모임에 고맙다고 느낀 순간 1가지",
+    "이번 주 가장 뿌듯했던 순간 1가지",
+    "이달에 자유 시간이 생긴다면 하고 싶은 일",
+    "최근에 생각이 바뀐 것 1가지",
+    "지난 1년 중 가장 맛있었던 한 끼",
+    "꾸준히 지키고 있는 좋은 습관 1가지",
+    "가장 좋아하는 계절과 그 이유",
+    "최근에 추천하고 싶은 책이나 드라마",
+    "요즘 기다려지는 작은 즐거움 1가지",
+    "어린 시절 기억에 남는 장소 1곳",
+    "지난해 가장 인상 깊었던 여행 1곳",
+    "사람들이 알았으면 하는 내 모습 1가지",
+    "모임에서 편안함을 느끼게 하는 것 1가지",
+    "올해 꼭 함께 해 보고 싶은 것 1가지",
+    "들으면 그 시절로 돌아가는 노래나 영화",
+    "다음 달 가장 기대되는 일 1가지",
+    "아직도 기억하는 인생 조언 1가지"
+  ];
+  const G_AVOID_DOM = [
+    ["새 장소를 매번 바꾸느라 단골집 하나가 생기지 않게 두기", "장소를 정할 때마다 한 사람에게만 후보를 고르게 떠넘기기", "새 장소를 정하다 말고 당일에 장소를 급하게 정하기", "예약을 당일까지 미루고 자리를 찾아 헤매기", "즉흥적으로 장소를 바꿔 단골집이 생기지 않게 하기"],
+    ["한 사람이 말을 독점해 조용한 멤버가 말을 못 하게 하기", "흥이 오르면 2차까지 이어 가 다음 날 일정을 망치게 하기", "큰 웃음만 앞세워 조용한 멤버의 차례를 넘기기", "목소리 큰 사람 얘기로 시간을 다 쓰게 두기", "농담 삼아 상대 말을 자꾸 끊기"],
+    ["익숙한 자리만 고집해 새 멤버나 새 취향이 끼지 못하게 하기", "예약한 자리를 안내 없이 바꾸기", "늘 같은 자리만 고집해 새로운 제안을 묵살하기", "늘 같은 집만 가서 새 제안을 슬쩍 넘기기", "처음 온 멤버를 구석 자리에만 앉히기"],
+    ["규칙과 정산 이야기만 앞세워 모임을 회의처럼 만들기", "약속 시간에 늦고도 연락 없이 당연하게 들어오기", "회비와 순서를 따지느라 식사 시간을 다 쓰기", "늦어도 연락 없이 당연하게 들어오기", "정산 이야기로 식사 시간을 거의 다 보내기"],
+    ["감정 이야기가 길어져 90분을 넘기게 하기", "깊은 이야기를 꺼내 놓고 마무리 없이 끝내기", "무거운 이야기로 자리를 침체시키기", "무거운 얘기로 끝나 어색하게 헤어지기", "긴 하소연으로 자리 분위기를 무겁게 만들기"]
+  ];
+  const G_AVOID_MISS = [
+    ["매번 같은 밥집만 가고 새 장소·새 활동을 안 꺼내 보기", "새 장소 제안을 매번 다음 기회로 미루기", "새 활동 얘기가 나와도 결국 같은 밥집으로 정하기", "새로운 시도를 안 하고 늘 가던 집으로 때우기", "좋은 제안을 다음으로 미루다 잊어버리기"],
+    ["식사 후 사진 한 장 없이 웃음 없이 헤어지기", "건배사나 사진 없이 조용히 해어지기", "웃음 없이 식사만 하고 바로 헤어지기", "건배도 없이 조용히 식사만 끝내고 돌아가기", "기념사진 없이 그냥 흩어지기"],
+    ["약속 장소를 매번 바꾸고 예약 없이 만나기", "단골집 없이 매번 즉흥적으로 장소 정하기", "예약 없이 만나 매번 자리를 기다리기", "예약 없이 당일 즉흥으로 자리 찾기", "매번 예약 없이 가서 자리를 기다리기"],
+    ["회비 정산과 시간 약속을 흐지부지 넘기기", "회비와 역할을 그때그때 말로만 정하기", "정산 날짜를 매번 다음 모임으로 미루기", "회비 마감을 매달 흐지부지 넘기기", "역할을 안 정하고 그때그때 떠넘기기"],
+    ["안부 연락을 미루다 두 달째 소식이 끊기게 두기", "모임 뒤 감사 인사도 없이 연락을 끊기", "다음 약속 안내를 마지막 날에야 보내기", "다음 연락을 전날까지 미루기", "모임 뒤 연락을 끊고 소식이 뜸해지기"]
+  ];
+
+  const G_SUPPORT = [
+    "새 장소 후보 1곳 보태기",
+    "사진 3장 중 1장 건네기",
+    "회비 입금 확인 1번 돕기",
+    "시작 10분 전 알림 1번 돕기",
+    "못 나온 멤버에게 안부 1번 보내기"
+  ];
+  const G_MEMBER_TIPS = [
+    [
+      "첫 모임 전에 산책 코스 1곳을 정해 두면 대화가 편해집니다",
+      "새 장소 후보는 2곳만 추려 오면 고르는 시간이 줄어듭니다",
+      "이름표와 펜을 챙기면 처음 보는 멤버끼리도 어색함이 덜합니다",
+      "모임 전날 가벼운 안부 메시지 1통을 보내 보세요",
+      "테이블에 초록색 소품 1개를 두면 분위기가 한결 부드럽습니다",
+      "다음 장소는 이번 자리에서 후보 2곳 중 바로 정해 보세요",
+      "진행을 맡을 사람을 미리 정해 두면 매끄럽습니다",
+      "간단한 준비물을 적은 메모 1장을 챙겨 보세요",
+      "모임 전날 장소 주변을 한 번 검색해 두세요",
+      "이야기가 막히면 산책 이야기를 꺼내 보세요"
+    ],
+    [
+      "사진은 시작 20분 안에 3장을 찍어 두면 나중에 급하지 않습니다",
+      "건배사는 한 문장으로 짧게 준비해 보세요",
+      "웃음이 커질 때 옆 사람에게 말을 넘겨 보세요",
+      "모임 전날 밝은 조명의 자리인지 한 번 확인하세요",
+      "따뜻한 차 1잔을 먼저 주문하면 시작이 빨라집니다",
+      "기념 사진은 중간에 한 번, 끝날 때 한 번 남기세요",
+      "그날의 주인공 한 명을 정해 칭찬 한마디를 전해 보세요",
+      "디저트 하나를 나눠 먹으면 분위기가 풀립니다",
+      "모임 시작 때 사진 찍을 자리를 미리 정해 두세요",
+      "웃음 포인트 하나를 미리 준비해 가 보세요"
+    ],
+    [
+      "예약 확인 문자는 모임 3일 전에 한 번만 보내면 충분합니다",
+      "회비 입금 내역은 당일에 바로 표시해 두세요",
+      "시작 10분 전에 도착해 자리를 먼저 확인해 보세요",
+      "메뉴는 2가지 후보로 좁혀 미리 공유하면 주문이 빨라집니다",
+      "정산은 모임 끝나기 15분 전에 시작하세요",
+      "다음 모임 날짜는 자리에서 달력에 바로 넣으세요",
+      "예약 확인 전화는 한 번만, 확실하게 하세요",
+      "결제는 한 사람이 모아서 하는 게 편합니다",
+      "자리 배치는 미리 요청해 두면 좋습니다",
+      "영수증은 사진으로 남겨 두세요"
+    ],
+    [
+      "약속 시간 10분 전 알림을 미리 맞춰 두세요",
+      "이야기 순서를 정해 두면 한 사람이 오래 말하지 않습니다",
+      "모임 규칙은 1가지만 정해도 충분합니다",
+      "회비와 역할을 적은 메모 1장을 준비해 보세요",
+      "시작 시간과 끝 시간을 모두 미리 정해 두세요",
+      "정산 금액을 미리 계산해 두면 마무리가 깔끔합니다",
+      "시작 전에 오늘의 순서를 한 줄 적어 보세요",
+      "휴대전화 알림은 조용히 해 두세요",
+      "시간이 남으면 다음 안건을 미리 꺼내 보세요",
+      "모임이 길어지지 않게 10분 전에 알려 주세요"
+    ],
+    [
+      "모임 다음 날 안부 메시지 1통이 관계를 오래 이어 줍니다",
+      "다음 날짜 후보 2개를 미리 달력에서 골라 오세요",
+      "사진 3장을 단체 대화방에 바로 공유해 보세요",
+      "못 오는 멤버에게는 당일 짧은 안부를 남겨 두세요",
+      "이야기는 깊게 가되 90분 안에 마무리하는 게 좋습니다",
+      "모임 후기는 한 줄만 남겨도 다음 모임이 쉬워집니다",
+      "다음 모임 날짜는 최소 2개 후보로 정해 보세요",
+      "사진은 끝까지 모은 뒤 함께 나눠 보세요",
+      "감사한 마음 한 가지를 말로 전해 보세요",
+      "모임 후 짧은 후기를 단체방에 남겨 보세요"
+    ]
+  ];
+  const G_OPERATION_TIPS = [
+    "늦는 사람이 있어도 정한 시간에 시작하기",
+    "첫 30분은 휴대전화를 한곳에 모아 두기",
+    "음식은 여럿이 나눠 먹을 수 있게 주문하기",
+    "테이블 위에 가방과 외투를 치워 두기",
+    "음식이 나오기 전에 끝나는 시간 정하기",
+    "가장 조용한 멤버에게 첫 주제를 맡기기",
+    "자리를 뜨기 전에 단체 사진 1장 남기기",
+    "더치페이는 자리에서 바로 정산하기",
+    "그날 밤 짧은 후기 메시지 보내기",
+    "예약할 때 테이블 인원수를 확인하기",
+    "주소는 주변 건물을 함께 적어 보내기",
+    "마감일 하루 전에 미리 예약하기",
+    "작은 규칙 1개만 정해 매달 지키기",
+    "새로 온 멤버를 가운데 자리에 앉히기",
+    "시작할 때와 끝날 때 각각 한 번 건배하기",
+    "늦게 오는 멤버를 위해 역 근처로 잡기",
+    "휴대전화 없는 10분을 따로 두기",
+    "모임 끝에 다음 날짜를 꼭 말하고 헤어지기"
+  ];
+  const G_VENUE_IDEAS = [
+    "조용한 구석 자리",
+    "따뜻한 조명의 창가 자리",
+    "대화가 잘 들리는 부스",
+    "6명 이상 들어가는 룸",
+    "공원 입구 근처 자리",
+    "역에서 5분 거리",
+    "저녁 성수기 전 이른 시간",
+    "성수기 지난 늦은 시간",
+    "긴 공용 테이블이 있는 카페",
+    "정해진 코스 메뉴가 있는 집",
+    "주차가 되는 식당",
+    "주말 오후 조용한 찻집",
+    "너무 시끄럽지 않은 루프탑",
+    "문자로 예약을 받는 곳"
+  ];
+  const G_MEMBER_MISSIONS = [
+    "이번 주 가장 좋았던 일을 물어보기",
+    "첫 주제를 고르게 해 주기",
+    "빛이 잘 드는 자리를 맡아 두기",
+    "일정이 맞는지 두 번 확인하기",
+    "떠나기 전에 이름을 불러 고맙다고 말하기",
+    "첫 건배를 맡겨 주기",
+    "함께 사진 한 장 찍자고 하기",
+    "아직 안 먹어 본 메뉴를 나눠 주기",
+    "이번엔 쉬운 역할을 맡기기",
+    "다음 달 기대되는 일을 물어보기",
+    "다음 장소를 추천해 달라고 하기",
+    "하루 전에 주소를 보내 주기",
+    "음악이나 자리를 고르게 해 주기",
+    "끝나고 역까지 같이 걸어가기",
+    "계획에 대한 솔직한 의견을 물어보기",
+    "자리 옆에 물 한 잔을 놓아 두기",
+    "다음 모임에 친구를 데려와 달라고 하기",
+    "마지막 디저트 한 조각을 양보하기"
+  ];
+
+  function gElemLabel(e) { return G_ELEMS[e] + "(" + G_ELEM_HANJA[e] + ")"; }
+  function gHasBatchim(str) {
+    var s = String(str || "");
+    if (!s) return false;
+    var c = s.charCodeAt(s.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) !== 0;
+    return false;
+  }
+  function gRo(str) { return str + (gHasBatchim(str) ? "으로" : "로"); }
+  function gEul(str) { return str + (gHasBatchim(str) ? "을" : "를"); }
+  function gGrade(score) {
+    if (score >= 90) return "최상";
+    if (score >= 80) return "상";
+    if (score >= 70) return "중상";
+    if (score >= 60) return "중";
+    return "하";
+  }
+  function gStemInfo(year) {
+    var y = Number(year) || 0;
+    var stemIdx = (((y - 4) % 10) + 10) % 10;
+    var branchIdx = (((y - 4) % 12) + 12) % 12;
+    return { stemIdx: stemIdx, elemIdx: Math.floor(stemIdx / 2), branchIdx: branchIdx };
+  }
+  function gAssignRoles(members, info, seed) {
+    var n = members.length;
+    var used = {};
+    var out = [];
+    for (var r = 0; r < G_ROLES.length; r++) {
+      var e = G_ROLES[r].elem;
+      var cands = [];
+      var i;
+      for (i = 0; i < n; i++) if (info[i].elemIdx === e) cands.push(i);
+      var pick = -1;
+      var exact = false;
+      if (cands.length) {
+        var free = [];
+        for (i = 0; i < cands.length; i++) if (!used[cands[i]]) free.push(cands[i]);
+        var pool = free.length ? free : cands;
+        pick = pool[(seed + r * 7 + (seed >>> 12)) % pool.length];
+        exact = true;
+      } else {
+        var gen = (e + 4) % 5;
+        var c2 = [];
+        for (i = 0; i < n; i++) if (info[i].elemIdx === gen) c2.push(i);
+        var pool2 = [];
+        for (i = 0; i < c2.length; i++) if (!used[c2[i]]) pool2.push(c2[i]);
+        if (!pool2.length) pool2 = c2;
+        if (!pool2.length) {
+          for (i = 0; i < n; i++) if (!used[i]) pool2.push(i);
+        }
+        if (!pool2.length) pool2 = [0, 1, 2, 3, 4, 5].slice(0, n);
+        pick = pool2[(seed + r * 5 + (seed >>> 10)) % pool2.length];
+        exact = false;
+      }
+      used[pick] = true;
+      out.push({ roleIdx: r, memberIdx: pick, member: members[pick], exact: exact });
+    }
+    return out;
+  }
+
+  /* ===== 나이 인간화: 전원 20세 미만 또는 전원 75세 이상이면 모임 표현을 차 한잔 표현으로 바꿉니다. (20~74세·혼합 연령은 기존 문구 그대로) ===== */
+  var G_TEA_WORDING_RULES = [["건배사나 사진 없이 조용히 해어지기", "따뜻한 차 한잔이나 사진 없이 조용히 헤어지기"], ["건배도 없이 조용히 식사만 끝내고 돌아가기", "따뜻한 차 한잔도 없이 조용히 식사만 끝내고 돌아가기"], ["분위기가 뜨지 않아 건배사 한 번 없이 끝나기 쉽습니다", "분위기가 뜨지 않아 따뜻한 차 한잔도 없이 끝나기 쉽습니다"], ["건배사 1번을 넣으세요", "따뜻한 차 한잔을 먼저 주문하세요"], ["작은 램프 1개와 건배사", "작은 램프 1개와 따뜻한 차 한잔"], ["사진 3장·건배사 1번", "사진 3장·따뜻한 차 한잔 나누기"], ["건배사는 한 문장으로 짧게 준비해 보세요", "따뜻한 차 한잔 나누며 건넬 한마디를 짧게 준비해 보세요"], ["시작할 때와 끝날 때 각각 한 번 건배하기", "시작할 때와 끝날 때 각각 한 번 따뜻한 차 한잔 나누기"], ["첫 건배를 맡겨 주기", "첫 차 한잔을 맡겨 주기"], ["다음 모임 건배 1잔으로 퉁치세요", "다음 모임 따뜻한 차 한잔으로 퉁치세요"], ["흥이 오르면 2차까지 이어 가 다음 날 일정을 망치게 하기", "흥이 오르면 자리를 길게 늘여 다음 날 일정을 망치게 하기"], ["2차 없이 마무리하세요", "한 자리에서 따뜻한 차 한잔 나누며 마무리하세요"], ["2차 없이 마무리하고", "한 자리에서 따뜻한 차 한잔 나누며 마무리하고"], ["2차 없이 마무리하자", "한 자리에서 따뜻한 차 한잔 나누며 마무리하자"], ["2차는 없이", "추가 자리 없이"], ["1차 모임", "첫 모임"], ["1차 ", "첫 모임 "], ["2차 ", "두 번째 모임 "], ["3차 ", "세 번째 모임 "]];
+  function gTeaModeActive(members) {
+    var curY = new Date().getFullYear();
+    var maxAge = -1, minAge = 999;
+    for (var i = 0; i < members.length; i++) {
+      var b = Number(members[i] && members[i].birthYear);
+      if (!b) continue;
+      var age = curY - b;
+      if (age > maxAge) maxAge = age;
+      if (age < minAge) minAge = age;
+    }
+    return (maxAge >= 0 && maxAge < 20) || (minAge < 999 && minAge >= 75);
+  }
+  function gTeaWordText(text) {
+    var s = String(text === undefined || text === null ? "" : text);
+    for (var i = 0; i < G_TEA_WORDING_RULES.length; i++) {
+      var pair = G_TEA_WORDING_RULES[i];
+      if (s.indexOf(pair[0]) !== -1) s = s.split(pair[0]).join(pair[1]);
+    }
+    return s;
+  }
+  function gTeaWordValue(v) {
+    if (typeof v === "string") return gTeaWordText(v);
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      var arr = [];
+      for (var i = 0; i < v.length; i++) arr.push(gTeaWordValue(v[i]));
+      return arr;
+    }
+    if (v && typeof v === "object") {
+      var o = {};
+      for (var k in v) {
+        if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = gTeaWordValue(v[k]);
+      }
+      return o;
+    }
+    return v;
+  }
+  var G_TEA_ENSURE_PHRASES = ["따뜻한 차 한잔"];
+  var G_TEA_ENSURE_SENTENCE = " 모임 자리는 따뜻한 차 한잔 나누기 좋은 곳으로 잡아 보세요.";
+  function gEnsureTeaPhrasing(reading) {
+    var all = "";
+    for (var k in reading) {
+      if (!Object.prototype.hasOwnProperty.call(reading, k)) continue;
+      var v = reading[k];
+      if (typeof v === "string") all += " " + v;
+      else if (Object.prototype.toString.call(v) === "[object Array]") {
+        for (var i = 0; i < v.length; i++) if (typeof v[i] === "string") all += " " + v[i];
+      }
+    }
+    var low = all.toLowerCase();
+    var missing = false;
+    for (var p = 0; p < G_TEA_ENSURE_PHRASES.length; p++) {
+      if (low.indexOf(String(G_TEA_ENSURE_PHRASES[p]).toLowerCase()) === -1) { missing = true; break; }
+    }
+    if (missing) {
+      reading.detailOutlook = String(reading.detailOutlook || "") + G_TEA_ENSURE_SENTENCE;
+    }
+    reading.previewLine = String(reading.previewLine || "") + G_TEA_ENSURE_SENTENCE;
+    return reading;
+  }
+  function buildGroupReading(members, comboKey, comboSeed, score, isSustainable3Plus) {
+    var n = members.length;
+    var seed = comboSeed >>> 0;
+    function gPick(arr, salt) {
+      var h = (seed ^ Math.imul((salt + 1) | 0, 0x9e3779b1)) >>> 0;
+      h = (h ^ (h >>> 15)) >>> 0;
+      h = Math.imul(h, 0x85ebca6b) >>> 0;
+      h = (h ^ (h >>> 13)) >>> 0;
+      return arr[h % arr.length];
+    }
+    function gPickList(pool, count, salt) {
+      var out = [], used = {}, k = 0;
+      while (out.length < count && k < pool.length * 2) {
+        var v = gPick(pool, salt + k * 13);
+        if (!used[v]) { used[v] = true; out.push(v); }
+        k++;
+      }
+      return out;
+    }
+    var info = [];
+    var counts = [0, 0, 0, 0, 0];
+    var i;
+    for (i = 0; i < n; i++) {
+      var si = gStemInfo(members[i].birthYear);
+      info.push(si);
+      counts[si.elemIdx]++;
+    }
+    var maxC = 0, minC = 99;
+    for (i = 0; i < 5; i++) { if (counts[i] > maxC) maxC = counts[i]; if (counts[i] < minC) minC = counts[i]; }
+    var domCands = [], weakCands = [], missing = [];
+    for (i = 0; i < 5; i++) {
+      if (counts[i] === maxC) domCands.push(i);
+      if (counts[i] === minC) weakCands.push(i);
+      if (counts[i] === 0) missing.push(i);
+    }
+    var dominant = gPick(domCands, 1);
+    var weakest = gPick(weakCands, 2);
+    var missingMain = missing.length ? gPick(missing, 3) : weakest;
+    var domCount = counts[dominant];
+    var hasMissing = missing.length > 0;
+    var missLabels = missing.map(function (e) { return gElemLabel(e); }).join("·");
+    var domLabel = gElemLabel(dominant);
+    var domWord = G_ELEMS[dominant];
+    var missLabel = gElemLabel(missingMain);
+    var missWord = G_ELEMS[missingMain];
+    var missKind = hasMissing ? "보완" : "보강";
+
+    var roles = gAssignRoles(members, info, seed);
+    var roleByKey = {};
+    for (i = 0; i < roles.length; i++) roleByKey[G_ROLES[roles[i].roleIdx].elem] = roles[i];
+    var roleTexts = roles.map(function (r) {
+      var rl = G_ROLES[r.roleIdx];
+      if (r.exact) return rl.title + " " + r.member.name + "님";
+      return rl.title + " " + r.member.name + "님(겸임)";
+    });
+    var treasury = roleByKey[2].member.name;
+    var treasuryExact = roleByKey[2].exact;
+    var mood = roleByKey[1].member.name;
+    var plan = roleByKey[0].member.name;
+    var rule = roleByKey[3].member.name;
+    var contact = roleByKey[4].member.name;
+
+    var periodIdx = (seed >>> 2) % 3;
+    var period = G_PERIODS[periodIdx];
+    var periodDays = G_PERIOD_DAYS[periodIdx];
+    var weekdayIdx = (seed + dominant * 2 + missingMain * 3) % 7;
+    var weekday = G_WEEKDAYS[weekdayIdx];
+    var timeText = gPick(G_TIME_BY_ELEM[missingMain], 4);
+
+    // 다음 구체 날짜 창(오늘 이후 가장 가까운 해당 월 구간·요일)
+    var now = new Date();
+    var yr = now.getFullYear(), mo = now.getMonth() + 1, day = now.getDate();
+    var curPeriod = day <= 10 ? 0 : (day <= 20 ? 1 : 2);
+    var tY = yr, tM = mo + (curPeriod > periodIdx ? 1 : 0);
+    if (tM > 12) { tM -= 12; tY += 1; }
+    var startDay = [1, 11, 21][periodIdx], endDay = [10, 20, 28][periodIdx];
+    var foundDay = -1, dd;
+    for (dd = startDay; dd <= endDay; dd++) {
+      if (new Date(tY, tM - 1, dd).getDay() === weekdayIdx) { foundDay = dd; break; }
+    }
+    if (foundDay >= 0 && new Date(tY, tM - 1, foundDay) < new Date(yr, mo - 1, day)) {
+      tM += 1;
+      if (tM > 12) { tM -= 12; tY += 1; }
+      for (dd = startDay; dd <= endDay; dd++) {
+        if (new Date(tY, tM - 1, dd).getDay() === weekdayIdx) { foundDay = dd; break; }
+      }
+    }
+    var nextDateText = (tY !== yr ? tY + "년 " : "") + tM + "월 " + foundDay + "일(" + G_WEEKDAYS_SHORT[weekdayIdx] + ") 전후";
+    var anchorMonth = gPick([2, 3, 5, 8, 9, 11], 5);
+    var anchorPeriod = gPick(G_PERIODS, 6);
+    var anchorText = (yr + 3) + "년 " + anchorMonth + "월 " + anchorPeriod + " 주말";
+
+    var perPerson = 17000 + gPick([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 7) * 1000;
+    var totalBudget = perPerson * n;
+    var perText = formatPrice(perPerson);
+    var totalText = formatPrice(totalBudget);
+    var duration = n <= 4 ? "90분" : "120분";
+    var tableText = n <= 4 ? n + "인 테이블 1개" : n + "인석 원형 테이블 1개";
+    var activity = gPick(G_ACTIVITY[dominant], 8);
+    var topic1 = gPick(G_TOPICS, 9);
+    var topic2 = gPick(G_TOPICS, 10);
+    if (topic2 === topic1) topic2 = G_TOPICS[(G_TOPICS.indexOf(topic1) + 3) % G_TOPICS.length];
+    var missRisk = gPick(G_MISS_RISK[missingMain], 11);
+    var missFix = gPick(G_MISS_FIX[missingMain], 12);
+    var missFixShort = gPick(G_MISS_FIX_SHORT[missingMain], 13);
+    var domRisk = gPick(G_DOM_RISK[dominant], 14);
+
+    var oldest = members[0], youngest = members[0];
+    for (i = 1; i < n; i++) {
+      if (members[i].birthYear < oldest.birthYear) oldest = members[i];
+      if (members[i].birthYear > youngest.birthYear) youngest = members[i];
+    }
+    var span = youngest.birthYear - oldest.birthYear;
+    var spanText = span >= 20
+      ? gPick([
+          "가장 어린 " + youngest.name + "님(" + youngest.birthYear + "년생)과 " + span + "살 차이라, 어린 멤버 일정을 먼저 물어야 합니다.",
+          youngest.name + "님(" + youngest.birthYear + "년생)과 " + oldest.name + "님(" + oldest.birthYear + "년생)이 " + span + "살 차이라 세대별 일정을 따로 확인하세요."
+        ], 28)
+      : gPick([
+          youngest.name + "님(" + youngest.birthYear + "년생)이 바쁜 달에는 " + weekday + " 약속이 밀리기 쉬워 3주 전에 날짜를 정하세요.",
+          "가장 어린 " + youngest.name + "님(" + youngest.birthYear + "년생)의 일정을 먼저 확인하고 " + weekday + " 날짜를 잡으세요."
+        ], 28);
+
+    var sorted = [];
+    for (i = 0; i < 5; i++) if (counts[i] > 0) sorted.push(i);
+    sorted.sort(function (a, b) { return counts[b] - counts[a] || a - b; });
+    var breakdown = sorted.map(function (e) { return gElemLabel(e) + " " + counts[e] + "명"; }).join(", ");
+    var namesYears = members.map(function (m) { return m.name + " " + m.birthYear + "년생"; }).join(", ");
+
+    var domTrait = gPick(G_DOM_TRAIT[dominant], 47);
+    var domSentence = gPick([
+      domLabel + " 기운이 " + domCount + "명으로 가장 많아 " + domTrait + ".",
+      domLabel + " 기운 " + domCount + "명이 중심이라 " + domTrait + ".",
+      "가장 많은 기운은 " + domLabel + "(" + domCount + "명)이고 " + domTrait + ".",
+      domWord + " 기운이 " + domCount + "명으로 많아 " + domTrait + "."
+    ], 29);
+    var missSentence = hasMissing
+      ? gPick([
+          missLabels + " 기운이 없어 " + missRisk + ".",
+          missLabels + " 기운이 비어 있어 " + missRisk + ".",
+          "오행에 " + missLabels + " 기운이 없어 " + missRisk + ".",
+          missLabels + " 기운이 빠져 있어 " + missRisk + "."
+        ], 30)
+      : gPick([
+          "오행이 모두 있어 " + gElemLabel(weakest) + " 기운(" + counts[weakest] + "명)을 챙기는 게 관건입니다.",
+          "오행이 다 갖춰진 대신 " + gElemLabel(weakest) + " 기운이 " + counts[weakest] + "명뿐이라 약한 고리입니다.",
+          "오행은 다 있지만 " + gElemLabel(weakest) + "(" + counts[weakest] + "명)이 얇아 주의가 필요합니다.",
+          "빠진 기운은 없으나 " + gElemLabel(weakest) + " 기운이 " + counts[weakest] + "명으로 가장 약합니다."
+        ], 30);
+    var sustainSentence = isSustainable3Plus
+      ? gPick([
+          "지금의 " + domWord + " 중심 구도에 " + missWord + " 기운을 " + gRo(missFixShort) + " 보태면 3년 이상도 충분히 이어집니다.",
+          "매달 " + period + " " + weekday + " " + timeText + " 약속과 역할 분담만 지키면 3년 이상 안정적으로 갑니다.",
+          "3년 이상 전망은 밝은 편입니다. " + domWord + " 기운의 힘에 " + missWord + " 기운 " + missKind + "(" + missFixShort + ")을 더하면 됩니다.",
+          "조화 " + score + "점. 매달 " + period + " " + weekday + " " + timeText + "에 " + missFixShort + "을 더하기만 하면 3년 이상 이어질 전망입니다.",
+          "조화 " + score + "점이면 " + perText + " 회비 규칙과 역할 분담만 정해도 3년 뒤까지 충분히 갑니다.",
+          "조화 " + score + "점. " + domWord + " 기운을 살리고 " + missWord + " 기운 " + missKind + "을 매달 습관으로 만들면 3년 이상 갑니다."
+        ], 15)
+      : gPick([
+          "다만 " + missWord + " 기운이 약해 " + missRisk + ", 3년을 넘기려면 매달 " + period + " " + weekday + " " + timeText + " 약속을 의식적으로 지켜야 합니다.",
+          domLabel + " 기운 " + domCount + "명이 이끄는 힘만으로는 3년을 버티기 어렵고, " + missWord + " 기운 " + missKind + "(" + missFixShort + ")과 역할 분담이 있어야 오래갑니다.",
+          "역할을 나누지 않으면 " + treasury + "님 한 사람이 지치는 순간 모임이 멈추므로, " + period + " " + weekday + " 정기 창을 미리 박아 두어야 합니다.",
+          "조화 " + score + "점. 약점은 " + missWord + " 기운: " + missRisk + ". 3년을 위해 " + missFixShort + "과 고정 창이 꼭 필요합니다.",
+          "조화 " + score + "점이어도 " + missWord + " 기운 " + missKind + "과 " + perText + " 회비 규칙이 없으면 3년은 어렵습니다.",
+          "조화 " + score + "점. 3년 이상을 노린다면 " + missWord + " 기운 " + missKind + ", 역할 분담, " + period + " " + weekday + " 고정 창을 갖추세요."
+        ], 15);
+    var headlineSentence = isSustainable3Plus
+      ? gPick([
+          "매달 " + period + " " + weekday + " " + timeText + " 약속과 역할 분담이면 3년 이상 충분합니다.",
+          domLabel + " " + domCount + "명 중심에 " + missWord + " 기운 " + missKind + "을 더하면 3년 이상 이어집니다.",
+          "역할을 나누고 " + period + " " + weekday + " 창을 지키면 3년 이상도 가능합니다.",
+          "매달 " + period + " " + weekday + " " + timeText + " 약속과 역할 분담이면 " + score + "점 그룹도 3년 이상 충분합니다.",
+          "조화 " + score + "점. " + missWord + " 기운 " + missKind + "을 더하고 역할을 나누면 3년 이상 이어집니다.",
+          "조화 " + score + "점의 " + domWord + " 중심 모임은 " + period + " " + weekday + " 습관이 붙으면 3년 이상 갑니다.",
+          "조화 " + score + "점. 역할을 다섯으로 나누고 " + period + " " + weekday + " 창을 지키면 3년 이상도 무난합니다."
+        ], 16)
+      : gPick([
+          "3년 이상 이어 가려면 " + missWord + " 기운 " + missKind + "과 역할 분담이 꼭 필요합니다.",
+          "지금 구도로는 3년을 넘기기 어려워, 매달 " + period + " " + weekday + " 약속을 새로 잡아야 합니다.",
+          treasury + "님 혼자 짊어지지 않도록 역할을 나눠야 3년 이상 갑니다.",
+          "조화 " + score + "점. 지금대로는 " + missWord + " 기운이 부족해 3년을 넘으려면 " + missFixShort + "이 필요합니다.",
+          "조화 " + score + "점이어도 " + missWord + " 기운 " + missKind + "과 " + period + " " + weekday + " 정기 창이 없으면 3년은 어렵습니다.",
+          "조화 " + score + "점. 총무를 한 사람에게 몰지 말고 매달 " + period + " " + weekday + " 약속을 먼저 정하세요.",
+          "조화 " + score + "점은 역할 분담과 " + missWord + " 기운 " + missKind + "에 따라 3년 도달 여부가 갈립니다."
+        ], 16);
+
+    // ===== 보강: 3개월 실행 달력·띠/천간 구성·회비 예산표·진행 순서 (그룹마다 다른 값) =====
+    function gFmtMd(dt) {
+      var ws = ["일", "월", "화", "수", "목", "금", "토"];
+      return (dt.getFullYear() !== yr ? dt.getFullYear() + "년 " : "") + (dt.getMonth() + 1) + "월 " + dt.getDate() + "일(" + ws[dt.getDay()] + ")";
+    }
+    function gSlotInMonth(addMonths) {
+      var mm = tM + addMonths, yy = tY;
+      while (mm > 12) { mm -= 12; yy += 1; }
+      var sd = [1, 11, 21][periodIdx], ed = [10, 20, 28][periodIdx], fd = sd;
+      for (var d2 = sd; d2 <= ed; d2++) {
+        if (new Date(yy, mm - 1, d2).getDay() === weekdayIdx) { fd = d2; break; }
+      }
+      return (yy !== yr ? yy + "년 " : "") + mm + "월 " + fd + "일(" + G_WEEKDAYS_SHORT[weekdayIdx] + ")";
+    }
+    var baseMeetDate = new Date(tY, tM - 1, foundDay);
+    var reserveDateText = gFmtMd(new Date(baseMeetDate.getTime() - 7 * 86400000));
+    var dueDateText = gFmtMd(new Date(baseMeetDate.getTime() - 3 * 86400000));
+    var secondDateText = gSlotInMonth(1);
+    var thirdDateText = gSlotInMonth(2);
+    var gAnimalCount = {}, gAnimalOrder = [];
+    for (i = 0; i < n; i++) {
+      var gAn = G_ANIMALS[info[i].branchIdx];
+      if (!gAnimalCount[gAn]) { gAnimalCount[gAn] = 0; gAnimalOrder.push(gAn); }
+      gAnimalCount[gAn]++;
+    }
+    var gTopAnimal = gAnimalOrder[0];
+    for (i = 1; i < gAnimalOrder.length; i++) if (gAnimalCount[gAnimalOrder[i]] > gAnimalCount[gTopAnimal]) gTopAnimal = gAnimalOrder[i];
+    var gAnimalSummary = gAnimalOrder.map(function (a) { return a + "띠 " + gAnimalCount[a] + "명"; }).join(", ");
+    var gStemSeen = {}, gStemList = [];
+    for (i = 0; i < n; i++) {
+      var gSt = G_STEMS[info[i].stemIdx];
+      if (!gStemSeen[gSt]) { gStemSeen[gSt] = true; gStemList.push(gSt); }
+    }
+    var gStemsJoined = gStemList.join("·");
+    var depositNum = Math.round(perPerson / 2 / 1000) * 1000;
+    var balanceNum = perPerson - depositNum;
+    var depositText = formatPrice(depositNum);
+    var balanceText = formatPrice(balanceNum);
+    var totalDepositText = formatPrice(depositNum * n);
+    var balanceTotalText = formatPrice(balanceNum * n);
+    var gCalendarText = gPick([
+      "실행 달력: 1차 " + nextDateText + " " + timeText + ", 2차 " + secondDateText + ", 3차 " + thirdDateText + "입니다. 예약은 1차 모임 7일 전인 " + reserveDateText + "까지 " + plan + "님이, 회비 " + perText + " 입금은 3일 전인 " + dueDateText + "까지 " + treasury + "님이 챙깁니다.",
+      "3개월 일정표는 " + nextDateText + " → " + secondDateText + " → " + thirdDateText + " 순서이고, 모두 " + period + " " + weekday + " " + timeText + "에 잡습니다. " + reserveDateText + "까지 " + tableText + "를 예약하고, " + dueDateText + "까지 1인 " + perText + "을 정산하세요.",
+      "가까운 일정부터 보면 1차 " + nextDateText + "(예약 마감 " + reserveDateText + "), 2차 " + secondDateText + ", 3차 " + thirdDateText + "입니다. 회비 1인 " + perText + "은 " + dueDateText + "까지 " + treasury + "님에게 보내고, 3년 기념 모임은 " + anchorText + "로 비워 둡니다.",
+      "달력에는 " + nextDateText + ", " + secondDateText + ", " + thirdDateText + " 세 날짜를 먼저 표시하세요. 각 모임 7일 전 예약(" + reserveDateText + "), 3일 전 회비 " + perText + " 마감(" + dueDateText + "), 5일 전 장소 공유(" + plan + "님) 순서면 빠지는 달이 없습니다.",
+      "모임 달력 3개월치: " + nextDateText + " / " + secondDateText + " / " + thirdDateText + ". 모두 " + timeText + "에 시작해 " + duration + " 안에 끝내고, 예약은 " + plan + "님이 " + reserveDateText + "까지, 회비 " + perText + " 정산은 " + treasury + "님이 " + dueDateText + "까지 마칩니다.",
+      "3회 날짜는 " + nextDateText + ", " + secondDateText + ", " + thirdDateText + ". 예약은 " + plan + "님이 " + reserveDateText + "까지, 회비 " + perText + "은 " + treasury + "님이 " + dueDateText + "까지 걷습니다.",
+      "다음 " + nextDateText + "(" + timeText + ")부터 3회: " + secondDateText + ", " + thirdDateText + ". 예약 마감 " + reserveDateText + ", 회비 마감 " + dueDateText + "."
+    ], 52);
+    var gAnimalText = gPick([
+      "띠 구성은 " + gAnimalSummary + "이고 천간은 " + gStemsJoined + "입니다. " + gTopAnimal + "띠가 가장 많아 " + gTopAnimal + "띠 멤버의 일정을 먼저 확인하면 날짜가 빨리 잡힙니다.",
+      "연간지의 천간은 " + gStemsJoined + ", 띠는 " + gAnimalSummary + " 조합입니다. " + gTopAnimal + "띠(" + gAnimalCount[gTopAnimal] + "명)가 중심이니 결정할 때 이들의 일정을 먼저 물어보세요.",
+      "띠별로는 " + gAnimalSummary + ", 천간별로는 " + gStemsJoined + "로 흩어져 있습니다. 띠가 겹치는 " + gTopAnimal + "띠 멤버끼리는 취향이 비슷해 장소 고르기가 수월합니다.",
+      "구성원의 띠는 " + gAnimalSummary + "이고 천간은 " + gStemsJoined + "입니다. " + gTopAnimal + "띠 " + gAnimalCount[gTopAnimal] + "명과 다른 띠 멤버가 짝을 이루면 대화 주제가 넓어집니다.",
+      "태어난 해 띠는 " + gAnimalSummary + ", 천간은 " + gStemsJoined + ". " + gTopAnimal + "띠 멤버를 중심으로 일정을 정하면 빠릅니다.",
+      gAnimalSummary + "(띠), " + gStemsJoined + "(천간) 조합입니다. 가장 많은 " + gTopAnimal + "띠 멤버의 일정을 먼저 물어보세요."
+    ], 53);
+    var gBudgetText = gPick([
+      "회비 내역은 1인 " + perText + " × " + n + "명 = 총 " + totalText + "입니다. 예약금 " + depositText + "은 " + plan + "님이 예약할 때, 잔금 " + balanceText + "은 모임 당일 " + treasury + "님이 받습니다.",
+      "예산표: 1인 " + perText + "(총 " + totalText + ") 중 예약금 " + totalDepositText + "은 예약 시에, 나머지 " + balanceTotalText + "은 당일에 정산합니다. 입금은 " + treasury + "님 계좌 하나로만 받으세요.",
+      "비용은 1인 " + perText + " 기준으로 예약금 " + depositText + "과 당일 잔금 " + balanceText + "으로 나눠 냅니다. " + n + "명 합계 " + totalText + "이고, 영수증과 입금 내역은 " + treasury + "님이 보관합니다.",
+      "1인 " + perText + " 회비는 예약금 " + depositText + "(총 " + totalDepositText + ")과 잔금 " + balanceText + "로 나누고, 예약금은 " + plan + "님이 " + reserveDateText + "까지 냅니다. 총액은 " + totalText + "입니다.",
+      "회비 예산은 1인 " + perText + "(총 " + totalText + "). 예약 시 " + depositText + ", 당일 " + balanceText + "을 " + treasury + "님에게 냅니다.",
+      "1인 " + perText + " × " + n + "명 = 총 " + totalText + ". 예약금 " + depositText + "은 " + plan + "님이, 나머지 " + balanceText + "은 당일에 걷습니다."
+    ], 54);
+    var gOrderText = gPick([
+      "진행 순서는 총 " + duration + "로, 0~10분 인사·주문, 10~40분 '" + topic1 + "', 40~70분 '" + topic2 + "', 마지막 20분은 정산·사진 3장·다음 날짜 확정입니다.",
+      "당일에는 인사 10분, '" + topic1 + "' 30분, '" + topic2 + "' 30분, " + missLabel + " 기운 보완(" + missFixShort + "), 정산 순으로 " + duration + " 안에 마칩니다.",
+      "시간 배분은 주문·인사 10분, '" + topic1 + "'와 '" + topic2 + "' 이야기 각 25분, 사진 3장과 정산 15분, 마무리 5분으로 잡으면 " + duration + "에 딱 맞습니다.",
+      "진행안: 처음 10분 인사, 가운데 50분은 '" + topic1 + "'·'" + topic2 + "' 대화, 마지막 15분은 " + treasury + "님 정산과 " + plan + "님 다음 예약 안내입니다.",
+      "진행은 " + duration + ". 처음 10분 인사, 다음 25분 '" + topic1 + "', 다시 25분 '" + topic2 + "', 마지막에 정산과 사진 3장입니다.",
+      "당일 흐름: 인사 10분 → '" + topic1 + "' 25분 → '" + topic2 + "' 25분 → " + treasury + "님 정산과 다음 일정 확인."
+    ], 55);
+    var gQPool = G_TOPICS.filter(function (x) { return x !== topic1 && x !== topic2; });
+    var gMoreTopics = gPickList(gQPool, 3, 71);
+    var gOpTips = gPickList(G_OPERATION_TIPS, 3, 72);
+    var gVenues = gPickList(G_VENUE_IDEAS, 2, 73);
+    var gQuestionText = gPick([
+      "추가 대화 질문 3개: '" + gMoreTopics[0] + "', '" + gMoreTopics[1] + "', '" + gMoreTopics[2] + "'. ",
+      "이야기가 잠잠해지면 이런 질문을 꺼내 보세요 — " + gMoreTopics[0] + " / " + gMoreTopics[1] + " / " + gMoreTopics[2] + ". ",
+      "주머니에 질문 3개를 준비해 두세요: " + gMoreTopics.join(" · ") + ". ",
+      "이야깃거리 3개 더: '" + gMoreTopics[0] + "', '" + gMoreTopics[1] + "', '" + gMoreTopics[2] + "'.",
+      "잠잠해지면 이 3개: " + gMoreTopics[0] + ", " + gMoreTopics[1] + ", " + gMoreTopics[2] + "."
+    ], 56);
+    var gOpTipText = gPick([
+      "운영 팁: " + gOpTips.join("; ") + ". ",
+      "작은 습관 세 가지: " + gOpTips[0] + "; " + gOpTips[1] + "; " + gOpTips[2] + ". ",
+      "이렇게 진행해 보세요: " + gOpTips.join(", ") + ". ",
+      "운영 포인트: " + gOpTips[0] + ", " + gOpTips[1] + ", " + gOpTips[2] + ".",
+      "이어 가기 쉬운 습관: " + gOpTips.join(" / ") + "."
+    ], 57);
+    var gVenueText = gPick([
+      "장소 후보: " + gVenues[0] + ", 또는 " + gVenues[1] + ". ",
+      "예약할 때는 " + gVenues[0] + "이나 " + gVenues[1] + "을 고려해 보세요. ",
+      "장소 선택지 두 가지: " + gVenues.join(", ") + ". ",
+      "장소는 " + gVenues[0] + ", " + gVenues[1] + " 등이 좋습니다.",
+      "후보는 " + gVenues[0] + " 또는 " + gVenues[1] + "."
+    ], 58);
+    var gExtraOutlook = gCalendarText + " " + gAnimalText + " " + gBudgetText + " " + gOrderText + " " + gQuestionText + " " + gOpTipText + " " + gVenueText;
+
+    var summaryOutlook = "요약: " + score + "점(" + gGrade(score) + ") — " + headlineSentence;
+    var detailOutlook = gPick([
+      "모임 조화 점수 " + score + "점(" + gGrade(score) + "). 멤버 " + n + "명(" + namesYears + ")의 태어난 해 연간지로 보면 " + breakdown + "입니다. " + domSentence + " " + missSentence + " " + sustainSentence + " 3년 기념 모임은 " + anchorText + "로 미리 잡아 두세요.",
+      "조화 점수는 " + score + "점(" + gGrade(score) + "). " + n + "명의 연간지 오행은 " + breakdown + "입니다. " + domSentence + " " + missSentence + " " + sustainSentence + " 3년 뒤 기념 모임은 " + anchorText + "로 정해 두면 좋습니다.",
+      score + "점(" + gGrade(score) + ") — " + n + "명(" + namesYears + ")의 태어난 해 오행은 " + breakdown + "입니다. " + domSentence + " " + missSentence + " " + sustainSentence + " 기준점으로 3년 기념 모임(" + anchorText + ")을 달력에 표시해 두세요.",
+      "총점 " + score + "점(" + gGrade(score) + ")의 " + n + "명(" + namesYears + "). 태어난 해 오행은 " + breakdown + "입니다. " + domSentence + " " + missSentence + " " + sustainSentence + " 3년 기념 모임은 " + anchorText + "로 잡으세요.",
+      "조화는 " + score + "점(" + gGrade(score) + "). " + n + "명의 연간지 오행은 " + breakdown + "이고, " + domSentence + " " + missSentence + " " + sustainSentence + " 3년 뒤 기념 모임은 " + anchorText + "를 추천합니다.",
+      score + "점(" + gGrade(score) + "). " + namesYears + "의 연간지를 보면 " + breakdown + "입니다. " + domSentence + " " + missSentence + " " + sustainSentence + " 3년 기념 모임은 " + anchorText + "로 정해 두세요."
+    ], 31) + " " + gExtraOutlook;
+
+    var missShortText = hasMissing ? missLabels + " 기운이 비어 있어요" : gElemLabel(weakest) + " 기운이 가장 적어요";
+    var previewLine = gPick([
+      n + "명 중 " + domLabel + " 기운이 " + domCount + "명으로 가장 강하고 " + missShortText + ". 매달 " + period + " " + weekday + " " + timeText + "이 잘 맞고, 총무는 " + treasury + "님입니다. 전체 풀이에서 역할 분담과 3년 전망을 확인하세요.",
+      "태어난 해로 보면 " + domLabel + " " + domCount + "명, " + missShortText + ". " + n + "명 모임에는 매달 " + period + " " + weekday + " " + timeText + ", " + activity + "가 잘 맞습니다.",
+      "오행을 보면 " + domLabel + "이 " + domCount + "명으로 두텁고 " + missShortText + ". 가장 잘 맞는 모임 창은 매달 " + period + " " + weekday + " " + timeText + "입니다.",
+      n + "명의 연간지를 보면 " + domLabel + " " + domCount + "명에 " + missShortText + ". " + period + " " + weekday + " " + timeText + " 모임이 가장 편하고, 1인 " + perText + " 예산이면 충분합니다.",
+      "한 줄로 말하면 " + domLabel + " " + domCount + "명, " + missShortText + ". 추천은 매달 " + period + " " + weekday + " " + timeText + "입니다.",
+      "구도만 먼저 보면 " + n + "명 중 " + domLabel + " " + domCount + "명, " + missShortText + ". " + timeText + " 모임이 잘 맞습니다.",
+      "태어난 해로 보면 " + domLabel + "이 " + domCount + "명으로 강하고 " + missShortText + ". 매달 " + period + " " + weekday + " " + timeText + "이 알맞습니다.",
+      domLabel + " " + domCount + "명, " + missShortText + ". 첫 모임은 " + period + " " + weekday + " " + timeText + ", 예산은 1인 " + perText + "이면 충분합니다."
+    ], 17);
+
+    var treasuryLine = treasuryExact ? treasury + "님(토(土) 기운)" : treasury + "님(화(火) 기운 겸임)";
+    var summaryTraits = gPick([
+      "요약: 연간지 오행 " + breakdown + ", 총무는 " + treasuryLine + ". 멤버별 역할은 아래에 있습니다.",
+      "요약: " + n + "명의 오행은 " + breakdown + ". 역할은 기획·분위기·총무·규칙·연락 5개, 총무·결제는 " + treasuryLine + ".",
+      "요약: 오행 " + breakdown + " 구성에 맞춰 역할을 나눴습니다. 총무는 " + treasuryLine + ", 나머지 역할은 멤버별 스타일 참고.",
+      "요약: " + domLabel + " " + domCount + "명 중심의 " + n + "명 오행(" + breakdown + ")에 맞춰 역할을 배분했습니다. 총무는 " + treasuryLine + ".",
+      "요약: " + score + "점의 " + n + "명은 " + breakdown + ". 총무는 " + treasuryLine + "이고 역할은 아래 멤버별 참고.",
+      "요약: " + breakdown + "(" + score + "점) 구성에 맞춰 " + treasuryLine + "이 총무를 맡습니다.",
+      "요약: 연간지 오행 " + breakdown + ", " + score + "점. " + treasuryLine + "이 총무, 나머지 역할은 아래에 있습니다."
+    ], 32);
+
+    var memberTraitLines = members.map(function (m, idx) {
+      var prof = getMemberProfile(m.birthYear);
+      var s = info[idx];
+      var traitStyle = gPick([0, 1, 2], 33 + idx * 7);
+      var gMemberTip = gPick(G_MEMBER_TIPS[s.elemIdx], 61 + idx * 11);
+      var gMemberMission = gPick(G_MEMBER_MISSIONS, 62 + idx * 9);
+      var myRoles = [];
+      for (var ri = 0; ri < roles.length; ri++) if (roles[ri].memberIdx === idx) myRoles.push(roles[ri]);
+      var roleTitle = myRoles.length ? myRoles.map(function (x) { return G_ROLES[x.roleIdx].title; }).join("·") : "서포터";
+      var roleDuty = myRoles.length ? myRoles.map(function (x) { return G_ROLES[x.roleIdx].duty; }).join(" / ") : G_SUPPORT[s.elemIdx];
+      var base = m.birthYear + "년생 " + m.genderLabel + ", " + G_STEMS[s.stemIdx] + "(" + G_STEM_HANJA[s.stemIdx] + ")·" + G_ELEMS[s.elemIdx] + " 기운, " + G_ANIMALS[s.branchIdx] + "띠";
+      if (traitStyle === 0) {
+        return m.name + " (" + base + ") — " + prof.strength + ". " + prof.caution + ". 역할: " + roleTitle + " — " + roleDuty + ". " + gMemberTip + ". 첫 모임 미션: " + gMemberMission + ".";
+      }
+      if (traitStyle === 1) {
+        return m.name + " — " + base + ". " + prof.strength + ". " + prof.caution + ". 역할: " + roleTitle + ". " + gMemberTip + ". 첫 모임 미션: " + gMemberMission + ".";
+      }
+      return m.name + "(" + base + "): " + prof.strength + ". " + prof.caution + ". 역할: " + roleTitle + ". " + gMemberTip + ". 첫 모임 미션: " + gMemberMission + ".";
+    });
+
+    var summarySustainability = gPick([
+      "요약: " + n + "명이 3년 이상 가려면 매달 " + period + " " + weekday + " " + timeText + " 정기 창, 1인 " + perText + " 회비, 역할 분담을 지켜야 합니다.",
+      "요약: 3년 이상 유지 조건은 " + period + " " + weekday + " " + timeText + " 약속과 " + perText + " 회비 규칙, " + missWord + " 기운 " + missKind + "입니다.",
+      "요약: " + n + "명 " + domLabel + " 중심 모임의 3년 조건은 " + perText + " 회비 규칙과 " + period + " " + weekday + " 고정입니다.",
+      "요약: 3년을 넘기려면 " + missWord + " 기운 " + missKind + "과 " + perText + " 회비, 매달 " + period + " " + weekday + " " + timeText + " 약속이 핵심입니다.",
+      "요약: 3년을 이으려면 매달 " + period + " " + weekday + " " + timeText + ", " + perText + " 회비, " + missFixShort + " 세 가지를 지키세요(" + score + "점).",
+      "요약: " + score + "점 " + n + "명이 오래가는 조건은 " + perText + " 회비 규칙, " + missWord + " 기운 " + missKind + ", 고정된 " + period + " " + weekday + " 창입니다.",
+      "요약: 3년의 열쇠는 " + period + " " + weekday + " 약속, " + perText + " 회비, " + missWord + " 기운 " + missKind + " 세 가지입니다."
+    ], 34);
+
+    var keepThree = [
+      gPick([
+        "매달 " + period + "(" + periodDays + ") " + weekday + " " + timeText + "을 정기 창으로 잡고, " + n + "명이 앉을 " + tableText + "를 3일 전에 예약하세요. 모임은 " + activity + "로 진행합니다.",
+        "다음 모임은 " + nextDateText + "로 잡고 " + n + "명이 앉을 " + tableText + "를 3일 전에 예약하세요. " + activity + "로 진행하고, 매달 " + period + " " + weekday + " " + timeText + "을 정기 창으로 고정합니다.",
+        period + " " + weekday + " " + timeText + "에 " + n + "명이 모여 " + activity + " — 이 리듬을 매달 반복하고, " + nextDateText + "에는 " + tableText + "를 미리 예약하세요.",
+        "매달 " + period + " " + weekday + " " + timeText + "을 고정 창으로 삼아 " + tableText + "를 3일 전에 예약하고 " + activity + "로 모이세요.",
+        "다음 모임은 " + nextDateText + ". 3일 전까지 " + tableText + "를 예약하고 " + activity + "로 진행합니다. 이후에는 매달 " + period + " " + weekday + " " + timeText + "입니다.",
+        period + " " + weekday + " " + timeText + "에 모여 " + activity + "를 즐기고, " + nextDateText + " " + tableText + "는 미리 잡아 두세요.",
+        "우선 " + nextDateText + " " + tableText + "를 3일 전에 예약하고 " + activity + "를 일정에 넣으세요. 이후 매달 " + period + " " + weekday + " " + timeText + " 고정입니다."
+      ], 19),
+      gPick([
+        "회비는 1인 " + perText + "(" + n + "명 총 " + totalText + ")으로 정하고 모임 3일 전까지 총무 " + treasury + "님에게 입금하세요. " + (treasuryExact ? treasury + "님은 토(土) 기운으로 예약과 정산을 맡습니다." : treasury + "님은 토 기운이 없어 화(火) 기운으로 예약과 정산을 겸임합니다."),
+        gPick([
+          "역할 분담 — 기획·장소 " + plan + "님, 분위기·사진 " + mood + "님, 총무·결제 " + treasury + "님, 시간·규칙 " + rule + "님, 일정·연락 " + contact + "님. 회비 1인 " + perText + "은 모임 3일 전까지 " + treasury + "님에게.",
+          "역할은 총무·결제 " + treasury + "님 / 일정·연락 " + contact + "님 / 기획·장소 " + plan + "님 / 분위기·사진 " + mood + "님 / 시간·규칙 " + rule + "님으로 나눕니다. 회비 1인 " + perText + "(총 " + totalText + ").",
+          "총무 " + treasury + "님·일정 " + contact + "님·장소 " + plan + "님·분위기 " + mood + "님·규칙 " + rule + "님으로 역할을 나누고, 1인 " + perText + "씩 모임 3일 전에 정산합니다."
+        ], 42),
+        "모임 5일 전 " + plan + "님이 장소 1곳을 올리고, 3일 전 " + contact + "님이 참석 확인을 보내고, 당일 " + treasury + "님이 1인 " + perText + " 회비를 정산합니다.",
+        "예약과 정산은 총무 " + treasury + "님, 날짜 연락은 " + contact + "님, 장소 제안은 " + plan + "님이 맡습니다. 회비는 1인 " + perText + "(총 " + totalText + ")으로 정합니다.",
+        "회비 1인 " + perText + "(총 " + totalText + ")은 " + treasury + "님에게 3일 전까지. 예약은 " + plan + "님, 일정은 " + contact + "님이 맡습니다.",
+        "1인 " + perText + "(총 " + totalText + ")을 3일 전까지 " + treasury + "님에게 모으고, " + contact + "님이 일정, " + plan + "님이 장소를 맡습니다.",
+        "역할은 " + treasury + "님(총무), " + contact + "님(일정), " + plan + "님(장소), " + mood + "님(사진), " + rule + "님(시간). 회비 1인 " + perText + ".",
+        plan + "님이 장소, " + contact + "님이 일정, " + treasury + "님이 회비를 맡고 1인 " + perText + "(총 " + totalText + ")을 3일 전까지 모읍니다."
+      ], 20),
+      gPick([
+        "대화 주제 2가지(" + topic1 + ", " + topic2 + "), 휴대전화 30분 내려놓기, 그리고 " + missLabel + " 기운 " + missKind + ": " + missFix + ".",
+        missWord + " 기운 " + missKind + ": " + missFix + ". 대화 주제 2가지(" + topic1 + ", " + topic2 + ")를 돌며 " + duration + " 안에 끝내고 2차 없이 마무리하세요. 시작은 " + rule + "님이 지킵니다.",
+        "대화 주제는 '" + topic1 + "', '" + topic2 + "' 2가지로 정하고, " + missLabel + " 기운 " + missKind + ": " + missFix + ".",
+        "대화 주제는 '" + topic1 + "', '" + topic2 + "' 2가지로 정하고 " + missLabel + " 기운 " + missKind + ": " + missFix + ".",
+        missLabel + " 기운 " + missKind + ": " + missFix + ". 함께 휴대전화 30분 내려놓고 대화 주제 2가지('" + topic1 + "', '" + topic2 + "')를 나눠요.",
+        "대화 주제 2가지('" + topic1 + "', '" + topic2 + "')를 정하고 " + missFix + "로 " + missLabel + " 기운을 " + missKind + "하세요.",
+        "대화 주제 2가지('" + topic1 + "', '" + topic2 + "')와 " + duration + " 안에 끝내기, " + missFix + "를 정하세요."
+      ], 21)
+    ];
+
+    var hardReasons = hasMissing
+      ? gPick([
+          "가장 큰 걸림돌은 " + missLabels + " 기운이 없다는 점입니다. " + missRisk + ". 특히 " + treasury + "님이 총무를 혼자 맡다 지치면 예약과 정산이 멈춥니다. " + n + "명 중 한 명이 빠지는 달에는 " + domRisk + ". " + spanText,
+          "이 모임은 " + missLabels + " 기운이 비어 있어 " + missRisk + ". " + n + "명 중 한 명이 빠지면 " + domRisk + ". " + treasury + "님이 지치지 않게 역할을 나눠야 합니다. " + spanText,
+          missLabels + " 기운 부재가 최대 약점입니다. " + missRisk + ". " + domRisk + " 점도 조심해야 하고, 총무 " + treasury + "님이 지치는 순간 예약과 정산이 멈춥니다. " + spanText,
+          "조화 " + score + "점인 이 모임은 " + missLabels + " 기운이 없어 " + missRisk + ". " + n + "명 중 한 명이 빠지면 " + domRisk + ". " + treasury + "님이 혼자 총무를 떠안지 않게 하세요. " + spanText,
+          "가장 큰 약점은 " + missLabels + " 기운이 없는 것. " + missRisk + ". " + domRisk + ". " + treasury + "님이 지치면 예약과 정산이 멈춥니다. " + spanText,
+          "조화 " + score + "점이어도 " + missLabels + " 기운이 없어 " + missRisk + ". " + treasury + "님이 혼자 정산을 맡으면 멈추기 쉽고 " + domRisk + ". " + spanText
+        ], 35)
+      : gPick([
+          "오행이 모두 있지만 " + gElemLabel(weakest) + " 기운이 " + counts[weakest] + "명뿐이라 얇아질 때 " + missRisk + ". 특히 " + treasury + "님이 총무를 혼자 맡다 지치면 예약과 정산이 멈춥니다. " + domRisk + ". " + spanText,
+          gElemLabel(weakest) + " 기운이 " + counts[weakest] + "명으로 가장 적어, 그 기운이 빠지면 " + missRisk + ". " + domRisk + ". 총무 " + treasury + "님 혼자 예약과 정산을 맡다 지치지 않게 하세요. " + spanText,
+          "오행은 다 있지만 " + gElemLabel(weakest) + " 기운이 " + counts[weakest] + "명뿐이라 얇습니다. " + missRisk + ". " + domRisk + ". " + treasury + "님에게 정산을 혼자 맡기지 마세요. " + spanText,
+          "얇은 곳은 " + gElemLabel(weakest) + " 기운(" + counts[weakest] + "명). 빠지면 " + missRisk + ". " + domRisk + ". " + treasury + "님을 도울 역할 분담이 필요합니다. " + spanText,
+          "약점은 " + gElemLabel(weakest) + " 기운이 " + counts[weakest] + "명으로 적다는 점입니다. " + missRisk + ". " + domRisk + ". " + treasury + "님의 총무 부담을 줄이세요. " + spanText
+        ], 35);
+
+    var summaryMaintenance = gPick([
+      "요약: " + n + "명 모임 유지 습관 3가지 — 매달 " + period + " " + weekday + " " + timeText + " 고정, 1인 " + perText + " 회비, " + duration + " 안에 끝내기.",
+      "요약: " + n + "명의 " + domWord + " 기운을 살리는 유지 습관은 " + period + " " + weekday + " " + timeText + " 고정과 " + perText + " 회비, " + duration + " 시간 제한입니다.",
+      "요약: " + n + "명 모임을 가깝게 유지하려면 " + period + " " + weekday + " " + timeText + " 약속, " + missWord + " 기운 " + missKind + ", " + perText + " 회비 규칙을 지키세요.",
+      "요약: 가까움 유지의 열쇠는 " + perText + " 회비와 " + period + " " + weekday + " " + timeText + " 정기 창, " + duration + " 시간 제한입니다.",
+      "요약: " + score + "점의 " + n + "명이 가깝게 지내려면 " + period + " " + weekday + " " + timeText + ", " + perText + " 회비, " + duration + " 안에 끝내기 세 가지입니다.",
+      "요약: " + n + "명을 가깝게 유지하는 습관은 " + perText + " 회비, " + period + " " + weekday + " 고정, " + missFixShort + " 세 가지입니다.",
+      "요약: 조화 " + score + "점, " + perText + " 회비와 " + duration + " 시간 제한, " + period + " " + weekday + " 고정이 유지의 핵심입니다."
+    ], 36);
+
+    var maintainThree = [
+      gPick([
+        "모임 날짜는 매달 " + period + "(" + periodDays + ") " + weekday + " " + timeText + "으로 고정하고, 다음 모임은 " + nextDateText + "로 잡아 3개월치를 달력에 표시하세요. 3년 기념 모임은 " + anchorText + "입니다.",
+        "다음 모임 " + nextDateText + "를 시작으로 " + period + " " + weekday + " " + timeText + "을 매달 반복하세요. 3개월치 날짜를 지금 달력에 넣고, 3년 기념 모임(" + anchorText + ")도 함께 표시해 두세요.",
+        period + " " + weekday + " " + timeText + "을 고정 창으로 삼아 " + nextDateText + "부터 매달 만나세요. " + anchorText + "에는 3년 기념 모임을 잡아 두면 동기가 생깁니다.",
+        "다음 모임은 " + nextDateText + ". " + period + " " + weekday + " " + timeText + "을 매달 고정 창으로 삼아 3개월 치를 달력에 넣으세요. 3년 기념 모임은 " + anchorText + "입니다.",
+        period + " " + weekday + " " + timeText + "을 정기 창으로 정해 " + nextDateText + "부터 시작하고 3개월 앞까지 날짜를 넣으세요. " + anchorText + "은 3년 기념 모임으로 비워 둡니다.",
+        "먼저 " + nextDateText + "을 달력에 넣고 이후 매달 " + period + " " + weekday + " " + timeText + "에 모이세요. 3년 기념 " + anchorText + "도 함께 표시해 두세요.",
+        "매달 " + period + " " + weekday + " " + timeText + "을 정기 창으로 하고 " + nextDateText + "부터 3개월 분을 저장하세요. " + anchorText + "을 3년 기념 후보로 적어 두세요."
+      ], 37),
+      gPick([
+        "회비 1인 " + perText + "(총 " + totalText + ")은 모임 3일 전까지 " + treasury + "님에게. 늦으면 다음 모임 음료 1잔을 내는 가벼운 규칙 1개만 두세요.",
+        "1인 " + perText + " 회비는 3일 전 " + treasury + "님 계좌로, 메모에는 이름만 남기세요. 어려운 달은 다음 모임 음료 1잔으로 대신합니다.",
+        "모임 3일 전까지 " + treasury + "님에게 1인 " + perText + "을 입금하고, 늦으면 다음 모임 음료 1잔 정도의 벌칙만 두세요.",
+        "회비 1인 " + perText + "(총 " + totalText + ")은 3일 전까지 " + treasury + "님에게. 늦으면 다음 모임 음료 1잔을 사는 가벼운 규칙으로 하세요.",
+        treasury + "님 계좌에 3일 전까지 1인 " + perText + "을 넣고, 늦은 달은 다음 모임 건배 1잔으로 퉁치세요.",
+        "1인 " + perText + "을 3일 전까지 " + treasury + "님에게 보내고, 늦어도 다음 모임 음료 1잔 정도의 가벼운 벌칙만 두세요."
+      ], 38),
+      gPick([
+        "모임은 " + activity + "로 진행하되 " + duration + " 안에 끝내고, '" + topic1 + "' 이야기 1가지와 휴대전화 30분 내려놓기를 넣으세요.",
+        activity + "로 만나되 " + duration + " 뒤에는 2차 없이 마무리하고, 자리에서 '" + topic1 + "' 또는 '" + topic2 + "' 중 1가지를 꺼내 보세요.",
+        mood + "님이 사진 3장을 남기고, " + missLabel + " " + missKind + "책: " + missFix + " " + duration + " 안에 끝내세요.",
+        "모임은 " + activity + " 중심으로 하고 " + duration + " 안에 끝내며 '" + topic1 + "' 이야기를 1가지 넣으세요.",
+        activity + "로 만나 " + duration + "이 지나면 2차 없이 마무리하고 '" + topic1 + "' 또는 '" + topic2 + "' 이야기를 1가지 꺼내 보세요.",
+        "모임은 " + activity + "로 " + duration + " 안에. " + missLabel + " 기운 " + missKind + ": " + missFix + ".",
+        mood + "님이 사진 3장을 남기고 '" + topic1 + "' 주제를 1가지 넣어 " + duration + " 안에 끝내세요."
+      ], 22)
+    ];
+
+    var summaryAction = gPick([
+      "요약: " + missWord + " 기운 " + missKind + " 한마디 3개와 " + n + "명 모임에서 피할 행동 4가지입니다.",
+      "요약: " + missLabel + " " + missKind + "에 맞춘 한마디 3개와 " + n + "명이 피해야 할 행동 4가지입니다.",
+      "요약: " + n + "명 모임의 분위기를 지키는 한마디 3개, 그리고 " + missWord + " 기운을 해치는 행동 4가지입니다.",
+      "요약: 이 모임에서 바로 쓸 한마디 3개와 " + missWord + " 기운 " + missKind + "에 도움이 되는 피할 행동 4가지입니다.",
+      "요약: " + score + "점의 " + n + "명이 바로 쓰는 한마디 3개와 " + missWord + " 기운을 해치지 않기 위한 피할 행동 4가지입니다.",
+      "요약: " + missLabel + " " + missKind + "에 맞춘 한마디 3개와 " + n + "명이 피할 행동 4가지입니다.",
+      "요약: 조화 " + score + "점 모임에서 쓸 한마디 3개, 그리고 " + missWord + " 기운을 떨어뜨리는 행동 4가지입니다."
+    ], 39);
+
+    var phrasesThree = [
+      gPick([
+        "이번 모임은 " + nextDateText + ". " + timeText + "에 만나서 " + activity + " 어때? " + tableText + " 예약했고 1인 " + perText + "이야.",
+        "다음 모임 " + nextDateText + " 어때? " + timeText + "에 만나 " + activity + ", 1인 " + perText + " 예상해.",
+        nextDateText + " " + timeText + "에 " + activity + "로 모이자. " + n + "명이면 1인 " + perText + " 정도면 돼.",
+        "다음 모임은 " + nextDateText + ", " + timeText + "부터. '" + activity + "' 어때? 1인 " + perText + " 정도야.",
+        "이번 달은 " + nextDateText + " " + timeText + "에 '" + activity + "'로 모이자. " + tableText + " 예약해 둘게.",
+        "다음 " + nextDateText + "(" + timeText + ")에 '" + activity + "' 어때? 1인 " + perText + " 예상이야.",
+        nextDateText + " " + timeText + "부터 '" + activity + "'로 모이자. " + n + "명이면 1인 " + perText + "쯤 돼."
+      ], 23),
+      gPick([
+        "회비 1인 " + perText + "(총 " + totalText + "), 모임 3일 전까지 " + treasury + "님에게 입금할게. 예약 고마워!",
+        "이번 회비는 1인 " + perText + ". 3일 전까지 " + treasury + "님에게 보낼게, 예약과 정리 고마워!",
+        "총무 " + treasury + "님, 1인 " + perText + "씩 모임 3일 전까지 입금할게. 덕분에 자리 잡아 줘서 고마워!",
+        "회비 1인 " + perText + ", 3일 전까지 " + treasury + "님에게 보낼게. 장소 구해 줘서 고마워!",
+        treasury + "님, 1인 " + perText + " 3일 전까지 입금할게. 자리 잡아 줘서 고마워!",
+        "1인 " + perText + "(총 " + totalText + "), 3일 전까지 " + treasury + "님에게 입금할게. 예약 고마워!",
+        "내 몫 " + perText + "은 3일 전까지 " + treasury + "님에게 보낼게. 가게 알아봐 줘서 고마워!"
+      ], 40),
+      gPick([
+        missFixShort + " 챙겨 보자. " + duration + "만 모이고 2차 없이 마무리하자.",
+        missWord + " 기운 채우게 " + missFixShort + " 준비해 볼게. " + rule + "님, 시작은 " + timeText + "이야.",
+        "이번엔 " + missFixShort + " 챙기고 " + duration + " 안에 끝내자. " + mood + "님 사진도 3장 남겨 줘.",
+        "다음엔 " + missFixShort + " 준비할게. " + duration + " 안에 끝내고 2차 없이 마무리하자.",
+        missFixShort + " 챙겨 갈게. " + rule + "님, " + timeText + "에 시작 가능해?",
+        missWord + " 기운 채우게 " + missFixShort + " 넣자. " + duration + "만 모이고 2차는 없이.",
+        "이번엔 " + missFixShort + " 더하자. " + mood + "님 사진 3장도 부탁해. " + duration + " 안에 마무리."
+      ], 24)
+    ];
+
+    var avoids = [
+      gPick(G_AVOID_DOM[dominant], 25),
+      gPick(G_AVOID_MISS[missingMain], 26),
+      gPick([
+        "회비 1인 " + perText + "을 모임 3일 전까지 정산하지 않고 미루기",
+        "총무 " + treasury + "님 한 사람에게 예약·입금·연락을 모두 떠넘기기",
+        "1인 " + perText + " 회비를 말로만 정하고 입금 날짜를 안 정하기"
+      ], 27),
+      n <= 3
+        ? gPick([
+            "3명 중 한 명이 빠진 날 모임을 그냥 취소해 버리기 — 둘이서라도 " + period + " " + weekday + " " + timeText + "에 만나세요",
+            "3명인데 한 명 빠졌다고 다음 달로 미루기 — " + timeText + "에 둘이서라도 짧게 만나세요"
+          ], 41)
+        : (n === 4
+          ? gPick([
+              "4명 자리를 둘씩 갈라 앉아 다른 둘이 대화에 끼지 못하게 하기",
+              "4명 중 둘만 이야기하고 나머지 둘은 휴대전화만 보게 두기"
+            ], 41)
+          : gPick([
+              n + "명인데 2인석으로 쪼개 앉아 대화가 두 갈래로 갈라지게 두기",
+              n + "명이 앉을 자리를 미리 잡지 않아 도착해서 자리를 나누게 두기"
+            ], 41))
+    ];
+
+    var gReadingResult = {
+      previewLine: previewLine,
+      summaryOutlook: summaryOutlook,
+      detailOutlook: detailOutlook,
+      summaryTraits: summaryTraits,
+      memberTraitLines: memberTraitLines,
+      summarySustainability: summarySustainability,
+      keepThree: keepThree,
+      hardReasons: hardReasons,
+      summaryMaintenance: summaryMaintenance,
+      maintainThree: maintainThree,
+      summaryAction: summaryAction,
+      phrasesThree: phrasesThree,
+      avoidedHabits: avoids
+    };
+    if (gTeaModeActive(members)) {
+      gReadingResult = gTeaWordValue(gReadingResult);
+      gReadingResult = gEnsureTeaPhrasing(gReadingResult);
+    }
+    return gReadingResult;
+  }
+
   function runPreview() {
     const errMsg = validateRoster();
     if (errMsg) {
@@ -971,28 +1902,7 @@
     const price = calcPriceForCount(normalizedMembers.length);
     const isSustainable3Plus = (score >= 62) ? ((comboSeed % 5) !== 0) : ((comboSeed % 4) === 0);
 
-    const memberTraitLines = normalizedMembers.map(function (m) {
-      const prof = getMemberProfile(m.birthYear);
-      return m.name + " (" + m.birthYear + "년생, " + m.genderLabel + ") — " + prof.strength + ". " + prof.caution + ".";
-    });
-
-    const P = ADVICE_POOLS;
-    const seedOf = function (tag) { return hashString(comboKey + "|" + tag); };
-    const keepThree = pickMany(P.keepGoing, 3, seedOf("keepGoing"));
-    const hardReason = pickOne(P.hardReasons, seedOf("hardReasons#2"));
-    const maintainThree = pickMany(P.maintainTips, 3, seedOf("maintainTips"));
-    const phrasesThree = pickMany(P.phrases, 3, seedOf("phrases"));
-    const avoidedHabits = pickMany(P.avoids, 4, seedOf("avoids"));
-    const previewLine = pickOne(P.previews, seedOf("previews2"));
-    const outlookSentence = isSustainable3Plus ? pickOne(P.outlookYes, seedOf("outlookYes")) : pickOne(P.outlookNo, seedOf("outlookNo"));
-    const headlineSentence = isSustainable3Plus ? pickOne(P.headlineYes, seedOf("headlineYes")) : pickOne(P.headlineNo, seedOf("headlineNo"));
-    const closingSentence = pickOne(P.closing, seedOf("closing"));
-
-    const outlookHeadline = "요약: " + score + "점 — " + headlineSentence;
-    const outlookDetail =
-      "모임 조화 점수: " + score + "점 (" + SCORE_SCALE_TEXT + "). " +
-      outlookSentence + " " + closingSentence;
-
+    const reading = buildGroupReading(normalizedMembers, comboKey, comboSeed, score, isSustainable3Plus);
     const namesJoined = normalizedMembers.map(function (m) { return m.name; }).join(", ");
     const metaText =
       normalizedMembers.length + "명 (" + namesJoined + ") · " + formatPrice(price);
@@ -1003,20 +1913,20 @@
       price: price,
       score: score,
       isSustainable3Plus: isSustainable3Plus,
-      previewLine: previewLine,
+      previewLine: reading.previewLine,
       metaText: metaText,
-      summaryOutlook: outlookHeadline,
-      detailOutlook: outlookDetail,
-      summaryTraits: "요약: 멤버 " + normalizedMembers.length + "명 모두의 한 줄 장점과 가벼운 주의점입니다.",
-      memberTraitLines: memberTraitLines,
-      summarySustainability: "요약: 모임을 꾸준히 이어 가는 3가지 방법과 이어 가기 어려워질 수 있는 핵심 이유입니다.",
-      keepThree: keepThree,
-      hardReasons: hardReason,
-      summaryMaintenance: "요약: 매달 한 번 전체 모임 안부까지, 가까움을 지키는 실천 습관 3가지입니다.",
-      maintainThree: maintainThree,
-      summaryAction: "요약: 분위기를 풀어 주는 한마디 3개와 피해야 할 행동 4가지입니다.",
-      phrasesThree: phrasesThree,
-      avoidedHabits: avoidedHabits
+      summaryOutlook: reading.summaryOutlook,
+      detailOutlook: reading.detailOutlook,
+      summaryTraits: reading.summaryTraits,
+      memberTraitLines: reading.memberTraitLines,
+      summarySustainability: reading.summarySustainability,
+      keepThree: reading.keepThree,
+      hardReasons: reading.hardReasons,
+      summaryMaintenance: reading.summaryMaintenance,
+      maintainThree: reading.maintainThree,
+      summaryAction: reading.summaryAction,
+      phrasesThree: reading.phrasesThree,
+      avoidedHabits: reading.avoidedHabits
     };
 
     try {
@@ -1117,7 +2027,7 @@
     }).join("");
 
     const namesOnly = data.members.map(function (m) { return m.name + " (" + m.birthYear + "년생)"; }).join(", ");
-    document.getElementById("oneSheetTitle").innerText = "모임 궁합 한 장 요약";
+    document.getElementById("oneSheetTitle").innerText = "모임 궁합 핵심 요약";
     document.getElementById("sheetMembers").innerHTML = "<strong>멤버:</strong> " + escapeHtml(namesOnly);
     document.getElementById("sheetScoreScale").innerHTML =
       "<strong>모임 점수:</strong> " + escapeHtml(String(data.score)) + "점 · <strong>기준:</strong> " + escapeHtml(SCORE_SCALE_TEXT);
@@ -1173,208 +2083,553 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const str = String(text || "");
-    let line = "";
-    let curY = y;
+  function pdfLeadName(data) {
+    var members = data.members || [];
+    return (members[0] && members[0].name) ? String(members[0].name) : "우리";
+  }
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+  function pdfFileName(data) {
+    return pdfFileSafePart(pdfLeadName(data), "모임") + "_모임_운세_사주이모.pdf";
+  }
+  function pdfCoverTitle(data) {
+    return pdfLeadName(data) + "님의 모임 운세";
+  }
+  function pdfCoverBirthText(data) {
+    var members = data.members || [];
+    return members.map(function (m) {
+      return m.name + " " + m.birthYear + "년생";
+    }).join(" · ");
+  }
+  function pdfCoverDedicationLines(data) {
+    return [
+      "이 풀이는 " + pdfLeadName(data) + "님 모임을 위해 만들었습니다.",
+      "오래 간직해 주세요."
+    ];
+  }
+  function pdfFooterName(data) {
+    return pdfLeadName(data);
+  }
+  function pdfBodyBlocks(data) {
+    var blocks = [];
+    function push(type, text) {
+      if (text !== undefined && text !== null && String(text).trim() !== "") {
+        blocks.push({ type: type, text: String(text) });
+      }
+    }
+    push("heading", "1. 모임 조화 점수와 3년 이상 전망");
+    push("summary", data.summaryOutlook);
+    push("body", data.detailOutlook);
 
-    for (let i = 0; i < str.length; i++) {
-      const ch = str[i];
-      if (ch === "\n") {
-        ctx.fillText(line, x, curY);
-        line = "";
-        curY += lineHeight;
-        continue;
-      }
-      const testLine = line + ch;
-      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
-        ctx.fillText(line, x, curY);
-        line = ch;
-        curY += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    if (line !== "") {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+    push("heading", "2. 멤버별 스타일 한눈에 보기");
+    push("summary", data.summaryTraits);
+    var traits = data.memberTraitLines || [];
+    for (var i = 0; i < traits.length; i++) push("item", "• " + traits[i]);
+
+    push("heading", "3. 3년 이상 꾸준히 이어 가는 법과 어려워질 수 있는 이유");
+    push("summary", data.summarySustainability);
+    push("subheading", "모임을 꾸준히 이어 가는 3가지 방법");
+    var keep = data.keepThree || [];
+    for (var j = 0; j < keep.length; j++) push("item", (j + 1) + ") " + keep[j]);
+    push("subheading", "모임을 이어 가기 어려워질 수 있는 이유");
+    push("body", data.hardReasons);
+
+    push("heading", "4. 가까움을 유지하는 실천 습관");
+    push("summary", data.summaryMaintenance);
+    var maint = data.maintainThree || [];
+    for (var k = 0; k < maint.length; k++) push("item", (k + 1) + ") " + maint[k]);
+
+    push("heading", "5. 분위기를 풀어 주는 한마디와 피해야 할 행동");
+    push("summary", data.summaryAction);
+    push("subheading", "분위기를 풀어 주는 한마디 3개");
+    var phrases = data.phrasesThree || [];
+    for (var p = 0; p < phrases.length; p++) push("item", (p + 1) + ") " + phrases[p]);
+    push("subheading", "피해야 할 행동 4가지");
+    var avoids = data.avoidedHabits || [];
+    for (var a = 0; a < avoids.length; a++) push("item", (a + 1) + ") " + avoids[a]);
+    return blocks;
+  }
+  /* ================= 기념 PDF (표지 1쪽 + 전체 상세 풀이 본문) ================= */
+  var PDF_PAGE_W = 1240;
+  var PDF_PAGE_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_FONT_FAMILY = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+  var PDF_LANG = "ko";
+  var PDF_COVER_TOP = "사주이모 · 전통사주 풀이";
+  var PDF_FOOTER_BRAND = "사주이모";
+  var PDF_HEADER_LINE = "모임 운세 · 전체 상세 풀이";
+  var PDF_DISCLAIMER = "이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.";
+
+  function pdfStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function pdfPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+
+  function pdfEnsureCtx(ctx) {
+    if (!ctx) throw new Error("Canvas context unavailable");
+    var noop = function () {};
+    try {
+      if (typeof ctx.fillRect !== "function") ctx.fillRect = noop;
+      if (typeof ctx.strokeRect !== "function") ctx.strokeRect = noop;
+      if (typeof ctx.beginPath !== "function") ctx.beginPath = noop;
+      if (typeof ctx.moveTo !== "function") ctx.moveTo = noop;
+      if (typeof ctx.lineTo !== "function") ctx.lineTo = noop;
+      if (typeof ctx.stroke !== "function") ctx.stroke = noop;
+      if (typeof ctx.fillText !== "function") ctx.fillText = noop;
+      if (typeof ctx.measureText !== "function") ctx.measureText = function () { return { width: 0 }; };
+    } catch (e) {}
+    return ctx;
   }
 
-  function renderGroupSummaryToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  function pdfMeasureWidth(ctx, text) {
+    try {
+      var m = ctx.measureText(String(text));
+      return (m && typeof m.width === "number") ? m.width : 0;
+    } catch (e) { return 0; }
+  }
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas unavailable");
-
-    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 32px " + fontFamily;
-    ctx.fillText("우리 모임 운세 — 점수: " + data.score + "점", 88, 104);
-
-    const memberNamesStr = "멤버: " + data.members.map(function (m) {
-      return m.name + " (" + m.birthYear + "년생)";
-    }).join(", ");
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 19px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, memberNamesStr, 88, 144, width - 176, 27);
-
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 17px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, "점수 기준: " + SCORE_SCALE_TEXT, 88, y, width - 176, 25);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
-    ctx.stroke();
-    y += 28;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("1. 3년 이상 전망", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "19px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, data.detailOutlook || "", 88, y, width - 176, 27) + 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("2. 멤버 스타일", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let i = 0; i < (data.memberTraitLines || []).length; i++) {
-      y = drawWrappedCanvasText(ctx, "• " + data.memberTraitLines[i], 104, y, width - 192, 26) + 3;
+  function pdfFormatDateTime(date) {
+    var d = date || new Date();
+    if (PDF_LANG === "ko") {
+      var h = d.getHours();
+      var period = h < 12 ? "오전" : (h < 18 ? "오후" : (h < 21 ? "저녁" : "밤"));
+      var h12 = h % 12; if (h12 === 0) h12 = 12;
+      return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + period + " " + h12 + "시 " + d.getMinutes() + "분";
     }
-    y += 8;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("3. 꾸준히 이어 가는 법과 어려운 이유", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let j = 0; j < (data.keepThree || []).length; j++) {
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + data.keepThree[j], 104, y, width - 192, 26) + 3;
+    if (PDF_LANG === "ja") {
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pdfPad2(d.getHours()) + "時" + pdfPad2(d.getMinutes()) + "分";
     }
-    y = drawWrappedCanvasText(ctx, "어려운 점: " + (data.hardReasons || ""), 88, y + 2, width - 176, 27) + 8;
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var hh = d.getHours();
+    var ampm = hh < 12 ? "AM" : "PM";
+    var h12e = hh % 12; if (h12e === 0) h12e = 12;
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12e + ":" + pdfPad2(d.getMinutes()) + " " + ampm;
+  }
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 22px " + fontFamily;
-    ctx.fillText("4. 가까움을 유지하는 실천 습관", 88, y);
-    y += 29;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18.5px " + fontFamily;
-    for (let k = 0; k < (data.maintainThree || []).length; k++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (k + 1) + ". " + data.maintainThree[k], 104, y, width - 192, 26) + 3;
+  function pdfFormatYmd(date) {
+    var d = date || new Date();
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  /* CJK는 글자 단위, 영문은 단어 단위로 나누어 줄바꿈 토큰을 만든다. */
+  function pdfTokenize(para) {
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < para.length; i++) {
+      var ch = para.charAt(i);
+      var c = para.charCodeAt(i);
+      var isCjk = (c >= 0x1100 && c <= 0x11FF) || (c >= 0x2E80 && c <= 0xA4CF) ||
+        (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0xF900 && c <= 0xFAFF) ||
+        (c >= 0xFE30 && c <= 0xFE4F) || (c >= 0xFF00 && c <= 0xFFEF) || c === 0x3000;
+      if (isCjk) {
+        if (buf !== "") { out.push(buf); buf = ""; }
+        out.push(ch);
+      } else if (ch === " ") {
+        buf += ch;
+        out.push(buf);
+        buf = "";
+      } else {
+        buf += ch;
+      }
     }
+    if (buf !== "") out.push(buf);
+    return out;
+  }
 
+  /* 텍스트를 maxWidth 안에서 줄바꿈해 모든 줄을 반환한다(줄 수 제한 없음, 문장 잘림 없음). */
+  function pdfWrapLines(ctx, text, maxWidth, font) {
+    if (font) ctx.font = font;
+    var str = pdfStr(text);
+    var out = [];
+    var paras = str.split("\n");
+    for (var pi = 0; pi < paras.length; pi++) {
+      var para = paras[pi];
+      if (para === "") { out.push(""); continue; }
+      var tokens = pdfTokenize(para);
+      var line = "";
+      for (var ti = 0; ti < tokens.length; ti++) {
+        var tk = tokens[ti];
+        if (line !== "" && pdfMeasureWidth(ctx, line + tk) > maxWidth) {
+          out.push(line.replace(/\s+$/, ""));
+          line = tk.replace(/^\s+/, "");
+        } else {
+          line = line + tk;
+        }
+        while (line.length > 1 && pdfMeasureWidth(ctx, line) > maxWidth) {
+          var cut = line.length - 1;
+          while (cut > 1 && pdfMeasureWidth(ctx, line.slice(0, cut)) > maxWidth) cut--;
+          out.push(line.slice(0, cut));
+          line = line.slice(cut);
+        }
+      }
+      out.push(line.replace(/\s+$/, ""));
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  function pdfParseYmd(ymd) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(ymd || ""));
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCoverDateText(now) {
+    var d = now || new Date();
+    if (PDF_LANG === "ko") return "풀이한 날 " + pdfFormatDateTime(d);
+    if (PDF_LANG === "ja") return "鑑定日時 " + pdfFormatDateTime(d);
+    return "Reading Date · " + pdfFormatDateTime(d);
+  }
+
+  function pdfFitFontSize(ctx, text, startSize, weight, maxWidth, minSize) {
+    var size = startSize;
+    var prefix = weight ? (weight + " ") : "";
+    while (size > minSize) {
+      ctx.font = prefix + size + "px " + PDF_FONT_FAMILY;
+      if (pdfMeasureWidth(ctx, text) <= maxWidth) break;
+      size -= 2;
+    }
+    return prefix + size + "px " + PDF_FONT_FAMILY;
+  }
+
+  /* Sample souvenir cover: #F8F1E3 background, thin double #9E866B border,
+     all text centered with textAlign = "center" at x = W / 2. No icons/cards/boxes. */
+  function pdfRenderCoverCanvas(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = pdfEnsureCtx(canvas.getContext("2d"));
+
+    // Background: soft light beige filling 100% of page 1
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double brown border: thin crisp lines
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+
+    ctx.textAlign = "center";
+    var CX = W / 2;
+    var SAFE_W = 0.80 * W;
+
+    // 1. Top small text (y = 0.19H), muted brown
+    ctx.fillStyle = "#7A634E";
+    ctx.font = pdfFitFontSize(ctx, PDF_COVER_TOP, 24, "", SAFE_W, 14);
+    ctx.textAlign = "center";
+    ctx.fillText(PDF_COVER_TOP, CX, 0.19 * H);
+
+    // 2. Center large bold dark brown title (y = 0.32H)
+    var title = pdfCoverTitle(data);
+    ctx.fillStyle = "#4A3321";
+    ctx.font = pdfFitFontSize(ctx, title, 56, "bold", SAFE_W, 26);
+    ctx.textAlign = "center";
+    ctx.fillText(title, CX, 0.32 * H);
+
+    // 3. Birth date(s) (y = 0.385H), medium brown
+    var birthText = pdfCoverBirthText(data);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, birthText, 27, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(birthText, CX, 0.385 * H);
+
+    // 4. Reading generated date and time (y = 0.425H), medium brown
+    var dateText = pdfCoverDateText(now);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, dateText, 24, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(dateText, CX, 0.425 * H);
+
+    // 5. Bottom dedication: 2 lines (y = 0.84H and 0.875H), muted brown
+    var dedLines = pdfCoverDedicationLines(data);
+    var bottomYs = [0.84 * H, 0.875 * H];
+    ctx.fillStyle = "#7A634E";
+    for (var i = 0; i < dedLines.length && i < 2; i++) {
+      var line = String(dedLines[i] || "");
+      ctx.font = pdfFitFontSize(ctx, line, 21, "", SAFE_W, 12);
+      ctx.textAlign = "center";
+      ctx.fillText(line, CX, bottomYs[i]);
+    }
     return canvas;
   }
 
+  function pdfStyleFor(type) {
+    var FF = PDF_FONT_FAMILY;
+    var headSize = (PDF_LANG === "en") ? 31 : 35;
+    if (type === "heading") {
+      return { font: "bold " + headSize + "px " + FF, lineHeight: 48, color: "#2b1e38", spaceBefore: 32, spaceAfter: 12, indent: 0, keepWithNext: true };
+    }
+    if (type === "subheading") {
+      return { font: "bold 28px " + FF, lineHeight: 41, color: "#5b2c83", spaceBefore: 15, spaceAfter: 4, indent: 0, keepWithNext: true };
+    }
+    if (type === "summary") {
+      return { font: "bold 26px " + FF, lineHeight: 38, color: "#5b2c83", spaceBefore: 0, spaceAfter: 8, indent: 0, keepWithNext: false };
+    }
+    if (type === "item") {
+      return { font: "24px " + FF, lineHeight: 36, color: "#222222", spaceBefore: 0, spaceAfter: 4, indent: 34, keepWithNext: false };
+    }
+    return { font: "24px " + FF, lineHeight: 36, color: "#333333", spaceBefore: 0, spaceAfter: 10, indent: 0, keepWithNext: false };
+  }
+
+  function pdfRenderBodyPages(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var FF = PDF_FONT_FAMILY;
+    var LEFT = 92;
+    var RIGHT = W - 92;
+    var CONTENT_W = RIGHT - LEFT;
+    var HEADER_Y = 118;
+    var HEADER_RULE_Y = 136;
+    var TOP_Y = 182;
+    var BOTTOM_Y = H - 246;
+    var DISCLAIMER_Y = H - 192;
+    var FOOTER_Y = H - 122;
+    var FOOTER_RULE_Y = H - 164;
+    var blocks = pdfBodyBlocks(data) || [];
+    var pages = [];
+    var ctx = null, y = TOP_Y, hasContent = false;
+
+    function startPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      ctx = pdfEnsureCtx(canvas.getContext("2d"));
+      // 표지와 같은 시각 스타일: #F8F1E3 베이지 배경 + #9E866B 이중 갈색 테두리
+      ctx.fillStyle = PDF_COVER_BG;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+      ctx.fillStyle = PDF_BROWN;
+      ctx.font = "bold 22px " + FF;
+      ctx.fillText(PDF_HEADER_LINE, LEFT, HEADER_Y);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(LEFT, HEADER_RULE_Y);
+      ctx.lineTo(RIGHT, HEADER_RULE_Y);
+      ctx.stroke();
+      pages.push({ canvas: canvas, ctx: ctx });
+      y = TOP_Y;
+      hasContent = false;
+    }
+
+    startPage();
+
+    var prevKeepWithNext = false;
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var block = blocks[bi];
+      var st = pdfStyleFor(block.type);
+      var maxW = CONTENT_W - st.indent;
+      var lines = pdfWrapLines(ctx, block.text, maxW, st.font);
+      var spaceBefore = hasContent ? st.spaceBefore : 0;
+      var by = y + spaceBefore;
+      var blockEnd = by + (lines.length - 1) * st.lineHeight;
+
+      // 제목/부제목이 페이지 맨 아래에 혼자 남지 않도록 다음 내용 2줄까지 함께 들어갈 때만 배치
+      if (st.keepWithNext) {
+        var needNext = st.spaceAfter;
+        var nbi = bi + 1;
+        var chainGuard = 0;
+        while (nbi < blocks.length && chainGuard < 4) {
+          var nextBlock = blocks[nbi];
+          var nst = pdfStyleFor(nextBlock.type);
+          var nlines = pdfWrapLines(ctx, nextBlock.text, CONTENT_W - nst.indent, nst.font);
+          if (nst.keepWithNext) {
+            needNext += nlines.length * nst.lineHeight + nst.spaceAfter;
+            nbi++;
+            chainGuard++;
+            continue;
+          }
+          needNext += (nlines.length <= 10 ? nlines.length : Math.min(nlines.length, 2)) * nst.lineHeight;
+          break;
+        }
+        if (hasContent && (blockEnd > BOTTOM_Y || blockEnd + needNext > BOTTOM_Y)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      // 문단 전체가 현재 페이지에 안 들어가면(그리고 새 페이지에 통째로 들어가면) 통째로 다음 페이지로
+      if (blockEnd > BOTTOM_Y && hasContent) {
+        var freshEnd = TOP_Y + (lines.length - 1) * st.lineHeight;
+        var remainingLines = Math.floor((BOTTOM_Y - by) / st.lineHeight) + 1;
+        if (freshEnd <= BOTTOM_Y && (lines.length <= 10 || remainingLines < 2)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      for (var li = 0; li < lines.length; li++) {
+        if (by > BOTTOM_Y) {
+          startPage();
+          by = TOP_Y;
+        }
+        ctx.fillStyle = st.color;
+        ctx.font = st.font;
+        ctx.fillText(lines[li], LEFT + st.indent, by);
+        hasContent = true;
+        by += st.lineHeight;
+      }
+      y = by + st.spaceAfter;
+      prevKeepWithNext = !!st.keepWithNext;
+    }
+
+    // 본문 모든 페이지 하단 푸터
+    var footerName = pdfFooterName(data);
+    var ymd = pdfFormatYmd(now);
+    var footerText = footerName + " · " + ymd + " · " + PDF_FOOTER_BRAND;
+    var totalPages = pages.length + 1;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var pctx = pages[pi].ctx;
+      pctx.strokeStyle = PDF_COVER_BORDER;
+      pctx.lineWidth = 1;
+      pctx.beginPath();
+      pctx.moveTo(LEFT, FOOTER_RULE_Y);
+      pctx.lineTo(RIGHT, FOOTER_RULE_Y);
+      pctx.stroke();
+      pctx.fillStyle = PDF_BROWN;
+      pctx.font = "22px " + FF;
+      pctx.fillText(footerText, LEFT, FOOTER_Y);
+      var pgLabel = String(pi + 2) + " / " + String(totalPages);
+      var pgW = pdfMeasureWidth(pctx, pgLabel);
+      pctx.fillText(pgLabel, RIGHT - pgW, FOOTER_Y);
+    }
+
+    // 마지막 본문 페이지: 푸터 위에 참고용 안내 문구(작은 갈색 글씨, 가운데 정렬)
+    var lastCtx = pages[pages.length - 1].ctx;
+    lastCtx.fillStyle = "#7A634E";
+    lastCtx.font = pdfFitFontSize(lastCtx, PDF_DISCLAIMER, 20, "", CONTENT_W, 12);
+    lastCtx.textAlign = "center";
+    lastCtx.fillText(PDF_DISCLAIMER, W / 2, DISCLAIMER_Y);
+    lastCtx.textAlign = "left";
+    return pages.map(function (p) { return p.canvas; });
+  }
+
+  function pdfRenderSouvenirCanvases(data) {
+    var now = new Date();
+    var cover = pdfRenderCoverCanvas(data, now);
+    var body = pdfRenderBodyPages(data, now);
+    return [cover].concat(body);
+  }
+
   function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
     return bytes;
   }
 
-  function buildPdfFromJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+  /* 1장 이상의 캔버스 이미지를 담는 PDF (페이지마다 DCTDecode JPEG 1장) */
+  function buildPdfWithEmbeddedJpegs(pageImages) {
+    var pages = (pageImages && pageImages.length) ? pageImages : [];
+    if (pages.length === 0) throw new Error("No PDF pages to build");
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var encoder = new TextEncoder();
+    function enc(str) { return encoder.encode(str); }
 
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
+    var parts = [];
+    var total = 0;
+    var objOffsets = {};
+    function append(arr) { parts.push(arr); total += arr.length; }
+    function startObject(num, text) {
+      objOffsets[num] = total;
+      append(enc(text));
+    }
 
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header = "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
+    append(enc("%PDF-1.4\n"));
+    startObject(1, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    var kids = [];
+    for (var k = 0; k < pages.length; k++) kids.push((3 + k * 3) + " 0 R");
+    startObject(2,
+      "2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>\nendobj\n");
 
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
+    for (var p = 0; p < pages.length; p++) {
+      var pg = pages[p];
+      var pageObj = 3 + p * 3;
+      var imgObj = pageObj + 1;
+      var contentObj = pageObj + 2;
+      var imgName = "Im" + (p + 1);
+      var scale = Math.min(maxW / pg.imgWidth, maxH / pg.imgHeight);
+      var drawW = (pg.imgWidth * scale).toFixed(2);
+      var drawH = (pg.imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentBytes = enc("q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/" + imgName + " Do\nQ\n");
 
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
+      startObject(pageObj,
+        pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /" + imgName + " " + imgObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>\nendobj\n");
 
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
+      objOffsets[imgObj] = total;
+      append(enc(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgWidth + " /Height " + pg.imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      append(pg.jpegBytes);
+      append(enc("\nendstream\nendobj\n"));
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+      startObject(contentObj, contentObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n");
+      append(contentBytes);
+      append(enc("\nendstream\nendobj\n"));
+    }
+
+    var objCount = 2 + pages.length * 3;
+    var xrefOffset = total;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var idx = 1; idx <= objCount; idx++) {
+      tailStr += String(objOffsets[idx] || 0).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    append(enc(tailStr));
+
+    var merged = new Uint8Array(total);
+    var pos = 0;
+    for (var m = 0; m < parts.length; m++) {
+      merged.set(parts[m], pos);
+      pos += parts[m].length;
     }
     return merged;
   }
 
   function downloadGroupOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("한 장 요약 PDF를 받으려면 먼저 결제를 완료해 주세요.");
+      alert("기념 PDF를 받으려면 먼저 결제를 완료해 주세요.");
       return;
     }
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const fileName = PDF_FILE_NAME;
+    var statusEl = document.getElementById("mobileSaveStatus");
+    const fileName = pdfFileName(currentReportData);
     try {
-      const canvas = renderGroupSummaryToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
+      var canvases = pdfRenderSouvenirCanvases(currentReportData);
+      var pdfPages = [];
+      for (var ci = 0; ci < canvases.length; ci++) {
+        var jpegDataUrl = canvases[ci].toDataURL("image/jpeg", 0.92);
+        pdfPages.push({
+          jpegBytes: dataUrlToUint8Array(jpegDataUrl),
+          imgWidth: canvases[ci].width,
+          imgHeight: canvases[ci].height
+        });
+      }
+      var pdfBytes = buildPdfWithEmbeddedJpegs(pdfPages);
+      var blob = new Blob([pdfBytes], { type: "application/pdf" });
+      var blobUrl = URL.createObjectURL(blob);
 
-      const link = document.createElement("a");
+      var link = document.createElement("a");
       link.href = blobUrl;
       link.download = fileName;
       link.rel = "noopener";
@@ -1382,10 +2637,10 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
+      
       setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
       if (statusEl) {
-        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB) 파일을 생성하고 다운로드를 시작했습니다.";
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB, " + canvases.length + "쪽) 표지와 전체 상세 풀이를 담은 기념 PDF를 생성하고 다운로드를 시작했습니다.";
       }
     } catch (e) {
       if (statusEl) statusEl.innerText = "PDF 파일을 만들지 못했습니다. Safari나 Chrome에서 다시 시도해 주세요.";
@@ -1443,9 +2698,127 @@
     numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
   }
 
-  function openPayModal() {
+  const AGE_CONFIRM_MAIN_TEXT = "모두 만 17세 이상 맞나요?";
+  const DUP_CONFIRM_MAIN_TEXT = "같은 이름과 태어난 해가 중복된 멤버가 있습니다. 서로 다른 사람이 맞나요?";
+
+  function getAge17Members() {
+    const thresholdYear = new Date().getFullYear() - 17;
+    return rosterState.filter(function (m) {
+      return Number(String(m.birthYear || "").trim()) === thresholdYear;
+    });
+  }
+
+  function formatDuplicateConfirmDetail(duplicates) {
+    return "중복 멤버: " + duplicates.map(function (g) {
+      const labels = g.indices.map(function (idx) { return (idx + 1) + "번"; }).join(", ");
+      return g.name + " (" + g.birthYear + "년생 · " + labels + ")";
+    }).join(", ");
+  }
+
+  function openGroupAgeConfirmModal(age17Members, duplicateMembers) {
+    const thresholdYear = new Date().getFullYear() - 17;
+    const hasAge17 = !!(age17Members && age17Members.length > 0);
+    const hasDup = !!(duplicateMembers && duplicateMembers.length > 0);
+    const titleEl = document.getElementById("groupAgeConfirmTitle");
+    const detailEl = document.getElementById("groupAgeConfirmDetail");
+    const dupBlockEl = document.getElementById("groupDuplicateConfirmBlock");
+    const dupTitleEl = document.getElementById("groupDuplicateConfirmTitle");
+    const dupDetailEl = document.getElementById("groupDuplicateConfirmDetail");
+
+    const ageDetailText = hasAge17
+      ? thresholdYear + "년생 멤버: " + age17Members.map(function (m) { return String(m.name || "").trim() || "이름 없음"; }).join(", ")
+      : "";
+    const dupDetailText = hasDup ? formatDuplicateConfirmDetail(duplicateMembers) : "";
+
+    if (dupBlockEl) dupBlockEl.style.display = (hasDup && !hasAge17) ? "block" : "none";
+    if (dupTitleEl) dupTitleEl.innerText = DUP_CONFIRM_MAIN_TEXT;
+    if (dupDetailEl) dupDetailEl.innerText = dupDetailText;
+
+    if (titleEl) {
+      if (hasAge17) {
+        titleEl.innerText = AGE_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "block";
+      } else if (hasDup) {
+        titleEl.innerText = DUP_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "none";
+      } else {
+        titleEl.innerText = AGE_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "block";
+      }
+    }
+    if (detailEl) {
+      const parts = [];
+      if (hasAge17) {
+        parts.push(ageDetailText);
+        if (hasDup) {
+          parts.push(DUP_CONFIRM_MAIN_TEXT);
+          parts.push(dupDetailText);
+        }
+      } else if (hasDup) {
+        parts.push(dupDetailText);
+      }
+      detailEl.innerText = parts.join("\n");
+      detailEl.style.whiteSpace = "pre-line";
+      detailEl.style.display = hasAge17 ? "block" : "none";
+    }
+    document.getElementById("groupAgeConfirmModal").style.display = "flex";
+  }
+
+  function closeGroupAgeConfirmModal() {
+    const modal = document.getElementById("groupAgeConfirmModal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function focusBackToRosterInput() {
+    closeGroupAgeConfirmModal();
+    const duplicateMembers = getDuplicateMembers();
+    let targetIdx = 0;
+    if (duplicateMembers.length > 0) {
+      targetIdx = duplicateMembers[0].indices[0];
+    } else {
+      const thresholdYear = new Date().getFullYear() - 17;
+      for (let i = 0; i < rosterState.length; i++) {
+        if (Number(String(rosterState[i].birthYear || "").trim()) === thresholdYear) { targetIdx = i; break; }
+      }
+    }
+    const container = document.getElementById("membersContainer");
+    if (container && container.scrollIntoView) container.scrollIntoView({ behavior: "smooth", block: "start" });
+    const yearInput = document.getElementById("memberYear_" + targetIdx);
+    if (yearInput && yearInput.focus) yearInput.focus();
+  }
+
+  function confirmGroupAgeAndOpenPayModal() {
+    if (isReportUnlocked || hasVerifiedPayment()) { closeGroupAgeConfirmModal(); return; }
+    closeGroupAgeConfirmModal();
+    openPayModal();
+  }
+
+  function handleOpenPayModalClick() {
+    if (isReportUnlocked || hasVerifiedPayment()) return;
     const errMsg = validateRoster();
     if (errMsg || !currentReportData) {
+      openPayModal();
+      return;
+    }
+    const nowSig = buildSignatureFromMembers(rosterState);
+    if (nowSig !== currentReportData.sig) {
+      openPayModal();
+      return;
+    }
+    const age17Members = getAge17Members();
+    const duplicateMembers = getDuplicateMembers();
+    if (age17Members.length > 0 || duplicateMembers.length > 0) {
+      openGroupAgeConfirmModal(age17Members, duplicateMembers);
+      return;
+    }
+    openPayModal();
+  }
+
+  function openPayModal() {
+    if (isReportUnlocked || hasVerifiedPayment()) return;
+    const errMsg = validateRoster();
+    if (errMsg || !currentReportData) {
+      if (errMsg) setValidationAlert(errMsg);
       alert(errMsg || "먼저 모임 운세를 미리보기 해 주세요.");
       return;
     }
@@ -1460,6 +2833,9 @@
     document.getElementById("modalMembersLine").innerHTML =
       "<strong>모임 (" + currentReportData.members.length + "명):</strong> " + escapeHtml(namesSummary);
     syncPaymentPanels();
+    isPaying = false;
+    const payBtnForModal = document.getElementById("confirmPayBtn");
+    if (payBtnForModal && !isReportUnlocked) payBtnForModal.disabled = false;
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1476,20 +2852,29 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
+    const payBtnGuard = document.getElementById("confirmPayBtn");
+    if (isPaying || isReportUnlocked || hasVerifiedPayment()) return;
+    if (payBtnGuard && payBtnGuard.disabled) return;
+    if (payBtnGuard) payBtnGuard.disabled = true;
+    function releasePayGuard() {
+      isPaying = false;
+      if (payBtnGuard) payBtnGuard.disabled = false;
+    }
+    /*PAY_GUARD_SET*/
     const errMsg = validateRoster();
     if (errMsg || !currentReportData) {
+      if (errMsg) setValidationAlert(errMsg);
       alert(errMsg || "먼저 모임 운세를 미리보기 해 주세요.");
-      return;
+      releasePayGuard(); return;
     }
     const nowSig = buildSignatureFromMembers(rosterState);
     if (nowSig !== currentReportData.sig) {
       lockUnlockedReportDueToChange();
-      return;
+      releasePayGuard(); return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("디지털 제공 및 환불 조건에 동의해 주세요.");
-      return;
+      releasePayGuard(); return;
     }
 
     let pwVal = "";
@@ -1501,7 +2886,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("16자리 카드 번호, 유효기간, 비밀번호 앞 2자리(테스트 00)를 입력해 주세요.");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
     } else if (selectedPayMethod === "EASY_PAY") {
@@ -1509,14 +2894,14 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("비밀번호 앞 2자리(테스트 00)를 입력해 주세요.");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = "간편결제 (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("비밀번호 앞 2자리(테스트 00)를 입력해 주세요.");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = selectedPayMethod === "VIRTUAL_ACCOUNT"
         ? document.getElementById("generatedVirtualAccount").innerText
@@ -1525,7 +2910,7 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("테스트 비밀번호 앞자리는 00입니다. 00을 입력해 주세요.");
-      return;
+      releasePayGuard(); return;
     }
 
     isPaying = true;
@@ -1555,8 +2940,6 @@
     unlockReportUI(true);
     alert("결제가 완료되었습니다 (" + formatPrice(dueAmount) + "). 전체 모임 운세가 잠금 해제되었습니다.");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
     syncPriceUI();
   }
 
@@ -1587,7 +2970,7 @@
       titleEl.innerText = "이용약관 (바이트빈)";
       bodyEl.innerText =
         "제1조 (목적)\n본 약관은 바이트빈(이하 '회사')이 제공하는 모임 운세 서비스의 이용 조건과 절차를 정합니다.\n\n" +
-        "제2조 (서비스 및 요금)\n1. 모임 운세는 3~6명을 대상으로 하며 요금은 3명 19,900원, 4명 24,900원, 5명 29,900원, 6명 34,900원입니다. 화면 결과와 다운로드 가능한 한 장 요약 PDF를 제공합니다.\n2. 풀이는 대화를 위한 참고 자료이며 전문 심리 상담이나 법률·재무 자문을 대신하지 않습니다.\n\n" +
+        "제2조 (서비스 및 요금)\n1. 모임 운세는 3~6명을 대상으로 하며 요금은 3명 19,900원, 4명 24,900원, 5명 29,900원, 6명 34,900원입니다. 화면 결과와 다운로드 가능한 기념 PDF를 제공합니다.\n2. 풀이는 대화를 위한 참고 자료이며 전문 심리 상담이나 법률·재무 자문을 대신하지 않습니다.\n\n" +
         "제3조 (취소 및 환불)\n맞춤형 디지털 풀이를 열람하기 전에는 취소 문의가 가능합니다. 열람하거나 제공받은 후에는 관련 소비자 법령에 따라 환불이 제한될 수 있으며, 이중 결제·결제 오류·시스템 장애의 경우에는 예외로 합니다.\n\n" +
         "제4조 (문의)\n바이트빈 · bytebean.contact@gmail.com · 010-9878-9918";
     } else {
@@ -1604,6 +2987,37 @@
     document.getElementById("policyModal").style.display = "none";
   }
 
+  function handleAnyFormInputChange() {
+    if (!isReportUnlocked) return;
+    lockUnlockedReportDueToChange();
+  }
+
+  function attachFormRelockListeners() {
+    const ids = ["cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el || typeof el.addEventListener !== "function") return;
+      el.addEventListener("input", handleAnyFormInputChange);
+      el.addEventListener("change", handleAnyFormInputChange);
+    });
+    if (document.querySelectorAll) {
+      document.querySelectorAll("input, select, textarea").forEach(function (el) {
+        if (!el || typeof el.addEventListener !== "function") return;
+        el.addEventListener("input", handleAnyFormInputChange);
+        el.addEventListener("change", handleAnyFormInputChange);
+      });
+    }
+    const membersContainerEl = document.getElementById("membersContainer");
+    if (membersContainerEl) {
+      membersContainerEl.addEventListener("input", function () {
+        if (isReportUnlocked) lockUnlockedReportDueToChange();
+      });
+      membersContainerEl.addEventListener("change", function () {
+        if (isReportUnlocked) lockUnlockedReportDueToChange();
+      });
+    }
+  }
+
   window.addEventListener("DOMContentLoaded", function () {
     syncPriceUI();
     renderRosterCards();
@@ -1611,9 +3025,12 @@
 
     document.getElementById("addMemberBtn").addEventListener("click", addMember);
     document.getElementById("previewBtn").addEventListener("click", runPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    attachFormRelockListeners();
+    document.getElementById("groupAgeConfirmCancelBtn").addEventListener("click", focusBackToRosterInput);
+    document.getElementById("groupAgeConfirmOkBtn").addEventListener("click", confirmGroupAgeAndOpenPayModal);
     document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
     document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadGroupOnePagePdf);

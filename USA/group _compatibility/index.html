@@ -141,7 +141,7 @@
 <div class="wrap">
   <div class="header">
     <h1>Group Compatibility Reading</h1>
-    <p>For close friends, coworkers, or regular hangouts of 3 to 6 people—see how your group's pace fits together, whether it holds up for 3+ years, what can get in the way, and practical ways to keep everyone connected.</p>
+    <p>For close friends, coworkers, or regular hangouts of 3 to 6 people—see how your group's pace fits together, whether it holds up over 3+ years, what can get in the way, and practical ways to keep everyone connected.</p>
     <div class="header-scope" id="headerPriceBadge">3 People $25 · 4 People $30 · 5 People $35 · 6 People $40</div>
   </div>
 
@@ -155,7 +155,7 @@
 
     <div id="membersContainer"></div>
 
-    <div class="helper-note">Include yourself plus 2 to 5 friends or teammates (3 to 6 total). Nicknames are welcome (up to 30 characters each). Only name/nickname, gender, and birth year are needed.</div>
+    <div class="helper-note">Include yourself plus 2 to 5 friends or teammates (3 to 6 total). Nicknames are welcome (up to 20 characters each). Only name/nickname, gender, and birth year are needed.</div>
     <button type="button" class="btn-primary" id="previewBtn">Preview Group Reading ($25)</button>
     <div class="validation-alert" id="validationAlertBox" role="alert"></div>
   </div>
@@ -187,7 +187,7 @@
             <ul class="trait-list" id="memberTraitsList"></ul>
           </div>
 
-          <h4>3. Ways to Keep Going for 3+ Years &amp; Why It Can Be Hard</h4>
+          <h4>3. Ways to Keep Going Over 3+ Years &amp; Why It Can Be Hard</h4>
           <div class="one-line-summary" id="summarySustainability"></div>
           <div class="unlocked-details" id="detailSustainabilityWrap">
             <div class="sub-heading">3 Ways to Keep the Group Going Strong</div>
@@ -209,7 +209,7 @@
             <ul class="advice-list" id="avoidActionsList"></ul>
 
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">Group Compatibility One-Page Summary</div>
+              <div class="one-sheet-title" id="oneSheetTitle">Group Compatibility Key Summary</div>
               <div class="one-sheet-row" id="sheetMembers"></div>
               <div class="one-sheet-row" id="sheetScoreScale"></div>
               <div class="one-sheet-row" id="sheetOutlook"></div>
@@ -221,19 +221,20 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <div class="reference-disclaimer" id="referenceDisclaimer" style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #E2D4C0; text-align: center; font-size: 12.5px; line-height: 1.6; color: #7A634E;">This reading is for reference only. Please make important decisions using your own judgment.</div>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p id="paywallHeadline">Unlock the full group reading and One-Page Summary PDF for $25</p>
-        <span>Includes: 1) Group score and 3+ year outlook 2) One-line style per member 3) 3 ways to stay strong + reasons it can get tough 4) 3 practical maintenance habits 5) 3 English phrases + habits to avoid + One-Page Summary PDF</span>
+        <p id="paywallHeadline">Unlock the full group reading and Souvenir PDF for $25</p>
+        <span>Includes: 1) Group score and 3+ year outlook 2) One-line style per member 3) 3 ways to stay strong + reasons it can get tough 4) 3 practical maintenance habits 5) 3 English phrases + habits to avoid + Souvenir PDF</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($25)</button>
       </div>
 
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">Download One-Page Summary PDF</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">Save Souvenir PDF</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          Generates a One-Page Summary PDF including every member's name, the group score, and the score scale. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
+          Generates a Souvenir PDF including every member's name, the group score, and the score scale. If saving is tricky inside an in-app browser, open in Safari or Chrome and check your Downloads folder.
         </div>
       </div>
     </div>
@@ -242,7 +243,7 @@
       <strong>Service &amp; Refund Policy</strong>
       - Pricing by group size: 3 people $25, 4 people $30, 5 people $35, 6 people $40.<br>
       - Payment options: Card, bank transfer, virtual account, and supported express payment flows.<br>
-      - This service delivers a digital reading on screen plus a downloadable One-Page Summary PDF with no physical shipment.<br>
+      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
       - Readings are reflective conversation starters and do not replace professional counseling, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
@@ -262,11 +263,26 @@
   </footer>
 </div>
 
+<div class="modal-backdrop" id="groupAgeConfirmModal">
+  <div class="modal">
+    <h3 id="groupAgeConfirmTitle">Are all members 17 or older?</h3>
+    <p id="groupAgeConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    <div id="groupDuplicateConfirmBlock" style="display:none; margin-top: 4px;">
+      <h3 id="groupDuplicateConfirmTitle" style="margin-top: 4px;">Two or more members have the same name and birth year. Please confirm they are different people.</h3>
+      <p id="groupDuplicateConfirmDetail" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;"></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="groupAgeConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn-confirm-pay" id="groupAgeConfirmOkBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>Item:</strong> Group Compatibility Full Reading (Digital Report + One-Page Summary PDF)</div>
+      <div><strong>Item:</strong> Group Compatibility Full Reading (Digital Report + Souvenir PDF)</div>
       <div id="modalAmountLine"><strong>Amount:</strong> $25</div>
       <div id="modalMembersLine"><strong>Group:</strong> 3 members</div>
       <div><strong>Included:</strong> Group Score &amp; 3+ Year Outlook · Member Styles · 3 Continuity Tips &amp; Risk Factors · 3 Maintenance Habits · 3 Phrases &amp; Habits to Avoid</div>
@@ -389,7 +405,7 @@
 (function () {
   const MIN_MEMBERS = 3;
   const MAX_MEMBERS = 6;
-  const MAX_NAME_LEN = 30;
+  const MAX_NAME_LEN = 20;
   const TEST_PW_PREFIX = "00";
   const SCORE_SCALE_TEXT = "90–100 Excellent · 80–89 Very good · 70–79 Good · 60–69 Fair · 59 or below Challenging";
 
@@ -413,7 +429,7 @@
       "An odd-year first spark brings fresh energy to the table, while giving quiet members room to weigh in keeps balance even.",
       "Group momentum here builds best when quick laughs leave space for plain check-ins before assumptions set in."
     ],
-    sustainableYes: "3+ years is realistic if everyone keeps small check-ins steady and weathers shifting work or life seasons without taking distance personally.",
+    sustainableYes: "3+ years is realistic if everyone keeps small check-ins steady and treats shifting work or life seasons without taking distance personally.",
     sustainableNo: "Keeping this group steady for 3+ years will not happen on autopilot—it takes deliberate effort because busy routines and changing priorities pull people in different directions.",
     keepGoing: [
       "Put the other person's comfort and schedule ahead of winning a point when plans or opinions clash.",
@@ -473,30 +489,18 @@
   };
 
   const MEMBER_PROFILES = [
-    {
-      strength: "brings warmth and keeps the group's everyday mood approachable",
-      caution: "can hold back small discomforts to keep the peace and end up feeling drained"
-    },
-    {
-      strength: "spots practical details and helps turn ideas into real plans",
-      caution: "can sound overly brisk when rushed or short on time"
-    },
-    {
-      strength: "listens carefully and notices subtle shifts in how people feel",
-      caution: "can stay quiet too long when unsure how the room is leaning"
-    },
-    {
-      strength: "adds steady energy and helps keep the group moving forward",
-      caution: "can push a faster pace than others can comfortably match right away"
-    },
-    {
-      strength: "keeps things grounded and brings a calm, even perspective",
-      caution: "can seem distant when focused on personal work or private matters"
-    },
-    {
-      strength: "encourages connection and helps everyone feel welcome in the mix",
-      caution: "can overcommit to plans and feel stretched thin later"
-    }
+    {"strength": "warms the room", "caution": "holds too much in", "strength2": "eases tension fast", "caution2": "keeps worries to themselves", "strength3": "makes people feel welcome", "caution3": "bottles up stress"},
+    {"strength": "turns ideas into plans", "caution": "sounds brisk when rushed", "strength2": "turns loose ideas into clear steps", "caution2": "gets blunt under time pressure", "strength3": "organizes scattered thoughts into action", "caution3": "can sound sharp when busy"},
+    {"strength": "listens and reads the mood", "caution": "stays quiet when unsure", "strength2": "hears what people do not say", "caution2": "goes silent without a clear signal", "strength3": "picks up on mood shifts quickly", "caution3": "holds back until certain"},
+    {"strength": "keeps the group moving", "caution": "pushes a fast pace", "strength2": "keeps momentum up", "caution2": "sometimes moves too fast", "strength3": "drives things forward", "caution3": "rushes the slower ones"},
+    {"strength": "keeps things grounded", "caution": "seems distant when focused", "strength2": "brings calm and balance", "caution2": "looks far away when concentrating", "strength3": "holds the center steady", "caution3": "can seem detached mid-task"},
+    {"strength": "connects everyone", "caution": "overcommits", "strength2": "links people together", "caution2": "takes on too much", "strength3": "makes sure nobody is left out", "caution3": "says yes to everything"},
+    {"strength": "brings fresh energy", "caution": "misses slower paces", "strength2": "lights up the room", "caution2": "can outrun the group", "strength3": "adds spark and new ideas", "caution3": "skips over slower steps"},
+    {"strength": "catches small details", "caution": "worry tires them", "strength2": "notices the little things", "caution2": "fretting wears them out", "strength3": "spots what others miss", "caution3": "overthinking drains them"},
+    {"strength": "clears the air directly", "caution": "can land hard", "strength2": "says things straight", "caution2": "can come across blunt", "strength3": "talks honestly to clear tension", "caution3": "may hit harder than meant"},
+    {"strength": "keeps the group steady", "caution": "slow to change", "strength2": "is the steady anchor", "caution2": "takes a while to adjust", "strength3": "gives the group stability", "caution3": "resists sudden changes"},
+    {"strength": "adds humor and ease", "caution": "brushes off what matters", "strength2": "keeps things light", "caution2": "can wave off serious points", "strength3": "lifts the mood with jokes", "caution3": "sometimes jokes past the point"},
+    {"strength": "follows through on duties", "caution": "tries to do it all", "strength2": "finishes what they promise", "caution2": "takes on everything alone", "strength3": "is reliable to the end", "caution3": "will not ask for help"}
   ];
 
   let rosterState = DEFAULT_ROSTER.map(function (m) { return Object.assign({}, m); });
@@ -507,12 +511,24 @@
   let isReportUnlocked = false;
   let paidRosterSignature = "";
 
+  function hasVerifiedPayment() {
+    try {
+      const raw = sessionStorage.getItem("saju_group_en_verified_payment");
+      if (!raw) return false;
+      const obj = JSON.parse(raw);
+      return !!(obj && obj.ok === true);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function calcPriceForCount(count) {
@@ -530,7 +546,7 @@
     if (previewBtn) previewBtn.innerText = "Preview Group Reading ($" + price + ")";
 
     const payHeadline = document.getElementById("paywallHeadline");
-    if (payHeadline) payHeadline.innerText = "Unlock the full group reading and One-Page Summary PDF for $" + price;
+    if (payHeadline) payHeadline.innerText = "Unlock the full group reading and Souvenir PDF for $" + price;
 
     const openPayBtn = document.getElementById("openPayModalBtn");
     if (openPayBtn) openPayBtn.innerText = "Unlock Full Reading ($" + price + ")";
@@ -574,19 +590,20 @@
           '</div>' +
           '<div class="member-grid">' +
             '<div class="field">' +
-              '<label for="memberName_' + idx + '">Name / Nickname (max 30)</label>' +
-              '<input type="text" id="memberName_' + idx + '" maxlength="30" placeholder="Nickname ok" value="' + escapeHtml(m.name) + '">' +
+              '<label for="memberName_' + idx + '">Name / Nickname (max 20)</label>' +
+              '<input type="text" id="memberName_' + idx + '" maxlength="20" placeholder="Nickname ok" value="' + escapeHtml(m.name) + '">' +
             '</div>' +
             '<div class="field">' +
               '<label for="memberGender_' + idx + '">Gender</label>' +
               '<select id="memberGender_' + idx + '">' +
+                '<option value=""' + (m.gender !== "F" && m.gender !== "M" ? " selected" : "") + '>Select gender</option>' +
                 '<option value="F"' + (m.gender === "F" ? " selected" : "") + '>Female</option>' +
                 '<option value="M"' + (m.gender === "M" ? " selected" : "") + '>Male</option>' +
               '</select>' +
             '</div>' +
             '<div class="field">' +
               '<label for="memberYear_' + idx + '">Birth Year</label>' +
-              '<input type="number" id="memberYear_' + idx + '" min="1920" max="2026" step="1" placeholder="e.g., 1992" value="' + escapeHtml(m.birthYear) + '">' +
+              '<input type="number" id="memberYear_' + idx + '" min="1920" max="' + (new Date().getFullYear() - 17) + '" step="1" placeholder="e.g., 1992" value="' + escapeHtml(m.birthYear) + '">' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -600,18 +617,21 @@
 
       if (nameEl) {
         nameEl.addEventListener("input", function () {
+          if (isReportUnlocked) { rosterState[idx].name = nameEl.value; lockUnlockedReportDueToChange(); return; }
           rosterState[idx].name = nameEl.value;
           handleRosterInputChange();
         });
       }
       if (genEl) {
         genEl.addEventListener("change", function () {
-          rosterState[idx].gender = genEl.value === "M" ? "M" : "F";
+          if (isReportUnlocked) { rosterState[idx].gender = genEl.value; lockUnlockedReportDueToChange(); return; }
+          rosterState[idx].gender = genEl.value;
           handleRosterInputChange();
         });
       }
       if (yrEl) {
         yrEl.addEventListener("input", function () {
+          if (isReportUnlocked) { rosterState[idx].birthYear = yrEl.value; lockUnlockedReportDueToChange(); return; }
           rosterState[idx].birthYear = yrEl.value;
           handleRosterInputChange();
         });
@@ -620,6 +640,7 @@
 
     container.querySelectorAll(".btn-remove").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (isReportUnlocked) { lockUnlockedReportDueToChange(); return; }
         if (rosterState.length <= MIN_MEMBERS) return;
         const rIdx = Number(btn.getAttribute("data-remove-idx"));
         rosterState.splice(rIdx, 1);
@@ -654,6 +675,8 @@
     document.getElementById("paywallOverlay").style.display = "block";
     document.getElementById("downloadArea").style.display = "none";
     document.getElementById("paidCompletedBanner").style.display = "none";
+    const openPayBtnLocked = document.getElementById("openPayModalBtn");
+    if (openPayBtnLocked) openPayBtnLocked.disabled = false;
     document.getElementById("freePreviewBox").style.display = "block";
     document.getElementById("coreFlowTitle").innerText = "[Free Preview] Group Rhythm Hint";
     if (hideSection) {
@@ -672,52 +695,113 @@
   }
 
   function handleRosterInputChange() {
-    if (isReportUnlocked && paidRosterSignature) {
-      const nowSig = buildSignatureFromMembers(rosterState);
-      if (nowSig !== paidRosterSignature) {
-        lockUnlockedReportDueToChange();
-      }
+    if (isReportUnlocked) {
+      lockUnlockedReportDueToChange();
     }
   }
 
   function addMember() {
+    if (isReportUnlocked) { lockUnlockedReportDueToChange(); return; }
     if (rosterState.length >= MAX_MEMBERS) return;
-    const preset = EXTRA_PRESETS[(rosterState.length - MIN_MEMBERS) % EXTRA_PRESETS.length];
     rosterState.push({
-      name: preset.name,
-      gender: preset.gender,
-      birthYear: preset.birthYear
+      name: "",
+      gender: "",
+      birthYear: ""
     });
     syncPriceUI();
     renderRosterCards();
     handleRosterInputChange();
   }
 
+  const NAME_LETTER_RE = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  function hasNameLetter(name) {
+    return NAME_LETTER_RE.test(String(name || ""));
+  }
+  function hasForbiddenNameContent(name) {
+    const s = String(name === undefined || name === null ? "" : name);
+    return /[<>@]/.test(s) || /script/i.test(s) || /javascript:/i.test(s) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(s);
+  }
+
+  function syncRosterFromDOM() {
+    for (let i = 0; i < rosterState.length; i++) {
+      const nameEl = document.getElementById("memberName_" + i);
+      const genEl = document.getElementById("memberGender_" + i);
+      const yrEl = document.getElementById("memberYear_" + i);
+      if (nameEl) rosterState[i].name = nameEl.value;
+      if (genEl) rosterState[i].gender = genEl.value;
+      if (yrEl) rosterState[i].birthYear = yrEl.value;
+    }
+  }
+
+  function normalizeMemberKeyName(name) {
+    return String(name || "").trim().toLowerCase();
+  }
+
+  function getDuplicateMembers() {
+    const groups = {};
+    const order = [];
+    for (let i = 0; i < rosterState.length; i++) {
+      const m = rosterState[i];
+      const key = normalizeMemberKeyName(m.name) + "|" + String(m.birthYear || "").trim();
+      if (!groups[key]) {
+        groups[key] = { name: String(m.name || "").trim(), birthYear: String(m.birthYear || "").trim(), indices: [] };
+        order.push(key);
+      }
+      groups[key].indices.push(i);
+    }
+    const duplicates = [];
+    for (let k = 0; k < order.length; k++) {
+      const g = groups[order[k]];
+      if (g.indices.length >= 2) duplicates.push(g);
+    }
+    return duplicates;
+  }
+
   function validateRoster() {
     if (rosterState.length < MIN_MEMBERS || rosterState.length > MAX_MEMBERS) {
       return "Please enter between 3 and 6 group members.";
     }
+    syncRosterFromDOM();
     for (let i = 0; i < rosterState.length; i++) {
       const personLabel = i === 0 ? "Person 1 (You)" : "Person " + (i + 1);
       const m = rosterState[i];
-      const trimmedName = String(m.name || "").trim();
+      const rawNameVal = String(m.name === undefined || m.name === null ? "" : m.name);
+      const trimmedName = rawNameVal.trim();
       const rawYear = String(m.birthYear || "").trim();
 
+      if (rawNameVal.length > 0 && trimmedName === "") {
+        return personLabel + " Name / Nickname cannot be only spaces. Please enter a name.";
+      }
       if (!trimmedName) {
         return "Missing field: " + personLabel + " Name / Nickname is required.";
       }
+      if (hasForbiddenNameContent(trimmedName)) {
+        return personLabel + " Name / Nickname cannot contain <, >, @, script, javascript:, or an email address.";
+      }
       if (trimmedName.length > MAX_NAME_LEN) {
-        return personLabel + " Name / Nickname must be 30 characters or fewer.";
+        return personLabel + " Name / Nickname must be " + MAX_NAME_LEN + " characters or fewer.";
+      }
+      if (!hasNameLetter(trimmedName)) {
+        return personLabel + ": Please include at least one letter in the name.";
       }
       if (m.gender !== "F" && m.gender !== "M") {
-        return "Missing field: " + personLabel + " Gender is required.";
+        if (m.gender === "") return "Missing field: " + personLabel + " Gender is required.";
+        return "Invalid field: " + personLabel + " Gender must be a valid selection.";
       }
       if (!rawYear) {
         return "Missing field: " + personLabel + " Birth Year is required.";
       }
       const yrNum = Number(rawYear);
-      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920 || yrNum > 2026) {
-        return "Invalid field: " + personLabel + " Birth Year must be a 4-digit year (1920–2026).";
+      const curYear = new Date().getFullYear();
+      const maxAllowedYear = curYear - 17;
+      if (!/^\d{4}$/.test(rawYear) || !Number.isInteger(yrNum) || yrNum < 1920) {
+        return "Invalid field: " + personLabel + " Birth Year must be a 4-digit year (1920–" + maxAllowedYear + ").";
+      }
+      if (yrNum > curYear) {
+        return "Invalid field: " + personLabel + " Birth Year (" + yrNum + ") cannot be a future year. Please enter " + curYear + " or earlier.";
+      }
+      if (yrNum > maxAllowedYear) {
+        return "Age restriction: " + personLabel + " Birth Year (" + yrNum + ") is not eligible. Only users born in " + maxAllowedYear + " or earlier can use this reading.";
       }
     }
     return "";
@@ -748,6 +832,1036 @@
     return ((baseSeed + step) % modLen + modLen) % modLen;
   }
 
+  /* ===== Group-specific reading engine: birth-year year-stem elements, role split, meetup windows, concrete actions ===== */
+  const G_ELEMS = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const G_ELEM_HANJA = ["木", "火", "土", "金", "水"];
+  const G_ELEM_LABEL = ["Wood (木)", "Fire (火)", "Earth (土)", "Metal (金)", "Water (水)"];
+  const G_STEMS = ["Jia (甲)", "Yi (乙)", "Bing (丙)", "Ding (丁)", "Wu (戊)", "Ji (己)", "Geng (庚)", "Xin (辛)", "Ren (壬)", "Gui (癸)"];
+  const G_STEM_HANJA = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const G_ANIMALS = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
+  const G_PERIODS = ["early in the month", "mid-month", "late in the month"];
+  const G_PERIOD_SHORT = ["early-month", "mid-month", "late-month"];
+  const G_PERIOD_DAYS = ["days 1–10", "days 11–20", "days 21–28"];
+  const G_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const G_WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const G_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const G_ROLES = [
+    { elem: 0, title: "Planning & venue", duty: "venue idea 5 days ahead" },
+    { elem: 1, title: "Mood & photos", duty: "3 photos, 1 toast" },
+    { elem: 2, title: "Treasurer & payment", duty: "1 booking, dues" },
+    { elem: 3, title: "Time & rules", duty: "10-min heads-up, on time" },
+    { elem: 4, title: "Schedule & contact", duty: "dates, 2 reminders" }
+  ];
+  const G_SUPPORT = [
+    "add one new venue idea",
+    "hand over one of the three photos",
+    "double-check one dues payment",
+    "send one 10-minute heads-up",
+    "send one check-in to anyone who missed"
+  ];
+  const G_MEMBER_TIPS = [
+    [
+      "Pick one walking route before the first meetup to keep the talk easy",
+      "Bring just two venue options so choosing takes minutes",
+      "Name tags and a pen break the ice among new members",
+      "Send one light check-in message the day before",
+      "Put one green item on the table to soften the mood",
+      "Choose the next venue on the spot from two options",
+      "Let the host pick one simple icebreaker question",
+      "Bring a small snack to share before the food arrives",
+      "Set a 5-minute walk together before sitting down",
+      "Try ordering one dish nobody has had before"
+    ],
+    [
+      "Take three photos within the first 20 minutes so nobody rushes later",
+      "Prepare a one-line toast in advance",
+      "When the laughter peaks, pass the turn to the person beside you",
+      "Confirm the day before that the seats have warm lighting",
+      "Order one hot tea first to get the conversation going",
+      "Take one group photo midway and one at the end",
+      "Ask one person to tell their favorite story of the month",
+      "Order one dessert to share at the table",
+      "Play one song the whole table knows",
+      "Point out one thing you appreciate about the person on your left"
+    ],
+    [
+      "One booking-confirmation text 3 days ahead is enough",
+      "Mark the dues payment the same day it arrives",
+      "Arrive 10 minutes early and check the table",
+      "Narrow the menu to two options and share them beforehand",
+      "Start settling the bill 15 minutes before the end",
+      "Put the next meetup date in the calendar before leaving",
+      "Check the table size before confirming the booking",
+      "Save the venue address in the group chat",
+      "Set a backup spot in case the first choice is full",
+      "Confirm the booking 24 hours ahead"
+    ],
+    [
+      "Set a reminder 10 minutes before the agreed time",
+      "Agree on a talking order so one voice doesn't run long",
+      "One simple rule for the group is enough",
+      "Bring one note card with the roles and dues",
+      "Set both the start and end time in advance",
+      "Pre-calculate the split so wrapping up is quick",
+      "Share the run order before the day",
+      "Choose one small thing to improve next month",
+      "Write the next date and place in one message",
+      "Keep the bill splitting app ready before the end"
+    ],
+    [
+      "One check-in message the next day keeps the bond going",
+      "Bring two date options from your calendar",
+      "Share the three photos in the group chat right away",
+      "Leave a short message for anyone who missed it",
+      "Keep deep talks within 90 minutes so everyone leaves refreshed",
+      "Leave a one-line recap to make the next meetup easier",
+      "Send one photo from the night with a short thank-you",
+      "Ask anyone who missed it what day works next",
+      "Note which venue worked so booking is faster next time",
+      "Thank the host by name in the group chat"
+    ]
+  ];
+  const G_TIME_BY_ELEM = [
+    ["around 11 am", "around 12 noon", "around 10:30 am", "around 10 am", "around 11:30 am"],
+    ["around 7 pm", "around 8 pm", "around 6:30 pm", "around 7:30 pm", "around 6 pm"],
+    ["around 12:30 pm", "around 1 pm", "around 12 noon", "around 1:30 pm", "around 12:15 pm"],
+    ["around 5:30 pm", "around 6:30 pm", "around 6 pm", "around 5 pm", "around 6:15 pm"],
+    ["around 3 pm", "around 4 pm", "around 3:30 pm", "around 2:30 pm", "around 2 pm"]
+  ];
+  const G_DOM_TRAIT = [
+    ["new places and ideas come up first", "fresh plans and venues lead the way", "the group keeps trying new spots", "new ideas and venues come first", "the group is quick to try somewhere new"],
+    ["talk and laughter spread fast", "the room warms up quickly", "the evening gets loud and lively fast", "the table fills with talk and laughter fast", "energy runs high as soon as people sit down"],
+    ["once a time and place is set, it holds steady", "a settled time and table stay put", "the routine locks in and holds", "a set time and table keep everyone steady", "the regular routine holds the group together"],
+    ["rules and settling up are clear", "roles and dues are spelled out", "everyone knows the plan and the split", "roles and dues are clear from the start", "the plan and the split are never a mystery"],
+    ["conversation and feeling run deep", "the talk goes deep and honest", "the table talks about what matters", "the conversation gets deep and honest", "people share what really matters"]
+  ];
+  const G_DOM_RISK = [
+    ["new spots never settle into a regular place", "the venue changes every time and bookings come late", "always chasing new places leaves no go-to spot", "no place ever becomes regular, so plans restart monthly", "plans keep restarting because no place sticks", "venues keep changing until nobody remembers the last one"],
+    ["quieter members stop talking and time runs long", "jokes go too far and a quieter member shuts down", "the loudest talkers carry the room and quieter ones drift out", "the buzz runs wild and quieter voices drop out", "the loudest voices crowd out the quieter ones", "the buzz gets carried away and some members go quiet"],
+    ["the usual seat shuts new members out", "no change of scene leaves younger members bored", "the same place every time leaves no room for newcomers", "the regular seat turns into a closed circle", "the same seat every time closes the circle", "no change of scene makes the routine feel stale"],
+    ["dues and rules talk turns the meetup into a meeting", "timing and payment talk makes the group stiff", "procedure talk drags on and freezes the mood", "the agenda sense of the evening kills the fun", "agenda-style talk turns the dinner into a meeting", "too much logistics talk freezes the mood"],
+    ["feelings talk runs past 90 minutes and tires everyone", "deep talk ends with no wrap-up and an awkward finish", "heavy topics roll on and the table goes quiet", "the mood sinks and the evening ends flat", "deep talk drags on and tires the table", "heavy topics hang over the table with no wrap-up"]
+  ];
+  const G_MISS_RISK = [
+    ["no one pitches a new place, so it is the same diner every time", "new ideas stop and the meetups turn flat", "nobody suggests new activities, so the circle stays put", "the group stops trying anything new and settles for the usual", "new-place ideas run dry and every meetup repeats the last one", "ideas dry up and the same table becomes the default", "nobody pushes a new place, so the same table repeats", "new-place ideas dry up and meetups feel recycled"],
+    ["the room goes quiet and people leave without one photo", "laughter fades and dinner feels like a formality", "no toast, no buzz to lift the evening", "the table is polite but flat, with no photo taken", "the evening stays quiet, with no toast and no photos", "the meal stays formal and ends without a single photo", "laughter is missing and the meal ends flat", "no toast or photos leaves the table stiff"],
+    ["the spot changes every time and nobody books ahead", "no regular slot sticks, so dates keep slipping", "you plan the venue from scratch every month", "bookings never happen ahead and tables are uncertain", "every month starts over with a new venue and no booking", "no fixed slot holds and plans keep moving", "dates slip because no regular booking is kept", "the venue is picked fresh every month with no booking"],
+    ["dues and start times drift with no rules kept", "payments and timing wobble", "payment dates and meeting times keep missing each other", "dues slide and nobody knows who paid", "dues and start times slip with no one keeping the rules", "dues and meeting times drift apart month after month", "dues and start times start to slide", "nobody keeps track of payments or start times"],
+    ["check-ins stop and a month passes before anyone meets", "follow-up dies and the next date slips", "the next plan drifts out two months", "messages dry up right after the meetup", "nobody follows up after the meetup, so the next date slips", "the group chat goes quiet until the next date arrives", "the group chat goes quiet and dates drift", "follow-up fades and the next meetup slips weeks"]
+  ];
+  const G_MISS_FIX = [
+    ["put one green plant on the table or add a 60-minute park loop", "add one botanical-garden stop and a green accent", "pick a plant-filled cafe or a 30-minute park loop", "bring one small plant and hold the meetup near a park", "start the meetup with a walk in the park and a small plant", "add a plant to the table and take a short park walk", "meet near a park and bring a small plant for the table", "book a plant-filled cafe and add a green accent"],
+    ["choose an evening table with one candle or warm light", "book a warm-lit table after 7 pm", "set a small lamp on the table and add one toast", "pick a place with warm lamps and open with a toast", "book an evening table with warm light and a candle", "book a candlelit table for the evening", "add one warm lamp and a toast at the table", "pick a warm-lit evening spot and open with a toast"],
+    ["pick one regular spot and book the same table each month", "hold a 4-seat table at one local diner monthly", "settle on one regular spot with a standing booking", "name one go-to spot and reserve the same table each time", "choose one regular place and keep the same table every month", "set one regular spot with the same table each month", "name one go-to diner and book the same table monthly", "keep a standing monthly booking at one regular spot"],
+    ["share a one-page dues-and-roles note before the meetup", "send round one dues-and-roles sheet beforehand", "make one roles-and-dues card and share it ahead", "post the role list and dues on one page before you meet", "write the roles and dues on one card and send it round", "send a short dues-and-roles note before the day", "share one roles-and-dues card in the chat ahead of time", "write the roles and dues on one card and send it around"],
+    ["take a riverside cafe seat or pre-order two teas", "split two teas at a waterside window seat", "pre-order two drinks and pick a spot by the water", "hold the meetup by the water and order tea for two", "pick a riverside table and order two teas ahead", "choose a waterside table and pre-order two teas", "book a window seat by the water and order tea for two", "hold the meetup near water and order two drinks ahead"]
+  ];
+  const G_MISS_FIX_SHORT = [
+    ["a 60-minute park walk or one green plant", "one botanical-garden stop or a green accent", "a plant-filled cafe or a park loop", "one small plant and a park-side table", "a table plant and a park walk", "a green accent at the table", "a park-side table and one plant", "a plant-filled cafe corner"],
+    ["one candle or warm light", "a warm-lit evening table", "one small lamp and a toast", "warm lamps and a toast", "a candlelit evening table", "one warm lamp and a toast", "warm light and a candle", "an evening table with warm lamps"],
+    ["a standing booking at one regular spot", "the same table each month", "one regular spot, same seat monthly", "one regular spot with a fixed booking", "one regular spot with a standing booking", "the same table every month", "a go-to spot booked monthly", "one regular diner spot"],
+    ["a one-page dues memo", "a dues-and-roles sheet", "a roles-and-dues card", "one page of roles and dues", "a short dues-and-roles note", "one roles-and-dues card", "a dues memo sent round", "roles and dues on one card"],
+    ["a riverside seat or two teas", "a waterside window seat", "two teas ordered ahead", "a water-side table and two teas", "a waterside table and two teas", "a window seat by the water", "two drinks ordered ahead", "a riverside cafe seat"]
+  ];
+  const G_ACTIVITY = [
+    ["a 60-minute park walk and brunch", "a 70-minute garden loop and one tea", "talk at a plant-filled cafe and a park lap", "brunch after a 60-minute park loop", "a park walk plus brunch", "a park loop and a shared brunch", "a garden walk and a cup of tea", "a plant-filled cafe and a short walk"],
+    ["a 90-minute dinner at a booked table", "a 90-minute candlelit dinner", "a 7 pm grill-table booking", "a booked 90-minute dinner table", "a 90-minute booked dinner", "a booked dinner with warm lighting", "a candlelit dinner for the group", "an evening dinner at a booked table"],
+    ["the same corner at one regular spot", "a 4-seat diner table at the same time monthly", "one regular restaurant with a standing booking", "the same table at one regular spot", "the usual table at one regular spot", "a standing monthly table at one spot", "the same table at the same time each month", "a regular diner booking with a fixed seat"],
+    ["an 80-minute quiet dinner and 15 minutes to square up", "a quiet cafe 4-top for dues and dinner", "an 80-minute quiet dinner, wrapped in 10", "a quiet restaurant for 80 minutes, then a 15-minute tally", "a quiet 80-minute dinner and a short tally", "a quiet dinner with a short settle-up", "a quiet table for 80 minutes and a quick tally", "a quiet cafe table and 15 minutes for dues"],
+    ["90 minutes of tea and a riverside walk", "100 minutes at a lakeside window seat", "a waterside walk and two teas", "tea by the water and a short walk", "a waterside walk and tea for two", "a waterside table with two teas", "a window seat by the water and a walk", "a riverside stroll and tea for two"]
+  ];
+  const G_TOPICS = [
+    "the busiest day this month and why",
+    "one thing you'd like this group to do in three years",
+    "one person you were most grateful for this past year",
+    "one thing you treasure most right now",
+    "one place you'd like to visit again",
+    "one goal you must hit this year",
+    "a hobby or show you're hooked on lately",
+    "one moment from this group you remember best",
+    "one purchase you're happy with lately",
+    "a game or place you loved as a kid",
+    "your biggest worry these days",
+    "a moment you felt grateful to this group",
+    "a small win that made your week",
+    "what you would do with a free afternoon this month",
+    "something you changed your mind about lately",
+    "the best meal you had this past year",
+    "one habit you are proud of keeping",
+    "which season you enjoy most and why",
+    "the last book or show you would recommend",
+    "a simple treat you look forward to",
+    "a place from your childhood you still remember",
+    "one trip from the past year that stayed with you",
+    "one thing you wish people knew about you",
+    "what makes you feel at home in a group",
+    "one thing you would like to try together this year",
+    "the song or movie that instantly takes you back",
+    "one thing you are looking forward to next month",
+    "a piece of advice that still helps you"
+  ];
+  const G_AVOID_DOM = [
+    ["Switching venues every month so no spot ever becomes regular", "Pushing venue duty onto one person every time", "Leaving the booking to the day of the meetup", "Waiting until the day of to pick a place", "Changing plans at the last minute with no confirmed booking", "Booking late and hoping a table appears", "Switching plans at the last minute with no message"],
+    ["Letting one person dominate the talk so quieter members never speak", "Riding the buzz into a second round and wrecking next-day plans", "Letting big laughs skip past quieter members' turns", "Talking over the softest voice at the table", "Letting one loud story eat the whole hour", "Letting one voice fill the whole evening", "Cutting off the quietest person mid-sentence"],
+    ["Sticking to the same seat and shutting out new members or new tastes", "Changing a booked table without telling anyone", "Ignoring every new idea in favor of the usual spot", "Keeping the circle closed to new faces", "Refusing any change to the usual routine", "Sticking to the same spot so nothing ever changes", "Saying no to every new idea without hearing it"],
+    ["Turning the meetup into a meeting about rules and dues", "Showing up late with no message as if it were normal", "Spending the whole dinner on dues and order of business", "Treating lateness as normal with no heads-up", "Letting the bill talk dominate the evening", "Letting lateness go unmentioned every time", "Turning the catch-up into a logistics meeting"],
+    ["Letting feelings talk run past the 90-minute mark", "Opening a deep topic and ending with no wrap-up", "Letting heavy talk sink the table", "Dragging a heavy topic out until everyone is drained", "Ending on a heavy note with no light close", "Letting a heavy topic run to the end", "Ending on a gloomy note with no light close"]
+  ];
+  const G_AVOID_MISS = [
+    ["Sticking to the same diner and never trying a new place or activity", "Putting off every new-place idea to next time", "Talking up a new activity and then picking the same diner anyway", "Never breaking out of the usual menu or venue", "Letting every new idea die for lack of a plan", "Skipping new ideas and defaulting to habit", "Never trying a place someone suggested"],
+    ["Leaving without a single photo or a laugh", "Wrapping up quietly with no toast and no photos", "Eating in silence and heading straight home", "No toast, no pictures, and everyone gone early", "Letting the table empty out with no group photo", "Leaving with no toast and no photos", "Letting the table go quiet and empty fast"],
+    ["Changing the meeting spot every time and never booking", "Picking the place on a whim with no regular spot", "Meeting without a booking and waiting for a table each time", "Rolling the dice on a table every month", "Never keeping a standing booking", "Booking nothing and hoping for a table", "Changing the spot each time with no reservation"],
+    ["Letting dues and start times slide", "Settling dues and roles by verbal promise each time", "Pushing the payment date to the next meetup again", "Leaving roles vague until the day of", "Letting the dues deadline drift month to month", "Letting dues deadlines drift month after month", "Deciding roles on the day with no plan"],
+    ["Letting check-ins slide until two months of silence pass", "Cutting contact right after the meetup with no thank-you", "Sending the next meetup notice only the day before", "Going quiet until the next meetup is already due", "Only texting the day before to set a time", "Letting the chat go silent until the next date", "Leaving the date to the last day with no heads-up"]
+  ];
+
+  const G_OPERATION_TIPS = [
+    "Start on time even if one person is running late",
+    "Put the phone in the center of the table for the first half hour",
+    "Order shared dishes so nobody waits to eat",
+    "Keep the table clear of bags and coats",
+    "Agree on the end time before the food arrives",
+    "Let the quietest member pick the first topic",
+    "Take one group photo before anyone leaves",
+    "Split the bill evenly and settle it before heading home",
+    "Send a short recap message the same night",
+    "Ask the venue about the table size when booking",
+    "Send the address with a landmark so nobody gets lost",
+    "Book a day before the deadline, not on it",
+    "Keep one small rule and repeat it each month",
+    "Seat the newest member in the middle",
+    "Toast once at the start and once at the end",
+    "Choose a place near public transport for late arrivals",
+    "Set aside 10 quiet minutes with no phones",
+    "End every meetup by naming the next date"
+  ];
+  const G_VENUE_IDEAS = [
+    "a quiet corner table",
+    "a window seat with warm lighting",
+    "a booth that keeps talk inside",
+    "a private room for six or more",
+    "a table near a park entrance",
+    "a spot within five minutes of a station",
+    "an early slot before the dinner rush",
+    "a late slot after the dinner rush",
+    "a cafe with a long shared table",
+    "a place with fixed menu sets",
+    "a restaurant with parking nearby",
+    "a quiet tea room on a weekend afternoon",
+    "a rooftop that is not too loud",
+    "a place that takes reservations by message"
+  ];
+  const G_MEMBER_MISSIONS = [
+    "ask them about the best part of their week",
+    "let them pick the first topic on the table",
+    "save them a seat with the best light",
+    "check twice that their schedule works",
+    "thank them by name before leaving",
+    "hand them the first toast of the night",
+    "ask for one photo together",
+    "share a dish they have not tried",
+    "give them the easy job this time",
+    "ask what they are looking forward to next month",
+    "invite them to suggest the next venue",
+    "send them the address a day early",
+    "let them choose the music or seat",
+    "walk them out to the station after",
+    "ask for their honest take on the plan",
+    "keep a glass of water near their seat",
+    "ask them to bring a friend next time",
+    "leave them the last piece of dessert",
+    "ask which seat they prefer",
+    "save them a drink they like",
+    "let them pick the toast",
+    "ask for one thing they enjoyed this month",
+    "share the best photo with them first",
+    "ask them to choose the next topic",
+    "keep the window seat for them",
+    "check in with them before the day",
+    "let them pick the dessert",
+    "ask what they would change about the plan"
+  ];
+
+  const G_LOGISTICS_CHECKS = [
+    "confirm the headcount 3 days ahead",
+    "share the venue pin in the chat",
+    "check the table size against the headcount",
+    "ask about parking or station access",
+    "confirm the reservation 24 hours ahead",
+    "send a reminder the night before",
+    "check the split before ordering",
+    "set a backup venue nearby",
+    "confirm any dietary needs",
+    "keep one phone-free hour",
+    "check the venue's closing time",
+    "save the receipt for the group",
+    "note who has paid",
+    "book a table with an easy landmark"
+  ];
+
+  function gElemLabel(e) { return G_ELEM_LABEL[e]; }
+  function gComma(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function gMoney(x) { return "$" + gComma(x); }
+  function gGrade(score) {
+    if (score >= 90) return "Excellent";
+    if (score >= 80) return "Very good";
+    if (score >= 70) return "Good";
+    if (score >= 60) return "Fair";
+    return "Challenging";
+  }
+  function gStemInfo(year) {
+    var y = Number(year) || 0;
+    var stemIdx = (((y - 4) % 10) + 10) % 10;
+    var branchIdx = (((y - 4) % 12) + 12) % 12;
+    return { stemIdx: stemIdx, elemIdx: Math.floor(stemIdx / 2), branchIdx: branchIdx };
+  }
+  function getMemberProfile(birthYear) {
+    var y = Number(birthYear) || 0;
+    var idx = ((y % 12) + 12) % 12;
+    return MEMBER_PROFILES[idx % MEMBER_PROFILES.length];
+  }
+  function gAssignRoles(members, info, seed) {
+    var n = members.length;
+    var used = {};
+    var out = [];
+    for (var r = 0; r < G_ROLES.length; r++) {
+      var e = G_ROLES[r].elem;
+      var cands = [];
+      var i;
+      for (i = 0; i < n; i++) if (info[i].elemIdx === e) cands.push(i);
+      var pick = -1;
+      var exact = false;
+      if (cands.length) {
+        var free = [];
+        for (i = 0; i < cands.length; i++) if (!used[cands[i]]) free.push(cands[i]);
+        var pool = free.length ? free : cands;
+        pick = pool[(seed + r * 7 + (seed >>> 12)) % pool.length];
+        exact = true;
+      } else {
+        var gen = (e + 4) % 5;
+        var c2 = [];
+        for (i = 0; i < n; i++) if (info[i].elemIdx === gen) c2.push(i);
+        var pool2 = [];
+        for (i = 0; i < c2.length; i++) if (!used[c2[i]]) pool2.push(c2[i]);
+        if (!pool2.length) pool2 = c2;
+        if (!pool2.length) {
+          for (i = 0; i < n; i++) if (!used[i]) pool2.push(i);
+        }
+        if (!pool2.length) pool2 = [0, 1, 2, 3, 4, 5].slice(0, n);
+        pick = pool2[(seed + r * 5 + (seed >>> 10)) % pool2.length];
+        exact = false;
+      }
+      used[pick] = true;
+      out.push({ roleIdx: r, memberIdx: pick, member: members[pick], exact: exact });
+    }
+    return out;
+  }
+
+  /* ===== 나이 인간화: 전원 20세 미만 또는 전원 75세 이상이면 모임 표현을 차 한잔 표현으로 바꿉니다. (20~74세·혼합 연령은 기존 문구 그대로) ===== */
+  var G_TEA_WORDING_RULES = [["no toast, no buzz to lift the evening", "not even a warm cup of tea or coffee, no buzz to lift the evening"], ["the evening stays quiet, with no toast and no photos", "the evening stays quiet, without a cozy cup of tea and no photos"], ["no toast or photos leaves the table stiff", "skipping a warm cup of tea or coffee and photos leaves the table stiff"], ["set a small lamp on the table and add one toast", "set a small lamp on the table and order a warm cup of tea or coffee"], ["pick a place with warm lamps and open with a toast", "pick a place with warm lamps and open with a cozy cup of tea"], ["add one warm lamp and a toast at the table", "add one warm lamp and a warm cup of tea or coffee at the table"], ["pick a warm-lit evening spot and open with a toast", "pick a warm-lit evening spot and open with a cozy cup of tea"], ["pre-order two drinks and pick a spot by the water", "pre-order two cups of tea and pick a spot by the water"], ["order two drinks ahead", "order two cups of tea ahead"], ["one small lamp and a toast", "one small lamp and a cozy cup of tea"], ["warm lamps and a toast", "warm lamps and a warm cup of tea or coffee"], ["one warm lamp and a toast", "one warm lamp and a cozy cup of tea"], ["two drinks ordered ahead", "two cups of tea ordered ahead"], ["Riding the buzz into a second round and wrecking next-day plans", "Overstaying past the set time and wrecking next-day plans"], ["Wrapping up quietly with no toast and no photos", "Wrapping up quietly without a cozy cup of tea or any photos"], ["No toast, no pictures, and everyone gone early", "Not a warm cup of tea or coffee, no pictures, and everyone gone early"], ["Leaving with no toast and no photos", "Leaving without a warm cup of tea or coffee and no photos"], ["Toast once at the start and once at the end", "Share a warm cup of tea or coffee once at the start and once at the end"], ["hand them the first toast of the night", "hand them a cozy cup of tea to start the night"], ["save them a drink they like", "save them a cozy cup of tea they like"], ["let them pick the toast", "let them pick a cozy cup of tea"], ["Prepare a one-line toast in advance", "Prepare a warm cup of tea or coffee in advance"], ["3 photos, 1 toast", "3 photos, a warm cup of tea or coffee"], ["late payers buy the next round of drinks.", "late payers bring a warm cup of tea or coffee next time."], ["a tight month can be covered by a drink next time.", "a tight month can be covered by a warm cup of tea or coffee next time."], ["late payers just cover one drink next time.", "late payers just cover one warm cup of tea or coffee next time."], ["the only penalty is a drink at the next meetup.", "the only penalty is a cozy cup of tea at the next meetup."], ["a late payment means buying one round of drinks next time.", "a late payment means bringing a warm cup of tea or coffee next time."], ["a late payer brings drinks next time.", "a late payer brings a cozy cup of tea next time."], ["let one drink at the next meetup cover a late month.", "let a warm cup of tea or coffee at the next meetup cover a late month."], [" with no second round; ", " and wrap up on time; "], [" with no second round, and pull", " and wrap up on time, then pull"], [" and skip the second round.", " and share a cozy cup of tea."], [", no second round.", ", with a cozy cup of tea."]];
+  function gTeaModeActive(members) {
+    var curY = new Date().getFullYear();
+    var maxAge = -1, minAge = 999;
+    for (var i = 0; i < members.length; i++) {
+      var b = Number(members[i] && members[i].birthYear);
+      if (!b) continue;
+      var age = curY - b;
+      if (age > maxAge) maxAge = age;
+      if (age < minAge) minAge = age;
+    }
+    return (maxAge >= 0 && maxAge < 20) || (minAge < 999 && minAge >= 75);
+  }
+  function gTeaWordText(text) {
+    var s = String(text === undefined || text === null ? "" : text);
+    for (var i = 0; i < G_TEA_WORDING_RULES.length; i++) {
+      var pair = G_TEA_WORDING_RULES[i];
+      if (s.indexOf(pair[0]) !== -1) s = s.split(pair[0]).join(pair[1]);
+    }
+    return s;
+  }
+  function gTeaWordValue(v) {
+    if (typeof v === "string") return gTeaWordText(v);
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      var arr = [];
+      for (var i = 0; i < v.length; i++) arr.push(gTeaWordValue(v[i]));
+      return arr;
+    }
+    if (v && typeof v === "object") {
+      var o = {};
+      for (var k in v) {
+        if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = gTeaWordValue(v[k]);
+      }
+      return o;
+    }
+    return v;
+  }
+  var G_TEA_ENSURE_PHRASES = ["a warm cup of tea or coffee", "a cozy cup of tea"];
+  var G_TEA_ENSURE_SENTENCE = " Plan the table around a warm cup of tea or coffee, and finish with a cozy cup of tea.";
+  function gEnsureTeaPhrasing(reading) {
+    var all = "";
+    for (var k in reading) {
+      if (!Object.prototype.hasOwnProperty.call(reading, k)) continue;
+      var v = reading[k];
+      if (typeof v === "string") all += " " + v;
+      else if (Object.prototype.toString.call(v) === "[object Array]") {
+        for (var i = 0; i < v.length; i++) if (typeof v[i] === "string") all += " " + v[i];
+      }
+    }
+    var low = all.toLowerCase();
+    var missing = false;
+    for (var p = 0; p < G_TEA_ENSURE_PHRASES.length; p++) {
+      if (low.indexOf(String(G_TEA_ENSURE_PHRASES[p]).toLowerCase()) === -1) { missing = true; break; }
+    }
+    if (missing) {
+      reading.detailOutlook = String(reading.detailOutlook || "") + G_TEA_ENSURE_SENTENCE;
+    }
+    reading.previewLine = String(reading.previewLine || "") + G_TEA_ENSURE_SENTENCE;
+    return reading;
+  }
+  function buildGroupReading(members, comboKey, comboSeed, score, isSustainable3Plus) {
+    var n = members.length;
+    var seed = comboSeed >>> 0;
+    function gPick(arr, salt) {
+      var h = (seed ^ Math.imul((salt + 1) | 0, 0x9e3779b1)) >>> 0;
+      h = (h ^ (h >>> 15)) >>> 0;
+      h = Math.imul(h, 0x85ebca6b) >>> 0;
+      h = (h ^ (h >>> 13)) >>> 0;
+      return arr[h % arr.length];
+    }
+    function gPickList(pool, count, salt) {
+      var out = [], used = {}, k = 0;
+      while (out.length < count && k < pool.length * 2) {
+        var v = gPick(pool, salt + k * 13);
+        if (!used[v]) { used[v] = true; out.push(v); }
+        k++;
+      }
+      return out;
+    }
+    var info = [];
+    var counts = [0, 0, 0, 0, 0];
+    var i;
+    for (i = 0; i < n; i++) {
+      var si = gStemInfo(members[i].birthYear);
+      info.push(si);
+      counts[si.elemIdx]++;
+    }
+    var maxC = 0, minC = 99;
+    for (i = 0; i < 5; i++) { if (counts[i] > maxC) maxC = counts[i]; if (counts[i] < minC) minC = counts[i]; }
+    var domCands = [], weakCands = [], missing = [];
+    for (i = 0; i < 5; i++) {
+      if (counts[i] === maxC) domCands.push(i);
+      if (counts[i] === minC) weakCands.push(i);
+      if (counts[i] === 0) missing.push(i);
+    }
+    var dominant = gPick(domCands, 1);
+    var weakest = gPick(weakCands, 2);
+    var missingMain = missing.length ? gPick(missing, 3) : weakest;
+    var domCount = counts[dominant];
+    var hasMissing = missing.length > 0;
+    var missLabels = missing.map(function (e) { return gElemLabel(e); }).join(", ");
+    var missJoin = missing.length === 0 ? "" : (missing.length === 1 ? gElemLabel(missing[0]) : missing.slice(0, -1).map(function (e) { return gElemLabel(e); }).join(", ") + " and " + gElemLabel(missing[missing.length - 1]));
+    var missJoinOr = missing.length === 0 ? "" : (missing.length === 1 ? gElemLabel(missing[0]) : missing.slice(0, -1).map(function (e) { return gElemLabel(e); }).join(", ") + " or " + gElemLabel(missing[missing.length - 1]));
+    var missBe = missing.length > 1 ? " are missing" : " is missing";
+    var domLabel = gElemLabel(dominant);
+    var domWord = G_ELEMS[dominant];
+    var missLabel = gElemLabel(missingMain);
+    var missWord = G_ELEMS[missingMain];
+    var missKind = hasMissing ? "boost" : "top-up";
+
+    var roles = gAssignRoles(members, info, seed);
+    var roleByKey = {};
+    for (i = 0; i < roles.length; i++) roleByKey[G_ROLES[roles[i].roleIdx].elem] = roles[i];
+    var treasury = roleByKey[2].member.name;
+    var treasuryExact = roleByKey[2].exact;
+    var mood = roleByKey[1].member.name;
+    var plan = roleByKey[0].member.name;
+    var rule = roleByKey[3].member.name;
+    var contact = roleByKey[4].member.name;
+
+    var periodIdx = (seed >>> 2) % 3;
+    var period = G_PERIODS[periodIdx];
+    var periodShort = G_PERIOD_SHORT[periodIdx];
+    var periodDays = G_PERIOD_DAYS[periodIdx];
+    var weekdayIdx = (seed + dominant * 2 + missingMain * 3) % 7;
+    var weekday = G_WEEKDAYS[weekdayIdx];
+    var timeText = gPick(G_TIME_BY_ELEM[missingMain], 4);
+    var windowText = periodShort + " " + weekday + " " + timeText;
+    var slotText = periodShort + " " + weekday + " slot";
+
+    var now = new Date();
+    var yr = now.getFullYear(), mo = now.getMonth() + 1, day = now.getDate();
+    var curPeriod = day <= 10 ? 0 : (day <= 20 ? 1 : 2);
+    var tY = yr, tM = mo + (curPeriod > periodIdx ? 1 : 0);
+    if (tM > 12) { tM -= 12; tY += 1; }
+    var startDay = [1, 11, 21][periodIdx], endDay = [10, 20, 28][periodIdx];
+    var foundDay = -1, dd;
+    for (dd = startDay; dd <= endDay; dd++) {
+      if (new Date(tY, tM - 1, dd).getDay() === weekdayIdx) { foundDay = dd; break; }
+    }
+    if (foundDay >= 0 && new Date(tY, tM - 1, foundDay) < new Date(yr, mo - 1, day)) {
+      tM += 1;
+      if (tM > 12) { tM -= 12; tY += 1; }
+      for (dd = startDay; dd <= endDay; dd++) {
+        if (new Date(tY, tM - 1, dd).getDay() === weekdayIdx) { foundDay = dd; break; }
+      }
+    }
+    var nextDateText = (tY !== yr ? G_MONTHS[tM - 1] + " " + foundDay + ", " + tY : G_MONTHS[tM - 1] + " " + foundDay) + " (" + G_WEEKDAYS_SHORT[weekdayIdx] + ")";
+    var anchorMonth = gPick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 5);
+    var anchorPeriod = gPick(["early", "mid", "late"], 6);
+    var anchorText = gPick(["the " + anchorPeriod + "-month weekend of " + G_MONTHS[anchorMonth - 1] + " " + (yr + 3), G_MONTHS[anchorMonth - 1] + " " + (yr + 3) + "'s " + anchorPeriod + "-month weekend", anchorPeriod + "-month weekend, " + G_MONTHS[anchorMonth - 1] + " " + (yr + 3)], 46);
+
+    var perPersonNum = 18 + gPick([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 7);
+    var totalBudget = perPersonNum * n;
+    var perText = gMoney(perPersonNum);
+    var totalText = gMoney(totalBudget);
+    var duration = n <= 4 ? "90 minutes" : "120 minutes";
+    var durAdj = n <= 4 ? "90-minute" : "120-minute";
+    var tableText = n <= 4 ? "a " + n + "-top table" : "a round table for " + n;
+    var activity = gPick(G_ACTIVITY[dominant], 8);
+    var topic1 = gPick(G_TOPICS, 9);
+    var topic2 = gPick(G_TOPICS, 10);
+    if (topic2 === topic1) topic2 = G_TOPICS[(G_TOPICS.indexOf(topic1) + 3) % G_TOPICS.length];
+    var missRisk = gPick(G_MISS_RISK[missingMain], 11);
+    var missFix = gPick(G_MISS_FIX[missingMain], 12);
+    var missFixShort = gPick(G_MISS_FIX_SHORT[missingMain], 13);
+    var domRisk = gPick(G_DOM_RISK[dominant], 14);
+
+    var oldest = members[0], youngest = members[0];
+    for (i = 1; i < n; i++) {
+      if (members[i].birthYear < oldest.birthYear) oldest = members[i];
+      if (members[i].birthYear > youngest.birthYear) youngest = members[i];
+    }
+    var span = youngest.birthYear - oldest.birthYear;
+    var spanText = span >= 20
+      ? gPick([
+          oldest.name + " (" + oldest.birthYear + ") and " + youngest.name + " (" + youngest.birthYear + ") are " + span + " years apart, so check the younger members' schedules first.",
+          youngest.name + " (born " + youngest.birthYear + ") is " + span + " years younger than " + oldest.name + " (" + oldest.birthYear + "); check the younger schedule first.",
+          "With " + span + " years between " + oldest.birthYear + " and " + youngest.birthYear + ", ask the younger members first.",
+          "The age range spans " + span + " years (" + oldest.birthYear + " to " + youngest.birthYear + "), so let the younger side pick the time.",
+          "Oldest and youngest are " + span + " years apart; confirm the younger members' dates before booking."
+        ], 28)
+      : gPick([
+          youngest.name + " (born " + youngest.birthYear + ") is the youngest; when their month gets busy, " + weekday + " plans slip, so set the date 3 weeks ahead.",
+          "Check " + youngest.name + "'s (" + youngest.birthYear + ") schedule first and lock the " + weekday + " date early.",
+          youngest.name + " (born " + youngest.birthYear + ") sets the pace; confirm their " + weekday + " availability before booking.",
+          "Lock the " + weekday + " date after checking " + youngest.name + "'s (" + youngest.birthYear + ") calendar.",
+          "Since " + youngest.name + " (" + youngest.birthYear + ") is the youngest, their schedule decides the " + weekday + " slot."
+        ], 28);
+
+    var sorted = [];
+    for (i = 0; i < 5; i++) if (counts[i] > 0) sorted.push(i);
+    sorted.sort(function (a, b) { return counts[b] - counts[a] || a - b; });
+    var breakdown = sorted.map(function (e) { return gElemLabel(e) + " ×" + counts[e]; }).join(", ");
+    var namesYears = members.map(function (m) { return m.name + " (" + m.birthYear + ")"; }).join(", ");
+
+    var domTrait = gPick(G_DOM_TRAIT[dominant], 47);
+    var domSentence = gPick([
+      domLabel + " leads with " + domCount + ", so " + domTrait + ".",
+      "With " + domCount + " " + domLabel + " member" + (domCount > 1 ? "s" : "") + ", " + domTrait + ".",
+      domCount + " " + domLabel + " member" + (domCount > 1 ? "s" : "") + " set the tone: " + domTrait + ".",
+      "The " + domWord + " side is strongest here (" + domCount + "), and " + domTrait + ".",
+      "Most of the group runs on " + domWord + " energy (" + domCount + "), which means " + domTrait + ".",
+      "With " + domCount + " on " + domWord + ", notice how " + domTrait + "."
+    ], 29);
+    var missSentence = hasMissing
+      ? gPick([
+          "There is no " + missJoinOr + " in the group, so " + missRisk + ".",
+          "Without " + missJoin + ", " + missRisk + ".",
+          "The group has no " + missJoinOr + ", which shows up as this: " + missRisk + ".",
+          "Notice there is no " + missJoinOr + " here: " + missRisk + ".",
+          "With " + missJoin + " missing, expect that " + missRisk + "."
+        ], 30)
+      : gPick([
+          "All five elements are present, but " + gElemLabel(weakest) + " (" + counts[weakest] + ") is the weak link to watch.",
+          "All elements show up; the thin spot is " + gElemLabel(weakest) + " at just " + counts[weakest] + ".",
+          "The five elements are all here, with " + gElemLabel(weakest) + " (" + counts[weakest] + ") carrying the least weight.",
+          "No element is missing, but " + gElemLabel(weakest) + " is down to " + counts[weakest] + " and needs watching."
+        ], 30);
+    var sustainSentence = isSustainable3Plus
+      ? gPick([
+          "At " + score + ", this group lasts 3+ years if the " + domWord + "-led mix adds " + missFixShort + ".",
+          "At " + score + ", keeping the " + windowText + " slot and the role split is enough for 3+ years.",
+          "At " + score + ", the 3+ year outlook is bright: the " + domWord + " energy only needs " + missWord + " " + missKind + " (" + missFixShort + ").",
+          "At " + score + ", " + domWord + "-led and on the " + periodShort + " " + weekday + " slot, these " + n + " clear 3 years.",
+          "At " + score + ", with the " + windowText + " date set and " + missFixShort + " in the plan, 3+ years is realistic.",
+          "At " + score + ", the " + domWord + " balance and a set " + periodShort + " " + weekday + " routine make 3+ years easy to picture.",
+          "At " + score + ", keep " + perText + " dues and the role split steady and these " + n + " go past year three.",
+          "At " + score + ", a monthly " + windowText + " meetup with " + missWord + " " + missKind + " gives this group real staying power."
+        ], 15)
+      : gPick([
+          "At " + score + ", the weak spot is " + missWord + ": " + missRisk + ", so 3+ years takes a set " + windowText + " slot.",
+          "At " + score + ", " + domCount + " " + domLabel + " members alone cannot carry 3 years; add " + missFixShort + " and split the roles.",
+          "At " + score + ", leave it to one person and the group stalls when they tire; pin down the " + periodShort + " " + weekday + " slot now.",
+          "At " + score + ", the group needs " + missWord + " " + missKind + " (" + missFixShort + ") plus a " + periodShort + " " + weekday + " routine to reach 3 years.",
+          "At " + score + ", " + missWord + " " + missKind + " and a standing " + windowText + " date are the two fixes for 3+ years.",
+          "At " + score + ", the weak link is " + missWord + ": " + missRisk + ". Watch it or year three slips.",
+          "At " + score + ", without " + missFixShort + " and a fixed " + slotText + ", 3 years is unlikely.",
+          "At " + score + ", 3+ years will take the " + windowText + " slot, " + perText + " dues, and someone watching the " + missWord + " gap."
+        ], 15);
+    var headlineSentence = isSustainable3Plus
+      ? gPick([
+          "At " + score + ", 3+ years is realistic with a monthly " + periodShort + " " + weekday + " slot and split roles.",
+          "At " + score + ", " + domCount + " " + domLabel + " members plus " + missWord + " " + missKind + " hold 3+ years.",
+          "At " + score + ", split the roles and keep the " + periodShort + " " + weekday + " slot: 3+ years is within reach.",
+          "3+ years looks solid at " + score + " if the " + periodShort + " routine sticks.",
+          "At " + score + ", a monthly " + periodShort + " " + weekday + " slot plus shared roles carries this group past 3 years.",
+          "At " + score + ", with " + missWord + " " + missKind + " and clear roles, 3+ years is a fair bet.",
+          "At " + score + ", the " + domWord + " core plus a " + periodShort + " routine keeps this group going past year three.",
+          "At " + score + ", split the roles and the " + periodShort + " habit locks in 3+ years."
+        ], 16)
+      : gPick([
+          "At " + score + ", 3+ years will take a " + missWord + " " + missKind + " and a real role split.",
+          "At " + score + ", 3 years is a stretch as it stands; set a fresh monthly " + periodShort + " " + weekday + " plan.",
+          "At " + score + ", until the roles are shared, 3+ years rests on one person's shoulders.",
+          "3+ years needs " + missWord + " " + missKind + " and a fixed " + periodShort + " " + weekday + " time.",
+          "At " + score + ", without a " + missWord + " " + missKind + " the group drifts before year three.",
+          "At " + score + ", year three depends on the " + periodShort + " " + weekday + " slot and the " + perText + " dues staying on track.",
+          "At " + score + ", one tired treasurer could stall it; 3+ years needs the roles spread out.",
+          "At " + score + ", book the " + periodShort + " slot now and add " + missFixShort + " to hold 3 years."
+        ], 16);
+
+    // ===== Extra concrete details: 3-month run calendar, zodiac/stem mix, dues budget, run of show =====
+    function gFmtMd(dt) {
+      return (dt.getFullYear() !== yr ? dt.getFullYear() + " " : "") + G_MONTHS[dt.getMonth()] + " " + dt.getDate() + " (" + G_WEEKDAYS_SHORT[dt.getDay()] + ")";
+    }
+    function gSlotInMonth(addMonths) {
+      var mm = tM + addMonths, yy = tY;
+      while (mm > 12) { mm -= 12; yy += 1; }
+      var sd = [1, 11, 21][periodIdx], ed = [10, 20, 28][periodIdx], fd = sd;
+      for (var d2 = sd; d2 <= ed; d2++) {
+        if (new Date(yy, mm - 1, d2).getDay() === weekdayIdx) { fd = d2; break; }
+      }
+      return (yy !== yr ? yy + " " : "") + G_MONTHS[mm - 1] + " " + fd + " (" + G_WEEKDAYS_SHORT[weekdayIdx] + ")";
+    }
+    var baseMeetDate = new Date(tY, tM - 1, foundDay);
+    var reserveDateText = gFmtMd(new Date(baseMeetDate.getTime() - 7 * 86400000));
+    var dueDateText = gFmtMd(new Date(baseMeetDate.getTime() - 3 * 86400000));
+    var secondDateText = gSlotInMonth(1);
+    var thirdDateText = gSlotInMonth(2);
+    var gAnimalCount = {}, gAnimalOrder = [];
+    for (i = 0; i < n; i++) {
+      var gAn = G_ANIMALS[info[i].branchIdx];
+      if (!gAnimalCount[gAn]) { gAnimalCount[gAn] = 0; gAnimalOrder.push(gAn); }
+      gAnimalCount[gAn]++;
+    }
+    var gTopAnimal = gAnimalOrder[0];
+    for (i = 1; i < gAnimalOrder.length; i++) if (gAnimalCount[gAnimalOrder[i]] > gAnimalCount[gTopAnimal]) gTopAnimal = gAnimalOrder[i];
+    var gAnimalSummary = gAnimalOrder.map(function (a) { return a + " " + gAnimalCount[a]; }).join(", ");
+    var gStemSeen = {}, gStemList = [];
+    for (i = 0; i < n; i++) {
+      var gSt = G_STEMS[info[i].stemIdx];
+      if (!gStemSeen[gSt]) { gStemSeen[gSt] = true; gStemList.push(gSt); }
+    }
+    var gStemsJoined = gStemList.join(", ");
+    var depositNum = Math.round(perPersonNum / 2);
+    var balanceNum = perPersonNum - depositNum;
+    var depositText = gMoney(depositNum);
+    var balanceText = gMoney(balanceNum);
+    var totalDepositText = gMoney(depositNum * n);
+    var balanceTotalText = gMoney(balanceNum * n);
+    var gCalendarText = gPick([
+      "Run calendar: meetup 1 on " + nextDateText + " " + timeText + ", meetup 2 on " + secondDateText + ", meetup 3 on " + thirdDateText + ". Booking closes " + reserveDateText + " (7 days ahead) with " + plan + ", and the " + perText + " dues are due " + dueDateText + " (3 days ahead) to " + treasury + ".",
+      "Your three-month schedule runs " + nextDateText + " → " + secondDateText + " → " + thirdDateText + ", all on the " + windowText + " slot. Book " + tableText + " by " + reserveDateText + " and settle " + perText + " each by " + dueDateText + ".",
+      "In date order: meetup 1 on " + nextDateText + " (book by " + reserveDateText + "), meetup 2 on " + secondDateText + ", meetup 3 on " + thirdDateText + ". Send " + perText + " each to " + treasury + " by " + dueDateText + ", and keep " + anchorText + " open for the 3-year meetup.",
+      "Mark " + nextDateText + ", " + secondDateText + ", and " + thirdDateText + " on the calendar first. Then book 7 days out (" + reserveDateText + "), collect " + perText + " dues 3 days out (" + dueDateText + "), and have " + plan + " post the venue 5 days ahead — no month gets skipped.",
+      "Three-month calendar: " + nextDateText + " / " + secondDateText + " / " + thirdDateText + ". Start at " + timeText + " and finish within " + duration + "; " + plan + " books by " + reserveDateText + " and " + treasury + " closes the " + perText + " dues by " + dueDateText + ".",
+      "Block three dates now — " + nextDateText + ", " + secondDateText + ", " + thirdDateText + ". Book by " + reserveDateText + ", collect " + perText + " by " + dueDateText + ", and wrap within " + duration + " each time.",
+      "Next three meetups: " + nextDateText + ", then " + secondDateText + ", then " + thirdDateText + " (" + timeText + "). " + plan + " books by " + reserveDateText + "; " + treasury + " collects " + perText + " by " + dueDateText + ".",
+      "Put three dates in the calendar: " + nextDateText + " at " + timeText + ", " + secondDateText + ", " + thirdDateText + ". Booking deadline " + reserveDateText + "; dues deadline " + dueDateText + ".",
+      "Schedule snapshot: " + nextDateText + " → " + secondDateText + " → " + thirdDateText + ". " + plan + " books by " + reserveDateText + "; " + treasury + " collects " + perText + " by " + dueDateText + "."
+    ], 52);
+    var gAnimalText = gPick([
+      "The zodiac mix is " + gAnimalSummary + ", and the stems are " + gStemsJoined + ". " + gTopAnimal + " is the largest group, so check their schedules first to lock dates fast.",
+      "Birth-year stems are " + gStemsJoined + " and the animals are " + gAnimalSummary + ". With " + gAnimalCount[gTopAnimal] + " " + gTopAnimal + " member(s) leading the count, ask their availability before deciding.",
+      "By animal: " + gAnimalSummary + "; by stem: " + gStemsJoined + ". Members who share the " + gTopAnimal + " sign tend to like similar venues, which makes choosing a place easier.",
+      "The group's animals are " + gAnimalSummary + " and the stems are " + gStemsJoined + ". Pairing the " + gAnimalCount[gTopAnimal] + " " + gTopAnimal + " member(s) with other signs widens the conversation.",
+      "Across the " + n + " birth years you get " + gAnimalSummary + ", with stems " + gStemsJoined + ". " + gTopAnimal + " leads, so ask that member first about timing.",
+      "Stem by stem it is " + gStemsJoined + "; by animal it is " + gAnimalSummary + ". The " + gTopAnimal + " group sets the pace, so plan around their schedule.",
+      "Signs present: " + gAnimalSummary + ". Stems present: " + gStemsJoined + ". With " + gAnimalCount[gTopAnimal] + " " + gTopAnimal + " member(s), start there for timing.",
+      "From the zodiac side: " + gAnimalSummary + ". From the stems: " + gStemsJoined + ". The largest sign is " + gTopAnimal + "."
+    ], 53);
+    var gBudgetText = gPick([
+      "Dues breakdown: " + perText + " × " + n + " = " + totalText + ". A " + depositText + " deposit goes down when " + plan + " books, and the " + balanceText + " balance is collected on the day by " + treasury + ".",
+      "Budget sheet: " + perText + " each (" + totalText + " total) splits into a " + totalDepositText + " deposit at booking and " + balanceTotalText + " on the day. Keep all payments through " + treasury + "'s account.",
+      "At " + perText + " per person, split the cost into a " + depositText + " deposit and a " + balanceText + " balance on the day. The " + n + "-person total is " + totalText + "; " + treasury + " keeps the receipts.",
+      "Split " + perText + " each into a " + depositText + " deposit (" + totalDepositText + " total) paid by " + plan + " by " + reserveDateText + ", and a " + balanceText + " balance on the day. Grand total: " + totalText + ".",
+      "Budget at a glance: " + perText + " each, " + totalText + " total. " + plan + " puts down the " + depositText + " deposit, and " + treasury + " collects the rest on the day.",
+      "Money plan: " + totalText + " in all (" + perText + " × " + n + "). Pay the " + depositText + " deposit at booking and the " + balanceText + " balance on the day.",
+      "Costs: " + perText + " each, " + totalText + " total. Deposit " + depositText + ", balance " + balanceText + " on the day.",
+      "Budget: " + n + " × " + perText + " = " + totalText + ". " + plan + " puts down " + depositText + " to book; " + treasury + " collects the balance."
+    ], 54);
+    var gOrderText = gPick([
+      "Run of show (" + duration + "): 0–10 min hello and ordering, 10–40 min '" + topic1 + "', 40–70 min '" + topic2 + "', and the last 20 min for dues, three photos, and the next date.",
+      "On the day: 10 min hellos, 30 min on '" + topic1 + "', 30 min on '" + topic2 + "', " + missLabel + " " + missKind + " (" + missFixShort + "), then dues — all within " + duration + ".",
+      "Time plan: 10 min ordering and hellos, 25 min each on '" + topic1 + "' and '" + topic2 + "', 15 min for three photos and dues, 5 min to wrap — fits " + duration + " exactly.",
+      "Flow: 10 min hellos, 50 min talking '" + topic1 + "' and '" + topic2 + "', then 15 min for " + treasury + "'s dues and " + plan + "'s next booking note.",
+      "Sequence: greet (10 min), '" + topic1 + "' (25 min), '" + topic2 + "' (25 min), photos and dues (15 min) — " + duration + " total.",
+      "Agenda: 10 min welcome, two 25-min rounds on '" + topic1 + "' and '" + topic2 + "', then " + treasury + " takes dues and " + plan + " names the next date.",
+      "Timing: 10 min hello, 25 min on '" + topic1 + "', 25 min on '" + topic2 + "', 15 min wrap — " + duration + " in total.",
+      "Run plan: welcome (10), '" + topic1 + "' (25), '" + topic2 + "' (25), then dues and three photos (15) — " + duration + "."
+    ], 55);
+    var gQPool = G_TOPICS.filter(function (x) { return x !== topic1 && x !== topic2; });
+    var gMoreTopics = gPickList(gQPool, 3, 71);
+    var gOpTips = gPickList(G_OPERATION_TIPS, 3, 72);
+    var gVenues = gPickList(G_VENUE_IDEAS, 2, 73);
+    var gChecks = gPickList(G_LOGISTICS_CHECKS, 2, 75);
+    var gQuestionText = gPick([
+      "More questions for the table: '" + gMoreTopics.join("', '") + "'.",
+      "If the talk slows down, pull out one of these: " + gMoreTopics.join(" / ") + ".",
+      "Keep a few extra prompts in your pocket: " + gMoreTopics.join(" · ") + ".",
+      "Table prompts: " + gMoreTopics.join(" | ") + ".",
+      "Try one of these when the talk lulls: " + gMoreTopics.join("; ") + "."
+    ], 56);
+    var gOpTipText = gPick([
+      "Operational tips: " + gOpTips.join("; ") + ".",
+      "Small moves that help: " + gOpTips.join("; ") + ".",
+      "Plan around a few habits: " + gOpTips.join(", ") + ".",
+      "Handy habits: " + gOpTips.join(" | ") + ".",
+      "Keep these in mind: " + gOpTips.join(" · ") + "."
+    ], 57);
+    var gVenueText = gPick([
+      "Venue ideas for this group: " + gVenues[0] + ", or " + gVenues[1] + ".",
+      "For booking, consider " + gVenues[0] + " or " + gVenues[1] + ".",
+      "Two venue options: " + gVenues.join(" and ") + ".",
+      "Places that fit: " + gVenues.join(", ") + ".",
+      "For the venue, try " + gVenues.join(" or ") + "."
+    ], 58);
+    var gCheckText = gPick([
+      "Logistics checklist: " + gChecks.join("; ") + ".",
+      "Before the day, confirm: " + gChecks.join(", ") + ".",
+      "Two quick checks: " + gChecks.join(" / ") + ".",
+      "Quick checklist: " + gChecks.join(" · ") + ".",
+      "Don't forget: " + gChecks.join(" and ") + "."
+    ], 59);
+    var gSumYears = 0;
+    for (i = 0; i < n; i++) gSumYears += Number(members[i].birthYear) || 0;
+    var gAvgAge = Math.round((yr - gSumYears / n) * 10) / 10;
+    var gOldAge = yr - oldest.birthYear, gYoungAge = yr - youngest.birthYear;
+    var gSortedYears = members.map(function (m) { return Number(m.birthYear); }).sort(function (a, b) { return a - b; });
+    var gAgesList = members.map(function (m) { return yr - Number(m.birthYear); }).join(", ");
+    var gElemLines = [];
+    for (i = 0; i < 5; i++) {
+      var gYs = [];
+      for (var j2 = 0; j2 < n; j2++) if (info[j2].elemIdx === i) gYs.push(members[j2].birthYear);
+      if (gYs.length) gElemLines.push(G_ELEMS[i] + " " + gYs.join("/"));
+    }
+    function gSlotDate(addMonths) {
+      var mm = tM + addMonths, yy = tY;
+      while (mm > 12) { mm -= 12; yy += 1; }
+      var sd = [1, 11, 21][periodIdx], ed = [10, 20, 28][periodIdx], fd = sd;
+      for (var d2 = sd; d2 <= ed; d2++) {
+        if (new Date(yy, mm - 1, d2).getDay() === weekdayIdx) { fd = d2; break; }
+      }
+      return new Date(yy, mm - 1, fd);
+    }
+    var gTodayDate = new Date(yr, mo - 1, day);
+    var gDaysToFirst = Math.round((baseMeetDate.getTime() - gTodayDate.getTime()) / 86400000);
+    var gDays12 = Math.round((gSlotDate(1).getTime() - baseMeetDate.getTime()) / 86400000);
+    var gDays23 = Math.round((gSlotDate(2).getTime() - gSlotDate(1).getTime()) / 86400000);
+    var gNumbersText = gPick([
+      "By the numbers: birth years add up to " + gSumYears + ", average age " + gAvgAge + ", age gap " + span + " years, " + gAnimalOrder.length + " animal signs (top: " + gTopAnimal + " at " + gAnimalCount[gTopAnimal] + "), and " + gStemList.length + " different stems.",
+      "Quick stats: year sum " + gSumYears + ", mean age " + gAvgAge + ", spread " + span + " years, " + gAnimalOrder.length + " zodiac signs, " + gStemList.length + " stems, led by " + gTopAnimal + " (" + gAnimalCount[gTopAnimal] + ").",
+      "Data snapshot: " + n + " members, year total " + gSumYears + ", average age " + gAvgAge + ", gap " + span + " years, " + gAnimalOrder.length + " animals, top sign " + gTopAnimal + " (" + gAnimalCount[gTopAnimal] + ").",
+      "Group numbers: " + n + " birth years sum to " + gSumYears + " (mean age " + gAvgAge + ", range " + span + "), across " + gAnimalOrder.length + " signs and " + gStemList.length + " stems.",
+      "Snapshot: mean age " + gAvgAge + ", total birth years " + gSumYears + ", age spread " + span + ", " + gAnimalOrder.length + " zodiac signs, top " + gTopAnimal + "."
+    ], 60);
+    var gAgesText = gPick([
+      "Ages today run from " + gYoungAge + " to " + gOldAge + " (" + gAgesList + "); at the " + (yr + 3) + " reunion they will be " + (gYoungAge + 3) + " to " + (gOldAge + 3) + ". Sorted birth years: " + gSortedYears.join(", ") + ".",
+      "Right now the youngest is " + gYoungAge + " and the oldest " + gOldAge + "; three years on, that becomes " + (gYoungAge + 3) + " to " + (gOldAge + 3) + ". Individual ages: " + gAgesList + ". Birth years in order: " + gSortedYears.join(", ") + ".",
+      "Current ages: " + gAgesList + " (youngest " + gYoungAge + ", oldest " + gOldAge + "). In " + (yr + 3) + " the range is " + (gYoungAge + 3) + " to " + (gOldAge + 3) + ", with birth years " + gSortedYears.join(" / ") + ".",
+      "Age spread today: " + gYoungAge + "–" + gOldAge + "; ages are " + gAgesList + ". At the " + (yr + 3) + " reunion: " + (gYoungAge + 3) + "–" + (gOldAge + 3) + ". Years sorted: " + gSortedYears.join(", ") + "."
+    ], 61);
+    var gElemText = gPick([
+      "Years by element — " + gElemLines.join("; ") + ".",
+      "Element map by birth year: " + gElemLines.join(", ") + ".",
+      "Each element's years: " + gElemLines.join(" | ") + ".",
+      "Element breakdown by year — " + gElemLines.join("; ") + ".",
+      "By year element: " + gElemLines.join(" · ") + "."
+    ], 62);
+    var gDayCountText = gPick([
+      "Counting from today (" + G_MONTHS[mo - 1] + " " + day + "): " + gDaysToFirst + " days to the first meetup, " + gDays12 + " days to the second, " + gDays23 + " more to the third.",
+      "Countdown: " + gDaysToFirst + " days from today (" + G_MONTHS[mo - 1] + " " + day + ") to meetup 1, then " + gDays12 + " days to meetup 2 and " + gDays23 + " direct to meetup 3.",
+      "From " + G_MONTHS[mo - 1] + " " + day + " it is " + gDaysToFirst + " days to the first meetup, " + gDays12 + " more to the second, and " + gDays23 + " more to the third.",
+      "Meetup gaps: first in " + gDaysToFirst + " days, then +" + gDays12 + " days, then +" + gDays23 + " days (counting from " + G_MONTHS[mo - 1] + " " + day + ")."
+    ], 63);
+    var gExtraOutlook = gCalendarText + " " + gAnimalText + " " + gBudgetText + " " + gOrderText + " " + gQuestionText + " " + gOpTipText + " " + gVenueText + " " + gCheckText + " " + gNumbersText + " " + gAgesText + " " + gElemText + " " + gDayCountText;
+
+    var summaryOutlook = "Summary: " + score + " (" + gGrade(score) + ") — " + headlineSentence;
+    var detailOutlook = gPick([
+      "Group harmony score " + score + " (" + gGrade(score) + "). By the year-stem elements of the " + n + " birth years (" + namesYears + "): " + breakdown + ". " + domSentence + " " + missSentence + " " + sustainSentence + " Mark " + anchorText + " as the 3-year meetup.",
+      "Harmony score: " + score + " (" + gGrade(score) + "). The " + n + " year-stem elements read " + breakdown + ". " + domSentence + " " + missSentence + " " + sustainSentence + " Put the 3-year meetup on " + anchorText + " in the calendar.",
+      score + " (" + gGrade(score) + ") — the year-stem elements of " + namesYears + " come out as " + breakdown + ". " + domSentence + " " + missSentence + " " + sustainSentence + " As a marker, circle " + anchorText + " for the 3-year meetup.",
+      "Overall harmony lands at " + score + " (" + gGrade(score) + ") for these " + n + " members (" + namesYears + "). Their birth-year elements split as " + breakdown + ". " + domSentence + " " + missSentence + " " + sustainSentence + " The 3-year meetup goes on " + anchorText + ".",
+      "Scoring " + score + " (" + gGrade(score) + "), the " + n + "-person mix breaks down to " + breakdown + " by year stem. " + domSentence + " " + missSentence + " " + sustainSentence + " Keep " + anchorText + " open for the three-year get-together.",
+      "Here is the core read: harmony " + score + " (" + gGrade(score) + "), " + n + " people, elements " + breakdown + ". " + domSentence + " " + missSentence + " " + sustainSentence + " Book " + anchorText + " as the 3-year reunion."
+    ], 31) + " " + gExtraOutlook;
+
+    var missShortText = hasMissing ? missJoin + missBe : gElemLabel(weakest) + " is thinnest";
+    var previewLine = gPick([
+      n + " members: " + domLabel + " strongest (" + domCount + "), " + missShortText + ". Best window: " + windowText + ". Unlock for roles and the 3-year outlook.",
+      "Birth years: " + domLabel + " " + domCount + ", " + missShortText + ". Try the " + windowText + " slot and " + activity + ".",
+      domLabel + " leads (" + domCount + "), " + missShortText + ". Best window: " + windowText + ".",
+      "Charts: " + domLabel + " " + domCount + ", " + missShortText + ". Easiest window: " + windowText + "; about " + perText + " each.",
+      "Quick read: " + domLabel + " leads (" + domCount + ") and " + missShortText + ". Try " + windowText + ", around " + perText + " each.",
+      "The short version: " + n + " members, " + domLabel + " " + domCount + ", " + missShortText + ". Best slot: " + windowText + ".",
+      "At a glance: " + missShortText + ", with " + domLabel + " strongest at " + domCount + ". The " + windowText + " slot suits you best.",
+      "Start here: " + domLabel + " " + domCount + ", " + missShortText + ". A " + windowText + " meetup fits; the full read adds roles and 3-year outlook."
+    ], 17);
+
+    var treasuryLine = treasuryExact ? gPick([treasury + " (Earth energy)", treasury + " (the Earth member)", treasury + ", the Earth-energy member", treasury + " on Earth energy", treasury + ", the steady Earth hand"], 43) : gPick([treasury + " (Fire energy filling in)", treasury + " (Fire energy covering)", treasury + ", the Fire-energy stand-in", treasury + " on Fire energy", treasury + ", stepping in on Fire energy"], 43);
+    var summaryTraits = gPick([
+      "Summary: for this " + score + " group (" + breakdown + "), " + treasuryLine + " handles payment; each member's role is below.",
+      "Summary: " + n + " at " + score + ", " + breakdown + ". Payment: " + treasuryLine + "; roles below.",
+      "Summary: roles were assigned around " + breakdown + " (" + score + "). Payment goes to " + treasuryLine + "; the rest appear under each member.",
+      "Summary: " + domLabel + " leads this " + score + " group of " + n + ". Roles follow the " + breakdown + " mix, and " + treasuryLine + " keeps the books.",
+      "Summary: birth-year elements " + breakdown + ". At " + score + ", " + treasuryLine + " takes payment and the other roles sit below.",
+      "Summary: harmony " + score + " with " + breakdown + ". " + treasuryLine + " keeps the books; see each member for their role.",
+      "Summary: this " + score + "-point mix of " + n + " reads " + breakdown + ", with " + treasuryLine + " on payment.",
+      "Summary: " + breakdown + " at " + score + " — " + treasuryLine + " handles dues while the other roles are listed below."
+    ], 32);
+
+    var gMissionSet = gPickList(G_MEMBER_MISSIONS, n, 62);
+    var memberTraitLines = members.map(function (m, idx) {
+      var prof = getMemberProfile(m.birthYear);
+      var profSet = gPick([[prof.strength, prof.caution], [prof.strength2, prof.caution2], [prof.strength3, prof.caution3]], 63 + idx * 5);
+      var profStrength = profSet[0];
+      var profCaution = profSet[1];
+      var s = info[idx];
+      var traitStyle = gPick([0, 1, 2], 33 + idx * 7);
+      var gMemberTip = gPick(G_MEMBER_TIPS[s.elemIdx], 61 + idx * 11);
+      var gMemberMission = gMissionSet[idx % gMissionSet.length];
+      var myRoles = [];
+      for (var ri = 0; ri < roles.length; ri++) if (roles[ri].memberIdx === idx) myRoles.push(roles[ri]);
+      var roleTitle = myRoles.length ? myRoles.map(function (x) { return G_ROLES[x.roleIdx].title; }).join(" + ") : "Supporter";
+      var roleDuty = myRoles.length ? myRoles.map(function (x) { return G_ROLES[x.roleIdx].duty; }).join(" / ") : G_SUPPORT[s.elemIdx];
+      var base = m.birthYear + " " + m.genderLabel + " · " + G_STEMS[s.stemIdx] + " " + G_ELEMS[s.elemIdx] + " · " + G_ANIMALS[s.branchIdx];
+      if (traitStyle === 0) {
+        return m.name + " (" + base + ") — " + profStrength + "; " + profCaution + ". Role: " + roleTitle + " — " + roleDuty + ". " + gMemberTip + ". Mission: " + gMemberMission + ".";
+      }
+      if (traitStyle === 1) {
+        return m.name + " — " + base + ". " + profStrength + "; " + profCaution + ". Role: " + roleTitle + ". " + gMemberTip + ". Mission: " + gMemberMission + ".";
+      }
+      return m.name + " (" + base + "): " + profStrength + "; " + profCaution + ". Role: " + roleTitle + ". " + gMemberTip + ". Mission: " + gMemberMission + ".";
+    });
+
+    var summarySustainability = gPick([
+      "Summary: at " + score + ", 3+ years for " + n + " takes the monthly " + windowText + " slot, " + perText + " dues, and a role split.",
+      "Summary: at " + score + ", the 3-year keys are the " + windowText + " slot, " + perText + " dues, a " + missWord + " " + missKind + ".",
+      "Summary: at " + score + ", the 3-year key is " + perText + " dues and a fixed " + slotText + ".",
+      "Summary: at " + score + ", keep the " + missWord + " " + missKind + ", " + perText + " dues, and a monthly " + windowText + " date.",
+      "Summary: at " + score + ", " + n + " last 3 years on " + perText + " dues, the " + slotText + ", a " + missWord + " " + missKind + ".",
+      "Summary: keeping " + n + " together 3+ years (score " + score + ") needs " + perText + " dues and a monthly " + windowText + " date.",
+      "Summary: " + perText + " each, the " + slotText + ", and " + missFixShort + " — the three keys to 3 years at " + score + ".",
+      "Summary: at " + score + ", the routine that lasts is " + windowText + " monthly, " + perText + " dues, and a " + missWord + " " + missKind + "."
+    ], 34);
+
+    var keepThree = [
+      gPick([
+        "Fix the " + windowText + " slot (" + periodDays + ") and book " + tableText + " three days ahead. The plan: " + activity + ".",
+        "Take the next date around " + nextDateText + ", book " + tableText + " 3 days ahead, and run " + activity + "; keep the " + windowText + " slot as the standing window.",
+        "Meet " + windowText + " for " + activity + " — repeat it monthly and book " + tableText + " for around " + nextDateText + ".",
+        "At " + score + ": " + windowText + " slot, " + tableText + " booked 3 days ahead, " + activity + ".",
+        "Lock the " + windowText + " slot (" + periodDays + ") and reserve " + tableText + " 3 days out; run " + activity + ".",
+        "Set a standing " + windowText + " booking for " + tableText + " and plan " + activity + " for the " + nextDateText + " meetup.",
+        "Book " + tableText + " for the " + windowText + " slot and keep the plan to " + activity + "; date: " + nextDateText + ".",
+        "Choose " + activity + " for " + nextDateText + ", reserve " + tableText + " on the " + windowText + " slot, 3 days ahead."
+      ], 19),
+      gPick([
+        "Dues " + perText + " each (" + totalText + ") to " + treasury + " 3 days ahead. " + (treasuryExact ? treasury + " handles booking and dues (Earth energy)." : treasury + " covers booking and dues on Fire energy (no Earth member)."),
+        gPick([
+          gPick(["Roles — " + plan + " venue, " + mood + " photos, " + treasury + " treasury, " + rule + " time, " + contact + " schedule. Dues " + perText + " to " + treasury + " 3 days ahead.", "Assign " + plan + " (venue), " + mood + " (photos), " + treasury + " (dues), " + rule + " (time), " + contact + " (dates). Pay " + perText + " to " + treasury + " 3 days out.", "Split it: " + treasury + " takes payment, " + contact + " dates, " + plan + " venue, " + mood + " photos, " + rule + " time. Dues " + perText + " each, 3 days ahead.", "Role cards: " + plan + " books the venue, " + mood + " runs photos, " + treasury + " handles dues, " + rule + " keeps time, " + contact + " sends invites. Dues " + perText + " to " + treasury + " 3 days out.", "Who does what: venue " + plan + ", photos " + mood + ", money " + treasury + ", timing " + rule + ", invites " + contact + ". Everyone sends " + perText + " to " + treasury + " 3 days ahead."], 44),
+          "Roles: " + treasury + " (treasury), " + contact + " (schedule), " + plan + " (venue), " + mood + " (mood), " + rule + " (time). Dues " + perText + " each, " + totalText + " total.",
+          plan + " posts a venue 5 days ahead, " + contact + " sends the headcount check 3 days ahead, and " + treasury + " collects " + perText + " each on the day."
+        ], 42),
+        "Day −5: " + plan + " posts a venue; day −3: " + contact + " checks RSVPs; day 0: " + treasury + " collects " + perText + " each.",
+        "Booking and payment go to " + treasury + ", dates to " + contact + ", the venue pitch to " + plan + ". Dues: " + perText + " each (" + totalText + ").",
+        "Dues are " + perText + " each (" + totalText + ") and go to " + treasury + " 3 days ahead; " + plan + " picks the venue and " + contact + " runs the dates.",
+        "Collect " + perText + " each by day −3 through " + treasury + ", with " + contact + " on schedules and " + plan + " on the venue.",
+        "Share the roles: " + treasury + " collects " + perText + " each 3 days ahead, " + contact + " handles the date, " + plan + " finds the place.",
+        "Split the work — " + plan + " venue, " + mood + " photos, " + treasury + " dues, " + rule + " time, " + contact + " invites — and send " + perText + " each (" + totalText + ") to " + treasury + " 3 days out."
+      ], 20),
+      gPick([
+        "Two topics (" + topic1 + "; " + topic2 + "), 30 phone-free minutes, and " + missLabel + " " + missKind + ": " + missFix + ".",
+        missWord + " " + missKind + ": " + missFix + ". Run two topics (" + topic1 + "; " + topic2 + "), cap it at " + duration + " with no second round; " + rule + " holds the start.",
+        "Set two topics (" + topic1 + "; " + topic2 + ") and " + missLabel + " " + missKind + ": " + missFix + ".",
+        "At " + score + ", run " + missLabel + " " + missKind + " first: " + missFix + ". Then 30 phone-free minutes on '" + topic1 + "' or '" + topic2 + "'.",
+        "Try '" + topic1 + "' and '" + topic2 + "' as the two table topics, add 30 phone-free minutes, and work in " + missFix + ".",
+        "For " + missLabel + " " + missKind + ": " + missFix + ". Keep two topics ready ('" + topic1 + "', '" + topic2 + "') and 30 phone-free minutes.",
+        "Cover '" + topic1 + "' and '" + topic2 + "' as the two topics, then try " + missFix + " for the " + missLabel + " gap, capped at " + duration + "."
+      ], 21)
+    ];
+
+    var hardReasons = hasMissing
+      ? gPick([
+          "Top snag at " + score + ": no " + missJoinOr + " — " + missRisk + ". If " + treasury + " tires of the books, dues and bookings stop; lose one of the " + n + " and " + domRisk + ". " + spanText,
+          "With no " + missJoinOr + " at " + score + ", " + missRisk + ". One of the " + n + " out and " + domRisk + ". Share roles so " + treasury + " isn't stuck. " + spanText,
+          missJoin + " is the gap in this " + score + " group: " + missRisk + ". Also, " + domRisk + "; and " + treasury + " burning out stops bookings and dues. " + spanText,
+          "Weak link at " + score + ": no " + missJoinOr + " — " + missRisk + ". " + treasury + " on the books alone is fragile; one of the " + n + " out brings " + domRisk + ". " + spanText,
+          "Even at " + score + ", no " + missJoinOr + " hurts: " + missRisk + ". " + treasury + " carrying all the books stalls the group; " + domRisk + ". " + spanText,
+          "At " + score + ", the missing " + missJoin + " is the main drag: " + missRisk + ". Lose one of the " + n + " and " + domRisk + "; and " + treasury + " on the books alone tires fast. " + spanText,
+          "What holds this " + score + " group back: no " + missJoinOr + ", so " + missRisk + ". If " + treasury + " steps back from dues, bookings stall. " + domRisk + ". " + spanText,
+          "The hard part at " + score + " is no " + missJoinOr + " — " + missRisk + ". Guard " + treasury + "'s energy and watch for " + domRisk + ". " + spanText
+        ], 35)
+      : gPick([
+          "All five elements show, but " + gElemLabel(weakest) + " is only " + counts[weakest] + "; when it thins, " + missRisk + ". If " + treasury + " tires of the books, dues stop. " + domRisk + ". " + spanText,
+          gElemLabel(weakest) + " sits at " + counts[weakest] + ": lose that thread and " + missRisk + ". " + domRisk + ". Share roles so " + treasury + " isn't carrying it all. " + spanText,
+          "Thin spot at " + score + ": " + gElemLabel(weakest) + " (" + counts[weakest] + ") — " + missRisk + ". " + domRisk + ". Share the roles, especially " + treasury + "'s books. " + spanText,
+          "The five elements are all here, but " + gElemLabel(weakest) + " is thin at " + counts[weakest] + ": " + missRisk + ". " + domRisk + ". Split the work so " + treasury + " isn't alone. " + spanText,
+          "At " + score + ", nothing is missing, yet " + gElemLabel(weakest) + " (" + counts[weakest] + ") is easy to lose: " + missRisk + ". " + domRisk + ". " + treasury + " needs help with dues. " + spanText,
+          "Main risk at " + score + " is the thin " + gElemLabel(weakest) + " thread: " + missRisk + ". " + domRisk + ". Keep " + treasury + " from carrying it all. " + spanText
+        ], 35);
+
+    var summaryMaintenance = gPick([
+      "Summary: at " + score + ", 3 habits — the " + windowText + " slot, " + perText + " dues, a " + durAdj + " cap.",
+      "Summary: at " + score + ", keep " + domWord + " alive with the " + windowText + " slot, " + perText + " dues, a " + durAdj + " limit.",
+      "Summary: at " + score + ", stay close via the " + windowText + " date, a " + missWord + " " + missKind + ", and " + perText + " dues.",
+      "Summary: at " + score + ", the key is " + perText + " dues, the " + windowText + " slot, a " + durAdj + " cap.",
+      "Summary: at " + score + ", keep it warm with " + durAdj + " meetups, " + perText + " dues, and a fixed " + slotText + ".",
+      "Summary: the " + score + " group stays close on three habits — " + windowText + " monthly, " + perText + " dues, " + durAdj + " limit.",
+      "Summary: for " + score + ", protect the " + windowText + " slot, the " + perText + " dues rule, and a " + durAdj + " cap.",
+      "Summary: at " + score + ", three habits keep " + n + " close: " + perText + " dues, the " + slotText + ", and " + missFixShort + "."
+    ], 36);
+
+    var maintainThree = [
+      gPick([
+        "At " + score + ", fix meetups on the " + windowText + " (" + periodDays + "), next around " + nextDateText + ", and put 3 months on the calendar. 3-year meetup: " + anchorText + ".",
+        "At " + score + ", start around " + nextDateText + " and repeat the " + windowText + " slot monthly. Enter 3 months of dates now; also mark " + anchorText + ".",
+        "At " + score + ", use " + windowText + " as the fixed slot from " + nextDateText + " onward; pencil in " + anchorText + " as the 3-year meetup.",
+        "At " + score + ", next date around " + nextDateText + ", then keep the " + windowText + " slot and save " + anchorText + " for year three.",
+        "At " + score + ", put the next meetup on " + nextDateText + " (" + windowText + ") and mark three months ahead; " + anchorText + " is the 3-year date.",
+        "At " + score + ", hold the " + windowText + " slot from " + nextDateText + " every month, and reserve " + anchorText + " for year three.",
+        "At " + score + ", line up " + nextDateText + " now and repeat the " + windowText + " slot; note " + anchorText + " as the 3-year meetup.",
+        "At " + score + ", start with " + nextDateText + " on the " + windowText + " slot and add three months to the calendar; keep " + anchorText + " free."
+      ], 37),
+      gPick([
+        "Dues of " + perText + " each (" + totalText + ") go to " + treasury + " 3 days ahead. Keep one light rule: late payers buy the next round of drinks.",
+        "Send " + perText + " to " + treasury + "'s account 3 days ahead, name in the memo; a tight month can be covered by a drink next time.",
+        "Collect " + perText + " from everyone 3 days before with " + treasury + "; late payers just cover one drink next time.",
+        "Dues are " + perText + " per person, " + totalText + " total, due to " + treasury + " 3 days out; the only penalty is a drink at the next meetup.",
+        "Set dues at " + perText + " and a 3-day deadline to " + treasury + "; a late payment means buying one round of drinks next time.",
+        "Keep dues at " + perText + " each (" + totalText + "), due to " + treasury + " 3 days ahead; a late payer brings drinks next time.",
+        "Everyone sends " + perText + " to " + treasury + " 3 days before; the only penalty for lateness is one round at the next meetup.",
+        "Make the " + perText + " dues a 3-day-ahead transfer to " + treasury + ", and let one drink at the next meetup cover a late month."
+      ], 38),
+      gPick([
+        "Run " + activity + " with a " + durAdj + " cap, add 30 phone-free minutes and one round on '" + topic1 + "'.",
+        "Meet for " + activity + ", stop at " + duration + " with no second round, and pull '" + topic1 + "' or '" + topic2 + "' from the hat.",
+        mood + " takes 3 photos, and for " + missLabel + " " + missKind + ": " + missFix + ". Finish within " + duration + ".",
+        "Anchor the meetup on " + activity + ", end by " + duration + ", and try topic '" + topic1 + "' or '" + topic2 + "'.",
+        "At " + score + ", keep it simple: " + activity + ", a " + duration + " cap, and one photo set from " + mood + ".",
+        "Plan " + activity + ", hold to " + duration + ", and ask " + mood + " for three photos plus one round on '" + topic1 + "'.",
+        "Go with " + activity + ", stop at " + duration + ", and close with '" + topic2 + "' or '" + topic1 + "'.",
+        "Keep it to " + activity + " within " + duration + "; " + rule + " watches the clock and " + mood + " takes the photos."
+      ], 22)
+    ];
+
+    var summaryAction = gPick([
+      "Summary: at " + score + ", 3 lines for the " + missWord + " " + missKind + ", 4 habits a " + n + "-person group should avoid.",
+      "Summary: 3 phrases for the " + missLabel + " " + missKind + ", plus 4 habits to avoid at " + score + ".",
+      "Summary: at " + score + ", 3 mood-saving lines and 4 habits that drain the " + missWord + " energy.",
+      "Summary: at " + score + ", 3 ready lines and 4 habits that hurt the " + missWord + " " + missKind + ".",
+      "Summary: at " + score + ", 3 phrases to use and 4 habits to avoid.",
+      "Summary: " + score + " with " + missLabel + " " + missKind + " — 3 lines to say and 4 habits to drop.",
+      "Summary: for this " + score + " group, 3 ready phrases and 4 habits that drain the " + missWord + " side.",
+      "Summary: at " + score + ", 3 easy lines for the table plus 4 habits this " + n + "-person group should skip."
+    ], 39);
+
+    var phrasesThree = [
+      gPick([
+        "This month's meetup is around " + nextDateText + ". Meet at " + timeText + " for " + activity + " — okay? I booked " + tableText + " and it's " + perText + " each.",
+        "Next meetup around " + nextDateText + "? Meet at " + timeText + " for " + activity + ", about " + perText + " each.",
+        "Let's meet around " + nextDateText + " at " + timeText + " for " + activity + ". With " + n + " of us it's about " + perText + " each.",
+        "Booking " + tableText + " for around " + nextDateText + " at " + timeText + " for " + activity + ". Budget " + perText + " each.",
+        nextDateText + " at " + timeText + " work for everyone? Plan: " + activity + ". Comes to roughly " + perText + " per person.",
+        "Shall we do " + nextDateText + " at " + timeText + "? " + activity + ", about " + perText + " each.",
+        "I'm thinking " + nextDateText + ", " + timeText + ", for " + activity + " — " + tableText + " for " + n + ", " + perText + " each.",
+        "Next one: " + nextDateText + " at " + timeText + ", " + activity + ". Roughly " + perText + " per person — in?"
+      ], 23),
+      gPick([
+        "Dues are " + perText + " each (" + totalText + " total), to " + treasury + " 3 days before. Thanks for booking!",
+        "Sending " + perText + " to " + treasury + " 3 days ahead — thanks for setting it up!",
+        treasury + ", I'll send " + perText + " by day −3. Thanks for the table!",
+        "It's " + perText + " each; I'll pay " + treasury + " 3 days out. Thanks for booking!",
+        "I'll send " + perText + " to " + treasury + " by day −3. Thanks for the venue!",
+        "Put me down for " + perText + ", sent to " + treasury + " 3 days ahead. Thanks for sorting the place!",
+        "Sending " + perText + " to " + treasury + " before the 3-day mark — appreciate the booking!",
+        perText + " each, on its way to " + treasury + " 3 days early. Thanks for getting us in!"
+      ], 40),
+      gPick([
+        "Let's bring " + missFixShort + ". Meet for " + duration + " and skip the second round.",
+        "To feed the " + missWord + " energy I'll get " + missFixShort + ". " + rule + ", start at " + timeText + "?",
+        "This time add " + missFixShort + " and wrap by " + duration + ". " + mood + ", 3 photos please!",
+        "Adding " + missFixShort + " to the plan — " + duration + " only, no second round.",
+        "I'll set up " + missFixShort + " and keep it to " + duration + ". " + rule + ", kickoff at " + timeText + ".",
+        "Let's add " + missFixShort + " for the " + missWord + " side and wrap by " + duration + ". " + rule + ", start " + timeText + "?",
+        "I'll bring " + missFixShort + ". " + duration + " and done — " + rule + ", can you keep the start at " + timeText + "?",
+        "Plan: " + missFixShort + ", " + duration + " max, and " + mood + " on photos. " + rule + ", kick us off at " + timeText + "."
+      ], 24)
+    ];
+
+    var avoids = [
+      gPick(G_AVOID_DOM[dominant], 25),
+      gPick(G_AVOID_MISS[missingMain], 26),
+      gPick([
+        "Letting the " + perText + " dues slide past the 3-day mark",
+        "Leaving " + treasury + " to handle bookings, payments, and messages alone",
+        "Agreeing on " + perText + " dues out loud with no payment date set",
+        "Making " + treasury + " chase everyone for " + perText + " every month",
+        "Forgetting who already paid the " + perText + " dues",
+        "Collecting the " + perText + " dues with no deadline or reminder",
+        "Splitting the " + perText + " dues unevenly without saying so",
+        "Leaving the " + perText + " dues to the last minute every time"
+      ], 27),
+      n <= 3
+        ? gPick([
+            "Cancelling the meetup whenever one of the three can't come — two can still meet at " + timeText + " in the " + periodShort + " " + weekday + " slot",
+            "Pushing to next month just because one of three is out — meet for a short catch-up at " + timeText,
+            "Calling off the whole month when one of three is away",
+            "Letting a missing third end the plan instead of meeting as two",
+            "Waiting for all three every time so nobody meets at all",
+            "Skipping the " + periodShort + " date whenever one of three is busy"
+          ], 41)
+        : (n === 4
+          ? gPick([
+              "Splitting the four into two pairs so the other two drop out of the talk",
+              "Letting two of the four talk while the other two sit on their phones",
+              "Pairing off into two side chats so nobody hears the whole table",
+              "Letting one pair run the evening while the other pair checks out",
+              "Sitting as two couples so the four never talk as one group",
+              "Turning a four-person table into two separate talks"
+            ], 41)
+          : gPick([
+              "Splitting a " + n + "-person group into 2-tops so the talk breaks into two halves",
+              "Not booking a table for " + n + " and sorting out seats on arrival",
+              "Booking two small tables for " + n + " so the group splits up",
+              "Letting the " + n + " of you grab seats one by one with no plan",
+              "Leaving the table for " + n + " unbooked and hoping for the best",
+              "Dividing " + n + " into two booths that cannot hear each other"
+            ], 41))
+    ];
+
+    var gReadingResult = {
+      previewLine: previewLine,
+      summaryOutlook: summaryOutlook,
+      detailOutlook: detailOutlook,
+      summaryTraits: summaryTraits,
+      memberTraitLines: memberTraitLines,
+      summarySustainability: summarySustainability,
+      keepThree: keepThree,
+      hardReasons: hardReasons,
+      summaryMaintenance: summaryMaintenance,
+      maintainThree: maintainThree,
+      summaryAction: summaryAction,
+      phrasesThree: phrasesThree,
+      avoidedHabits: avoids
+    };
+    if (gTeaModeActive(members)) {
+      gReadingResult = gTeaWordValue(gReadingResult);
+      gReadingResult = gEnsureTeaPhrasing(gReadingResult);
+    }
+    return gReadingResult;
+  }
+
   function runPreview() {
     const errMsg = validateRoster();
     if (errMsg) {
@@ -774,10 +1888,6 @@
       return;
     }
 
-    const firstYear = normalizedMembers[0].birthYear;
-    const useDictA = (firstYear % 2 !== 0);
-    const dict = useDictA ? DICT_A : DICT_B;
-
     let comboSeed = 0;
     for (let i = 0; i < normalizedMembers.length; i++) {
       comboSeed += normalizedMembers[i].birthYear * (i * 19 + 7) + normalizedMembers[i].name.length * 3;
@@ -788,47 +1898,12 @@
     const price = calcPriceForCount(normalizedMembers.length);
     const isSustainable3Plus = (score >= 62) ? ((comboSeed % 5) !== 0) : ((comboSeed % 4) === 0);
 
-    const usedProfileIdx = new Set();
-    const memberTraitLines = normalizedMembers.map(function (m, idx) {
-      const pIdx = pickDistinctIndex(comboSeed + m.birthYear + idx * 5, 3, MEMBER_PROFILES.length, usedProfileIdx);
-      const prof = MEMBER_PROFILES[pIdx];
-      return m.name + " (" + m.birthYear + ", " + m.genderLabel + ") — " + prof.strength + ", though " + prof.caution + ".";
-    });
-
-    const keepThree = [
-      dict.keepGoing[comboSeed % dict.keepGoing.length],
-      dict.keepGoing[(comboSeed + 1) % dict.keepGoing.length],
-      dict.keepGoing[(comboSeed + 2) % dict.keepGoing.length]
-    ];
-
-    const maintainThree = [
-      dict.maintainTips[comboSeed % dict.maintainTips.length],
-      dict.maintainTips[(comboSeed + 1) % dict.maintainTips.length],
-      dict.maintainTips[(comboSeed + 2) % dict.maintainTips.length]
-    ];
-
-    const phrasesThree = [
-      dict.phrases[comboSeed % dict.phrases.length],
-      dict.phrases[(comboSeed + 1) % dict.phrases.length],
-      dict.phrases[(comboSeed + 2) % dict.phrases.length]
-    ];
-
-    const avoidedHabits = dict.avoids.slice();
-
-    const previewLine = dict.previews[comboSeed % dict.previews.length];
-    const outlookHeadline = isSustainable3Plus
-      ? "Summary: Score " + score + " — 3+ years is realistic with steady care and open check-ins."
-      : "Summary: Score " + score + " — keeping this group going for 3+ years takes deliberate effort.";
-
-    const outlookDetail =
-      "Group compatibility score: " + score + " (" + SCORE_SCALE_TEXT + "). " +
-      (isSustainable3Plus ? dict.sustainableYes : dict.sustainableNo) +
-      " Because everyone in the group reads this together, sharing a calm pace and looking out for one another keeps the dynamic healthy.";
-
+    const reading = buildGroupReading(normalizedMembers, null, comboSeed, score, isSustainable3Plus);
+    const firstYear = normalizedMembers[0].birthYear;
     const namesJoined = normalizedMembers.map(function (m) { return m.name; }).join(", ");
     const metaText =
       normalizedMembers.length + " Members (" + namesJoined + ") · $" + price +
-      " · Lead Year: " + firstYear + (useDictA ? " (Odd)" : " (Even)");
+      " · Lead Year: " + firstYear;
 
     currentReportData = {
       sig: sig,
@@ -836,20 +1911,20 @@
       price: price,
       score: score,
       isSustainable3Plus: isSustainable3Plus,
-      previewLine: previewLine,
+      previewLine: reading.previewLine,
       metaText: metaText,
-      summaryOutlook: outlookHeadline,
-      detailOutlook: outlookDetail,
-      summaryTraits: "Summary: One-line strengths and gentle watch-outs for all " + normalizedMembers.length + " members.",
-      memberTraitLines: memberTraitLines,
-      summarySustainability: "Summary: 3 ways to sustain the group and key reasons continuity can get tough.",
-      keepThree: keepThree,
-      hardReasons: dict.hardReasons,
-      summaryMaintenance: "Summary: 3 practical habits—including a monthly full-group check-in—to stay close.",
-      maintainThree: maintainThree,
-      summaryAction: "Summary: 3 English phrases to ease tension and 4 habits to avoid.",
-      phrasesThree: phrasesThree,
-      avoidedHabits: avoidedHabits
+      summaryOutlook: reading.summaryOutlook,
+      detailOutlook: reading.detailOutlook,
+      summaryTraits: reading.summaryTraits,
+      memberTraitLines: reading.memberTraitLines,
+      summarySustainability: reading.summarySustainability,
+      keepThree: reading.keepThree,
+      hardReasons: reading.hardReasons,
+      summaryMaintenance: reading.summaryMaintenance,
+      maintainThree: reading.maintainThree,
+      summaryAction: reading.summaryAction,
+      phrasesThree: reading.phrasesThree,
+      avoidedHabits: reading.avoidedHabits
     };
 
     try {
@@ -950,7 +2025,7 @@
     }).join("");
 
     const namesOnly = data.members.map(function (m) { return m.name + " (" + m.birthYear + ")"; }).join(", ");
-    document.getElementById("oneSheetTitle").innerText = "Group Compatibility One-Page Summary";
+    document.getElementById("oneSheetTitle").innerText = "Group Compatibility Key Summary";
     document.getElementById("sheetMembers").innerHTML = "<strong>Members:</strong> " + escapeHtml(namesOnly);
     document.getElementById("sheetScoreScale").innerHTML =
       "<strong>Group Score:</strong> " + escapeHtml(String(data.score)) + " · <strong>Scale:</strong> " + escapeHtml(SCORE_SCALE_TEXT);
@@ -1006,201 +2081,583 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = String(text || "").split(/\s+/).filter(Boolean);
-    let line = "";
-    let curY = y;
-    for (let i = 0; i < words.length; i++) {
-      const testLine = line ? (line + " " + words[i]) : words[i];
-      if (ctx.measureText(testLine).width > maxWidth && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lineHeight;
-      } else {
-        line = testLine;
+  function pdfLeadName(data) {
+    var members = data.members || [];
+    return (members[0] && members[0].name) ? String(members[0].name) : "Group";
+  }
+  function pdfFileSafePart(v, fallback) {
+    var s = String(v === undefined || v === null ? "" : v).trim();
+    s = s.replace(/[\s\\/:*?"<>|]+/g, "_").replace(/^_+|_+$/g, "");
+    return s || fallback;
+  }
+  function pdfFileName(data) {
+    return pdfFileSafePart(pdfLeadName(data), "Group") + "_Group_Compatibility_Reading_SajuImo.pdf";
+  }
+  function pdfCoverTitle(data) {
+    return pdfLeadName(data) + "'s Group Compatibility Reading";
+  }
+  function pdfCoverBirthParts(data) {
+    var members = data.members || [];
+    return members.map(function (m) {
+      return String(m.name) + " (" + m.birthYear + ")";
+    });
+  }
+  function pdfCoverBirthText(data) {
+    return pdfCoverBirthParts(data).join(" · ");
+  }
+  /* 3 members or fewer stay on one line. 5-6 members are wider than the inner border,
+     so they are split into two balanced lines centered on the page. */
+  function pdfCoverBirthLines(ctx, parts, maxWidth, startSize) {
+    var whole = parts.join(" · ");
+    ctx.font = startSize + "px " + PDF_FONT_FAMILY;
+    if (parts.length <= 3 || pdfMeasureWidth(ctx, whole) <= maxWidth) return [whole];
+    var best = null, bestWidth = null;
+    for (var k = 1; k < parts.length; k++) {
+      var a = parts.slice(0, k).join(" · ");
+      var b = parts.slice(k).join(" · ");
+      var w = Math.max(pdfMeasureWidth(ctx, a), pdfMeasureWidth(ctx, b));
+      if (best === null || w < bestWidth) { best = [a, b]; bestWidth = w; }
+    }
+    return best || [whole];
+  }
+  function pdfCoverDedicationLines(data) {
+    return [
+      "This reading was crafted exclusively for " + pdfLeadName(data) + "'s group.",
+      "Please treasure it for years to come."
+    ];
+  }
+  function pdfFooterName(data) {
+    return pdfLeadName(data);
+  }
+  function pdfBodyBlocks(data) {
+    var blocks = [];
+    function push(type, text) {
+      if (text !== undefined && text !== null && String(text).trim() !== "") {
+        blocks.push({ type: type, text: String(text) });
       }
     }
-    if (line) {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+    push("heading", "1. Group Harmony Score & 3+ Year Outlook");
+    push("summary", data.summaryOutlook);
+    push("body", data.detailOutlook);
+
+    push("heading", "2. Each Member's Style at a Glance");
+    push("summary", data.summaryTraits);
+    var traits = data.memberTraitLines || [];
+    for (var i = 0; i < traits.length; i++) push("item", "• " + traits[i]);
+
+    push("heading", "3. Ways to Keep Going for 3+ Years & Why It Can Be Hard");
+    push("summary", data.summarySustainability);
+    push("subheading", "3 Ways to Keep the Group Going Strong");
+    var keep = data.keepThree || [];
+    for (var j = 0; j < keep.length; j++) push("item", (j + 1) + ") " + keep[j]);
+    push("subheading", "Why Keeping the Group Going Can Be Tricky");
+    push("body", data.hardReasons);
+
+    push("heading", "4. Practical Habits to Stay Connected");
+    push("summary", data.summaryMaintenance);
+    var maint = data.maintainThree || [];
+    for (var k = 0; k < maint.length; k++) push("item", (k + 1) + ") " + maint[k]);
+
+    push("heading", "5. Phrases to Ease Tension & Habits to Avoid");
+    push("summary", data.summaryAction);
+    push("subheading", "3 Phrases to Ease Tension");
+    var phrases = data.phrasesThree || [];
+    for (var p = 0; p < phrases.length; p++) push("item", (p + 1) + ") " + phrases[p]);
+    push("subheading", "4 Habits to Avoid");
+    var avoids = data.avoidedHabits || [];
+    for (var a = 0; a < avoids.length; a++) push("item", (a + 1) + ") " + avoids[a]);
+    return blocks;
+  }
+  /* ================= 기념 PDF (표지 1쪽 + 전체 상세 풀이 본문) ================= */
+  var PDF_PAGE_W = 1240;
+  var PDF_PAGE_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_FONT_FAMILY = "Arial, 'Helvetica Neue', sans-serif";
+  var PDF_LANG = "en";
+  var PDF_COVER_TOP = "Saju Imo · Traditional Saju Reading";
+  var PDF_FOOTER_BRAND = "Saju Imo";
+  var PDF_HEADER_LINE = "Group Compatibility Reading · Full Reading";
+  var PDF_DISCLAIMER = "This reading is for reference only. Please make important decisions using your own judgment.";
+
+  function pdfStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function pdfPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+
+  function pdfEnsureCtx(ctx) {
+    if (!ctx) throw new Error("Canvas context unavailable");
+    var noop = function () {};
+    try {
+      if (typeof ctx.fillRect !== "function") ctx.fillRect = noop;
+      if (typeof ctx.strokeRect !== "function") ctx.strokeRect = noop;
+      if (typeof ctx.beginPath !== "function") ctx.beginPath = noop;
+      if (typeof ctx.moveTo !== "function") ctx.moveTo = noop;
+      if (typeof ctx.lineTo !== "function") ctx.lineTo = noop;
+      if (typeof ctx.stroke !== "function") ctx.stroke = noop;
+      if (typeof ctx.fillText !== "function") ctx.fillText = noop;
+      if (typeof ctx.measureText !== "function") ctx.measureText = function () { return { width: 0 }; };
+    } catch (e) {}
+    return ctx;
   }
 
-  function renderGroupSummaryToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  function pdfMeasureWidth(ctx, text) {
+    try {
+      var m = ctx.measureText(String(text));
+      return (m && typeof m.width === "number") ? m.width : 0;
+    } catch (e) { return 0; }
+  }
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas unavailable");
-
-    const fontFamily = "Arial, 'Helvetica Neue', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 30px " + fontFamily;
-    ctx.fillText("Group Compatibility Reading — Score: " + data.score, 88, 102);
-
-    const memberNamesStr = "Members: " + data.members.map(function (m) {
-      return m.name + " (" + m.birthYear + ")";
-    }).join(", ");
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 18px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, memberNamesStr, 88, 140, width - 176, 25);
-
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 16.5px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, "Scale: " + SCORE_SCALE_TEXT, 88, y, width - 176, 23);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 6);
-    ctx.lineTo(width - 88, y + 6);
-    ctx.stroke();
-    y += 24;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 20.5px " + fontFamily;
-    ctx.fillText("1. 3+ Year Outlook", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "18px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, data.detailOutlook || "", 88, y, width - 176, 24) + 6;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 20.5px " + fontFamily;
-    ctx.fillText("2. Member Styles", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "17.5px " + fontFamily;
-    for (let i = 0; i < (data.memberTraitLines || []).length; i++) {
-      y = drawWrappedCanvasText(ctx, "• " + data.memberTraitLines[i], 104, y, width - 192, 23) + 2;
+  function pdfFormatDateTime(date) {
+    var d = date || new Date();
+    if (PDF_LANG === "ko") {
+      var h = d.getHours();
+      var period = h < 12 ? "오전" : (h < 18 ? "오후" : (h < 21 ? "저녁" : "밤"));
+      var h12 = h % 12; if (h12 === 0) h12 = 12;
+      return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + period + " " + h12 + "시 " + d.getMinutes() + "분";
     }
-    y += 4;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 20.5px " + fontFamily;
-    ctx.fillText("3. Ways to Keep Going & Why It Can Be Hard", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "17.5px " + fontFamily;
-    for (let j = 0; j < (data.keepThree || []).length; j++) {
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + data.keepThree[j], 104, y, width - 192, 23) + 2;
+    if (PDF_LANG === "ja") {
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pdfPad2(d.getHours()) + "時" + pdfPad2(d.getMinutes()) + "分";
     }
-    y = drawWrappedCanvasText(ctx, "Why it can be tricky: " + (data.hardReasons || ""), 88, y + 2, width - 176, 24) + 6;
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var hh = d.getHours();
+    var ampm = hh < 12 ? "AM" : "PM";
+    var h12e = hh % 12; if (h12e === 0) h12e = 12;
+    return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() + ", " + h12e + ":" + pdfPad2(d.getMinutes()) + " " + ampm;
+  }
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 20.5px " + fontFamily;
-    ctx.fillText("4. Practical Habits to Stay Connected", 88, y);
-    y += 26;
-    ctx.fillStyle = "#222222";
-    ctx.font = "17.5px " + fontFamily;
-    for (let k = 0; k < (data.maintainThree || []).length; k++) {
-      if (y > height - 80) break;
-      y = drawWrappedCanvasText(ctx, (k + 1) + ". " + data.maintainThree[k], 104, y, width - 192, 23) + 2;
+  function pdfFormatYmd(date) {
+    var d = date || new Date();
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  /* CJK는 글자 단위, 영문은 단어 단위로 나누어 줄바꿈 토큰을 만든다. */
+  function pdfTokenize(para) {
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < para.length; i++) {
+      var ch = para.charAt(i);
+      var c = para.charCodeAt(i);
+      var isCjk = (c >= 0x1100 && c <= 0x11FF) || (c >= 0x2E80 && c <= 0xA4CF) ||
+        (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0xF900 && c <= 0xFAFF) ||
+        (c >= 0xFE30 && c <= 0xFE4F) || (c >= 0xFF00 && c <= 0xFFEF) || c === 0x3000;
+      if (isCjk) {
+        if (buf !== "") { out.push(buf); buf = ""; }
+        out.push(ch);
+      } else if (ch === " ") {
+        buf += ch;
+        out.push(buf);
+        buf = "";
+      } else {
+        buf += ch;
+      }
+    }
+    if (buf !== "") out.push(buf);
+    return out;
+  }
+
+  /* 텍스트를 maxWidth 안에서 줄바꿈해 모든 줄을 반환한다(줄 수 제한 없음, 문장 잘림 없음). */
+  function pdfWrapLines(ctx, text, maxWidth, font) {
+    if (font) ctx.font = font;
+    var str = pdfStr(text);
+    var out = [];
+    var paras = str.split("\n");
+    for (var pi = 0; pi < paras.length; pi++) {
+      var para = paras[pi];
+      if (para === "") { out.push(""); continue; }
+      var tokens = pdfTokenize(para);
+      var line = "";
+      for (var ti = 0; ti < tokens.length; ti++) {
+        var tk = tokens[ti];
+        if (line !== "" && pdfMeasureWidth(ctx, line + tk) > maxWidth) {
+          out.push(line.replace(/\s+$/, ""));
+          line = tk.replace(/^\s+/, "");
+        } else {
+          line = line + tk;
+        }
+        while (line.length > 1 && pdfMeasureWidth(ctx, line) > maxWidth) {
+          var cut = line.length - 1;
+          while (cut > 1 && pdfMeasureWidth(ctx, line.slice(0, cut)) > maxWidth) cut--;
+          out.push(line.slice(0, cut));
+          line = line.slice(cut);
+        }
+      }
+      out.push(line.replace(/\s+$/, ""));
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  function pdfParseYmd(ymd) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(ymd || ""));
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCoverDateText(now) {
+    var d = now || new Date();
+    if (PDF_LANG === "ko") return "풀이한 날 " + pdfFormatDateTime(d);
+    if (PDF_LANG === "ja") return "鑑定日時 " + pdfFormatDateTime(d);
+    return "Reading Date · " + pdfFormatDateTime(d);
+  }
+
+  function pdfFitFontSize(ctx, text, startSize, weight, maxWidth, minSize) {
+    var size = startSize;
+    var prefix = weight ? (weight + " ") : "";
+    while (size > minSize) {
+      ctx.font = prefix + size + "px " + PDF_FONT_FAMILY;
+      if (pdfMeasureWidth(ctx, text) <= maxWidth) break;
+      size -= 2;
+    }
+    return prefix + size + "px " + PDF_FONT_FAMILY;
+  }
+
+  /* Sample souvenir cover: #F8F1E3 background, thin double #9E866B border,
+     all text centered with textAlign = "center" at x = W / 2. No icons/cards/boxes. */
+  function pdfRenderCoverCanvas(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = pdfEnsureCtx(canvas.getContext("2d"));
+
+    // Background: soft light beige filling 100% of page 1
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double brown border: thin crisp lines
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+
+    ctx.textAlign = "center";
+    var CX = W / 2;
+    var SAFE_W = 0.80 * W;
+
+    // 1. Top small text (y = 0.19H), muted brown
+    ctx.fillStyle = "#7A634E";
+    ctx.font = pdfFitFontSize(ctx, PDF_COVER_TOP, 24, "", SAFE_W, 14);
+    ctx.textAlign = "center";
+    ctx.fillText(PDF_COVER_TOP, CX, 0.19 * H);
+
+    // 2. Center large bold dark brown title (y = 0.32H)
+    var title = pdfCoverTitle(data);
+    ctx.fillStyle = "#4A3321";
+    ctx.font = pdfFitFontSize(ctx, title, 56, "bold", SAFE_W, 26);
+    ctx.textAlign = "center";
+    ctx.fillText(title, CX, 0.32 * H);
+
+    // 3. Every member's name + birth year (y = 0.385H), medium brown.
+    //    5-6 members are wider than the inner border, so they wrap cleanly onto 2 centered lines.
+    var birthParts = pdfCoverBirthParts(data);
+    var birthLines = pdfCoverBirthLines(ctx, birthParts, SAFE_W, 27);
+    var birthLongest = birthLines[0];
+    for (var bl = 1; bl < birthLines.length; bl++) {
+      if (pdfMeasureWidth(ctx, birthLines[bl]) > pdfMeasureWidth(ctx, birthLongest)) birthLongest = birthLines[bl];
+    }
+    ctx.fillStyle = "#5C432D";
+    ctx.textAlign = "center";
+    ctx.font = pdfFitFontSize(ctx, birthLongest, 27, "", SAFE_W, 12);
+    if (birthLines.length <= 1) {
+      ctx.fillText(birthLines[0], CX, 0.385 * H);
+    } else {
+      var birthLineGap = Math.round(0.026 * H);
+      ctx.fillText(birthLines[0], CX, 0.385 * H - birthLineGap / 2);
+      ctx.fillText(birthLines[1], CX, 0.385 * H + birthLineGap / 2);
     }
 
+    // 4. Reading generated date and time (y = 0.425H), medium brown
+    var dateText = pdfCoverDateText(now);
+    ctx.fillStyle = "#5C432D";
+    ctx.font = pdfFitFontSize(ctx, dateText, 24, "", SAFE_W, 12);
+    ctx.textAlign = "center";
+    ctx.fillText(dateText, CX, 0.425 * H);
+
+    // 5. Bottom dedication: 2 lines (y = 0.84H and 0.875H), muted brown
+    var dedLines = pdfCoverDedicationLines(data);
+    var bottomYs = [0.84 * H, 0.875 * H];
+    ctx.fillStyle = "#7A634E";
+    for (var i = 0; i < dedLines.length && i < 2; i++) {
+      var line = String(dedLines[i] || "");
+      ctx.font = pdfFitFontSize(ctx, line, 21, "", SAFE_W, 12);
+      ctx.textAlign = "center";
+      ctx.fillText(line, CX, bottomYs[i]);
+    }
     return canvas;
   }
 
+  function pdfStyleFor(type) {
+    var FF = PDF_FONT_FAMILY;
+    var headSize = (PDF_LANG === "en") ? 31 : 35;
+    if (type === "heading") {
+      return { font: "bold " + headSize + "px " + FF, lineHeight: 46, color: "#2b1e38", spaceBefore: 30, spaceAfter: 12, indent: 0, keepWithNext: true };
+    }
+    if (type === "subheading") {
+      return { font: "bold 28px " + FF, lineHeight: 40, color: "#5b2c83", spaceBefore: 14, spaceAfter: 4, indent: 0, keepWithNext: true };
+    }
+    if (type === "summary") {
+      return { font: "bold 26px " + FF, lineHeight: 37, color: "#5b2c83", spaceBefore: 0, spaceAfter: 8, indent: 0, keepWithNext: false };
+    }
+    if (type === "item") {
+      return { font: "24px " + FF, lineHeight: 35, color: "#222222", spaceBefore: 0, spaceAfter: 4, indent: 34, keepWithNext: false };
+    }
+    return { font: "24px " + FF, lineHeight: 35, color: "#333333", spaceBefore: 0, spaceAfter: 10, indent: 0, keepWithNext: false };
+  }
+
+  function pdfRenderBodyPages(data, now) {
+    var W = PDF_PAGE_W, H = PDF_PAGE_H;
+    var FF = PDF_FONT_FAMILY;
+    var LEFT = 92;
+    var RIGHT = W - 92;
+    var CONTENT_W = RIGHT - LEFT;
+    var HEADER_Y = 118;
+    var HEADER_RULE_Y = 136;
+    var TOP_Y = 182;
+    var BOTTOM_Y = H - 246;
+    var DISCLAIMER_Y = H - 192;
+    var FOOTER_Y = H - 122;
+    var FOOTER_RULE_Y = H - 164;
+    var blocks = pdfBodyBlocks(data) || [];
+    var pages = [];
+    var ctx = null, y = TOP_Y, hasContent = false;
+
+    function startPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      ctx = pdfEnsureCtx(canvas.getContext("2d"));
+      // 표지와 같은 시각 스타일: #F8F1E3 베이지 배경 + #9E866B 이중 갈색 테두리
+      ctx.fillStyle = PDF_COVER_BG;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0.045 * W, 0.035 * H, 0.91 * W, 0.93 * H);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.057 * W, 0.044 * H, 0.886 * W, 0.912 * H);
+      ctx.fillStyle = PDF_BROWN;
+      ctx.font = "bold 22px " + FF;
+      ctx.fillText(PDF_HEADER_LINE, LEFT, HEADER_Y);
+      ctx.strokeStyle = PDF_COVER_BORDER;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(LEFT, HEADER_RULE_Y);
+      ctx.lineTo(RIGHT, HEADER_RULE_Y);
+      ctx.stroke();
+      pages.push({ canvas: canvas, ctx: ctx });
+      y = TOP_Y;
+      hasContent = false;
+    }
+
+    startPage();
+
+    var prevKeepWithNext = false;
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var block = blocks[bi];
+      var st = pdfStyleFor(block.type);
+      var maxW = CONTENT_W - st.indent;
+      var lines = pdfWrapLines(ctx, block.text, maxW, st.font);
+      var spaceBefore = hasContent ? st.spaceBefore : 0;
+      var by = y + spaceBefore;
+      var blockEnd = by + (lines.length - 1) * st.lineHeight;
+
+      // 제목/부제목이 페이지 맨 아래에 혼자 남지 않도록 다음 내용 2줄까지 함께 들어갈 때만 배치
+      if (st.keepWithNext) {
+        var needNext = st.spaceAfter;
+        var nbi = bi + 1;
+        var chainGuard = 0;
+        while (nbi < blocks.length && chainGuard < 4) {
+          var nextBlock = blocks[nbi];
+          var nst = pdfStyleFor(nextBlock.type);
+          var nlines = pdfWrapLines(ctx, nextBlock.text, CONTENT_W - nst.indent, nst.font);
+          if (nst.keepWithNext) {
+            needNext += nlines.length * nst.lineHeight + nst.spaceAfter;
+            nbi++;
+            chainGuard++;
+            continue;
+          }
+          needNext += (nlines.length <= 10 ? nlines.length : Math.min(nlines.length, 2)) * nst.lineHeight;
+          break;
+        }
+        if (hasContent && (blockEnd > BOTTOM_Y || blockEnd + needNext > BOTTOM_Y)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      // 문단 전체가 현재 페이지에 안 들어가면(그리고 새 페이지에 통째로 들어가면) 통째로 다음 페이지로
+      if (blockEnd > BOTTOM_Y && hasContent) {
+        var freshEnd = TOP_Y + (lines.length - 1) * st.lineHeight;
+        var remainingLines = Math.floor((BOTTOM_Y - by) / st.lineHeight) + 1;
+        if (freshEnd <= BOTTOM_Y && (lines.length <= 10 || remainingLines < 2)) {
+          startPage();
+          by = TOP_Y;
+          blockEnd = by + (lines.length - 1) * st.lineHeight;
+        }
+      }
+
+      for (var li = 0; li < lines.length; li++) {
+        if (by > BOTTOM_Y) {
+          startPage();
+          by = TOP_Y;
+        }
+        ctx.fillStyle = st.color;
+        ctx.font = st.font;
+        ctx.fillText(lines[li], LEFT + st.indent, by);
+        hasContent = true;
+        by += st.lineHeight;
+      }
+      y = by + st.spaceAfter;
+      prevKeepWithNext = !!st.keepWithNext;
+    }
+
+    // 본문 모든 페이지 하단 푸터
+    var footerName = pdfFooterName(data);
+    var ymd = pdfFormatYmd(now);
+    var footerText = footerName + " · " + ymd + " · " + PDF_FOOTER_BRAND;
+    var totalPages = pages.length + 1;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var pctx = pages[pi].ctx;
+      pctx.strokeStyle = PDF_COVER_BORDER;
+      pctx.lineWidth = 1;
+      pctx.beginPath();
+      pctx.moveTo(LEFT, FOOTER_RULE_Y);
+      pctx.lineTo(RIGHT, FOOTER_RULE_Y);
+      pctx.stroke();
+      pctx.fillStyle = PDF_BROWN;
+      pctx.font = "22px " + FF;
+      pctx.fillText(footerText, LEFT, FOOTER_Y);
+      var pgLabel = String(pi + 2) + " / " + String(totalPages);
+      var pgW = pdfMeasureWidth(pctx, pgLabel);
+      pctx.fillText(pgLabel, RIGHT - pgW, FOOTER_Y);
+    }
+
+    // 마지막 본문 페이지: 푸터 위에 참고용 안내 문구(작은 갈색 글씨, 가운데 정렬)
+    var lastCtx = pages[pages.length - 1].ctx;
+    lastCtx.fillStyle = "#7A634E";
+    lastCtx.font = pdfFitFontSize(lastCtx, PDF_DISCLAIMER, 20, "", CONTENT_W, 12);
+    lastCtx.textAlign = "center";
+    lastCtx.fillText(PDF_DISCLAIMER, W / 2, DISCLAIMER_Y);
+    lastCtx.textAlign = "left";
+    return pages.map(function (p) { return p.canvas; });
+  }
+
+  function pdfRenderSouvenirCanvases(data) {
+    var now = new Date();
+    var cover = pdfRenderCoverCanvas(data, now);
+    var body = pdfRenderBodyPages(data, now);
+    return [cover].concat(body);
+  }
+
   function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
     return bytes;
   }
 
-  function buildPdfFromJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+  /* 1장 이상의 캔버스 이미지를 담는 PDF (페이지마다 DCTDecode JPEG 1장) */
+  function buildPdfWithEmbeddedJpegs(pageImages) {
+    var pages = (pageImages && pageImages.length) ? pageImages : [];
+    if (pages.length === 0) throw new Error("No PDF pages to build");
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var encoder = new TextEncoder();
+    function enc(str) { return encoder.encode(str); }
 
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
+    var parts = [];
+    var total = 0;
+    var objOffsets = {};
+    function append(arr) { parts.push(arr); total += arr.length; }
+    function startObject(num, text) {
+      objOffsets[num] = total;
+      append(enc(text));
+    }
 
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 = "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header = "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
+    append(enc("%PDF-1.4\n"));
+    startObject(1, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    var kids = [];
+    for (var k = 0; k < pages.length; k++) kids.push((3 + k * 3) + " 0 R");
+    startObject(2,
+      "2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>\nendobj\n");
 
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
+    for (var p = 0; p < pages.length; p++) {
+      var pg = pages[p];
+      var pageObj = 3 + p * 3;
+      var imgObj = pageObj + 1;
+      var contentObj = pageObj + 2;
+      var imgName = "Im" + (p + 1);
+      var scale = Math.min(maxW / pg.imgWidth, maxH / pg.imgHeight);
+      var drawW = (pg.imgWidth * scale).toFixed(2);
+      var drawH = (pg.imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentBytes = enc("q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/" + imgName + " Do\nQ\n");
 
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
+      startObject(pageObj,
+        pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /" + imgName + " " + imgObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>\nendobj\n");
 
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
+      objOffsets[imgObj] = total;
+      append(enc(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgWidth + " /Height " + pg.imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      append(pg.jpegBytes);
+      append(enc("\nendstream\nendobj\n"));
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+      startObject(contentObj, contentObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n");
+      append(contentBytes);
+      append(enc("\nendstream\nendobj\n"));
+    }
+
+    var objCount = 2 + pages.length * 3;
+    var xrefOffset = total;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var idx = 1; idx <= objCount; idx++) {
+      tailStr += String(objOffsets[idx] || 0).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    append(enc(tailStr));
+
+    var merged = new Uint8Array(total);
+    var pos = 0;
+    for (var m = 0; m < parts.length; m++) {
+      merged.set(parts[m], pos);
+      pos += parts[m].length;
     }
     return merged;
   }
 
   function downloadGroupOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("Complete checkout first to download the One-Page Summary PDF.");
+      alert("Complete checkout first to download the Souvenir PDF.");
       return;
     }
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const fileName = "Group_Compatibility_Summary.pdf";
+    var statusEl = document.getElementById("mobileSaveStatus");
+    const fileName = pdfFileName(currentReportData);
     try {
-      const canvas = renderGroupSummaryToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height);
+      var canvases = pdfRenderSouvenirCanvases(currentReportData);
+      var pdfPages = [];
+      for (var ci = 0; ci < canvases.length; ci++) {
+        var jpegDataUrl = canvases[ci].toDataURL("image/jpeg", 0.92);
+        pdfPages.push({
+          jpegBytes: dataUrlToUint8Array(jpegDataUrl),
+          imgWidth: canvases[ci].width,
+          imgHeight: canvases[ci].height
+        });
+      }
+      var pdfBytes = buildPdfWithEmbeddedJpegs(pdfPages);
+      var blob = new Blob([pdfBytes], { type: "application/pdf" });
+      var blobUrl = URL.createObjectURL(blob);
 
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
+      var link = document.createElement("a");
       link.href = blobUrl;
       link.download = fileName;
       link.rel = "noopener";
@@ -1208,10 +2665,10 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
+      
       setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
       if (statusEl) {
-        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB) generated and download started.";
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong> (~" + Math.max(1, Math.round(pdfBytes.length / 1024)) + " KB, " + canvases.length + " pages) souvenir PDF with cover and full reading generated and download started.";
       }
     } catch (e) {
       if (statusEl) statusEl.innerText = "Could not generate the PDF file. Please try again in Safari or Chrome.";
@@ -1269,9 +2726,127 @@
     numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
   }
 
-  function openPayModal() {
+  const AGE_CONFIRM_MAIN_TEXT = "Are all members 17 or older?";
+  const DUP_CONFIRM_MAIN_TEXT = "Two or more members have the same name and birth year. Please confirm they are different people.";
+
+  function getAge17Members() {
+    const thresholdYear = new Date().getFullYear() - 17;
+    return rosterState.filter(function (m) {
+      return Number(String(m.birthYear || "").trim()) === thresholdYear;
+    });
+  }
+
+  function formatDuplicateConfirmDetail(duplicates) {
+    return "Duplicate member: " + duplicates.map(function (g) {
+      const labels = g.indices.map(function (idx) { return "Person " + (idx + 1); }).join(", ");
+      return g.name + " (" + g.birthYear + " · " + labels + ")";
+    }).join(", ");
+  }
+
+  function openGroupAgeConfirmModal(age17Members, duplicateMembers) {
+    const thresholdYear = new Date().getFullYear() - 17;
+    const hasAge17 = !!(age17Members && age17Members.length > 0);
+    const hasDup = !!(duplicateMembers && duplicateMembers.length > 0);
+    const titleEl = document.getElementById("groupAgeConfirmTitle");
+    const detailEl = document.getElementById("groupAgeConfirmDetail");
+    const dupBlockEl = document.getElementById("groupDuplicateConfirmBlock");
+    const dupTitleEl = document.getElementById("groupDuplicateConfirmTitle");
+    const dupDetailEl = document.getElementById("groupDuplicateConfirmDetail");
+
+    const ageDetailText = hasAge17
+      ? "Born in " + thresholdYear + ": " + age17Members.map(function (m) { return String(m.name || "").trim() || "No name"; }).join(", ")
+      : "";
+    const dupDetailText = hasDup ? formatDuplicateConfirmDetail(duplicateMembers) : "";
+
+    if (dupBlockEl) dupBlockEl.style.display = (hasDup && !hasAge17) ? "block" : "none";
+    if (dupTitleEl) dupTitleEl.innerText = DUP_CONFIRM_MAIN_TEXT;
+    if (dupDetailEl) dupDetailEl.innerText = dupDetailText;
+
+    if (titleEl) {
+      if (hasAge17) {
+        titleEl.innerText = AGE_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "block";
+      } else if (hasDup) {
+        titleEl.innerText = DUP_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "none";
+      } else {
+        titleEl.innerText = AGE_CONFIRM_MAIN_TEXT;
+        titleEl.style.display = "block";
+      }
+    }
+    if (detailEl) {
+      const parts = [];
+      if (hasAge17) {
+        parts.push(ageDetailText);
+        if (hasDup) {
+          parts.push(DUP_CONFIRM_MAIN_TEXT);
+          parts.push(dupDetailText);
+        }
+      } else if (hasDup) {
+        parts.push(dupDetailText);
+      }
+      detailEl.innerText = parts.join("\n");
+      detailEl.style.whiteSpace = "pre-line";
+      detailEl.style.display = hasAge17 ? "block" : "none";
+    }
+    document.getElementById("groupAgeConfirmModal").style.display = "flex";
+  }
+
+  function closeGroupAgeConfirmModal() {
+    const modal = document.getElementById("groupAgeConfirmModal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function focusBackToRosterInput() {
+    closeGroupAgeConfirmModal();
+    const duplicateMembers = getDuplicateMembers();
+    let targetIdx = 0;
+    if (duplicateMembers.length > 0) {
+      targetIdx = duplicateMembers[0].indices[0];
+    } else {
+      const thresholdYear = new Date().getFullYear() - 17;
+      for (let i = 0; i < rosterState.length; i++) {
+        if (Number(String(rosterState[i].birthYear || "").trim()) === thresholdYear) { targetIdx = i; break; }
+      }
+    }
+    const container = document.getElementById("membersContainer");
+    if (container && container.scrollIntoView) container.scrollIntoView({ behavior: "smooth", block: "start" });
+    const yearInput = document.getElementById("memberYear_" + targetIdx);
+    if (yearInput && yearInput.focus) yearInput.focus();
+  }
+
+  function confirmGroupAgeAndOpenPayModal() {
+    if (isReportUnlocked || hasVerifiedPayment()) { closeGroupAgeConfirmModal(); return; }
+    closeGroupAgeConfirmModal();
+    openPayModal();
+  }
+
+  function handleOpenPayModalClick() {
+    if (isReportUnlocked || hasVerifiedPayment()) return;
     const errMsg = validateRoster();
     if (errMsg || !currentReportData) {
+      openPayModal();
+      return;
+    }
+    const nowSig = buildSignatureFromMembers(rosterState);
+    if (nowSig !== currentReportData.sig) {
+      openPayModal();
+      return;
+    }
+    const age17Members = getAge17Members();
+    const duplicateMembers = getDuplicateMembers();
+    if (age17Members.length > 0 || duplicateMembers.length > 0) {
+      openGroupAgeConfirmModal(age17Members, duplicateMembers);
+      return;
+    }
+    openPayModal();
+  }
+
+  function openPayModal() {
+    if (isReportUnlocked || hasVerifiedPayment()) return;
+    const errMsg = validateRoster();
+    if (errMsg || !currentReportData) {
+      if (errMsg) setValidationAlert(errMsg);
       alert(errMsg || "Please preview your group reading first.");
       return;
     }
@@ -1286,6 +2861,9 @@
     document.getElementById("modalMembersLine").innerHTML =
       "<strong>Group (" + currentReportData.members.length + " members):</strong> " + escapeHtml(namesSummary);
     syncPaymentPanels();
+    isPaying = false;
+    const payBtnForModal = document.getElementById("confirmPayBtn");
+    if (payBtnForModal && !isReportUnlocked) payBtnForModal.disabled = false;
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1302,20 +2880,29 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
+    const payBtnGuard = document.getElementById("confirmPayBtn");
+    if (isPaying || isReportUnlocked || hasVerifiedPayment()) return;
+    if (payBtnGuard && payBtnGuard.disabled) return;
+    if (payBtnGuard) payBtnGuard.disabled = true;
+    function releasePayGuard() {
+      isPaying = false;
+      if (payBtnGuard) payBtnGuard.disabled = false;
+    }
+    /*PAY_GUARD_SET*/
     const errMsg = validateRoster();
     if (errMsg || !currentReportData) {
+      if (errMsg) setValidationAlert(errMsg);
       alert(errMsg || "Please preview your group reading first.");
-      return;
+      releasePayGuard(); return;
     }
     const nowSig = buildSignatureFromMembers(rosterState);
     if (nowSig !== currentReportData.sig) {
       lockUnlockedReportDueToChange();
-      return;
+      releasePayGuard(); return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("Please confirm the digital delivery and refund terms.");
-      return;
+      releasePayGuard(); return;
     }
 
     let pwVal = "";
@@ -1327,7 +2914,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("Enter a 16-digit card number, expiry date, and 2-digit test PIN prefix (00).");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
     } else if (selectedPayMethod === "EASY_PAY") {
@@ -1335,14 +2922,14 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("Enter the 2-digit test PIN prefix (00).");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = "Express Pay (" + provider + ")";
     } else {
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("Enter the 2-digit test PIN prefix (00).");
-        return;
+        releasePayGuard(); return;
       }
       extraInfo = selectedPayMethod === "VIRTUAL_ACCOUNT"
         ? document.getElementById("generatedVirtualAccount").innerText
@@ -1351,7 +2938,7 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("The test PIN prefix is 00. Please enter 00.");
-      return;
+      releasePayGuard(); return;
     }
 
     isPaying = true;
@@ -1381,8 +2968,6 @@
     unlockReportUI(true);
     alert("Payment completed ($" + dueAmount + "). Your full group compatibility reading is now unlocked.");
 
-    isPaying = false;
-    confirmBtn.disabled = false;
     syncPriceUI();
   }
 
@@ -1390,6 +2975,8 @@
     if (!currentReportData) return;
     isReportUnlocked = true;
     paidRosterSignature = currentReportData.sig;
+    const openPayBtnUnlocked = document.getElementById("openPayModalBtn");
+    if (openPayBtnUnlocked) openPayBtnUnlocked.disabled = true;
     renderReportToDOM(currentReportData, true);
     document.getElementById("paidCompletedBanner").style.display = "block";
     document.getElementById("freePreviewBox").style.display = "none";
@@ -1412,7 +2999,7 @@
       titleEl.innerText = "Terms of Service (ByteBean Co., Ltd.)";
       bodyEl.innerText =
         "Article 1 (Purpose)\nThese Terms of Service govern access to and use of the Group Compatibility Reading service provided by ByteBean Co., Ltd. (the 'Company').\n\n" +
-        "Article 2 (Service & Pricing)\n1. Group readings support 3 to 6 members ($25 for 3, $30 for 4, $35 for 5, and $40 for 6) with on-screen results and a downloadable One-Page Summary PDF.\n2. Readings offer reflective conversation starters and do not replace professional counseling, legal, or financial advice.\n\n" +
+        "Article 2 (Service & Pricing)\n1. Group readings support 3 to 6 members ($25 for 3, $30 for 4, $35 for 5, and $40 for 6) with on-screen results and a downloadable Souvenir PDF.\n2. Readings offer reflective conversation starters and do not replace professional counseling, legal, or financial advice.\n\n" +
         "Article 3 (Cancellations & Refunds)\nBefore accessing a customized digital reading, cancellation inquiries are welcome. Once accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.\n\n" +
         "Article 4 (Contact)\nByteBean Co., Ltd. · bytebean.contact@gmail.com · 010-9878-9918";
     } else {
@@ -1429,6 +3016,37 @@
     document.getElementById("policyModal").style.display = "none";
   }
 
+  function handleAnyFormInputChange() {
+    if (!isReportUnlocked) return;
+    lockUnlockedReportDueToChange();
+  }
+
+  function attachFormRelockListeners() {
+    const ids = ["cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el || typeof el.addEventListener !== "function") return;
+      el.addEventListener("input", handleAnyFormInputChange);
+      el.addEventListener("change", handleAnyFormInputChange);
+    });
+    if (document.querySelectorAll) {
+      document.querySelectorAll("input, select, textarea").forEach(function (el) {
+        if (!el || typeof el.addEventListener !== "function") return;
+        el.addEventListener("input", handleAnyFormInputChange);
+        el.addEventListener("change", handleAnyFormInputChange);
+      });
+    }
+    const membersContainerEl = document.getElementById("membersContainer");
+    if (membersContainerEl) {
+      membersContainerEl.addEventListener("input", function () {
+        if (isReportUnlocked) lockUnlockedReportDueToChange();
+      });
+      membersContainerEl.addEventListener("change", function () {
+        if (isReportUnlocked) lockUnlockedReportDueToChange();
+      });
+    }
+  }
+
   window.addEventListener("DOMContentLoaded", function () {
     syncPriceUI();
     renderRosterCards();
@@ -1436,9 +3054,12 @@
 
     document.getElementById("addMemberBtn").addEventListener("click", addMember);
     document.getElementById("previewBtn").addEventListener("click", runPreview);
-    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
     document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    attachFormRelockListeners();
+    document.getElementById("groupAgeConfirmCancelBtn").addEventListener("click", focusBackToRosterInput);
+    document.getElementById("groupAgeConfirmOkBtn").addEventListener("click", confirmGroupAgeAndOpenPayModal);
     document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
     document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadGroupOnePagePdf);

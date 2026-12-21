@@ -1,0 +1,3433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わたしの体が楽になるリズムは？ — 健康運の鑑定</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+  .locked-content p.reading-disclaimer { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #e3d7c4; font-size: 12px; line-height: 1.65; color: #7a634e; text-align: center; }
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.6; }
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.55; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.6; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.55; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.6; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.65; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.7; white-space: pre-line; }
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.55; white-space: pre-line; }
+  .field input.is-invalid { border-color: #e63956; background: #fff8f9; }
+  .relock-notice { display: none; background: #fff8e6; border: 1px solid #f0d58a; color: #7a5600; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin: 0 0 14px; line-height: 1.55; }
+  .flow-timeline { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .flow-row { border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; background: #faf8fc; font-size: 13px; line-height: 1.6; color: #333; }
+  .flow-row .flow-when { display: block; font-weight: 800; color: #3b1d54; margin-bottom: 2px; }
+  .flow-row.is-good { border-color: #a9d7b3; background: #f4fbf6; }
+  .flow-row.is-caution { border-color: #f0d58a; background: #fffbf0; }
+  .balance-bar { display: flex; gap: 6px; margin: 8px 0 4px; flex-wrap: wrap; }
+  .balance-chip { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: #f4eef9; color: #3b1d54; border: 1px solid #e2d7ee; }
+  .balance-chip.is-strong { background: #fff1f3; border-color: #f3c2cb; color: #8c1d32; }
+  .balance-chip.is-weak { background: #eef4ff; border-color: #c9d8f5; color: #2b4a8c; }
+  .tip-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .tip-list li { margin-bottom: 6px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>わたしの体が楽になるリズムは？</h1>
+    <p>ニックネームと生年月日だけで五行のバランスを読み、気をつけたい時期と睡眠・食事・運動・休息の習慣をお伝えします。本名は必要ありません。</p>
+    <div class="header-scope">健康運 · 五行バランスと生活リズムのレポート</div>
+  </div>
+
+  <!-- ニックネーム・性別・生年月日・生まれた時間の入力 -->
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">ニックネーム（本名でなくて大丈夫です）</label>
+        <input type="text" id="userName" placeholder="例：はる" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gender">性別</label>
+        <select id="gender">
+          <option value="F">女性</option>
+          <option value="M">男性</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">新暦 / 旧暦</label>
+        <select id="calendarType">
+          <option value="solar" selected>新暦（太陽暦）</option>
+          <option value="lunar">旧暦（太陰暦）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">生年月日</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div class="field">
+        <label for="birthHour">生まれた時間</label>
+        <select id="birthHour">
+          <option value="unknown" selected>わからない（時刻不明）</option>
+          <option value="0">子の刻（23:30〜01:29）</option>
+          <option value="1">丑の刻（01:30〜03:29）</option>
+          <option value="2">寅の刻（03:30〜05:29）</option>
+          <option value="3">卯の刻（05:30〜07:29）</option>
+          <option value="4">辰の刻（07:30〜09:29）</option>
+          <option value="5">巳の刻（09:30〜11:29）</option>
+          <option value="6">午の刻（11:30〜13:29）</option>
+          <option value="7">未の刻（13:30〜15:29）</option>
+          <option value="8">申の刻（15:30〜17:29）</option>
+          <option value="9">酉の刻（17:30〜19:29）</option>
+          <option value="10">戌の刻（19:30〜21:29）</option>
+          <option value="11">亥の刻（21:30〜23:29）</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ ニックネームだけで大丈夫です。本名は伺いません。生まれた時間がわからない場合は「わからない」をお選びください（年・月・日の三柱で読み解きます）。1月〜2月上旬（立春前）生まれの方は、命理上の年が前年になり、前年の干支が当てはまります。満17歳以上（17歳未満の方はご利用いただけません）の方のみご利用いただけます。</div>
+
+    <button type="button" class="btn-primary" id="previewBtn">健康運をプレビュー</button>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
+  </div>
+
+  <!-- 結果と無料お試し・ロック -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">お支払いが完了しました。健康運の詳しい鑑定がすべて開きました。</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+    <div class="relock-notice" id="relockNotice" role="alert"></div>
+
+    <!-- 17歳未満への利用制限のご案内 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>17歳未満の方への鑑定はお受けできません</h3>
+      <p>本サービスは17歳未満の方（男女とも）に四柱推命の詳しい鑑定を提供していません。生年月日をもう一度ご確認ください。</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <!-- 健康運について（診断・断定はしない旨のご案内） -->
+      <div class="notice-box" id="healthDisclaimer" style="margin-top:0;margin-bottom:14px;">
+        <strong>健康運について</strong>
+        この鑑定は、伝統的な命理の五行バランスを生活習慣の参考として読み解いたコンテンツです。病気を予測したり、医学的に診断・治療したりするものではなく、不安をあおるような断定もしません。体の不調が続くときは医療機関にご相談ください。
+      </div>
+
+      <!-- 無料お試しエリア -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">【無料お試し】健康運の核心の流れ 要約</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- ロックエリア -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 生まれ持った五行バランス</h4>
+          <div class="one-line-summary" id="summaryBalance"></div>
+          <div class="unlocked-details" id="detailBalanceWrap">
+            <p id="detailBalance"></p>
+            <div class="balance-bar" id="ohangChips"></div>
+          </div>
+
+          <h4>2. 気をつけたい時期と回復に良い時期（2027年）</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTimingYear"></p>
+            <div class="flow-timeline" id="timingTimeline"></div>
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4>3. 睡眠習慣</h4>
+          <div class="one-line-summary" id="summarySleep"></div>
+          <div class="unlocked-details" id="detailSleepWrap">
+            <p id="detailSleep"></p>
+          </div>
+
+          <h4>4. 食習慣</h4>
+          <div class="one-line-summary" id="summaryFood"></div>
+          <div class="unlocked-details" id="detailFoodWrap">
+            <p id="detailFood"></p>
+          </div>
+
+          <h4>5. 運動・休息の習慣と今日の一歩</h4>
+          <div class="one-line-summary" id="summaryHabit"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <p id="detailHabit"></p>
+            <ul class="tip-list" id="tipList"></ul>
+
+            <!-- 鑑定まとめカード -->
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">健康運 鑑定まとめ</div>
+              <div class="one-sheet-row" id="sheetBalance"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetSleep"></div>
+              <div class="one-sheet-row" id="sheetFood"></div>
+              <div class="one-sheet-row" id="sheetHabit"></div>
+            </div>
+          </div>
+          <p class="reading-disclaimer" id="readingDisclaimer">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</p>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>お支払いいただくと、詳しい健康運の鑑定と記念PDFをお届けします</p>
+        <span>生まれ持った五行バランス · 2027年に気をつけたい時期と回復に良い時期 · 睡眠習慣 · 食習慣 · 運動・休息の習慣と今日からできる3つのこと すべて閲覧</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">¥2,000を支払って詳しい鑑定を見る</button>
+      </div>
+
+      <!-- お支払い完了後の記念PDF保存ボタン -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 入力フォームとフッターを除いた健康運の記念PDF（.pdf）が作成され、保存されます。Safari・Chrome・アプリ内ブラウザでダウンロードがブロックされる場合は、ブラウザメニューのダウンロード一覧または「外部ブラウザで開く」をご利用ください。
+        </div>
+      </div>
+    </div>
+
+    <!-- サービス利用と返金に関するご案内 -->
+    <div class="notice-box">
+      <strong>ご利用と返金のご案内</strong>
+      · お支払い方法：クレジットカード、銀行振込、仮想口座振込（前払い）、および提携PG社に対応するスマホ決済（銀行振込・仮想口座振込の現金決済分は領収書の発行が可能です）<br>
+      · 精算・入金口座：みずほ銀行 テスト用口座 0000000（口座名義：バイトビーン）<br>
+      · 本商品は、ご入力いただいた情報をもとに四柱推命・運勢のデジタルレポート画面および記念PDFの保存を提供するオンラインコンテンツであり、現物の発送はございません。<br>
+      · 健康運の鑑定は、伝統的な命理の五行バランスを生活習慣の参考として読み解いたコンテンツであり、病気を予測したり、医学的に診断・治療したりするものではありません。専門的な医療・法律・投資の判断を代替するものではなく、体の不調が続くときは医療機関にご相談ください。<br>
+      · コンテンツの閲覧・提供の前はキャンセル・返金のご相談が可能です。オーダーメイドの鑑定の閲覧・提供が完了したデジタルコンテンツは、関連法令に基づきクーリングオフおよび返金が制限される場合があります。お支払いエラー・二重課金・システム障害の際は、確認のうえ速やかに返金または再提供いたします。
+    </div>
+  </div>
+
+  <!-- フッターの事業者情報 -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>ByteBean Inc.（(株)バイトビーン）</strong> | 代表者：Hwang Cheol-woo<br>
+      事業者登録番号：371-03-04592 | 通信販売業届出番号：届出準備中<br>
+      所在地：ソウル特別市江南区紫谷路101、レミアン江南ヒルズ商業棟1階101号（紫谷洞）<br>
+      お問い合わせ：bytebean.contact@gmail.com | 電話：010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<!-- お支払いモーダル -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>安全なお支払い</h3>
+    <div class="order-summary">
+      <div><strong>商品名：</strong>健康運 生活リズムの四柱推命鑑定（デジタルレポート）</div>
+      <div><strong>お支払い金額：</strong>¥2,000（税込）</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ テスト決済のご案内：テスト用カード番号は <strong>0000-0000-0000-0000</strong>（16桁）、暗証番号の先頭2桁のテスト値は <strong>00</strong> です。（実際のPG社連携前のテスト画面です）
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="銀行振込">銀行振込</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="仮想口座振込">仮想口座振込</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="スマホ決済">スマホ決済</button>
+    </div>
+
+    <!-- クレジットカード選択画面 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>クレジットカードの決済情報</strong>
+      <label class="sub-label" for="cardIssuerSelect">カード会社の選択</label>
+      <select id="cardIssuerSelect">
+        <option value="JCB" selected>JCB</option>
+        <option value="VISA">VISA</option>
+        <option value="Mastercard">Mastercard</option>
+        <option value="American Express">American Express</option>
+        <option value="Diners Club">Diners Club</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">カード番号16桁（テスト：0000-0000-0000-0000）</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">暗証番号の先頭2桁（テスト：00）</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- スマホ決済選択画面 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>スマホ決済サービスの選択</strong>
+      <label class="sub-label" for="easyPayProviderSelect">スマホ決済サービスを選択</label>
+      <select id="easyPayProviderSelect">
+        <option value="PayPay" selected>PayPay</option>
+        <option value="楽天ペイ">楽天ペイ</option>
+        <option value="au PAY">au PAY</option>
+        <option value="Apple Pay">Apple Pay</option>
+        <option value="Google Pay">Google Pay</option>
+      </select>
+      <div class="easy-pay-note">
+        ・PayPay、楽天ペイ、au PAY など、スマートフォン決済の画面の流れをシミュレーションします。<br>
+        ・実際の決済は、ポートワン（PortOne）およびPG社の契約・チャネル設定で、該当するスマホ決済が承認・有効化されたあとに連携されます。
+      </div>
+      <label class="sub-label" for="easyPayPwInput">スマホ決済の確認用暗証番号の先頭2桁（テスト：00）</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 仮想口座振込・銀行振込＋領収書 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">仮想口座振込および領収書のご案内</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">仮想口座の発行銀行を選択</label>
+        <select id="virtualBankSelect">
+          <option value="みずほ銀行" selected>みずほ銀行</option>
+          <option value="三井住友銀行">三井住友銀行</option>
+          <option value="三菱UFJ銀行">三菱UFJ銀行</option>
+          <option value="ゆうちょ銀行">ゆうちょ銀行</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          テスト用仮想口座：みずほ銀行 990-0000000（口座名義：バイトビーン）
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>入金・精算口座：</strong>みずほ銀行 テスト用口座 0000000</div>
+        <div><strong>口座名義：</strong>バイトビーン</div>
+        <div><strong>ご入金額：</strong>¥2,000</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">領収書の発行申請</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>所得税の控除用（個人）</option>
+        <option value="EXPENSE">経費計上用（事業者）</option>
+        <option value="NONE">発行しない</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">領収書の連絡先（携帯番号または事業者番号）</label>
+        <input type="text" id="cashReceiptNumber" value="090-0000-0000" placeholder="例：090-1234-5678 または事業者番号">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">決済確認用の暗証番号の先頭2桁（テスト：00）</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタルコンテンツの提供方法および返金・キャンセルに関する注意事項、利用規約およびプライバシーポリシーを確認しました。</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">¥2,000をお支払い</button>
+    </div>
+  </div>
+</div>
+
+<!-- 規約・プライバシーモーダル -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const KAN = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const KAN_KANA = ["きのえ", "きのえと", "ひのえ", "ひのえと", "つちのえ", "つちのと", "かのえ", "かのと", "みずのえ", "みずのと"];
+  const SHI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  const SHI_KANA = ["ね", "うし", "とら", "う", "たつ", "み", "うま", "ひつじ", "さる", "とり", "いぬ", "い"];
+  const CHEONGAN = ["甲（きのえ）", "乙（きのえと）", "丙（ひのえ）", "丁（ひのえと）", "戊（つちのえ）", "己（つちのと）", "庚（かのえ）", "辛（かのと）", "壬（みずのえ）", "癸（みずのと）"];
+  const JIJI = ["子（ね）", "丑（うし）", "寅（とら）", "卯（う）", "辰（たつ）", "巳（み）", "午（うま）", "未（ひつじ）", "申（さる）", "酉（とり）", "戌（いぬ）", "亥（い）"];
+  const DDI_NAME = ["子年", "丑年", "寅年", "卯年", "辰年", "巳年", "午年", "未年", "申年", "酉年", "戌年", "亥年"];
+
+  const OHANG_ORDER = ["木", "火", "土", "金", "水"];
+  const OHANG_KR = { 木: "木（もく）", 火: "火（か）", 土: "土（ど）", 金: "金（ごん）", 水: "水（すい）" };
+  const OHANG_SHORT = { 木: "木", 火: "火", 土: "土", 金: "金", 水: "水" };
+  const OHANG_BY_GAN = ["木", "木", "火", "火", "土", "土", "金", "金", "水", "水"];
+  const OHANG_BY_JI = ["水", "土", "木", "木", "土", "火", "火", "土", "金", "金", "土", "水"];
+  const JI_MAIN_GAN = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  const SAENG = { 木: "火", 火: "土", 土: "金", 金: "水", 水: "木" };
+  const GEUK = { 木: "土", 火: "金", 土: "水", 金: "木", 水: "火" };
+  const SAENG_BY = { 木: "水", 火: "木", 土: "火", 金: "土", 水: "金" };
+  const GEUK_BY = { 木: "金", 火: "水", 土: "木", 金: "火", 水: "土" };
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+
+  const SESSION_REPORT_KEY = "saju_health_ja_report_data";
+  const SESSION_PAYMENT_KEY = "saju_health_ja_verified_payment";
+  const PAYMENT_AMOUNT = 2000;
+  const ORDER_PREFIX = "HEALTH_JA_";
+  const DEPOSIT_BANK_INFO = "みずほ銀行 テスト用口座 0000000（口座名義：バイトビーン）";
+  const TEST_PW_PREFIX = "00";
+
+  function formatDateJa(dateStr) {
+    const p = String(dateStr || "").split("-").map(Number);
+    if (p.length < 3 || !p[0] || !p[1] || !p[2]) return String(dateStr || "");
+    return p[0] + "年" + p[1] + "月" + p[2] + "日";
+  }
+
+  /* ============================ 無料お試しの文面 ============================ */
+  const PREVIEW_OPENERS = [
+    "{name}さん（{gender}）、{ddi}・{dayGanJi}の日柱（{hourShort}）の五行バランスからは、ふだんの体調がどちらへ傾きやすいかが見えてきます。",
+    "{name}さん（{gender}）の{ddi}の気と{ganLabel}の日干、{dayGanJi}の日柱（{hourShort}）を五行で読み解くと、体が楽になるリズムと気をつけたい季節の方向が見えてきます。",
+    "{name}さん（{gender}）の{ddi}・{dayGanJi}の日柱（{hourShort}）は、{ganLabel}「{img}」の性質に沿って睡眠・食事・運動のリズムを整えると心地よく過ごせる命式です。",
+    "{name}さん（{gender}）の{ganLabel}の日干と{ddi}の気から見ると、体調管理のカギは厚い気をゆるめ、薄い気を足してあげることです。"
+  ];
+  const PREVIEW_DETAILS = [
+    "【無料お試し】では方向だけをお伝えします。五行バランスの解説、2027年に気をつけたい時期と回復に良い時期、睡眠・食事・運動・休息の習慣は、お支払い後の詳しい鑑定でご覧いただけます。",
+    "【無料お試し】です。厚い気と薄い気に合わせた気をつけたい時期と生活習慣は、お支払い後の詳しい鑑定と記念PDFでご確認いただけます。",
+    "【無料お試し】では命式情報と方向だけをお見せしています。五行の偏りに応じた具体的な体調管理のご案内は、お支払い後に開きます。"
+  ];
+
+  /* ============================ 無料プレビューで見せるヒント（核心は隠す） ============================ */
+  const SECTION_HINTS = {
+    balance: "ヒント：五行の分布と最も厚い・薄い気、日干の性質に応じた「生まれ持った五行バランス」の解説は、お支払い後の詳しい鑑定でご確認いただけます。",
+    timing: "ヒント：2027年の月ごとの五行の流れと、日干に合わせた気をつけたい時期・回復に良い時期は、お支払い後にご案内します。",
+    sleep: "ヒント：日干と厚い気・薄い気に合わせた睡眠習慣3つは、お支払い後に開きます。",
+    food: "ヒント：日干と五行バランスに合わせた食習慣3つは、お支払い後にご確認いただけます。",
+    habit: "ヒント：日干に合わせた運動・休息の習慣と、今日からできる3つのチェックリストは、お支払い後に表示されます。"
+  };
+
+  /* ============================ 健康運コンテンツの辞書 ============================ */
+  /* 日干（十干）の性質 — 一文ごとに日干の性質が核心の記述に入るようにする。 */
+  const GAN_IMG = [
+    "まっすぐ伸びる木", "しなやかに曲がるつる", "明るく照りつける日の光", "ろうそくの小さく温かい灯", "広くどっしりした山",
+    "きれいに耕された畑", "固く鍛えられた鉄", "澄んで繊細な宝石", "深く広く流れる川", "静かに染み入る露"
+  ];
+
+  const GAN_STRENGTH_LENS = [
+    "甲の日干は気が先走る日ほど、予定を一つずつ終わらせる進め方が体に合います。",
+    "乙の日干は気が先走る日ほど、自分の休む時間を先に決めておくのがよいでしょう。",
+    "丙の日干は気が先走る日ほど、昼の勢いを夜まで引きずらないよう、ひと休みの間を挟む必要があります。",
+    "丁の日干は気が先走る日ほど、照明と音を落として敏感さを鎮めるのがよいでしょう。",
+    "戊の日干は気が先走る日ほど、座っている時間を減らして体の重さを抜いてあげるとよいでしょう。",
+    "己の日干は気が先走る日ほど、食事の時間と量を先に決めておくのがよいでしょう。",
+    "庚の日干は気が先走る日ほど、吐く息を長くする間を入れて呼吸を落ち着けるのがよいでしょう。",
+    "辛の日干は気が先走る日ほど、寝る前の光と音を減らして寝床を守るのがよいでしょう。",
+    "壬の日干は気が先走る日ほど、寝る前に考えを手放す時間が必要です。",
+    "癸の日干は気が先走る日ほど、体を温める服装と温かい飲み物を用意するのがよいでしょう。"
+  ];
+
+  const GAN_SPREAD_LENS = [
+    "甲の日干はこの偏りを、先を急ぐ気持ちとこわばった肩にまず感じやすいので、体を伸ばす時間を先に予定表へ入れておくとよいでしょう。",
+    "乙の日干はこの偏りを、小さな心配とこわばった首まわりにまず感じやすいので、気持ちを手放す散歩の時間が土台になります。",
+    "丙の日干はこの偏りを、夜まで残る熱にまず感じやすいので、寝る前に明かりを落とすことが土台になります。",
+    "丁の日干はこの偏りを、小さな光や音への敏感さにまず感じやすいので、寝床まわりを整えることが土台になります。",
+    "戊の日干はこの偏りを、体の重さとゆっくりした足取りにまず感じやすいので、一時間ごとに立ち上がって歩くことが土台になります。",
+    "己の日干はこの偏りを、胃の重だるさと不規則な食事にまず感じやすいので、三食の時間を決めることが土台になります。",
+    "庚の日干はこの偏りを、浅くなる呼吸と乾いた喉・肌にまず感じやすいので、室内の湿度と吐く息を気にかけることが土台になります。",
+    "辛の日干はこの偏りを、浅くなる眠りと敏感な感覚にまず感じやすいので、寝床の光と音を減らすことが土台になります。",
+    "壬の日干はこの偏りを、夜遅くまで続く考えごとにまず感じやすいので、昼の日差しと歩く時間が土台になります。",
+    "癸の日干はこの偏りを、冷たくなる手足と浅くなる眠りにまず感じやすいので、体を温める服装が土台になります。"
+  ];
+
+  /* 厚い気（最多五行）が日干と結ぶ関係ごとの反応 — 比劫/食傷/財星/官星/印星 */
+  const GAN_REL_OVER = [
+    { // 甲（木）
+      比劫: "気が二重に伸びて計画をいくつも広げ、首すじと肩がこりやすい",
+      食傷: "進めたことが炎のように広がって言葉と動きが先走り、夜まで頭が冴えやすい",
+      財星: "現実の仕事を一人で抱え込み、考えが頭に積もって体が重くなりやすい",
+      官星: "責任と予定に押されて肩がこわばり、息が浅くなりやすい",
+      印星: "考えが水のように増えて計画ばかりが膨らみ、体を動かす時間が減りやすい"
+    },
+    { // 乙（木）
+      比劫: "しなやかな気が重なって周りの目を気にし、気持ちが落ち着かず手首や首まわりがこりやすい",
+      食傷: "表現したり世話をしたりで昼の熱が長く残り、夕方になっても考えが止まりにくい",
+      財星: "家のことをあれこれ抱えて食事をいい加減に済ませ、胃が重だるくなりやすい",
+      官星: "やることに追われて肩と首をすくめ、息が短くなりやすい",
+      印星: "心配が湧き水のようにわき、夜の寝床で考えが巡りやすい"
+    },
+    { // 丙（火）
+      比劫: "活動の温度が二重に上がり、昼を過ぎても頭が冴えて気持ちが浮つきやすい",
+      食傷: "エネルギーを外へ出して考えが次々に続き、食事の時間が乱れやすい",
+      財星: "仕事を広げて片付けに追われ、言葉が多くなって喉が渇き、眠りが遅くなりやすい",
+      官星: "やるべきことの重さに押されて気持ちが沈み、夜の眠りが浅くなりやすい",
+      印星: "期待と気づかいが重なって計画が先に進み、休む時間を後回しにしやすい"
+    },
+    { // 丁（火）
+      比劫: "小さな灯が重なって気持ちが敏感になり、夜遅くまで考えが消えにくい",
+      食傷: "細やかに気を配るうちに考えが頭に留まり、体が重くなりやすい",
+      財星: "小さなことまで丁寧に仕上げようとして肩がこり、寝床で繊細になりやすい",
+      官星: "期待に応えたい気持ちが膨らんで気持ちが沈み、寝つきにくい夜が増えやすい",
+      印星: "お世話したい気持ちが大きくなり、手を止められず休みにくい"
+    },
+    { // 戊（土）
+      比劫: "気が重なって考えと心配が頭に重く積もり、体がだるくなりやすい",
+      食傷: "気を配り整えることが増えて言葉と思考が先走り、喉と肌が乾きやすい",
+      財星: "仕事を抱えて考えが重くなり、動きが減って体がこわばりやすい",
+      官星: "やるべきことが積み上がって考えが重くなり、体がこわばって動くのがおっくうになりやすい",
+      印星: "気づかいと思考が重なって頭が熱を帯び、座っている時間が長くなりやすい"
+    },
+    { // 己（土）
+      比劫: "気が重なって取り越し苦労が枝分かれし、胃が重だるくなりやすい",
+      食傷: "細かなことを整えようとして考えが多くなり、喉が渇いて眠りが浅くなりやすい",
+      財星: "暮らしのことを抱え込んで水や食事を後回しにし、疲れやすい",
+      官星: "やることに追われて気持ちがせいて、食事の時間がばらつきやすい",
+      印星: "考えと気づかいが膨らみ、夜遅くまで寝床で心配が続きやすい"
+    },
+    { // 庚（金）
+      比劫: "筋を通そうとする気が重なって肩と首がこり、息が浅くなりやすい",
+      食傷: "考えが深くなって言葉が長くなり、夜遅くまで頭が冷えにくい",
+      財星: "仕事を片付けようと気を配ることが増え、首すじと目がこわばりやすい",
+      官星: "やるべきことと熱気に押されて息が浅くなり、気持ちがせきやすい",
+      印星: "気づかいと責任が重なって考えが重くなり、体がこわばりやすい"
+    },
+    { // 辛（金）
+      比劫: "繊細な感覚が重なって小さな音や光にも敏感になり、眠りが浅くなりやすい",
+      食傷: "考えを何度もかみしめて夜遅くまで続き、体が冷えやすい",
+      財星: "小さなことまで整えようとして目と肩がこわばり、疲れやすい",
+      官星: "期待に応えようとする気持ちが膨らんで気持ちが浮つき、寝床で繊細になりやすい",
+      印星: "考えと心配が積もって体が重く、動きが減りやすい"
+    },
+    { // 壬（水）
+      比劫: "考えが波のように重なって夜遅くまで止まらず、体が重く沈みやすい",
+      食傷: "計画と実行が先に進み、夜に頭が冴えやすい",
+      財星: "仕事を広げて気を配るうちに活動の温度が上がり、眠りが遅くなりやすい",
+      官星: "やるべきことの重さが増して体がだるくなり、食事の時間が乱れやすい",
+      印星: "考えと整理が重なって息が浅くなり、喉と肌が乾きやすい"
+    },
+    { // 癸（水）
+      比劫: "静かな考えが重なって夜の眠りが浅くなり、手足が冷たくなりやすい",
+      食傷: "考えが外へ広がり、夜遅くまで頭が冴えやすい",
+      財星: "気を配ることが増えて気持ちが落ち着かず、寝る時間が遅くなりやすい",
+      官星: "やることに押されて気持ちが沈み、食事の時間が乱れやすい",
+      印星: "考えを何度もかみしめて夜の眠りが浅くなり、体が冷えやすい"
+    }
+  ];
+
+  /* 最も薄い気（最少五行）が日干と結ぶ関係ごとの反応 */
+  const GAN_REL_UNDER = [
+    { // 甲（木）
+      比劫: "伸びていく根が弱くなって疲れやすく、朝に体がうまく伸びにくい",
+      食傷: "表現する温かさが足りず気持ちが沈み、朝に体が温まりにくい",
+      財星: "現実を支える土台が薄く、食事を抜きやすく気持ちが揺れやすい",
+      官星: "自分を律する力が薄く、予定が乱れて夜の眠りが遅くなりやすい",
+      印星: "自分を満たしてくれる気が薄く、頭が乾いて疲れやすい"
+    },
+    { // 乙（木）
+      比劫: "しなやかな力が弱くなって疲れやすく、首と手首がこりやすい",
+      食傷: "表現の温かさが薄くて気持ちが沈み、朝に体が重くなりやすい",
+      財星: "暮らしを支える土台が薄く、食事を抜きやすく胃がむかむかしやすい",
+      官星: "自分を律する力が薄く、気持ちが散りやすく寝床で繊細になりやすい",
+      印星: "自分を満たしてくれる気が薄く、考えが乾いて夜の眠りが浅くなりやすい"
+    },
+    { // 丙（火）
+      比劫: "活動の温かさが弱くなって朝に体が温まりにくく、疲れやすい",
+      食傷: "気をためる芯が薄く、食事の時間が乱れてお腹が空きやすい",
+      財星: "仕上げる力が薄く、仕事が後回しになり呼吸が浅くなりやすい",
+      官星: "律する力と休息の気が薄く、眠りが浅くて夜に考えが浮かびやすい",
+      印星: "自分を後押しする気が薄く、計画がすぐに息切れして朝起きにくい"
+    },
+    { // 丁（火）
+      比劫: "小さな灯の温かさが薄くなって落ち込みやすく、集中が短くなりやすい",
+      食傷: "細やかさを支える芯が薄く、食事の時間が乱れて胃が空っぽに感じやすい",
+      財星: "仕上げる力が薄く、仕事に取りかかりにくく眠りが浅くなりやすい",
+      官星: "自分を律する力が薄く、気持ちが敏感になって夜に寝つきにくい",
+      印星: "自分を育てる気が薄く、気力が上がりにくく疲れやすい"
+    },
+    { // 戊（土）
+      比劫: "軸を支える土台が薄く揺れやすく、体がだるくなりやすい",
+      食傷: "整えて外へ出す気が薄く、考えが巡って呼吸が浅くなりやすい",
+      財星: "現実を支える気が薄く、疲れやすく体が冷えやすい",
+      官星: "やることを引っ張る気が薄く、意欲が沈んで体が重くなりやすい",
+      印星: "体を温めてくれる気が薄く、体が温まりにくく夜の眠りが浅くなりやすい"
+    },
+    { // 己（土）
+      比劫: "胃をしっかり支える土台が薄く、食事を抜くと疲れやすい",
+      食傷: "整える気が薄く、やることが積み上がって息が浅くなりやすい",
+      財星: "やることを支える気が薄く、体が冷えやすく疲れやすい",
+      官星: "やることを引っ張る気が薄く、気持ちが揺れて食事がばらつきやすい",
+      印星: "体を温めてくれる気が薄く、朝に体が温まりにくく寝床が冷たく感じやすい"
+    },
+    { // 庚（金）
+      比劫: "固く支える気が薄く、疲れやすく呼吸が浅くなりやすい",
+      食傷: "考えと流れを外へ出す気が薄く、頭が乾いて体が冷えやすい",
+      財星: "現実を支える気が薄く、仕事がたびたび遅れ、目と肩がこわばりやすい",
+      官星: "自分を律する気が薄く、気持ちがせいて眠りが浅くなりやすい",
+      印星: "自分を支える気が薄く、食事の時間が乱れて体が重くなりやすい"
+    },
+    { // 辛（金）
+      比劫: "繊細に支える気が薄く、疲れやすく喉と肌が乾きやすい",
+      食傷: "考えを流し去る気が薄く、夜の眠りが浅くなり体が冷えやすい",
+      財星: "現実を支える気が薄く、仕事が遅れて目と肩がこわばりやすい",
+      官星: "自分を律する気が薄く、敏感さが増して寝床で落ち着きにくい",
+      印星: "自分を支える気が薄く、食事が粗くなって体が重くなりやすい"
+    },
+    { // 壬（水）
+      比劫: "流れる気が薄くなって疲れやすく、手足が冷たくなりやすい",
+      食傷: "外へ伸びる気が薄く、計画が中途半端になり疲れやすい",
+      財星: "活動の温かさを支える気が薄く、朝に体が温まりにくい",
+      官星: "軸を保つ気が薄く、食事の時間が乱れて体が沈みやすい",
+      印星: "自分を満たす気が薄く、呼吸が浅くて肌が乾きやすい"
+    },
+    { // 癸（水）
+      比劫: "静かな気が薄くなって疲れやすく、手足が冷たくなりやすい",
+      食傷: "外へ伸びる気が薄く、計画がなかなか続かず疲れやすい",
+      財星: "活動の温かさを支える気が薄く、体が温まりにくく眠りが遅くなりやすい",
+      官星: "軸を保つ気が薄く、気持ちが揺れて食事の時間が乱れやすい",
+      印星: "自分を満たす気が薄く、夜の眠りが浅く喉と鼻が乾きやすい"
+    }
+  ];
+
+  const OVER_ADVICE = {
+    木: "予定の合間に5分ずつ体を伸ばす時間を入れてみてください。",
+    火: "寝る前の1時間は明かりを落として画面を消すのがおすすめです。",
+    土: "食後に10分歩いて水を一杯飲むと、滞りがほどけます。",
+    金: "部屋の湿度を気にかけ、深く吐く息の練習をしてみてください。",
+    水: "昼に日差しを浴び、体を温める活動でバランスを整えてみてください。"
+  };
+
+  const UNDER_ADVICE = {
+    木: "ストレッチや散歩で体の大きな筋肉を伸ばし、目をこまめに休めてあげてください。",
+    火: "朝の日差しを浴び、体を温める歩行や軽い有酸素運動で活動の温度を上げてみてください。",
+    土: "決まった時間に温かい三食をとり、食事中は画面を遠ざけてゆっくりかんでください。",
+    金: "深く吸ってゆっくり吐く呼吸の練習と、季節の変わり目の肌・室内湿度のケアを心がけてください。",
+    水: "寝る時間を一定に決め、昼の間は水を少しずつこまめに飲んでください。"
+  };
+
+  const OVER_PDF = {
+    木: "木の気が厚く、計画や実行が先走りやすく目や肩がこわばりやすいので、予定の合間に5分ずつ体を伸ばしましょう。",
+    火: "火の気が厚く、夜も頭が冴えやすいので、寝る1時間前に画面を消して部屋を涼しくしましょう。",
+    土: "土の気が厚く、考えが頭に留まって体が重くなりやすいので、食後10分の散歩を心がけましょう。",
+    金: "金の気が厚く、乾燥する季節に呼吸器や肌が敏感になりやすいので、室内の湿度と深い吐息を気にかけましょう。",
+    水: "水の気が厚く、考えが深くなって動きが減りやすいので、昼の日差しと体を温める活動を増やしましょう。"
+  };
+
+  const UNDER_PDF = {
+    木: "木の気が薄いので、ストレッチや散歩で大きな筋肉を伸ばし、目をこまめに休めてください。",
+    火: "火の気が薄いので、朝の日差しと軽い有酸素運動で活動の温度を上げてください。",
+    土: "土の気が薄いので、決まった時間に温かい三食をゆっくりとってください。",
+    金: "金の気が薄いので、深く吸ってゆっくり吐く呼吸と室内の湿度管理を心がけてください。",
+    水: "水の気が薄いので、寝る時間を一定にし、水を少しずつこまめに飲んでください。"
+  };
+
+  const BALANCED_TEXT = "五行がすべて均等にそろい、どちらかへの偏りが少ないバランス型です。";
+
+  const GAN_EVEN_LENS = [
+    "甲の日干は、計画を立てる前にまず体を伸ばすと、一日が軽やかに過ごせます。",
+    "乙の日干は、周りを気づかう前に自分の休む時間を先に書き留めておくとよいでしょう。",
+    "丙の日干は、活動を昼に集めて夜は明かりを落とすと、リズムが均等に保たれます。",
+    "丁の日干は、小さな光と音を減らしておくと、敏感さが和らぎます。",
+    "戊の日干は、一時間ごとに立ち上がって歩く時間を取ると、体の重さが抜けます。",
+    "己の日干は、三食の時間を一定に決めておくと、胃が楽になります。",
+    "庚の日干は、室内の湿度と深い吐く息を気にかけると、呼吸が楽になります。",
+    "辛の日干は、寝床の光と音を減らしておくと、眠りが均等に訪れます。",
+    "壬の日干は、昼の日差しと歩く時間を取ると、考えが軽く整理されます。",
+    "癸の日干は、体を温める服装と温かい飲み物で、一日の温度を保つとよいでしょう。"
+  ];
+
+  const GAN_PDF_BALANCE = [
+    "甲は先を急ぐ日ほど、体を伸ばす5分が先です。",
+    "乙は小さな心配が増えるときほど、軽い散歩が先です。",
+    "丙は夜まで残る熱を、寝る1時間前に明かりを落として冷まします。",
+    "丁は小さな光と音を減らしてこそ、寝床が心地よくなります。",
+    "戊は座る時間が長くなるほど、一時間ごとに歩くことが先です。",
+    "己は食事の時間が乱れるほど、三食の時間を決めることが先です。",
+    "庚は空気が乾くほど、室内の湿度と深い吐く息が先です。",
+    "辛は寝床が乱れているほど、光と音を減らすことが先です。",
+    "壬は考えが長引くほど、昼の日差しと歩くことが先です。",
+    "癸は体が冷えるほど、温かい服装と早めの夕食が先です。"
+  ];
+
+  const CAUTION_ADVICE = {
+    木: "予定を少し減らし、5分ずつ体を伸ばす時間を入れてみてください。",
+    火: "夜の予定を減らし、寝る前に画面を消す時間を守ってください。",
+    土: "食後に10分歩いて、滞りをほどいてみてください。",
+    金: "室内の湿度を気にかけ、深く吐く呼吸をこまめにしてみてください。",
+    水: "昼に日差しを浴び、体を温める活動を増やしてみてください。"
+  };
+
+  const RECOVERY_ADVICE = {
+    木: "ストレッチと散歩で体の大きな筋肉を伸ばすと、体調がぐっと軽くなります。",
+    火: "朝の日差しを15分浴び、体を温める歩行で活動の温度を上げてみてください。",
+    土: "決まった時間に温かい三食をゆっくりとると、体の芯が整います。",
+    金: "深く吸って長く吐く呼吸と室内の湿度管理を心がけると、呼吸が楽になります。",
+    水: "寝る時間を早めに合わせ、水を少しずつこまめに飲むと、回復が早まります。"
+  };
+
+  const GAN_MONTH_CAUTION = [
+    "計画と実行が一気に進み、首すじや肩がこりやすい",
+    "周りを気にして気持ちが落ち着かず、首まわりがこりやすい",
+    "活動の温度が早く上がり、夜まで頭が冴えやすい",
+    "小さな刺激にも気持ちが敏感になり、夜遅くまで考えが消えにくい",
+    "考えと心配が頭に重く積もり、体がだるくなりやすい",
+    "取り越し苦労が枝分かれし、胃が重だるくなりやすい",
+    "物事を整理する気持ちが先走り、肩と息がこわばりやすい",
+    "小さな音や光にも感覚が敏感になり、眠りが浅くなりやすい",
+    "考えが深くなって動きが減り、体が重く沈みやすい",
+    "考えが静かに留まり、体が冷えやすい"
+  ];
+
+  const GAN_MONTH_RECOVERY = [
+    "伸びる力を満たすのに向いていて、朝に体を伸ばす時間がよく響く",
+    "しなやかにほぐす気が満たされるのに向いていて、軽い散歩がよく響く",
+    "活動の温かさを満たすのに向いていて、昼の歩行がよく響く",
+    "小さな灯の温かさを満たすのに向いていて、静かな夜の習慣がよく響く",
+    "体の芯を支える気を満たすのに向いていて、決まった三食がよく響く",
+    "胃をしっかり満たすのに向いていて、温かい一食がよく響く",
+    "息を長く吐く力を満たすのに向いていて、呼吸の練習がよく響く",
+    "敏感になった感覚を鎮めるのに向いていて、寝床を整えることがよく響く",
+    "流れる気を満たすのに向いていて、早めの就寝と水一杯がよく響く",
+    "体を温める気を満たすのに向いていて、温かいお茶がよく響く"
+  ];
+
+  const GAN_TIMING_NOTE = [
+    "甲の日干は、月ごとに重なる気を先を急ぐ気持ちでまず感じやすいので、予定を細かく分けておくと助けになります。",
+    "乙の日干は、月ごとに重なる気を取り越し苦労でまず感じやすいので、気持ちを手放す散歩も一緒に取り入れてください。",
+    "丙の日干は、月ごとに重なる気を夜まで残る熱でまず感じやすいので、夕方の予定を早めにずらしておくとよいでしょう。",
+    "丁の日干は、月ごとに重なる気を敏感な寝床でまず感じやすいので、寝室の環境を前もって整えておいてください。",
+    "戊の日干は、月ごとに重なる気を体の重さでまず感じやすいので、一時間ごとに立つ習慣も一緒に取り入れてください。",
+    "己の日干は、月ごとに重なる気を胃の重だるさでまず感じやすいので、食事の時間を前もって決めておくとよいでしょう。",
+    "庚の日干は、月ごとに重なる気を浅い呼吸でまず感じやすいので、吐く息を長くする時間も一緒に取ってください。",
+    "辛の日干は、月ごとに重なる気を浅くなる眠りでまず感じやすいので、寝床の明かりを前もって落としておいてください。",
+    "壬の日干は、月ごとに重なる気を夜遅くまで続く考えごとでまず感じやすいので、寝る前に考えを手放す時間を取ってください。",
+    "癸の日干は、月ごとに重なる気を冷たくなる手足でまず感じやすいので、体を温める服装も一緒に用意してください。"
+  ];
+
+  const GAN_SUM_BALANCE_TAIL = [
+    "先を急ぐ気持ちが先立つときほど、体を伸ばす時間が先です。",
+    "小さな心配が増えるときほど、軽い散歩が先です。",
+    "夜まで熱が残るときほど、明かりを落とすことが先です。",
+    "小さな刺激に敏感になるときほど、寝床を整えることが先です。",
+    "体がだるいときほど、一時間ごとに立ち上がって歩くことが先です。",
+    "胃が重だるいときほど、食事の時間を決めることが先です。",
+    "息が浅くなるときほど、深い吐く息が先です。",
+    "眠りが浅くなるときほど、光と音を減らすことが先です。",
+    "考えが長引くときほど、昼の日差しと歩くことが先です。",
+    "手足が冷たいときほど、体を温める服装が先です。"
+  ];
+
+  const SLEEP_OVER_ADVICE = {
+    木: "寝る支度の30分前にやることをメモして、頭から降ろしてください。",
+    火: "寝る1時間前に画面を消し、部屋を暗く涼しく整えてください。",
+    土: "寝る3時間前までに食事を終えてください。",
+    金: "部屋の湿度を整え、寝る前に深く吐く呼吸を4回してみてください。",
+    水: "寝る2時間前からは水を少しずつだけにし、昼寝は20分を超えないようにしましょう。"
+  };
+
+  const SLEEP_UNDER_ADVICE = {
+    木: "寝る前に軽いストレッチで体の緊張をほどくと、眠りが深くなります。",
+    火: "昼に15分以上日差しを浴び、夜は明かりを落とすと、睡眠のリズムが整います。",
+    土: "寝る前に温かい水を一杯と、お腹を温める手のひらのマッサージが入眠を助けます。",
+    金: "寝る前に4秒吸って6秒吐く呼吸を5分行うと、息が深くなりぐっすり眠れます。",
+    水: "寝る時間を毎日同じ時刻にそろえ、昼に10分でも歩いて回復の土台を積み上げてください。"
+  };
+
+  const SLEEP_ME = {
+    木: "寝る前に明日やることを三つだけ書き留め、本と画面は30分前にやめてください。",
+    火: "寝室の温度を少し涼しく（18〜20度）保ち、寝る前の温かいシャワーで体温を下げてください。",
+    土: "週末も起きる時間を平日と1時間以内にそろえると、リズムが崩れません。",
+    金: "寝る前の30分は画面の代わりに、明日の服を選ぶなど静かな整理で締めくくってください。",
+    水: "寝間着や布団を季節に合わせて替え、足が冷えないよう靴下を用意すると眠りに入りやすくなります。"
+  };
+
+  const SLEEP_SHORT = {
+    木: "寝る支度の30分前、やることをメモして頭を休める",
+    火: "寝る1時間前に画面を消して部屋を涼しく",
+    土: "寝る3時間前に夕食を終え、夜食を控える",
+    金: "室内の湿度と深い吐く息で眠りを深く",
+    水: "寝る2時間前から水を控え、昼寝は20分以内"
+  };
+
+  const SLEEP_UNDER_SHORT = {
+    木: "寝る前のストレッチで緊張をほどく",
+    火: "昼の日差し15分、夜は明かりを落とす",
+    土: "寝る前に温かい水を一杯",
+    金: "4秒吸って6秒吐く呼吸を5分",
+    水: "寝る時間を一定に、昼に10分歩く"
+  };
+
+  const FOOD_OVER_ADVICE = {
+    木: "酸味の強いものや刺激の強い食べ物を控え、食事のときはゆっくり呼吸しながら食べると、せかせかした気持ちが落ち着きます。",
+    火: "辛いもの・カフェイン・熱い飲み物は昼までにして、夜は温かくあっさりしたものを中心にしてください。",
+    土: "甘いもの・小麦粉・不規則な食事は控え、決まった時間に三食とってください。",
+    金: "辛いものや揚げ物、乾いたお菓子より、水分の多い野菜や汁物が合います。",
+    水: "塩辛いもの・汁物・冷たいものは控え、体を温めるしょうがやにらのような食材を添えてみてください。"
+  };
+
+  const FOOD_UNDER_ADVICE = {
+    木: "緑の野菜や新鮮な果物、さっぱりした酸味を添えると、足りない木の気を補いやすくなります。",
+    火: "赤い色のものや温かい食べ物（紅茶、しょうが湯、焼き野菜）で体の温かさを足してください。",
+    土: "雑穀ごはん・かぼちゃ・さつまいもなど根の野菜をゆっくりかんで食べると、体の芯が整います。",
+    金: "梨・大根・桔梗（ききょう）のように喉と呼吸を楽にする食材と、十分な水をとってください。",
+    水: "黒豆・わかめ・黒ごまのような黒い食材と、十分な水分が水の気を満たしてくれます。"
+  };
+
+  const FOOD_ME = {
+    木: "食事前にゆっくり10回呼吸してから一口目をとると、食べ過ぎが減ります。",
+    火: "食事中は画面を消し、熱い食べ物は冷ましてから食べてください。",
+    土: "食後に10分軽く歩き、お腹がいっぱいになったらスプーンを置いてください。",
+    金: "汁物や冷たいものより温かい食事中心にし、水は食事の合間に分けて飲んでください。",
+    水: "夕食は早めの時間（寝る4時間前）に終え、朝は温かくいただいてください。"
+  };
+
+  const FOOD_SHORT = {
+    木: "刺激の強い味を控え、ゆっくり呼吸して食べる",
+    火: "カフェイン・辛いものは昼まで、夜はあっさり",
+    土: "決まった時間に三食、甘いもの・夜食を控える",
+    金: "辛いもの・揚げ物より水分の多い野菜と汁物",
+    水: "塩辛いもの・冷たいものを控え、温かい食材を添える"
+  };
+
+  const FOOD_UNDER_SHORT = {
+    木: "緑の野菜や新鮮な果物を添える",
+    火: "赤い色のもの・温かい食べ物で温かさを足す",
+    土: "雑穀ごはん・かぼちゃ・さつまいもをゆっくりかむ",
+    金: "梨・大根・桔梗と十分な水",
+    水: "黒豆・わかめ・黒ごまと水分補給"
+  };
+
+  const EXERCISE_OVER_ADVICE = {
+    木: "強度の高い運動は週2〜3回に抑え、散歩やストレッチでバランスを整えてください。",
+    火: "汗をたくさんかく高強度の運動は、午前中か夕方早めに30分以内で終えてください。",
+    土: "一時間ごとに3分立ち歩き、食後の散歩を習慣にしてください。",
+    金: "冷たい空気や急な呼吸の運動より、自重体操・ヨガ・ゆっくりした走りで息を長く使う運動が合います。",
+    水: "腰や膝に無理をかける運動より、水泳・歩行・軽い筋トレで体力の土台を整えてください。"
+  };
+
+  const EXERCISE_UNDER_ADVICE = {
+    木: "ストレッチ・散歩・軽いヨガで体の大きな筋肉を週3回以上伸ばしてください。",
+    火: "速歩や軽い有酸素運動で、少し汗ばむ程度の運動を週3回行ってください。",
+    土: "食後10〜15分の歩行と、体幹（腹筋・腰）の運動を続けると体の芯が整います。",
+    金: "息を長く使う有酸素運動（ゆっくりしたランニング・自転車・水泳）を週3回おすすめします。",
+    水: "腰と脚の筋力を育てる軽いスクワットや階段のぼりで、回復の土台を整えてください。"
+  };
+
+  const REST_ADVICE = {
+    木: "やることを忘れて窓の外を5分ぼんやり眺めるか、目を閉じて呼吸を数えてみてください。",
+    火: "人の多い場所より静かな場所で、午後3時ごろに10分の昼寝か静かな散歩をしてみてください。",
+    土: "間食で気分を慰めやすいときは、温かいお茶一杯と窓辺での10分の休憩に切り替えてみてください。",
+    金: "整理整頓で体を使いやすいので、一日30分は何もしない時間を決めておいてください。",
+    水: "一人で静かに過ごす時間が必要なので、週に1回は一人で歩いたり音楽を聴いたりして頭を空っぽにする時間をつくってください。"
+  };
+
+  const EXERCISE_SHORT = {
+    木: "強度の高い運動は週2〜3回、散歩・ストレッチでバランス",
+    火: "高強度の運動は午前・夕方早めに30分以内",
+    土: "一時間ごとに3分歩く、食後の散歩",
+    金: "自重体操・ヨガ・ゆっくりした走りで息を長く",
+    水: "水泳・歩行・軽い筋トレで体力の土台を整える"
+  };
+
+  const REST_SHORT = {
+    木: "やることを忘れて窓の外を5分眺める・目を閉じて呼吸を数える",
+    火: "静かな場所で10分の昼寝・静かな散歩",
+    土: "間食の代わりに温かいお茶一杯と窓辺の休憩",
+    金: "一日30分、何もしない時間",
+    水: "週1回、一人で歩く・音楽を聴いて頭を空にする"
+  };
+
+  /* ============================ 日干（十干）の性質別の文 ============================ */
+  const GAN_LABEL = ["甲（木）", "乙（木）", "丙（火）", "丁（火）", "戊（土）", "己（土）", "庚（金）", "辛（金）", "壬（水）", "癸（水）"];
+  const GAN_BEST_TIME = [
+    "午前7時ごろ", "午前10時ごろ", "午前9〜11時", "昼12〜2時", "午前8時ごろ",
+    "午後1〜3時", "午前6〜8時", "午後4〜6時", "午前10時〜昼12時", "夜9時ごろ"
+  ];
+  const GAN_SLEEP = [
+    "甲の日干は明け方に頭が先に目覚めやすいので、夜は明日の優先順位を一つだけ書いて明かりを落とし、寝床に入ってください。",
+    "乙の日干は小さな心配を枕元に置いて寝返りを打ちやすいので、寝る前に好きな風景の写真を5分眺め、長く息を吐いてみてください。",
+    "丙の日干は昼の活動の熱が夜まで残りやすいので、寝る90分前から照明を落とし、足を温めてください。",
+    "丁の日干は小さな灯りで眠りが浅くなりやすいので、寝室の小さな表示灯を覆い、寝る前に温かい水を一口含んで口を潤してください。",
+    "戊の日干は昼に積もった考えが寝床で重くなりやすいので、寝る2時間前に心配ごとを紙に書き出して置いてください。",
+    "己の日干は食後の眠気と夜の浅い眠りが行き来しやすいので、夕食は寝る3時間前に終え、枕の高さを首に合わせて調整してください。",
+    "庚の日干は寝床が乾燥していたり息苦しかったりすると眠りが途切れやすいので、寝室の湿度を50％前後に整え、寝る前に深い吐く息を4回繰り返してください。",
+    "辛の日干は小さな音や明るい光で眠りが浅くなりやすいので、遮光カーテンと耳栓を用意し、寝る30分前に画面を消してください。",
+    "壬の日干は考えが波のように続いて夜遅くまで止まりにくいので、寝る2時間前の水は一口ずつだけにし、昼寝は20分以内に抑えてください。",
+    "癸の日干は夜の静かな感覚に敏感になりやすいので、寝間着と布団を季節に合わせて替え、足が冷えないよう靴下を用意してください。"
+  ];
+  const GAN_SLEEP_SHORT = [
+    "優先順位を一つだけメモして明かりを落とす",
+    "好きな風景を5分眺めて長い吐息",
+    "寝る90分前に照明を落として足を温める",
+    "表示灯を覆って温かい水を一口",
+    "寝る2時間前に心配ごとを紙に書く",
+    "夕食は3時間前に終え、枕の高さを合わせる",
+    "湿度50％前後、深い吐く息を4回",
+    "遮光カーテン・耳栓、寝る30分前に画面オフ",
+    "寝る2時間前から水を控え、昼寝は20分以内",
+    "季節の布団と靴下で足を温かく"
+  ];
+  const GAN_FOOD = [
+    "甲の日干は朝食を抜きやすいので、朝は温かいお粥か野菜を一皿先にいただいてください。",
+    "乙の日干はサラダのような冷たいもので済ませやすいので、ゆでた青菜やしょうがを添えて胃を楽にしてあげてください。",
+    "丙の日干は熱く刺激の強いものを早く食べやすいので、一口目をとる前に3分冷ましてゆっくり食べてください。",
+    "丁の日干はコーヒーと甘いお菓子で夕食を代わりにしやすいので、午後3時以降のカフェインを減らし、夜はあっさりしたスープにしてください。",
+    "戊の日干は食事の時間がばらつきやすいので、三食の時間を決めておき、夕食は寝る4時間前に終えてください。",
+    "己の日干は甘いものや小麦粉のお菓子が食べたくなりやすいので、間食の位置におさつまいもやかぼちゃを置き、食後10分の散歩で締めくくってください。",
+    "庚の日干は乾いたもので済ませて水を飲むのを忘れやすいので、食事のたびに汁物か温かい水を一杯添えてください。",
+    "辛の日干は辛い味や揚げ物が食べたくなりやすいので、梨・大根・桔梗のようなやさしい食材でかむ食感を満たしてください。",
+    "壬の日干は汁物や塩辛いものに慣れやすいので、汁は半分残し、キムチや塩辛はどちらか一種類に抑えてみてください。",
+    "癸の日干は冷たい乳製品や冷たい飲み物を選びやすいので、牛乳や豆乳は温めて飲み、夕食は早めに済ませてください。"
+  ];
+  const GAN_FOOD_SHORT = [
+    "朝は温かいお粥・野菜から",
+    "冷たいサラダよりゆでた青菜・しょうがを添える",
+    "熱いものは3分冷ましてゆっくり",
+    "午後3時以降はカフェインを控え、夜はあっさり",
+    "三食の時間を決め、夕食は早めに",
+    "甘い間食の代わりにさつまいも・かぼちゃ、食後10分歩く",
+    "食事のたびに汁物・温かい水を一杯",
+    "辛いもの・揚げ物の代わりに梨・大根・桔梗",
+    "汁は半分、キムチ・塩辛は一種類に",
+    "冷たい乳製品は温めて、夕食は早めに"
+  ];
+  const GAN_HABIT = [
+    "甲の日干には、速歩や階段のぼりのように上へ伸びる動きを20分ずつ行い、休むときは机から離れて肩を伸ばすストレッチがよく合います。",
+    "乙の日干には、ヨガやピラティスのように体をやわらかく伸ばす動きがよく合い、休息は植物を育てたり軽い散歩をしたりして気持ちをほぐしてください。",
+    "丙の日干には、午前か夕方早めの速歩や軽い登山がよく合い、休息は人の多い場所より静かな家での15分の昼寝がおすすめです。",
+    "丁の日干には、室内自転車や水泳のように規則正しいリズムの運動がよく合い、休息は温かいお茶を飲みながら窓の外を10分眺める時間に決めておいてください。",
+    "戊の日干には、スクワットやプランクを一日10分ずつ分けて行い、休息は鉢植えに水をやるように手をゆっくり動かすことが向いています。",
+    "己の日干には、食後の散歩と軽い階段のぼりを一日二回に分けて行い、休息は台所でゆっくり料理しながら頭を空っぽにする時間にしてください。",
+    "庚の日干には、重いダンベルより自重体操や短い走りで筋肉を引き締め、休息は涼しい空気に当たりながら10分呼吸を数える時間が向いています。",
+    "辛の日干には、リズムに乗る有酸素運動や縄跳びを15分ずつ行い、休息は好きな音楽を聴きながら空間を整える時間がよく合います。",
+    "壬の日干には、水泳・歩行・軽い筋トレで体力の土台を整え、休息は水辺や静かな道を一人で歩き、考えを手放す時間が向いています。",
+    "癸の日干には、屋内水泳やゆっくりしたヨガのように穏やかな動きがよく合い、休息は温かいお風呂のあと布団の中で10分目を閉じて休むのがおすすめです。"
+  ];
+  const GAN_HABIT_SHORT = [
+    "速歩・階段20分、休むときは肩を伸ばす",
+    "ヨガ・ピラティス、植物育て・散歩",
+    "午前・夕方早めの歩行・軽い登山、昼寝15分",
+    "室内自転車・水泳、温かいお茶と窓の外10分",
+    "スクワット・プランク10分、鉢植えに水やり",
+    "食後の散歩・階段二回、ゆっくり料理で休息",
+    "自重体操・短い走り、涼しい場所で呼吸を数える",
+    "リズム有酸素・縄跳び15分、音楽を聴きながら整える",
+    "水泳・歩行・軽い筋トレ、水辺の散歩",
+    "屋内水泳・ゆっくりヨガ、温かい入浴と10分休憩"
+  ];
+
+  /* ============================ 65歳以上（シニア）向け 運動安全辞書 ============================ */
+  /* 成人（65歳未満）の文面はそのまま残し、65歳以上のときだけこちらを使う。 */
+  const GAN_STRENGTH_LENS_SENIOR = GAN_STRENGTH_LENS.map(function (s) {
+    return s.replace(/気が先走る日ほど/g, "気が急く日ほど");
+  });
+
+  const GAN_EXERCISE_OVER_SENIOR = [
+    "計画を立てて運動量を急に増やしやすい性質で、首すじと肩がこりやすい",
+    "周りの世話を優先して自分の運動を後回しにする性質で、久しぶりの日に無理をしやすい",
+    "体を動かす時間が長引きやすい性質で、夜遅くまで体が温まりやすい",
+    "同じ姿勢で一つのことに長く取り組む性質で、肩と首がこりやすい",
+    "座る時間が長くなりやすい性質で、体がだるく腰が重く感じやすい",
+    "食後も座りがちな性質で、胃が重だるく体が重くなりやすい",
+    "体を鍛えることに欲が出やすい性質で、肩と首がこりやすい",
+    "活動のリズムに夢中になる性質で、夜遅くまで活動が続きやすい",
+    "考えが多くて動きが減る性質で、腰と膝がこわばりやすい",
+    "動きが減って体が冷えやすい性質で、手足が冷たくなりやすい"
+  ];
+  const GAN_EXERCISE_UNDER_SENIOR = [
+    "体の大きな筋肉がこわばり、朝に体を伸ばしにくい",
+    "体がやわらかく伸びず、肩と首がこりやすい",
+    "活動の温かさが足りず、体を動かす気になかなか移れない",
+    "規則正しい動きが減り、体の温度が上がりにくい",
+    "体の芯を支える筋力が薄く、腰とお腹が揺れやすい",
+    "食後の散歩と体幹運動が減り、胃が重だるく芯が揺れやすい",
+    "息を長く使う時間が足りず、呼吸が浅くなりやすい",
+    "規則正しい動きが足りず、疲れやすく寝床で繊細になりやすい",
+    "腰と脚の筋力が薄く、坂や長い距離がつらく感じやすい",
+    "体を温める動きが足りず、手足が冷えて疲れやすい"
+  ];
+  const GAN_HABIT_SENIOR = [
+    "甲の日干には、朝の支度のあとに体をほぐす時間を決めておくと、一日が落ち着いて始まります。",
+    "乙の日干には、人を気づかう前に自分の体を休める時間を先に予定へ入れておくとよいでしょう。",
+    "丙の日干には、活動を午前中に集め、夕方は早めに切り上げて涼しく過ごすとよく合います。",
+    "丁の日干には、毎日同じ時刻に少しずつ体を動かすと、気持ちのリズムが整います。",
+    "戊の日干には、座り続けずに時々立ちあがって体を伸ばすことが向いています。",
+    "己の日干には、食後に少し体を動かす時間を決めておくと、胃が楽になります。",
+    "庚の日干には、無理なく続けられる範囲で毎日体を動かすことが呼吸を楽にします。",
+    "辛の日干には、静かな環境で好きな音楽に合わせて体を動かすと気持ちが整います。",
+    "壬の日干には、一人で静かに歩く時間を日課にすると、考えが軽く整理されます。",
+    "癸の日干には、体を冷やさない服装で、日中の温かい時間に体を動かすとよく合います。"
+  ];
+  const GAN_HABIT_SHORT_SENIOR_65 = [
+    "朝の支度のあとに体をほぐす時間",
+    "自分の休む時間を先に予定へ入れる",
+    "活動は午前中に、夕方は早めに切り上げる",
+    "毎日同じ時刻に少しずつ体を動かす",
+    "時々立ちあがって体を伸ばす",
+    "食後に少し体を動かす時間を決める",
+    "無理なく続けられる範囲で毎日動く",
+    "静かな音楽に合わせて体を動かす",
+    "一人で静かに歩く時間を日課にする",
+    "冷やさない服装で日中の温かい時間に動く"
+  ];
+  const GAN_HABIT_SHORT_SENIOR_75 = [
+    "朝の支度のあとに椅子で体をほぐす時間",
+    "自分の休む時間を先に予定へ入れる",
+    "活動は午前中に、夕方は早めに切り上げる",
+    "毎日同じ時刻に少しずつ体を動かす",
+    "時々立ちあがって体を伸ばす",
+    "食後に少し体を動かす時間を決める",
+    "息を切らさない範囲で毎日ゆっくり動く",
+    "静かな音楽に合わせて体を動かす",
+    "一人で静かにゆっくり歩く時間を日課にする",
+    "冷やさない服装で日中の温かい時間に動く"
+  ];
+  const STRENGTH_HABIT_SENIOR = {
+    身強: "気が強いほうなので、運動は短く分けて休み休み行い、休息は前もって時間を決めておく必要があります。",
+    中和: "気が均等なほうなので、無理のない範囲の散歩とストレッチを基本にするとよいでしょう。",
+    身弱: "気が弱いほうなので、強い運動は避け、ゆっくりした歩行とストレッチで回復を先に気にかけてください。"
+  };
+  /* ============================ 年齢区分（65歳・75歳の境界） ============================ */
+  function computeAgeInfo(dateStr, calendarType) {
+    var parsed = parseStrictDateString(dateStr);
+    if (!parsed) return { age: null, band: "adult" };
+    var solar = parsed;
+    if (calendarType === "lunar") {
+      var converted = solarFromLunarDate(parsed.y, parsed.m, parsed.d);
+      if (converted) solar = converted;
+    }
+    var age = ageFromParts(solar, todayPartsLocal());
+    var band = age >= 75 ? "75plus" : (age >= 65 ? "65to74" : "adult");
+    return { age: age, band: band };
+  }
+  const GAN_CHECK = [
+    "朝、水を一杯飲んで今日の優先順位を一つだけメモする",
+    "昼食のあと10分歩きながら肩と首をゆっくり伸ばす",
+    "寝る90分前に照明を落とし、温かいお湯で足を洗う",
+    "午後3時を過ぎたらカフェインの代わりに温かいお茶を一杯飲む",
+    "三食の時間を決め、夕食は寝る4時間前に終える",
+    "間食にさつまいもやかぼちゃを一切れ食べ、食後10分歩く",
+    "食事のたびに温かい水を一杯添え、深い吐く息を4回する",
+    "寝る30分前に画面を消し、寝室の表示灯を覆う",
+    "昼寝は20分以内に抑え、寝る2時間前は水を控えめにする",
+    "寝間着と布団を季節に合わせて替え、足を温かくする"
+  ];
+  const GAN_CHECK_OVER = [
+    "予定を一つずつ終え、合間に5分肩を伸ばす",
+    "昼食のあと10分歩きながら首と手首を伸ばす",
+    "寝る90分前に照明を落とし、足を温かくする",
+    "午後3時以降はカフェインを控え、寝室の表示灯を覆う",
+    "一時間ごとに立ち上がって3分歩き、食後10分歩く",
+    "食後10分歩き、満腹ならスプーンを置く",
+    "室内の湿度を50％前後に整え、深い吐く息を4回する",
+    "寝る30分前に画面を消し、遮光カーテンを閉める",
+    "昼寝は20分以内に抑え、寝る2時間前は水を控えめに",
+    "季節の布団に替え、靴下を用意して足を温かく"
+  ];
+  const GAN_CHECK_UNDER = [
+    "朝は温かいお粥・野菜を一皿とる",
+    "冷たいサラダの代わりにゆでた青菜・しょうがを添える",
+    "朝の日差しを15分浴び、軽い歩行を20分する",
+    "昼食のあと温かいお茶を一杯飲んで温かさを足す",
+    "決まった時間に温かい三食をゆっくりかんで食べる",
+    "間食の位置にさつまいも・かぼちゃを置き、ゆっくり食べる",
+    "食事のたびに汁物・温かい水を一杯添える",
+    "梨・大根・桔梗でかむ食感を満たし、ぬるい水を飲む",
+    "黒豆・わかめ・黒ごまを添え、水を少しずつこまめに飲む",
+    "冷たい乳製品の代わりに温めた牛乳・豆乳を飲む"
+  ];
+  const GAN_TIMING = [
+    "甲の日干は今月、予定を書き出して一つずつ片付けると負担が軽くなります。",
+    "乙の日干は今月、体をやわらかく伸ばす時間を先に予定表へ入れておくとよいでしょう。",
+    "丙の日干は今月、活動の熱を昼の予定に集め、夜は早めに切り上げてください。",
+    "丁の日干は今月、照明とカフェインを減らして夜の眠りを守ってください。",
+    "戊の日干は今月、食事と歩く時間を決めておくと体がぐっと軽くなります。",
+    "己の日干は今月、食後の散歩と温かい水の習慣を続けるとよいでしょう。",
+    "庚の日干は今月、室内の湿度と呼吸を気にかけると、体調が均等に保たれます。",
+    "辛の日干は今月、寝床の音と光を減らすことにまず力を注いでみてください。",
+    "壬の日干は今月、水を飲む量を分け、歩く時間を増やしてみてください。",
+    "癸の日干は今月、体を温める服装と早めの夕食を心がけてください。"
+  ];
+  const GAN_TIMING_SHORT = [
+    "予定を書き出して一つずつ片付ける",
+    "体をやわらかく伸ばす時間を先に取る",
+    "活動は昼に集め、夕方は早めに切り上げる",
+    "照明・カフェインを減らして夜の眠りを守る",
+    "食事と歩く時間を決めておく",
+    "食後の散歩と温かい水の習慣を続ける",
+    "室内の湿度と呼吸を気にかける",
+    "寝床の音と光を減らす",
+    "水を飲む量を分け、歩く時間を増やす",
+    "服装を温かく、夕食は早めに"
+  ];
+  const GAN_YEAR_2027 = [
+    "2027年の甲の日干は、新しい計画を立てつつ、予定は一週間単位に分けて無理なく始めてください。",
+    "2027年の乙の日干は、約束を減らし、一人で体を伸ばす時間を取るとよいでしょう。",
+    "2027年の丙の日干は、昼の活動量を午前中に集め、夜9時以降の予定は空けておいてください。",
+    "2027年の丁の日干は、夜の光とカフェインを減らし、静かな夜の習慣で眠りを守ってください。",
+    "2027年の戊の日干は、食事の時間を決め、歩く習慣を先に身につけると一年が楽に過ごせます。",
+    "2027年の己の日干は、間食を減らし、食後の散歩を予定表に書き込んでおくとよいでしょう。",
+    "2027年の庚の日干は、息を長く吐くことを心がけ、室内の空気を清潔に保つよう努めてください。",
+    "2027年の辛の日干は、寝床の環境を整え、寝る前の画面時間を減らしてみてください。",
+    "2027年の壬の日干は、昼寝を減らし、昼に日差しを浴びる時間を増やしてください。",
+    "2027年の癸の日干は、夕食を早めにとり、体を温かく保つことに集中してください。"
+  ];
+  const GAN_YEAR_2028 = [
+    "2028年の甲の日干は、2027年に立てた計画を磨き、こつこつ続けることに重きを置いてください。",
+    "2028年の乙の日干は、呼吸を深くし、季節の変化に応じた体調を細やかに見守ってください。",
+    "2028年の丙の日干は、活動を一日二回短く分け、夜の予定は最小限に抑えてください。",
+    "2028年の丁の日干は、寝る時間を一定に決め、昼に日差しを十分に浴びてみてください。",
+    "2028年の戊の日干は、食事量を少しずつ減らし、散歩のように体を動かす時間を増やしてください。",
+    "2028年の己の日干は、決まった時間に三食をとり、夜の間食を減らすよう努めてください。",
+    "2028年の庚の日干は、季節の変わり目の室内湿度と喉・肌の乾燥を先に気にかけるとよいでしょう。",
+    "2028年の辛の日干は、寝間着や布団を季節に合わせて替え、休息の時間を決めておいてください。",
+    "2028年の壬の日干は、水辺の散歩と軽い有酸素運動で体の巡りを助けてください。",
+    "2028年の癸の日干は、十分に休む時間を先に確保し、温かい食べ物中心にいただいてください。"
+  ];
+  const GAN_SLEEP_OVER = [
+    "明け方に頭が先に目覚める性質で、夜の予定が長引くほど眠りがさらに浅くなりやすい",
+    "小さな心配が枕元に上る性質で、寝る前の考えが整理されにくく眠りが浅くなりやすい",
+    "昼の熱が夜まで残る性質で、遅い時間まで明かりをつけていると眠りが遅くなりやすい",
+    "小さな光にも敏感な性質で、寝室の小さな表示灯までつけておくと眠りが浅くなりやすい",
+    "昼の考えが寝床までついてくる性質で、横になっても頭が重くなりやすい",
+    "夕食が遅くなると胃が重だるくなる性質で、胃が落ち着かない夜になりやすい",
+    "寝床が乾燥すると息が浅くなる性質で、部屋が乾くと眠りが途切れやすい",
+    "小さな音と明るい光に敏感な性質で、寝床が落ち着かないと眠りが浅くなりやすい",
+    "考えが波のように続く性質で、夜遅くまで頭が止まりにくい",
+    "夜の静かな感覚に敏感な性質で、足が冷えたり布団が薄かったりすると眠りが浅くなりやすい"
+  ];
+  const GAN_SLEEP_UNDER = [
+    "朝に体がうまく伸びず、伸びる力がないので昼に疲れやすい",
+    "体がやわらかくほぐれず、目が覚めてもすっきりしにくい",
+    "昼に受けた日差しが足りず、睡眠のリズムが整いにくい",
+    "気持ちが沈み、寝る時間がだんだん後ろにずれやすい",
+    "お腹と体が温まらず、夜に体がこわばりやすい",
+    "胃が空いて寝る前に間食を探し、眠りが浅くなりやすい",
+    "息が浅くなり、寝床の空気が乾いていると感じやすい",
+    "喉と鼻が乾き、寝床が落ち着かないと感じやすい",
+    "昼に歩く時間が減って夜の眠りが浅く、朝なかなか起きにくい",
+    "手足が冷たく、寝るまでに時間がかかりやすい"
+  ];
+  const GAN_FOOD_OVER = [
+    "先を急いで食事を早く済ませる性質で、朝食を抜くと胃が空っぽに感じやすい",
+    "やることが多くて冷たいもので済ませる性質で、胃が冷えやすい",
+    "活動が先走って熱く刺激の強いものを急いで食べる性質で、胃がほてりやすい",
+    "考えが長引いてコーヒーと甘いお菓子で食事を代わりにする性質で、夕食が軽くなりやすい",
+    "座る時間が長くて体がだるく、夕食が遅くなる性質で、夜遅くまで胃が重だるくなりやすい",
+    "間食が夕食まで続く性質で、胃がいつも満たされやすい",
+    "忙しいと乾いたものばかり食べて水を飲むのを忘れる性質で、喉と肌が乾きやすい",
+    "辛い味と揚げ物が食べたくなる性質で、胃が敏感になりやすい",
+    "汁物と塩辛いものに慣れやすい性質で、水を分けて飲まないと体が重く感じやすい",
+    "冷たい乳製品と冷たい飲み物を選ぶ性質で、胃が冷えやすい"
+  ];
+  const GAN_FOOD_UNDER = [
+    "朝に食べるものが足りず、午前の気力が上がりにくい",
+    "ゆでた青菜と温かい汁物が足りず、胃が空いていることが多い",
+    "体を温める食べ物が足りず、朝に胃が冷たく感じやすい",
+    "温かい一食が足りず、気力が沈んで夕方が物足りなく感じやすい",
+    "決まった時間の三食が乱れ、体の芯が整いにくい",
+    "根の野菜としっかりした一食が足りず、すぐにお腹が空きやすい",
+    "汁物と水分が足りず、口が渇いて食卓が乾きやすい",
+    "やさしい食材と温かい水が足りず、喉が渇いて胃が敏感になりやすい",
+    "黒い食材と水分が足りず、体が冷えて疲れやすい",
+    "温かい飲み物と水分が足りず、体が冷えて夜にお腹が空きやすい"
+  ];
+  const GAN_EXERCISE_OVER = [
+    "計画を立てて運動量を急に増やす性質で、首すじと肩がこりやすい",
+    "周りの世話を優先して自分の運動を後回しにする性質で、久しぶりの日に無理をしやすい",
+    "汗をかく活動が長引きやすい性質で、夜遅くまで体を温めやすい",
+    "集中して一つの運動に長く取り組む性質で、肩と首がこりやすい",
+    "座る時間が長くなりやすい性質で、体がだるく腰が重く感じやすい",
+    "食後も座りがちな性質で、胃が重だるく体が重くなりやすい",
+    "重りを挙げたり速度を出したりする運動に欲が出る性質で、肩と首がこりやすい",
+    "リズムに乗る運動に夢中になる性質で、夜遅くまで活動が続きやすい",
+    "考えが多くて動きが減る性質で、腰と膝がこわばりやすい",
+    "動きが減って体が冷えやすい性質で、手足が冷たくなりやすい"
+  ];
+  const GAN_EXERCISE_UNDER = [
+    "体の大きな筋肉がこわばり、朝に体を伸ばしにくい",
+    "体がやわらかく伸びず、肩と首がこりやすい",
+    "活動の温かさが足りず、少し汗ばむ動きになかなか移れない",
+    "規則正しいリズム運動が減り、体の温度が上がりにくい",
+    "体の芯を支える筋力が薄く、腰とお腹が揺れやすい",
+    "食後の散歩と体幹運動が減り、胃が重だるく芯が揺れやすい",
+    "息を長く使う有酸素運動が足りず、呼吸が浅くなりやすい",
+    "規則正しいリズム運動が足りず、疲れやすく寝床で繊細になりやすい",
+    "腰と脚の筋力が薄く、階段や坂がつらく感じやすい",
+    "体を温める動きが足りず、手足が冷えて疲れやすい"
+  ];
+  const GAN_REST_LENS = [
+    "甲（木）の日干は頭の中の計画が止まらないので",
+    "乙（木）の日干は人のことを先に気づかって自分の時間が後回しになるので",
+    "丙（火）の日干は休んでいる間も温度が冷めないので",
+    "丁（火）の日干は小さな音や光にも気持ちが揺れやすいので",
+    "戊（土）の日干は一度座ると体を起こしにくいので",
+    "己（土）の日干は休むたびに冷蔵庫を探しやすいので",
+    "庚（金）の日干は休みの日も整理整頓で体を使いやすいので",
+    "辛（金）の日干は空間が乱れていると気持ちが落ち着かないので",
+    "壬（水）の日干は一人で静かに過ごす時間がどうしても必要なので",
+    "癸（水）の日干は休んでいる間に体が冷えやすいので"
+  ];
+  const GAN_SLEEP_SUM_END = [
+    "やることを書き出して置くぶんだけ、明け方のすっきりした目覚めが戻ってきます。",
+    "心配を紙に移しておくぶんだけ、眠りが均等に訪れます。",
+    "夜の明かりを落とすぶんだけ、眠りの温度が安定します。",
+    "小さな光を覆うぶんだけ、眠りが深くなります。",
+    "寝る前に心配ごとを手放すぶんだけ、夜の眠りが軽くなります。",
+    "夕食を早めるぶんだけ、胃が楽になって眠りが深くなります。",
+    "息を長く吐くぶんだけ、寝床が穏やかになります。",
+    "光と音を減らすぶんだけ、眠りが静かになります。",
+    "水と思考を減らすぶんだけ、眠りが心地よくなります。",
+    "体を温かく包むぶんだけ、寝つくまでの時間が短くなります。"
+  ];
+  const GAN_FOOD_SUM_END = [
+    "朝の一食をとるぶんだけ、午前の気力が均等に上がってきます。",
+    "温かい青菜を一皿添えるだけで、胃が楽になります。",
+    "一口目を冷ます3分が、胃の熱を鎮めてくれます。",
+    "午後のカフェインを減らすぶんだけ、夜の眠りが穏やかになります。",
+    "三食の時間を守るだけで、体の芯が整います。",
+    "甘い間食をさつまいもやかぼちゃに替えるぶんだけ、お腹が満たされます。",
+    "食事のたびに水を一杯添えるぶんだけ、喉と肌が楽になります。",
+    "やさしい食材でかむ食感を満たすぶんだけ、胃が敏感になりません。",
+    "汁を半分残す習慣が、体を軽くします。",
+    "温かく温めた飲み物が、胃を楽にしてくれます。"
+  ];
+  const GAN_HABIT_SUM_END = [
+    "今日は予定の合間に肩を伸ばすことから始めてみてください。",
+    "今日は昼食のあと10分の散歩から始めてみてください。",
+    "今日は寝る90分前に照明を落とすことから始めてみてください。",
+    "今日は午後のカフェインの代わりに温かいお茶から始めてみてください。",
+    "今日は食後10分の歩行から始めてみてください。",
+    "今日は間食をさつまいもやかぼちゃに替えることから始めてみてください。",
+    "今日は深い吐く息を4回することから始めてみてください。",
+    "今日は寝る30分前に画面を消すことから始めてみてください。",
+    "今日は昼寝を20分以内に抑えることから始めてみてください。",
+    "今日は寝間着や布団を季節に合わせて替えることから始めてみてください。"
+  ];
+  const STRENGTH_SUMMARY = {
+    身強: "力がみなぎるぶん、{gan}の日干は忙しい月ほど回復時間を先に予定表に入れておくとよいでしょう。",
+    中和: "{gan}の日干は気が均等なほうなので、ふだんのリズムを保てば無理なく過ごせます。",
+    身弱: "予定が重なる月ほど、{gan}の日干は無理をせず回復時間を先に確保するとよいでしょう。"
+  };
+  const STRENGTH_TIMING = {
+    身強: "気が強いほうなので、忙しい月は予定を前もって減らしておくとよいでしょう。",
+    中和: "気が均等なほうなので、ふだんのリズムを保てば無理なく過ごせます。",
+    身弱: "気が弱いほうなので、予定が重なる月は回復時間を先に予定表に入れておいてください。"
+  };
+  const STRENGTH_SLEEP = {
+    身強: "気があふれやすいほうなので、寝床に入って20分以内に眠れなければ一度起きて静かに座り、また横になってください。",
+    中和: "気が均等なほうなので、寝る時間と起きる時間を毎日同じくらいにそろえると、睡眠のリズムが長く保たれます。",
+    身弱: "気が弱いほうなので、昼寝は15分以内に抑え、夜は早めに明かりを落として横になる時間を十分に確保してください。"
+  };
+  const STRENGTH_FOOD = {
+    身強: "気が強いほうなので、食事量が増えやすいです。器をワンサイズ小さくしてみてください。",
+    中和: "気が均等なほうなので、ふだんの食事リズムを保ちつつ、食べ過ぎた日の次の食事を軽めに調整してください。",
+    身弱: "気が弱いほうなので、食事を抜かず、たんぱく質のおかずを一品ずつ必ずとってください。"
+  };
+  const STRENGTH_HABIT = {
+    身強: "気が強いほうなので、運動は短く規則的に分けて行い、休息は前もって時間を決めておく必要があります。",
+    中和: "気が均等なほうなので、週3回の運動と一日一回の散歩を基本にするとよいでしょう。",
+    身弱: "気が弱いほうなので、高強度の運動より軽い歩行とストレッチで回復を先に気にかけてください。"
+  };
+  const MONTH_NOTE = [
+    "年始めなので、予定を大きく組まずに体のリズムを整える月です。",
+    "春の気が上がり始める時期なので、活動を少しずつ増やしていくのに良い月です。",
+    "新芽が芽吹く月なので、外の活動を増やしつつ、夜は早めに休んでください。",
+    "昼が長くなる月なので、散歩の時間を少しずつ延ばしてみると良いでしょう。",
+    "初夏の入り口なので、汗をかいたあとは水分と休憩を一緒に気にかけてください。",
+    "一年で最も活動が盛んな月なので、昼寝と早めの就寝を意識してください。",
+    "暑さが本格的になる月なので、予定を午前の活動に移し、午後はひと休みしてください。",
+    "残暑が残る月なので、冷たい飲み物より温かい水を気にかけるとよいでしょう。",
+    "初秋なので、朝晩の気温差に合わせて服を重ね着するとよい月です。",
+    "空気が乾き始める月なので、水分と室内の湿度に気を配ってください。",
+    "日が短くなる月なので、夕方の予定を減らし、家で休む時間を増やしてください。",
+    "一年を締めくくる月なので、たまった睡眠をまとめて取り戻そうとせず、規則正しく眠るようにしてください。"
+  ];
+
+  /* 月支（十二支）の季節の性質・日支（十二支）の位置の性質 */
+  const MJI_NOTE = [
+    "冬の真ん中にあたり、体を温めて守ることが何より大切な時期",
+    "晩冬にあたり、寒さが長く残って体がこわばりやすい時期",
+    "早春にあたり、気がようやく上がり始める時期",
+    "春の真ん中にあたり、活動を少しずつ増やしやすい時期",
+    "晩春にあたり、湿気が上がって体が重くなりやすい時期",
+    "初夏にあたり、熱気が上がり始める時期",
+    "真夏の入り口にあたり、活動の温度が最も高くなる時期",
+    "晩夏にあたり、暑さが残って食事のリズムが乱れやすい時期",
+    "初秋にあたり、朝晩の気温差が大きくなる時期",
+    "秋の真ん中にあたり、空気が乾きやすい時期",
+    "晩秋にあたり、日が短くなって夕方の予定を減らしやすい時期",
+    "初冬にあたり、夜が長くなって睡眠をゆっくり取りやすい時期"
+  ];
+  const DJI_NOTE = [
+    "夜の静けさが体に宿り、寝床の影響を受けやすい位置",
+    "どっしり支える性質が体の軸を整えてくれる位置",
+    "新しく伸びようとする性質が朝の気と通じ合う位置",
+    "やわらかく育つ性質が体のしなやかさを助けてくれる位置",
+    "いくつもの気が集まる性質で、体力が上下しやすい位置",
+    "炎のように立ち上る性質が活動の温度を高めてくれる位置",
+    "活動の気が体の真ん中にあり、昼のリズムが大切な位置",
+    "軸を整えてくれる性質で、食事の時間が体に大きく響く位置",
+    "整え研ぐ性質が、呼吸と肌の感覚を敏感にする位置",
+    "澄んで締めくくる性質で、寝床の環境が体に反映されやすい位置",
+    "しっかり守る性質が、夕方の体調を左右しやすい位置",
+    "深く流れる性質で、夜の休息とよく合う位置"
+  ];
+
+  const SLEEP_ME_SHORT = {
+    木: "やることを三つだけ書いて寝床に入る",
+    火: "寝る前の温かいシャワーで体温を下げる",
+    土: "週末も起きる時間を平日とそろえる",
+    金: "寝る前の30分は画面の代わりに静かな整理",
+    水: "足が冷えないよう靴下を用意する"
+  };
+
+  const FOOD_ME_SHORT = {
+    木: "食前に呼吸を整えてゆっくり食べる",
+    火: "食事中は画面を消し、熱いものは冷まして",
+    土: "食後10分歩き、満腹ならスプーンを置く",
+    金: "温かい食事中心、水は食事の合間に",
+    水: "夕食は早めに、朝は温かく"
+  };
+
+  /* ============================ 状態 ============================ */
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "クレジットカード";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  /* ============================ 共通関数 ============================ */
+  function escapeHtml(str) {
+    return String(str === undefined || str === null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "")
+      .replace(/\{name\}/g, vars.name || "")
+      .replace(/\{gender\}/g, vars.gender || "")
+      .replace(/\{ddi\}/g, vars.ddi || "")
+      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
+      .replace(/\{hourShort\}/g, vars.hourShort || "")
+      .replace(/\{ganLabel\}/g, vars.ganLabel || "")
+      .replace(/\{img\}/g, vars.img || "");
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  /* ============================ 入力検証（ニックネーム・生年月日・年齢） ============================ */
+  const NAME_MAX_LENGTH = 20;
+  const MIN_BIRTH_YEAR = 1900;
+  const MIN_BIRTH_DATE_STR = "1900-01-01";
+  const LUNAR_YEAR_MIN = 1900;
+  const LUNAR_YEAR_MAX = 2050;
+  const LUNAR_BASE_UTC = Date.UTC(1900, 0, 31); // 旧暦 1900-01-01 = 新暦 1900-01-31
+  const LUNAR_DATA = [0x830084bd,0x82c404ae,0x82c60a57,0x82fe554d,0xc2c40d26,0x82c60d95,0x83014655,0x82c4056a,0xc2c609ad,0x8300255d,0x82c404ae,0x83006a5b,0xc2c40a4d,0x82c40d25,0x83005da9,0x82c60b55,0xc2c4056a,0x83002ada,0x82c6095d,0x830074bb,0xc2c4049b,0x82c40a4b,0x83005b4b,0x82c406a9,0xc2c40ad4,0x83024bb5,0x82c402b6,0x82c6095b,0xc3002537,0x82c40497,0x82fe6656,0x82c40e4a,0xc2c60ea5,0x830156a9,0x82c605b5,0x82c402b6,0xc30138ae,0x82c4092e,0x83017c8d,0x82c40c95,0xc2c40d4a,0x83016d8a,0x82c60b69,0x82c6056d,0xc301425b,0x82c4025d,0x82c4092d,0x83002d2b,0xc2c40a95,0x83007d55,0x82c40b4a,0x82c60b55,0xc3015555,0x82c604db,0x82c4025b,0x83013857,0xc2c4052b,0x83008a9b,0x82c40695,0x82c406aa,0xc3006aea,0x82c60ab5,0x82c404b6,0x83004aae,0xc2c60a57,0x82c40527,0x82fe3726,0x82c60d95,0xc30076b5,0x82c4056a,0x82c609ad,0x830054dd,0xc2c404ae,0x82c40a4e,0x83004d4d,0x82c40d25,0xc3008d59,0x82c40b54,0x82c60d6a,0x8301695a,0xc2c6095b,0x82c4049b,0x83004a9b,0x82c40a4b,0xc300ab27,0x82c406a5,0x82c406d4,0x83026b75,0xc2c402b6,0x82c6095b,0x830054b7,0x82c40497,0xc2c4064b,0x82fe374a,0x82c60ea5,0x830086d9,0xc2c605ad,0x82c402b6,0x8300596e,0x82c4092e,0xc2c40c96,0x83004e95,0x82c40d4a,0x82c60da5,0xc3002755,0x82c4056c,0x83027abb,0x82c4025d,0xc2c4092d,0x83005cab,0x82c40a95,0x82c40b4a,0xc3013b4a,0x82c60b55,0x8300955d,0x82c404ba,0xc2c60a5b,0x83005557,0x82c4052b,0x82c40a95,0xc3004b95,0x82c406aa,0x82c60ad5,0x830026b5,0xc2c404b6,0x83006a6e,0x82c60a57,0x82c40527,0xc2fe56a6,0x82c60d93,0x82c405aa,0x83003b6a,0xc2c6096d,0x8300b4af,0x82c404ae,0x82c40a4d,0xc3016d0d,0x82c40d25,0x82c40d52,0x83005dd4,0xc2c60b6a,0x82c6096d,0x8300255b,0x82c4049b,0xc3007a57,0x82c40a4b,0x82c40b25,0x83015b25,0xc2c406d4,0x82c60ada,0x830138b6];
+  function lunarYearDays(v) { return (v >> 17) & 0x1FF; }
+  function lunarLeapMonth(v) { return (v >> 12) & 0xF; }
+  function lunarLeapDays(v) { return ((v >> 16) & 1) ? 30 : 29; }
+  function lunarMonthDays(v, m) { return ((v >> (12 - m)) & 1) ? 30 : 29; }
+
+  // 旧暦の年月日を新暦へ変換する。存在しない旧暦の日付は null を返す。
+  function solarFromLunarDate(lunarYear, lunarMonth, lunarDay) {
+    if (!(lunarYear >= LUNAR_YEAR_MIN && lunarYear <= LUNAR_YEAR_MAX)) return null;
+    if (!(lunarMonth >= 1 && lunarMonth <= 12) || !(lunarDay >= 1 && lunarDay <= 30)) return null;
+    const v = LUNAR_DATA[lunarYear - LUNAR_YEAR_MIN];
+    if (lunarDay > lunarMonthDays(v, lunarMonth)) return null;
+    let days = 0;
+    for (let yy = LUNAR_YEAR_MIN; yy < lunarYear; yy++) {
+      days += lunarYearDays(LUNAR_DATA[yy - LUNAR_YEAR_MIN]);
+    }
+    for (let mm = 1; mm < lunarMonth; mm++) {
+      days += lunarMonthDays(v, mm);
+    }
+    const lp = lunarLeapMonth(v);
+    if (lp > 0 && lp < lunarMonth) days += lunarLeapDays(v);
+    days += (lunarDay - 1);
+    const dt = new Date(LUNAR_BASE_UTC + days * 86400000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  // YYYY-MM-DD 形式を厳密に読み取る（存在確認は新暦・旧暦それぞれで別途行う）
+  function parseStrictDateString(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+    if (!m) return null;
+    const y = parseInt(m[1], 10);
+    const mo = parseInt(m[2], 10);
+    const d = parseInt(m[3], 10);
+    if (!(y >= 1 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  // 暦上の実在日かどうかを Date の往復確認で検証する（例：1990-02-30、1990-02-29、2020-04-31 は false）
+  function isRealSolarDate(parts) {
+    if (!parts || parts.y < 1 || parts.y > 9999) return false;
+    const dt = new Date(Date.UTC(parts.y, parts.m - 1, parts.d));
+    return dt.getUTCFullYear() === parts.y && dt.getUTCMonth() === parts.m - 1 && dt.getUTCDate() === parts.d;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function isoFromParts(parts) {
+    return parts.y + "-" + pad2(parts.m) + "-" + pad2(parts.d);
+  }
+
+  function todayPartsLocal() {
+    const now = new Date();
+    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  }
+
+  function ageFromParts(birth, today) {
+    let age = today.y - birth.y;
+    if (today.m < birth.m || (today.m === birth.m && today.d < birth.d)) age -= 1;
+    return age;
+  }
+
+  // ニックネーム・生年月日（新暦/旧暦）・年齢制限（満17歳以上）を検証する。
+  function validateIdentityInputs(nameRaw, calendarType, dateStr, genderRaw, hourRaw) {
+    const fieldErrors = { userName: "", birthDate: "", gender: "", calendarType: "", birthHour: "" };
+
+    const name = String(nameRaw || "").trim();
+    if (!name) {
+      fieldErrors.userName = "ニックネームが空欄です。お名前やニックネームをご入力ください（本名は必要ありません）。";
+    } else if (/[<>@]|script|javascript:|[^\s@]+@[^\s@]+\.[^\s@]+/i.test(name)) {
+      fieldErrors.userName = "ニックネームには <、>、@、script などの文字やメールアドレスは使えません。";
+    } else if (!/[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(name)) {
+      fieldErrors.userName = "お名前には文字を1文字以上含めてください。";
+    } else if (Array.from(name).length > NAME_MAX_LENGTH) {
+      fieldErrors.userName = "ニックネームは20文字以内でご入力ください。";
+    }
+
+    // 選択値（性別・新暦/旧暦・出生時刻）は許可された値のみ通す。
+    if (genderRaw !== "M" && genderRaw !== "F") {
+      fieldErrors.gender = "性別の選択値が正しくありません。もう一度お選びください。";
+    }
+    if (calendarType !== "solar" && calendarType !== "lunar") {
+      fieldErrors.calendarType = "新暦・旧暦の選択値が正しくありません。もう一度お選びください。";
+    }
+    var rawHourStr = String(hourRaw === undefined || hourRaw === null ? "" : hourRaw);
+    if (!(rawHourStr === "unknown" || /^(?:[0-9]|1[01])$/.test(rawHourStr))) {
+      fieldErrors.birthHour = "出生時刻の選択値が正しくありません。もう一度お選びください。";
+    }
+
+    const dateVal = String(dateStr || "").trim();
+    if (!dateVal) {
+      fieldErrors.birthDate = "生年月日が空欄です。ご生年月日をご入力ください。";
+    } else {
+      const parsed = parseStrictDateString(dateVal);
+      const isLunar = calendarType === "lunar";
+      let solar = null;
+      if (!parsed) {
+        fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。";
+      } else if (isLunar) {
+        // 旧暦は 1900〜2050 年の範囲と、実際に存在する月日（29日/30日まで）を確認する
+        if (parsed.y < MIN_BIRTH_YEAR) {
+          fieldErrors.birthDate = "1900年1月1日以降の日付をご入力ください。";
+        } else {
+          solar = solarFromLunarDate(parsed.y, parsed.m, parsed.d);
+          if (!solar) {
+            fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。（旧暦は1900年〜2050年の範囲でご入力いただけます）";
+          }
+        }
+      } else {
+        if (!isRealSolarDate(parsed)) {
+          fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。";
+        } else {
+          solar = parsed;
+        }
+      }
+
+      if (solar && !fieldErrors.birthDate) {
+        const solarStr = isoFromParts(solar);
+        const today = todayPartsLocal();
+        const todayStr = isoFromParts(today);
+        if (solarStr < MIN_BIRTH_DATE_STR) {
+          fieldErrors.birthDate = "1900年1月1日以降の日付をご入力ください。";
+        } else if (solarStr > todayStr) {
+          fieldErrors.birthDate = "未来の日付は選べません。生まれた日をご入力ください。";
+        } else if (ageFromParts(solar, today) < 17) {
+          fieldErrors.birthDate = "満17歳以上の方のみご利用いただけます。生年月日をもう一度ご確認ください。";
+        }
+      }
+    }
+
+    const errors = [];
+    ["userName", "birthDate", "gender", "calendarType", "birthHour"].forEach(function (k) {
+      if (fieldErrors[k]) errors.push(fieldErrors[k]);
+    });
+    return { ok: errors.length === 0, errors: errors, fieldErrors: fieldErrors };
+  }
+
+  function markInvalidFields(fieldErrors) {
+    const map = { userName: fieldErrors.userName, birthDate: fieldErrors.birthDate, gender: fieldErrors.gender, calendarType: fieldErrors.calendarType, birthHour: fieldErrors.birthHour };
+    Object.keys(map).forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (map[id]) el.classList.add("is-invalid");
+      else el.classList.remove("is-invalid");
+      if (map[id] && typeof el.setAttribute === "function") el.setAttribute("aria-invalid", "true");
+      else if (typeof el.removeAttribute === "function") el.removeAttribute("aria-invalid");
+    });
+  }
+
+  function showValidationErrors(errors) {
+    showValidation(errors.join("\n"));
+    const box = document.getElementById("validationAlertBox");
+    if (box && typeof box.scrollIntoView === "function") {
+      try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr) return false;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  function tenGod(dayGan, targetGan) {
+    const me = OHANG_BY_GAN[dayGan];
+    const tg = OHANG_BY_GAN[targetGan];
+    const same = (dayGan % 2) === (targetGan % 2);
+    if (tg === me) return same ? "比肩" : "劫財";
+    if (SAENG[me] === tg) return same ? "食神" : "傷官";
+    if (GEUK[me] === tg) return same ? "偏財" : "正財";
+    if (SAENG_BY[me] === tg) return same ? "偏印" : "正印";
+    if (GEUK_BY[me] === tg) return same ? "偏官" : "正官";
+    return "";
+  }
+
+  function computeSaju(dateStr, calendarType, hourVal) {
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const isHourUnknown = (hourVal === "unknown" || hourVal === "" || hourVal === undefined || hourVal === null);
+    let hourNum = 6;
+    if (!isHourUnknown) {
+      hourNum = parseInt(hourVal, 10);
+      if (isNaN(hourNum)) hourNum = 6;
+      hourNum = ((hourNum % 12) + 12) % 12;
+    }
+    const hGan = ((dGan % 5) * 2 + hourNum) % 10;
+
+    const stems = isHourUnknown ? [yGan, mGan, dGan] : [yGan, mGan, dGan, hGan];
+    const jis = isHourUnknown ? [yJi, mJi, dJi] : [yJi, mJi, dJi, hourNum];
+
+    const counts = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+    for (let i = 0; i < stems.length; i++) {
+      counts[OHANG_BY_GAN[stems[i]]] += 1;
+    }
+    for (let j = 0; j < jis.length; j++) {
+      counts[OHANG_BY_JI[jis[j]]] += 1;
+    }
+
+    const me = OHANG_BY_GAN[dGan];
+    const support = counts[me] + counts[SAENG_BY[me]];
+    const drain = counts[SAENG[me]] + counts[GEUK[me]] + counts[GEUK_BY[me]];
+    const strength = support > drain ? "身強" : (drain > support ? "身弱" : "中和");
+
+    let maxEl = "木";
+    let minEl = "木";
+    for (let k = 0; k < OHANG_ORDER.length; k++) {
+      const el = OHANG_ORDER[k];
+      if (counts[el] > counts[maxEl]) maxEl = el;
+      if (counts[el] < counts[minEl]) minEl = el;
+    }
+    const maxCount = counts[maxEl];
+    const minCount = counts[minEl];
+    const isEven = (maxCount === minCount);
+    if (isEven) { maxEl = "木"; minEl = "木"; }
+
+    return {
+      y: y, m: m, d: d,
+      yGan: yGan, yJi: yJi, mGan: mGan, mJi: mJi, dGan: dGan, dJi: dJi,
+      hGan: hGan, hourNum: hourNum, isHourUnknown: isHourUnknown,
+      stems: stems, jis: jis,
+      counts: counts, me: me, strength: strength,
+      support: support, drain: drain,
+      maxEl: maxEl, minEl: minEl, maxCount: maxCount, minCount: minCount, isEven: isEven,
+      letters: stems.length + jis.length,
+      ddi: DDI_NAME[yJi],
+      dayGanJi: KAN[dGan] + SHI[dJi],
+      dayGanJiFull: KAN[dGan] + SHI[dJi] + "（" + KAN_KANA[dGan] + "・" + SHI_KANA[dJi] + "）"
+    };
+  }
+
+  function monthPillar(year, month) {
+    const yGan = ((year - 4) % 10 + 10) % 10;
+    const mJi = month % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (month >= 2) ? (month - 2) : (month + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    return { gan: mGan, ji: mJi };
+  }
+
+  function pickSpaced(sorted, count, accept, excludeAbs) {
+    const picked = [];
+    const blocked = (excludeAbs || []).slice();
+    const usedAbs = [];
+    for (let i = 0; i < sorted.length && picked.length < count; i++) {
+      const m = sorted[i];
+      if (!accept(m)) continue;
+      const abs = m.year * 12 + m.month;
+      if (blocked.indexOf(abs) !== -1) continue;
+      let tooClose = false;
+      for (let k = 0; k < usedAbs.length; k++) {
+        if (Math.abs(usedAbs[k] - abs) < 2) { tooClose = true; break; }
+      }
+      if (tooClose) continue;
+      picked.push(m);
+      usedAbs.push(abs);
+    }
+    if (picked.length < count) {
+      for (let i = 0; i < sorted.length && picked.length < count; i++) {
+        const m = sorted[i];
+        if (!accept(m)) continue;
+        if (picked.indexOf(m) !== -1) continue;
+        const abs = m.year * 12 + m.month;
+        if (blocked.indexOf(abs) !== -1) continue;
+        picked.push(m);
+      }
+    }
+    picked.sort(function (a, b) { return (a.year - b.year) || (a.month - b.month); });
+    return picked;
+  }
+
+  function ohangRelation(me, el) {
+    if (el === me) return "比劫";
+    if (SAENG[me] === el) return "食傷";
+    if (GEUK[me] === el) return "財星";
+    if (GEUK_BY[me] === el) return "官星";
+    return "印星";
+  }
+
+  function buildHealthTiming(saju) {
+    const maxEl = saju.maxEl;
+    const minEl = saju.minEl;
+    const dGan = saju.dGan;
+    const strength = saju.strength;
+    const ganLabel = GAN_LABEL[dGan];
+    const subj = ganLabel + "の日干";
+    const months = [];
+    for (let mm = 1; mm <= 12; mm++) {
+      const mp = monthPillar(2027, mm);
+      const e1 = OHANG_BY_GAN[mp.gan];
+      const e2 = OHANG_BY_JI[mp.ji];
+      let cautionScore = 0;
+      let recoveryScore = 0;
+      if (e1 === maxEl) cautionScore += 2;
+      if (e2 === maxEl) cautionScore += 2;
+      if (e1 === minEl) recoveryScore += 2;
+      if (e2 === minEl) recoveryScore += 2;
+      if (e1 === saju.me) cautionScore += 0.5;
+      if (e2 === saju.me) cautionScore += 0.5;
+      months.push({ year: 2027, month: mm, gan: mp.gan, ji: mp.ji, e1: e1, e2: e2, cautionScore: cautionScore, recoveryScore: recoveryScore });
+    }
+
+    const cautionSorted = months.slice().sort(function (a, b) {
+      return (b.cautionScore - a.cautionScore) || (a.month - b.month);
+    });
+    const recoverySorted = months.slice().sort(function (a, b) {
+      return (b.recoveryScore - a.recoveryScore) || (a.month - b.month);
+    });
+
+    const caution = pickSpaced(cautionSorted, 3, function (m) { return m.cautionScore >= 2; }, []);
+    const cautionAbs = caution.map(function (m) { return m.year * 12 + m.month; });
+    const recovery = pickSpaced(recoverySorted, 2, function (m) { return m.recoveryScore >= 2; }, cautionAbs);
+
+    function whenLabel(m) {
+      return m.year + "年" + m.month + "月";
+    }
+    function label(m) {
+      return whenLabel(m) + "（" + KAN[m.gan] + SHI[m.ji] + "月）";
+    }
+
+    const cautionRows = caution.map(function (m) {
+      return {
+        kind: "caution",
+        label: label(m),
+        when: whenLabel(m),
+        text: whenLabel(m) + "は、" + subj + "に" + OHANG_KR[maxEl] + "の気が加わる月で、" + GAN_MONTH_CAUTION[dGan] + "ので、" + CAUTION_ADVICE[maxEl] + " " + MONTH_NOTE[m.month - 1],
+        sortKey: m.year * 12 + m.month
+      };
+    });
+    const recoveryRows = recovery.map(function (m) {
+      return {
+        kind: "good",
+        label: label(m),
+        when: whenLabel(m),
+        text: whenLabel(m) + "は、" + subj + "に" + OHANG_KR[minEl] + "の気が入ってくる月で、" + GAN_MONTH_RECOVERY[dGan] + "ので、" + RECOVERY_ADVICE[minEl] + " " + MONTH_NOTE[m.month - 1],
+        sortKey: m.year * 12 + m.month
+      };
+    });
+    const allRows = cautionRows.concat(recoveryRows).sort(function (a, b) {
+      return a.sortKey - b.sortKey;
+    });
+
+    function yearReading(year) {
+      const yGan = ((year - 4) % 10 + 10) % 10;
+      const yJi = ((year - 4) % 12 + 12) % 12;
+      const e1 = OHANG_BY_GAN[yGan];
+      const e2 = OHANG_BY_JI[yJi];
+      const godGan = tenGod(dGan, yGan);
+      const godJi = tenGod(dGan, JI_MAIN_GAN[yJi]);
+      const is27 = (year === 2027);
+      let s;
+      if (is27) {
+        s = "2027年の丁未（ひのえ・ひつじ）年は火と土の年です。年の天干の丁（ひのえ）火は" + ganLabel + "の日干にとって" + godGan + "にあたり、年の地支の未（ひつじ）土は" + godJi + "として入ってきます。";
+      } else {
+        s = "2028年の戊申（つちのえ・さる）年は土と金の年です。年の天干の戊（つちのえ）土は" + ganLabel + "の日干にとって" + godGan + "にあたり、年の地支の申（さる）金は" + godJi + "として入ってきます。";
+      }
+      if (saju.isEven) {
+        s += is27
+          ? "五行が均等に散らばった分布なので、" + subj + "は2027年は睡眠・食事の時間を一定に保つだけで、大きく揺らがずに過ごせます。"
+          : "五行が均等に散らばった分布なので、" + subj + "は2028年は、2027年に作った生活時間表をそのまま続け、季節の変化に合わせて服装だけ調整するとよいでしょう。";
+      } else {
+        const hasMax = (e1 === maxEl || e2 === maxEl);
+        const hasMin = (e1 === minEl || e2 === minEl);
+        if (hasMax && hasMin) {
+          s += is27
+            ? "厚い" + OHANG_KR[maxEl] + "の気と薄い" + OHANG_KR[minEl] + "の気が2027年の一年に一緒に動くので、" + subj + "は上半期に厚いほうをゆるめることに集中し、下半期に薄いほうを足す習慣をつけましょう。"
+            : "2028年は厚い" + OHANG_KR[maxEl] + "の気と薄い" + OHANG_KR[minEl] + "の気が並んで入ってくるので、" + subj + "は厚いほうは活動量で流し、薄いほうは夜の習慣で満たしてみてください。";
+        } else if (hasMax) {
+          s += is27
+            ? "厚い" + OHANG_KR[maxEl] + "の気が年の流れで再び加わるので、" + subj + "は活動量を調整し、回復時間を先に予定表に入れておくとよいでしょう。"
+            : "再び厚い" + OHANG_KR[maxEl] + "の気が加わる年なので、" + subj + "はこれまでの回復リズムをそのまま続け、新しい予定は一つずつだけ増やしてください。";
+        } else if (hasMin) {
+          s += is27
+            ? "薄い" + OHANG_KR[minEl] + "の気が年の流れで満たされるので、" + subj + "は足りないリズムを補うのに良い年です。"
+            : "薄い" + OHANG_KR[minEl] + "の気が2028年も続けて満たされるので、" + subj + "は昨年始めた補う習慣をもう一段しっかりさせるとよいでしょう。";
+        } else {
+          s += is27
+            ? "厚い気も薄い気も大きく加わる年ではないので、" + subj + "はふだんのリズムを保つのに向いています。"
+            : "2028年は厚いほうも薄いほうも大きく揺れないので、" + subj + "は今の睡眠・食事の時間表をそのまま保つのが一番です。";
+        }
+      }
+      s += " " + (is27 ? GAN_YEAR_2027[dGan] : GAN_YEAR_2028[dGan]);
+      return s;
+    }
+
+    const cautionWhens = cautionRows.map(function (r) { return r.when; }).join("・");
+    const recoveryWhens = recoveryRows.map(function (r) { return r.when; }).join("・");
+
+    return {
+      rows: allRows,
+      cautionRows: cautionRows,
+      recoveryRows: recoveryRows,
+      yearText: yearReading(2027) + " " + yearReading(2028),
+      sheetTiming: "気をつけたい時期：" + cautionWhens + " / 回復：" + recoveryWhens,
+      pdfTiming: allRows.map(function (r) {
+        return r.label + " — " + (r.kind === "caution" ? "体調管理を優先したい時期：" : "回復に向く時期：") + r.text;
+      }),
+      summaryTiming: "ひとこと要約：" + ganLabel + "の日干にとって、" + cautionWhens +
+        "は予定を減らして回復を先に整えたい時期で、" + recoveryWhens +
+        "は薄い気を満たすのに良い時期です。" + ganLabel + "の日干（" + strength + "）は「" + GAN_TIMING_SHORT[dGan] + "」に重きを置いてください。 " + STRENGTH_SUMMARY[strength].replace("{gan}", ganLabel)
+    };
+  }
+
+  function buildHealthReport(name, genderCode, gender, calendarType, calendarLabel, dateStr, hourVal) {
+    const saju = computeSaju(dateStr, calendarType, hourVal);
+    const ageInfo = computeAgeInfo(dateStr, calendarType);
+    const seniorBand = ageInfo.band; // "adult" (<65) | "65to74" | "75plus"
+    const me = saju.me;
+    const strength = saju.strength;
+    const maxEl = saju.maxEl;
+    const minEl = saju.minEl;
+    const dGan = saju.dGan;
+    const ganLabel = GAN_LABEL[dGan];
+    const ganImg = GAN_IMG[dGan];
+    const subj = ganLabel + "の日干";
+    const relMax = ohangRelation(me, maxEl);
+    const relMin = ohangRelation(me, minEl);
+
+    const hourText = saju.isHourUnknown
+      ? "生まれた時間：不明（三柱で読み解く）"
+      : "生まれた時間：" + JIJI[saju.hourNum] + "の刻基準";
+    const hourShort = saju.isHourUnknown ? "時刻不明" : (SHI[saju.hourNum] + "の刻の時柱");
+    const birthDisplay = calendarLabel + " " + formatDateJa(dateStr);
+
+    const sajuText = "年 " + CHEONGAN[saju.yGan] + JIJI[saju.yJi] +
+      "・月 " + CHEONGAN[saju.mGan] + JIJI[saju.mJi] +
+      "・日 " + saju.dayGanJiFull +
+      "・日干 " + OHANG_KR[me] +
+      "・" + calendarLabel + "・性別 " + gender + "（" + hourText + "）";
+
+    const countsLine = "木 " + saju.counts["木"] + "・火 " + saju.counts["火"] + "・土 " + saju.counts["土"] +
+      "・金 " + saju.counts["金"] + "・水 " + saju.counts["水"];
+
+    const tplVars = {
+      name: name, gender: gender, ddi: saju.ddi, dayGanJi: saju.dayGanJi, hourShort: hourShort,
+      ganLabel: ganLabel, img: ganImg
+    };
+    const openerIdx = (saju.yJi + saju.m + saju.d + (saju.isHourUnknown ? 2 : saju.hourNum) + (genderCode === "M" ? 1 : 0)) % PREVIEW_OPENERS.length;
+    const detailIdx = (saju.dGan + saju.mJi + saju.dJi + (saju.isHourUnknown ? 1 : saju.hourNum)) % PREVIEW_DETAILS.length;
+    const previewSummaryLine = applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " + PREVIEW_DETAILS[detailIdx];
+
+    /* 1. 生まれ持った五行バランス */
+    const spread = saju.maxCount - saju.minCount;
+    const shapeText = spread >= 3 ? "偏りの大きい分布" : (spread <= 1 ? "よく散らばった分布" : "やや偏った分布");
+    const branchSentence = "生まれた月の地支は" + JIJI[saju.mJi] + "で、" + MJI_NOTE[saju.mJi] + "です。日支は" + JIJI[saju.dJi] + "で、" + DJI_NOTE[saju.dJi] + "です。";
+    let detailBalance;
+    let summaryBalance;
+    if (saju.isEven) {
+      detailBalance =
+        "命式" + saju.letters + "文字の五行の分布は「" + countsLine + "」で、すべて同じ数です。日干は" + ganLabel + "で、" + ganImg + "にたとえられる性質です。日干を助ける気が" + saju.support + "個、消耗させる気が" + saju.drain + "個で" + strength + "の傾向があり、" + GAN_EVEN_LENS[dGan] + " " + branchSentence + " " + BALANCED_TEXT;
+      summaryBalance = "ひとこと要約：" + ganLabel + "の日干（" + ganImg + "、" + strength + "）・五行 " + countsLine + " — すべての五行が均等にそろった調和型で、" + GAN_SUM_BALANCE_TAIL[dGan];
+    } else {
+      detailBalance =
+        "命式" + saju.letters + "文字（生まれた時間が不明の場合は六文字）を五行に分けると「" + countsLine + "」で、日干は" + ganLabel + "、" + ganImg + "にたとえられる性質です。" +
+        ganLabel + "の日干を助ける気は" + saju.support + "個、消耗させる気は" + saju.drain + "個で" + strength + "の傾向があり、" + (seniorBand === "adult" ? GAN_STRENGTH_LENS[dGan] : GAN_STRENGTH_LENS_SENIOR[dGan]) + " " +
+        "最も厚い気と最も薄い気の差は" + spread + "個で「" + shapeText + "」であり、" + GAN_SPREAD_LENS[dGan] + " " +
+        branchSentence + " " +
+        subj + "は、最も厚い" + OHANG_KR[maxEl] + "の気が加わると" + GAN_REL_OVER[dGan][relMax] + "ので、" + OVER_ADVICE[maxEl] + " " +
+        "反対に最も薄い" + OHANG_KR[minEl] + "の気が足りないと、" + subj + "は" + GAN_REL_UNDER[dGan][relMin] + "ので、" + UNDER_ADVICE[minEl];
+      const balanceCore = ganLabel + "の日干（" + ganImg + "、" + strength + "）・五行 " + countsLine + " — " +
+        OHANG_KR[maxEl] + "の気（" + relMax + "）が最も厚く、" + OHANG_KR[minEl] + "の気（" + relMin + "）が最も薄いです。";
+      summaryBalance = (strength === "身弱")
+        ? "ひとこと要約：まず" + GAN_SUM_BALANCE_TAIL[dGan] + " " + balanceCore
+        : "ひとこと要約：" + balanceCore + " " + GAN_SUM_BALANCE_TAIL[dGan];
+    }
+
+    const ohangChips = OHANG_ORDER.map(function (el) {
+      const c = saju.counts[el];
+      let cls = "balance-chip";
+      if (!saju.isEven) {
+        if (el === maxEl) cls += " is-strong";
+        else if (el === minEl) cls += " is-weak";
+      }
+      return { el: el, count: c, cls: cls, text: OHANG_KR[el] + " " + c };
+    });
+
+    /* 2. 気をつけたい時期 */
+    const timing = buildHealthTiming(saju);
+    const detailTiming = "気をつけたい時期と回復に良い時期は、2027年丁未年の月運（月）の五行が、自分の命式で最も厚い気・最も薄い気と重なる月を基準にまとめました。2028年戊申年は、年運（年）の流れを" + ganLabel + "の日干に合わせて別に読み解いています。黄色い枠は体調管理を優先したい月、緑の枠は薄い気を満たすのに良い月です。" + GAN_TIMING_NOTE[dGan];
+
+    /* 3. 睡眠 */
+    let detailSleep;
+    let summarySleep;
+    if (saju.isEven) {
+      detailSleep = "五行が均等にそろっているので、" + subj + "は季節の変化に適応する力が比較的あるほうです。 " +
+        "もう一つ、" + subj + "の寝る前の習慣は、" + SLEEP_ME[me] + " " + GAN_SLEEP[dGan] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_SLEEP[strength];
+      summarySleep = "ひとこと要約：睡眠習慣は「" + SLEEP_ME_SHORT[me] + "」と「" + GAN_SLEEP_SHORT[dGan] + "」の二つを一緒に整えるのがポイントです — " + GAN_SLEEP_SUM_END[dGan];
+    } else {
+      detailSleep = GAN_SLEEP[dGan] + " " +
+        subj + "は、最も厚い" + OHANG_KR[maxEl] + "の気が加わると" + GAN_SLEEP_OVER[dGan] + "ので、" + SLEEP_OVER_ADVICE[maxEl] + " " +
+        "反対に最も薄い" + OHANG_KR[minEl] + "の気が足りないと、" + subj + "は" + GAN_SLEEP_UNDER[dGan] + "ので、" + SLEEP_UNDER_ADVICE[minEl] + " " +
+        "もう一つ、" + subj + "の寝る前の習慣は、" + SLEEP_ME[me] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_SLEEP[strength];
+      summarySleep = "ひとこと要約：睡眠習慣は「" + SLEEP_SHORT[maxEl] + "」「" + SLEEP_UNDER_SHORT[minEl] + "」「" + GAN_SLEEP_SHORT[dGan] + "」の三つを一緒に整えるのがポイントです — " + GAN_SLEEP_SUM_END[dGan];
+    }
+
+    /* 4. 食習慣 */
+    let foodExtra = "";
+    if (saju.counts["土"] === 0) foodExtra = " 特に" + subj + "の命式は土の気が0で表れておらず、三食の時間を一定に決めておくことが食習慣の要です。";
+    else if (saju.counts["土"] >= 3) foodExtra = " 特に" + subj + "の命式は土の気が厚いほうなので、食事量と食事の時間が乱れないようにすることが何より大切です。";
+    let detailFood;
+    let summaryFood;
+    if (saju.isEven) {
+      detailFood = "もう一つ、" + subj + "の食事の習慣は、" + FOOD_ME[me] + foodExtra + " " + GAN_FOOD[dGan] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_FOOD[strength];
+      summaryFood = "ひとこと要約：食習慣は「" + FOOD_ME_SHORT[me] + "」「" + GAN_FOOD_SHORT[dGan] + "」の二つを一緒に整えるのがポイントです — " + GAN_FOOD_SUM_END[dGan];
+    } else {
+      detailFood = subj + "は、最も厚い" + OHANG_KR[maxEl] + "の気が加わると" + GAN_FOOD_OVER[dGan] + "ので、" + FOOD_OVER_ADVICE[maxEl] + " " +
+        "反対に最も薄い" + OHANG_KR[minEl] + "の気が足りないと、" + subj + "は" + GAN_FOOD_UNDER[dGan] + "ので、" + FOOD_UNDER_ADVICE[minEl] + " " +
+        "もう一つ、" + subj + "の食事の習慣は、" + FOOD_ME[me] + foodExtra + " " + GAN_FOOD[dGan] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_FOOD[strength];
+      summaryFood = "ひとこと要約：食習慣は「" + FOOD_SHORT[maxEl] + "」「" + FOOD_UNDER_SHORT[minEl] + "」「" + GAN_FOOD_SHORT[dGan] + "」の三つを一緒に整えるのがポイントです — " + GAN_FOOD_SUM_END[dGan];
+    }
+
+    /* 5. 運動・休息 + 実践3つ */
+    let detailHabit;
+    let summaryHabit;
+    let checklist;
+    let sheetChecklist;
+    let seniorSheetHabit = null;
+    if (seniorBand !== "adult") {
+      const isSenior75 = (seniorBand === "75plus");
+      const seniorMoveBase = isSenior75
+        ? "いずれも、平坦な道をゆっくり歩くこと、壁を使ったやさしいストレッチ、椅子につかまってゆっくり立ち座りを基本に、無理のない範囲で行ってください。"
+        : "";
+      const seniorMoveText = isSenior75
+        ? "運動は無理をせず、次の三つを目安にしてください。\n10〜15分程度の平坦な道でのゆっくり散歩\n5分の壁ストレッチ\n椅子につかまって5〜8回の立ち座り\n" + seniorMoveBase
+        : "運動は無理をせず、椅子につかまってゆっくり立ち座り、平坦な道をゆっくり歩くこと、壁を使ったやさしいストレッチを目安にしてください。";
+      const seniorSafetyNote = isSenior75 ? "\n痛みやめまいを感じたらすぐ中止し、医師にご相談ください。" : "";
+      const seniorExerciseReason = saju.isEven
+        ? "最も薄い" + OHANG_KR[minEl] + "の気が足りないと" + GAN_EXERCISE_UNDER_SENIOR[dGan]
+        : "最も厚い" + OHANG_KR[maxEl] + "の気が加わると" + GAN_EXERCISE_OVER_SENIOR[dGan] + "ので、反対に最も薄い" + OHANG_KR[minEl] + "の気が足りないと、" + subj + "は" + GAN_EXERCISE_UNDER_SENIOR[dGan];
+      const seniorCountWord = isSenior75 ? "5〜8回" : "5〜10回";
+      const seniorWalkMinutes = isSenior75 ? "10〜15分程度" : "15〜20分程度";
+      detailHabit = subj + "は、" + seniorExerciseReason + "ので、" + seniorMoveText + seniorSafetyNote + " " +
+        GAN_REST_LENS[dGan] + "、" + REST_ADVICE[maxEl] + " " +
+        GAN_HABIT_SENIOR[dGan] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_HABIT_SENIOR[strength];
+      const seniorShortExercise = isSenior75
+        ? "椅子につかまってゆっくり立ち座り（5〜8回）・平坦な道をゆっくり歩く（10〜15分程度）・壁を使ったやさしいストレッチ（5分）"
+        : "椅子につかまってゆっくり立ち座り・平坦な道をゆっくり歩く・壁を使ったやさしいストレッチ";
+      const seniorShortLens = isSenior75 ? GAN_HABIT_SHORT_SENIOR_75[dGan] : GAN_HABIT_SHORT_SENIOR_65[dGan];
+      const seniorSheetExercise = isSenior75
+        ? "10〜15分程度の平坦な道でのゆっくり散歩 · 5分の壁ストレッチ · 椅子につかまって5〜8回の立ち座り"
+        : "椅子につかまってゆっくり立ち座り · 平坦な道をゆっくり歩く · 壁を使ったやさしいストレッチ";
+      summaryHabit = "ひとこと要約：運動は「" + seniorShortExercise + "」、休息は「" + REST_SHORT[maxEl] + "」、そして「" + seniorShortLens + "」まで一緒に整えて — " + GAN_HABIT_SUM_END[dGan];
+      checklist = [
+        "今日からできること①（" + GAN_BEST_TIME[dGan] + "）椅子につかまってゆっくり立ち座りを" + seniorCountWord + " — 脚と腰をやさしく支えます。",
+        "今日からできること②（" + GAN_BEST_TIME[dGan] + "）平坦な道をゆっくり歩く（" + seniorWalkMinutes + "） — 呼吸を整えながら無理のない範囲で歩きます。",
+        "今日からできること③ 壁を使ったやさしいストレッチを5分 — " + ganLabel + "の日干の一日をやさしく開く習慣"
+      ];
+      sheetChecklist = [
+        "① " + GAN_BEST_TIME[dGan] + "｜椅子につかまってゆっくり立ち座り（" + seniorCountWord + "）",
+        "② " + GAN_BEST_TIME[dGan] + "｜平坦な道をゆっくり歩く（" + seniorWalkMinutes + "）",
+        "③ 壁を使ったやさしいストレッチ（5分・一日をやさしく開く習慣）"
+      ];
+      seniorSheetHabit = "<strong>運動・休息の習慣：</strong> " + seniorSheetExercise + " · " + REST_SHORT[maxEl] +
+        " · " + ganLabel + " — " + seniorShortLens +
+        '<ul class="one-sheet-sublist">' + sheetChecklist.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>";
+    } else if (saju.isEven) {
+      detailHabit = subj + "は、最も薄い" + OHANG_KR[minEl] + "の気が足りないと" + GAN_EXERCISE_UNDER[dGan] + "ので、" + EXERCISE_UNDER_ADVICE[minEl] + " " +
+        GAN_REST_LENS[dGan] + "、" + REST_ADVICE[maxEl] + " " +
+        GAN_HABIT[dGan] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_HABIT[strength];
+      summaryHabit = "ひとこと要約：運動は「" + EXERCISE_SHORT[minEl] + "」、休息は「" + REST_SHORT[maxEl] + "」、そして「" + GAN_HABIT_SHORT[dGan] + "」まで一緒に整えて — " + GAN_HABIT_SUM_END[dGan];
+      checklist = [
+        "今日からできること①（" + GAN_BEST_TIME[dGan] + "）" + GAN_CHECK_UNDER[dGan] + " — 薄い" + OHANG_SHORT[minEl] + "の気を足します。",
+        "今日からできること②（" + GAN_BEST_TIME[dGan] + "）" + GAN_CHECK[dGan] + " — " + ganLabel + "の日干（" + strength + "）のリズムを守ります。",
+        "今日からできること③ 朝起きてから水を一杯と5分のストレッチ — " + ganLabel + "の日干の一日を開く習慣"
+      ];
+      sheetChecklist = [
+        "① " + GAN_BEST_TIME[dGan] + "｜" + GAN_CHECK_UNDER[dGan] + "（薄い" + OHANG_SHORT[minEl] + "を足す）",
+        "② " + GAN_BEST_TIME[dGan] + "｜" + GAN_CHECK[dGan] + "（" + ganLabel + "のリズムを守る）",
+        "③ 朝起きてから水を一杯と5分のストレッチ（一日を開く習慣）"
+      ];
+    } else {
+      detailHabit = subj + "は、最も厚い" + OHANG_KR[maxEl] + "の気が加わると" + GAN_EXERCISE_OVER[dGan] + "ので、" + EXERCISE_OVER_ADVICE[maxEl] + " " +
+        "反対に最も薄い" + OHANG_KR[minEl] + "の気が足りないと、" + subj + "は" + GAN_EXERCISE_UNDER[dGan] + "ので、" + EXERCISE_UNDER_ADVICE[minEl] + " " +
+        GAN_REST_LENS[dGan] + "、" + REST_ADVICE[maxEl] + " " +
+        GAN_HABIT[dGan] + " " +
+        "気の強弱を見ると、" + subj + "は" + STRENGTH_HABIT[strength];
+      summaryHabit = "ひとこと要約：運動は「" + EXERCISE_SHORT[maxEl] + "」、休息は「" + REST_SHORT[maxEl] + "」、そして「" + GAN_HABIT_SHORT[dGan] + "」まで一緒に整えて — " + GAN_HABIT_SUM_END[dGan];
+      checklist = [
+        "今日からできること①（" + GAN_BEST_TIME[dGan] + "）" + GAN_CHECK_OVER[dGan] + " — 厚い" + OHANG_SHORT[maxEl] + "の気をゆるめます。",
+        "今日からできること②（" + GAN_BEST_TIME[dGan] + "）" + GAN_CHECK_UNDER[dGan] + " — 薄い" + OHANG_SHORT[minEl] + "の気を足します。",
+        "今日からできること③ " + GAN_CHECK[dGan] + " — " + ganLabel + "の日干（" + strength + "）のリズムを守ります。"
+      ];
+      sheetChecklist = [
+        "① " + GAN_BEST_TIME[dGan] + "｜" + GAN_CHECK_OVER[dGan] + "（厚い" + OHANG_SHORT[maxEl] + "をゆるめる）",
+        "② " + GAN_BEST_TIME[dGan] + "｜" + GAN_CHECK_UNDER[dGan] + "（薄い" + OHANG_SHORT[minEl] + "を足す）",
+        "③ " + GAN_CHECK[dGan] + "（" + ganLabel + "のリズムを守る）"
+      ];
+    }
+
+    const sheetHabit = seniorSheetHabit !== null
+      ? seniorSheetHabit
+      : "<strong>運動・休息の習慣：</strong> " + (saju.isEven ? EXERCISE_SHORT[minEl] : EXERCISE_SHORT[maxEl]) + " · " + REST_SHORT[maxEl] +
+        " · " + ganLabel + " — " + GAN_HABIT_SHORT[dGan] +
+        '<ul class="one-sheet-sublist">' + sheetChecklist.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>";
+
+    const pdfBalance = saju.isEven
+      ? "五行分布 " + countsLine + " · " + ganLabel + "の日干（" + ganImg + "、" + strength + "）。" + subj + "は" + BALANCED_TEXT + " " + GAN_PDF_BALANCE[dGan]
+      : "五行分布 " + countsLine + " · " + ganLabel + "の日干（" + ganImg + "、" + strength + "）。" + subj + "は" + OVER_PDF[maxEl] + " 反対に" + subj + "は" + UNDER_PDF[minEl] + " " + GAN_PDF_BALANCE[dGan];
+    const pdfSleep = saju.isEven
+      ? ("もう一つ、" + subj + "の寝る前の習慣は、" + SLEEP_ME[me] + " " + GAN_SLEEP[dGan] + " 気の強弱を見ると、" + subj + "は" + STRENGTH_SLEEP[strength])
+      : (GAN_SLEEP[dGan] + " " + subj + "は" + SLEEP_OVER_ADVICE[maxEl] + " 反対に" + subj + "は" + SLEEP_UNDER_ADVICE[minEl] + " 気の強弱を見ると、" + subj + "は" + STRENGTH_SLEEP[strength]);
+    const pdfFood = saju.isEven
+      ? ("もう一つ、" + subj + "の食事の習慣は、" + FOOD_ME[me] + foodExtra + " " + GAN_FOOD[dGan] + " 気の強弱を見ると、" + subj + "は" + STRENGTH_FOOD[strength])
+      : (GAN_FOOD[dGan] + " " + subj + "は" + FOOD_OVER_ADVICE[maxEl] + " 反対に" + subj + "は" + FOOD_UNDER_ADVICE[minEl] + foodExtra + " 気の強弱を見ると、" + subj + "は" + STRENGTH_FOOD[strength]);
+    const pdfHabit = seniorBand !== "adult"
+      ? detailHabit
+      : (saju.isEven
+        ? (GAN_HABIT[dGan] + " " + subj + "は" + EXERCISE_UNDER_ADVICE[minEl] + " そして" + subj + "は" + REST_ADVICE[maxEl] + " 気の強弱を見ると、" + subj + "は" + STRENGTH_HABIT[strength])
+        : (GAN_HABIT[dGan] + " " + subj + "は" + EXERCISE_OVER_ADVICE[maxEl] + " 反対に" + subj + "は" + EXERCISE_UNDER_ADVICE[minEl] + " そして" + subj + "は" + REST_ADVICE[maxEl] + " 気の強弱を見ると、" + subj + "は" + STRENGTH_HABIT[strength]));
+
+    return {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      hourText: hourText,
+      age: ageInfo.age,
+      ageBand: ageInfo.band,
+      ddi: saju.ddi,
+      dayGanJi: saju.dayGanJi,
+      me: me,
+      strength: strength,
+      maxEl: maxEl,
+      minEl: minEl,
+      countsLine: countsLine,
+      saju: sajuText,
+      previewSummaryLine: previewSummaryLine,
+
+      summaryBalance: summaryBalance,
+      detailBalance: detailBalance,
+      ohangChips: ohangChips,
+      sheetBalance: "<strong>五行バランス：</strong> " + countsLine + " · " + ganLabel + "の日干（" + ganImg + "、" + strength + "）" +
+        (saju.isEven ? " → 均等なバランス型" : " → " + OHANG_KR[maxEl] + "が厚め・" + OHANG_KR[minEl] + "が薄め"),
+      pdfBalance: pdfBalance,
+
+      summaryTiming: timing.summaryTiming,
+      detailTimingYear: timing.yearText,
+      timingRows: timing.rows,
+      detailTiming: detailTiming,
+      sheetTiming: "<strong>2027年の気をつけたい時期・回復期：</strong> " + timing.sheetTiming + " · " + ganLabel + "の日干は「" + GAN_TIMING_SHORT[dGan] + "」",
+      pdfTiming: timing.pdfTiming,
+      sheetTimingShort: timing.sheetTiming,
+
+      summarySleep: summarySleep,
+      detailSleep: detailSleep,
+      sheetSleep: "<strong>睡眠習慣：</strong> " + (saju.isEven ? SLEEP_ME_SHORT[me] : (SLEEP_SHORT[maxEl] + " / " + SLEEP_UNDER_SHORT[minEl])) + " · " + ganLabel + " — " + GAN_SLEEP_SHORT[dGan],
+      pdfSleep: pdfSleep,
+
+      summaryFood: summaryFood,
+      detailFood: detailFood,
+      sheetFood: "<strong>食習慣：</strong> " + (saju.isEven ? FOOD_ME_SHORT[me] : (FOOD_SHORT[maxEl] + " / " + FOOD_UNDER_SHORT[minEl])) + " · " + ganLabel + " — " + GAN_FOOD_SHORT[dGan],
+      pdfFood: pdfFood,
+
+      summaryHabit: summaryHabit,
+      detailHabit: detailHabit,
+      checklist: checklist,
+      sheetHabit: sheetHabit,
+      pdfHabit: pdfHabit,
+      pdfChecklist: checklist
+    };
+  }
+
+  /* ============================ 画面への反映 ============================ */
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = value;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    setText("coreFlowTitle", unlocked ? "健康運の核心の流れ" : "【無料お試し】健康運の核心の流れ 要約");
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "健康運を確認する" : "健康運をプレビュー";
+  }
+
+  function showValidation(message) {
+    const box = document.getElementById("validationAlertBox");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function showRelockNotice(message) {
+    const box = document.getElementById("relockNotice");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function clearDetailedDOM() {
+    setText("detailBalance", "");
+    setText("detailTimingYear", "");
+    setText("detailTiming", "");
+    setText("detailSleep", "");
+    setText("detailFood", "");
+    setText("detailHabit", "");
+
+    const chipsEl = document.getElementById("ohangChips");
+    if (chipsEl) chipsEl.innerHTML = "";
+    const timelineEl = document.getElementById("timingTimeline");
+    if (timelineEl) timelineEl.innerHTML = "";
+    const tipEl = document.getElementById("tipList");
+    if (tipEl) tipEl.innerHTML = "";
+
+    setText("oneSheetTitle", "");
+    const sheetIds = ["sheetBalance", "sheetTiming", "sheetSleep", "sheetFood", "sheetHabit"];
+    for (let i = 0; i < sheetIds.length; i++) {
+      const el = document.getElementById(sheetIds[i]);
+      if (el) el.innerHTML = "";
+    }
+  }
+
+  function applyHintSummaries() {
+    setText("summaryBalance", SECTION_HINTS.balance);
+    setText("summaryTiming", SECTION_HINTS.timing);
+    setText("summarySleep", SECTION_HINTS.sleep);
+    setText("summaryFood", SECTION_HINTS.food);
+    setText("summaryHabit", SECTION_HINTS.habit);
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "男性" : "女性");
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' · ' + escapeHtml(OHANG_KR[data.me]) + 'の日干</div>';
+
+    setText("userSummaryTitle", data.name + "さん（" + genderLabel + "・" + data.ddi + "・" + data.dayGanJi + "の日柱）の健康運鑑定");
+    setText("sajuMetaText", data.saju);
+    setText("previewSummaryLine", includeFullDetails
+      ? "お支払いが完了し、健康運の詳しい鑑定と実践項目、記念PDFがすべて開きました。以下でご確認ください。"
+      : data.previewSummaryLine);
+
+    if (!includeFullDetails) {
+      applyHintSummaries();
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    setText("summaryBalance", data.summaryBalance);
+    setText("summaryTiming", data.summaryTiming);
+    setText("summarySleep", data.summarySleep);
+    setText("summaryFood", data.summaryFood);
+    setText("summaryHabit", data.summaryHabit);
+
+    setText("detailBalance", data.detailBalance);
+    setText("detailTimingYear", data.detailTimingYear);
+    setText("detailTiming", data.detailTiming);
+    setText("detailSleep", data.detailSleep);
+    setText("detailFood", data.detailFood);
+    setText("detailHabit", data.detailHabit);
+
+    const chipsEl = document.getElementById("ohangChips");
+    if (chipsEl) {
+      chipsEl.innerHTML = (data.ohangChips || []).map(function (c) {
+        return '<span class="' + c.cls + '">' + escapeHtml(c.text) + '</span>';
+      }).join("");
+    }
+
+    const timelineEl = document.getElementById("timingTimeline");
+    if (timelineEl) {
+      timelineEl.innerHTML = (data.timingRows || []).map(function (r) {
+        return '<div class="flow-row ' + (r.kind === "good" ? "is-good" : "is-caution") + '">' +
+          '<span class="flow-when">' + escapeHtml(r.label) + ' · ' + (r.kind === "good" ? "回復に良い時期" : "体調管理を優先したい時期") + '</span>' +
+          escapeHtml(r.text) +
+          '</div>';
+      }).join("");
+    }
+
+    const tipEl = document.getElementById("tipList");
+    if (tipEl) {
+      tipEl.innerHTML = (data.checklist || []).map(function (t) {
+        return "<li>" + escapeHtml(t) + "</li>";
+      }).join("");
+    }
+
+    setText("oneSheetTitle", data.name + "さんの健康運 鑑定まとめ");
+    const sheetBalanceEl = document.getElementById("sheetBalance");
+    if (sheetBalanceEl) sheetBalanceEl.innerHTML = data.sheetBalance;
+    const sheetTimingEl = document.getElementById("sheetTiming");
+    if (sheetTimingEl) sheetTimingEl.innerHTML = data.sheetTiming;
+    const sheetSleepEl = document.getElementById("sheetSleep");
+    if (sheetSleepEl) sheetSleepEl.innerHTML = data.sheetSleep;
+    const sheetFoodEl = document.getElementById("sheetFood");
+    if (sheetFoodEl) sheetFoodEl.innerHTML = data.sheetFood;
+    const sheetHabitEl = document.getElementById("sheetHabit");
+    if (sheetHabitEl) sheetHabitEl.innerHTML = data.sheetHabit;
+
+    syncCoreFlowHeading(true);
+  }
+
+  /* ============================ 入力シグネチャ / 再ロック ============================ */
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    const cleanHour = (hourVal === undefined || hourVal === null || hourVal === "") ? "unknown" : String(hourVal);
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function readInputs() {
+    const rawName = (document.getElementById("userName").value || "").trim();
+    const genderRaw = String(document.getElementById("gender").value || "");
+    const calendarRaw = String(document.getElementById("calendarType").value || "");
+    const hourRaw = String(document.getElementById("birthHour").value || "");
+    const genderCode = genderRaw === "M" ? "M" : "F";
+    const calendarType = calendarRaw === "lunar" ? "lunar" : "solar";
+    const dateStr = document.getElementById("birthDate").value || "";
+    const hourVal = hourRaw || "unknown";
+    return {
+      rawName: rawName,
+      genderRaw: genderRaw,
+      calendarRaw: calendarRaw,
+      hourRaw: hourRaw,
+      name: rawName || "お客様",
+      genderCode: genderCode,
+      gender: genderCode === "M" ? "男性" : "女性",
+      calendarType: calendarType,
+      calendarLabel: calendarType === "lunar" ? "旧暦" : "新暦",
+      dateStr: dateStr,
+      hourVal: hourVal
+    };
+  }
+
+  function currentInputSignature() {
+    const inp = readInputs();
+    return normalizeIdentitySignature(inp.name, inp.genderCode, inp.calendarType, inp.dateStr, inp.hourVal);
+  }
+
+  function lockReportDueToInputChange() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    const payBtnRelock = document.getElementById("openPayModalBtn");
+    if (payBtnRelock) payBtnRelock.disabled = false;
+    try { sessionStorage.removeItem(SESSION_PAYMENT_KEY); } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    const lockedEl = document.getElementById("lockedContent");
+    if (lockedEl) lockedEl.classList.remove("unlocked");
+    const paywallEl = document.getElementById("paywallOverlay");
+    if (paywallEl) paywallEl.style.display = "block";
+    const downloadEl = document.getElementById("downloadArea");
+    if (downloadEl) downloadEl.style.display = "none";
+    syncPaidBanner();
+    syncCoreFlowHeading(false);
+    setActionButtonLabel(false);
+    if (currentReportData && currentReportData.previewSummaryLine) {
+      setText("previewSummaryLine", currentReportData.previewSummaryLine);
+    }
+    showRelockNotice("入力情報が変わったため、お支払いのロックが再びかかりました。新しい情報でプレビューをもう一度確認してから、お支払いを完了してください。");
+  }
+
+  function handleIdentityInputChange() {
+    if (!isReportUnlocked || !paidCustomerSignature) return;
+    // お支払い後は、どの入力項目でも入力イベントが起きた瞬間に再ロックする。
+    lockReportDueToInputChange();
+  }
+
+  /* ============================ プレビューの実行 ============================ */
+  // 入力が無効なときはプレビュー・決済へ進まず、結果表示とロック解除状態を残さない。
+  function resetToInvalidState() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    const payBtnUnlockInvalid = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockInvalid) payBtnUnlockInvalid.disabled = false;
+    try {
+      sessionStorage.removeItem(SESSION_REPORT_KEY);
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    const restrictedEl = document.getElementById("restrictedBox");
+    if (restrictedEl) restrictedEl.style.display = "none";
+    const normalEl = document.getElementById("normalReportWrap");
+    if (normalEl) normalEl.style.display = "block";
+    const lockedEl = document.getElementById("lockedContent");
+    if (lockedEl) lockedEl.classList.remove("unlocked");
+    const paywallEl = document.getElementById("paywallOverlay");
+    if (paywallEl) paywallEl.style.display = "block";
+    const downloadEl = document.getElementById("downloadArea");
+    if (downloadEl) downloadEl.style.display = "none";
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showRelockNotice("");
+    const resultEl = document.getElementById("resultSection");
+    if (resultEl) resultEl.style.display = "none";
+    closePayModal();
+  }
+
+  function runPreview() {
+    const inp = readInputs();
+    const dateStr = inp.dateStr;
+
+    // ニックネーム・生年月日・年齢制限の検証（不正な入力はプレビュー・決済へ進めない）
+    const validation = validateIdentityInputs(inp.rawName, inp.calendarRaw, dateStr, inp.genderRaw, inp.hourRaw);
+    markInvalidFields(validation.fieldErrors);
+    if (!validation.ok) {
+      resetToInvalidState();
+      showValidationErrors(validation.errors);
+      return;
+    }
+    showValidation("");
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const nextSig = normalizeIdentitySignature(inp.name, inp.genderCode, inp.calendarType, dateStr, inp.hourVal);
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      lockReportDueToInputChange();
+    }
+
+    const data = buildHealthReport(inp.name, inp.genderCode, inp.gender, inp.calendarType, inp.calendarLabel, dateStr, inp.hourVal);
+    currentReportData = data;
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(data));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature === nextSig) {
+      renderReportToDOM(data, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    isReportUnlocked = false;
+    const payBtnUnlockPreview = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockPreview) payBtnUnlockPreview.disabled = false;
+    renderReportToDOM(data, false);
+    syncPaidBanner();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    document.getElementById("relockNotice").style.display = "none";
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ============================================================
+  // Souvenir PDF: dedicated cover page (page 1) + the full detailed
+  // reading (page 2+), auto-paginated with no clipped sentences.
+  // ============================================================
+  var SOUV_W = 1240;
+  var SOUV_H = 1754;
+  var SOUV_BG = "#F8F1E3";
+  var SOUV_BROWN_LINE = "#9E866B";
+  var SOUV_BROWN = "#7A634E";
+  var SOUV_BROWN_DEEP = "#5C432D";
+  var SOUV_INK = "#4A3321";
+  var SOUV_BODY = "#3A3027";
+  var SOUV_FONT = "'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif";
+  var SOUV_BRAND_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var SOUV_BRAND_FOOTER = "サジュイモ";
+  var SOUV_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+  var SOUV_LEFT = 96;
+  var SOUV_RIGHT = SOUV_W - 96;
+  var SOUV_WIDTH = SOUV_RIGHT - SOUV_LEFT;
+  var SOUV_CONT_TOP = 196;
+  var SOUV_CONTENT_BOTTOM = SOUV_H - 170;
+  var SOUV_FOOTER_RULE_Y = SOUV_H - 134;
+  var SOUV_FOOTER_Y = SOUV_H - 94;
+  var SOUV_NO_LINE_START = "、。，．・：；？！）」』】〉》〕］｝»”’ー…‥—–,.;:!?)]}%";
+  var SOUV_NO_LINE_END = "（「『【〈《〔［｛«“‘([{";
+
+  function souvFont(size, bold) {
+    return (bold ? "bold " : "") + size + "px " + SOUV_FONT;
+  }
+  function souvPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function souvYmd(d) {
+    return d.getFullYear() + "-" + souvPad2(d.getMonth() + 1) + "-" + souvPad2(d.getDate());
+  }
+
+  function souvFormatDateTime(d) {
+    return "鑑定日時 " + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
+      souvPad2(d.getHours()) + "時" + souvPad2(d.getMinutes()) + "分";
+  }
+
+  // Latin words stay whole; CJK characters wrap one by one.
+  function souvTokenize(str) {
+    var units = [];
+    var i = 0;
+    while (i < str.length) {
+      var ch = str.charAt(i);
+      if (/[A-Za-z0-9]/.test(ch)) {
+        var j = i + 1;
+        while (j < str.length && /[A-Za-z0-9_'’\-\.\/]/.test(str.charAt(j))) j++;
+        units.push(str.slice(i, j));
+        i = j;
+      } else {
+        units.push(ch);
+        i++;
+      }
+    }
+    return units;
+  }
+
+  // Wraps every line of the whole text without any line-count or length cap.
+  function souvWrap(ctx, text, maxWidth, font) {
+    ctx.font = font;
+    var src = String(text === undefined || text === null ? "" : text);
+    var out = [];
+    var paras = src.split("\n");
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p];
+      if (para === "") { out.push(""); continue; }
+      var units = souvTokenize(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        // A single token longer than a line is split into characters.
+        if (line === "" && unit.length > 1 && ctx.measureText(unit).width > maxWidth) {
+          var pieces = unit.split("");
+          for (var q = 0; q < pieces.length; q++) units.splice(u + 1 + q, 0, pieces[q]);
+          unit = units[u];
+        }
+        if (line !== "" && ctx.measureText(line + unit).width > maxWidth) {
+          var lastCh = line.charAt(line.length - 1);
+          if (unit.length === 1 && SOUV_NO_LINE_START.indexOf(unit) !== -1) {
+            if (line.length > 1 && !/[A-Za-z0-9]/.test(lastCh)) {
+              out.push(line.slice(0, -1));
+              line = lastCh + unit;
+            } else {
+              out.push(line + unit);
+              line = "";
+            }
+            continue;
+          }
+          if (line.length > 1 && SOUV_NO_LINE_END.indexOf(lastCh) !== -1) {
+            out.push(line.slice(0, -1));
+            line = lastCh + unit;
+            continue;
+          }
+          out.push(line);
+          line = unit;
+        } else {
+          line += unit;
+        }
+      }
+      if (line !== "") out.push(line);
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  // Page 1: dedicated souvenir cover, matching the exact sample layout:
+  //   #F8F1E3 full-page background, thin double #9E866B border, centered text only
+  //   (no icons, no cards, no boxes).
+  // opts: { brandTop, title, birthText, dateTimeText, dedicationLines: [line1, line2] }
+  function souvFitSize(ctx, text, maxWidth, startSize, minSize, bold) {
+    var size = startSize;
+    while (size > minSize) {
+      ctx.font = souvFont(size, bold);
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 1;
+    }
+    ctx.font = souvFont(size, bold);
+    return size;
+  }
+
+  function souvDrawCover(opts) {
+    var canvas = document.createElement("canvas");
+    canvas.width = SOUV_W;
+    canvas.height = SOUV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+
+    // 1) background: #F8F1E3 fills 100% of page 1
+    ctx.fillStyle = "#F8F1E3";
+    ctx.fillRect(0, 0, SOUV_W, SOUV_H);
+
+    // 2) double brown border: thin crisp lines, #9E866B
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+
+    // every line of cover text is centered horizontally
+    ctx.textAlign = "center";
+    var cx = SOUV_W / 2;
+    var maxTextW = SOUV_W * 0.84;
+
+    // 3) y = 0.19H: small muted brown top text
+    ctx.fillStyle = "#7A634E";
+    ctx.font = souvFont(30, false);
+    ctx.fillText(opts.brandTop, cx, 0.19 * SOUV_H);
+
+    // 4) y = 0.32H: large bold dark brown title (buyer name + product name)
+    ctx.fillStyle = "#4A3321";
+    var titleSize = souvFitSize(ctx, opts.title, maxTextW, 78, 30, true);
+    var titleFont = souvFont(titleSize, true);
+    var titleLines = souvWrap(ctx, opts.title, maxTextW + 60, titleFont);
+    ctx.font = titleFont;
+    if (titleLines.length <= 1) {
+      ctx.fillText(opts.title, cx, 0.32 * SOUV_H);
+    } else {
+      var tLH = Math.round(titleSize * 1.25);
+      var tStart = 0.32 * SOUV_H - ((titleLines.length - 1) * tLH) / 2;
+      for (var ti = 0; ti < titleLines.length; ti++) {
+        ctx.fillText(titleLines[ti], cx, tStart + ti * tLH);
+      }
+    }
+
+    // 5) y = 0.385H: medium brown birth date
+    ctx.fillStyle = "#5C432D";
+    var bSize = souvFitSize(ctx, opts.birthText, maxTextW, 38, 18, false);
+    ctx.font = souvFont(bSize, false);
+    ctx.fillText(opts.birthText, cx, 0.385 * SOUV_H);
+
+    // 6) y = 0.425H: medium brown reading date and time
+    ctx.fillStyle = "#5C432D";
+    var dSize = souvFitSize(ctx, opts.dateTimeText, maxTextW, 34, 18, false);
+    ctx.font = souvFont(dSize, false);
+    ctx.fillText(opts.dateTimeText, cx, 0.425 * SOUV_H);
+
+    // 7) y = 0.84H and y = 0.875H: two-line small muted brown dedication
+    ctx.fillStyle = "#7A634E";
+    var dedLines = opts.dedicationLines || [];
+    var dedYs = [0.84 * SOUV_H, 0.875 * SOUV_H];
+    for (var d = 0; d < dedLines.length && d < dedYs.length; d++) {
+      var sSize = souvFitSize(ctx, dedLines[d], maxTextW, 30, 16, false);
+      ctx.font = souvFont(sSize, false);
+      ctx.fillText(dedLines[d], cx, dedYs[d]);
+    }
+
+    return canvas;
+  }
+
+  // Body pages (page 2+): flows the whole detailed reading onto pages.
+  // opts: { title, sajuText, footLeft }
+  function souvCreateBodyFlow(opts) {
+    var pages = [];
+    var ctx = null;
+    var y = 0;
+    var contentTop = 0;
+    var hasContent = false;
+    var pageLineCounts = [];
+
+    function beginPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = SOUV_W;
+      canvas.height = SOUV_H;
+      var c = canvas.getContext("2d");
+      if (!c) throw new Error("Canvas context unavailable");
+      c.fillStyle = SOUV_BG;
+      c.fillRect(0, 0, SOUV_W, SOUV_H);
+      c.strokeStyle = SOUV_BROWN_LINE;
+      c.lineWidth = 1.5;
+      c.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+      c.lineWidth = 1;
+      c.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+      c.textAlign = "left";
+      pages.push({ canvas: canvas, ctx: c });
+      pageLineCounts.push(0);
+      ctx = c;
+      return c;
+    }
+
+    function startFirstBodyPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_INK;
+      var headFont = souvFont(40, true);
+      var titleLines = souvWrap(c, opts.title, SOUV_WIDTH, headFont);
+      var hy = 132;
+      c.font = headFont;
+      for (var i = 0; i < titleLines.length; i++) {
+        c.fillText(titleLines[i], SOUV_LEFT, hy);
+        hy += 52;
+      }
+      hy += 6;
+      if (opts.sajuText) {
+        var sajuFont = souvFont(21, false);
+        var sajuLines = souvWrap(c, opts.sajuText, SOUV_WIDTH, sajuFont);
+        c.fillStyle = SOUV_BROWN;
+        c.font = sajuFont;
+        for (var s = 0; s < sajuLines.length; s++) {
+          c.fillText(sajuLines[s], SOUV_LEFT, hy);
+          hy += 30;
+        }
+      }
+      hy += 18;
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, hy);
+      c.lineTo(SOUV_RIGHT, hy);
+      c.stroke();
+      y = hy + 56;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    function newContinuationPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_BROWN;
+      c.font = souvFont(22, true);
+      c.textAlign = "left";
+      c.fillText(opts.title, SOUV_LEFT, 112);
+      c.textAlign = "right";
+      c.font = souvFont(20, false);
+      c.fillText(SOUV_BRAND_FOOTER, SOUV_RIGHT, 112);
+      c.textAlign = "left";
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, 134);
+      c.lineTo(SOUV_RIGHT, 134);
+      c.stroke();
+      y = SOUV_CONT_TOP;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    // Last-page guard: when a reading would spill only a handful of lines onto its
+    // final body page, the body is re-flowed with progressively tighter line height,
+    // section gap (sb) and paragraph gap (sa) - same text, nothing removed - so the
+    // last body page carries at least SOUV_MIN_LAST_LINES content lines.
+    var SOUV_MIN_LAST_LINES = 6;
+    var SOUV_FIT_SCALES = [1, 0.97, 0.95, 0.93, 0.92, 0.90, 0.88, 0.86, 0.84, 0.82, 0.80, 0.78, 0.76, 0.74, 0.72, 0.70];
+    var souvFitScale = 1;
+
+    function styleFor(kind) {
+      var st;
+      if (kind === "heading") st = { size: 30, bold: true, lh: 44, color: SOUV_INK, sb: 26, sa: 8, indent: 0, keepNext: true };
+      else if (kind === "subheading") st = { size: 24, bold: true, lh: 36, color: SOUV_INK, sb: 14, sa: 4, indent: 0, keepNext: true };
+      else if (kind === "summary") st = { size: 24, bold: true, lh: 35, color: SOUV_BROWN_DEEP, sb: 0, sa: 10, indent: 14 };
+      else if (kind === "item") st = { size: 21.5, bold: false, lh: 32, color: "#3A3027", sb: 0, sa: 5, indent: 26 };
+      else if (kind === "note") st = { size: 20, bold: false, lh: 30, color: "#6A5847", sb: 4, sa: 6, indent: 14 };
+      else st = { size: 22, bold: false, lh: 33, color: SOUV_BODY, sb: 0, sa: 12, indent: 0 };
+      if (souvFitScale !== 1) {
+        st.lh = Math.round(st.lh * souvFitScale * 2) / 2;
+        st.sb = Math.round(st.sb * souvFitScale);
+        st.sa = Math.round(st.sa * souvFitScale);
+      }
+      return st;
+    }
+
+    function measureBlocks(blocks) {
+      var out = [];
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        var text = String(b.text === undefined || b.text === null ? "" : b.text);
+        if (text.replace(/\s+/g, "") === "") continue;
+        var st = styleFor(b.kind);
+        var font = souvFont(st.size, st.bold);
+        var x = SOUV_LEFT + st.indent;
+        var w = SOUV_WIDTH - st.indent;
+        var lines = souvWrap(ctx, text, w, font);
+        out.push({ b: b, st: st, font: font, x: x, lines: lines, lh: st.lh });
+      }
+      return out;
+    }
+
+    function layoutOnce(blocks, scale) {
+      souvFitScale = scale;
+      pages = [];
+      pageLineCounts = [];
+      ctx = null;
+      y = 0;
+      contentTop = 0;
+      hasContent = false;
+      startFirstBodyPage();
+      var measured = measureBlocks(blocks);
+      for (var i = 0; i < measured.length; i++) {
+        var m = measured[i];
+        var st = m.st;
+        var next = measured[i + 1] || null;
+        var sb = hasContent ? st.sb : 0;
+
+        // Never leave a heading alone at the bottom of a page: the heading
+        // must fit together with the first two lines of what follows it.
+        if (st.keepNext && next) {
+          var afterHeading = y + sb + m.lines.length * m.lh + st.sa + next.st.sb;
+          var nextFitsFresh = (next.lines.length - 1) * next.lh <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP;
+          // If the next block fits on a fresh page, require all of it after the heading;
+          // otherwise require at least the first two lines.
+          var needBottom = nextFitsFresh
+            ? afterHeading + (next.lines.length - 1) * next.lh
+            : afterHeading + (Math.min(2, next.lines.length) - 1) * next.lh;
+          if (hasContent && needBottom > SOUV_CONTENT_BOTTOM) {
+            newContinuationPage();
+            sb = 0;
+          }
+        }
+
+        // A block that fits on a fresh page is never split: move it whole.
+        var blockLastOffset = (m.lines.length - 1) * m.lh;
+        if (hasContent && y + sb + blockLastOffset > SOUV_CONTENT_BOTTOM &&
+            blockLastOffset <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP) {
+          newContinuationPage();
+          sb = 0;
+        }
+
+        y += sb;
+        for (var li = 0; li < m.lines.length; li++) {
+          if (hasContent && y > SOUV_CONTENT_BOTTOM) newContinuationPage();
+          ctx.font = m.font;
+          ctx.fillStyle = st.color;
+          ctx.fillText(m.lines[li], m.x, y);
+          y += m.lh;
+          hasContent = true;
+          pageLineCounts[pageLineCounts.length - 1] += 1;
+        }
+        y += st.sa;
+      }
+
+      // Footer on every body page: {name} · {YYYY-MM-DD} · {brand} + page label
+      var totalPages = pages.length + 1; // + the cover page
+      for (var p = 0; p < pages.length; p++) {
+        var fc = pages[p].ctx;
+        fc.strokeStyle = "#D8C6AC";
+        fc.lineWidth = 2;
+        fc.beginPath();
+        fc.moveTo(SOUV_LEFT, SOUV_FOOTER_RULE_Y);
+        fc.lineTo(SOUV_RIGHT, SOUV_FOOTER_RULE_Y);
+        fc.stroke();
+        fc.textAlign = "left";
+        fc.fillStyle = "#7A634E";
+        fc.font = souvFont(20, false);
+        fc.fillText(opts.footLeft, SOUV_LEFT, SOUV_FOOTER_Y);
+        fc.textAlign = "right";
+        fc.fillText((p + 2) + " / " + totalPages, SOUV_RIGHT, SOUV_FOOTER_Y);
+        fc.textAlign = "left";
+      }
+
+      // Reference disclaimer: small muted text at the very bottom of the last body page (above the footer).
+      if (SOUV_DISCLAIMER && pages.length) {
+        var discCtx = pages[pages.length - 1].ctx;
+        var discFont = souvFont(16, false);
+        var discLines = souvWrap(discCtx, SOUV_DISCLAIMER, SOUV_WIDTH, discFont);
+        discCtx.font = discFont;
+        discCtx.fillStyle = "#7A634E";
+        discCtx.textAlign = "center";
+        var discLineH = 24;
+        var discBaseY = SOUV_FOOTER_RULE_Y - 10;
+        var discTopY = discBaseY - (discLines.length - 1) * discLineH;
+        for (var dli = 0; dli < discLines.length; dli++) {
+          discCtx.fillText(discLines[dli], SOUV_W / 2, discTopY + dli * discLineH);
+        }
+        discCtx.textAlign = "left";
+      }
+
+      return pages;
+    }
+
+    // Normal spacing first; only if the last body page would hold fewer than
+    // SOUV_MIN_LAST_LINES lines, retry with a slightly tighter fit scale.
+    function drawAll(blocks) {
+      var best = null;
+      for (var fi = 0; fi < SOUV_FIT_SCALES.length; fi++) {
+        var attempt = layoutOnce(blocks, SOUV_FIT_SCALES[fi]);
+        var lastLines = pageLineCounts[pageLineCounts.length - 1] || 0;
+        if (!best || lastLines > best.lastLines) best = { scale: SOUV_FIT_SCALES[fi], lastLines: lastLines };
+        if (attempt.length <= 1 || lastLines >= SOUV_MIN_LAST_LINES) {
+          best = { scale: SOUV_FIT_SCALES[fi], lastLines: lastLines };
+          break;
+        }
+      }
+      if (best && best.scale !== souvFitScale) layoutOnce(blocks, best.scale);
+      var out = [];
+      for (var c = 0; c < pages.length; c++) out.push(pages[c].canvas);
+      return out;
+    }
+
+
+    return { drawAll: drawAll };
+  }
+
+  function souvDataUrlToBytes(dataUrl) {
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    return bytes;
+  }
+
+  // Builds a valid %PDF-1.4 file with one DCTDecode JPEG image per page.
+  // pageImages: [{ bytes: Uint8Array(JPEG), width, height }]
+  function souvBuildPdf(pageImages) {
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var pageCount = pageImages.length;
+    if (!pageCount) throw new Error("No PDF pages");
+    var encoder = new TextEncoder();
+    var chunks = [];
+    var totalLen = 0;
+    var offsets = {};
+
+    function pushChunk(data) {
+      var arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function beginObj(num) { offsets[num] = totalLen; pushChunk(num + " 0 obj\n"); }
+    function endObj() { pushChunk("endobj\n"); }
+
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    var kids = [];
+    for (var ki = 0; ki < pageCount; ki++) kids.push((3 + ki * 3) + " 0 R");
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (var i = 0; i < pageCount; i++) {
+      var page = pageImages[i];
+      var jpegBytes = page.bytes;
+      var imgWidth = page.width;
+      var imgHeight = page.height;
+      var scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      var drawW = (imgWidth * scale).toFixed(2);
+      var drawH = (imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      var contentBytes = encoder.encode(contentStr);
+
+      var pageObj = 3 + i * 3;
+      var imgObj = 4 + i * 3;
+      var contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    var objCount = 2 + pageCount * 3;
+    var xrefOffset = totalLen;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    var merged = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
+    }
+    return merged;
+  }
+
+  function souvBuildPdfFromCanvases(canvases) {
+    var pageImages = [];
+    for (var i = 0; i < canvases.length; i++) {
+      pageImages.push({
+        bytes: souvDataUrlToBytes(canvases[i].toDataURL("image/jpeg", 0.92)),
+        width: canvases[i].width,
+        height: canvases[i].height
+      });
+    }
+    return souvBuildPdf(pageImages);
+  }
+
+  function souvHealthTitle(data) {
+    return (data.name || "お客様") + "様の健康運鑑定";
+  }
+
+  function souvCollectBlocks(data) {
+    var blocks = [];
+    function heading(t) { blocks.push({ kind: "heading", text: t }); }
+    function summary(t) { if (t) blocks.push({ kind: "summary", text: t }); }
+    function text(t) { if (t) blocks.push({ kind: "text", text: t }); }
+    function item(t) { if (t) blocks.push({ kind: "item", text: t }); }
+    function bullet(t) { if (t) blocks.push({ kind: "item", text: "・" + t }); }
+
+    /* 1. 生まれ持った五行バランス */
+    heading("1. 生まれ持った五行バランス");
+    summary(data.summaryBalance || "");
+    text(data.detailBalance || "");
+    if (data.countsLine) item("五行の分布：" + data.countsLine);
+
+    /* 2. 気をつけたい時期と回復に良い時期（2027年） */
+    heading("2. 気をつけたい時期と回復に良い時期（2027年）");
+    summary(data.summaryTiming || "");
+    text(data.detailTimingYear || "");
+    var rows = data.timingRows || [];
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var kindLabel = (row.kind === "good") ? "回復に良い時期" : "体調管理を優先したい時期";
+      bullet(row.label + " · " + kindLabel + " — " + row.text);
+    }
+    text(data.detailTiming || "");
+
+    /* 3. 睡眠習慣 */
+    heading("3. 睡眠習慣");
+    summary(data.summarySleep || "");
+    text(data.detailSleep || "");
+
+    /* 4. 食習慣 */
+    heading("4. 食習慣");
+    summary(data.summaryFood || "");
+    text(data.detailFood || "");
+
+    /* 5. 運動・休息の習慣と今日の一歩 */
+    heading("5. 運動・休息の習慣と今日の一歩");
+    summary(data.summaryHabit || "");
+    text(data.detailHabit || "");
+    var checks = data.checklist || [];
+    for (var c = 0; c < checks.length; c++) item((c + 1) + ". " + checks[c]);
+
+    return blocks;
+  }
+
+  function souvBirthTextJa(data) {
+    var p = String(data.dateStr || "").split("-").map(Number);
+    var s = (p.length >= 3 && p[0] && p[1] && p[2]) ? (p[0] + "年" + p[1] + "月" + p[2] + "日生") : String(data.dateStr || "");
+    if (data.calendarType === "lunar") s += "（旧暦）";
+    return s;
+  }
+
+  function renderSouvenirPdfPages(data) {
+    var now = new Date();
+    var name = data.name || "お客様";
+    var cover = souvDrawCover({
+      brandTop: SOUV_BRAND_TOP,
+      title: souvHealthTitle(data),
+      birthText: souvBirthTextJa(data),
+      dateTimeText: souvFormatDateTime(now),
+      dedicationLines: ["この鑑定書は" + name + "様お一人のためにお作りしました。", "末永く大切にお持ちください。"]
+    });
+    var flow = souvCreateBodyFlow({
+      title: souvHealthTitle(data),
+      sajuText: data.saju || "",
+      footLeft: name + " · " + souvYmd(now) + " · " + SOUV_BRAND_FOOTER
+    });
+    var body = flow.drawAll(souvCollectBlocks(data));
+    return [cover].concat(body);
+  }
+
+  function downloadOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("お支払い完了後、記念PDFを保存できます。");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || "健康運").replace(/[^\u3040-\u30ff\u4e00-\u9faf\u3005\u3006A-Za-z0-9_-]/g, "_");
+    const fileName = safeName + "_健康運鑑定_サジュイモ.pdf";
+
+    try {
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pdfBytes = souvBuildPdfFromCanvases(canvases);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|Line|Twitter|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong>（全 " + canvases.length + " ページ・約 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "キロバイト）を作成してダウンロードを実行しました。表紙1ページと鑑定結果の画像を内蔵しているため、ほかの端末やビューアでも日本語がそのまま表示されます。";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = "PDFファイルの作成中に問題が発生しました。外部ブラウザ（SafariまたはChrome）でもう一度お試しください。";
+      }
+    }
+  }
+
+  /* ============================ お支払いモーダル ============================ */
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "みずほ銀行";
+    const bankPrefixMap = { "みずほ銀行": "990", "三井住友銀行": "880", "三菱UFJ銀行": "770", "ゆうちょ銀行": "660" };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "テスト用仮想口座：" + bankName + " " + prefix + "-0000000（口座名義：バイトビーン）";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "仮想口座振込および領収書のご案内";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "銀行振込および領収書のご案内";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    // すでにお支払い済みでロックが解除されている状態では、再決済をブロックする。（入力変更で再ロックされた後にのみ決済可能）
+    if (isReportUnlocked) { closePayModal(); return; }
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に健康運のプレビューをご覧ください。");
+      return;
+    }
+    const currentInp = readInputs();
+    const openValidation = validateIdentityInputs(currentInp.rawName, currentInp.calendarRaw, currentInp.dateStr, currentInp.genderRaw, currentInp.hourRaw);
+    markInvalidFields(openValidation.fieldErrors);
+    if (!openValidation.ok) {
+      resetToInvalidState();
+      showValidationErrors(openValidation.errors);
+      return;
+    }
+    const openRepSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr, currentReportData.hourVal);
+    const openFormSig = normalizeIdentitySignature(currentInp.name, currentInp.genderCode, currentInp.calendarType, currentInp.dateStr, currentInp.hourVal);
+    if (openRepSig !== openFormSig) {
+      showValidation("入力内容が変更されています。もう一度「健康運をプレビュー」を押してからお支払いください。");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
+    const birthInfo = currentReportData.birthDisplay || formatDateJa(currentReportData.dateStr);
+    document.getElementById("modalBuyerInfo").innerText =
+      "お申し込み者：" + currentReportData.name + "（" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + "）";
+    isPaying = false;
+    const openGuardBtn = document.getElementById("confirmPayBtn");
+    if (openGuardBtn) { openGuardBtn.disabled = false; openGuardBtn.innerText = "¥2,000をお支払い"; }
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    // お支払い完了でロックが解除されている状態では、再決済を許可しない。
+    if (isReportUnlocked) { closePayModal(); return; }
+    if (isPaying) return;
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    function resetPayGuard() {
+      isPaying = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      resetPayGuard();
+      alert("先に健康運のプレビューをご覧ください。");
+      return;
+    }
+    const payInp = readInputs();
+    const payValidation = validateIdentityInputs(payInp.rawName, payInp.calendarRaw, payInp.dateStr, payInp.genderRaw, payInp.hourRaw);
+    markInvalidFields(payValidation.fieldErrors);
+    if (!payValidation.ok) {
+      resetPayGuard();
+      resetToInvalidState();
+      showValidationErrors(payValidation.errors);
+      return;
+    }
+    const payRepSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr, currentReportData.hourVal);
+    const payFormSig = normalizeIdentitySignature(payInp.name, payInp.genderCode, payInp.calendarType, payInp.dateStr, payInp.hourVal);
+    if (payRepSig !== payFormSig) {
+      resetPayGuard();
+      closePayModal();
+      showValidation("入力内容が変更されています。もう一度「健康運をプレビュー」を押してからお支払いください。");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      resetPayGuard();
+      alert("デジタルコンテンツの提供および返金・利用案内の確認にチェックを入れてください。");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        resetPayGuard();
+        alert("カード番号16桁、有効期限、暗証番号の先頭2桁（テスト：00）をご入力ください。");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        resetPayGuard();
+        alert("スマホ決済の確認用暗証番号の先頭2桁（テスト：00）をご入力ください。");
+        return;
+      }
+      extraInfo = "スマホ決済 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        resetPayGuard();
+        alert("決済確認用の暗証番号の先頭2桁（テスト：00）をご入力ください。");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      resetPayGuard();
+      alert("テスト用の暗証番号の先頭2桁は00です。00を入力してください。");
+      return;
+    }
+
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "決済処理中…";
+
+    const orderId = ORDER_PREFIX + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(currentReportData));
+      sessionStorage.setItem(SESSION_PAYMENT_KEY, JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("お支払いが完了しました。");
+
+    // 連続クリック（ダブルクリック）の再入を防ぐため、成功後もボタンをロックしたままにする。
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "お支払い完了";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    const payBtnLock = document.getElementById("openPayModalBtn");
+    if (payBtnLock) payBtnLock.disabled = true;
+    showRelockNotice("");
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "男性" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr,
+        currentReportData.hourVal
+      );
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ============================ 規約 / プライバシー ============================ */
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約（(株)バイトビーン）";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、(株)バイトビーン（以下「当社」）が提供するオンライン四柱推命・運勢デジタルレポートサービスの利用条件および手続きを定めます。\n\n" +
+        "第2条（サービスの提供およびお支払い方法）\n1. ご入力いただいたニックネーム・生年月日および選択情報をもとに、四柱推命の分析および健康運（五行バランス・生活リズム）の鑑定コンテンツを、ウェブ画面および記念PDFの形で提供します。17歳未満（男女とも）の方は詳しい鑑定をご利用いただけません。\n2. 対応するお支払い方法は、クレジットカード、銀行振込、仮想口座振込（前払い）、および提携PG社と連携したスマホ決済で、精算・入金口座はみずほ銀行 テスト用口座 0000000（バイトビーン）です。現金決済分は領収書の発行が可能です。\n3. 健康運の鑑定は、伝統的な命理の五行バランスを生活習慣の参考として読み解いたコンテンツであり、病気を予測したり、医学的に診断・治療したりするものではありません。医療者の診療および専門的な医療・法律・投資の判断を代替しません。\n\n" +
+        "第3条（お支払いおよび返金）\n1. コンテンツの閲覧・提供の前はキャンセル・返金のご相談が可能です。閲覧・提供が完了したデジタルコンテンツは、関連法令に基づきクーリングオフおよび返金が制限される場合があります。\n2. 二重課金、お支払いエラー、システム障害など当社の責めに帰すべき事由がある場合は、確認のうえ返金または再提供いたします。\n\n" +
+        "第4条（権利およびお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁じます。お問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "プライバシーポリシー（(株)バイトビーン）";
+      bodyEl.innerText =
+        "1. 収集する項目\n四柱推命鑑定の提供、お支払い処理およびお問い合わせ対応のため、ニックネーム（名前）、性別、生年月日、出生時間（任意）、お支払い注文情報、領収書の申請情報、お問い合わせの際の連絡先・メールアドレスを収集することがあります。本名は収集しません。\n\n" +
+        "2. 利用目的\n四柱推命・運勢レポートの作成および提供、お支払い確認・返金対応、領収書の発行および取引確認、お客様のお問い合わせ対応およびサービスの安定化。\n\n" +
+        "3. 個人情報処理の委託のご案内\n当社は、円滑な電子決済処理のため、以下のとおりお支払い業務を委託しています。\n· 受託会社：ポートワン（PortOne）および契約した電子決済代行会社（PG）\n· 委託業務：クレジットカード、銀行振込、仮想口座振込（前払い）およびスマホ決済の処理と精算連携\n\n" +
+        "4. 保有および利用期間\nサービス提供の目的を達成したとき、または関係法令に基づく取引記録の保管期間の間、管理し、破棄対象の情報は安全に削除します。\n\n" +
+        "5. お問い合わせ先\n(株)バイトビーン 個人情報お問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  /* ============================ 初期化 ============================ */
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    applyHintSummaries();
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showValidation("");
+    showRelockNotice("");
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    const identityIds = ["userName", "gender", "calendarType", "birthDate", "birthHour"];
+    identityIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", handleIdentityInputChange);
+      el.addEventListener("change", handleIdentityInputChange);
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem(SESSION_PAYMENT_KEY);
+      const savedReportRaw = sessionStorage.getItem(SESSION_REPORT_KEY);
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+        const savedSig = savedReport ? normalizeIdentitySignature(
+          savedReport.name, savedReport.genderCode, savedReport.calendarType, savedReport.dateStr, savedReport.hourVal
+        ) : "";
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          validateIdentityInputs(savedReport.name, savedReport.calendarType, savedReport.dateStr, savedReport.genderCode, savedReport.hourVal).ok &&
+          (!verifiedPayment.buyerSignature || verifiedPayment.buyerSignature === savedSig)
+        ) {
+          currentReportData = savedReport;
+          document.getElementById("userName").value = savedReport.name;
+          document.getElementById("gender").value = savedReport.genderCode || (savedReport.gender === "男性" ? "M" : "F");
+          document.getElementById("calendarType").value = savedReport.calendarType || "solar";
+          document.getElementById("birthDate").value = savedReport.dateStr || "";
+          document.getElementById("birthHour").value = savedReport.hourVal || "unknown";
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -42,6 +42,7 @@
   .locked-content h4:first-child { margin-top: 0; }
   .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
   .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: #333; }
+  .locked-content p.ref-disclaimer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e6dff0; font-size: 12px; line-height: 1.6; color: #7a7a7a; text-align: center; }
 
   .unlocked-details { display: none; }
   .locked-content.unlocked .unlocked-details { display: block; }
@@ -194,7 +195,7 @@
         </select>
       </div>
     </div>
-    <div class="helper-note">※ 닉네임만 있으면 됩니다. 실명은 받지 않아요. 태어난 시간을 모르면 '모름'을 선택해 주세요(삼주 기준으로 풀이). 1~2월 초순(입춘 전) 출생자는 명리 연도 기준 전년도 띠가 적용됩니다. 만 17세 이하(남녀 모두)는 풀이가 제한됩니다.</div>
+    <div class="helper-note">※ 닉네임만 있으면 됩니다. 실명은 받지 않아요. 태어난 시간을 모르면 '모름'을 선택해 주세요(삼주 기준으로 풀이). 1~2월 초순(입춘 전) 출생자는 명리 연도 기준 전년도 띠가 적용됩니다. 만 17세 미만(남녀 모두)은 풀이가 제한됩니다.</div>
 
     <button type="button" class="btn-primary" id="previewBtn">재물운 미리보기</button>
     <div class="validation-alert" id="validationAlertBox" role="alert"></div>
@@ -208,10 +209,10 @@
     <div class="meta-line" id="sajuMetaText"></div>
     <div class="relock-notice" id="relockNotice" role="alert"></div>
 
-    <!-- 만 17세 이하 이용 제한 안내 -->
+    <!-- 만 17세 미만 이용 제한 안내 -->
     <div class="restricted-box" id="restrictedBox">
-      <h3>만 17세 이하 사주 풀이 불가 안내</h3>
-      <p>본 서비스는 만 17세 이하 이용자(남성·여성 모두)에 대해 사주 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
+      <h3>만 17세 미만 사주 풀이 불가 안내</h3>
+      <p>본 서비스는 만 17세 미만 이용자(남성·여성 모두)에 대해 사주 상세 풀이를 제공하지 않습니다. 생년월일 정보를 다시 확인해 주세요.</p>
     </div>
 
     <div id="normalReportWrap">
@@ -237,7 +238,7 @@
             <p id="detailFlow"></p>
           </div>
 
-          <h4>3. 주의할 소비·투자 패턴</h4>
+          <h4 id="cautionHeading">3. 주의할 소비·투자 패턴</h4>
           <div class="one-line-summary" id="summaryCaution"></div>
           <div class="unlocked-details" id="detailCautionWrap">
             <p id="cautionIntro" style="font-size:13.5px;color:#555;"></p>
@@ -252,14 +253,14 @@
             <p id="detailTiming"></p>
           </div>
 
-          <h4>5. 실천 팁과 한 장 요약</h4>
+          <h4>5. 실천 팁과 핵심 요약</h4>
           <div class="one-line-summary" id="summaryTips"></div>
           <div class="unlocked-details" id="paidExtraSection">
             <ul class="tip-list" id="tipList"></ul>
 
-            <!-- 한 장 요약 카드 -->
+            <!-- 핵심 요약 카드 -->
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">재물운 한 장 요약</div>
+              <div class="one-sheet-title" id="oneSheetTitle">재물운 핵심 요약</div>
               <div class="one-sheet-row" id="sheetVessel"></div>
               <div class="one-sheet-row" id="sheetFlow"></div>
               <div class="one-sheet-row" id="sheetCaution"></div>
@@ -267,20 +268,21 @@
               <div class="one-sheet-row" id="sheetTips"></div>
             </div>
           </div>
+          <p class="ref-disclaimer" id="refDisclaimer">이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.</p>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>결제를 하시면 상세한 재물운 풀이와 한 장 요약 PDF를 드립니다</p>
-        <span>타고난 재물 그릇 · 돈이 모이는 방식(식상·재성) · 주의할 소비·투자 패턴 4가지 · 2027~2028 시기별 재물 흐름 · 실천 팁 4가지 전체 열람</span>
+        <p>결제를 하시면 상세한 재물운 풀이와 기념 PDF를 드립니다</p>
+        <span id="paywallFeatureNote">타고난 재물 그릇 · 돈이 모이는 방식(식상·재성) · 주의할 소비·투자 패턴 4가지 · 2027~2028 시기별 재물 흐름 · 실천 팁 4가지 전체 열람</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 
-      <!-- 결제 완료 후 한 장 요약 PDF 다운로드 버튼 -->
+      <!-- 결제 완료 후 기념 PDF 다운로드 버튼 -->
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">한 장 요약 PDF 다운로드</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">기념 PDF 저장</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          ※ 입력 폼과 푸터를 제외한 재물운 한 장 요약 PDF(.pdf)가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
+          ※ 입력 폼과 푸터를 제외한 재물운 기념 PDF(.pdf)가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
         </div>
       </div>
     </div>
@@ -290,7 +292,7 @@
       <strong>이용 및 환불 안내</strong>
       · 결제수단: 신용카드, 계좌이체, 가상계좌(무통장입금) 및 PG사 지원 간편결제 연동 대상 (계좌이체·무통장입금 현금결제 건 현금영수증 발급 가능)<br>
       · 정산·입금 계좌: KB국민은행 839202-04-142885 (예금주: (주)바이트빈)<br>
-      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 한 장 요약 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
+      · 본 상품은 입력하신 정보를 바탕으로 사주·운세 디지털 리포트 화면 및 기념 PDF 저장을 제공하는 온라인 콘텐츠이며, 실물 배송은 진행되지 않습니다.<br>
       · 재물운 풀이는 전통 명리의 오행·재성(정재·편재)·식상 흐름을 참고로 한 콘텐츠이며, 특정 금융상품이나 투자를 권유하지 않습니다. 투자에는 원금 손실 위험이 있고, 결정과 책임은 본인에게 있습니다. 전문적인 세무·법률·투자 판단을 대체하지 않습니다.<br>
       · 콘텐츠 열람/제공 전에는 취소·환불 문의가 가능하며, 맞춤형 풀이 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다. 결제 오류·이중 결제·시스템 장애 시 확인 후 신속히 환불 또는 재제공해 드립니다.
     </div>
@@ -481,7 +483,7 @@
   ];
   const PREVIEW_DETAILS = [
     "[무료 맛보기]에서는 분위기만 안내합니다. 타고난 재물 그릇, 돈이 모이는 방식(식상·재성), 주의할 소비·투자 패턴, 2027~2028년 시기별 재물 흐름, 실천 팁은 결제 후 상세 풀이에서 확인하실 수 있습니다.",
-    "[무료 맛보기]입니다. 돈이 모이는 통로와 새는 곳, 시기별 흐름의 핵심 결과는 결제 후 상세 풀이와 한 장 요약 PDF에서 확인하실 수 있습니다.",
+    "[무료 맛보기]입니다. 돈이 모이는 통로와 새는 곳, 시기별 흐름의 핵심 결과는 결제 후 상세 풀이와 기념 PDF에서 확인하실 수 있습니다.",
     "[무료 맛보기]에서는 사주 정보와 방향만 보여 드립니다. 재성(정재·편재)과 식상 흐름에 따른 구체적인 재물 풀이는 결제 후 열립니다."
   ];
 
@@ -491,7 +493,7 @@
     flow: "힌트: 식상(식신·상관)과 재성(정재·편재)의 흐름에 따른 '돈이 모이는 방식'은 결제 후 확인하실 수 있습니다.",
     caution: "힌트: 생년월일의 오행·재성 구성에 맞춘 주의 소비·투자 패턴 4가지는 결제 후 표시됩니다.",
     timing: "힌트: 2027~2028년 월별 오행 흐름에서 재물이 결실되는 달과 지출을 조심할 달은 결제 후 안내됩니다.",
-    tips: "힌트: 오행과 재성 유형에 맞춘 실천 팁 4가지와 한 장 요약 PDF는 결제 후 확인하실 수 있습니다."
+    tips: "힌트: 오행과 재성 유형에 맞춘 실천 팁 4가지와 기념 PDF는 결제 후 확인하실 수 있습니다."
   };
 
   /* ============================ 재물운 콘텐츠 사전 ============================ */
@@ -642,7 +644,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function applyTextTemplate(tpl, vars) {
@@ -666,18 +669,101 @@
     };
   }
 
-  function isRestrictedUnder18(dateStr) {
-    if (!dateStr) return false;
-    const parts = dateStr.split("-").map(Number);
-    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
-    const now = new Date();
-    let age = now.getFullYear() - parts[0];
-    const curM = now.getMonth() + 1;
-    const curD = now.getDate();
-    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
-      age -= 1;
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function getTodayDateStr() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+  }
+
+  function isValidCalendarDate(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var da = Number(m[3]);
+    var dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function computeAgeYears(dateStr) {
+    var parts = String(dateStr).split("-").map(Number);
+    var now = new Date();
+    var age = now.getFullYear() - parts[0];
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+    return age;
+  }
+
+  // 만 17세 미만(age < 17)만 이용 제한. 만 17세(age === 17)부터 허용.
+  function isRestrictedUnder17(dateStr) {
+    if (!isValidCalendarDate(dateStr)) return false;
+    return computeAgeYears(dateStr) < 17;
+  }
+
+  /* ============================ 연령대별 문구 다듬기 (17~19세 · 70세 이상) ============================ */
+  function getAgeGroupYears(dateStr) {
+    var a = computeAgeYears(dateStr);
+    if (a >= 70) return "senior";
+    if (a >= 17 && a <= 19) return "youth";
+    return "adult";
+  }
+
+  var AGE_WORDING_RULES = {"youth": [["꾸준한 월급·계약·정기 수입처럼", "꾸준한 용돈·알바비·정기 저축처럼"], ["사업·부업·프로젝트처럼 변동이 있더라도 크게 벌릴 수 있는 창구가 잘 맞습니다.", "용돈·알바·작은 저축처럼 작게라도 꾸준히 들어오는 창구가 잘 맞습니다."], ["월급·정기 구독·임대·재구매처럼", "용돈·알바비·재구매처럼"], ["한 종목·한 사업에 총자산의 30% 이상을", "한 가지 물건·한 가지 일에 가진 돈의 30% 이상을"], ["투자·사업 자금은 총자산의 30%를", "비상금·작은 저축은 가진 돈의 30%를"], ["간접적인 투자·위탁보다 내가 통제할 수 있는 일에 집중할수록 유리합니다.", "남에게 맡기기보다 내가 직접 해 볼 수 있는 일에 집중할수록 유리합니다."], ["투자·결제하기 쉽습니다", "비싼 걸 사거나 결제하기 쉽습니다"], ["계속 투자만 하는 것", "계속 돈을 넣기만 하는 것"], ["따라 하는 투자·결제 —", "따라 하는 결제·가입 —"], ["큰 지출·투자 결정은", "큰 지출 결정은"], ["따라 하는 투자는 줄이세요", "따라 하는 지출은 줄이세요"], ["큰 결제·충동 투자는 미루고", "큰 결제·충동 구매는 미루고"], ["재투자·상환 계획", "저축 계획"], ["소비·투자 패턴", "소비 습관"], ["동업·직원·자동화·매니지먼트처럼", "함께하는 사람의 도움·자동화·매니지먼트처럼"], ["동업·자동화·위탁처럼", "함께하는 사람과의 역할 분담·자동화·위탁처럼"], ["경쟁·동업·지인 거래로", "경쟁·지인과의 돈 거래로"], ["보증·동업·큰 결제는", "보증·지인과의 돈 거래·큰 결제는"], ["동업·경쟁 구도를", "경쟁 구도를"]], "senior": [["꾸준한 월급·계약·정기 수입처럼", "꾸준한 연금·계약·정기 수입처럼"], ["사업·부업·프로젝트처럼 변동이 있더라도 크게 벌릴 수 있는 창구가 잘 맞습니다.", "연금·정기수입·프로젝트처럼 꾸준히 들어오는 창구가 잘 맞습니다."], ["월급·정기 구독·임대·재구매처럼", "연금·정기 구독·임대·재구매처럼"], ["한 종목·한 사업에 총자산의 30% 이상을", "한 종목·한 곳에 총자산의 30% 이상을"], ["투자·사업 자금은 총자산의 30%를", "투자·여윳돈은 총자산의 30%를"], ["동업·직원·자동화·매니지먼트처럼", "주변 사람의 도움·자동화·매니지먼트처럼"], ["동업·자동화·위탁처럼", "주변 사람과의 역할 분담·자동화·위탁처럼"], ["경쟁·동업·지인 거래로", "경쟁·지인과의 돈 거래로"], ["보증·동업·큰 결제는", "보증·지인과의 돈 거래·큰 결제는"], ["동업·경쟁 구도를", "경쟁 구도를"]]};
+
+  function ageHumanizeText(text, group) {
+    if (group === "adult") return text;
+    var s = String(text === undefined || text === null ? "" : text);
+    var rules = AGE_WORDING_RULES[group] || [];
+    for (var i = 0; i < rules.length; i++) {
+      s = s.split(rules[i][0]).join(rules[i][1]);
     }
-    return age <= 17;
+    return s;
+  }
+
+  function ageHumanizeValue(v, group) {
+    if (group === "adult") return v;
+    if (typeof v === "string") return ageHumanizeText(v, group);
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      var arr = [];
+      for (var i = 0; i < v.length; i++) arr.push(ageHumanizeValue(v[i], group));
+      return arr;
+    }
+    if (v && typeof v === "object") {
+      var o = {};
+      for (var k in v) {
+        if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = ageHumanizeValue(v[k], group);
+      }
+      return o;
+    }
+    return v;
+  }
+
+  function applyAgeSectionLabels(grp) {
+    setText("cautionHeading", grp === "youth" ? "3. 주의할 소비 습관" : "3. 주의할 소비·투자 패턴");
+    setText("paywallFeatureNote", grp === "youth"
+      ? "타고난 재물 그릇 · 돈이 모이는 방식(식상·재성) · 주의할 소비 습관 4가지 · 2027~2028 시기별 재물 흐름 · 실천 팁 4가지 전체 열람"
+      : "타고난 재물 그릇 · 돈이 모이는 방식(식상·재성) · 주의할 소비·투자 패턴 4가지 · 2027~2028 시기별 재물 흐름 · 실천 팁 4가지 전체 열람");
+  }
+
+  // 유효한 생년월일이면 null, 아니면 사용자 안내용 오류 메시지를 돌려준다.
+  // calendarType === "lunar"이면 음력 월(1~12)·일(1~30) 범위로 검사한다.
+  function validateBirthDate(dateStr, personLabel, calendarType) {
+    var prefix = personLabel ? personLabel + "의 " : "";
+    var s = String(dateStr || "").trim();
+    if (!s) return prefix + "생년월일을 입력해 주세요.";
+    var invalidMsg = prefix + "생년월일이 실제 달력에 없는 날짜입니다. 생년월일을 다시 확인해 주세요.";
+    if (calendarType === "lunar") {
+      var fm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      if (!fm || Number(fm[2]) < 1 || Number(fm[2]) > 12 || Number(fm[3]) < 1 || Number(fm[3]) > 30) return invalidMsg;
+    } else if (!isValidCalendarDate(s)) {
+      return invalidMsg;
+    }
+    if (s > getTodayDateStr()) return prefix + "생년월일은 오늘 이후의 미래 날짜로 입력할 수 없습니다.";
+    if (s < "1900-01-01") return prefix + "생년월일은 1900년 1월 1일 이후 날짜로 입력해 주세요.";
+    if (computeAgeYears(s) < 17) return prefix + "생년월일은 만 17세 미만(남녀 모두)에 해당해 상세 풀이를 이용할 수 없습니다. 만 17세 이상부터 이용할 수 있어요.";
+    return null;
   }
 
   function tenGod(dayGan, targetGan) {
@@ -1039,7 +1125,8 @@
     const summaryTips = "한 줄 요약: 오늘부터 바로 실천할 팁 4가지 중 첫 번째는 「" + tips[0] + "」입니다. 나머지 3가지는 아래 상세에 정리했습니다.";
     const sheetTips = tips.map(function (t, i) { return (i + 1) + ") " + t; }).join(" ");
 
-    return {
+    const ageGroup = getAgeGroupYears(dateStr);
+    var report = {
       name: name,
       genderCode: genderCode,
       gender: gender,
@@ -1092,6 +1179,18 @@
         '<ul class="one-sheet-sublist">' + tips.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") + "</ul>",
       pdfTips: tips
     };
+    if (ageGroup !== "adult") {
+      report = ageHumanizeValue(report, ageGroup);
+      if (ageGroup === "youth") {
+        report.detailVessel = "용돈·알바·작은 저축이 재물운의 중심이 되는 시기입니다. " + report.detailVessel;
+        report.summaryVessel = report.summaryVessel + " 이 시기는 용돈·알바·작은 저축이 중심입니다.";
+      } else {
+        report.detailVessel = "연금·정기수입·지키는 흐름이 재물운의 중심이 되는 시기입니다. " + report.detailVessel;
+        report.summaryVessel = report.summaryVessel + " 이 시기는 연금·정기수입·지키는 흐름이 중심입니다.";
+      }
+    }
+    report.ageGroup = ageGroup;
+    return report;
   }
 
   /* ============================ 화면 반영 ============================ */
@@ -1155,16 +1254,19 @@
   }
 
   function applyHintSummaries() {
-    setText("summaryVessel", SECTION_HINTS.vessel);
-    setText("summaryFlow", SECTION_HINTS.flow);
-    setText("summaryCaution", SECTION_HINTS.caution);
-    setText("summaryTiming", SECTION_HINTS.timing);
-    setText("summaryTips", SECTION_HINTS.tips);
+    const hintGroup = (currentReportData && currentReportData.ageGroup) ? currentReportData.ageGroup : "adult";
+    const activeHints = hintGroup === "adult" ? SECTION_HINTS : ageHumanizeValue(SECTION_HINTS, hintGroup);
+    setText("summaryVessel", activeHints.vessel);
+    setText("summaryFlow", activeHints.flow);
+    setText("summaryCaution", activeHints.caution);
+    setText("summaryTiming", activeHints.timing);
+    setText("summaryTips", activeHints.tips);
   }
 
   function renderReportToDOM(data, includeFullDetails) {
     const genderLabel = data.gender || (data.genderCode === "M" ? "남성" : "여성");
     const resolvedGenderCode = data.genderCode || (genderLabel === "남성" ? "M" : "F");
+    applyAgeSectionLabels(data.ageGroup || "adult");
 
     document.getElementById("matchBadgeArea").innerHTML =
       '<div class="tag-match">' + escapeHtml(data.ddi) + ' · ' + escapeHtml(data.dayGanJi) + ' · ' + escapeHtml(OHANG_KR[data.me]) + ' 일간</div>';
@@ -1172,7 +1274,7 @@
     setText("userSummaryTitle", data.name + "님 (" + genderLabel + " · " + data.ddi + " · " + data.dayGanJi + " 일주) 재물운 풀이");
     setText("sajuMetaText", data.saju);
     setText("previewSummaryLine", includeFullDetails
-      ? "결제가 완료되어 재물운 상세 풀이와 실천 팁, 한 장 요약 PDF가 모두 열렸습니다. 아래에서 확인해 주세요."
+      ? "결제가 완료되어 재물운 상세 풀이와 실천 팁, 기념 PDF가 모두 열렸습니다. 아래에서 확인해 주세요."
       : data.previewSummaryLine);
 
     if (!includeFullDetails) {
@@ -1225,7 +1327,7 @@
       }).join("");
     }
 
-    setText("oneSheetTitle", data.name + "님 재물운 한 장 요약");
+    setText("oneSheetTitle", data.name + "님 재물운 핵심 요약");
     const sheetVesselEl = document.getElementById("sheetVessel");
     if (sheetVesselEl) sheetVesselEl.innerHTML = data.sheetVessel;
     const sheetFlowEl = document.getElementById("sheetFlow");
@@ -1295,10 +1397,8 @@
   }
 
   function handleIdentityInputChange() {
-    if (!isReportUnlocked || !paidCustomerSignature) return;
-    if (currentInputSignature() !== paidCustomerSignature) {
-      lockReportDueToInputChange();
-    }
+    if (!isReportUnlocked) return;
+    lockReportDueToInputChange();
   }
 
   function resetToInitialScreen() {
@@ -1332,10 +1432,111 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // 날짜 검증 실패: 인라인 안내만 표시하고 결과 영역과 결제를 모두 막는다.
+  function blockPreviewWithMessage(message) {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem(SESSION_REPORT_KEY);
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    syncPaidBanner();
+    const relockEl = document.getElementById("relockNotice");
+    if (relockEl) relockEl.style.display = "none";
+    document.getElementById("matchBadgeArea").innerHTML = "";
+    setText("userSummaryTitle", "");
+    setText("sajuMetaText", "");
+    setText("previewSummaryLine", "");
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "none";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showValidation(message || "");
+  }
+
   /* ============================ 미리보기 실행 ============================ */
+  /* 이름 검증: 숫자·기호만 입력된 이름 차단 */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "이름에는 한글이나 영문 등 글자를 1자 이상 포함해 주세요.";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "이름은 20자 이하로 입력해 주세요.";
+  const NAME_BLOCKED_ERROR = "이름에 사용할 수 없는 문자나 형식(<, >, @, script, 이메일 주소)이 포함되어 있습니다.";
+  const NAME_SPACES_ONLY_ERROR = "이름을 공백만으로 입력할 수 없습니다. 한글이나 영문 등 글자를 입력해 주세요.";
+  const NAME_REQUIRED_ERROR = "이름(닉네임)을 입력해 주세요.";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (raw.length > 0 && trimmed === "") return NAME_SPACES_ONLY_ERROR;
+    if (trimmed === "") return NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "성별 값이 올바르지 않습니다. 목록에서 다시 선택해 주세요.";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "양력/음력 값이 올바르지 않습니다. 목록에서 다시 선택해 주세요.";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "태어난 시간 값이 올바르지 않습니다. 목록에서 다시 선택해 주세요.";
+    }
+    return "";
+  }
+  function releasePayButton() {
+    const btn = document.getElementById("confirmPayBtn");
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "결제하기";
+    }
+  }
+
+  function getLivePreviewMismatchMessage() {
+    if (!currentReportData) return "";
+    const liveName = (document.getElementById("userName").value || "").trim() || "의뢰인";
+    const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const liveCalendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const liveHourVal = document.getElementById("birthHour").value || "unknown";
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, liveCalendarType, document.getElementById("birthDate").value || "", liveHourVal);
+    const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr, currentReportData.hourVal);
+    if (liveSig !== reportSig) return "입력 정보가 바뀌었습니다. 미리보기를 다시 확인한 뒤 결제해 주세요.";
+    return "";
+  }
   function runPreview() {
     const inp = readInputs();
     const dateStr = inp.dateStr;
+    const rawNameValue = document.getElementById("userName").value || "";
+    const rawNameValidationError = getNameValidationError(rawNameValue);
+    if (rawNameValidationError) {
+      blockPreviewWithMessage(rawNameValidationError);
+      return;
+    }
+    const selectValidationError = getSelectValidationError();
+    if (selectValidationError) {
+      blockPreviewWithMessage(selectValidationError);
+      return;
+    }
 
     // 빈 입력 안내 (필수: 닉네임, 생년월일)
     const missing = [];
@@ -1345,26 +1546,18 @@
       let msg = "필수 입력이 비어 있습니다 — " + missing.join(", ") + " 칸을 채워 주세요.";
       if (!inp.rawName) msg += " 닉네임이면 충분하고 실명은 필요 없어요.";
       if (!dateStr) msg += " 생년월일을 선택하면 풀이를 시작합니다.";
-      showValidation(msg);
+      blockPreviewWithMessage(msg);
+      return;
+    }
+    if (!hasNameLetter(inp.rawName)) {
+      blockPreviewWithMessage(NAME_LETTER_ERROR);
       return;
     }
     showValidation("");
 
-    if (isRestrictedUnder18(dateStr)) {
-      currentReportData = null;
-      isReportUnlocked = false;
-      paidCustomerSignature = "";
-      clearDetailedDOM();
-      applyHintSummaries();
-      syncPaidBanner();
-      document.getElementById("relockNotice").style.display = "none";
-      document.getElementById("matchBadgeArea").innerHTML = '<div class="tag-match">이용 제한 안내</div>';
-      setText("userSummaryTitle", inp.name + "님 (" + inp.gender + ")");
-      setText("sajuMetaText", "생년월일: " + inp.calendarLabel + " " + dateStr + " · 만 17세 이하 풀이 제한");
-      document.getElementById("restrictedBox").style.display = "block";
-      document.getElementById("normalReportWrap").style.display = "none";
-      document.getElementById("resultSection").style.display = "block";
-      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    const dateError = validateBirthDate(dateStr, null, inp.calendarType);
+    if (dateError) {
+      blockPreviewWithMessage(dateError);
       return;
     }
 
@@ -1403,256 +1596,640 @@
     document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ============================ PDF (한 장 요약) ============================ */
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const str = String(text || "");
-    let line = "";
-    let curY = y;
-    for (let i = 0; i < str.length; i++) {
-      const ch = str[i];
-      if (ch === "\n") {
-        ctx.fillText(line, x, curY);
-        line = "";
-        curY += lineHeight;
+    /* ==================== 기념품 PDF 생성기 (표지 1페이지 + 상세 본문 다중 페이지) ==================== */
+  var SV_W = 1240;
+  var SV_H = 1754;
+  var SV_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function svStr(v) { return (v === undefined || v === null) ? "" : String(v); }
+  function svFont(size, bold, family) {
+    return (bold ? "bold " : "") + size + "px " + (family || "sans-serif");
+  }
+  function svMeasure(ctx, str) {
+    var s = svStr(str);
+    if (s === "") return 0;
+    var w = 0;
+    var ok = false;
+    try {
+      if (ctx && typeof ctx.measureText === "function") {
+        var m = ctx.measureText(s);
+        if (m && typeof m.width === "number" && !isNaN(m.width)) { w = m.width; ok = true; }
+      }
+    } catch (e) {}
+    if (!ok || w <= 0) {
+      var px = 25;
+      try {
+        var fm = /(\d+(?:\.\d+)?)px/.exec(svStr(ctx && ctx.font));
+        if (fm) px = Number(fm[1]);
+      } catch (e2) {}
+      w = 0;
+      for (var i = 0; i < s.length; i++) {
+        var code = s.charCodeAt(i);
+        if (code === 32) w += px * 0.28;
+        else if (code < 128) w += px * 0.56;
+        else w += px * 1.0;
+      }
+    }
+    return w;
+  }
+  function svFillText(ctx, str, x, y) {
+    if (ctx && typeof ctx.fillText === "function") ctx.fillText(svStr(str), x, y);
+  }
+  function svFillRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.fillRect === "function") ctx.fillRect(x, y, w, h);
+  }
+  function svStrokeRect(ctx, x, y, w, h) {
+    if (ctx && typeof ctx.strokeRect === "function") ctx.strokeRect(x, y, w, h);
+  }
+  function svLine(ctx, x1, y1, x2, y2) {
+    if (!ctx) return;
+    if (typeof ctx.beginPath === "function") ctx.beginPath();
+    if (typeof ctx.moveTo === "function") ctx.moveTo(x1, y1);
+    if (typeof ctx.lineTo === "function") ctx.lineTo(x2, y2);
+    if (typeof ctx.stroke === "function") ctx.stroke();
+  }
+  function svEscape(s) {
+    return svStr(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function svPad2(n) { n = Number(n) || 0; return (n < 10 ? "0" : "") + n; }
+  function svPad10(n) {
+    var s = String(Math.round(Number(n) || 0));
+    while (s.length < 10) s = "0" + s;
+    return s;
+  }
+  function svLocalParts() {
+    /* buyer's device local time: local getters only (no KST offset) */
+    var now = new Date();
+    return {
+      y: now.getFullYear(),
+      m: now.getMonth() + 1,
+      d: now.getDate(),
+      hh: now.getHours(),
+      mm: now.getMinutes()
+    };
+  }
+  function svDateShort() {
+    var p = svLocalParts();
+    return p.y + "-" + svPad2(p.m) + "-" + svPad2(p.d);
+  }
+  function svDateTimeText(lang) {
+    var p = svLocalParts();
+    var h = p.hh;
+    var mi = p.mm;
+    if (lang === "ko") {
+      var period = "오전";
+      if (h >= 18 && h <= 20) period = "저녁";
+      else if (h >= 21) period = "밤";
+      else if (h >= 12) period = "오후";
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      return p.y + "년 " + p.m + "월 " + p.d + "일 " + period + " " + h12 + "시 " + mi + "분";
+    }
+    if (lang === "ja") {
+      return p.y + "年" + p.m + "月" + p.d + "日 " + svPad2(h) + "時" + svPad2(mi) + "分";
+    }
+    var h12e = h % 12;
+    if (h12e === 0) h12e = 12;
+    return SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y + ", " + h12e + ":" + svPad2(mi) + " " + (h < 12 ? "AM" : "PM");
+  }
+  function svYmdParts(dateStr) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(svStr(dateStr));
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+  }
+  function svBirthTextSingle(lang, dateStr) {
+    var p = svYmdParts(dateStr);
+    if (!p) return svStr(dateStr);
+    if (lang === "ja") return p.y + "年" + p.m + "月" + p.d + "日生";
+    if (lang === "en") return "Born " + SV_MONTHS_EN[p.m - 1] + " " + p.d + ", " + p.y;
+    return p.y + "년 " + p.m + "월 " + p.d + "일생";
+  }
+  function svIsCjk(code) {
+    return (code >= 0x1100 && code <= 0x11FF) || (code >= 0x2E80 && code <= 0xA4CF) ||
+      (code >= 0xAC00 && code <= 0xD7A3) || (code >= 0xF900 && code <= 0xFAFF) ||
+      (code >= 0xFE30 && code <= 0xFE4F) || (code >= 0xFF00 && code <= 0xFFEF) ||
+      (code >= 0x3000 && code <= 0x30FF);
+  }
+  function svWrapLines(ctx, text, maxWidth) {
+    var str = svStr(text);
+    var out = [];
+    var paras = str.split(/\n/);
+    var noStart = "、。，．・：；？！）］｝」』】〉》”’,.:;?!)]}";
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p].replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (para === "") { out.push(""); continue; }
+      var lead = "";
+      if (para.indexOf("• ") === 0) { lead = "• "; para = para.slice(2); }
+      var words = para.split(" ");
+      if (lead !== "" && words.length) words[0] = lead + words[0];
+      var line = "";
+      for (var wi = 0; wi < words.length; wi++) {
+        var word = words[wi];
+        if (!word) continue;
+        var candidate = line === "" ? word : line + " " + word;
+        if (svMeasure(ctx, candidate) <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line !== "") {
+          out.push(line);
+          line = "";
+        }
+        if (svMeasure(ctx, word) <= maxWidth) {
+          line = word;
+          continue;
+        }
+        var chunk = "";
+        for (var ci = 0; ci < word.length; ci++) {
+          var ch = word.charAt(ci);
+          var test = chunk + ch;
+          if (chunk !== "" && svMeasure(ctx, test) > maxWidth) {
+            if (noStart.indexOf(ch) >= 0) {
+              chunk = test;
+            } else {
+              out.push(chunk);
+              chunk = ch;
+            }
+          } else {
+            chunk = test;
+          }
+        }
+        line = chunk;
+      }
+      if (line !== "") out.push(line);
+    }
+    return out.length ? out : [""];
+  }
+  function svHtmlToLines(html) {
+    var s = svStr(html);
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<ul[^>]*>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "• ");
+    s = s.replace(/<\/(p|div|li|h[1-6]|tr|ul)>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/g, " ");
+    s = s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'");
+    var raw = s.split(/\n/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var ln = raw[i].replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (ln !== "") out.push(ln);
+    }
+    return out;
+  }
+  function svNewCanvas() {
+    var canvas = document.createElement("canvas");
+    canvas.width = SV_W;
+    canvas.height = SV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+    return { canvas: canvas, ctx: ctx };
+  }
+  function svFitCentered(ctx, text, cx, y, maxW, startSize, minSize, bold, font) {
+    var s = svStr(text);
+    var size = startSize;
+    ctx.font = svFont(size, bold, font);
+    while (size > minSize && svMeasure(ctx, s) > maxW) {
+      size -= 2;
+      ctx.font = svFont(size, bold, font);
+    }
+    svFillText(ctx, s, cx, y);
+  }
+  function svDrawCover(info) {
+    var W = SV_W, H = SV_H;
+    var pc = svNewCanvas();
+    var ctx = pc.ctx;
+    var font = info.font;
+
+    /* 1. soft light beige background filling the entire page (#F8F1E3) */
+    ctx.fillStyle = "#F8F1E3";
+    svFillRect(ctx, 0, 0, W, H);
+
+    /* 2. double brown border: thin crisp lines (#9E866B), exact sample geometry */
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    svStrokeRect(ctx, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1;
+    svStrokeRect(ctx, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+
+    /* all cover text centered horizontally: textAlign = 'center', x = W / 2 */
+    ctx.textAlign = "center";
+    var cx = W / 2;
+
+    /* 3. top small muted brown brand text at y = 0.19H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.brand, cx, Math.round(H * 0.19), W * 0.80, 32, 18, false, font);
+
+    /* 4. center large bold dark brown title at y = 0.32H */
+    ctx.fillStyle = "#4A3321";
+    svFitCentered(ctx, info.title, cx, Math.round(H * 0.32), W * 0.86, 78, 24, true, font);
+
+    /* 5. medium brown birth date(s) at y = 0.385H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.birthText, cx, Math.round(H * 0.385), W * 0.86, 36, 18, false, font);
+
+    /* 6. medium brown reading date/time at y = 0.425H */
+    ctx.fillStyle = "#5C432D";
+    svFitCentered(ctx, info.dateTime, cx, Math.round(H * 0.425), W * 0.86, 36, 18, false, font);
+
+    /* 7. two-line dedication at y = 0.84H and 0.875H */
+    ctx.fillStyle = "#7A634E";
+    svFitCentered(ctx, info.dedicationLines[0], cx, Math.round(H * 0.84), W * 0.84, 26, 16, false, font);
+    svFitCentered(ctx, info.dedicationLines[1], cx, Math.round(H * 0.875), W * 0.84, 26, 16, false, font);
+
+    return pc;
+  }
+  function svRenderBody(blocks, opts) {
+    var W = SV_W, H = SV_H;
+    var M = 96;
+    var TOP = 118;
+    var BOTTOM = 1530;
+    var maxW = W - M * 2;
+    var font = opts.font;
+    var disclaimer = svStr(opts.disclaimer);
+    var pages = [];
+    var curCtx = null;
+    var y = TOP;
+
+    function startPage() {
+      var pc = svNewCanvas();
+      var c = pc.ctx;
+      /* unified souvenir body style: same #F8F1E3 beige background + #9E866B double brown border as the cover */
+      c.fillStyle = "#F8F1E3";
+      svFillRect(c, 0, 0, W, H);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1.5;
+      svStrokeRect(c, W * 0.045, H * 0.035, W * 0.91, H * 0.93);
+      c.strokeStyle = "#9E866B";
+      c.lineWidth = 1;
+      svStrokeRect(c, W * 0.057, H * 0.044, W * 0.886, H * 0.912);
+      pages.push(pc);
+      curCtx = c;
+      y = TOP;
+    }
+    startPage();
+
+    for (var bi = 0; bi < blocks.length; bi++) {
+      var b = blocks[bi] || {};
+      var type = b.type || "p";
+      var text = svStr(b.text);
+      if (text === "") continue;
+      var lines, i, lh, fontCss;
+
+      if (type === "heading") {
+        fontCss = svFont(34, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 42;
+        var need = lines.length * lh + 84;
+        if (bi + 1 < blocks.length && blocks[bi + 1] && blocks[bi + 1].type === "summary" && svStr(blocks[bi + 1].text) !== "") {
+          curCtx.font = svFont(25, true, font);
+          var nextSumLines = svWrapLines(curCtx, svStr(blocks[bi + 1].text), maxW - 44);
+          var nextSumBox = nextSumLines.length * 32 + 20;
+          var needWithSum = lines.length * lh + 10 + 6 + nextSumBox + 30;
+          if (needWithSum > need) need = needWithSum;
+        }
+        if (y > TOP) y += 18;
+        if (y + need > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#6B4C35";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 34);
+          y += lh;
+        }
+        curCtx.strokeStyle = "#D8C7B4";
+        curCtx.lineWidth = 2;
+        svLine(curCtx, M, y + 3, W - M, y + 3);
+        y += 10;
         continue;
       }
-      const testLine = line + ch;
-      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
-        ctx.fillText(line, x, curY);
-        line = ch;
-        curY += lineHeight;
-      } else {
-        line = testLine;
+
+      if (type === "subheading") {
+        fontCss = svFont(27, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW);
+        lh = 32;
+        if (y > TOP) y += 10;
+        if (y + lines.length * lh + 58 > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#3B2A1C";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M, y + 27);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      if (type === "summary") {
+        fontCss = svFont(25, true, font);
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, text, maxW - 44);
+        lh = 32;
+        var boxH = lines.length * lh + 20;
+        if (y > TOP) y += 6;
+        if (y + boxH + 30 > BOTTOM) startPage();
+        curCtx.fillStyle = "#FFFBF4";
+        svFillRect(curCtx, M, y, maxW, boxH);
+        curCtx.strokeStyle = "#E3D5BE";
+        curCtx.lineWidth = 1.5;
+        svStrokeRect(curCtx, M, y, maxW, boxH);
+        curCtx.fillStyle = "#6B4C35";
+        svFillRect(curCtx, M, y, 5, boxH);
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#5A4230";
+        for (i = 0; i < lines.length; i++) {
+          svFillText(curCtx, lines[i], M + 24, y + 36 + i * lh);
+        }
+        y += boxH + 10;
+        continue;
+      }
+
+      if (type === "item") {
+        fontCss = svFont(24, false, font);
+        lh = 32;
+        var hang = 30;
+        curCtx.font = fontCss;
+        lines = svWrapLines(curCtx, "• " + text, maxW - hang - 8);
+        if (y > TOP) y += 0;
+        if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+        for (i = 0; i < lines.length; i++) {
+          if (y + lh > BOTTOM) startPage();
+          curCtx.font = fontCss;
+          curCtx.fillStyle = "#222222";
+          if (i === 0) svFillText(curCtx, lines[i], M + 8, y + 29);
+          else svFillText(curCtx, lines[i], M + 8 + hang - 6, y + 29);
+          y += lh;
+        }
+        y += 4;
+        continue;
+      }
+
+      /* paragraph */
+      fontCss = svFont(25, false, font);
+      lh = 34;
+      curCtx.font = fontCss;
+      lines = svWrapLines(curCtx, text, maxW);
+      if (y > TOP) y += 2;
+      if (lines.length > 1 && y + lh * 2 > BOTTOM) startPage();
+      for (i = 0; i < lines.length; i++) {
+        if (y + lh > BOTTOM) startPage();
+        curCtx.font = fontCss;
+        curCtx.fillStyle = "#222222";
+        svFillText(curCtx, lines[i], M, y + 30);
+        y += lh;
+      }
+      y += 6;
+    }
+
+    /* 11. footer at the bottom of every body page */
+    var total = pages.length;
+    for (var pi = 0; pi < pages.length; pi++) {
+      var fc = pages[pi].ctx;
+      fc.strokeStyle = "#D8C7B4";
+      fc.lineWidth = 2;
+      svLine(fc, M, 1612, W - M, 1612);
+      fc.fillStyle = "#6B4C35";
+      fc.font = svFont(23, false, font);
+      var fw = svMeasure(fc, opts.footerText);
+      svFillText(fc, opts.footerText, Math.round((W - fw) / 2), 1656);
+      fc.fillStyle = "#8A735B";
+      fc.font = svFont(21, false, font);
+      var pageLabel = (pi + 2) + " / " + (total + 1);
+      var pwid = svMeasure(fc, pageLabel);
+      svFillText(fc, pageLabel, W - M - pwid, 1656);
+    }
+    /* 12. reference disclaimer: small muted text at the bottom of the LAST body page (above the footer) */
+    if (disclaimer !== "") {
+      var lastCtx = pages[pages.length - 1].ctx;
+      lastCtx.fillStyle = "#8A735B";
+      lastCtx.font = svFont(20, false, font);
+      var dLines = svWrapLines(lastCtx, disclaimer, maxW);
+      for (var di = 0; di < dLines.length; di++) {
+        var dW = svMeasure(lastCtx, dLines[di]);
+        var dY = 1584 - (dLines.length - 1 - di) * 27;
+        svFillText(lastCtx, dLines[di], Math.round((W - dW) / 2), dY);
       }
     }
-    if (line !== "") {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
+    return pages;
+  }
+  function svDataUrlToBytes(dataUrl) {
+    var s = svStr(dataUrl);
+    var idx = s.indexOf(",");
+    var b64 = idx >= 0 ? s.slice(idx + 1) : s;
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var lookup = {};
+    for (var i = 0; i < chars.length; i++) lookup[chars.charAt(i)] = i;
+    var clean = b64.replace(/[^A-Za-z0-9+/=]/g, "");
+    var out = [];
+    var buffer = 0;
+    var bits = 0;
+    for (var j = 0; j < clean.length; j++) {
+      var ch = clean.charAt(j);
+      if (ch === "=") break;
+      var val = lookup[ch];
+      if (val === undefined) continue;
+      buffer = ((buffer << 6) | val) & 0xFFFFFF;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        out.push((buffer >> bits) & 0xff);
+      }
     }
-    return curY;
+    return new Uint8Array(out);
+  }
+  function svAsciiBytes(str) {
+    var s = svStr(str);
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+    return out;
+  }
+  function svBuildPdf(jpegPages) {
+    var pageW = 595;
+    var pageH = 842;
+    var chunks = [];
+    var offsets = [];
+    var totalObjs = 2 + jpegPages.length * 3;
+    function curLen() {
+      var t = 0;
+      for (var i = 0; i < chunks.length; i++) t += chunks[i].length;
+      return t;
+    }
+    function push(b) { chunks.push(b); }
+
+    push(svAsciiBytes("%PDF-1.4\n"));
+    offsets[1] = curLen();
+    push(svAsciiBytes("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"));
+
+    var kids = [];
+    for (var k = 0; k < jpegPages.length; k++) kids.push((3 + 3 * k) + " 0 R");
+    offsets[2] = curLen();
+    push(svAsciiBytes("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + jpegPages.length + " >>\nendobj\n"));
+
+    for (var p = 0; p < jpegPages.length; p++) {
+      var pg = jpegPages[p];
+      var pageObj = 3 + 3 * p;
+      var imgObj = 4 + 3 * p;
+      var contObj = 5 + 3 * p;
+      var contentStr = "q\n" + pageW + " 0 0 " + pageH + " 0 0 cm\n/Im1 Do\nQ\n";
+      var contentBytes = svAsciiBytes(contentStr);
+      offsets[pageObj] = curLen();
+      push(svAsciiBytes(pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] /Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\nendobj\n"));
+      offsets[imgObj] = curLen();
+      push(svAsciiBytes(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pg.imgW + " /Height " + pg.imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpegBytes.length + " >>\nstream\n"));
+      push(pg.jpegBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+      offsets[contObj] = curLen();
+      push(svAsciiBytes(contObj + " 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n"));
+      push(contentBytes);
+      push(svAsciiBytes("\nendstream\nendobj\n"));
+    }
+
+    var xrefOffset = curLen();
+    var tail = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= totalObjs; n++) {
+      tail += svPad10(offsets[n]) + " 00000 n \n";
+    }
+    tail += "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    push(svAsciiBytes(tail));
+
+    var total = curLen();
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (var c = 0; c < chunks.length; c++) {
+      out.set(chunks[c], pos);
+      pos += chunks[c].length;
+    }
+    return out;
+  }
+  function svDownloadPdf(info, fileName, statusEl, statusLabel) {
+    var cover = svDrawCover(info);
+    var bodyPages = svRenderBody(info.blocks, { font: info.font, footerText: info.footerText, disclaimer: info.disclaimer });
+    var pageObjs = [cover].concat(bodyPages);
+    var jpegPages = [];
+    for (var i = 0; i < pageObjs.length; i++) {
+      var pc = pageObjs[i];
+      var dataUrl = pc.canvas.toDataURL("image/jpeg", 0.92);
+      jpegPages.push({ jpegBytes: svDataUrlToBytes(dataUrl), imgW: pc.canvas.width, imgH: pc.canvas.height });
+    }
+    var pdfBytes = svBuildPdf(jpegPages);
+    var blob = new Blob([pdfBytes], { type: "application/pdf" });
+    var blobUrl = URL.createObjectURL(blob);
+
+    var link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    var ua = navigator.userAgent || "";
+    var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+    if (isIosOrInApp) {
+      setTimeout(function () {
+        try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+      }, 250);
+    }
+    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+    if (statusEl) {
+      statusEl.innerHTML =
+        "<strong>" + svEscape(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+        "KB · 표지 포함 총 " + pageObjs.length + "페이지) 표지와 상세 풀이 전체가 담긴 PDF를 생성해 다운로드를 실행했습니다. 각 페이지는 이미지로 내장되어 다른 기기·뷰어에서도 " + svEscape(statusLabel) + "가 그대로 보입니다.";
+    }
+    return pageObjs.length;
+  }
+  function svPushBlock(blocks, type, text) {
+    if (text === undefined || text === null) return;
+    var s = String(text);
+    if (s.replace(/\s+/g, "") === "") return;
+    blocks.push({ type: type, text: s });
   }
 
-  function renderSummaryCardToCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      throw new Error("Canvas context unavailable");
+  function svBuildMoneyBlocks(data) {
+    var blocks = [];
+    var name = svStr(data.name || "의뢰인");
+    function add(t, s) { svPushBlock(blocks, t, s); }
+    var chips = (data.ohangChips || []).map(function (c) { return svStr(c.text); }).join(" · ");
+
+    add("heading", "1. 타고난 재물 그릇");
+    add("summary", data.summaryVessel);
+    add("p", data.detailVessel);
+    if (chips) add("p", "오행 분포: " + chips);
+
+    add("heading", "2. 돈이 모이는 방식 (식상·재성 흐름)");
+    add("summary", data.summaryFlow);
+    add("p", data.detailFlow);
+
+    add("heading", (data.ageGroup === "youth") ? "3. 주의할 소비 습관" : "3. 주의할 소비·투자 패턴");
+    add("summary", data.summaryCaution);
+    add("p", data.cautionIntro);
+    var cautions = data.cautions || [];
+    for (var i = 0; i < cautions.length; i++) add("item", cautions[i]);
+
+    add("heading", "4. 시기별 재물 흐름 (2027~2028)");
+    add("summary", data.summaryTiming);
+    add("p", data.detailTimingYear);
+    var rows = data.timingRows || [];
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      add("item", svStr(r.label) + " · " + (r.kind === "good" ? "기회 구간" : "주의 구간") + " — " + svStr(r.text));
     }
+    add("p", data.detailTiming);
 
-    const fontFamily = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    add("heading", "5. 실천 팁과 핵심 요약");
+    add("summary", data.summaryTips);
+    var tips = data.tips || [];
+    for (var k = 0; k < tips.length; k++) add("item", tips[k]);
 
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
-
-    const cardTitleEl = document.getElementById("oneSheetTitle");
-    const titleText = (cardTitleEl && cardTitleEl.innerText)
-      ? cardTitleEl.innerText
-      : ((data.name || "의뢰인") + "님 재물운 한 장 요약");
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 40px " + fontFamily;
-    ctx.fillText(titleText, 88, 122);
-
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 24px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 168, width - 176, 34);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 8);
-    ctx.lineTo(width - 88, y + 8);
-    ctx.stroke();
-    y += 42;
-
-    function sectionHeading(num, text) {
-      ctx.fillStyle = "#2b1e38";
-      ctx.font = "bold 28px " + fontFamily;
-      ctx.fillText(num + ". " + text, 88, y);
-      y += 38;
+    add("subheading", name + "님 재물운 핵심 요약");
+    var sheetRows = [data.sheetVessel, data.sheetFlow, data.sheetCaution, data.sheetTiming, data.sheetTips];
+    for (var s = 0; s < sheetRows.length; s++) {
+      var lines = svHtmlToLines(sheetRows[s]);
+      for (var l = 0; l < lines.length; l++) {
+        if (lines[l].indexOf("• ") === 0) add("item", lines[l].slice(2));
+        else add("p", lines[l]);
+      }
     }
-    function bodyLine(text, color, font, indent) {
-      ctx.fillStyle = color || "#222222";
-      ctx.font = font || ("25px " + fontFamily);
-      y = drawWrappedCanvasText(ctx, text, indent || 88, y, width - (indent || 88) - 88, 36) + 16;
-    }
-
-    sectionHeading(1, "타고난 재물 그릇");
-    bodyLine(data.pdfVessel, "#222222", "25px " + fontFamily, 88);
-
-    sectionHeading(2, "돈이 모이는 방식 (식상·재성 흐름)");
-    bodyLine(data.pdfFlow, "#222222", "25px " + fontFamily, 88);
-
-    sectionHeading(3, "주의할 소비·투자 패턴 (4가지)");
-    ctx.font = "24px " + fontFamily;
-    const cautions = Array.isArray(data.pdfCaution) ? data.pdfCaution : [];
-    for (let i = 0; i < Math.min(4, cautions.length); i++) {
-      if (y > height - 620) break;
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + cautions[i], 104, y, width - 192, 34) + 6;
-    }
-    y += 14;
-
-    sectionHeading(4, "시기별 재물 흐름 (2027~2028)");
-    ctx.font = "23px " + fontFamily;
-    const timingRows = Array.isArray(data.pdfTiming) ? data.pdfTiming : [];
-    for (let j = 0; j < timingRows.length; j++) {
-      if (y > height - 330) break;
-      y = drawWrappedCanvasText(ctx, "• " + timingRows[j], 104, y, width - 192, 33) + 4;
-    }
-    y += 14;
-
-    sectionHeading(5, "실천 팁 (4가지)");
-    ctx.font = "24px " + fontFamily;
-    const tips = Array.isArray(data.pdfTips) ? data.pdfTips : [];
-    for (let k = 0; k < Math.min(4, tips.length); k++) {
-      if (y > height - 110) break;
-      y = drawWrappedCanvasText(ctx, (k + 1) + ". " + tips[k], 104, y, width - 192, 34) + 6;
-    }
-
-    return canvas;
-  }
-
-  function dataUrlToUint8Array(dataUrl) {
-    const base64Part = String(dataUrl || "").split(",")[1] || "";
-    const binaryStr = atob(base64Part);
-    const len = binaryStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryStr.charCodeAt(i);
-    }
-    return bytes;
-  }
-
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
-    const pageW = 595;
-    const pageH = 842;
-    const margin = 24;
-    const maxW = pageW - margin * 2;
-    const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
-
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
-    const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
-
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
-
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj1).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj2).length;
-    offsets.push(runningOffset); runningOffset += encoder.encode(obj3).length;
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj4Header).length + jpegBytes.length + encoder.encode(obj4Footer).length;
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj5Header).length + contentBytes.length + encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
-    }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
-
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
-    const merged = new Uint8Array(totalLen);
-    let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
-    }
-    return merged;
+    return blocks;
   }
 
   function downloadOnePagePdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("결제 완료 후 한 장 요약 PDF를 다운로드하실 수 있습니다.");
+      alert("결제 완료 후 기념 PDF를 다운로드하실 수 있습니다.");
       return;
     }
-
-    const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String(currentReportData.name || "재물운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
-    const fileName = safeName + "_재물운_한장요약.pdf";
-
+    var data = currentReportData;
+    var statusEl = document.getElementById("mobileSaveStatus");
+    var safeName = String(data.name || "재물운").replace(/[^가-힣a-zA-Z0-9_-]/g, "_");
+    var fileName = safeName + "_재물운_사주이모.pdf";
+    var info = {
+      lang: "ko",
+      font: "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif",
+      brand: "사주이모 · 전통사주 풀이",
+      title: svStr(data.name) + "님의 재물운",
+      birthText: svBirthTextSingle("ko", data.dateStr),
+      dateTime: "풀이한 날 " + svDateTimeText("ko"),
+      dedicationLines: [
+        "이 풀이는 " + svStr(data.name) + "님 한 분을 위해 만들었습니다.",
+        "오래 간직해 주세요."
+      ],
+      footerText: svStr(data.name) + " · " + svDateShort() + " · 사주이모",
+      disclaimer: "이 풀이는 참고만 하세요. 중요한 결정은 직접 판단하세요.",
+      blocks: svBuildMoneyBlocks(data)
+    };
     try {
-      const canvas = renderSummaryCardToCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
-
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const blobUrl = URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = fileName;
-      link.rel = "noopener";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      const ua = navigator.userAgent || "";
-      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
-      if (isIosOrInApp) {
-        setTimeout(function () {
-          try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
-        }, 250);
-      }
-
-      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
-
-      if (statusEl) {
-        statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong> (약 " + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          "KB) 생성 및 다운로드를 실행했습니다. 한 장 요약 이미지가 내장되어 다른 기기·뷰어에서도 한글이 그대로 보입니다.";
-      }
+      svDownloadPdf(info, fileName, statusEl, "한글");
     } catch (err) {
-      if (statusEl) {
-        statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
-      }
+      if (statusEl) statusEl.innerHTML = "PDF 파일 생성 중 문제가 발생했습니다. 외부 브라우저(Safari 또는 Chrome)에서 다시 시도해 주세요.";
     }
   }
 
-  /* ============================ 결제 모달 ============================ */
+/* ============================ 결제 모달 ============================ */
   function updateVirtualAccountPreview() {
     const bankEl = document.getElementById("virtualBankSelect");
     const badgeEl = document.getElementById("generatedVirtualAccount");
@@ -1700,12 +2277,28 @@
   }
 
   function openPayModal() {
+    if (isReportUnlocked) return;
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      blockPreviewWithMessage(liveNameError);
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      blockPreviewWithMessage(liveSelectError);
+      return;
+    }
     if (!currentReportData || !currentReportData.name) {
       alert("먼저 재물운 미리보기를 조회해 주세요.");
       return;
     }
-    if (isRestrictedUnder18(currentReportData.dateStr)) {
-      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("만 17세 미만(남녀 모두)은 사주 풀이가 제공되지 않습니다.");
       return;
     }
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "남성" : "여성");
@@ -1713,6 +2306,13 @@
     document.getElementById("modalBuyerInfo").innerText =
       "신청자: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
     syncPaymentPanels();
+    if (!isReportUnlocked) {
+      const confirmBtn = document.getElementById("confirmPayBtn");
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = "결제하기";
+      }
+    }
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1731,17 +2331,42 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
-    if (!currentReportData || !currentReportData.name) {
-      alert("먼저 재물운 미리보기를 조회해 주세요.");
+    if (isPaying || isReportUnlocked) return;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      blockPreviewWithMessage(liveNameError);
+      closePayModal();
+      releasePayButton();
       return;
     }
-    if (isRestrictedUnder18(currentReportData.dateStr)) {
-      alert("만 17세 이하(남녀 모두)는 사주 풀이가 제공되지 않습니다.");
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      blockPreviewWithMessage(liveSelectError);
+      closePayModal();
+      releasePayButton();
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      releasePayButton();
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("먼저 재물운 미리보기를 조회해 주세요.");
+      releasePayButton();
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("만 17세 미만(남녀 모두)은 사주 풀이가 제공되지 않습니다.");
+      releasePayButton();
       return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("디지털 콘텐츠 제공 및 환불·이용안내 확인에 체크해 주세요.");
+      releasePayButton();
       return;
     }
 
@@ -1755,6 +2380,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("카드번호 16자리, 유효기간 및 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        releasePayButton();
         return;
       }
       extraInfo = issuer + " (" + cardNo + ")";
@@ -1763,6 +2389,7 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("간편결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        releasePayButton();
         return;
       }
       extraInfo = "간편결제 (" + provider + ")";
@@ -1770,6 +2397,7 @@
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("결제 확인 비밀번호 앞 2자리(테스트: 00)를 입력해 주세요.");
+        releasePayButton();
         return;
       }
       if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
@@ -1781,11 +2409,11 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("테스트 비밀번호 앞 2자리는 00입니다. 00을 입력해 주세요.");
+      releasePayButton();
       return;
     }
 
     isPaying = true;
-    const confirmBtn = document.getElementById("confirmPayBtn");
     confirmBtn.disabled = true;
     confirmBtn.innerText = "결제 처리 중...";
 
@@ -1825,7 +2453,7 @@
     alert("결제가 완료되었습니다.");
 
     isPaying = false;
-    confirmBtn.disabled = false;
+    confirmBtn.disabled = true;
     confirmBtn.innerText = "결제하기";
   }
 
@@ -1865,7 +2493,7 @@
       titleEl.innerText = "이용약관 ((주) 바이트빈)";
       bodyEl.innerText =
         "제1조 (목적)\n본 약관은 (주) 바이트빈(이하 '회사')이 제공하는 온라인 사주·운세 디지털 리포트 서비스의 이용 조건 및 절차를 규정합니다.\n\n" +
-        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 닉네임·생년월일 및 선택 정보를 바탕으로 사주 분석 및 재물운 풀이 콘텐츠를 웹 화면과 한 장 요약 PDF 형태로 제공합니다. 만 17세 이하(남녀 모두)는 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 재물운 풀이는 전통 명리·데이터 기반 참고 정보이며, 특정 금융상품이나 투자를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있으며 전문적인 세무·법률·투자 자문을 대체하지 않습니다.\n\n" +
+        "제2조 (서비스 제공 및 결제수단)\n1. 입력하신 닉네임·생년월일 및 선택 정보를 바탕으로 사주 분석 및 재물운 풀이 콘텐츠를 웹 화면과 기념 PDF 형태로 제공합니다. 만 17세 미만(남녀 모두)은 사주 상세 풀이가 제한됩니다.\n2. 지원 결제수단은 신용카드, 계좌이체, 가상계좌(무통장입금) 및 계약 PG사 연동 간편결제이며, 정산·입금 계좌는 KB국민은행 839202-04-142885((주)바이트빈)입니다. 현금결제 건은 현금영수증 발급이 가능합니다.\n3. 재물운 풀이는 전통 명리·데이터 기반 참고 정보이며, 특정 금융상품이나 투자를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있으며 전문적인 세무·법률·투자 자문을 대체하지 않습니다.\n\n" +
         "제3조 (결제 및 환불)\n1. 콘텐츠 열람·제공 전에는 취소/환불 문의가 가능하며, 열람·제공이 완료된 디지털 콘텐츠는 관련 법령에 따라 청약철회 및 환불이 제한될 수 있습니다.\n2. 이중 결제, 결제 오류, 시스템 장애 등 회사 귀책 사유 시 확인 후 환불 또는 재제공합니다.\n\n" +
         "제4조 (권리 및 문의)\n콘텐츠 및 화면 구성의 무단 복제·재배포를 금합니다. 문의: bytebean.contact@gmail.com / 010-9878-9918";
     } else {
@@ -1911,10 +2539,24 @@
       });
     });
 
-    const identityIds = ["userName", "gender", "calendarType", "birthDate", "birthHour"];
-    identityIds.forEach(function (id) {
+    const relockControlIds = ["userName", "gender", "calendarType", "birthDate", "birthHour", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    const relockControls = [];
+    relockControlIds.forEach(function (id) {
       const el = document.getElementById(id);
-      if (!el) return;
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(function (el) {
       el.addEventListener("input", handleIdentityInputChange);
       el.addEventListener("change", handleIdentityInputChange);
     });
@@ -1936,7 +2578,7 @@
           Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
           savedReport &&
           savedReport.name &&
-          !isRestrictedUnder18(savedReport.dateStr) &&
+          validateBirthDate(savedReport.dateStr, null, savedReport.calendarType) === null &&
           (!verifiedPayment.buyerSignature || verifiedPayment.buyerSignature === savedSig)
         ) {
           currentReportData = savedReport;

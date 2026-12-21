@@ -21,6 +21,7 @@
   .btn-primary:hover { background: #471f69; }
   .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
   .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.55; }
+  .error-banner { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: #fff5f7; border: 1px solid #e5a9b5; color: #8c1d32; font-size: 13px; font-weight: 600; }
 
   /* 結果エリア */
   #resultSection { display: none; border-top: 8px solid #f3f1f5; }
@@ -58,7 +59,7 @@
   .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
   .avoid-list li { margin-bottom: 6px; line-height: 1.65; }
 
-  /* 1枚まとめカード */
+  /* 鑑定まとめカード */
   .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
   .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
   .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.6; }
@@ -143,7 +144,7 @@
     <div class="row-2">
       <div class="field">
         <label for="userName">お名前（またはニックネーム）</label>
-        <input type="text" id="userName" placeholder="例：佐藤 美咲" value="佐藤 美咲">
+        <input type="text" id="userName" maxlength="20" placeholder="例：佐藤 美咲" value="佐藤 美咲">
       </div>
       <div class="field">
         <label for="gender">性別</label>
@@ -185,8 +186,9 @@
         </select>
       </div>
     </div>
-    <div class="helper-note">※ 立春・旧正月前にお生まれの方は暦の基準により前年の干支（えと）が適用されます。14歳以下（男女問わず）のご利用は制限されています。</div>
+    <div class="helper-note">※ 立春・旧正月前にお生まれの方は暦の基準により前年の干支（えと）が適用されます。17歳未満（男女問わず）のご利用は制限されています。</div>
 
+    <div class="error-banner" id="inputErrorBanner" role="alert"></div>
     <button type="button" class="btn-primary" id="previewBtn">復縁の流れを見る（無料プレビュー）</button>
   </div>
 
@@ -197,10 +199,10 @@
     <strong id="userSummaryTitle" style="font-size:17px;"></strong>
     <div class="meta-line" id="sajuMetaText"></div>
 
-    <!-- 14歳以下利用制限案内 -->
+    <!-- 17歳未満利用制限案内 -->
     <div class="restricted-box" id="restrictedBox">
-      <h3>14歳以下ご利用制限のご案内</h3>
-      <p>当サービスでは14歳以下のお客様（男女問わず）への詳細鑑定をご提供しておりません。生年月日をご確認のうえ、対象年齢をご確認ください。</p>
+      <h3>17歳未満ご利用制限のご案内</h3>
+      <p>当サービスでは17歳未満のお客様（男女問わず）への詳細鑑定をご提供しておりません。生年月日をご確認のうえ、対象年齢をご確認ください。</p>
     </div>
 
     <div id="normalReportWrap">
@@ -238,9 +240,9 @@
             <h4>避けたい行動（4つのポイント）</h4>
             <ul class="avoid-list" id="avoidActionsList"></ul>
 
-            <!-- 1枚まとめカード -->
+            <!-- 鑑定まとめカード -->
             <div class="one-sheet-card" id="oneSheetSummaryCard">
-              <div class="one-sheet-title" id="oneSheetTitle">復縁運1枚まとめ</div>
+              <div class="one-sheet-title" id="oneSheetTitle">復縁運鑑定まとめ</div>
               <div class="one-sheet-row" id="sheetMind"></div>
               <div class="one-sheet-row" id="sheetTiming"></div>
               <div class="one-sheet-row" id="sheetStance"></div>
@@ -248,20 +250,21 @@
               <div class="one-sheet-row" id="sheetAvoids"></div>
             </div>
           </div>
+          <p class="reading-disclaimer" style="margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8a7a6a;text-align:center;">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</p>
         </div>
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>お支払い後、詳しい鑑定結果と1枚まとめPDFをご覧いただけます</p>
+        <p>お支払い後、詳しい鑑定結果と記念PDFをご覧いただけます</p>
         <span>お相手の今の気持ち・連絡のタイミング・待つべきか連絡すべきか・送れる一言（3つ）・避けたい行動（4つ）</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
       </div>
 
-      <!-- お支払い完了後の1枚まとめPDFダウンロード -->
+      <!-- お支払い完了後の記念PDFダウンロード -->
       <div class="download-area" id="downloadArea">
-        <button type="button" class="btn-pdf" id="downloadPdfBtn">1枚まとめPDFをダウンロード</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
         <div class="mobile-save-tip" id="mobileSaveStatus">
-          ※ 入力フォームとフッターを除いた1枚まとめPDFがダウンロードされます。Instagram・YouTube等のアプリ内ブラウザやSafari・Chromeで保存しづらい場合は、ブラウザのメニューから外部ブラウザで開いてお試しください。
+          ※ 入力フォームとフッターを除いた記念PDFがダウンロードされます。Instagram・YouTube等のアプリ内ブラウザやSafari・Chromeで保存しづらい場合は、ブラウザのメニューから外部ブラウザで開いてお試しください。
         </div>
       </div>
     </div>
@@ -271,7 +274,7 @@
       <strong>ご利用・お支払い・返金に関するご案内</strong>
       · 対応お支払い方法：クレジットカード（JCB・VISA・Mastercard・American Express等）、コンビニ決済、銀行振込、スマホ決済（PayPay・LINE Pay・楽天ペイ・d払い等）<br>
       · 精算・振込口座（韓国法人）：KB국민은행 839202-04-142885（口座名義：(주)바이트빈）<br>
-      · 本商品はご入力内容をもとに鑑定結果を画面および1枚まとめPDFで提供するデジタルコンテンツです（郵送物はございません）。<br>
+      · 本商品はご入力内容をもとに鑑定結果を画面および記念PDFで提供するデジタルコンテンツです（郵送物はございません）。<br>
       · 生年月日をもとにした占術・傾向の読み物であり、医療・法律・投資等の専門的判断を代替するものではありません。<br>
       · 閲覧前のキャンセルはお問い合わせ窓口にてご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金・キャンセルの対象外となります。二重決済やシステム不具合の際は確認のうえ速やかに対応いたします。
     </div>
@@ -412,81 +415,307 @@
   const ETO_NAME = ["子年（ねずみ）", "丑年（うし）", "寅年（とら）", "卯年（うさぎ）", "辰年（りゅう）", "巳年（へび）", "午年（うま）", "未年（ひつじ）", "申年（さる）", "酉年（とり）", "戌年（いぬ）", "亥年（いのしし）"];
   const WEEKDAY_JP = ["日", "月", "火", "水", "木", "金", "土"];
 
-  const PREVIEW_SUMMARIES = [
-    "{name}さん、おふたりのご縁はまだつながる余地があり、今の気持ちをそっと整えることで流れが動きやすくなっています。",
-    "{name}さん、あの人との記憶は今の日常の中でもふと浮かびやすく、落ち着いて向き合うことで穏やかな変化が生まれやすい流れです。",
-    "{name}さん、今は焦って答えを出すよりも、お互いの心地よいペースを大切にしながら次のきっかけを待つと流れが整いやすくなります。",
-    "{name}さん、感情の波がひと段落した今だからこそ、お相手とのご縁のこれからをやさしい目線で確かめていけるタイミングです。"
+// ───── 復縁運 深掘り・具体化データ (JA) — 五行・身強/身弱・性別・最強/最弱五行で分岐 ─────
+  const STEM_ELEM = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  const BRANCH_HIDDEN = [
+    [{ e: 4, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 4, w: 30 }, { e: 3, w: 10 }],
+    [{ e: 0, w: 60 }, { e: 1, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 0, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 0, w: 30 }, { e: 4, w: 10 }],
+    [{ e: 1, w: 60 }, { e: 3, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 1, w: 70 }, { e: 2, w: 30 }],
+    [{ e: 2, w: 60 }, { e: 1, w: 30 }, { e: 0, w: 10 }],
+    [{ e: 3, w: 60 }, { e: 4, w: 30 }, { e: 2, w: 10 }],
+    [{ e: 3, w: 100 }],
+    [{ e: 2, w: 60 }, { e: 3, w: 30 }, { e: 1, w: 10 }],
+    [{ e: 4, w: 70 }, { e: 0, w: 30 }]
+  ];
+  const ELEM_NAME_JA = ["木", "火", "土", "金", "水"];
+
+  const PREVIEW_OPENERS_JA = [
+    "{name}さんの命式は{eto}・{dayGanJi}日主（{hourShort}）で、日干に{dayElem}の気を宿しています。",
+    "{name}さん（{gender}）の{eto}・{dayGanJi}日主（{hourShort}）を読むと、{dayElem}の気が中心に座っています。",
+    "{name}さん（{gender}）は{dayGanJi}日主・{eto}（{hourShort}）で、日干の{dayElem}が全体の基調を決めています。",
+    "{name}さん（{gender}）の生まれは{eto}・{dayGanJi}日主（{hourShort}）、日干には{dayElem}の気が立っています。",
+    "{name}さん（{gender}）の命式を開くと、{eto}・{dayGanJi}日主（{hourShort}）に{dayElem}の日干が現れます。",
+    "{name}さん（{gender}）は{eto}年の{dayGanJi}日主（{hourShort}）で、日干の{dayElem}が運の芯になっています。",
+    "{name}さん（{gender}）の日主は{dayGanJi}（{hourShort}）、干支は{eto}、そして日干は{dayElem}です。",
+    "{name}さん（{gender}）は{eto}・{dayGanJi}日主（{hourShort}）に{dayElem}の気が伸びていく命式です。",
+    "{name}さん（{gender}）の四柱を見ると、{eto}・{dayGanJi}日主（{hourShort}）の日干に{dayElem}が座ります。",
+    "{name}さん（{gender}）は{dayElem}の日干を中心に、{eto}・{dayGanJi}日主（{hourShort}）を組み立てています。"
   ];
 
-  const MIND_PROFILES = [
-    {
-      summary: "表向きは落ち着いた様子でも、ひとりになるとあなたのことが頭をよぎりやすい流れです。",
-      body: "お相手は普段どおりに過ごそうとしていますが、ひとりの時間が増えるほど一緒に交わした会話や空気感がよみがえりやすい状態です。今連絡してもいいのか迷いながら、自分からは踏み出しきれない気持ちが見えます。"
-    },
-    {
-      summary: "気持ちや状況の整理に迷いがあっても、心の奥には名残惜しさとやさしい記憶が残っています。",
-      body: "すれ違ったときは気持ちが先走ったり、うまく言葉を伝えられなかったりした面があり、時間が経つほどおふたりの思い出があたたかくよみがえりやすい時期です。急かすより心を開く間合いを大切にすると流れが整いやすくなります。"
-    },
-    {
-      summary: "気まずさや寂しさが少しずつやわらぎ、一緒にいてほっとできた記憶が浮かびつつあります。",
-      body: "時間の経過とともに角が取れ、一緒に過ごしたときの安心感や自然体の心地よさがはっきり思い出されやすいタイミングです。以前のように気兼ねなく話せるか、様子をうかがうような気配もあります。"
-    },
-    {
-      summary: "お相手にも気になる気持ちはあるものの、どんな言葉で声をかければいいか迷っている様子です。",
-      body: "お相手は今の様子を知りたいと思いつつ、「急に連絡したら負担になるのでは」と迷っている状態です。重い話題よりも、負担のないきっかけがあると気持ちが動きやすくなります。"
-    }
+  const PREVIEW_STATES_JA = [
+    "お相手は表向きは落ち着いていますが、内心では{name}さんに連絡する機会をうかがっています。まずは{waitDays}日ほど間を置き、{windowLabel}の{timeBand}に「{contactStyle}」で軽く扉をたたいてみてください。",
+    "お相手は何気ないふりをしていますが、{name}さんの近況が目に入るたびに視線が止まる状態です。{waitDays}日を冷却期間にして、{windowLabel}の{timeBand}に「{contactStyle}」で始めるのがおすすめです。",
+    "お相手の気持ちは半分ほど{name}さんのほうへ傾き、どう切り出そうか迷っています。{waitDays}日ほど置いた{windowLabel}、{timeBand}に「{contactStyle}」で声をかけてみてください。",
+    "お相手は過去を整理したと言いながら、{name}さんとの最後の会話を何度も思い返しています。{waitDays}日後の{windowLabel}、{timeBand}に「{contactStyle}」で静かに扉をたたきましょう。",
+    "お相手は忙しい日々の合間にひとりになると、{name}さんのことが先に浮かぶ流れです。{waitDays}日をおいて、{windowLabel}の{timeBand}に「{contactStyle}」で軽く挨拶してみてください。",
+    "お相手は先に連絡すると重いと思われないか迷いながらも、{name}さんの様子をこっそり気にしています。{waitDays}日後の{windowLabel}、{timeBand}に「{contactStyle}」で近づいてみましょう。",
+    "お相手の心には{name}さんとの心地よい記憶が残り、関係を完全には閉じきれていません。{waitDays}日を過ごしたあと、{windowLabel}の{timeBand}に「{contactStyle}」で扉をたたいてみてください。",
+    "お相手は冷静に振る舞おうとしながら、{name}さんの話になると語尾が濁る、まだ気持ちの残る状態です。{waitDays}日後の{windowLabel}、{timeBand}に「{contactStyle}」で始めてみましょう。",
+    "お相手は{name}さんへの不満よりも、一緒に笑った場面をよく思い出しています。{waitDays}日の冷却ののち、{windowLabel}の{timeBand}に「{contactStyle}」で軽く声をかけてください。",
+    "お相手は心の扉を閉じきらず、{name}さんのほうから小さな合図が届くのを静かに待っています。{waitDays}日後の{windowLabel}、{timeBand}に「{contactStyle}」で合図を送ってみてください。"
   ];
 
-  const VIBE_SLOTS = [
-    "夜21:00〜22:40",
-    "夕方〜夜19:30〜21:30",
-    "夜20:30〜22:15",
-    "午後14:30〜16:30",
-    "夜21:15〜22:50",
-    "夕方18:30〜20:30"
+  const MIND_A_JA = [
+    "お相手は{name}さんを思い浮かべるとき、特に{maxElem}の気が生きていた瞬間が先に浮かびます。あのころの勢いと表情がまだ鮮やかで、ふと思い出しては手を止めてしまうことがあります。",
+    "お相手の記憶の中の{name}さんは、{maxElem}の気が輝いていた人です。そばにいると空気が明るくなった場面をよく思い出し、その余韻がなかなか消えないと感じています。",
+    "お相手は{name}さんといえば、まず{maxElem}の気が感じられた場面を思い出します。そのときの温度がまだ残っていて、最近も{name}さんの近況が気になっているようです。",
+    "お相手の心の中で{name}さんは{maxElem}の気として刻まれています。一緒にいたときの心地よい空気が浮かぶたび、もう一度連絡してみようかという気持ちが湧いています。",
+    "お相手は{name}さんの{maxElem}の気がつくっていた空気を懐かしく思っています。その記憶が残っているかぎり、ふたりの縁が完全に切れたとは言い切れません。",
+    "お相手が{name}さんを振り返るとき、最もよく浮かぶのは{maxElem}の気が生きていた会話の場面です。そのたびに胸の奥が少し重くなります。",
+    "お相手は{name}さんの長所を語るとき、{maxElem}の気から出る魅力をまず挙げます。その魅力が恋しくて、もう一度つながれるかどうかをひとり想像しています。",
+    "お相手の記憶の片隅には、{name}さんの{maxElem}の気がつくった慣れた温もりが残っています。日常に疲れるときほど、その温もりが恋しくなる流れです。",
+    "お相手は{name}さんの{dayElem}日主らしい質感を、{maxElem}の気として覚えています。その記憶がよかったからこそ、気持ちがまた傾く余地が残っています。",
+    "お相手は{name}さんの前で特に{maxElem}の気が強く感じられた瞬間を忘れられません。その場面が浮かぶたび、連絡する口実を探しています。"
   ];
 
-  const TRIGGER_STYLES = [
-    "ふと思い出して送る短い近況メッセージ",
-    "以前一緒に話した話題に触れるさりげないひと言",
-    "気負わず返信しやすい、やわらかな挨拶",
-    "元気にしてるかなと気になり、そこから自然に続く会話",
-    "わだかまりを手放した、あたたかいひと言",
-    "相手が負担を感じにくい、短いメッセージ"
+  const MIND_B_JA = [
+    "ただ{name}さんの命式は{minElem}の気が薄く、お相手は「この人は辛くても表に出さない人だ」という印象から、近づく機会を慎重に見計らっています。",
+    "ただ{minElem}の気が薄い命式のため、お相手は{name}さんが本音を見せてくれないのではないかと、声をかけるのをためらっています。",
+    "ただ{name}さんは{minElem}の気が足りないように見えて、お相手は「近づくと気まずくなるかもしれない」と何度も迷いました。",
+    "ただ{minElem}の気が弱く出ているため、お相手は{name}さんがもう気持ちを畳んだのではないかと心配しています。",
+    "ただ{minElem}の気が薄い質なので、お相手は{name}さんが待ち疲れて離れてしまうのではないかと、急ぐべきか迷っています。",
+    "ただ{name}さんの命式は{minElem}の気が弱く見え、お相手は「この人は決断が早そうだ」と感じて、撤回できる余地を残しておきたいと思っています。",
+    "ただ{minElem}の気が足りない命式なので、お相手は{name}さんが不満を飲み込むタイプだと知っており、自分から場を和らげるべきだと感じています。",
+    "ただ{minElem}の気が薄く、お相手は{name}さんの暮らしがどう流れているのか分からず、踏み込むのは図々しいのではと迷っています。",
+    "ただ{minElem}の気が弱い質なので、お相手は{name}さんが今誰と過ごしているのか気になりつつ、直接聞くのは遠慮されます。",
+    "ただ{name}さんの{minElem}の気が薄いため、お相手は「待たせれば気持ちが冷めるだろう」という不安を抱えています。"
   ];
 
-  const LINE_MESSAGES_POOL = [
-    [
-      "季節の変わり目だけど、体調崩してない？ふと思い出して連絡してみたよ。",
-      "元気にしてるかな？無理に返信しなくても大丈夫だから、余裕があるときにひと言もらえたらうれしいな。",
-      "最近ふとあの頃のことを思い出してね。今どんな毎日を過ごしているのかなと思って。"
-    ],
-    [
-      "急に連絡してびっくりしたかな？元気で過ごしてるか気になって送ってみたよ。",
-      "久しぶりだね。お返事はいつでも大丈夫だから、気楽なタイミングで読んでもらえたらうれしいな。",
-      "今日ふと顔が浮かんでね。最近ゆっくり休めてる？"
-    ],
-    [
-      "これまでのことはいったん置いておいて、元気にしてるかなって思って連絡したよ。",
-      "今夜ちょっと時間ある？負担じゃなければ、軽く近況を話せたらうれしいな。",
-      "ふと思い出して短く送ってみたよ。今の調子はどう？"
-    ]
+  const MIND_C_JA = [
+    "命式が{strength}な{name}さんの前で、お相手は自分のテンポを合わせるのが大変だと感じたことがあります。",
+    "{name}さんの命式が{strength}と読めるため、お相手は自分の考えを最後まで言えずに引いた場面を思い出します。",
+    "{strength}な気の{name}さんは、お相手に「自分がもっと支えなければ」という印象を与え、その気持ちがまだ残っています。",
+    "{name}さんの{strength}な気は、お相手にとって心強さと同時に重荷として記憶され、連絡の前に一呼吸置かせます。",
+    "{strength}な命式なので、{name}さんが一度決めたら戻しにくいことをお相手もなんとなく知っています。",
+    "{gender}の{name}さんの{strength}な気が、今の関係の流れを実質的に握っています。",
+    "お相手は{name}さんの{strength}な気に惹かれた記憶がありながら、そのぶん誇りが傷ついた瞬間も思い出します。",
+    "{strength}な{name}さんのそばで、お相手は自分の居場所を探すのに苦労し、今はその関係を整理すべきか迷っています。",
+    "命式が{strength}な{gender}の{name}さんは周囲の言葉に揺らぎにくいため、お相手も心を開いて近づくのを慎重にしています。",
+    "{strength}な気を持つ{name}さんだからこそ、お相手は本心を確かめられるまでは簡単に心の扉を開かないだろうと分かっています。"
   ];
 
-  const AVOID_ACTIONS_POOL = [
-    [
-      "気持ちが揺れているときに、長文の謝罪や寂しさを一気に送りつけること",
-      "返信が来る前に続けて連絡したり、お返事を急かすような催促をすること",
-      "SNSの更新やオンライン表示を何度も確認して、ひとりで不安を大きくしてしまうこと",
-      "最初のやり取りからすぐに会う約束や復縁の答えを迫ること"
-    ],
-    [
-      "お相手の反応を試すように冷たくしたり、すねたような言い方をしたりすること",
-      "過去のすれ違いの理由を問い詰めて、どちらが悪いかをはっきりさせようとすること",
-      "お酒が入ったときや深夜の勢いで、気持ちをそのままぶつけるように連絡すること",
-      "お相手のひと言に振り回されて、ご自身の生活リズムや心をすり減らしてしまうこと"
-    ]
+  const MIND_SUMMARY_JA = [
+    "ひとことまとめ：お相手は{name}さんの{maxElem}の気が輝いていた日々を覚えており、連絡する機会を見計らっています。",
+    "ひとことまとめ：お相手は{minElem}の気が薄い{name}さんの本音が見えず、近づくのを一歩遅らせています。",
+    "ひとことまとめ：お相手は{name}さんとの心地よい記憶を手放せず、先に手を伸ばす理由を探しています。",
+    "ひとことまとめ：お相手の気持ちはすでに{name}さんのほうへ傾き、どう切り出すかを迷っています。",
+    "ひとことまとめ：お相手は{name}さんの{strength}な気を重く感じつつも、連絡が来るのをどこかで待っています。",
+    "ひとことまとめ：お相手は{name}さんの{maxElem}の気がつくった温もりが恋しく、再びつながる可能性を考えています。",
+    "ひとことまとめ：お相手は過去の不満よりも、{name}さんとの良い記憶をより多く思い出しています。",
+    "ひとことまとめ：お相手は{name}さんの{minElem}の気が弱く見え、気持ちを畳んだのではないかと慎重に見守っています。",
+    "ひとことまとめ：お相手にはまだ{name}さんへの未練が残り、きっかけを待ちながら距離を置いています。",
+    "ひとことまとめ：お相手は{name}さんの{dayElem}の気を思い浮かべ、もう一度話をしてみたいと思っています。"
+  ];
+
+  const TIMING_A_JA = [
+    "これから{waitDays}日間は連絡を控え、気持ちを冷やす冷却期間です。そのあとに開く連絡の窓は{windowLabel}で、約{spanDays}日ほど。{startLabel}は{relation}なので、最初の一言を置くのに向いています。",
+    "{waitDays}日ほどはこちらから連絡しないほうが安全です。そのあと{windowLabel}の間に窓が開き、とくに{startLabel}は{relation}なので切り出しやすく、時間帯は{timeBand}が適しています。",
+    "冷却期間は{waitDays}日です。この期間を越えると{windowLabel}に連絡の窓が開き、{startLabel}は{relation}なので会話を始めるのに有利です。",
+    "{waitDays}日間は連絡を我慢してみてください。{windowLabel}に窓が開いたら{startLabel}から動き出せばよく、その日は{relation}なので、お相手の反応が少し開きやすくなります。",
+    "まず{waitDays}日を冷却期間にしてください。{windowLabel}の間が最もよい連絡の窓で、{startLabel}は{relation}なので、このときに{timeBand}へ連絡すると流れがつきやすくなります。",
+    "今は{waitDays}日間、気持ちを整える時期とし、{windowLabel}に本格的に連絡する窓をとりましょう。{startLabel}が{relation}なので、最初の一言を出す抵抗が少ない日です。",
+    "{waitDays}日が過ぎると{windowLabel}に連絡の窓が開きます。{startLabel}は{relation}なので会話の糸口に向き、{timeBand}が最も無難です。",
+    "冷却は{waitDays}日で十分です。そのあとの{windowLabel}（約{spanDays}日）が最適な窓で、{startLabel}は{relation}なので始めやすいです。",
+    "{waitDays}日間は連絡を控え、{windowLabel}の間に扉をたたいてください。{startLabel}は{relation}なので、初回の連絡日として申し分ありません。",
+    "焦らず{waitDays}日を過ごしてください。{windowLabel}が過ぎると連絡の窓が開き、{startLabel}は{relation}なので、そのとき{timeBand}に軽く声をかけてみましょう。"
+  ];
+
+  const TIMING_B_JA = [
+    "この窓を逃したら{secondWindowLabel}にもう一度機会があり、そのときも{timeBand}に「{contactStyle}」で始めてください。日付の目安が必要なら毎月{mDay1}・{mDay2}日ごろ、または毎週{weeklyDay}の{timeBand}を覚えておくとよいです。",
+    "もし時期を逃したなら{secondWindowLabel}が二つ目の窓です。そのときは「{contactStyle}」を軽く届け、普段は毎月{mDay1}・{mDay2}日ごろと毎週{weeklyDay}の{timeBand}を候補にしておきましょう。",
+    "最初の窓を過ぎたなら{secondWindowLabel}にまた扉が開きます。その日も{timeBand}に「{contactStyle}」を送ればよく、毎月{mDay1}・{mDay2}日ごろや毎週{weeklyDay}もよいリズムになります。",
+    "二回目の機会は{secondWindowLabel}です。そのときは焦りを手放し「{contactStyle}」で短く始めましょう。カレンダーには毎月{mDay1}・{mDay2}日ごろと毎週{weeklyDay}の{timeBand}を印しておくとよいです。",
+    "窓を逃しても落ち込む必要はありません。{secondWindowLabel}に次の窓が開き、そのときも{timeBand}に「{contactStyle}」で始めてください。毎月{mDay1}・{mDay2}日ごろも候補日です。",
+    "もし最初の窓で反応がなかったなら{secondWindowLabel}にもう一度試してください。「{contactStyle}」で密度を下げ、毎月{mDay1}・{mDay2}日ごろか毎週{weeklyDay}の{timeBand}に合わせてリズムを取ると楽です。",
+    "補助の窓は{secondWindowLabel}です。そのとき「{contactStyle}」をもう一度だけ届け、毎月{mDay1}・{mDay2}日ごろには短い近況で存在だけ残しておきましょう。",
+    "最初の連絡が難しければ{secondWindowLabel}まで待ってもかまいません。その時期に{timeBand}を選んで「{contactStyle}」を送り、毎月{mDay1}・{mDay2}日ごろか毎週{weeklyDay}は無理せず一言だけ残してください。",
+    "タイミングを組み直すなら{secondWindowLabel}がよいです。「{contactStyle}」で開くことが要点で、毎月{mDay1}・{mDay2}日ごろと毎週{weeklyDay}の{timeBand}が補助日です。",
+    "長い目で見ると{secondWindowLabel}にもう一度窓があります。そのときも「{contactStyle}」で軽く、そして毎月{mDay1}・{mDay2}日ごろに短い近況を残してみてください。"
+  ];
+
+  const ACTION_CONTACT_JA = [
+    "【連絡するべき】{waitDays}日を冷却期間として過ごしたあと、{windowLabel}の{timeBand}に軽く声をかけてください。送るのは「{contactStyle}」、分量は{msgLen}に収めましょう。",
+    "【連絡するべき】命式が{strength}なため待ちすぎると疲れやすいので、{waitDays}日後の{windowLabel}、{timeBand}に先に扉をたたいてください。「{contactStyle}」で十分、{msgLen}で短くまとめましょう。",
+    "【連絡するべき】{windowLabel}のうち{startLabel}に連絡するほうが有利です。{timeBand}に「{contactStyle}」を送り、長さは{msgLen}を守ってください。",
+    "【連絡するべき】{waitDays}日間で気持ちを落ち着けたあと、{windowLabel}の{timeBand}に{name}さんのほうから手を伸ばしてください。最初のメッセージは「{contactStyle}」、{msgLen}がよいです。",
+    "【連絡するべき】今の{dayElem}の気を活かし、{waitDays}日後の{windowLabel}に軽く始めてみましょう。{timeBand}に「{contactStyle}」を送り、返事を急かす文を抜いて{msgLen}に整えてください。",
+    "【連絡するべき】待つばかりでは流れが固まりやすい命式です。{waitDays}日後の{windowLabel}、{timeBand}に「{contactStyle}」で先に挨拶しましょう。長さは{msgLen}を超えないように。",
+    "【連絡するべき】{waitDays}日間は連絡を控え、{windowLabel}が始まったら{timeBand}に先に声をかけてください。最初のメッセージは「{contactStyle}」で短く、{msgLen}に収めましょう。",
+    "【連絡するべき】先に動くのは{name}さんの番です。{waitDays}日後の{windowLabel}、{timeBand}に「{contactStyle}」で扉を開き、{msgLen}で淡々と書いてください。",
+    "【連絡するべき】{windowLabel}の間に先に連絡するタイミングが来ます。{startLabel}の{timeBand}に「{contactStyle}」を送り、分量は{msgLen}で調整しましょう。",
+    "【連絡するべき】{waitDays}日が過ぎた{windowLabel}、{timeBand}に{name}さんのほうから軽く挨拶してください。「{contactStyle}」で十分で、{msgLen}さえ守れば負担は少ないです。"
+  ];
+
+  const ACTION_WAIT_JA = [
+    "【待つのが吉】命式が{strength}なため、先に押すとお相手が身構えやすいです。{waitDays}日間は連絡を控え、{windowLabel}に窓が開いたとき「{contactStyle}」を一度だけ届けてください。",
+    "【待つのが吉】{name}さんの{strength}な気がお相手には負担になり得るので、{waitDays}日は静かに過ごしてください。{windowLabel}の{timeBand}にお相手から動きがあれば「{contactStyle}」で短く答えてください。",
+    "【待つのが吉】{waitDays}日間は待つほうが安全です。{windowLabel}が過ぎても知らせがなければ、そのときだけ{timeBand}に「{contactStyle}」を一度送ってみてください。",
+    "【待つのが吉】命式の気が強く出ていて先に出ると逆効果になり得ます。{waitDays}日を冷ましてから{windowLabel}、お相手の合図があったときに{timeBand}で「{contactStyle}」で応じてください。",
+    "【待つのが吉】{waitDays}日間は連絡を我慢してください。{windowLabel}の{timeBand}にお相手から話しかけられるか流れがほぐれたら、「{contactStyle}」で軽く受け止めましょう。",
+    "【待つのが吉】今は{name}さんから出るより流れを見るほうが向いています。{waitDays}日後の{windowLabel}にお相手が合図を送ってきたら、{timeBand}に「{contactStyle}」で短く返してください。",
+    "【待つのが吉】{strength}な命式なのでお相手はすでに気おくれしています。{waitDays}日を空けて{windowLabel}にお相手が近づいてきたら、「{contactStyle}」で負担なく応じてください。",
+    "【待つのが吉】{waitDays}日間は先に連絡しないでください。{windowLabel}の{timeBand}にお相手の側の動きが見えたとき、「{contactStyle}」で短く応じれば十分です。",
+    "【待つのが吉】{windowLabel}までは待つ余裕が必要です。お相手から合図が来たら{timeBand}に「{contactStyle}」で答え、{waitDays}日前には先に触れないでください。",
+    "【待つのが吉】{name}さんの{strength}な気をお相手はまだ重く感じています。{waitDays}日は見守り、{windowLabel}にお相手が先に扉を開いたら「{contactStyle}」で軽く応じてください。"
+  ];
+
+  const ACTION_B_JA = [
+    "返事が来たら{replyGap}に余裕をもって返し、会話がほぐれたら{place}で{meetDuration}ほど向かい合ってみてください。最初の対面で復縁の答えを出さず、{msgLen}の分量感を保ちましょう。",
+    "返事は{replyGap}を目安に、急ぎすぎず送ってください。顔を合わせる場所は{place}がよく、{meetDuration}ほどで十分です。",
+    "お相手から返事が来たら{replyGap}に短く返しましょう。二度目の会話が楽になってきたら{place}で{meetDuration}ほど会い、軽い話だけを交わしてください。",
+    "返すテンポは{replyGap}が適当です。会う約束ができたら{place}を提案し、{meetDuration}ほどで切り上げてお互いに負担を残さないでください。",
+    "メッセージの速度は{replyGap}ほどに合わせてください。実際に会うのは{place}で{meetDuration}がよく、その場で関係の結論を出さないでください。",
+    "お相手の返事が来たら{replyGap}を目安に返してください。会話が長引くなら{place}で{meetDuration}ほどお茶を飲みながら顔を合わせる程度が安全です。",
+    "連絡のリズムは{replyGap}で取りましょう。{place}で{meetDuration}ほど会うのが最初の対面として適当で、また連絡するという一言まででよいです。",
+    "返事は{replyGap}を守ってゆっくり送ってください。会う提案をするときは{place}を選び、{meetDuration}あれば十分に様子を見られます。",
+    "お相手が返してくれたら{replyGap}を越えないように返しましょう。会話が続いたら{place}で{meetDuration}ほど向かい合って近況を軽く話してください。",
+    "返事の間隔は{replyGap}が無難です。ふたりが楽になってきたら{place}で{meetDuration}ほど会い、短い挨拶から始めてください。"
+  ];
+
+  const GENDER_NOTE_JA = [
+    "{gender}の{name}さんから軽く余地を渡すと、お相手は誇りを張らずに応じてくれる可能性が高くなります。",
+    "{gender}の{name}さんが先に短い近況を届けると、お相手は負担より懐かしさを先に感じます。",
+    "お相手は{gender}の{name}さんの話し方を恋しく思っているぶん、先に届いた一言に心が開きやすいです。",
+    "{gender}の{name}さんが先に扉をたたきつつ、お相手の誇りを立てる一言を添えると、ぐっと楽に答えてくれます。",
+    "お相手は{gender}の{name}さんの前で頭を下げるのを照れくさがるので、一度だけ先に笑いかけると空気がほぐれます。",
+    "{gender}の{name}さんが急かさずに待つと、お相手は自分のタイミングでゆっくり近づいてきます。",
+    "お相手は{gender}の{name}さんの優しさを覚えていて、短い近況にも長めの返事を書くほうです。",
+    "{gender}の{name}さんが感情を先に立てず淡々と声をかけると、お相手は身構えずに会話を続けます。",
+    "お相手は{gender}の{name}さんが先に勇気を出したというだけで心がほぐれる人です。",
+    "{gender}の{name}さんの側から一歩引いて余裕を見せると、お相手が先に近づく理由が生まれます。"
+  ];
+
+  const CONTACT_STYLES_JA = [
+    "散歩中に撮った写真一枚と一言の近況",
+    "2〜3文以内の短い近況メッセージ",
+    "好きだったおやつの写真一枚と短い一言",
+    "いつもの近所のカフェの話題を添えた一行",
+    "あのころ一緒に聴いていた曲を思い出す一言",
+    "昔の思い出の写真一枚と二文の近況",
+    "天気の挨拶から始める三文以内の近況",
+    "好きだったお茶の種類を尋ねる一行",
+    "短い手紙の写真一枚",
+    "軽く近況を尋ねる一文とスタンプひとつ"
+  ];
+
+  const MEET_PLACES_JA = [
+    "いつも通っていた近所のカフェ",
+    "家の近くの静かな散歩道",
+    "週末の午前のブックカフェの窓際",
+    "よく通っていた近所の食堂",
+    "静かな公園のベンチ",
+    "一駅向こうの小さな喫茶店"
+  ];
+
+  const REPLY_GAPS_JA = ["3〜4時間後", "半日後", "1日後", "2日後の夜"];
+  const MSG_LENGTHS_JA = ["一文25字以内", "2〜3文40字以内", "2文50字以内", "一文20字以内", "3文以内"];
+  const MEET_DURATIONS_JA = ["30分", "40分〜1時間", "1時間"];
+
+  const TIME_BANDS_JA = [
+    { label: "退勤後の夜の時間帯", kind: "平日" },
+    { label: "週末の午後", kind: "週末" },
+    { label: "平日夜8時前後", kind: "平日" },
+    { label: "午前10時〜12時の間", kind: "平日" },
+    { label: "昼休みの時間帯", kind: "平日" },
+    { label: "夜9時前後", kind: "平日" },
+    { label: "週末の午前", kind: "週末" },
+    { label: "午後3時〜5時の間", kind: "週末" }
+  ];
+  const WEEKDAY_JA_FULL = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+
+  const RECOMMENDED_MSG_A_JA = [
+    "最近どうしてる？散歩してたら昔よく一緒に歩いた道を通って、ふと思い出したよ。",
+    "元気にしてる？急に冷え込んできたから、風邪ひかないようにって一言残しとくね。",
+    "この前話してたあのカフェ、もう行ってみた？なんとなく思い出して。",
+    "最近どんな顔してるのかなって気になって、つい連絡しちゃった。変わりない？",
+    "しばらく静かだったけど、ちゃんと元気にしてた？たまに思い出してたよ。",
+    "元気にしてるかなと思って連絡したよ。返事はゆっくりで大丈夫。",
+    "昔のことは整理できたよ。聞きたいことがあれば気軽に聞いてもいいからね。",
+    "急に連絡してびっくりしたでしょ？用事じゃなくて、元気かなと思っただけ。",
+    "近況を耳にして、ふとあなたの顔が浮かんだ。最近はどうしてる？",
+    "元気だった？寒くなってきたから、あなたのことを思い出して一言送ったよ。"
+  ];
+
+  const RECOMMENDED_MSG_B_JA = [
+    "久しぶりに近況を送るね。急がないから、時間のあるときに一言だけくれたら嬉しいな。",
+    "新しく始めたこと、うまく進んでる？ちょっと気になって聞いてみた。",
+    "元気？しんどいことがあったら言ってね。あのころみたいに聞くから。",
+    "今日いい天気だったから、昔よく一緒に歩いた道を歩いてたよ。元気でいてね。",
+    "無理せずちゃんと食べてね。それだけ言いたかった。",
+    "昔よく行ってたあの店、まだやってたよ。一緒に行ってたのを思い出した。",
+    "今日たまたま好きだった曲が流れてきて、一言残したくなったよ。",
+    "最近の仕事はうまくいってる？久しぶりに挨拶を送るね。",
+    "あのころ一緒に聴いてた曲がかかって、足が止まったよ。元気にしてる？",
+    "静かに過ごしてる？気になって軽く一言送ったよ。"
+  ];
+
+  const RECOMMENDED_MSG_C_JA = [
+    "週末に時間ができたら、気軽にお茶でもどう？無理なら全然いいから。",
+    "来週の週末あたり、少し時間が合えば座って話したいなと思ってるよ。",
+    "今夜、少しだけ話せないかな？短くても大丈夫だから。",
+    "昔のことはいったん置いて、元気にしてるかどうかだけ気になってる。",
+    "好きだった近所のカフェ、まだあったよ。また一緒に行こうよ。",
+    "時間のあるときに短くお茶でもどう？きっちり決めなくて大丈夫。",
+    "週末の夜、時間が空いたら少し話そうよ。遅くても平気だから。",
+    "こういう日はなんとなく、何も考えずにお茶でも飲みたくなるね。",
+    "思ったより元気にしてたら、一言だけ教えて。気になってるから。",
+    "返事は気楽なときにどうぞ。近況が気になって短く残したよ。"
+  ];
+
+  const AVOID_A_JA = [
+    "気持ちが高ぶって深夜に長文の本音メッセージを一気に送りつけること",
+    "待つのに飽きたからと数日おきに「元気？」だけを繰り返して急かすこと",
+    "どちらが悪いのかを問い詰めるように冷たい文面で過去を蒸し返す会話",
+    "返事がないと決めつけて長く解釈し、長文で送ってしまうメッセージ",
+    "新しい計画を並べて「やり直そう」と結論から急ぐ連絡",
+    "相手の反応を試そうとわざと返事を一日以上遅らせること",
+    "昔のケンカの原因を一つずつ掘り返して責任をはっきりさせようとする話し方",
+    "お酒の席や遅い夜、感情が高ぶった勢いで衝動的に送る連絡",
+    "相手の日常や予定を詮索するように何度も確認しようとする態度",
+    "短い返事ひとつで一喜一憂し、感情表現を急に変えてしまうこと"
+  ];
+
+  const AVOID_B_JA = [
+    "命式の気が強く出ていて、相手を説得しようとしたり自分の主張を曲げない態度",
+    "返事が遅いというだけでひとりで不安になり、続けてメッセージを送る行動",
+    "相手が流れを整理する時間を与えず、すぐに会う約束を決めようとすること",
+    "不満をずっと飲み込んでおいて、一度に爆発させるように吐き出すこと",
+    "連絡がない間にSNSを何度も覗いて焦りを大きくする習慣",
+    "相手の反応が期待と違うと「もう話をやめる」と言ってしまうこと",
+    "相手の言葉を自分の解釈だけで読んで不満を抱え、線を引くこと",
+    "最初の会話からいきなり「また付き合いたい」と切り出す焦り",
+    "相手の私生活を知ろうと共通の知人に詮索すること",
+    "自分から連絡したのだから相手が返すべきだ、という構えた態度"
+  ];
+
+  const AVOID_C_JA = [
+    "相手のプライドを立てず、過去の相手を見下すような言い方をすること",
+    "相手の女性が抱えていた不満を「昔のこと」と軽く流す話し方",
+    "相手の現在の恋愛事情を直接聞いたり、他の人に確かめたりすること",
+    "最初の再会で別れた理由を問い詰め、責任を求めること",
+    "返事が遅かったことをオンライン状態と比べて責める行動",
+    "相手の容姿や暮らしぶりを評価するように口にすること",
+    "またつながりたいという言葉と同時にすぐ会う日取りを決めてしまうこと",
+    "相手が別の人と会うかもしれないと不安を押しつけること",
+    "相手の家族や友人を通してだけ近況を聞き、伝言する回り道",
+    "過去に受けた傷を理由に相手へ何度も確認を求める態度"
+  ];
+
+  const AVOID_D_JA = [
+    "相手の返事の速さに合わせて自分の一日の調子まで揺れる生活リズム",
+    "連絡を待って眠れず食事も抜くような自己管理の粗さ",
+    "相手の動向に気を取られて自分の仕事や約束を後回しにする習慣",
+    "計画もなく相手の行動範囲をたどって偶然を装って会おうとすること",
+    "相手のSNS投稿を保存して意味づけし、何度も見返すこと",
+    "家族や友人に同じ愚痴を繰り返して周りまで疲れさせること",
+    "復縁できなかったらどうしようという不安で寝る前まで連絡先を見る習慣",
+    "相手の一言で一日中気分が上下する状態を放っておくこと",
+    "相手が関心を示すまで自分の日常をおろそかにすること",
+    "復縁の時期を早めようと無理なプレゼントや演出を急ぐこと"
   ];
 
   const PAYMENT_AMOUNT_JPY = 2000;
@@ -500,10 +729,41 @@
   let isReportUnlocked = false;
   let paidCustomerSignature = "";
 
-  function isRestrictedUnder14(dateStr) {
-    if (!dateStr) return false;
-    const parts = dateStr.split("-").map(Number);
-    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+  function isValidCalendarDate(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+    if (!m) return false;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900 || mo < 1 || mo > 12 || da < 1 || da > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da;
+  }
+
+  function getBirthDateInputError(dateStr) {
+    const raw = String(dateStr || "").trim();
+    if (!raw) return "生年月日を入力してください。";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    if (!m) return "生年月日の形式が正しくありません。年-月-日（例: 1990-02-22）の形式で入力してください。";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const da = Number(m[3]);
+    if (y < 1900) return "生年月日は1900年1月1日以降の日付で入力してください。";
+    const dt = new Date(Date.UTC(y, mo - 1, da));
+    if (!(dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === da)) {
+      return "カレンダーに存在しない日付です。生年月日をご確認ください。";
+    }
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (dt.getTime() > todayUtc) {
+      return "未来の日付は生年月日として入力できません。本日以前の日付を入力してください。";
+    }
+    return "";
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return false;
+    const parts = String(dateStr).split("-").map(Number);
     const now = new Date();
     let age = now.getFullYear() - parts[0];
     const curM = now.getMonth() + 1;
@@ -511,9 +771,61 @@
     if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
       age -= 1;
     }
-    return age <= 14;
+    return age < 17;
   }
 
+  function computeAgeYears(dateStr) {
+    if (!dateStr || !isValidCalendarDate(dateStr)) return 0;
+    const parts = String(dateStr).split("-").map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  /* 年齢の人間化：満17〜19歳または満70歳以上には、勤務・退勤を前提にした時間帯表現を
+     中立の表現（「夕方の時間」）に置き換える。それ以外の年齢（20〜69歳）は原文のまま。 */
+  function ageHumanizeTimeBand(label, ageYears) {
+    const age = Number(ageYears) || 0;
+    if (!((age >= 17 && age <= 19) || age >= 70)) return label;
+    return String(label)
+      .replace("退勤後の夜の時間帯", "夕方の時間帯")
+      .replace("退勤後", "夕方の時間")
+      .replace("仕事終わり", "夕方の時間")
+      .replace("通勤", "夕方の時間");
+  }
+
+  function showInputError(message) {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = message;
+    el.style.display = "block";
+  }
+
+  function clearInputError() {
+    const el = document.getElementById("inputErrorBanner");
+    if (!el) return;
+    el.textContent = "";
+    el.style.display = "none";
+  }
+
+  /* ── Fix 1: before payment, show only a locked teaser (no core answer) ── */
+  const LOCKED_PREVIEW_MSG_JA = "ご決済後に復縁の可能性、連絡の適時、あなたに合わせたメッセージまで、詳しい鑑定全体をご確認いただけます。";
+  const LOCKED_SECTION_HINTS_JA = {
+    mind: "ヒント：お相手の今の気持ちは、ご決済後の詳しい鑑定でご確認いただけます。",
+    timing: "ヒント：連絡に良い時期と冷却期間は、ご決済後にご案内します。",
+    action: "ヒント：先に連絡すべきか待つべきか、おすすめのメッセージや避けるべき行動はご決済後にご確認いただけます。"
+  };
+  function applyLockedPreviewHints() {
+    const pv = document.getElementById("previewSummaryLine"); if (pv) pv.innerText = LOCKED_PREVIEW_MSG_JA;
+    const sm = document.getElementById("summaryMind"); if (sm) sm.innerText = LOCKED_SECTION_HINTS_JA.mind;
+    const st = document.getElementById("summaryTiming"); if (st) st.innerText = LOCKED_SECTION_HINTS_JA.timing;
+    const sa = document.getElementById("summaryAction"); if (sa) sa.innerText = LOCKED_SECTION_HINTS_JA.action;
+  }
   function syncCoreFlowHeading(unlocked) {
     const heading = document.getElementById("coreFlowTitle");
     if (!heading) return;
@@ -564,8 +876,10 @@
     document.getElementById("birthDate").value = "";
     document.getElementById("birthHour").value = "unknown";
 
+    applyLockedPreviewHints();
     clearDetailedDOM();
     syncPaidBanner();
+    clearInputError();
     document.getElementById("restrictedBox").style.display = "none";
     document.getElementById("normalReportWrap").style.display = "block";
     document.getElementById("lockedContent").classList.remove("unlocked");
@@ -604,44 +918,183 @@
     return y + "年" + m + "月" + d + "日(" + w + ")";
   }
 
-  function buildSpecificTimingSlots(now, seedOffset) {
-    const d1 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 4 + (seedOffset % 3));
-    const d2 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 11 + (seedOffset % 4));
-    const d3 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 18 + (seedOffset % 3));
+  /* ── 五行の分布：年・月・日・時の天干/地支（蔵干の重み付き）→ 最強/最弱五行、日干五行、身強/身弱 ── */
+  function analyseElements(yGan, yJi, mGan, mJi, dGan, dJi, hourNum, isHourUnknown) {
+    const w = [0, 0, 0, 0, 0];
+    function addStem(g, wgt) { w[STEM_ELEM[g]] += wgt; }
+    function addBranch(j, wgt) {
+      const hid = BRANCH_HIDDEN[j];
+      for (let hi = 0; hi < hid.length; hi++) w[hid[hi].e] += wgt * hid[hi].w / 100;
+    }
+    addStem(yGan, 100); addBranch(yJi, 100);
+    addStem(mGan, 100); addBranch(mJi, 180);
+    addStem(dGan, 100); addBranch(dJi, 100);
+    if (!isHourUnknown) {
+      const hGan = ((dGan % 5) * 2 + hourNum) % 10;
+      addStem(hGan, 100); addBranch(hourNum % 12, 100);
+    }
+    const total = w[0] + w[1] + w[2] + w[3] + w[4];
+    const pct = w.map(function (v) { return Math.round(v / total * 100); });
+    let maxElement = 0, minElement = 0;
+    for (let ei = 1; ei < 5; ei++) {
+      if (w[ei] > w[maxElement]) maxElement = ei;
+      if (w[ei] < w[minElement]) minElement = ei;
+    }
+    const dayElement = STEM_ELEM[dGan];
+    const genElement = (dayElement + 4) % 5; /* 自分を生む気 */
+    const support = Math.round((w[dayElement] + w[genElement]) / total * 100);
+    const strength = support >= 50 ? "身強" : "身弱";
+    return { weights: w, pct: pct, maxElement: maxElement, minElement: minElement, dayElement: dayElement, support: support, strength: strength };
+  }
 
-    const label1 = formatJpDateWithWeekday(d1);
-    const label2 = formatJpDateWithWeekday(d2);
-    const label3 = formatJpDateWithWeekday(d3);
+  function addDaysJa(dt, n) {
+    return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+  }
 
-    return [
-      {
-        contactDateTime: label1 + " 夜21:00〜22:40",
-        waitWindow: label1 + "〜" + label2 + "ごろ"
-      },
-      {
-        contactDateTime: label2 + " 夜19:30〜21:30",
-        waitWindow: label2 + "〜" + label3 + "ごろ"
-      },
-      {
-        contactDateTime: label3 + " 夜20:30〜22:15",
-        waitWindow: label1 + "〜" + label3 + "ごろ"
-      }
-    ];
+  function dayCycleOnDate(dt) {
+    const diff = Math.floor((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) - Date.UTC(1900, 0, 1)) / 86400000);
+    return ((10 + diff) % 60 + 60) % 60;
+  }
+
+  function jaMonthPart(dt) {
+    const d = dt.getDate();
+    const part = d <= 10 ? "上旬" : (d <= 20 ? "中旬" : "下旬");
+    return (dt.getMonth() + 1) + "月" + part;
+  }
+
+  function elemRelationJa(startElem, dayElement) {
+    const nm = ELEM_NAME_JA[startElem];
+    if (startElem === dayElement) return nm + "の気が重なる日";
+    if ((startElem + 4) % 5 === dayElement) return nm + "の気が自分を生かす日";
+    if ((dayElement + 1) % 5 === startElem) return nm + "の気が外へ流れ出る日";
+    if ((startElem + 2) % 5 === dayElement) return nm + "の気が相手の勢いを強める日";
+    return nm + "の気が自分に主導権をくれる日";
+  }
+
+  /* 自然な幅のある窓（月/旬＋時間帯）で連絡時期と冷却日数を計算する。 */
+  function buildReunionTimingPlan(now, seed, strength, dayElement) {
+    const strong = strength === "身強";
+    const waitSpan = strong ? 12 : 9;
+    const waitDays = (strong ? 12 : 6) + (seed % waitSpan);
+    const start = addDaysJa(now, waitDays);
+    const spanDays = 4 + (seed % 4);
+    const end = addDaysJa(start, spanDays);
+    const startCycle = dayCycleOnDate(start);
+    const startElem = STEM_ELEM[startCycle % 10];
+    const band = TIME_BANDS_JA[(startCycle + seed) % TIME_BANDS_JA.length];
+    const timeBand = band.label;
+    let weeklyDay;
+    if (band.kind === "週末") {
+      weeklyDay = (startCycle % 2 === 0) ? "土曜日" : "日曜日";
+    } else {
+      weeklyDay = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日"][(startCycle + seed) % 5];
+    }
+    const mDay1 = 2 + (seed % 8);
+    let mDay2 = mDay1 + 3 + (seed % 3);
+    if (mDay2 > 28) mDay2 = mDay2 - 5;
+    const secondStart = addDaysJa(end, 14 + (seed % 8));
+    const secondEnd = addDaysJa(secondStart, 2 + (seed % 3));
+    const startLabel = jaMonthPart(start);
+    const endLabel = jaMonthPart(end);
+    const windowLabel = (startLabel === endLabel ? startLabel : startLabel + "〜" + endLabel);
+    const secondStartLabel = jaMonthPart(secondStart);
+    const secondEndLabel = jaMonthPart(secondEnd);
+    const secondWindowLabel = (secondStartLabel === secondEndLabel ? secondStartLabel : secondStartLabel + "〜" + secondEndLabel);
+    return {
+      waitDays: waitDays, spanDays: spanDays,
+      startLabel: startLabel, endLabel: endLabel, windowLabel: windowLabel,
+      secondWindowLabel: secondWindowLabel,
+      timeBand: timeBand, weeklyDay: weeklyDay,
+      mDay1: mDay1, mDay2: mDay2,
+      startElem: startElem, startElemName: ELEM_NAME_JA[startElem],
+      relation: elemRelationJa(startElem, dayElement)
+    };
   }
 
   function applyTextTemplate(tpl, vars) {
-    return String(tpl || "")
-      .replace(/\{name\}/g, vars.name || "")
-      .replace(/\{gender\}/g, vars.gender || "")
-      .replace(/\{eto\}/g, vars.eto || "")
-      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
-      .replace(/\{hourShort\}/g, vars.hourShort || "")
-      .replace(/\{timingWindow\}/g, vars.timingWindow || "")
-      .replace(/\{vibeSlot\}/g, vars.vibeSlot || "");
+    return String(tpl || "").replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars && vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m;
+    });
   }
 
+  /* 名前検証：数字・記号のみの名前をブロック */
+  const NAME_LETTER_PATTERN = /[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/;
+  const NAME_LETTER_ERROR = "お名前には文字を1文字以上含めてください。";
+  function hasNameLetter(name) {
+    return NAME_LETTER_PATTERN.test(String(name || ""));
+  }
+  const NAME_TOO_LONG_ERROR = "お名前は20文字以内で入力してください。";
+  const NAME_BLOCKED_ERROR = "お名前に使用できない文字や形式（<、>、@、script、メールアドレス）が含まれています。";
+  const NAME_SPACES_ONLY_ERROR = "お名前は空白のみで入力できません。文字を入力してください。";
+  const NAME_REQUIRED_ERROR = "お名前を入力してください。";
+  const NAME_MAX_LENGTH = 20;
+  const ALLOWED_GENDER_VALUES = ["F", "M"];
+  const ALLOWED_CALENDAR_VALUES = ["solar", "lunar"];
+  const ALLOWED_BIRTH_HOUR_VALUES = ["unknown", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+  function getNameValidationError(rawValue) {
+    const raw = (rawValue === undefined || rawValue === null) ? "" : String(rawValue);
+    const trimmed = raw.trim();
+    if (trimmed === "") return raw.length > 0 ? NAME_SPACES_ONLY_ERROR : NAME_REQUIRED_ERROR;
+    if (trimmed.length > NAME_MAX_LENGTH) return NAME_TOO_LONG_ERROR;
+    const lowered = raw.toLowerCase();
+    if (/[<>@]/.test(raw) || lowered.indexOf("script") !== -1 || lowered.indexOf("javascript:") !== -1 || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(raw)) {
+      return NAME_BLOCKED_ERROR;
+    }
+    if (trimmed && !hasNameLetter(trimmed)) return NAME_LETTER_ERROR;
+    return "";
+  }
+  function getSelectValidationError() {
+    const genderEl = document.getElementById("gender");
+    if (genderEl && ALLOWED_GENDER_VALUES.indexOf(String(genderEl.value)) < 0) {
+      return "性別の値が正しくありません。一覧から選び直してください。";
+    }
+    const calendarEl = document.getElementById("calendarType");
+    if (calendarEl && ALLOWED_CALENDAR_VALUES.indexOf(String(calendarEl.value)) < 0) {
+      return "新暦／旧暦の値が正しくありません。一覧から選び直してください。";
+    }
+    const hourEl = document.getElementById("birthHour");
+    if (hourEl && ALLOWED_BIRTH_HOUR_VALUES.indexOf(String(hourEl.value)) < 0) {
+      return "出生時間の値が正しくありません。一覧から選び直してください。";
+    }
+    return "";
+  }
+  function releasePayButton() {
+    const btn = document.getElementById("confirmPayBtn");
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "お支払いへ進む";
+    }
+  }
+
+  function getLivePreviewMismatchMessage() {
+    if (!currentReportData) return "";
+    const liveName = (document.getElementById("userName").value || "").trim() || "お客様";
+    const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
+    const liveCalendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, liveCalendarType, document.getElementById("birthDate").value || "");
+    const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr);
+    if (liveSig !== reportSig) return "入力情報が変更されました。プレビューを再確認してからお支払いください。";
+    return "";
+  }
+  function relockReportOnInputChange() {
+    if (!isReportUnlocked && !paidCustomerSignature) return;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    try {
+      sessionStorage.removeItem("saju_ja_verified_payment");
+    } catch (e) {}
+    applyLockedPreviewHints();
+    clearDetailedDOM();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    syncPaidBanner();
+    syncCoreFlowHeading(false);
+    setActionButtonLabel(false);
+  }
   function runPreview() {
-    const rawNameInput = (document.getElementById("userName").value || "").trim();
+    const rawNameValue = document.getElementById("userName").value || "";
+    const rawNameInput = rawNameValue.trim();
     const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
     const gender = genderCode === "M" ? "男性" : "女性";
     const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
@@ -650,12 +1103,45 @@
     const hourVal = document.getElementById("birthHour").value;
     const isHourUnknown = (hourVal === "unknown");
 
-    if (!dateStr) {
-      alert("生年月日を入力してください。");
+    const previewValidationError = getNameValidationError(rawNameValue) || getSelectValidationError();
+    if (previewValidationError) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      document.getElementById("matchBadgeArea").innerHTML = "";
+      document.getElementById("userSummaryTitle").innerText = "";
+      document.getElementById("sajuMetaText").innerText = "";
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      showInputError(previewValidationError);
+      alert(previewValidationError);
       return;
     }
 
-    if (isRestrictedUnder14(dateStr)) {
+    const dateInputError = getBirthDateInputError(dateStr);
+    if (dateInputError) {
+      currentReportData = null;
+      isReportUnlocked = false;
+      paidCustomerSignature = "";
+      clearDetailedDOM();
+      syncPaidBanner();
+      document.getElementById("matchBadgeArea").innerHTML = "";
+      document.getElementById("userSummaryTitle").innerText = "";
+      document.getElementById("sajuMetaText").innerText = "";
+      document.getElementById("restrictedBox").style.display = "none";
+      document.getElementById("normalReportWrap").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      showInputError(dateInputError);
+      alert(dateInputError);
+      return;
+    }
+    clearInputError();
+
+    if (isRestrictedUnder17(dateStr)) {
+      clearInputError();
       const nameForRestricted = rawNameInput || "お客様";
       currentReportData = null;
       isReportUnlocked = false;
@@ -665,7 +1151,7 @@
       document.getElementById("matchBadgeArea").innerHTML =
         '<div class="tag-match">ご利用制限のご案内</div>';
       document.getElementById("userSummaryTitle").innerText = nameForRestricted + "さん（" + gender + "）";
-      document.getElementById("sajuMetaText").innerText = "生年月日：" + calendarLabel + " " + dateStr + " · 14歳以下ご利用不可";
+      document.getElementById("sajuMetaText").innerText = "生年月日：" + calendarLabel + " " + dateStr + " · 17歳未満ご利用不可";
       document.getElementById("restrictedBox").style.display = "block";
       document.getElementById("normalReportWrap").style.display = "none";
       document.getElementById("resultSection").style.display = "block";
@@ -735,18 +1221,33 @@
 
     const genderOffset = (genderCode === "M") ? 1 : 0;
     const hourSeed = isHourUnknown ? 2 : hourNum;
-    const timeSeed = curMonthNum + curDayNum;
 
-    const slots = buildSpecificTimingSlots(now, yJi + m + d + hourSeed + genderOffset);
-    const chosenSlot = slots[(dayCycle + hourSeed + genderOffset) % slots.length];
-    const isRecommendContact = ((yJi + dGan + genderOffset + curDayNum) % 2 === 0);
+    /* ── 五行の分布：日干五行・最強/最弱五行・身強/身弱 ── */
+    const elem = analyseElements(yGan, yJi, mGan, mJi, dGan, dJi, hourNum, isHourUnknown);
+    const dayElement = elem.dayElement;
+    const maxElement = elem.maxElement;
+    const minElement = elem.minElement;
+    const strength = elem.strength;
+    const sbit = (strength === "身強") ? 1 : 0;
+    const gbit = (genderCode === "M") ? 1 : 0;
+    const seed = dayCycle * 7 + mJi * 5 + dJi * 3 + hourSeed * 11 + yJi * 2 + genderOffset;
+    /* 五行・身強/身弱・性別・最強/最弱五行・日主をすべて反映した文選択インデックス（0〜9） */
+    const mixBase = (5 * dayElement + 4 * sbit + 5 * gbit + 6 * maxElement + 8 * minElement + 6 * (seed % 10) + 5) % 10;
+    const mixBase2 = (5 * dayElement + 5 * sbit + 7 * gbit + 3 * maxElement + 4 * minElement + 8 * (seed % 10) + 4) % 10;
+    function pickIdx(salt, useAlt) { let x = (seed * 31 + salt * 131 + (useAlt ? 7919 : 0)) >>> 0; x = Math.imul(x ^ (x >>> 15), 0x2c1b3c6d); x = Math.imul(x ^ (x >>> 12), 0x297a2d39); x = (x ^ (x >>> 15)) >>> 0; return x % 1009; }
+    function pickFrom(arr, idx) { return arr[idx % arr.length]; }
 
-    const timingDisplay = isRecommendContact
-      ? chosenSlot.contactDateTime
-      : (chosenSlot.waitWindow + " 夜20:00〜22:00目安");
-
-    const vibeSlot = VIBE_SLOTS[(dayCycle + mJi + hourSeed * 3 + genderOffset + curDayNum) % VIBE_SLOTS.length];
-    const triggerStyle = TRIGGER_STYLES[(mJi * 2 + dJi + hourSeed + genderOffset + timeSeed) % TRIGGER_STYLES.length];
+    const plan = buildReunionTimingPlan(now, seed, strength, dayElement);
+    plan.timeBand = ageHumanizeTimeBand(plan.timeBand, computeAgeYears(dateStr));
+    const isRecommendContact = (strength === "身弱");
+    const contactStyle = pickFrom(CONTACT_STYLES_JA, pickIdx(1, true));
+    const place = pickFrom(MEET_PLACES_JA, pickIdx(2, false));
+    const replyGap = pickFrom(REPLY_GAPS_JA, pickIdx(3, true));
+    const msgLen = pickFrom(MSG_LENGTHS_JA, pickIdx(4, false));
+    const meetDuration = pickFrom(MEET_DURATIONS_JA, pickIdx(5, true));
+    const timingDisplay = plan.windowLabel + " · " + plan.timeBand;
+    const vibeSlot = plan.timeBand;
+    const triggerStyle = contactStyle;
 
     const tplVars = {
       name: name,
@@ -754,51 +1255,66 @@
       eto: eto,
       dayGanJi: dayGanJi,
       hourShort: hourShort,
+      dayElem: ELEM_NAME_JA[dayElement],
+      maxElem: ELEM_NAME_JA[maxElement],
+      minElem: ELEM_NAME_JA[minElement],
+      strength: strength,
+      waitDays: plan.waitDays,
+      spanDays: plan.spanDays + 1,
+      windowLabel: plan.windowLabel,
+      startLabel: plan.startLabel,
+      secondWindowLabel: plan.secondWindowLabel,
+      timeBand: plan.timeBand,
+      weeklyDay: plan.weeklyDay,
+      mDay1: plan.mDay1,
+      mDay2: plan.mDay2,
+      startElemName: plan.startElemName,
+      relation: plan.relation,
+      contactStyle: contactStyle,
+      msgLen: msgLen,
+      replyGap: replyGap,
+      place: place,
+      meetDuration: meetDuration,
       timingWindow: timingDisplay,
       vibeSlot: vibeSlot
     };
 
-    const previewIdx = (yJi + m + d + hourSeed + genderOffset + timeSeed) % PREVIEW_SUMMARIES.length;
-    const mindProfile = MIND_PROFILES[(dayCycle + yJi + genderOffset + curMonthNum) % MIND_PROFILES.length];
-    const recommendedMessages = LINE_MESSAGES_POOL[(yJi + d + genderOffset) % LINE_MESSAGES_POOL.length];
-    const avoidActions = AVOID_ACTIONS_POOL[(mJi + hourSeed + genderOffset) % AVOID_ACTIONS_POOL.length];
+    const previewSummaryLine =
+      applyTextTemplate(pickFrom(PREVIEW_OPENERS_JA, pickIdx(0, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(PREVIEW_STATES_JA, pickIdx(0, true)), tplVars);
 
-    const previewSummaryLine = applyTextTemplate(PREVIEW_SUMMARIES[previewIdx], tplVars);
+    const summaryMind = applyTextTemplate(pickFrom(MIND_SUMMARY_JA, pickIdx(3, false)), tplVars);
+    const detailMind =
+      applyTextTemplate(pickFrom(MIND_A_JA, pickIdx(4, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(MIND_B_JA, pickIdx(1, true)), tplVars) + " " +
+      applyTextTemplate(pickFrom(MIND_C_JA, pickIdx(5, false)), tplVars) + " " +
+      applyTextTemplate(pickFrom(GENDER_NOTE_JA, pickIdx(2, true)), tplVars);
 
-    const summaryMind = "ひとことまとめ：" + mindProfile.summary;
-    const detailMind = mindProfile.body;
-
-    const summaryTiming = isRecommendContact
-      ? ("ひとことまとめ：" + chosenSlot.contactDateTime + " が動きやすいタイミングです。")
-      : ("ひとことまとめ：" + chosenSlot.waitWindow + " にかけて流れを見守るのがおすすめです。");
-
-    const detailTiming = isRecommendContact
-      ? (
-          "生まれた日のリズムや現在の流れを見ると、連絡のきっかけを作りやすい日時は「" +
-          chosenSlot.contactDateTime + "」です。" + triggerStyle +
-          "をそっと届けることで、お相手も気負わずに受け止めやすくなります。"
-        )
-      : (
-          "今の流れではすぐに動くよりも、「" + chosenSlot.waitWindow +
-          "」にかけて気持ちを落ち着かせながら様子を見守るのがおすすめです。とくに" + vibeSlot +
-          "ごろに気持ちや状況の変化が表れやすいので、焦らず見守ってみてください。"
-        );
+    const summaryTiming =
+      "ひとことまとめ：最適な連絡の窓 — " + plan.windowLabel + " · " + plan.timeBand + "（冷却 " + plan.waitDays + "日後）";
+    const detailTiming =
+      applyTextTemplate(pickFrom(TIMING_A_JA, pickIdx(3, true)), tplVars) + " " +
+      applyTextTemplate(pickFrom(TIMING_B_JA, pickIdx(6, false)), tplVars);
 
     const summaryAction = isRecommendContact
-      ? ("ひとことまとめ：連絡すべき — " + chosenSlot.contactDateTime + " に短いメッセージで声をかけてみてください。")
-      : ("ひとことまとめ：待つべき — " + chosenSlot.waitWindow + " までは急がず、落ち着いた流れを待ってみてください。");
+      ? ("ひとことまとめ：【連絡するべき】" + plan.windowLabel + "の" + plan.timeBand + "に「" + contactStyle + "」で短く扉をたたきましょう。")
+      : ("ひとことまとめ：【待つのが吉】" + plan.windowLabel + "までは待ち、お相手から合図が来たら" + plan.timeBand + "に短く返しましょう。");
 
-    const detailAction = isRecommendContact
-      ? (
-          "「連絡すべき」" + chosenSlot.contactDateTime +
-          "に、負担のない短いひと言で声をかけてみてください。1）最初は一〜二文でやわらかく挨拶しましょう。2）返信があってもすぐに会う約束や答えを急がず、自然なやり取りからつなげてください。3）お返事に少し時間がかかっても、ゆったりとした気持ちを保つことが大切です。"
-        )
-      : (
-          "「待つべき」" + chosenSlot.waitWindow +
-          "までは、こちらから急いで連絡するよりも、落ち着いた流れを待つほうが安心です。1）連絡したい気持ちが強くなっても、長い文章や感情的な言葉は控えめにしましょう。2）" +
-          chosenSlot.waitWindow + "を過ぎてから、お相手の様子や空気感を見ながら一歩を考えてみてください。3）待つあいだはご自身の日常や心を大切にしてくださいね。"
-        );
+    const detailAction =
+      applyTextTemplate(pickFrom(isRecommendContact ? ACTION_CONTACT_JA : ACTION_WAIT_JA, isRecommendContact ? pickIdx(8, false) : pickIdx(5, true)), tplVars) + " " +
+      applyTextTemplate(pickFrom(ACTION_B_JA, pickIdx(9, false)), tplVars);
 
+    const recommendedMessages = [
+      pickFrom(RECOMMENDED_MSG_A_JA, pickIdx(1, false)),
+      pickFrom(RECOMMENDED_MSG_B_JA, pickIdx(4, true)),
+      pickFrom(RECOMMENDED_MSG_C_JA, pickIdx(7, false))
+    ];
+    const avoidActions = [
+      pickFrom(AVOID_A_JA, pickIdx(6, true)),
+      pickFrom(AVOID_B_JA, pickIdx(8, true)),
+      pickFrom(AVOID_C_JA, pickIdx(2, false)),
+      pickFrom(AVOID_D_JA, pickIdx(9, true))
+    ];
     currentReportData = {
       name: name,
       genderCode: genderCode,
@@ -856,17 +1372,17 @@
     document.getElementById("userSummaryTitle").innerText =
       data.name + "さん（" + genderLabel + " · " + data.eto + " · " + data.dayGanJi + "）復縁運リーディング";
     document.getElementById("sajuMetaText").innerText = data.saju;
-    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
-
-    document.getElementById("summaryMind").innerText = data.summaryMind;
-    document.getElementById("summaryTiming").innerText = data.summaryTiming;
-    document.getElementById("summaryAction").innerText = data.summaryAction;
-
     if (!includeFullDetails) {
+      applyLockedPreviewHints();
       clearDetailedDOM();
       syncCoreFlowHeading(false);
       return;
     }
+
+    document.getElementById("previewSummaryLine").innerText = data.previewSummaryLine;
+    document.getElementById("summaryMind").innerText = data.summaryMind;
+    document.getElementById("summaryTiming").innerText = data.summaryTiming;
+    document.getElementById("summaryAction").innerText = data.summaryAction;
 
     document.getElementById("detailMind").innerText = data.detailMind;
     document.getElementById("detailTiming").innerHTML =
@@ -898,7 +1414,7 @@
       return "<li>" + escapeHtml(item) + "</li>";
     }).join("");
 
-    document.getElementById("oneSheetTitle").innerText = data.name + "さん 復縁運1枚まとめ";
+    document.getElementById("oneSheetTitle").innerText = data.name + "さん 復縁運鑑定まとめ";
     document.getElementById("sheetMind").innerHTML =
       "<strong>お相手の今の気持ち：</strong>" + escapeHtml(data.summaryMind.replace(/^ひとことまとめ：/, ""));
     document.getElementById("sheetTiming").innerHTML =
@@ -950,129 +1466,798 @@
     if (cb) cb();
   }
 
-  function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const str = String(text || "");
-    let line = "";
-    let curY = y;
+  /* ============================ 사주이모 소장용 기념품 PDF (표지 1장 + 전체 상세 풀이) ============================ */
+  var PDF_W = 1240;
+  var PDF_H = 1754;
+  var PDF_COVER_BG = "#F8F1E3";
+  var PDF_COVER_BORDER = "#9E866B";
+  var PDF_COVER_MUTED = "#7A634E";
+  var PDF_COVER_TITLE_COLOR = "#4A3321";
+  var PDF_COVER_DETAIL_COLOR = "#5C432D";
+  var PDF_BROWN = "#6B4C35";
+  var PDF_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PDF_INK = "#2b231c";
+  var PDF_FONT = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
+  var PDF_BRAND_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var PDF_FOOTER_BRAND = "サジュイモ";
+  var PDF_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+  var PDF_PRODUCT_NAME = "復縁運";
+  var PDF_FILE_LABEL = "復縁運";
+  var PDF_FALLBACK_NAME = "お客様";
+  var PDF_SECTIONS = [
+    {
+      "title": "お相手の今の気持ち",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryMind",
+          "field": "summaryMind"
+        },
+        {
+          "type": "detail",
+          "id": "detailMind",
+          "field": "detailMind"
+        }
+      ]
+    },
+    {
+      "title": "連絡のタイミング",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryTiming",
+          "field": "summaryTiming"
+        },
+        {
+          "type": "detail",
+          "id": "detailTiming",
+          "field": "detailTiming"
+        }
+      ]
+    },
+    {
+      "title": "待つべきか、連絡すべきか",
+      "blocks": [
+        {
+          "type": "summary",
+          "id": "summaryAction",
+          "field": "summaryAction"
+        },
+        {
+          "type": "detail",
+          "id": "detailAction",
+          "field": "detailAction"
+        }
+      ]
+    },
+    {
+      "title": "送れる一言（LINEでそのまま送れる3つの例）",
+      "blocks": [
+        {
+          "type": "messages",
+          "id": "recommendedMessagesList",
+          "field": "recommendedMessages"
+        }
+      ]
+    },
+    {
+      "title": "避けたい行動（4つのポイント）",
+      "blocks": [
+        {
+          "type": "avoids",
+          "id": "avoidActionsList",
+          "field": "avoidActions"
+        }
+      ]
+    }
+  ];
+  var PDF_CARD_SPEC = {
+    "title": "復縁運 鑑定まとめ",
+    "rows": [
+      {
+        "label": "お相手の今の気持ち",
+        "kind": "dom",
+        "id": "summaryMind",
+        "field": "summaryMind",
+        "stripPrefix": "ひとことまとめ："
+      },
+      {
+        "label": "連絡のタイミング",
+        "kind": "field",
+        "field": "timingDisplay"
+      },
+      {
+        "label": "待つべきか、連絡すべきか",
+        "kind": "dom",
+        "id": "summaryAction",
+        "field": "summaryAction",
+        "stripPrefix": "ひとことまとめ："
+      },
+      {
+        "label": "送れる一言（3つ）",
+        "kind": "items",
+        "id": "recommendedMessagesList",
+        "field": "recommendedMessages",
+        "numbered": true
+      },
+      {
+        "label": "避けたい行動（4つ）",
+        "kind": "items",
+        "id": "avoidActionsList",
+        "field": "avoidActions",
+        "numbered": false
+      }
+    ]
+  };
+  var PDF_MARGIN_X = 96;
+  var PDF_BODY_TOP = 128;
+  var PDF_BODY_BOTTOM = 1592;
+  var PDF_DISCLAIMER_Y = 1622;
+  var PDF_FOOTER_RULE_Y = 1640;
+  var PDF_FOOTER_TEXT_Y = 1666;
+  var PDF_NO_LINE_START = "、。，．・：；？！,.;:!?)]}）］｝〕〉》」』】”’";
+  var PDF_NO_LINE_END = "([{（［｛〔〈《「『【“‘";
+  var PDF_HEADING_STYLE = { font: "bold 33px " + PDF_FONT, lh: 46, color: PDF_BROWN, spaceBefore: 28, spaceAfter: 8 };
+  var PDF_SUMMARY_STYLE = { font: "bold 24px " + PDF_FONT, lh: 36, color: "#735538", spaceBefore: 0, spaceAfter: 6 };
+  var PDF_DETAIL_STYLE = { font: "25px " + PDF_FONT, lh: 39, color: PDF_INK, spaceBefore: 0, spaceAfter: 12 };
+  var PDF_MSGITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_BULLETITEM_STYLE = { font: "25px " + PDF_FONT, lh: 38, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDLABEL_STYLE = { font: "bold 23px " + PDF_FONT, lh: 34, color: PDF_BROWN, spaceBefore: 10, spaceAfter: 2 };
+  var PDF_CARDTEXT_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 8 };
+  var PDF_CARDITEM_STYLE = { font: "23px " + PDF_FONT, lh: 36, color: PDF_INK, spaceBefore: 0, spaceAfter: 6 };
 
-    for (let i = 0; i < str.length; i++) {
-      const ch = str[i];
-      if (ch === "\n") {
-        ctx.fillText(line, x, curY);
-        line = "";
-        curY += lineHeight;
-        continue;
-      }
-      const testLine = line + ch;
-      if (ctx.measureText(testLine).width > maxWidth && line !== "") {
-        ctx.fillText(line, x, curY);
-        line = ch;
-        curY += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    if (line !== "") {
-      ctx.fillText(line, x, curY);
-      curY += lineHeight;
-    }
-    return curY;
+  function pdfPad2(n) {
+    return (n < 10 ? "0" : "") + n;
   }
 
-  function renderJpSummaryCardCanvas(data) {
-    const width = 1240;
-    const height = 1754;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
+  function pdfCoverDateText(d) {
+    return "鑑定日時 " + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pdfPad2(d.getHours()) + "時" + pdfPad2(d.getMinutes()) + "分";
+  }
 
-    const ctx = canvas.getContext("2d");
+  function pdfFooterDateText(d) {
+    return d.getFullYear() + "-" + pdfPad2(d.getMonth() + 1) + "-" + pdfPad2(d.getDate());
+  }
+
+  function pdfCoverTitle(name) {
+    return name + "様の" + PDF_PRODUCT_NAME;
+  }
+
+  function pdfCoverBirthText(data) {
+    var p = pdfParseDateStr(data); if (p) { var lunar = !!(data && (data.calendarType === "lunar" || data.calendarLabel === "旧暦")); return p.y + "年" + p.m + "月" + p.d + "日生" + (lunar ? "（旧暦）" : ""); } return pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+  }
+
+  function pdfCoverDedication1(name) {
+    return "この鑑定書は" + name + "様お一人のためにお作りしました。";
+  }
+
+  function pdfCoverDedication2(name) {
+    return "末永く大切にお持ちください。";
+  }
+
+  function pdfParseDateStr(data) {
+    var ds = pdfCleanText((data && (data.dateStr || data.birthDisplay)) || "");
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds);
+    if (!m) return null;
+    return { y: parseInt(m[1], 10), m: parseInt(m[2], 10), d: parseInt(m[3], 10) };
+  }
+
+  function pdfCleanText(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/\u00A0/g, " ").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
+  }
+
+  function pdfHtmlToText(html) {
+    var s = String(html || "");
+    s = s.replace(/<br\s*\/?>/gi, "\n");
+    s = s.replace(/<li[^>]*>/gi, "\n");
+    s = s.replace(/<\/(p|div|li|h[1-6])>/gi, "\n");
+    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+    s = s.replace(/[ \t]+/g, " ").replace(/\n\s+/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    return s;
+  }
+
+  function pdfDomText(id) {
+    try {
+      if (!id) return "";
+      var el = document.getElementById(id);
+      if (!el) return "";
+      var t = "";
+      if (typeof el.innerText === "string") t = el.innerText;
+      if (!t && typeof el.textContent === "string") t = el.textContent;
+      if (!t && el.innerHTML) t = pdfHtmlToText(el.innerHTML);
+      return pdfCleanText(t);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function pdfPick(id, fallback) {
+    var domText = pdfDomText(id);
+    if (domText) return domText;
+    return pdfCleanText(fallback);
+  }
+
+  function pdfPickList(domItems, dataItems) {
+    if (domItems && domItems.length) return domItems;
+    return Array.isArray(dataItems) ? dataItems : [];
+  }
+
+  function pdfDomHeadings() {
+    var out = [];
+    try {
+      if (document.querySelectorAll) {
+        var nodes = document.querySelectorAll("#lockedContent h4");
+        if (nodes && nodes.length) {
+          for (var i = 0; i < nodes.length; i++) {
+            var t = pdfCleanText(nodes[i].textContent || nodes[i].innerText || "");
+            if (t) out.push(t);
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomMsgTexts(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "recommendedMessagesList");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /class="msg-text"[^>]*>([\s\S]*?)<\/div>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfDomListItems(id) {
+    var out = [];
+    try {
+      var el = document.getElementById(id || "");
+      var html = (el && el.innerHTML) ? String(el.innerHTML) : "";
+      var re = /<li[^>]*>([\s\S]*?)<\/li>/g;
+      var m;
+      while ((m = re.exec(html))) {
+        var t = pdfCleanText(pdfHtmlToText(m[1]));
+        if (t) out.push(t);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfStripPrefix(text, prefix) {
+    var s = String(text === undefined || text === null ? "" : text).trim();
+    var p = String(prefix || "");
+    if (p && s.indexOf(p) === 0) {
+      return s.slice(p.length).replace(/^\s+/, "");
+    }
+    return s;
+  }
+
+  function pdfIsCjk(ch) {
+    var c = ch.charCodeAt(0);
+    return (
+      (c >= 0x1100 && c <= 0x11FF) ||
+      (c >= 0x2E80 && c <= 0x9FFF) ||
+      (c >= 0xAC00 && c <= 0xD7AF) ||
+      (c >= 0xF900 && c <= 0xFAFF) ||
+      (c >= 0xFF00 && c <= 0xFF60) ||
+      (c >= 0x3000 && c <= 0x30FF)
+    );
+  }
+
+  function pdfIsHangul(ch) {
+    var c = ch.charCodeAt(0);
+    return (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F);
+  }
+
+  function pdfSplitUnits(text) {
+    var units = [];
+    var buf = "";
+    function flushBuf() {
+      if (buf !== "") {
+        units.push(buf);
+        buf = "";
+      }
+    }
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === "\n") {
+        flushBuf();
+        units.push("\n");
+        continue;
+      }
+      if (ch === " " || ch === "\t") {
+        flushBuf();
+        units.push(" ");
+        continue;
+      }
+      if (pdfIsHangul(ch)) {
+        // Korean is wrapped by word (eojeol); a word wider than the line is hard-broken later.
+        buf += ch;
+      } else if (pdfIsCjk(ch)) {
+        flushBuf();
+        units.push(ch);
+      } else {
+        buf += ch;
+      }
+    }
+    flushBuf();
+    return units;
+  }
+
+  function pdfWrapText(ctx, text, maxWidth) {
+    var paragraphs = String(text === undefined || text === null ? "" : text).replace(/\r/g, "").split("\n");
+    var result = [];
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p];
+      if (para === "") {
+        continue;
+      }
+      var units = pdfSplitUnits(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        if (unit === "\n") {
+          if (line !== "") result.push(line.replace(/\s+$/, ""));
+          line = "";
+          continue;
+        }
+        if (unit === " ") {
+          if (line === "") continue;
+          line += " ";
+          continue;
+        }
+        if (ctx.measureText(unit).width > maxWidth) {
+          // A single word is wider than the line: hard-break it character by character.
+          if (line !== "") {
+            result.push(line.replace(/\s+$/, ""));
+            line = "";
+          }
+          for (var ci = 0; ci < unit.length; ci++) {
+            var chTest = line + unit.charAt(ci);
+            if (line !== "" && ctx.measureText(chTest).width > maxWidth) {
+              result.push(line);
+              line = unit.charAt(ci);
+            } else {
+              line = chTest;
+            }
+          }
+          continue;
+        }
+        var test = line + unit;
+        if (line !== "" && ctx.measureText(test).width > maxWidth) {
+          if (PDF_NO_LINE_START.indexOf(unit.charAt(0)) !== -1) {
+            // Punctuation that cannot begin a line stays at the end of the previous line.
+            result.push(test.replace(/\s+$/, ""));
+            line = "";
+            continue;
+          }
+          var carry = "";
+          var last = line.charAt(line.length - 1);
+          if (line.length > 1 && PDF_NO_LINE_END.indexOf(last) !== -1) {
+            carry = last;
+            line = line.slice(0, -1);
+          }
+          result.push(line.replace(/\s+$/, ""));
+          line = carry + unit;
+        } else {
+          line = test;
+        }
+      }
+      if (line !== "") result.push(line.replace(/\s+$/, ""));
+    }
+    return result;
+  }
+
+  function pdfSplitSentences(text) {
+    var s = String(text === undefined || text === null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var out = [];
+    var buf = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      buf += ch;
+      var isEnd = (ch === "." || ch === "!" || ch === "?" || ch === "\u3002" || ch === "\uFF01" || ch === "\uFF1F");
+      if (isEnd) {
+        var next = (i + 1 < s.length) ? s.charAt(i + 1) : "";
+        if (next === "" || next === " ") {
+          while (i + 1 < s.length && /[\"”』）)\]」]/.test(s.charAt(i + 1))) {
+            i += 1;
+            buf += s.charAt(i);
+          }
+          out.push(buf.trim());
+          buf = "";
+        }
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function pdfFitFontSizeLines(ctx, lines, weight, startSize, maxWidth, minSize) {
+    var size = startSize;
+    while (true) {
+      ctx.font = (weight ? weight + " " : "") + size + "px " + PDF_FONT;
+      var ok = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (ctx.measureText(lines[i]).width > maxWidth) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok || size <= minSize) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function pdfFitFontSize(ctx, text, weight, startSize, maxWidth, minSize) {
+    return pdfFitFontSizeLines(ctx, [text], weight, startSize, maxWidth, minSize);
+  }
+
+  function pdfBuildCoverCanvas(data, now) {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
     if (!ctx) {
       throw new Error("Canvas context unavailable");
     }
+    ctx.textBaseline = "alphabetic";
 
-    const fontFamily = "'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    // 1. soft light beige background filling 100% of the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
 
-    ctx.strokeStyle = "#5b2c83";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
+    // 2. double thin crisp brown border (outer / inner), matching the sample cover
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
 
-    const cardTitleEl = document.getElementById("oneSheetTitle");
-    const titleText = (cardTitleEl && cardTitleEl.innerText)
-      ? cardTitleEl.innerText
-      : ((data.name || "お客様") + "さん 復縁運1枚まとめ");
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var centerX = PDF_W / 2;
+    var maxTextW = 0.84 * PDF_W;
+    ctx.textAlign = "center";
 
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 38px " + fontFamily;
-    ctx.fillText(titleText, 88, 120);
+    // 3. top small muted brown text (y = 0.19H)
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 30px " + PDF_FONT;
+    ctx.fillText(PDF_BRAND_TOP, centerX, 0.19 * PDF_H);
 
-    ctx.fillStyle = "#5b2c83";
-    ctx.font = "bold 22px " + fontFamily;
-    let y = drawWrappedCanvasText(ctx, data.saju || "", 88, 164, width - 176, 32);
-
-    ctx.strokeStyle = "#e6dff0";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(88, y + 8);
-    ctx.lineTo(width - 88, y + 8);
-    ctx.stroke();
-    y += 38;
-
-    const msgs = Array.isArray(data.recommendedMessages) ? data.recommendedMessages : [];
-    const avoids = Array.isArray(data.avoidActions) ? data.avoidActions : [];
-    const mindLine = (data.summaryMind || "").replace(/^ひとことまとめ：/, "");
-    const timingLine = data.timingDisplay || "";
-    const stanceLine = (data.summaryAction || "").replace(/^ひとことまとめ：/, "");
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 27px " + fontFamily;
-    ctx.fillText("1. お相手の今の気持ち", 88, y);
-    y += 36;
-    ctx.fillStyle = "#222222";
-    ctx.font = "24px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, mindLine, 88, y, width - 176, 35) + 16;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 27px " + fontFamily;
-    ctx.fillText("2. 連絡のタイミング", 88, y);
-    y += 36;
-    ctx.fillStyle = "#3b1d54";
-    ctx.font = "bold 25px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, timingLine, 88, y, width - 176, 35) + 16;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 27px " + fontFamily;
-    ctx.fillText("3. 待つべきか、連絡すべきか", 88, y);
-    y += 36;
-    ctx.fillStyle = "#222222";
-    ctx.font = "24px " + fontFamily;
-    y = drawWrappedCanvasText(ctx, stanceLine, 88, y, width - 176, 35) + 18;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 27px " + fontFamily;
-    ctx.fillText("4. 送れる一言（3つ）", 88, y);
-    y += 36;
-    ctx.fillStyle = "#222222";
-    ctx.font = "23px " + fontFamily;
-    for (let i = 0; i < Math.min(3, msgs.length); i++) {
-      y = drawWrappedCanvasText(ctx, (i + 1) + ". " + msgs[i], 104, y, width - 192, 33) + 6;
-    }
-    y += 14;
-
-    ctx.fillStyle = "#2b1e38";
-    ctx.font = "bold 27px " + fontFamily;
-    ctx.fillText("5. 避けたい行動（4つ）", 88, y);
-    y += 36;
-    ctx.fillStyle = "#222222";
-    ctx.font = "23px " + fontFamily;
-    for (let j = 0; j < Math.min(4, avoids.length); j++) {
-      if (y > height - 100) break;
-      y = drawWrappedCanvasText(ctx, (j + 1) + ". " + avoids[j], 104, y, width - 192, 33) + 6;
+    // 4. center large bold dark brown title: {name} + product name (y = 0.32H)
+    var title = pdfCoverTitle(name);
+    var titleSize = pdfFitFontSize(ctx, title, "bold", 72, maxTextW, 26);
+    ctx.font = "bold " + titleSize + "px " + PDF_FONT;
+    ctx.fillStyle = PDF_COVER_TITLE_COLOR;
+    var titleLines = pdfWrapText(ctx, title, maxTextW);
+    var titleLh = Math.round(titleSize * 1.22);
+    var titleY = 0.32 * PDF_H;
+    var titleStartY = titleY - (titleLines.length - 1) * titleLh / 2;
+    for (var i = 0; i < titleLines.length; i++) {
+      ctx.fillText(titleLines[i], centerX, titleStartY + i * titleLh);
     }
 
+    // 5. buyer birth date, medium brown (y = 0.385H)
+    ctx.fillStyle = PDF_COVER_DETAIL_COLOR;
+    ctx.font = "400 36px " + PDF_FONT;
+    ctx.fillText(pdfCoverBirthText(data || {}), centerX, 0.385 * PDF_H);
+
+    // 6. reading generated date and time with prefix, medium brown (y = 0.425H)
+    ctx.font = "400 33px " + PDF_FONT;
+    ctx.fillText(pdfCoverDateText(now), centerX, 0.425 * PDF_H);
+
+    // 7. two-line dedication at the bottom, small muted brown (y = 0.84H / 0.875H)
+    var ded1 = pdfCoverDedication1(name);
+    var ded2 = pdfCoverDedication2(name);
+    var dedSize = pdfFitFontSizeLines(ctx, [ded1, ded2], "", 32, maxTextW, 20);
+    ctx.fillStyle = PDF_COVER_MUTED;
+    ctx.font = "400 " + dedSize + "px " + PDF_FONT;
+    ctx.fillText(ded1, centerX, 0.84 * PDF_H);
+    ctx.fillText(ded2, centerX, 0.875 * PDF_H);
+
+    ctx.textAlign = "left";
     return canvas;
+  }
+
+  function pdfCreateBodyPage() {
+    var canvas = document.createElement("canvas");
+    canvas.width = PDF_W;
+    canvas.height = PDF_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context unavailable");
+    }
+    ctx.textBaseline = "alphabetic";
+    // Unified body page style: same beige background and double brown border as the cover page
+    ctx.fillStyle = PDF_COVER_BG;
+    ctx.fillRect(0, 0, PDF_W, PDF_H);
+    ctx.strokeStyle = PDF_COVER_BORDER;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * PDF_W, 0.035 * PDF_H, 0.91 * PDF_W, 0.93 * PDF_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * PDF_W, 0.044 * PDF_H, 0.886 * PDF_W, 0.912 * PDF_H);
+    return { canvas: canvas, ctx: ctx };
+  }
+
+  function pdfCollectBlocks(data) {
+    data = data || {};
+    var blocks = [];
+    var secs = PDF_SECTIONS || [];
+    var titles = [];
+    for (var t = 0; t < secs.length; t++) titles.push(secs[t].title);
+
+    var headings = pdfDomHeadings();
+    if (headings.length === titles.length) {
+      for (var h = 0; h < headings.length; h++) {
+        var cleaned = String(headings[h]).replace(/^\s*[0-9０-９]+\s*[.)．、:：]\s*/, "").trim();
+        if (cleaned) titles[h] = cleaned;
+      }
+    }
+
+    var number = 0;
+    function addHeading(title) {
+      number += 1;
+      blocks.push({ kind: "heading", text: number + ". " + title });
+    }
+
+    for (var s = 0; s < secs.length; s++) {
+      addHeading(titles[s]);
+      var bl = secs[s].blocks || [];
+      for (var b = 0; b < bl.length; b++) {
+        var spec = bl[b];
+        if (spec.type === "summary") {
+          var st = pdfPick(spec.id, data[spec.field]);
+          if (st) blocks.push({ kind: "summary", text: st });
+        } else if (spec.type === "detail") {
+          var dt = pdfPick(spec.id, data[spec.field]);
+          if (dt) blocks.push({ kind: "detail", text: dt });
+        } else if (spec.type === "messages" || spec.type === "avoids") {
+          var domItems = (spec.type === "messages") ? pdfDomMsgTexts(spec.id) : pdfDomListItems(spec.id);
+          var items = pdfPickList(domItems, data[spec.field]);
+          for (var k = 0; k < items.length; k++) {
+            var it = pdfCleanText(items[k]);
+            if (!it) continue;
+            if (spec.type === "messages") {
+              blocks.push({ kind: "msgitem", index: k + 1, text: it });
+            } else {
+              blocks.push({ kind: "bulletitem", text: it });
+            }
+          }
+        }
+      }
+    }
+
+    /* Final numbered section: the one-sheet summary card inside #lockedContent */
+    if (PDF_CARD_SPEC && PDF_CARD_SPEC.rows && PDF_CARD_SPEC.rows.length) {
+      addHeading(PDF_CARD_SPEC.title);
+      var rows = PDF_CARD_SPEC.rows;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
+        if (row.kind === "items") {
+          var domList = pdfDomListItems(row.id || "");
+          var arr = pdfPickList(domList, data[row.field]);
+          blocks.push({ kind: "cardlabel", text: row.label });
+          for (var m = 0; m < arr.length; m++) {
+            var itemText = pdfCleanText(arr[m]);
+            if (!itemText) continue;
+            blocks.push({ kind: "carditem", index: row.numbered ? (m + 1) : 0, text: itemText });
+          }
+          continue;
+        }
+        var val = "";
+        if (row.kind === "field") {
+          val = pdfCleanText(data[row.field]);
+        } else {
+          val = pdfPick(row.id, data[row.field]);
+        }
+        if (row.stripPrefix) {
+          val = pdfStripPrefix(val, row.stripPrefix);
+        }
+        if (!val) continue;
+        blocks.push({ kind: "cardlabel", text: row.label });
+        blocks.push({ kind: "cardtext", text: val });
+      }
+    }
+    return blocks;
+  }
+
+  function pdfBuildChunks(measureCtx, blocks) {
+    var chunks = [];
+    var contentW = PDF_W - PDF_MARGIN_X * 2;
+    var itemX = PDF_MARGIN_X + 10;
+
+    function pushHeading(text) {
+      var style = PDF_HEADING_STYLE;
+      measureCtx.font = style.font;
+      var lines = pdfWrapText(measureCtx, text, contentW);
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+      chunks.push({
+        kind: "heading", lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter, keepWithNext: true
+      });
+    }
+
+    function pushParagraph(kind, text, style, noSplit) {
+      var sentences = noSplit ? [String(text)] : pdfSplitSentences(text);
+      for (var i = 0; i < sentences.length; i++) {
+        measureCtx.font = style.font;
+        var lines = pdfWrapText(measureCtx, sentences[i], contentW);
+        if (!lines.length) continue;
+        var lined = [];
+        for (var l = 0; l < lines.length; l++) lined.push({ text: lines[l], x: PDF_MARGIN_X });
+        chunks.push({
+          kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+          spaceBefore: (i === 0) ? style.spaceBefore : 0,
+          spaceAfter: (i === sentences.length - 1) ? style.spaceAfter : 0
+        });
+      }
+    }
+
+    function pushItem(kind, prefix, text, style) {
+      measureCtx.font = style.font;
+      var prefixW = measureCtx.measureText(prefix).width;
+      var wrapW = contentW - 10 - prefixW;
+      var lines = pdfWrapText(measureCtx, prefix + text, wrapW);
+      if (!lines.length) return;
+      var lined = [];
+      for (var l = 0; l < lines.length; l++) {
+        lined.push({ text: lines[l], x: (l === 0) ? itemX : itemX + prefixW });
+      }
+      chunks.push({
+        kind: kind, lines: lined, lh: style.lh, font: style.font, color: style.color,
+        spaceBefore: style.spaceBefore, spaceAfter: style.spaceAfter
+      });
+    }
+
+    for (var i = 0; i < blocks.length; i++) {
+      var blk = blocks[i];
+      if (blk.kind === "heading") {
+        pushHeading(blk.text);
+      } else if (blk.kind === "summary") {
+        pushParagraph("summary", blk.text, PDF_SUMMARY_STYLE);
+      } else if (blk.kind === "detail") {
+        pushParagraph("detail", blk.text, PDF_DETAIL_STYLE);
+      } else if (blk.kind === "msgitem") {
+        pushItem("msgitem", blk.index + ") ", blk.text, PDF_MSGITEM_STYLE);
+      } else if (blk.kind === "bulletitem") {
+        pushItem("bulletitem", "\u2022 ", blk.text, PDF_BULLETITEM_STYLE);
+      } else if (blk.kind === "cardlabel") {
+        pushParagraph("cardlabel", blk.text, PDF_CARDLABEL_STYLE, true);
+      } else if (blk.kind === "cardtext") {
+        pushParagraph("cardtext", blk.text, PDF_CARDTEXT_STYLE);
+      } else if (blk.kind === "carditem") {
+        if (blk.index > 0) {
+          pushItem("carditem", blk.index + ") ", blk.text, PDF_CARDITEM_STYLE);
+        } else {
+          pushItem("carditem", "\u2022 ", blk.text, PDF_CARDITEM_STYLE);
+        }
+      }
+    }
+    return chunks;
+  }
+
+  function pdfFlowBodyPages(chunks, firstBodyPage) {
+    var pages = [];
+    var cur = null;
+    var y = 0;
+
+    function startPage(initial) {
+      cur = initial || pdfCreateBodyPage();
+      pages.push(cur);
+      y = PDF_BODY_TOP;
+    }
+    function canFit(yStart, chunk) {
+      if (!chunk.lines.length) return true;
+      return (yStart + (chunk.lines.length - 1) * chunk.lh) <= PDF_BODY_BOTTOM;
+    }
+    startPage(firstBodyPage);
+
+    for (var i = 0; i < chunks.length; i++) {
+      var chunk = chunks[i];
+      if (!chunk.lines.length) continue;
+
+      var yWithSpace = (y > PDF_BODY_TOP) ? (y + chunk.spaceBefore) : y;
+      var needBreak = false;
+
+      if (!canFit(yWithSpace, chunk) && y > PDF_BODY_TOP) {
+        needBreak = true;
+      }
+      if (!needBreak && chunk.keepWithNext && i + 1 < chunks.length) {
+        var next = chunks[i + 1];
+        var yAfterHeading = yWithSpace + chunk.lines.length * chunk.lh + (chunk.spaceAfter || 0);
+        var firstNextLines = Math.min(next.lines.length, 2);
+        if (yAfterHeading + (firstNextLines - 1) * next.lh > PDF_BODY_BOTTOM) {
+          if (y > PDF_BODY_TOP) needBreak = true;
+        }
+      }
+      if (needBreak) {
+        startPage();
+        yWithSpace = y;
+      }
+
+      y = yWithSpace;
+      for (var li = 0; li < chunk.lines.length; li++) {
+        if (li > 0 && y > PDF_BODY_BOTTOM) {
+          startPage();
+          y = PDF_BODY_TOP;
+        }
+        var ctx = cur.ctx;
+        ctx.fillStyle = chunk.color;
+        ctx.font = chunk.font;
+        ctx.textAlign = "left";
+        ctx.fillText(chunk.lines[li].text, chunk.lines[li].x, y);
+        if (chunk.kind === "heading" && li === chunk.lines.length - 1) {
+          ctx.strokeStyle = "#D8C6B2";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(PDF_MARGIN_X, y + 14);
+          ctx.lineTo(PDF_W - PDF_MARGIN_X, y + 14);
+          ctx.stroke();
+        }
+        y += chunk.lh;
+      }
+      y += chunk.spaceAfter;
+    }
+    return pages;
+  }
+
+  function pdfDrawBodyFooters(bodyPages, totalPages, data, footerDate) {
+    var name = pdfCleanText(data && data.name) || PDF_FALLBACK_NAME;
+    var leftText = name + " \u00B7 " + footerDate + " \u00B7 " + PDF_FOOTER_BRAND;
+    for (var i = 0; i < bodyPages.length; i++) {
+      var ctx = bodyPages[i].ctx;
+      if (i === bodyPages.length - 1) {
+        // Reference disclaimer at the bottom of the last body page, above the footer
+        ctx.fillStyle = "#7a6450";
+        var disclaimerSize = pdfFitFontSize(ctx, PDF_DISCLAIMER, "", 20, PDF_W - PDF_MARGIN_X * 2, 14);
+        ctx.font = disclaimerSize + "px " + PDF_FONT;
+        ctx.textAlign = "center";
+        ctx.fillText(PDF_DISCLAIMER, PDF_W / 2, PDF_DISCLAIMER_Y);
+        ctx.textAlign = "left";
+      }
+      ctx.strokeStyle = "#D8C6B2";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.lineTo(PDF_W - PDF_MARGIN_X, PDF_FOOTER_RULE_Y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7a6450";
+      ctx.font = "22px " + PDF_FONT;
+      ctx.textAlign = "left";
+      ctx.fillText(leftText, PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "right";
+      ctx.fillText((i + 2) + " / " + totalPages, PDF_W - PDF_MARGIN_X, PDF_FOOTER_TEXT_Y);
+      ctx.textAlign = "left";
+    }
+  }
+
+  function renderSouvenirPdfPages(data) {
+    if (!data) {
+      throw new Error("Report data unavailable");
+    }
+    var now = new Date();
+    var coverCanvas = pdfBuildCoverCanvas(data, now);
+
+    var blocks = pdfCollectBlocks(data);
+    var firstBodyPage = pdfCreateBodyPage();
+    var chunks = pdfBuildChunks(firstBodyPage.ctx, blocks);
+    var bodyPages = pdfFlowBodyPages(chunks, firstBodyPage);
+    var totalPages = 1 + bodyPages.length;
+    pdfDrawBodyFooters(bodyPages, totalPages, data, pdfFooterDateText(now));
+
+    var canvases = [coverCanvas];
+    for (var i = 0; i < bodyPages.length; i++) {
+      canvases.push(bodyPages[i].canvas);
+    }
+    return canvases;
   }
 
   function dataUrlToUint8Array(dataUrl) {
@@ -1086,106 +2271,118 @@
     return bytes;
   }
 
-  function buildPdfWithEmbeddedJpeg(jpegBytes, imgWidth, imgHeight) {
+  function buildPdfWithEmbeddedJpegPages(pageImages) {
     const pageW = 595;
     const pageH = 842;
     const margin = 24;
     const maxW = pageW - margin * 2;
     const maxH = pageH - margin * 2;
-    const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
-    const drawW = (imgWidth * scale).toFixed(2);
-    const drawH = (imgHeight * scale).toFixed(2);
-    const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
-    const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
-
-    const contentStreamStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
-
+    const pageCount = pageImages.length;
     const encoder = new TextEncoder();
-    const contentBytes = encoder.encode(contentStreamStr);
 
-    const headerStr = "%PDF-1.4\n";
-    const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
-    const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
-    const obj3 =
-      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
-      "/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n";
-    const obj4Header =
-      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
-      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n";
-    const obj4Footer = "\nendstream\nendobj\n";
-    const obj5Header = "5 0 obj\n<< /Length " + contentBytes.length + " >>\nstream\n";
-    const obj5Footer = "\nendstream\nendobj\n";
+    const chunks = [];
+    let totalLen = 0;
+    const offsets = {};
 
-    const partArrays = [
-      encoder.encode(headerStr),
-      encoder.encode(obj1),
-      encoder.encode(obj2),
-      encoder.encode(obj3),
-      encoder.encode(obj4Header),
-      jpegBytes,
-      encoder.encode(obj4Footer),
-      encoder.encode(obj5Header),
-      contentBytes,
-      encoder.encode(obj5Footer)
-    ];
-
-    const offsets = [0];
-    let runningOffset = encoder.encode(headerStr).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj1).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj2).length;
-
-    offsets.push(runningOffset);
-    runningOffset += encoder.encode(obj3).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj4Header).length +
-      jpegBytes.length +
-      encoder.encode(obj4Footer).length;
-
-    offsets.push(runningOffset);
-    runningOffset +=
-      encoder.encode(obj5Header).length +
-      contentBytes.length +
-      encoder.encode(obj5Footer).length;
-
-    const xrefOffset = runningOffset;
-    let tailStr = "xref\n0 6\n0000000000 65535 f \n";
-    for (let idx = 1; idx <= 5; idx++) {
-      tailStr += String(offsets[idx]).padStart(10, "0") + " 00000 n \n";
+    function pushChunk(data) {
+      const arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
     }
-    tailStr += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
-    partArrays.push(encoder.encode(tailStr));
+    function beginObj(num) {
+      offsets[num] = totalLen;
+      pushChunk(num + " 0 obj\n");
+    }
+    function endObj() {
+      pushChunk("endobj\n");
+    }
 
-    const totalLen = partArrays.reduce(function (sum, arr) { return sum + arr.length; }, 0);
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    const kids = [];
+    for (let pi = 0; pi < pageCount; pi++) {
+      kids.push((3 + pi * 3) + " 0 R");
+    }
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (let i = 0; i < pageCount; i++) {
+      const img = pageImages[i];
+      const jpegBytes = img.bytes;
+      const imgWidth = img.width;
+      const imgHeight = img.height;
+      const scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      const drawW = (imgWidth * scale).toFixed(2);
+      const drawH = (imgHeight * scale).toFixed(2);
+      const drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      const drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      const contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      const contentBytes = encoder.encode(contentStr);
+
+      const pageObj = 3 + i * 3;
+      const imgObj = 4 + i * 3;
+      const contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    const xrefOffset = totalLen;
+    const objCount = 2 + pageCount * 3;
+    let tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (let n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
     const merged = new Uint8Array(totalLen);
     let pos = 0;
-    for (let k = 0; k < partArrays.length; k++) {
-      merged.set(partArrays[k], pos);
-      pos += partArrays[k].length;
+    for (let k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
     }
     return merged;
   }
 
   function downloadJpSummaryPdf() {
     if (!isReportUnlocked || !currentReportData) {
-      alert("お支払い完了後に1枚まとめPDFをダウンロードいただけます。");
+      alert("お支払い完了後に記念鑑定書PDFをダウンロードいただけます。");
       return;
     }
 
     const statusEl = document.getElementById("mobileSaveStatus");
-    const safeName = String(currentReportData.name || "復縁運").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf_-]/g, "_");
-    const fileName = safeName + "_復縁運_1枚まとめ.pdf";
+    const safeName = String(currentReportData.name || PDF_FALLBACK_NAME).replace(/[^\w\u3040-\u30ff\u4e00-\u9faf_-]/g, "_");
+    const fileName = safeName + "_復縁運_サジュイモ.pdf";
 
     try {
-      const canvas = renderJpSummaryCardCanvas(currentReportData);
-      const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.92);
-      const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
-      const pdfBytes = buildPdfWithEmbeddedJpeg(jpegBytes, canvas.width, canvas.height);
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pageImages = [];
+      for (let pi = 0; pi < canvases.length; pi++) {
+        const jpegDataUrl = canvases[pi].toDataURL("image/jpeg", 0.92);
+        pageImages.push({ bytes: dataUrlToUint8Array(jpegDataUrl), width: canvases[pi].width, height: canvases[pi].height });
+      }
+      const pdfBytes = buildPdfWithEmbeddedJpegPages(pageImages);
 
       const blob = new Blob([pdfBytes], { type: "application/pdf" });
       const blobUrl = URL.createObjectURL(blob);
@@ -1214,14 +2411,11 @@
       }, 20000);
 
       if (statusEl) {
-        statusEl.innerHTML =
-          "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
-          "KB）のダウンロードを実行しました。1枚まとめ画像が埋め込まれているため、別の端末やビューアでも日本語がそのまま表示されます。";
+        statusEl.innerHTML = "<strong>" + escapeHtml(fileName) + "</strong>（約" + Math.max(1, Math.round(pdfBytes.length / 1024)) + "KB・表紙1ページ＋詳細鑑定" + (canvases.length - 1) + "ページ、全" + canvases.length + "ページ）を作成しダウンロードを実行しました。記念鑑定書として末永くお持ちください。";
       }
     } catch (err) {
       if (statusEl) {
-        statusEl.innerHTML =
-          "PDFの作成中に問題が発生しました。SafariやChromeなどの外部ブラウザで再度お試しください。";
+        statusEl.innerHTML = "PDFの作成中に問題が発生しました。SafariやChromeなどの外部ブラウザで再度お試しください。";
       }
     }
   }
@@ -1231,7 +2425,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function updateCashCodePreview() {
@@ -1280,12 +2475,30 @@
   }
 
   function openPayModal() {
+    if (isReportUnlocked) { return; }
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      showInputError(liveNameError);
+      alert(liveNameError);
+      return;
+    }
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      showInputError(liveSelectError);
+      alert(liveSelectError);
+      return;
+    }
     if (!currentReportData || !currentReportData.name) {
       alert("先に復縁の流れ（無料プレビュー）をご確認ください。");
       return;
     }
-    if (isRestrictedUnder14(currentReportData.dateStr)) {
-      alert("14歳以下（男女問わず）のご利用は制限されています。");
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("17歳未満（男女問わず）のご利用は制限されています。");
       return;
     }
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
@@ -1293,6 +2506,13 @@
     document.getElementById("modalBuyerInfo").innerText =
       "お申し込み者：" + currentReportData.name + "（" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + "）";
     syncPaymentPanels();
+    if (!isReportUnlocked) {
+      const confirmBtn = document.getElementById("confirmPayBtn");
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = "お支払いへ進む";
+      }
+    }
     document.getElementById("payModal").style.display = "flex";
   }
 
@@ -1311,17 +2531,42 @@
   }
 
   function requestPayment() {
-    if (isPaying) return;
-    if (!currentReportData || !currentReportData.name) {
-      alert("先に復縁の流れ（無料プレビュー）をご確認ください。");
+    if (isPaying || isReportUnlocked) return;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
+    if (liveNameError) {
+      showInputError(liveNameError);
+      alert(liveNameError);
+      releasePayButton();
       return;
     }
-    if (isRestrictedUnder14(currentReportData.dateStr)) {
-      alert("14歳以下（男女問わず）のご利用は制限されています。");
+    const liveSelectError = getSelectValidationError();
+    if (liveSelectError) {
+      showInputError(liveSelectError);
+      alert(liveSelectError);
+      releasePayButton();
+      return;
+    }
+    const previewMismatch = getLivePreviewMismatchMessage();
+    if (previewMismatch) {
+      alert(previewMismatch);
+      releasePayButton();
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に復縁の流れ（無料プレビュー）をご確認ください。");
+      releasePayButton();
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.dateStr)) {
+      alert("17歳未満（男女問わず）のご利用は制限されています。");
+      releasePayButton();
       return;
     }
     if (!document.getElementById("payConsentCheck").checked) {
       alert("利用規約・返金規定・プライバシーポリシーへの同意にチェックを入れてください。");
+      releasePayButton();
       return;
     }
 
@@ -1335,6 +2580,7 @@
       const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
       if (!cardNo || !expiry || !pwVal) {
         alert("カード番号16桁、有効期限、テスト用確認コード（テスト：00）を入力してください。");
+        releasePayButton();
         return;
       }
       extraInfo = brand + "（" + cardNo + "）";
@@ -1343,6 +2589,7 @@
       const provider = document.getElementById("easyPayProviderSelect").value;
       if (!pwVal) {
         alert("テスト用確認コード（テスト：00）を入力してください。");
+        releasePayButton();
         return;
       }
       extraInfo = "スマホ決済（" + provider + "）";
@@ -1350,6 +2597,7 @@
       pwVal = (document.getElementById("cashPwInput").value || "").trim();
       if (!pwVal) {
         alert("テスト用確認コード（テスト：00）を入力してください。");
+        releasePayButton();
         return;
       }
       extraInfo = document.getElementById("generatedCashCode").innerText;
@@ -1357,11 +2605,11 @@
 
     if (pwVal !== TEST_PW_PREFIX) {
       alert("テスト用確認コードは 00 です。00 を入力してください。");
+      releasePayButton();
       return;
     }
 
     isPaying = true;
-    const confirmBtn = document.getElementById("confirmPayBtn");
     confirmBtn.disabled = true;
     confirmBtn.innerText = "処理中...";
 
@@ -1397,7 +2645,7 @@
     alert("お支払いが完了しました。");
 
     isPaying = false;
-    confirmBtn.disabled = false;
+    confirmBtn.disabled = true;
     confirmBtn.innerText = "お支払いへ進む";
   }
 
@@ -1436,7 +2684,7 @@
       titleEl.innerText = "利用規約（運営会社：(주) 바이트빈）";
       bodyEl.innerText =
         "第1条（目的）\n本規約は、韓国法人 (주) 바이트빈（以下「当社」）が提供するオンライン鑑定デジタルレポートサービスの利用条件を定めるものです。\n\n" +
-        "第2条（サービス内容・年齢制限・お支払い）\n1. ご入力いただいた生年月日等の情報をもとに鑑定コンテンツを画面および1枚まとめPDF形式で提供します。14歳以下（男女問わず）はご利用いただけません。\n2. クレジットカード、コンビニ決済、銀行振込、スマホ決済に対応します（精算・振込口座：KB국민은행 839202-04-142885、通信販売業届出：準備中）。\n3. 鑑定内容は占術・傾向に基づく読み物であり、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
+        "第2条（サービス内容・年齢制限・お支払い）\n1. ご入力いただいた生年月日等の情報をもとに鑑定コンテンツを画面および記念PDF形式で提供します。17歳未満（男女問わず）はご利用いただけません。\n2. クレジットカード、コンビニ決済、銀行振込、スマホ決済に対応します（精算・振込口座：KB국민은행 839202-04-142885、通信販売業届出：準備中）。\n3. 鑑定内容は占術・傾向に基づく読み物であり、医療・法律・投資等の専門的判断を代替するものではありません。\n\n" +
         "第3条（キャンセル・返金）\n1. 閲覧前のキャンセルはご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金できません。\n2. 二重決済やシステム不具合など当社起因の事案が確認された場合は、速やかに返金または再提供いたします。\n\n" +
         "第4条（権利およびお問い合わせ）\n文章・画面構成の無断転載・再配布を禁じます。所在地：서울특별시 강남구 자곡로 101, 래미안강남힐즈상가 1층 101호(자곡동) / 連絡先：bytebean.contact@gmail.com / +82-10-9878-9918";
     } else {
@@ -1476,6 +2724,27 @@
         selectMethod(el);
       });
     });
+    const relockControlIds = ["userName", "gender", "calendarType", "birthDate", "birthHour", "cardBrandSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "cashMethodSelect", "cashPwInput", "easyPayProviderSelect", "easyPayPwInput", "payConsentCheck"];
+    const relockControls = [];
+    relockControlIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && relockControls.indexOf(el) === -1) relockControls.push(el);
+    });
+    if (typeof document.querySelectorAll === "function") {
+      try {
+        const allFormControls = document.querySelectorAll("input, select, textarea");
+        for (let i = 0; i < allFormControls.length; i++) {
+          const node = allFormControls[i];
+          if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
+            relockControls.push(node);
+          }
+        }
+      } catch (e) {}
+    }
+    relockControls.forEach(function (el) {
+      el.addEventListener("input", relockReportOnInputChange);
+      el.addEventListener("change", relockReportOnInputChange);
+    });
 
     try {
       const verifiedPaymentRaw = sessionStorage.getItem("saju_ja_verified_payment");
@@ -1491,7 +2760,8 @@
           Number(verifiedPayment.amount) === PAYMENT_AMOUNT_JPY &&
           savedReport &&
           savedReport.name &&
-          !isRestrictedUnder14(savedReport.dateStr)
+          !getBirthDateInputError(savedReport.dateStr) &&
+          !isRestrictedUnder17(savedReport.dateStr)
         ) {
           currentReportData = savedReport;
           if (savedReport.name) document.getElementById("userName").value = savedReport.name;

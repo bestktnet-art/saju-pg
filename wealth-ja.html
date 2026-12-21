@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お金はどこに集まり、いつ入ってくる？ — 金運鑑定</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.7; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: #e4dcf0; }
+  .header-scope { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f6f0ff; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.8; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.7; }
+
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.85; color: #333; }
+  .locked-content p.reading-disclaimer { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #e3d7c4; font-size: 12px; line-height: 1.65; color: #7a634e; text-align: center; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .msg-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .msg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf8fc; border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; }
+  .msg-text { font-size: 13.5px; color: #222; font-weight: 500; flex: 1; }
+  .btn-copy { flex-shrink: 0; background: #5b2c83; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-copy:hover { background: #471f69; }
+
+  .avoid-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .avoid-list li { margin-bottom: 6px; line-height: 1.75; }
+
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.7; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 12.5px; color: #555; margin-bottom: 14px; line-height: 1.7; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.65; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.7; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.75; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.7; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.7; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.8; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .msg-item { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ▼ 金運ページ用の追加スタイル（既存の配色・形を維持） */
+  .validation-alert { display: none; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-top: 12px; line-height: 1.65; white-space: pre-line; }
+  .field input.is-invalid { border-color: #e63956; background: #fff8f9; }
+  .relock-notice { display: none; background: #fff8e6; border: 1px solid #f0d58a; color: #7a5600; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin: 0 0 14px; line-height: 1.65; }
+  .flow-timeline { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+  .flow-row { border: 1px solid #e4dcf0; border-radius: 8px; padding: 10px 12px; background: #faf8fc; font-size: 13px; line-height: 1.7; color: #333; }
+  .flow-row .flow-when { display: block; font-weight: 800; color: #3b1d54; margin-bottom: 2px; }
+  .flow-row.is-good { border-color: #a9d7b3; background: #f4fbf6; }
+  .flow-row.is-caution { border-color: #f0d58a; background: #fffbf0; }
+  .balance-bar { display: flex; gap: 6px; margin: 8px 0 4px; flex-wrap: wrap; }
+  .balance-chip { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: #f4eef9; color: #3b1d54; border: 1px solid #e2d7ee; }
+  .balance-chip.is-strong { background: #fff1f3; border-color: #f3c2cb; color: #8c1d32; }
+  .balance-chip.is-weak { background: #eef4ff; border-color: #c9d8f5; color: #2b4a8c; }
+  .tip-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .tip-list li { margin-bottom: 6px; line-height: 1.75; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>私のお金はどこに集まり、いつ入ってくる？</h1>
+    <p>ニックネームと生年月日だけで、五行と財星（正財・偏財）、食傷の流れから読み解く金運鑑定です。本名は要りません。</p>
+    <div class="header-scope">金運・五行と財星の流れレポート</div>
+  </div>
+
+  <!-- ニックネーム・性別・生年月日・出生時刻の入力 -->
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">ニックネーム（本名でなくて大丈夫です）</label>
+        <input type="text" id="userName" placeholder="例：ひなた" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gender">性別</label>
+        <select id="gender">
+          <option value="F">女性</option>
+          <option value="M">男性</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">新暦／旧暦</label>
+        <select id="calendarType">
+          <option value="solar" selected>新暦</option>
+          <option value="lunar">旧暦</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">生年月日</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div class="field">
+        <label for="birthHour">出生時刻</label>
+        <select id="birthHour">
+          <option value="unknown" selected>わからない（時刻不明）</option>
+          <option value="0">子の刻（23:30〜01:29）</option>
+          <option value="1">丑の刻（01:30〜03:29）</option>
+          <option value="2">寅の刻（03:30〜05:29）</option>
+          <option value="3">卯の刻（05:30〜07:29）</option>
+          <option value="4">辰の刻（07:30〜09:29）</option>
+          <option value="5">巳の刻（09:30〜11:29）</option>
+          <option value="6">午の刻（11:30〜13:29）</option>
+          <option value="7">未の刻（13:30〜15:29）</option>
+          <option value="8">申の刻（15:30〜17:29）</option>
+          <option value="9">酉の刻（17:30〜19:29）</option>
+          <option value="10">戌の刻（19:30〜21:29）</option>
+          <option value="11">亥の刻（21:30〜23:29）</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">※ ニックネームだけで大丈夫です。本名はお聞きしません。出生時刻がわからない場合は「わからない」を選んでください（年柱・月柱・日柱の三柱で鑑定します）。1〜2月の初め（立春前）に生まれた方は、暦の年として前年の干支が適用されます。満17歳以上の方のみご利用いただけます（17歳未満の方はご利用いただけません）。</div>
+
+    <button type="button" class="btn-primary" id="previewBtn">金運をプレビュー</button>
+    <div class="validation-alert" id="validationAlertBox" role="alert"></div>
+  </div>
+
+  <!-- 結果・無料プレビュー・ロック -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">お支払いが完了しました。金運の詳しい鑑定がすべて開いています。</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+    <div class="relock-notice" id="relockNotice" role="alert"></div>
+
+    <!-- 17歳未満の方への利用制限のご案内 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>17歳未満の方への四柱鑑定について</h3>
+      <p>本サービスは、17歳未満の方（男女とも）には四柱の詳しい鑑定を提供していません。生年月日の情報をもう一度ご確認ください。</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <!-- 無料プレビュー -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">【無料プレビュー】金運の大きな流れ まとめ</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- ロック領域 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <h4>1. 生まれ持ったお金の器</h4>
+          <div class="one-line-summary" id="summaryVessel"></div>
+          <div class="unlocked-details" id="detailVesselWrap">
+            <p id="detailVessel"></p>
+            <div class="balance-bar" id="ohangChips"></div>
+          </div>
+
+          <h4>2. お金が貯まる仕組み（食傷・財星の流れ）</h4>
+          <div class="one-line-summary" id="summaryFlow"></div>
+          <div class="unlocked-details" id="detailFlowWrap">
+            <p id="detailFlow"></p>
+          </div>
+
+          <h4 id="cautionHeading">3. 気をつけたいお金の使い方・投資のクセ</h4>
+          <div class="one-line-summary" id="summaryCaution"></div>
+          <div class="unlocked-details" id="detailCautionWrap">
+            <p id="cautionIntro" style="font-size:13.5px;color:#555;"></p>
+            <ul class="avoid-list" id="cautionList"></ul>
+          </div>
+
+          <h4>4. 時期別の金運の流れ（2027〜2028年）</h4>
+          <div class="one-line-summary" id="summaryTiming"></div>
+          <div class="unlocked-details" id="detailTimingWrap">
+            <p id="detailTimingYear"></p>
+            <div class="flow-timeline" id="timingTimeline"></div>
+            <p id="detailTiming"></p>
+          </div>
+
+          <h4>5. 実践のヒントと鑑定まとめ</h4>
+          <div class="one-line-summary" id="summaryTips"></div>
+          <div class="unlocked-details" id="paidExtraSection">
+            <ul class="tip-list" id="tipList"></ul>
+
+            <!-- 鑑定まとめカード -->
+            <div class="one-sheet-card" id="oneSheetSummaryCard">
+              <div class="one-sheet-title" id="oneSheetTitle">金運 鑑定まとめ</div>
+              <div class="one-sheet-row" id="sheetVessel"></div>
+              <div class="one-sheet-row" id="sheetFlow"></div>
+              <div class="one-sheet-row" id="sheetCaution"></div>
+              <div class="one-sheet-row" id="sheetTiming"></div>
+              <div class="one-sheet-row" id="sheetTips"></div>
+            </div>
+          </div>
+          <p class="reading-disclaimer" id="readingDisclaimer">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</p>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>お支払いいただくと、詳しい金運鑑定と記念PDFをお届けします</p>
+        <span id="paywallFeatureNote">生まれ持ったお金の器・お金が貯まる仕組み（食傷・財星）・気をつけたいお金の使い方と投資のクセ4つ・2027〜2028年の時期別の金運の流れ・実践のヒント4つの全体をご覧いただけます</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">¥2,000でお支払いして詳しい鑑定を見る</button>
+      </div>
+
+      <!-- お支払い完了後の記念PDF保存 -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 入力フォームとフッターをのぞいた金運の記念PDF（.pdf）が作成されて保存されます。Safari・Chrome・アプリ内ブラウザでダウンロードが止まる場合は、ブラウザのメニューのダウンロード一覧か、外部ブラウザで開くをお試しください。
+        </div>
+      </div>
+    </div>
+
+    <!-- サービス利用・返金のご案内 -->
+    <div class="notice-box">
+      <strong>ご利用・返金について</strong>
+      · お支払い方法：クレジットカード、銀行振込、仮想口座振込（前払い）、および提携PG社に対応するスマホ決済（銀行振込・仮想口座振込の現金決済分は領収書の発行が可能です）<br>
+      · 精算・入金口座：KB国民銀行 839202-04-142885（口座名義：バイトビーン）<br>
+      · 本商品は、ご入力いただいた情報をもとに四柱・運勢のデジタルレポート画面と記念PDFの保存を提供するオンラインコンテンツであり、現物の配送は行いません。<br>
+      · 金運鑑定は、伝統的な命理の五行・財星（正財・偏財）・食傷の流れを参考にしたコンテンツであり、特定の金融商品や投資を勧めるものではありません。投資には元本割れのリスクがあり、判断と責任はご自身にあります。専門的な税務・法務・投資の判断に代わるものではありません。<br>
+      · コンテンツの閲覧・提供前はキャンセル・返金のご相談を承ります。オーダーメイドの鑑定の閲覧・提供が完了したデジタルコンテンツは、関連法令に基づき申込の撤回および返金が制限される場合があります。決済エラー・二重決済・システム障害の場合は、確認のうえ速やかに返金または再提供いたします。
+    </div>
+  </div>
+
+  <!-- フッターの事業者情報 -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>バイトビーン（ByteBean）</strong> | 代表：ファン・チョルウ<br>
+      事業者登録番号：371-03-04592 | 通信販売業届出：届出準備中<br>
+      所在地：ソウル特別市 江南区 ジャゴクロ 101、ラミアン江南ヒルズ商店街 1階 101号（ジャゴク洞）<br>
+      お問い合わせ：bytebean.contact@gmail.com | 電話：+82 10-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<!-- お支払いモーダル -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>安全なお支払い</h3>
+    <div class="order-summary">
+      <div><strong>商品名：</strong>金運 精密四柱鑑定（デジタルレポート）</div>
+      <div><strong>お支払い金額：</strong>¥2,000（税込）</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ テスト決済のご案内：テスト用カード番号は <strong>0000-0000-0000-0000</strong>（16桁）、暗証番号の先頭2桁のテスト値は <strong>00</strong> です。（実際のPG社連携前のテスト画面です）
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="銀行振込">銀行振込</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="仮想口座振込">仮想口座振込</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="スマホ決済">スマホ決済</button>
+    </div>
+
+    <!-- クレジットカード選択画面 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>クレジットカードの決済情報</strong>
+      <label class="sub-label" for="cardIssuerSelect">カード会社の選択</label>
+      <select id="cardIssuerSelect">
+        <option value="JCB" selected>JCB</option>
+        <option value="VISA">VISA</option>
+        <option value="Mastercard">Mastercard</option>
+        <option value="American Express">American Express</option>
+        <option value="Diners Club">Diners Club</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">カード番号16桁（テスト：0000-0000-0000-0000）</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">暗証番号の先頭2桁（テスト：00）</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- スマホ決済選択画面 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>スマホ決済サービスの選択</strong>
+      <label class="sub-label" for="easyPayProviderSelect">スマホ決済サービスを選択</label>
+      <select id="easyPayProviderSelect">
+        <option value="PayPay" selected>PayPay</option>
+        <option value="楽天ペイ">楽天ペイ</option>
+        <option value="au PAY">au PAY</option>
+        <option value="Apple Pay">Apple Pay</option>
+        <option value="Google Pay">Google Pay</option>
+      </select>
+      <div class="easy-pay-note">
+        ・PayPay、楽天ペイ、au PAY など、スマートフォン決済の画面の流れをシミュレーションします。<br>
+        ・実際の決済は、ポートワン（PortOne）およびPG社の契約・チャネル設定で、該当するスマホ決済が承認・有効化されたあとに連携されます。
+      </div>
+      <label class="sub-label" for="easyPayPwInput">スマホ決済の確認用暗証番号の先頭2桁（テスト：00）</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 仮想口座振込・銀行振込＋領収書 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">仮想口座振込および領収書のご案内</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">仮想口座の発行銀行を選択</label>
+        <select id="virtualBankSelect">
+          <option value="みずほ銀行" selected>みずほ銀行</option>
+          <option value="三井住友銀行">三井住友銀行</option>
+          <option value="三菱UFJ銀行">三菱UFJ銀行</option>
+          <option value="ゆうちょ銀行">ゆうちょ銀行</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          テスト用仮想口座：みずほ銀行 990-839202-04-142885（口座名義：バイトビーン）
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>入金・精算口座：</strong>KB国民銀行 839202-04-142885</div>
+        <div><strong>口座名義：</strong>バイトビーン</div>
+        <div><strong>ご入金額：</strong>¥2,000</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">領収書の発行申請</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>所得税の控除用（個人）</option>
+        <option value="EXPENSE">経費計上用（事業者）</option>
+        <option value="NONE">発行しない</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">領収書の連絡先（携帯番号または事業者番号）</label>
+        <input type="text" id="cashReceiptNumber" value="010-0000-0000" placeholder="例：090-1234-5678 またはメールアドレス">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">決済確認用の暗証番号の先頭2桁（テスト：00）</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタルコンテンツの提供方法および返金・キャンセルの注意事項、利用規約ならびにプライバシーポリシーを確認しました。</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">¥2,000をお支払い</button>
+    </div>
+  </div>
+</div>
+
+<!-- 規約・プライバシーモーダル -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const CHEONGAN = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const CHEONGAN_KR = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const JIJI = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  const JIJI_KR = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  const GAN_ON = ["こう", "おつ", "へい", "てい", "ぼ", "き", "こう", "しん", "じん", "き"];
+  const JI_ON = ["し", "ちゅう", "いん", "ぼう", "しん", "し", "ご", "び", "しん", "ゆう", "じゅつ", "がい"];
+  const GAN_HANJA = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+  const JI_HANJA = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+  const DDI_NAME = ["子年（ねどし）", "丑年（うしどし）", "寅年（とらどし）", "卯年（うさぎどし）", "辰年（たつどし）", "巳年（みどし）", "午年（うまどし）", "未年（ひつじどし）", "申年（さるどし）", "酉年（とりどし）", "戌年（いぬどし）", "亥年（いのししどし）"];
+
+  const OHANG_ORDER = ["木", "火", "土", "金", "水"];
+  const OHANG_KR = { 木: "木（もく）", 火: "火（か）", 土: "土（と）", 金: "金（ごん）", 水: "水（すい）" };
+  const OHANG_BY_GAN = ["木", "木", "火", "火", "土", "土", "金", "金", "水", "水"];
+  const OHANG_BY_JI = ["水", "土", "木", "木", "土", "火", "火", "土", "金", "金", "土", "水"];
+  const JI_MAIN_GAN = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  const SAENG = { 木: "火", 火: "土", 土: "金", 金: "水", 水: "木" };
+  const GEUK = { 木: "土", 火: "金", 土: "水", 金: "木", 水: "火" };
+  const SAENG_BY = { 木: "水", 火: "木", 土: "火", 金: "土", 水: "金" };
+  const GEUK_BY = { 木: "金", 火: "水", 土: "木", 金: "火", 水: "土" };
+  const JEOLGI_DAY_BY_MONTH = [5, 4, 6, 5, 5, 6, 7, 7, 8, 8, 7, 7];
+
+  const SESSION_REPORT_KEY = "saju_wealth_ja_report_data";
+  const SESSION_PAYMENT_KEY = "saju_wealth_ja_verified_payment";
+  const PAYMENT_AMOUNT = 2000;
+  const ORDER_PREFIX = "WEALTH_JA_";
+  const DEPOSIT_BANK_INFO = "KB国民銀行 839202-04-142885（口座名義：バイトビーン）";
+  const TEST_PW_PREFIX = "00";
+
+  /* ============================ 無料プレビューの文面 ============================ */
+  const PREVIEW_OPENERS = [
+    "{name}さん（{gender}）、{ddi}・{dayGanJi}日柱（{hourShort}）の五行と財星の流れから見ると、お金との付き合い方に、はっきりした特徴が浮かびます。",
+    "{name}さん（{gender}）の{ddi}の気と{dayGanJi}日柱（{hourShort}）には、お金が入ってきて、とどまる流れに、その方ならではの規則性があります。",
+    "{name}さん（{gender}）の{ddi}・{dayGanJi}日柱（{hourShort}）を五行から読み解くと、お金が集まる通り道と、ややもすると漏れやすいところを、あわせて見て取れます。",
+    "{name}さん（{gender}）の{dayGanJi}日柱（{hourShort}）と{ddi}の気から見ると、金運は生まれ持った器と、日々の使い方のクセが一緒に動くようにできています。"
+  ];
+  const PREVIEW_DETAILS = [
+    "【無料プレビュー】では、全体の雰囲気だけをお伝えします。生まれ持ったお金の器、お金が貯まる仕組み（食傷・財星）、気をつけたいお金の使い方と投資のクセ、2027〜2028年の時期別の金運の流れ、実践のヒントは、お支払い後の詳しい鑑定でご覧いただけます。",
+    "【無料プレビュー】です。お金が貯まる通り道と、漏れやすい場所、時期ごとの流れの核心は、お支払い後の詳しい鑑定と記念PDFでご確認いただけます。",
+    "【無料プレビュー】では、四柱の情報と方向性だけをお見せします。財星（正財・偏財）と食傷の流れをふまえた具体的な金運の内容は、お支払い後に開きます。"
+  ];
+
+  /* ============================ 無料プレビューで見せるヒント（核心は隠す） ============================ */
+  const SECTION_HINTS = {
+    vessel: "ヒント：日干の五行と身強・身弱、正財・偏財の配置から見る「生まれ持ったお金の器」は、お支払い後の詳しい鑑定でご確認いただけます。",
+    flow: "ヒント：食傷（食神・傷官）と財星（正財・偏財）の流れによる「お金が貯まる仕組み」は、お支払い後にご確認いただけます。",
+    caution: "ヒント：生年月日の五行と財星の配置に合わせた、気をつけたいお金の使い方・投資のクセ4つは、お支払い後に表示されます。",
+    timing: "ヒント：2027〜2028年の月ごとの五行の流れから、金運が実りやすい月と出費に気をつけたい月は、お支払い後にご案内します。",
+    tips: "ヒント：五行と財星のタイプに合わせた実践のヒント4つと、記念PDFは、お支払い後にご確認いただけます。"
+  };
+
+  /* ============================ 金運コンテンツ辞書 ============================ */
+  const GAN_PERSONA = {
+    木: "日干が木の方（木性）は、種を育てるようにお金を「育てていく」タイプです。目の前の利益よりも、時間をかけて大きくなっていく資産（実力やコンテンツ、常連さん）に強く、成長が目に見えないと少し気持ちが急ぎやすくなります。",
+    火: "日干が火の方（火性）は、人を集め、場を明るくする力でお金がついてくるタイプです。評価や表現がお金を生む燃料になり、気分が上がると財布も開きやすい面があります。",
+    土: "日干が土の方（土性）は、軸を保って信頼を積み重ね、お金を「ためる」タイプです。ゆっくりに見えても、いったん形ができれば長く続く資産をつくります。人との約束が、そのまま信用につながります。",
+    金: "日干が金の方（金性）は、ルールと決断でお金を整理するタイプです。計算が速く、損になる取引はなかなか受け入れません。原則を決めると、誰よりもすっきりと貯めていけます。",
+    水: "日干が水の方（水性）は、流れを読んで柔軟にお金を動かすタイプです。情報と人の間を行き来しながら機会を見つける感覚が鋭く、環境がふさがっても別の道へ回り込む知恵があります。"
+  };
+
+  const VESSEL_NAME = {
+    正財型: "こつこつ守る貯蓄型の器",
+    偏財型: "広く回す流動型の器",
+    正偏均衡: "安定と機会をともに受け止める均衡型の器",
+    無財: "流れに乗って入ってくる通り道型の器"
+  };
+
+  const STRENGTH_VESSEL = {
+    身強: "日干の力がしっかりしていて（身強）、大きなお金を動かす体力がある一方で、押し切ると支出も一緒に大きくなりがちです。「使うお金」と「残すお金」を先に分けておくと安心です。",
+    中和: "日干と周りの気のバランスがよく整っていて（中和）、収入と支出のバランスを、ご自身で取り戻しやすい傾向があります。",
+    身弱: "日干の力がやややわらかめ（身弱）なので、大きな出費や無理な広げすぎの前では一度深呼吸をして、ご自身の余力（体力・時間）を守ってくれる仕組みを添えると、お金が長く回っていきます。"
+  };
+
+  const WEALTH_COUNT_TEXT = {
+    正財型: "正財が偏財より多く、「ひとつの畑から定期的に入ってくるお金」に強い構造です。安定した給与や契約、定期的な収入のように、見通しの立てやすいお金が、この方の金運をいちばんよく育てます。",
+    偏財型: "偏財が正財より多く、「ひとつの場所に縛られず、機会を追って動くお金」に強い構造です。事業や副業、プロジェクトのように、変動はあっても大きく伸ばせる窓口がよく合います。",
+    正偏均衡: "正財と偏財が均等に置かれていて、「しっかりした基本収入の上に、機会収入を重ねる」形がいちばん合います。どちらか一方に頼らないときに、お金が安定して増えていきます。",
+    無財: "財星（正財・偏財）がはっきり現れない無財の四柱と見られます。この場合、お金は「直接追いかけるもの」ではなく、「自分の得意なことと信頼を重ねた結果」としてついてくる構造です。金運の鍵は、食傷（表現・技術）と印星（実力・資格）にあります。"
+  };
+
+  const SHISANG_TEXT = {
+    食神型: "食神が生きていて、「こつこつつくって磨く力」が財星を育てる食傷生財（しょくしょうせいざい）の流れです。技術やコンテンツ、サービスなど、時間を重ねるほど値打ちが上がる仕事でお金が生まれます。",
+    傷官型: "傷官が前に出ていて、「機知・企画・表現」で売り口を開く力が強いタイプです。人が見えない角度をとらえ、アイデアをお金に変える感覚に恵まれます。ただ、言葉が先に出ると人間関係のコストが生まれやすいので、「お金になるアイデア」を選んで実行することが鍵になります。",
+    食傷混合: "食神と傷官がともにあって、「つくる力」と「伝える力」を両方備えた食傷生財の流れです。静かに完成度を高める仕事と、人の前に見せる仕事を交互にすると、財星が自然とふくらんでいきます。",
+    食傷なし: "食傷を通じて財星を育てる流れ（食傷生財）はやや弱めです。そのぶん日干と財星が直接向き合っているので、ご自身が体を動かす仕事や、信頼を土台にした取引でお金が動きます。間接的な投資や委託よりも、ご自身がコントロールできる仕事に集中するほど有利です。"
+  };
+
+  const SHISANG_SHORT = {
+    食神型: "こつこつつくる食傷生財",
+    傷官型: "企画と表現で開く食傷生財",
+    食傷混合: "つくる力と伝える力がそろう食傷生財",
+    食傷なし: "直接動く力で進む流れ"
+  };
+
+  const MONEY_WAY = {
+    正財型: "お金が貯まる仕組みは「繰り返される形」です。給与や定期購読、家賃、リピートのように、毎月同じ場所から入ってくる収入をもうひとつつくることが、この四柱にいちばん合うお金の方程式です。",
+    偏財型: "お金が貯まる仕組みは「広くまいて、選んで刈り取る」ことです。種をいくつもの場所にまきますが、ひとつの場所に全財産をかけるのは避け、うまくいっている一、二本の流れに力を注いで育てる形が合います。",
+    正偏均衡: "お金が貯まる仕組みは「二本柱」です。暮らしを支える安定収入と、機会が見えたときに入ってくる追加収入の二つを並べておくと、片方が揺れてもお金が崩れにくくなります。",
+    無財: "お金が貯まる仕組みは「人と実力の通り道」です。自分の名前が上がる仕事（食傷）と、資格や経験（印星）を積み重ねると、機会は人を通して入ってきます。取引先や常連さん、知人の紹介がそのままお金への道になるので、信頼を積むことが第一です。"
+  };
+
+  const MONEY_WAY_SHORT = {
+    正財型: "繰り返しの収入を増やす形",
+    偏財型: "広くまいて選んで刈り取る形",
+    正偏均衡: "安定収入と機会収入の二本柱",
+    無財: "人と実力を通る道"
+  };
+
+  const STRENGTH_FLOW = {
+    身強: "さらに日干が身強で、財星をぐっと引き寄せる力があるので、主導権を握ってご自身で稼ぎを育てる形がよく合います。",
+    中和: "日干のバランスがよく整っているので、稼ぐ速さと使うリズムを、ご自身で調整しやすい傾向があります。",
+    身弱: "ただ日干が身弱で、財星の重さがやや負担になりやすいので、ひとりで全部を抱えるよりも、協業や従業員、自動化、マネジメントのように「自分の余力を分け合える仕組み」を添えると、かえって長く稼げます。"
+  };
+
+  const PITFALL_WEALTHTYPE = {
+    正財型: "安心できる収入だけを信じて、予備費を別に置かないことです。正財型は「毎月入ってくるお金」が途切れる可能性を忘れがちです。生活費6か月分の予備費は、別に分けておきましょう。",
+    偏財型: "機会が見えると、ひとつの場所に大きな金額を集めてしまうことです。偏財型は「大きくかける」ことに気持ちが傾きやすい面があります。ひとつの銘柄や事業に、総資産の30%以上を入れないと線を引いておきましょう。",
+    正偏均衡: "収入が増えると、支出も一緒に増えてしまうことです。正財と偏財がともにあれば、余裕が生まれるたびに暮らしの水準も上がりやすくなります。収入が増えても、貯蓄の割合を先に分けてから使いましょう。",
+    無財: "お金の管理を「あとで」に先送りすることです。無財の四柱は、口座がひとつに混ざっていても気になりにくく、漏れがあっても気づきにくい傾向があります。収入と支出を一枚に書き出す家計簿から始めましょう。"
+  };
+
+  const PITFALL_SHISANG = {
+    食神型: "好きな仕事に時間は注ぐのに、値段を低くつけてしまうことです。食神型は成果物が惜しくなって、なかなか値付けできないことがあります。材料と時間を計算した最低ラインの価格を決めて、それに合わせて請求しましょう。",
+    傷官型: "アイデアは多いのに、手をつけるものを増やして半分で止めてしまうことです。傷官型は新しいプロジェクトが目に入ると、進行中の仕事を後回しにしがちです。新しく始める前に、進行中の仕事をひとつ片づけるか、終わらせましょう。",
+    食傷混合: "つくることに夢中になって、伝えることを忘れてしまうことです。つくることと伝えることの片方に偏りやすい面があります。仕上がったら、できたその日に一度はきちんと知らせて、反応を書き留めておきましょう。",
+    食傷なし: "収益の仕組みをつくらず、体だけで走ってしまうことです。食傷が弱いと体力がそのまま売上になりやすいので、疲れると収入も一緒に止まります。働いた分だけ積み上がる資産（常連さん、記録、資格）を、ひとつずつ残しておきましょう。"
+  };
+
+  const PITFALL_STRENGTH = {
+    身強: "調子がいいときを基準に、支出や予定を決めてしまうことです。身強の方は「自分は大丈夫」と、無理の大きい支払いを押し切りやすい面があります。大きな出費は、一晩寝かせて決めましょう。",
+    中和: "バランスが取れている安心から、点検を飛ばしてしまうことです。収入と支出がちょうど合っているときほど、細かい内訳を見なくなります。月に一度、固定費のリストだけでも見直しましょう。",
+    身弱: "人のすすめや、その場の雰囲気に合わせて、大きな金額をそのままついてしまうことです。身弱の方は、周りや流れに引かれて「一緒に」投資や決済をしやすい面があります。決める前に、最低3日はひとりで考える時間を取りましょう。"
+  };
+
+  const PITFALL_ME = {
+    木: "利益が出る前の「育てる段階」で、投資ばかりが続いてしまうことです。木は成長の絵が描けると、支出を止めにくい傾向があります。段階ごとの目標金額を決めて、その段を超えたら人と一緒に見直しましょう。",
+    火: "気分がいいときの「ご褒美の買い物」と、人のために使う付き合いのお金です。火は気分と関係性で財布が開きやすい面があります。外食・プレゼント・集まりの支出には、月の上限を決めておきましょう。",
+    土: "慣れているという理由で、古い契約や商品をそのまま続けてしまうことです。土はいったん決めたものを変えにくく、手数料だけが漏れる古い契約を放っておきがちです。1年以上見直していない固定費を、リストにして確認しましょう。",
+    金: "損を認められず、取り返そうとまたかけてしまうことです。金は原則が強いぶん、損をすっきり手放せず「もう一度」としがちです。損切りの基準は、買う前に書いておきましょう。",
+    水: "情報だけを頼りに、確かめずについてしまう投資や決済です。水は耳がやわらかく、うわさや情報を事実のように受け取りやすい面があります。決める前に、公式の案内文と規約を直接確かめましょう。"
+  };
+
+  const CAUTION_SHORT = {
+    正財型: "予備費を別に置かず、安心できる収入だけを信じること",
+    偏財型: "ひとつの場所に大きく集めてかけること",
+    正偏均衡: "収入が増えると一緒に増える支出",
+    無財: "家計簿なしで流れていくお金"
+  };
+
+  const SHISANG_CAUTION_SHORT = {
+    食神型: "好きな仕事を安く請けてしまうこと",
+    傷官型: "始めてばかりで半分で止めてしまうこと",
+    食傷混合: "つくることに夢中で知らせるのを忘れること",
+    食傷なし: "仕組みをつくらず体だけで走り続けること"
+  };
+
+  const STRENGTH_CAUTION_SHORT = {
+    身強: "好調なときを基準にした大きな出費",
+    中和: "安心して点検を飛ばしてしまうこと",
+    身弱: "雰囲気に流されて大きな決済をすること"
+  };
+
+  const ME_CAUTION_SHORT = {
+    木: "成長の途中で投資ばかりが続くこと",
+    火: "ご褒美の買い物と付き合いの出費",
+    土: "慣れた契約をそのまま続けてしまうこと",
+    金: "損を取り返そうとまたかけてしまうこと",
+    水: "確かめずについていく投資や決済"
+  };
+
+  const ROLE_WORD = {
+    比劫: "出費と競争が増えやすい位置",
+    食傷: "新しく生み出し、始める力が高まる位置",
+    財星: "お金が行き来する扉が開く位置",
+    官星: "ルールや契約、責任が大きくなる位置",
+    印星: "学びと準備が資産になる位置"
+  };
+
+  const TIPS_BY_ME = {
+    木: "種のお金は「育てるお金」と呼んで、3か月に一度、収益が出ているか確認しましょう。成長が見えると、木の金運は長く続きます。",
+    火: "外食・集まり・プレゼントをまとめて「お付き合い予算」を別につくり、その中で使いましょう。火の金運は人を通して入ってくるので、人のために使うお金をコントロールすることが大切です。",
+    土: "収入が入る日にはすぐ「生活費口座 → 予備費口座 → 運用口座」の順で自動振替を設定しておきましょう。土は、いったん形になった仕組みが長く続きます。",
+    金: "固定費のリストを四半期ごとに整理して、使っていない定期購読や契約を手放しましょう。金は、すっきり削ると貯蓄が速くなります。",
+    水: "お金が出ていく決済の前には、一日（24時間）カートに入れてから、もう一度決めましょう。水は流れに乗りますが、一歩ゆっくりすると漏れるお金をよく防げます。"
+  };
+
+  const TIPS_BY_WEALTHTYPE = {
+    正財型: "収入の10%を、収入日すぐに自動振替で先に分けておき、残ったお金で暮らしましょう（先取り貯蓄）。",
+    偏財型: "投資や事業の資金は総資産の30%を超えないと線を引き、残りは安定した口座に置きましょう。",
+    正偏均衡: "口座を「生活」「予備費」「運用」の3つに分け、安定収入で生活費と予備費を、機会収入で運用のお金を満たしましょう。",
+    無財: "ひと月の収入と支出を一枚に書き出す家計簿をつくりましょう。数字が見えると、無財の空いたところを自分で埋められるようになります。"
+  };
+
+  const TIPS_BY_STRENGTH = {
+    身強: "大きな出費や投資の決断は、一晩寝かせてから。身強の方ほど「自分で決めたから大丈夫」という考えが、支出を大きくします。",
+    中和: "毎月末に、固定費のリストだけ見直しましょう。バランスがいいときほど、点検を飛ばしやすいものです。",
+    身弱: "一度に大きく稼ぐより、収入源を二、三本に分けて、協業や自動化、委託のように自分を支えてくれる仕組みをひとつつくりましょう。"
+  };
+
+  const TIPS_BY_SHISANG = {
+    食神型: "ご自身の手でつくるものには最低価格を決めて、月に一度は値段を見直しましょう。",
+    傷官型: "アイデアノートを「今やること／あとでやること」に分けて、新しいアイデアが浮かんでも、今の仕事をひとつ終えるまでは始めないようにしましょう。",
+    食傷混合: "つくったものは一度きちんと知らせて、反応を書き残しましょう。つくることと伝えることを交互にすると、財星がついてきます。",
+    食傷なし: "ご自身がコントロールできる仕事（自分の店、自分のコンテンツ、自分の技術）に集中して、人の話だけでついていく投資は控えめにしましょう。"
+  };
+
+  /* 鑑定まとめ用の短い要約（本文と重複しない言い回し） */
+  const TIPS_SHORT = {
+    木: "種のお金は3か月ごとに収益を確認",
+    火: "お付き合い予算を別枠で管理",
+    土: "収入日は自動振替で3つの口座へ",
+    金: "固定費は四半期ごとに整理",
+    水: "決済の前は24時間カートで待つ",
+    正財型: "収入の10%を先取り貯蓄",
+    偏財型: "投資・事業は総資産の30%以内",
+    正偏均衡: "口座は生活・予備費・運用の3つに",
+    無財: "月に一度、収入と支出を一枚に書き出す",
+    身強: "大きな決断は一晩寝かせる",
+    中和: "月末に固定費を見直す",
+    身弱: "収入源を2〜3本に分けて仕組み化",
+    食神型: "最低価格を決めて月1回見直す",
+    傷官型: "「今／あとで」に分け、新規は1つ終えてから",
+    食傷混合: "つくったらすぐ知らせる",
+    食傷なし: "自分でコントロールできる仕事に集中"
+  };
+
+  /* ============================ 状態 ============================ */
+  let currentReportData = null;
+  let selectedPayMethod = "CARD";
+  let selectedPayLabel = "クレジットカード";
+  let isPaying = false;
+  let isReportUnlocked = false;
+  let paidCustomerSignature = "";
+
+  /* ============================ 共通関数 ============================ */
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function formatDateJa(dateStr) {
+    const parts = String(dateStr || "").split("-");
+    if (parts.length < 3) return String(dateStr || "");
+    const yy = parseInt(parts[0], 10);
+    const mm = parseInt(parts[1], 10);
+    const dd = parseInt(parts[2], 10);
+    if (!yy || !mm || !dd) return String(dateStr || "");
+    return yy + "年" + mm + "月" + dd + "日";
+  }
+
+  function ganjiLabel(gan, ji) {
+    return CHEONGAN[gan] + JIJI[ji] + "（" + GAN_ON[gan] + JI_ON[ji] + "）";
+  }
+
+  function escapeHtml(str) {
+    return String(str === undefined || str === null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function applyTextTemplate(tpl, vars) {
+    return String(tpl || "")
+      .replace(/\{name\}/g, vars.name || "")
+      .replace(/\{gender\}/g, vars.gender || "")
+      .replace(/\{ddi\}/g, vars.ddi || "")
+      .replace(/\{dayGanJi\}/g, vars.dayGanJi || "")
+      .replace(/\{hourShort\}/g, vars.hourShort || "");
+  }
+
+  function approximateSolarFromLunar(lunarYear, lunarMonth, lunarDay) {
+    const baseUtc = Date.UTC(lunarYear, 0, 1);
+    const springFestivalOffset = ((lunarYear * 11 + 23) % 29) + 21;
+    const monthOffset = Math.round((lunarMonth - 1) * 29.53059) + (lunarDay - 1);
+    const solarDate = new Date(baseUtc + (springFestivalOffset + monthOffset) * 86400000);
+    return {
+      y: solarDate.getUTCFullYear(),
+      m: solarDate.getUTCMonth() + 1,
+      d: solarDate.getUTCDate()
+    };
+  }
+
+  /* ============================ 入力検証（ニックネーム・生年月日・年齢） ============================ */
+  const NAME_MAX_LENGTH = 20;
+  const MIN_BIRTH_YEAR = 1900;
+  const MIN_BIRTH_DATE_STR = "1900-01-01";
+  const LUNAR_YEAR_MIN = 1900;
+  const LUNAR_YEAR_MAX = 2050;
+  const LUNAR_BASE_UTC = Date.UTC(1900, 0, 31); // 旧暦 1900-01-01 = 新暦 1900-01-31
+  const LUNAR_DATA = [0x830084bd,0x82c404ae,0x82c60a57,0x82fe554d,0xc2c40d26,0x82c60d95,0x83014655,0x82c4056a,0xc2c609ad,0x8300255d,0x82c404ae,0x83006a5b,0xc2c40a4d,0x82c40d25,0x83005da9,0x82c60b55,0xc2c4056a,0x83002ada,0x82c6095d,0x830074bb,0xc2c4049b,0x82c40a4b,0x83005b4b,0x82c406a9,0xc2c40ad4,0x83024bb5,0x82c402b6,0x82c6095b,0xc3002537,0x82c40497,0x82fe6656,0x82c40e4a,0xc2c60ea5,0x830156a9,0x82c605b5,0x82c402b6,0xc30138ae,0x82c4092e,0x83017c8d,0x82c40c95,0xc2c40d4a,0x83016d8a,0x82c60b69,0x82c6056d,0xc301425b,0x82c4025d,0x82c4092d,0x83002d2b,0xc2c40a95,0x83007d55,0x82c40b4a,0x82c60b55,0xc3015555,0x82c604db,0x82c4025b,0x83013857,0xc2c4052b,0x83008a9b,0x82c40695,0x82c406aa,0xc3006aea,0x82c60ab5,0x82c404b6,0x83004aae,0xc2c60a57,0x82c40527,0x82fe3726,0x82c60d95,0xc30076b5,0x82c4056a,0x82c609ad,0x830054dd,0xc2c404ae,0x82c40a4e,0x83004d4d,0x82c40d25,0xc3008d59,0x82c40b54,0x82c60d6a,0x8301695a,0xc2c6095b,0x82c4049b,0x83004a9b,0x82c40a4b,0xc300ab27,0x82c406a5,0x82c406d4,0x83026b75,0xc2c402b6,0x82c6095b,0x830054b7,0x82c40497,0xc2c4064b,0x82fe374a,0x82c60ea5,0x830086d9,0xc2c605ad,0x82c402b6,0x8300596e,0x82c4092e,0xc2c40c96,0x83004e95,0x82c40d4a,0x82c60da5,0xc3002755,0x82c4056c,0x83027abb,0x82c4025d,0xc2c4092d,0x83005cab,0x82c40a95,0x82c40b4a,0xc3013b4a,0x82c60b55,0x8300955d,0x82c404ba,0xc2c60a5b,0x83005557,0x82c4052b,0x82c40a95,0xc3004b95,0x82c406aa,0x82c60ad5,0x830026b5,0xc2c404b6,0x83006a6e,0x82c60a57,0x82c40527,0xc2fe56a6,0x82c60d93,0x82c405aa,0x83003b6a,0xc2c6096d,0x8300b4af,0x82c404ae,0x82c40a4d,0xc3016d0d,0x82c40d25,0x82c40d52,0x83005dd4,0xc2c60b6a,0x82c6096d,0x8300255b,0x82c4049b,0xc3007a57,0x82c40a4b,0x82c40b25,0x83015b25,0xc2c406d4,0x82c60ada,0x830138b6];
+  function lunarYearDays(v) { return (v >> 17) & 0x1FF; }
+  function lunarLeapMonth(v) { return (v >> 12) & 0xF; }
+  function lunarLeapDays(v) { return ((v >> 16) & 1) ? 30 : 29; }
+  function lunarMonthDays(v, m) { return ((v >> (12 - m)) & 1) ? 30 : 29; }
+
+  // 旧暦の年月日を新暦へ変換する。存在しない旧暦の日付は null を返す。
+  function solarFromLunarDate(lunarYear, lunarMonth, lunarDay) {
+    if (!(lunarYear >= LUNAR_YEAR_MIN && lunarYear <= LUNAR_YEAR_MAX)) return null;
+    if (!(lunarMonth >= 1 && lunarMonth <= 12) || !(lunarDay >= 1 && lunarDay <= 30)) return null;
+    const v = LUNAR_DATA[lunarYear - LUNAR_YEAR_MIN];
+    if (lunarDay > lunarMonthDays(v, lunarMonth)) return null;
+    let days = 0;
+    for (let yy = LUNAR_YEAR_MIN; yy < lunarYear; yy++) {
+      days += lunarYearDays(LUNAR_DATA[yy - LUNAR_YEAR_MIN]);
+    }
+    for (let mm = 1; mm < lunarMonth; mm++) {
+      days += lunarMonthDays(v, mm);
+    }
+    const lp = lunarLeapMonth(v);
+    if (lp > 0 && lp < lunarMonth) days += lunarLeapDays(v);
+    days += (lunarDay - 1);
+    const dt = new Date(LUNAR_BASE_UTC + days * 86400000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  // YYYY-MM-DD 形式を厳密に読み取る（存在確認は新暦・旧暦それぞれで別途行う）
+  function parseStrictDateString(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+    if (!m) return null;
+    const y = parseInt(m[1], 10);
+    const mo = parseInt(m[2], 10);
+    const d = parseInt(m[3], 10);
+    if (!(y >= 1 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+    return { y: y, m: mo, d: d };
+  }
+
+  // 暦上の実在日かどうかを Date の往復確認で検証する（例：1990-02-30、1990-02-29、2020-04-31 は false）
+  function isRealSolarDate(parts) {
+    if (!parts || parts.y < 1 || parts.y > 9999) return false;
+    const dt = new Date(Date.UTC(parts.y, parts.m - 1, parts.d));
+    return dt.getUTCFullYear() === parts.y && dt.getUTCMonth() === parts.m - 1 && dt.getUTCDate() === parts.d;
+  }
+
+  function isoFromParts(parts) {
+    return parts.y + "-" + pad2(parts.m) + "-" + pad2(parts.d);
+  }
+
+  function todayPartsLocal() {
+    const now = new Date();
+    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  }
+
+  function ageFromParts(birth, today) {
+    let age = today.y - birth.y;
+    if (today.m < birth.m || (today.m === birth.m && today.d < birth.d)) age -= 1;
+    return age;
+  }
+
+  // ニックネーム・生年月日（新暦/旧暦）・年齢制限（満17歳以上）を検証する。
+  function validateIdentityInputs(nameRaw, calendarType, dateStr, genderRaw, hourRaw) {
+    const fieldErrors = { userName: "", birthDate: "", gender: "", calendarType: "", birthHour: "" };
+
+    const name = String(nameRaw || "").trim();
+    if (!name) {
+      fieldErrors.userName = "ニックネームが空欄です。お名前やニックネームをご入力ください（本名は必要ありません）。";
+    } else if (/[<>@]|script|javascript:|[^\s@]+@[^\s@]+\.[^\s@]+/i.test(name)) {
+      fieldErrors.userName = "ニックネームには <、>、@、script などの文字やメールアドレスは使えません。";
+    } else if (!/[a-zA-Z\uAC00-\uD7A3\u3131-\u318E\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3400-\u4DBF]/.test(name)) {
+      fieldErrors.userName = "お名前には文字を1文字以上含めてください。";
+    } else if (Array.from(name).length > NAME_MAX_LENGTH) {
+      fieldErrors.userName = "ニックネームは20文字以内でご入力ください。";
+    }
+
+    // 選択値（性別・新暦/旧暦・出生時刻）は許可された値のみ通す。
+    if (genderRaw !== "M" && genderRaw !== "F") {
+      fieldErrors.gender = "性別の選択値が正しくありません。もう一度お選びください。";
+    }
+    if (calendarType !== "solar" && calendarType !== "lunar") {
+      fieldErrors.calendarType = "新暦・旧暦の選択値が正しくありません。もう一度お選びください。";
+    }
+    var rawHourStr = String(hourRaw === undefined || hourRaw === null ? "" : hourRaw);
+    if (!(rawHourStr === "unknown" || /^(?:[0-9]|1[01])$/.test(rawHourStr))) {
+      fieldErrors.birthHour = "出生時刻の選択値が正しくありません。もう一度お選びください。";
+    }
+
+    const dateVal = String(dateStr || "").trim();
+    if (!dateVal) {
+      fieldErrors.birthDate = "生年月日が空欄です。ご生年月日をご入力ください。";
+    } else {
+      const parsed = parseStrictDateString(dateVal);
+      const isLunar = calendarType === "lunar";
+      let solar = null;
+      if (!parsed) {
+        fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。";
+      } else if (isLunar) {
+        // 旧暦は 1900〜2050 年の範囲と、実際に存在する月日（29日/30日まで）を確認する
+        if (parsed.y < MIN_BIRTH_YEAR) {
+          fieldErrors.birthDate = "1900年1月1日以降の日付をご入力ください。";
+        } else {
+          solar = solarFromLunarDate(parsed.y, parsed.m, parsed.d);
+          if (!solar) {
+            fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。（旧暦は1900年〜2050年の範囲でご入力いただけます）";
+          }
+        }
+      } else {
+        if (!isRealSolarDate(parsed)) {
+          fieldErrors.birthDate = "存在しない日付です。正しい生年月日をご確認ください。";
+        } else {
+          solar = parsed;
+        }
+      }
+
+      if (solar && !fieldErrors.birthDate) {
+        const solarStr = isoFromParts(solar);
+        const today = todayPartsLocal();
+        const todayStr = isoFromParts(today);
+        if (solarStr < MIN_BIRTH_DATE_STR) {
+          fieldErrors.birthDate = "1900年1月1日以降の日付をご入力ください。";
+        } else if (solarStr > todayStr) {
+          fieldErrors.birthDate = "未来の日付は選べません。生まれた日をご入力ください。";
+        } else if (ageFromParts(solar, today) < 17) {
+          fieldErrors.birthDate = "満17歳以上の方のみご利用いただけます。生年月日をもう一度ご確認ください。";
+        }
+      }
+    }
+
+    const errors = [];
+    ["userName", "birthDate", "gender", "calendarType", "birthHour"].forEach(function (k) {
+      if (fieldErrors[k]) errors.push(fieldErrors[k]);
+    });
+    return { ok: errors.length === 0, errors: errors, fieldErrors: fieldErrors };
+  }
+
+  function markInvalidFields(fieldErrors) {
+    const map = { userName: fieldErrors.userName, birthDate: fieldErrors.birthDate, gender: fieldErrors.gender, calendarType: fieldErrors.calendarType, birthHour: fieldErrors.birthHour };
+    Object.keys(map).forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (map[id]) el.classList.add("is-invalid");
+      else el.classList.remove("is-invalid");
+      if (map[id] && typeof el.setAttribute === "function") el.setAttribute("aria-invalid", "true");
+      else if (typeof el.removeAttribute === "function") el.removeAttribute("aria-invalid");
+    });
+  }
+
+  function showValidationErrors(errors) {
+    showValidation(errors.join("\n"));
+    const box = document.getElementById("validationAlertBox");
+    if (box && typeof box.scrollIntoView === "function") {
+      try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr) return false;
+    const parts = dateStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    const now = new Date();
+    let age = now.getFullYear() - parts[0];
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) {
+      age -= 1;
+    }
+    return age < 17;
+  }
+
+  /* ============================ 年齢帯別の言い回し調整（17〜19歳・70歳以上） ============================ */
+  function getAgeGroupYears(dateStr) {
+    var parts = String(dateStr || "").split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return "adult";
+    var now = new Date();
+    var a = now.getFullYear() - parts[0];
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) a -= 1;
+    if (a >= 70) return "senior";
+    if (a >= 17 && a <= 19) return "youth";
+    return "adult";
+  }
+
+  var AGE_WORDING_RULES = {"youth": [["安定した給与や契約、定期的な収入のように", "安定したお小遣いやアルバイト代、定期的な貯金のように"], ["事業や副業、プロジェクトのように、変動はあっても大きく伸ばせる窓口がよく合います。", "お小遣い・アルバイト・コツコツ貯金のように、小さくても続けられる窓口がよく合います。"], ["給与や定期購読、家賃、リピートのように", "お小遣いやアルバイト代、リピートのように"], ["ひとつの銘柄や事業に、総資産の30%以上を入れないと線を引いておきましょう。", "ひとつの商品や遊びに、使えるお金の30%以上を入れないと線を引いておきましょう。"], ["投資や事業の資金は総資産の30%を超えないと線を引き、残りは安定した口座に置きましょう。", "貯金や使うお金は、使える分の30%を超えないと線を引き、残りは安全な口座に置きましょう。"], ["投資・事業は総資産の30%以内", "貯金・使うお金は30%以内"], ["間接的な投資や委託よりも、ご自身がコントロールできる仕事に集中するほど有利です。", "人に任せきりにするよりも、アルバイトや小さな貯金など、ご自身でコントロールできることに集中するほど有利です。"], ["「一緒に」投資や決済をしやすい面があります", "「一緒に」買い物や決済をしやすい面があります"], ["「育てる段階」で、投資ばかりが続いてしまうことです", "「育てる段階」で、お金を注ぎ込むばかりになってしまうことです"], ["確かめずについてしまう投資や決済です", "確かめずについてしまう買い物や決済です"], ["成長の途中で投資ばかりが続くこと", "成長の途中でお金を注ぎ込むばかりのこと"], ["確かめずについていく投資や決済", "確かめずについていく買い物や決済"], ["大きな出費や投資の決断は、一晩寝かせてから", "大きな出費の決断は、一晩寝かせてから"], ["人の話だけでついていく投資は控えめにしましょう", "人の話だけでついていく買い物は控えめにしましょう"], ["大きな支払いや衝動的な投資は後回しにして", "大きな支払いや衝動買いは後回しにして"], ["再投資や返済の計画", "貯金や返済の計画"], ["お金の使い方・投資のクセ", "お金の使い方・貯金のクセ"], ["お金の使い方と投資のクセ", "お金の使い方と貯金のクセ"], ["共同事業", "共同の取り組み"]], "senior": [["安定した給与や契約、定期的な収入のように", "安定した年金や契約、定期的な収入のように"], ["事業や副業、プロジェクトのように、変動はあっても大きく伸ばせる窓口がよく合います。", "年金や定期収入、プロジェクトのように、変動はあっても続けられる窓口がよく合います。"], ["給与や定期購読、家賃、リピートのように", "年金や定期購読、家賃、リピートのように"], ["ひとつの銘柄や事業に、総資産の30%以上を入れないと線を引いておきましょう。", "ひとつの銘柄や商品に、総資産の30%以上を入れないと線を引いておきましょう。"], ["投資や事業の資金は総資産の30%を超えないと線を引き", "投資や余裕資金は総資産の30%を超えないと線を引き"], ["投資・事業は総資産の30%以内", "投資・余裕資金は総資産の30%以内"], ["共同事業", "共同の取り組み"]]};
+
+  function ageHumanizeText(text, group) {
+    if (group === "adult") return text;
+    var s = String(text === undefined || text === null ? "" : text);
+    var rules = AGE_WORDING_RULES[group] || [];
+    for (var i = 0; i < rules.length; i++) {
+      s = s.split(rules[i][0]).join(rules[i][1]);
+    }
+    return s;
+  }
+
+  function ageHumanizeValue(v, group) {
+    if (group === "adult") return v;
+    if (typeof v === "string") return ageHumanizeText(v, group);
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      var arr = [];
+      for (var i = 0; i < v.length; i++) arr.push(ageHumanizeValue(v[i], group));
+      return arr;
+    }
+    if (v && typeof v === "object") {
+      var o = {};
+      for (var k in v) {
+        if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = ageHumanizeValue(v[k], group);
+      }
+      return o;
+    }
+    return v;
+  }
+
+  function applyAgeSectionLabels(grp) {
+    setText("cautionHeading", grp === "youth" ? "3. 気をつけたいお金の使い方・貯金のクセ" : "3. 気をつけたいお金の使い方・投資のクセ");
+    setText("paywallFeatureNote", grp === "youth"
+      ? "生まれ持ったお金の器・お金が貯まる仕組み（食傷・財星）・気をつけたいお金の使い方と貯金のクセ4つ・2027〜2028年の時期別の金運の流れ・実践のヒント4つの全体をご覧いただけます"
+      : "生まれ持ったお金の器・お金が貯まる仕組み（食傷・財星）・気をつけたいお金の使い方と投資のクセ4つ・2027〜2028年の時期別の金運の流れ・実践のヒント4つの全体をご覧いただけます");
+  }
+
+  function tenGod(dayGan, targetGan) {
+    const me = OHANG_BY_GAN[dayGan];
+    const tg = OHANG_BY_GAN[targetGan];
+    const same = (dayGan % 2) === (targetGan % 2);
+    if (tg === me) return same ? "比肩" : "劫財";
+    if (SAENG[me] === tg) return same ? "食神" : "傷官";
+    if (GEUK[me] === tg) return same ? "偏財" : "正財";
+    if (SAENG_BY[me] === tg) return same ? "偏印" : "正印";
+    if (GEUK_BY[me] === tg) return same ? "偏官" : "正官";
+    return "";
+  }
+
+  function elemRole(me, e) {
+    if (e === me) return "比劫";
+    if (e === SAENG[me]) return "食傷";
+    if (e === GEUK[me]) return "財星";
+    if (e === GEUK_BY[me]) return "官星";
+    return "印星";
+  }
+
+  function computeSaju(dateStr, calendarType, hourVal) {
+    const parts = dateStr.split("-").map(Number);
+    const rawY = parts[0];
+    const rawM = parts[1];
+    const rawD = parts[2];
+
+    const solar = (calendarType === "lunar")
+      ? approximateSolarFromLunar(rawY, rawM, rawD)
+      : { y: rawY, m: rawM, d: rawD };
+    const y = solar.y;
+    const m = solar.m;
+    const d = solar.d;
+
+    let sajuYear = y;
+    if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+    const yGan = ((sajuYear - 4) % 10 + 10) % 10;
+    const yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+    const jDay = JEOLGI_DAY_BY_MONTH[m - 1] || 6;
+    const solarMonth = (d >= jDay) ? m : (m === 1 ? 12 : m - 1);
+    const mJi = solarMonth % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (solarMonth >= 2) ? (solarMonth - 2) : (solarMonth + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+
+    const diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+    const dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+    const dGan = dayCycle % 10;
+    const dJi = dayCycle % 12;
+
+    const isHourUnknown = (hourVal === "unknown" || hourVal === "" || hourVal === undefined || hourVal === null);
+    let hourNum = 6;
+    if (!isHourUnknown) {
+      hourNum = parseInt(hourVal, 10);
+      if (isNaN(hourNum)) hourNum = 6;
+      hourNum = ((hourNum % 12) + 12) % 12;
+    }
+    const hGan = ((dGan % 5) * 2 + hourNum) % 10;
+
+    const stems = isHourUnknown ? [yGan, mGan, dGan] : [yGan, mGan, dGan, hGan];
+    const jis = isHourUnknown ? [yJi, mJi, dJi] : [yJi, mJi, dJi, hourNum];
+
+    const counts = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+    const gods = { 比肩: 0, 劫財: 0, 食神: 0, 傷官: 0, 偏財: 0, 正財: 0, 偏官: 0, 正官: 0, 偏印: 0, 正印: 0 };
+    for (let i = 0; i < stems.length; i++) {
+      counts[OHANG_BY_GAN[stems[i]]] += 1;
+      gods[tenGod(dGan, stems[i])] += 1;
+    }
+    for (let j = 0; j < jis.length; j++) {
+      counts[OHANG_BY_JI[jis[j]]] += 1;
+      gods[tenGod(dGan, JI_MAIN_GAN[jis[j]])] += 1;
+    }
+
+    const me = OHANG_BY_GAN[dGan];
+    const support = counts[me] + counts[SAENG_BY[me]];
+    const drain = counts[SAENG[me]] + counts[GEUK[me]] + counts[GEUK_BY[me]];
+    const strength = support > drain ? "身強" : (drain > support ? "身弱" : "中和");
+
+    const jj = gods["正財"];
+    const pj = gods["偏財"];
+    const ss = gods["食神"];
+    const sg = gods["傷官"];
+    const jaeTotal = jj + pj;
+
+    let wealthType;
+    if (jaeTotal === 0) wealthType = "無財";
+    else if (pj > jj) wealthType = "偏財型";
+    else if (jj > pj) wealthType = "正財型";
+    else wealthType = "正偏均衡";
+
+    let shisangType;
+    if (ss + sg === 0) shisangType = "食傷なし";
+    else if (sg > ss) shisangType = "傷官型";
+    else if (ss > sg) shisangType = "食神型";
+    else shisangType = "食傷混合";
+
+    return {
+      y: y, m: m, d: d,
+      yGan: yGan, yJi: yJi, mGan: mGan, mJi: mJi, dGan: dGan, dJi: dJi,
+      hGan: hGan, hourNum: hourNum, isHourUnknown: isHourUnknown,
+      stems: stems, jis: jis,
+      counts: counts, gods: gods, me: me, strength: strength,
+      support: support, drain: drain,
+      jj: jj, pj: pj, ss: ss, sg: sg, jaeTotal: jaeTotal,
+      wealthType: wealthType, shisangType: shisangType,
+      letters: stems.length + jis.length,
+      ddi: DDI_NAME[yJi],
+      dayGanJi: ganjiLabel(dGan, dJi),
+      dayGanJiShort: CHEONGAN[dGan] + JIJI[dJi]
+    };
+  }
+
+  function monthPillar(year, month) {
+    const yGan = ((year - 4) % 10 + 10) % 10;
+    const mJi = month % 12;
+    const mGanStart = ((yGan % 5) * 2 + 2) % 10;
+    const mOffset = (month >= 2) ? (month - 2) : (month + 10);
+    const mGan = (mGanStart + mOffset) % 10;
+    return { gan: mGan, ji: mJi };
+  }
+
+  function pickSpaced(sorted, count, accept, excludeAbs) {
+    const picked = [];
+    const blocked = (excludeAbs || []).slice();
+    const usedAbs = [];
+    for (let i = 0; i < sorted.length && picked.length < count; i++) {
+      const m = sorted[i];
+      if (!accept(m)) continue;
+      const abs = m.year * 12 + m.month;
+      if (blocked.indexOf(abs) !== -1) continue;
+      let tooClose = false;
+      for (let k = 0; k < usedAbs.length; k++) {
+        if (Math.abs(usedAbs[k] - abs) < 2) { tooClose = true; break; }
+      }
+      if (tooClose) continue;
+      picked.push(m);
+      usedAbs.push(abs);
+    }
+    // 間隔の条件で足りない場合は、残りの候補（除外リストは除く）で埋めます。
+    if (picked.length < count) {
+      for (let i = 0; i < sorted.length && picked.length < count; i++) {
+        const m = sorted[i];
+        if (!accept(m)) continue;
+        if (picked.indexOf(m) !== -1) continue;
+        const abs = m.year * 12 + m.month;
+        if (blocked.indexOf(abs) !== -1) continue;
+        picked.push(m);
+      }
+    }
+    picked.sort(function (a, b) { return (a.year - b.year) || (a.month - b.month); });
+    return picked;
+  }
+
+  function buildTimingPlan(saju) {
+    const me = saju.me;
+    const months = [];
+    for (let yy = 2027; yy <= 2028; yy++) {
+      for (let mm = 1; mm <= 12; mm++) {
+        const mp = monthPillar(yy, mm);
+        const e1 = OHANG_BY_GAN[mp.gan];
+        const e2 = OHANG_BY_JI[mp.ji];
+        const r1 = elemRole(me, e1);
+        const r2 = elemRole(me, e2);
+        let score = 0;
+        [r1, r2].forEach(function (r) {
+          if (r === "財星") score += 2;
+          else if (r === "食傷") score += 1;
+          else if (r === "比劫") score -= 1;
+          else if (r === "官星") score -= 0.5;
+          else if (r === "印星") score += 0.5;
+        });
+        months.push({ year: yy, month: mm, gan: mp.gan, ji: mp.ji, e1: e1, e2: e2, r1: r1, r2: r2, score: score });
+      }
+    }
+
+    const goodSorted = months.slice().sort(function (a, b) {
+      return (b.score - a.score) || (a.year - b.year) || (a.month - b.month);
+    });
+    const good = pickSpaced(goodSorted, 3, function (m) { return m.score >= 1.5; }, []);
+    const goodAbs = good.map(function (m) { return m.year * 12 + m.month; });
+
+    const cautionSorted = months.slice().sort(function (a, b) {
+      return (a.score - b.score) || (a.year - b.year) || (a.month - b.month);
+    });
+    const caution = pickSpaced(cautionSorted, 2, function (m) { return m.score <= -0.5; }, goodAbs);
+
+    const MONTH_CTX = [
+      "新しい年の始まりに、大きな支払いを後回しにして家計簿を整えるのに向いた月",
+      "節分を過ぎて気分が切り替わりやすく、新しい習慣を始めるのに向いた月",
+      "年度末の締めくくりで、予定外の出費が入りやすい月",
+      "新年度の始まりで、環境の変化に合わせて収支を見直すのに良い月",
+      "大型連休で人の行き来と出費が増えやすい月",
+      "梅雨の時期で、家の中で収支を点検するのに向いた月",
+      "夏のボーナスや行楽で、まとまったお金が動きやすい月",
+      "お盆休みで帰省や贈り物の出費が重なりやすい月",
+      "季節の変わり目で、気持ちを引き締めて予算を見直すのに良い月",
+      "行楽や催しが多く、気づかない出費が増えやすい月",
+      "年末の計画を早めに立てておくのに向いた月",
+      "一年の家計を締めくくり、来年の予算を立てるのに向いた月"
+    ];
+    function rowFor(m) {
+      const label = m.year + "年" + m.month + "月（" + CHEONGAN_KR[m.gan] + JIJI_KR[m.ji] + "月）";
+      const yearTag = (m.year === 2027) ? "丁未年" : "戊申年";
+      const monthRef = m.year + "年" + m.month + "月";
+      const ctx = yearTag + "の" + m.month + "月は" + MONTH_CTX[m.month - 1] + "です。";
+      if (m.score >= 1.5) {
+        const hasJae = (m.r1 === "財星" || m.r2 === "財星");
+        const hasSik = (m.r1 === "食傷" || m.r2 === "食傷");
+        let text;
+        if (hasJae && hasSik) text = ctx + monthRef + "は食傷と財星がともに巡り、つくって知らせたことが収入に変わりやすいので、入ってきたお金はまず貯蓄や返済に回しておきましょう。";
+        else if (hasJae) text = ctx + monthRef + "は財星が力を受けるので、収入が見えた分だけ支出を整え、お金を育てることに集中したい月です。";
+        else text = ctx + monthRef + "は食傷が力を受けるので、新しく始めたり知らせたりすることが進みやすいときですから、収益につながる種をまくのに向いています。";
+        return { kind: "good", label: label, when: monthRef, text: text, sortKey: m.year * 12 + m.month };
+      }
+      const hasBi = (m.r1 === "比劫" || m.r2 === "比劫");
+      const hasGwan = (m.r1 === "官星" || m.r2 === "官星");
+      let text;
+      if (hasBi && hasGwan) text = ctx + monthRef + "は比劫と官星がともに巡り、出費と責任が同時に増えやすいので、大きな支払いや衝動的な投資は後回しにして、契約書をていねいに確認しましょう。";
+      else if (hasBi) text = ctx + monthRef + "は比劫が巡り、競争や共同事業、知人との取引でお金が漏れやすいので、保証や大きな支払いは後回しにして、固定費を見直しましょう。";
+      else text = ctx + monthRef + "は官星が巡り、ルールや契約、義務が大きくなりやすいので、書類と約束事を確認し、無理な拡大は少し休みましょう。";
+      return { kind: "caution", label: label, when: monthRef, text: text, sortKey: m.year * 12 + m.month };
+    }
+
+    const goodRows = good.map(rowFor);
+    const cautionRows = caution.map(rowFor);
+    const allRows = goodRows.concat(cautionRows).sort(function (a, b) {
+      return a.sortKey - b.sortKey;
+    });
+
+    function yearReading(year) {
+      const yGan = ((year - 4) % 10 + 10) % 10;
+      const yJi = ((year - 4) % 12 + 12) % 12;
+      const e1 = OHANG_BY_GAN[yGan];
+      const e2 = OHANG_BY_JI[yJi];
+      const r1 = elemRole(me, e1);
+      const r2 = elemRole(me, e2);
+      const roles = [r1, r2];
+      const has = function (r) { return roles.indexOf(r) !== -1; };
+      const is27 = (year === 2027);
+      let s;
+      if (is27) {
+        s = "2027年の丁未（ていび）年は、火と土の年です。天干の丁（ひのと・火）は" + OHANG_KR[me] + "の日干にとって「" + ROLE_WORD[r1] + "」として、地支の未（ひつじ・土）は「" + ROLE_WORD[r2] + "」として入り、2027年の金運の流れをつくります。";
+      } else {
+        s = "2028年の戊申（ぼしん）年は、土と金の年です。天干の戊（つちのえ・土）は" + OHANG_KR[me] + "の日干にとって「" + ROLE_WORD[r1] + "」として、地支の申（さる・金）は「" + ROLE_WORD[r2] + "」として入り、2028年の金運の流れをつくります。";
+      }
+      const adv = [];
+      if (is27) {
+        if (has("財星")) adv.push("2027年は財星の気が入ってきて収入が形になりやすいので、入ってきたお金はまず貯蓄や返済に回しておきましょう。");
+        if (has("食傷")) adv.push("今年は食傷の気が、新しくつくって知らせるための推進力になるので、前半は企画と発信に力を入れてみましょう。");
+        if (has("比劫")) adv.push("2027年は比劫の気も重なり、出費や競争が増えることがあるので、保証や共同事業、大きな支払いは急がないようにしましょう。");
+        if (has("官星")) adv.push("丁未の年は官星の気が契約やルール、責任を大きくするので、書類と約束事はていねいに確認しましょう。");
+        if (has("印星")) adv.push("2027年は印星の気により学びや資格、準備が資産になるので、技術や勉強に時間を使うのに向いています。");
+      } else {
+        if (has("財星")) adv.push("2028年は財星の流れに乗って入ってきたお金を育てやすいので、収益が出た月には次の目標へ向けて再投資や返済の計画を立ててみましょう。");
+        if (has("食傷")) adv.push("戊申の年の食傷の気は、知らせてきたことを実りに変える力になるので、後半に結果を点検して次の挑戦を準備しましょう。");
+        if (has("比劫")) adv.push("2028年は比劫の気が共同事業や競争を刺激することがあるので、知人との取引は条件を書面に残しましょう。");
+        if (has("官星")) adv.push("戊申の年は官星の気が責任と手続きを重くするので、新しい契約は年始に検討して、無理な拡大は少し遅らせましょう。");
+        if (has("印星")) adv.push("2028年は印星の気により資格や準備が実りを助ける年なので、学んだことを実際の収入の仕組みにつなげてみましょう。");
+      }
+      s += adv.join(" ");
+      return s;
+    }
+
+    return {
+      rows: allRows,
+      goodRows: goodRows,
+      cautionRows: cautionRows,
+      yearText: yearReading(2027) + " " + yearReading(2028),
+      sheetTiming: goodRows.map(function (r) { return r.when; }).join("・") + "に実り／" +
+        cautionRows.map(function (r) { return r.when; }).join("・") + "は支出に気をつけたい時期",
+      pdfTiming: allRows.map(function (r) {
+        return r.label + " — " + (r.kind === "good" ? "チャンスの時期：" : "気をつけたい時期：") + r.text;
+      }),
+      summaryTiming: "ひとこと要約：" + goodRows.map(function (r) { return r.when; }).join("・") +
+        "に金運が実りやすい流れで、" + cautionRows.map(function (r) { return r.when; }).join("・") + "は支出の管理を先にしたい時期です。"
+    };
+  }
+
+  function buildWealthReport(name, genderCode, gender, calendarType, calendarLabel, dateStr, hourVal) {
+    const saju = computeSaju(dateStr, calendarType, hourVal);
+    const me = saju.me;
+    const strength = saju.strength;
+    const wealthType = saju.wealthType;
+    const shisangType = saju.shisangType;
+    const jj = saju.jj, pj = saju.pj, ss = saju.ss, sg = saju.sg;
+
+    const hourText = saju.isHourUnknown
+      ? "出生時刻：不明（三柱で鑑定）"
+      : "出生時刻：" + JIJI[saju.hourNum] + "の刻";
+    const hourShort = saju.isHourUnknown ? "時刻不明" : (JIJI[saju.hourNum] + "の時柱");
+    const birthDisplay = calendarLabel + " " + formatDateJa(dateStr);
+
+    const sajuText = "年 " + ganjiLabel(saju.yGan, saju.yJi) +
+      "・月 " + ganjiLabel(saju.mGan, saju.mJi) +
+      "・日 " + saju.dayGanJi +
+      "・日干 " + OHANG_KR[me] +
+      "・" + calendarLabel + "・性別 " + gender + "（" + hourText + "）";
+
+    const countsLine = "木 " + saju.counts["木"] + "・火 " + saju.counts["火"] + "・土 " + saju.counts["土"] +
+      "・金 " + saju.counts["金"] + "・水 " + saju.counts["水"];
+
+    const tplVars = {
+      name: name, gender: gender, ddi: saju.ddi, dayGanJi: saju.dayGanJi, hourShort: hourShort
+    };
+    const openerIdx = (saju.yJi + saju.m + saju.d + (saju.isHourUnknown ? 2 : saju.hourNum) + (genderCode === "M" ? 1 : 0)) % PREVIEW_OPENERS.length;
+    const detailIdx = (saju.dGan + saju.mJi + saju.dJi + (saju.isHourUnknown ? 1 : saju.hourNum)) % PREVIEW_DETAILS.length;
+    const previewSummaryLine = applyTextTemplate(PREVIEW_OPENERS[openerIdx], tplVars) + " " + PREVIEW_DETAILS[detailIdx];
+
+    /* 1. 生まれ持ったお金の器 */
+    const vesselExtra = saju.jaeTotal >= 3
+      ? " ただ財星が複数の位置（正財" + jj + "個・偏財" + pj + "個）にあるぶん、管理する窓口が多くあります。口座と家計簿を「生活費・予備費・運用するお金」に分けておくと、漏れる場所を防ぎやすくなります。"
+      : (saju.jaeTotal === 1 ? " 財星がひとつの位置に置かれ、ひとつの流れからこつこつ増やしていく力があります。" : "");
+    const detailVessel =
+      GAN_PERSONA[me] + " " +
+      "四柱の" + saju.letters + "文字のうち、日干を助ける気（比劫・印星）が" + saju.support + "個、消耗させる気（食傷・財星・官星）が" + saju.drain + "個で、" + strength + "の傾向がうかがえます。 " +
+      "五行の分布は" + countsLine + "です。 " +
+      STRENGTH_VESSEL[strength] + " " +
+      WEALTH_COUNT_TEXT[wealthType] + vesselExtra;
+    const summaryVessel = "ひとこと要約：" + OHANG_KR[me] + "の日干（" + strength + "）、正財" + jj + "個・偏財" + pj + "個 → " + VESSEL_NAME[wealthType] + "です。";
+
+    const maxCount = Math.max(saju.counts["木"], saju.counts["火"], saju.counts["土"], saju.counts["金"], saju.counts["水"]);
+    const ohangChips = OHANG_ORDER.map(function (el) {
+      const c = saju.counts[el];
+      let cls = "balance-chip";
+      if (c === maxCount && maxCount > 0) cls += " is-strong";
+      else if (c === 0) cls += " is-weak";
+      return { el: el, count: c, cls: cls, text: OHANG_KR[el] + " " + c };
+    });
+
+    /* 2. お金が貯まる仕組み */
+    const detailFlow =
+      SHISANG_TEXT[shisangType] + " " +
+      "食神" + ss + "個・傷官" + sg + "個が、正財" + jj + "個・偏財" + pj + "個へとつながる流れを見ると、" +
+      MONEY_WAY[wealthType] + " " +
+      STRENGTH_FLOW[strength];
+    const summaryFlow = "ひとこと要約：" + SHISANG_SHORT[shisangType] + " → " + MONEY_WAY_SHORT[wealthType] + "です。";
+
+    /* 3. 気をつけたいお金の使い方・投資のクセ */
+    const cautions = [
+      PITFALL_WEALTHTYPE[wealthType],
+      PITFALL_SHISANG[shisangType],
+      PITFALL_STRENGTH[strength],
+      PITFALL_ME[me]
+    ];
+    const summaryCaution = "ひとこと要約：いちばん先に気をつけたいのは「" + CAUTION_SHORT[wealthType] + "」です。下に4つのクセと、すぐに変えられる工夫をまとめました。";
+    const cautionIntro = "金運の流れで、とくに気をつけたいお金の使い方・投資のクセ4つと、すぐに変えられる工夫です。";
+
+    /* 4. 時期別の金運の流れ */
+    const timing = buildTimingPlan(saju);
+
+    /* 5. 実践のヒント */
+    const tips = [
+      TIPS_BY_ME[me],
+      TIPS_BY_WEALTHTYPE[wealthType],
+      TIPS_BY_STRENGTH[strength],
+      TIPS_BY_SHISANG[shisangType]
+    ];
+    const summaryTips = "ひとこと要約：今日からすぐ実践できるヒント4つのうち、ひとつめは「" + TIPS_SHORT[me] + "」です。残り3つは下の詳細にまとめました。";
+
+    const sheetCautionItems = [
+      CAUTION_SHORT[wealthType],
+      SHISANG_CAUTION_SHORT[shisangType],
+      STRENGTH_CAUTION_SHORT[strength],
+      ME_CAUTION_SHORT[me]
+    ];
+    const sheetTipItems = [
+      TIPS_SHORT[me],
+      TIPS_SHORT[wealthType],
+      TIPS_SHORT[strength],
+      TIPS_SHORT[shisangType]
+    ];
+
+    const ageGroup = getAgeGroupYears(dateStr);
+    var report = {
+      name: name,
+      genderCode: genderCode,
+      gender: gender,
+      calendarType: calendarType,
+      calendarLabel: calendarLabel,
+      dateStr: dateStr,
+      birthDisplay: birthDisplay,
+      hourVal: hourVal,
+      hourText: hourText,
+      ddi: saju.ddi,
+      dayGanJi: saju.dayGanJi,
+      me: me,
+      strength: strength,
+      wealthType: wealthType,
+      shisangType: shisangType,
+      jj: jj, pj: pj, ss: ss, sg: sg,
+      countsLine: countsLine,
+      saju: sajuText,
+      previewSummaryLine: previewSummaryLine,
+
+      summaryVessel: summaryVessel,
+      detailVessel: detailVessel,
+      ohangChips: ohangChips,
+      sheetVessel: "<strong>金運の器：</strong>" + OHANG_KR[me] + "の日干・" + strength + "・正財" + jj + "・偏財" + pj + " → " + VESSEL_NAME[wealthType],
+      pdfVessel: OHANG_KR[me] + "の日干（" + strength + "）・正財" + jj + "・偏財" + pj + " → " + VESSEL_NAME[wealthType] + "。" + WEALTH_COUNT_TEXT[wealthType],
+
+      summaryFlow: summaryFlow,
+      detailFlow: detailFlow,
+      sheetFlow: "<strong>お金が貯まる仕組み：</strong>" + SHISANG_SHORT[shisangType] + "・" + MONEY_WAY_SHORT[wealthType],
+      pdfFlow: SHISANG_SHORT[shisangType] + "・" + MONEY_WAY_SHORT[wealthType] + "。" + MONEY_WAY[wealthType],
+
+      summaryCaution: summaryCaution,
+      cautionIntro: cautionIntro,
+      cautions: cautions,
+      sheetCaution: "<strong>気をつけたいお金の使い方・投資のクセ4つ：</strong>" +
+        '<ul class="one-sheet-sublist">' + sheetCautionItems.map(function (c) { return "<li>" + escapeHtml(c) + "</li>"; }).join("") + "</ul>",
+      pdfCaution: cautions,
+
+      summaryTiming: timing.summaryTiming,
+      detailTimingYear: timing.yearText,
+      timingRows: timing.rows,
+      detailTiming: "時期別の金運の流れは、2027年の丁未年と2028年の戊申年、それぞれの年運の流れを先に押さえ、月運の五行がご自身の四柱の財星・食傷とどう噛み合うかを基準にまとめました。緑色は金運が実りやすい月、黄色は出費と無理な拡大に気をつけたい月です。",
+      sheetTiming: "<strong>時期別の金運の流れ：</strong>" + timing.sheetTiming,
+      pdfTiming: timing.pdfTiming,
+      sheetTimingShort: timing.sheetTiming,
+
+      summaryTips: summaryTips,
+      tips: tips,
+      sheetTips: "<strong>実践のヒント4つ：</strong>" +
+        '<ul class="one-sheet-sublist">' + sheetTipItems.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") + "</ul>",
+      pdfTips: tips
+    };
+    if (ageGroup !== "adult") {
+      report = ageHumanizeValue(report, ageGroup);
+      if (ageGroup === "youth") {
+        report.detailVessel = "お小遣い・アルバイト・コツコツ貯金が金運の中心になる時期です。 " + report.detailVessel;
+        report.summaryVessel = report.summaryVessel + " この時期はお小遣い・アルバイト・コツコツ貯金が中心です。";
+      } else {
+        report.detailVessel = "年金・定期収入・守る流れが金運の中心になる時期です。 " + report.detailVessel;
+        report.summaryVessel = report.summaryVessel + " この時期は年金・定期収入・守る流れが中心です。";
+      }
+    }
+    report.ageGroup = ageGroup;
+    return report;
+  }
+
+  /* ============================ 画面への反映 ============================ */
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = value;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    setText("coreFlowTitle", unlocked ? "金運の大きな流れ" : "【無料プレビュー】金運の大きな流れ まとめ");
+  }
+
+  function syncPaidBanner() {
+    const banner = document.getElementById("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function setActionButtonLabel(unlocked) {
+    const btn = document.getElementById("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "金運を確認する" : "金運をプレビュー";
+  }
+
+  function showValidation(message) {
+    const box = document.getElementById("validationAlertBox");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function showRelockNotice(message) {
+    const box = document.getElementById("relockNotice");
+    if (!box) return;
+    box.innerText = message || "";
+    box.style.display = message ? "block" : "none";
+  }
+
+  function clearDetailedDOM() {
+    setText("detailVessel", "");
+    setText("detailFlow", "");
+    setText("cautionIntro", "");
+    setText("detailTimingYear", "");
+    setText("detailTiming", "");
+
+    const chipsEl = document.getElementById("ohangChips");
+    if (chipsEl) chipsEl.innerHTML = "";
+    const cautionEl = document.getElementById("cautionList");
+    if (cautionEl) cautionEl.innerHTML = "";
+    const timelineEl = document.getElementById("timingTimeline");
+    if (timelineEl) timelineEl.innerHTML = "";
+    const tipEl = document.getElementById("tipList");
+    if (tipEl) tipEl.innerHTML = "";
+
+    setText("oneSheetTitle", "");
+    const sheetIds = ["sheetVessel", "sheetFlow", "sheetCaution", "sheetTiming", "sheetTips"];
+    for (let i = 0; i < sheetIds.length; i++) {
+      const el = document.getElementById(sheetIds[i]);
+      if (el) el.innerHTML = "";
+    }
+  }
+
+  function applyHintSummaries() {
+    const hintGroup = (currentReportData && currentReportData.ageGroup) ? currentReportData.ageGroup : "adult";
+    const activeHints = hintGroup === "adult" ? SECTION_HINTS : ageHumanizeValue(SECTION_HINTS, hintGroup);
+    setText("summaryVessel", activeHints.vessel);
+    setText("summaryFlow", activeHints.flow);
+    setText("summaryCaution", activeHints.caution);
+    setText("summaryTiming", activeHints.timing);
+    setText("summaryTips", activeHints.tips);
+  }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    const genderLabel = data.gender || (data.genderCode === "M" ? "男性" : "女性");
+    applyAgeSectionLabels(data.ageGroup || "adult");
+
+    document.getElementById("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + '・' + escapeHtml(data.dayGanJi) + '・' + escapeHtml(OHANG_KR[data.me]) + 'の日干</div>';
+
+    setText("userSummaryTitle", data.name + "さん（" + genderLabel + "・" + data.ddi + "・" + data.dayGanJi + "日柱）の金運鑑定");
+    setText("sajuMetaText", data.saju);
+    setText("previewSummaryLine", includeFullDetails
+      ? "決済が完了し、金運の詳しい鑑定と実践のヒント、記念PDFがすべて開いています。下からご確認ください。"
+      : data.previewSummaryLine);
+
+    if (!includeFullDetails) {
+      applyHintSummaries();
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    setText("summaryVessel", data.summaryVessel);
+    setText("summaryFlow", data.summaryFlow);
+    setText("summaryCaution", data.summaryCaution);
+    setText("summaryTiming", data.summaryTiming);
+    setText("summaryTips", data.summaryTips);
+
+    setText("detailVessel", data.detailVessel);
+    setText("detailFlow", data.detailFlow);
+    setText("cautionIntro", data.cautionIntro);
+    setText("detailTimingYear", data.detailTimingYear);
+    setText("detailTiming", data.detailTiming);
+
+    const chipsEl = document.getElementById("ohangChips");
+    if (chipsEl) {
+      chipsEl.innerHTML = (data.ohangChips || []).map(function (c) {
+        return '<span class="' + c.cls + '">' + escapeHtml(c.text) + '</span>';
+      }).join("");
+    }
+
+    const cautionEl = document.getElementById("cautionList");
+    if (cautionEl) {
+      cautionEl.innerHTML = (data.cautions || []).map(function (c) {
+        return "<li>" + escapeHtml(c) + "</li>";
+      }).join("");
+    }
+
+    const timelineEl = document.getElementById("timingTimeline");
+    if (timelineEl) {
+      timelineEl.innerHTML = (data.timingRows || []).map(function (r) {
+        return '<div class="flow-row ' + (r.kind === "good" ? "is-good" : "is-caution") + '">' +
+          '<span class="flow-when">' + escapeHtml(r.label) + ' · ' + (r.kind === "good" ? "チャンスの時期" : "気をつけたい時期") + '</span>' +
+          escapeHtml(r.text) +
+          '</div>';
+      }).join("");
+    }
+
+    const tipEl = document.getElementById("tipList");
+    if (tipEl) {
+      tipEl.innerHTML = (data.tips || []).map(function (t) {
+        return "<li>" + escapeHtml(t) + "</li>";
+      }).join("");
+    }
+
+    setText("oneSheetTitle", data.name + "さんの金運 鑑定まとめ");
+    const sheetVesselEl = document.getElementById("sheetVessel");
+    if (sheetVesselEl) sheetVesselEl.innerHTML = data.sheetVessel;
+    const sheetFlowEl = document.getElementById("sheetFlow");
+    if (sheetFlowEl) sheetFlowEl.innerHTML = data.sheetFlow;
+    const sheetCautionEl = document.getElementById("sheetCaution");
+    if (sheetCautionEl) sheetCautionEl.innerHTML = data.sheetCaution;
+    const sheetTimingEl = document.getElementById("sheetTiming");
+    if (sheetTimingEl) sheetTimingEl.innerHTML = data.sheetTiming;
+    const sheetTipsEl = document.getElementById("sheetTips");
+    if (sheetTipsEl) sheetTipsEl.innerHTML = data.sheetTips;
+
+    syncCoreFlowHeading(true);
+  }
+
+  /* ============================ 入力シグネチャ／再ロック ============================ */
+  function normalizeIdentitySignature(name, genderCode, calendarType, dateStr, hourVal) {
+    const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+    const cleanGender = genderCode === "M" ? "M" : "F";
+    const cleanCal = calendarType === "lunar" ? "lunar" : "solar";
+    const cleanDate = String(dateStr || "").trim();
+    const cleanHour = (hourVal === undefined || hourVal === null || hourVal === "") ? "unknown" : String(hourVal);
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour;
+  }
+
+  function readInputs() {
+    const rawName = (document.getElementById("userName").value || "").trim();
+    const genderRaw = String(document.getElementById("gender").value || "");
+    const calendarRaw = String(document.getElementById("calendarType").value || "");
+    const hourRaw = String(document.getElementById("birthHour").value || "");
+    const genderCode = genderRaw === "M" ? "M" : "F";
+    const calendarType = calendarRaw === "lunar" ? "lunar" : "solar";
+    const dateStr = document.getElementById("birthDate").value || "";
+    const hourVal = hourRaw || "unknown";
+    return {
+      rawName: rawName,
+      genderRaw: genderRaw,
+      calendarRaw: calendarRaw,
+      hourRaw: hourRaw,
+      name: rawName || "ご依頼主",
+      genderCode: genderCode,
+      gender: genderCode === "M" ? "男性" : "女性",
+      calendarType: calendarType,
+      calendarLabel: calendarType === "lunar" ? "旧暦" : "新暦",
+      dateStr: dateStr,
+      hourVal: hourVal
+    };
+  }
+
+  function currentInputSignature() {
+    const inp = readInputs();
+    return normalizeIdentitySignature(inp.name, inp.genderCode, inp.calendarType, inp.dateStr, inp.hourVal);
+  }
+
+  function lockReportDueToInputChange() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    const payBtnRelock = document.getElementById("openPayModalBtn");
+    if (payBtnRelock) payBtnRelock.disabled = false;
+    try { sessionStorage.removeItem(SESSION_PAYMENT_KEY); } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    const lockedEl = document.getElementById("lockedContent");
+    if (lockedEl) lockedEl.classList.remove("unlocked");
+    const paywallEl = document.getElementById("paywallOverlay");
+    if (paywallEl) paywallEl.style.display = "block";
+    const downloadEl = document.getElementById("downloadArea");
+    if (downloadEl) downloadEl.style.display = "none";
+    syncPaidBanner();
+    syncCoreFlowHeading(false);
+    setActionButtonLabel(false);
+    if (currentReportData && currentReportData.previewSummaryLine) {
+      setText("previewSummaryLine", currentReportData.previewSummaryLine);
+    }
+    showRelockNotice("入力内容が変わったため、お支払いが再びロックされました。新しい内容でプレビューを確認してから、お支払いを完了してください。");
+  }
+
+  function handleIdentityInputChange() {
+    if (!isReportUnlocked || !paidCustomerSignature) return;
+    // お支払い後は、どの入力項目でも入力イベントが起きた瞬間に再ロックする。
+    lockReportDueToInputChange();
+  }
+
+  function resetToInitialScreen() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    const payBtnUnlockInitial = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockInitial) payBtnUnlockInitial.disabled = false;
+
+    try {
+      sessionStorage.removeItem(SESSION_REPORT_KEY);
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+
+    document.getElementById("userName").value = "";
+    document.getElementById("gender").value = "F";
+    document.getElementById("calendarType").value = "solar";
+    document.getElementById("birthDate").value = "";
+    document.getElementById("birthHour").value = "unknown";
+
+    clearDetailedDOM();
+    applyHintSummaries();
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    document.getElementById("resultSection").style.display = "none";
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showRelockNotice("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ============================ プレビュー実行 ============================ */
+  // 入力が無効なときはプレビュー・決済へ進まず、結果表示とロック解除状態を残さない。
+  function resetToInvalidState() {
+    currentReportData = null;
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    const payBtnUnlockInvalid = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockInvalid) payBtnUnlockInvalid.disabled = false;
+    try {
+      sessionStorage.removeItem(SESSION_REPORT_KEY);
+      sessionStorage.removeItem(SESSION_PAYMENT_KEY);
+    } catch (e) {}
+    clearDetailedDOM();
+    applyHintSummaries();
+    const restrictedEl = document.getElementById("restrictedBox");
+    if (restrictedEl) restrictedEl.style.display = "none";
+    const normalEl = document.getElementById("normalReportWrap");
+    if (normalEl) normalEl.style.display = "block";
+    const lockedEl = document.getElementById("lockedContent");
+    if (lockedEl) lockedEl.classList.remove("unlocked");
+    const paywallEl = document.getElementById("paywallOverlay");
+    if (paywallEl) paywallEl.style.display = "block";
+    const downloadEl = document.getElementById("downloadArea");
+    if (downloadEl) downloadEl.style.display = "none";
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showRelockNotice("");
+    const resultEl = document.getElementById("resultSection");
+    if (resultEl) resultEl.style.display = "none";
+    closePayModal();
+  }
+
+  function runPreview() {
+    const inp = readInputs();
+    const dateStr = inp.dateStr;
+
+    // ニックネーム・生年月日・年齢制限の検証（不正な入力はプレビュー・決済へ進めない）
+    const validation = validateIdentityInputs(inp.rawName, inp.calendarRaw, dateStr, inp.genderRaw, inp.hourRaw);
+    markInvalidFields(validation.fieldErrors);
+    if (!validation.ok) {
+      resetToInvalidState();
+      showValidationErrors(validation.errors);
+      return;
+    }
+    showValidation("");
+
+    document.getElementById("restrictedBox").style.display = "none";
+    document.getElementById("normalReportWrap").style.display = "block";
+
+    const nextSig = normalizeIdentitySignature(inp.name, inp.genderCode, inp.calendarType, dateStr, inp.hourVal);
+    if (isReportUnlocked && paidCustomerSignature && nextSig !== paidCustomerSignature) {
+      lockReportDueToInputChange();
+    }
+
+    const data = buildWealthReport(inp.name, inp.genderCode, inp.gender, inp.calendarType, inp.calendarLabel, dateStr, inp.hourVal);
+    currentReportData = data;
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(data));
+    } catch (e) {}
+
+    if (isReportUnlocked && paidCustomerSignature === nextSig) {
+      renderReportToDOM(data, true);
+      unlockReportUI(true);
+      return;
+    }
+
+    isReportUnlocked = false;
+    const payBtnUnlockPreview = document.getElementById("openPayModalBtn");
+    if (payBtnUnlockPreview) payBtnUnlockPreview.disabled = false;
+    renderReportToDOM(data, false);
+    syncPaidBanner();
+    document.getElementById("lockedContent").classList.remove("unlocked");
+    document.getElementById("paywallOverlay").style.display = "block";
+    document.getElementById("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    document.getElementById("relockNotice").style.display = "none";
+
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ============================================================
+  // Souvenir PDF: dedicated cover page (page 1) + the full detailed
+  // reading (page 2+), auto-paginated with no clipped sentences.
+  // ============================================================
+  var SOUV_W = 1240;
+  var SOUV_H = 1754;
+  var SOUV_BG = "#F8F1E3";
+  var SOUV_BROWN_LINE = "#9E866B";
+  var SOUV_BROWN = "#7A634E";
+  var SOUV_BROWN_DEEP = "#5C432D";
+  var SOUV_INK = "#4A3321";
+  var SOUV_BODY = "#3A3027";
+  var SOUV_FONT = "'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif";
+  var SOUV_BRAND_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var SOUV_BRAND_FOOTER = "サジュイモ";
+  var SOUV_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+  var SOUV_LEFT = 96;
+  var SOUV_RIGHT = SOUV_W - 96;
+  var SOUV_WIDTH = SOUV_RIGHT - SOUV_LEFT;
+  var SOUV_CONT_TOP = 196;
+  var SOUV_CONTENT_BOTTOM = SOUV_H - 170;
+  var SOUV_FOOTER_RULE_Y = SOUV_H - 134;
+  var SOUV_FOOTER_Y = SOUV_H - 94;
+  var SOUV_NO_LINE_START = "、。，．・：；？！）」』】〉》〕］｝»”’ー…‥—–,.;:!?)]}%";
+  var SOUV_NO_LINE_END = "（「『【〈《〔［｛«“‘([{";
+
+  function souvFont(size, bold) {
+    return (bold ? "bold " : "") + size + "px " + SOUV_FONT;
+  }
+  function souvPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function souvYmd(d) {
+    return d.getFullYear() + "-" + souvPad2(d.getMonth() + 1) + "-" + souvPad2(d.getDate());
+  }
+
+  function souvFormatDateTime(d) {
+    return "鑑定日時 " + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
+      souvPad2(d.getHours()) + "時" + souvPad2(d.getMinutes()) + "分";
+  }
+
+  // Latin words stay whole; CJK characters wrap one by one.
+  function souvTokenize(str) {
+    var units = [];
+    var i = 0;
+    while (i < str.length) {
+      var ch = str.charAt(i);
+      if (/[A-Za-z0-9]/.test(ch)) {
+        var j = i + 1;
+        while (j < str.length && /[A-Za-z0-9_'’\-\.\/]/.test(str.charAt(j))) j++;
+        units.push(str.slice(i, j));
+        i = j;
+      } else {
+        units.push(ch);
+        i++;
+      }
+    }
+    return units;
+  }
+
+  // Wraps every line of the whole text without any line-count or length cap.
+  function souvWrap(ctx, text, maxWidth, font) {
+    ctx.font = font;
+    var src = String(text === undefined || text === null ? "" : text);
+    var out = [];
+    var paras = src.split("\n");
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p];
+      if (para === "") { out.push(""); continue; }
+      var units = souvTokenize(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        // A single token longer than a line is split into characters.
+        if (line === "" && unit.length > 1 && ctx.measureText(unit).width > maxWidth) {
+          var pieces = unit.split("");
+          for (var q = 0; q < pieces.length; q++) units.splice(u + 1 + q, 0, pieces[q]);
+          unit = units[u];
+        }
+        if (line !== "" && ctx.measureText(line + unit).width > maxWidth) {
+          var lastCh = line.charAt(line.length - 1);
+          if (unit.length === 1 && SOUV_NO_LINE_START.indexOf(unit) !== -1) {
+            if (line.length > 1 && !/[A-Za-z0-9]/.test(lastCh)) {
+              out.push(line.slice(0, -1));
+              line = lastCh + unit;
+            } else {
+              out.push(line + unit);
+              line = "";
+            }
+            continue;
+          }
+          if (line.length > 1 && SOUV_NO_LINE_END.indexOf(lastCh) !== -1) {
+            out.push(line.slice(0, -1));
+            line = lastCh + unit;
+            continue;
+          }
+          out.push(line);
+          line = unit;
+        } else {
+          line += unit;
+        }
+      }
+      if (line !== "") out.push(line);
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  // Page 1: dedicated souvenir cover, matching the exact sample layout:
+  //   #F8F1E3 full-page background, thin double #9E866B border, centered text only
+  //   (no icons, no cards, no boxes).
+  // opts: { brandTop, title, birthText, dateTimeText, dedicationLines: [line1, line2] }
+  function souvFitSize(ctx, text, maxWidth, startSize, minSize, bold) {
+    var size = startSize;
+    while (size > minSize) {
+      ctx.font = souvFont(size, bold);
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 1;
+    }
+    ctx.font = souvFont(size, bold);
+    return size;
+  }
+
+  function souvDrawCover(opts) {
+    var canvas = document.createElement("canvas");
+    canvas.width = SOUV_W;
+    canvas.height = SOUV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+
+    // 1) background: #F8F1E3 fills 100% of page 1
+    ctx.fillStyle = "#F8F1E3";
+    ctx.fillRect(0, 0, SOUV_W, SOUV_H);
+
+    // 2) double brown border: thin crisp lines, #9E866B
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+
+    // every line of cover text is centered horizontally
+    ctx.textAlign = "center";
+    var cx = SOUV_W / 2;
+    var maxTextW = SOUV_W * 0.84;
+
+    // 3) y = 0.19H: small muted brown top text
+    ctx.fillStyle = "#7A634E";
+    ctx.font = souvFont(30, false);
+    ctx.fillText(opts.brandTop, cx, 0.19 * SOUV_H);
+
+    // 4) y = 0.32H: large bold dark brown title (buyer name + product name)
+    ctx.fillStyle = "#4A3321";
+    var titleSize = souvFitSize(ctx, opts.title, maxTextW, 78, 30, true);
+    var titleFont = souvFont(titleSize, true);
+    var titleLines = souvWrap(ctx, opts.title, maxTextW + 60, titleFont);
+    ctx.font = titleFont;
+    if (titleLines.length <= 1) {
+      ctx.fillText(opts.title, cx, 0.32 * SOUV_H);
+    } else {
+      var tLH = Math.round(titleSize * 1.25);
+      var tStart = 0.32 * SOUV_H - ((titleLines.length - 1) * tLH) / 2;
+      for (var ti = 0; ti < titleLines.length; ti++) {
+        ctx.fillText(titleLines[ti], cx, tStart + ti * tLH);
+      }
+    }
+
+    // 5) y = 0.385H: medium brown birth date
+    ctx.fillStyle = "#5C432D";
+    var bSize = souvFitSize(ctx, opts.birthText, maxTextW, 38, 18, false);
+    ctx.font = souvFont(bSize, false);
+    ctx.fillText(opts.birthText, cx, 0.385 * SOUV_H);
+
+    // 6) y = 0.425H: medium brown reading date and time
+    ctx.fillStyle = "#5C432D";
+    var dSize = souvFitSize(ctx, opts.dateTimeText, maxTextW, 34, 18, false);
+    ctx.font = souvFont(dSize, false);
+    ctx.fillText(opts.dateTimeText, cx, 0.425 * SOUV_H);
+
+    // 7) y = 0.84H and y = 0.875H: two-line small muted brown dedication
+    ctx.fillStyle = "#7A634E";
+    var dedLines = opts.dedicationLines || [];
+    var dedYs = [0.84 * SOUV_H, 0.875 * SOUV_H];
+    for (var d = 0; d < dedLines.length && d < dedYs.length; d++) {
+      var sSize = souvFitSize(ctx, dedLines[d], maxTextW, 30, 16, false);
+      ctx.font = souvFont(sSize, false);
+      ctx.fillText(dedLines[d], cx, dedYs[d]);
+    }
+
+    return canvas;
+  }
+
+  // Body pages (page 2+): flows the whole detailed reading onto pages.
+  // opts: { title, sajuText, footLeft }
+  function souvCreateBodyFlow(opts) {
+    var pages = [];
+    var ctx = null;
+    var y = 0;
+    var contentTop = 0;
+    var hasContent = false;
+    var pageLineCounts = [];
+
+    function beginPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = SOUV_W;
+      canvas.height = SOUV_H;
+      var c = canvas.getContext("2d");
+      if (!c) throw new Error("Canvas context unavailable");
+      c.fillStyle = SOUV_BG;
+      c.fillRect(0, 0, SOUV_W, SOUV_H);
+      c.strokeStyle = SOUV_BROWN_LINE;
+      c.lineWidth = 1.5;
+      c.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+      c.lineWidth = 1;
+      c.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+      c.textAlign = "left";
+      pages.push({ canvas: canvas, ctx: c });
+      pageLineCounts.push(0);
+      ctx = c;
+      return c;
+    }
+
+    function startFirstBodyPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_INK;
+      var headFont = souvFont(40, true);
+      var titleLines = souvWrap(c, opts.title, SOUV_WIDTH, headFont);
+      var hy = 132;
+      c.font = headFont;
+      for (var i = 0; i < titleLines.length; i++) {
+        c.fillText(titleLines[i], SOUV_LEFT, hy);
+        hy += 52;
+      }
+      hy += 6;
+      if (opts.sajuText) {
+        var sajuFont = souvFont(21, false);
+        var sajuLines = souvWrap(c, opts.sajuText, SOUV_WIDTH, sajuFont);
+        c.fillStyle = SOUV_BROWN;
+        c.font = sajuFont;
+        for (var s = 0; s < sajuLines.length; s++) {
+          c.fillText(sajuLines[s], SOUV_LEFT, hy);
+          hy += 30;
+        }
+      }
+      hy += 18;
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, hy);
+      c.lineTo(SOUV_RIGHT, hy);
+      c.stroke();
+      y = hy + 56;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    function newContinuationPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_BROWN;
+      c.font = souvFont(22, true);
+      c.textAlign = "left";
+      c.fillText(opts.title, SOUV_LEFT, 112);
+      c.textAlign = "right";
+      c.font = souvFont(20, false);
+      c.fillText(SOUV_BRAND_FOOTER, SOUV_RIGHT, 112);
+      c.textAlign = "left";
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, 134);
+      c.lineTo(SOUV_RIGHT, 134);
+      c.stroke();
+      y = SOUV_CONT_TOP;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    // Last-page guard: when a reading would spill only a handful of lines onto its
+    // final body page, the body is re-flowed with progressively tighter line height,
+    // section gap (sb) and paragraph gap (sa) - same text, nothing removed - so the
+    // last body page carries at least SOUV_MIN_LAST_LINES content lines.
+    var SOUV_MIN_LAST_LINES = 6;
+    var SOUV_FIT_SCALES = [1, 0.97, 0.95, 0.93, 0.92, 0.90, 0.88, 0.86, 0.84, 0.82, 0.80, 0.78, 0.76, 0.74, 0.72, 0.70];
+    var souvFitScale = 1;
+
+    function styleFor(kind) {
+      var st;
+      if (kind === "heading") st = { size: 30, bold: true, lh: 44, color: SOUV_INK, sb: 26, sa: 8, indent: 0, keepNext: true };
+      else if (kind === "subheading") st = { size: 24, bold: true, lh: 36, color: SOUV_INK, sb: 14, sa: 4, indent: 0, keepNext: true };
+      else if (kind === "summary") st = { size: 24, bold: true, lh: 35, color: SOUV_BROWN_DEEP, sb: 0, sa: 10, indent: 14 };
+      else if (kind === "item") st = { size: 21.5, bold: false, lh: 32, color: "#3A3027", sb: 0, sa: 5, indent: 26 };
+      else if (kind === "note") st = { size: 20, bold: false, lh: 30, color: "#6A5847", sb: 4, sa: 6, indent: 14 };
+      else st = { size: 22, bold: false, lh: 33, color: SOUV_BODY, sb: 0, sa: 12, indent: 0 };
+      if (souvFitScale !== 1) {
+        st.lh = Math.round(st.lh * souvFitScale * 2) / 2;
+        st.sb = Math.round(st.sb * souvFitScale);
+        st.sa = Math.round(st.sa * souvFitScale);
+      }
+      return st;
+    }
+
+    function measureBlocks(blocks) {
+      var out = [];
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        var text = String(b.text === undefined || b.text === null ? "" : b.text);
+        if (text.replace(/\s+/g, "") === "") continue;
+        var st = styleFor(b.kind);
+        var font = souvFont(st.size, st.bold);
+        var x = SOUV_LEFT + st.indent;
+        var w = SOUV_WIDTH - st.indent;
+        var lines = souvWrap(ctx, text, w, font);
+        out.push({ b: b, st: st, font: font, x: x, lines: lines, lh: st.lh });
+      }
+      return out;
+    }
+
+    function layoutOnce(blocks, scale) {
+      souvFitScale = scale;
+      pages = [];
+      pageLineCounts = [];
+      ctx = null;
+      y = 0;
+      contentTop = 0;
+      hasContent = false;
+      startFirstBodyPage();
+      var measured = measureBlocks(blocks);
+      for (var i = 0; i < measured.length; i++) {
+        var m = measured[i];
+        var st = m.st;
+        var next = measured[i + 1] || null;
+        var sb = hasContent ? st.sb : 0;
+
+        // Never leave a heading alone at the bottom of a page: the heading
+        // must fit together with the first two lines of what follows it.
+        if (st.keepNext && next) {
+          var afterHeading = y + sb + m.lines.length * m.lh + st.sa + next.st.sb;
+          var nextFitsFresh = (next.lines.length - 1) * next.lh <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP;
+          // If the next block fits on a fresh page, require all of it after the heading;
+          // otherwise require at least the first two lines.
+          var needBottom = nextFitsFresh
+            ? afterHeading + (next.lines.length - 1) * next.lh
+            : afterHeading + (Math.min(2, next.lines.length) - 1) * next.lh;
+          if (hasContent && needBottom > SOUV_CONTENT_BOTTOM) {
+            newContinuationPage();
+            sb = 0;
+          }
+        }
+
+        // A block that fits on a fresh page is never split: move it whole.
+        var blockLastOffset = (m.lines.length - 1) * m.lh;
+        if (hasContent && y + sb + blockLastOffset > SOUV_CONTENT_BOTTOM &&
+            blockLastOffset <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP) {
+          newContinuationPage();
+          sb = 0;
+        }
+
+        y += sb;
+        for (var li = 0; li < m.lines.length; li++) {
+          if (hasContent && y > SOUV_CONTENT_BOTTOM) newContinuationPage();
+          ctx.font = m.font;
+          ctx.fillStyle = st.color;
+          ctx.fillText(m.lines[li], m.x, y);
+          y += m.lh;
+          hasContent = true;
+          pageLineCounts[pageLineCounts.length - 1] += 1;
+        }
+        y += st.sa;
+      }
+
+      // Footer on every body page: {name} · {YYYY-MM-DD} · {brand} + page label
+      var totalPages = pages.length + 1; // + the cover page
+      for (var p = 0; p < pages.length; p++) {
+        var fc = pages[p].ctx;
+        fc.strokeStyle = "#D8C6AC";
+        fc.lineWidth = 2;
+        fc.beginPath();
+        fc.moveTo(SOUV_LEFT, SOUV_FOOTER_RULE_Y);
+        fc.lineTo(SOUV_RIGHT, SOUV_FOOTER_RULE_Y);
+        fc.stroke();
+        fc.textAlign = "left";
+        fc.fillStyle = "#7A634E";
+        fc.font = souvFont(20, false);
+        fc.fillText(opts.footLeft, SOUV_LEFT, SOUV_FOOTER_Y);
+        fc.textAlign = "right";
+        fc.fillText((p + 2) + " / " + totalPages, SOUV_RIGHT, SOUV_FOOTER_Y);
+        fc.textAlign = "left";
+      }
+
+      // Reference disclaimer: small muted text at the very bottom of the last body page (above the footer).
+      if (SOUV_DISCLAIMER && pages.length) {
+        var discCtx = pages[pages.length - 1].ctx;
+        var discFont = souvFont(16, false);
+        var discLines = souvWrap(discCtx, SOUV_DISCLAIMER, SOUV_WIDTH, discFont);
+        discCtx.font = discFont;
+        discCtx.fillStyle = "#7A634E";
+        discCtx.textAlign = "center";
+        var discLineH = 24;
+        var discBaseY = SOUV_FOOTER_RULE_Y - 10;
+        var discTopY = discBaseY - (discLines.length - 1) * discLineH;
+        for (var dli = 0; dli < discLines.length; dli++) {
+          discCtx.fillText(discLines[dli], SOUV_W / 2, discTopY + dli * discLineH);
+        }
+        discCtx.textAlign = "left";
+      }
+
+      return pages;
+    }
+
+    // Normal spacing first; only if the last body page would hold fewer than
+    // SOUV_MIN_LAST_LINES lines, retry with a slightly tighter fit scale.
+    function drawAll(blocks) {
+      var best = null;
+      for (var fi = 0; fi < SOUV_FIT_SCALES.length; fi++) {
+        var attempt = layoutOnce(blocks, SOUV_FIT_SCALES[fi]);
+        var lastLines = pageLineCounts[pageLineCounts.length - 1] || 0;
+        if (!best || lastLines > best.lastLines) best = { scale: SOUV_FIT_SCALES[fi], lastLines: lastLines };
+        if (attempt.length <= 1 || lastLines >= SOUV_MIN_LAST_LINES) {
+          best = { scale: SOUV_FIT_SCALES[fi], lastLines: lastLines };
+          break;
+        }
+      }
+      if (best && best.scale !== souvFitScale) layoutOnce(blocks, best.scale);
+      var out = [];
+      for (var c = 0; c < pages.length; c++) out.push(pages[c].canvas);
+      return out;
+    }
+
+
+    return { drawAll: drawAll };
+  }
+
+  function souvDataUrlToBytes(dataUrl) {
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    return bytes;
+  }
+
+  // Builds a valid %PDF-1.4 file with one DCTDecode JPEG image per page.
+  // pageImages: [{ bytes: Uint8Array(JPEG), width, height }]
+  function souvBuildPdf(pageImages) {
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var pageCount = pageImages.length;
+    if (!pageCount) throw new Error("No PDF pages");
+    var encoder = new TextEncoder();
+    var chunks = [];
+    var totalLen = 0;
+    var offsets = {};
+
+    function pushChunk(data) {
+      var arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function beginObj(num) { offsets[num] = totalLen; pushChunk(num + " 0 obj\n"); }
+    function endObj() { pushChunk("endobj\n"); }
+
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    var kids = [];
+    for (var ki = 0; ki < pageCount; ki++) kids.push((3 + ki * 3) + " 0 R");
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (var i = 0; i < pageCount; i++) {
+      var page = pageImages[i];
+      var jpegBytes = page.bytes;
+      var imgWidth = page.width;
+      var imgHeight = page.height;
+      var scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      var drawW = (imgWidth * scale).toFixed(2);
+      var drawH = (imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      var contentBytes = encoder.encode(contentStr);
+
+      var pageObj = 3 + i * 3;
+      var imgObj = 4 + i * 3;
+      var contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    var objCount = 2 + pageCount * 3;
+    var xrefOffset = totalLen;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    var merged = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
+    }
+    return merged;
+  }
+
+  function souvBuildPdfFromCanvases(canvases) {
+    var pageImages = [];
+    for (var i = 0; i < canvases.length; i++) {
+      pageImages.push({
+        bytes: souvDataUrlToBytes(canvases[i].toDataURL("image/jpeg", 0.92)),
+        width: canvases[i].width,
+        height: canvases[i].height
+      });
+    }
+    return souvBuildPdf(pageImages);
+  }
+
+  function souvWealthTitle(data) {
+    return (data.name || "ご依頼主") + "様の金運鑑定";
+  }
+
+  function souvCollectBlocks(data) {
+    var blocks = [];
+    function heading(t) { blocks.push({ kind: "heading", text: t }); }
+    function summary(t) { if (t) blocks.push({ kind: "summary", text: t }); }
+    function text(t) { if (t) blocks.push({ kind: "text", text: t }); }
+    function item(t) { if (t) blocks.push({ kind: "item", text: t }); }
+    function bullet(t) { if (t) blocks.push({ kind: "item", text: "・" + t }); }
+
+    /* 1. 生まれ持ったお金の器 */
+    heading("1. 生まれ持ったお金の器");
+    summary(data.summaryVessel || "");
+    text(data.detailVessel || "");
+    if (data.countsLine) item("五行の分布：" + data.countsLine);
+
+    /* 2. お金が貯まる仕組み（食傷・財星の流れ） */
+    heading("2. お金が貯まる仕組み（食傷・財星の流れ）");
+    summary(data.summaryFlow || "");
+    text(data.detailFlow || "");
+
+    /* 3. 気をつけたいお金の使い方・投資のクセ */
+    heading((data.ageGroup === "youth") ? "3. 気をつけたいお金の使い方・貯金のクセ" : "3. 気をつけたいお金の使い方・投資のクセ");
+    summary(data.summaryCaution || "");
+    text(data.cautionIntro || "");
+    var cautions = data.cautions || [];
+    for (var i = 0; i < cautions.length; i++) item((i + 1) + ". " + cautions[i]);
+
+    /* 4. 時期別の金運の流れ（2027〜2028年） */
+    heading("4. 時期別の金運の流れ（2027〜2028年）");
+    summary(data.summaryTiming || "");
+    text(data.detailTimingYear || "");
+    var rows = data.timingRows || [];
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var kindLabel = (row.kind === "good") ? "チャンスの時期" : "気をつけたい時期";
+      bullet(row.label + " · " + kindLabel + " — " + row.text);
+    }
+    text(data.detailTiming || "");
+
+    /* 5. 実践のヒントと鑑定まとめ */
+    heading("5. 実践のヒントと鑑定まとめ");
+    summary(data.summaryTips || "");
+    var tips = data.tips || [];
+    for (var t = 0; t < tips.length; t++) item((t + 1) + ". " + tips[t]);
+
+    return blocks;
+  }
+
+  function souvBirthTextJa(data) {
+    var p = String(data.dateStr || "").split("-").map(Number);
+    var s = (p.length >= 3 && p[0] && p[1] && p[2]) ? (p[0] + "年" + p[1] + "月" + p[2] + "日生") : String(data.dateStr || "");
+    if (data.calendarType === "lunar") s += "（旧暦）";
+    return s;
+  }
+
+  function renderSouvenirPdfPages(data) {
+    var now = new Date();
+    var name = data.name || "ご依頼主";
+    var cover = souvDrawCover({
+      brandTop: SOUV_BRAND_TOP,
+      title: souvWealthTitle(data),
+      birthText: souvBirthTextJa(data),
+      dateTimeText: souvFormatDateTime(now),
+      dedicationLines: ["この鑑定書は" + name + "様お一人のためにお作りしました。", "末永く大切にお持ちください。"]
+    });
+    var flow = souvCreateBodyFlow({
+      title: souvWealthTitle(data),
+      sajuText: data.saju || "",
+      footLeft: name + " · " + souvYmd(now) + " · " + SOUV_BRAND_FOOTER
+    });
+    var body = flow.drawAll(souvCollectBlocks(data));
+    return [cover].concat(body);
+  }
+
+  function downloadOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("お支払い完了後に、記念PDFを保存できます。");
+      return;
+    }
+
+    const statusEl = document.getElementById("mobileSaveStatus");
+    const safeName = String(currentReportData.name || "金運").replace(/[^a-zA-Z0-9_\-\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/g, "_");
+    const fileName = safeName + "_金運鑑定_サジュイモ.pdf";
+
+    try {
+      const canvases = renderSouvenirPdfPages(currentReportData);
+      const pdfBytes = souvBuildPdfFromCanvases(canvases);
+
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const ua = navigator.userAgent || "";
+      const isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|KAKAOTALK|Line|NAVER|DaumApps|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () {
+          try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {}
+        }, 250);
+      }
+
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong>（全" + canvases.length + "ページ・約" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "KB）を作成し、ダウンロードを実行しました。表紙1ページと鑑定結果の画像が埋め込まれているので、ほかの端末やビューアでも日本語がそのまま表示されます。";
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.innerHTML = "PDFファイルの作成中に問題が発生しました。外部ブラウザ（SafariまたはChrome）でもう一度お試しください。";
+      }
+    }
+  }
+
+  /* ============================ お支払いモーダル ============================ */
+  function updateVirtualAccountPreview() {
+    const bankEl = document.getElementById("virtualBankSelect");
+    const badgeEl = document.getElementById("generatedVirtualAccount");
+    if (!bankEl || !badgeEl) return;
+    const bankName = bankEl.value || "みずほ銀行";
+    const bankPrefixMap = { "みずほ銀行": "990", "三井住友銀行": "880", "三菱UFJ銀行": "770", "ゆうちょ銀行": "660" };
+    const prefix = bankPrefixMap[bankName] || "990";
+    badgeEl.innerText = "テスト用仮想口座：" + bankName + " " + prefix + "-839202-04-142885（口座名義：バイトビーン）";
+  }
+
+  function syncPaymentPanels() {
+    const cardPanel = document.getElementById("cardTestPanel");
+    const easyPanel = document.getElementById("easyPayPanel");
+    const bankPanel = document.getElementById("bankTransferPanel");
+    const bankTitle = document.getElementById("bankPanelTitle");
+    const virtualWrap = document.getElementById("virtualAccountSelectWrap");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "仮想口座振込および領収書のご案内";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else if (selectedPayMethod === "TRANSFER") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "銀行振込および領収書のご案内";
+      syncCashReceiptInputVisibility();
+    } else {
+      cardPanel.style.display = "block";
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    const typeSelect = document.getElementById("cashReceiptType");
+    const numWrap = document.getElementById("cashReceiptNumberWrap");
+    if (!typeSelect || !numWrap) return;
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    // すでにお支払い済みでロックが解除されている状態では、再決済をブロックする。（入力変更で再ロックされた後にのみ決済可能）
+    if (isReportUnlocked) { closePayModal(); return; }
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に金運のプレビューをご覧ください。");
+      return;
+    }
+    const currentInp = readInputs();
+    const openValidation = validateIdentityInputs(currentInp.rawName, currentInp.calendarRaw, currentInp.dateStr, currentInp.genderRaw, currentInp.hourRaw);
+    markInvalidFields(openValidation.fieldErrors);
+    if (!openValidation.ok) {
+      resetToInvalidState();
+      showValidationErrors(openValidation.errors);
+      return;
+    }
+    const openRepSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr, currentReportData.hourVal);
+    const openFormSig = normalizeIdentitySignature(currentInp.name, currentInp.genderCode, currentInp.calendarType, currentInp.dateStr, currentInp.hourVal);
+    if (openRepSig !== openFormSig) {
+      showValidation("入力内容が変更されています。もう一度「金運をプレビュー」を押してからお支払いください。");
+      return;
+    }
+    const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
+    const birthInfo = currentReportData.birthDisplay || formatDateJa(currentReportData.dateStr);
+    document.getElementById("modalBuyerInfo").innerText =
+      "お申し込み：" + currentReportData.name + "（" + genderLabel + "・" + birthInfo + "・" + currentReportData.hourText + "）";
+    isPaying = false;
+    const openGuardBtn = document.getElementById("confirmPayBtn");
+    if (openGuardBtn) { openGuardBtn.disabled = false; openGuardBtn.innerText = "¥2,000をお支払い"; }
+    syncPaymentPanels();
+    document.getElementById("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    document.getElementById("payModal").style.display = "none";
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) {
+      m.classList.remove("active");
+    });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    // お支払い完了でロックが解除されている状態では、再決済を許可しない。
+    if (isReportUnlocked) { closePayModal(); return; }
+    if (isPaying) return;
+    isPaying = true;
+    const confirmBtn = document.getElementById("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    function resetPayGuard() {
+      isPaying = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      resetPayGuard();
+      alert("先に金運のプレビューをご覧ください。");
+      return;
+    }
+    const payInp = readInputs();
+    const payValidation = validateIdentityInputs(payInp.rawName, payInp.calendarRaw, payInp.dateStr, payInp.genderRaw, payInp.hourRaw);
+    markInvalidFields(payValidation.fieldErrors);
+    if (!payValidation.ok) {
+      resetPayGuard();
+      resetToInvalidState();
+      showValidationErrors(payValidation.errors);
+      return;
+    }
+    const payRepSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.calendarType, currentReportData.dateStr, currentReportData.hourVal);
+    const payFormSig = normalizeIdentitySignature(payInp.name, payInp.genderCode, payInp.calendarType, payInp.dateStr, payInp.hourVal);
+    if (payRepSig !== payFormSig) {
+      resetPayGuard();
+      closePayModal();
+      showValidation("入力内容が変更されています。もう一度「金運をプレビュー」を押してからお支払いください。");
+      return;
+    }
+    if (!document.getElementById("payConsentCheck").checked) {
+      resetPayGuard();
+      alert("デジタルコンテンツの提供と返金・ご利用案内の確認にチェックを入れてください。");
+      return;
+    }
+
+    let pwVal = "";
+    let extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = (document.getElementById("cardPwInput").value || "").trim();
+      const issuer = document.getElementById("cardIssuerSelect").value;
+      const cardNo = (document.getElementById("cardNumberInput").value || "").trim();
+      const expiry = (document.getElementById("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        resetPayGuard();
+        alert("カード番号16桁、有効期限、暗証番号の先頭2桁（テスト：00）をご入力ください。");
+        return;
+      }
+      extraInfo = issuer + " (" + cardNo + ")";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = (document.getElementById("easyPayPwInput").value || "").trim();
+      const provider = document.getElementById("easyPayProviderSelect").value;
+      if (!pwVal) {
+        resetPayGuard();
+        alert("スマホ決済の確認用暗証番号の先頭2桁（テスト：00）をご入力ください。");
+        return;
+      }
+      extraInfo = "スマホ決済 (" + provider + ")";
+    } else {
+      pwVal = (document.getElementById("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        resetPayGuard();
+        alert("決済確認用の暗証番号の先頭2桁（テスト：00）をご入力ください。");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+        extraInfo = document.getElementById("generatedVirtualAccount").innerText;
+      } else {
+        extraInfo = DEPOSIT_BANK_INFO;
+      }
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      resetPayGuard();
+      alert("テスト用の暗証番号の先頭2桁は00です。00をご入力ください。");
+      return;
+    }
+
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "決済処理中…";
+
+    const orderId = ORDER_PREFIX + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const buyerSig = normalizeIdentitySignature(
+      currentReportData.name,
+      currentReportData.genderCode,
+      currentReportData.calendarType,
+      currentReportData.dateStr,
+      currentReportData.hourVal
+    );
+
+    const cashType = document.getElementById("cashReceiptType").value;
+    const cashNumber = (document.getElementById("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem(SESSION_REPORT_KEY, JSON.stringify(currentReportData));
+      sessionStorage.setItem(SESSION_PAYMENT_KEY, JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) {
+      renderReportToDOM(currentReportData, true);
+    }
+    unlockReportUI(true);
+    alert("お支払いが完了しました。");
+
+    // 連続クリック（ダブルクリック）の再入を防ぐため、成功後もボタンをロックしたままにする。
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "お支払い完了";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    const payBtnLock = document.getElementById("openPayModalBtn");
+    if (payBtnLock) payBtnLock.disabled = true;
+    showRelockNotice("");
+    if (currentReportData) {
+      const resolvedGenderCode = currentReportData.genderCode || (currentReportData.gender === "男性" ? "M" : "F");
+      paidCustomerSignature = normalizeIdentitySignature(
+        currentReportData.name,
+        resolvedGenderCode,
+        currentReportData.calendarType,
+        currentReportData.dateStr,
+        currentReportData.hourVal
+      );
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    document.getElementById("resultSection").style.display = "block";
+    document.getElementById("lockedContent").classList.add("unlocked");
+    document.getElementById("paywallOverlay").style.display = "none";
+    document.getElementById("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+
+    if (shouldScrollTop) {
+      const resultEl = document.getElementById("resultSection");
+      if (resultEl) resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ============================ 規約／プライバシー ============================ */
+  function openPolicyModal(type) {
+    const titleEl = document.getElementById("policyTitle");
+    const bodyEl = document.getElementById("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約（バイトビーン）";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、バイトビーン（以下「当社」）が提供するオンライン四柱・運勢デジタルレポートサービスの利用条件および手続きを定めるものです。\n\n" +
+        "第2条（サービスの提供およびお支払い方法）\n1. ご入力いただいたニックネーム・生年月日および選択情報をもとに、四柱分析および金運鑑定コンテンツを、Web画面と記念PDFの形で提供します。17歳未満の方（男女とも）は四柱の詳しい鑑定が制限されます。\n2. 対応するお支払い方法は、クレジットカード、銀行振込、仮想口座振込（前払い）、および提携PG社連携のスマホ決済で、精算・入金口座はKB国民銀行 839202-04-142885（バイトビーン）です。現金決済分は領収書の発行が可能です。\n3. 金運鑑定は伝統的な命理・データに基づく参考情報であり、特定の金融商品や投資を勧めるものではありません。投資の判断と責任はご自身にあり、専門的な税務・法務・投資の助言に代わるものではありません。\n\n" +
+        "第3条（お支払いおよび返金）\n1. コンテンツの閲覧・提供前はキャンセル・返金のご相談を承ります。閲覧・提供が完了したデジタルコンテンツは、関連法令に基づき申込の撤回および返金が制限される場合があります。\n2. 二重決済、決済エラー、システム障害など当社の責に帰す事情がある場合は、確認のうえ返金または再提供いたします。\n\n" +
+        "第4条（権利およびお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁じます。お問い合わせ：bytebean.contact@gmail.com / +82 10-9878-9918";
+    } else {
+      titleEl.innerText = "プライバシーポリシー（バイトビーン）";
+      bodyEl.innerText =
+        "1. 収集する項目\n四柱鑑定の提供、決済処理、お客様のお問い合わせ対応のため、ニックネーム（お名前）、性別、生年月日、出生時刻（任意）、決済の注文情報、領収書の申請情報、お問い合わせ時の連絡先・メールアドレスを収集することがあります。本名は収集しません。\n\n" +
+        "2. 利用目的\n四柱・運勢レポートの作成および提供、決済確認・返金対応、領収書の発行および取引確認、お客様のお問い合わせ対応およびサービスの安定化。\n\n" +
+        "3. 個人情報の取扱いの委託について\n当社は、円滑な電子決済処理のため、次のとおり決済業務を委託しています。\n・受託会社：コリアポートワン（PortOne）および契約済みの電子決済代行会社（PG）\n・委託業務：クレジットカード、銀行振込、仮想口座振込（前払い）およびスマホ決済の処理と精算連携\n\n" +
+        "4. 保有および利用期間\nサービス提供の目的を達成したとき、または関係法令に基づく取引記録の保存期間が満了したときに管理し、削除対象の情報は安全に削除します。\n\n" +
+        "5. お問い合わせ先\nバイトビーン 個人情報に関するお問い合わせ：bytebean.contact@gmail.com / +82 10-9878-9918";
+    }
+    document.getElementById("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    document.getElementById("policyModal").style.display = "none";
+  }
+
+  /* ============================ 初期化 ============================ */
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    applyHintSummaries();
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+    showValidation("");
+    showRelockNotice("");
+
+    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
+    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
+    document.getElementById("confirmPayBtn").addEventListener("click", requestPayment);
+    document.getElementById("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    document.getElementById("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    document.getElementById("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
+    document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectMethod(el);
+      });
+    });
+
+    const identityIds = ["userName", "gender", "calendarType", "birthDate", "birthHour"];
+    identityIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", handleIdentityInputChange);
+      el.addEventListener("change", handleIdentityInputChange);
+    });
+
+    try {
+      const verifiedPaymentRaw = sessionStorage.getItem(SESSION_PAYMENT_KEY);
+      const savedReportRaw = sessionStorage.getItem(SESSION_REPORT_KEY);
+
+      if (verifiedPaymentRaw && savedReportRaw) {
+        const verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        const savedReport = JSON.parse(savedReportRaw);
+        const savedSig = savedReport ? normalizeIdentitySignature(
+          savedReport.name, savedReport.genderCode, savedReport.calendarType, savedReport.dateStr, savedReport.hourVal
+        ) : "";
+
+        if (
+          verifiedPayment &&
+          verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport &&
+          savedReport.name &&
+          validateIdentityInputs(savedReport.name, savedReport.calendarType, savedReport.dateStr, savedReport.genderCode, savedReport.hourVal).ok &&
+          (!verifiedPayment.buyerSignature || verifiedPayment.buyerSignature === savedSig)
+        ) {
+          currentReportData = savedReport;
+          document.getElementById("userName").value = savedReport.name;
+          document.getElementById("gender").value = savedReport.genderCode || (savedReport.gender === "男性" ? "M" : "F");
+          document.getElementById("calendarType").value = savedReport.calendarType || "solar";
+          document.getElementById("birthDate").value = savedReport.dateStr || "";
+          document.getElementById("birthHour").value = savedReport.hourVal || "unknown";
+
+          renderReportToDOM(savedReport, true);
+          document.getElementById("resultSection").style.display = "block";
+          unlockReportUI(false);
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

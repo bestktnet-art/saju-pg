@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに合う住まいは？ | 住まいの風水鑑定</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.7; }
+  .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #2b1e38, #4a2c5e); color: #fff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .header p { margin: 0; font-size: 13.5px; line-height: 1.7; color: #e4dcf0; }
+  .section { padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #d5d0dc; border-radius: 8px; font-size: 15px; background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; }
+  .btn-primary { width: 100%; padding: 15px; background: #5b2c83; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .btn-primary:hover { background: #471f69; }
+  .btn-primary:disabled { background: #9e8cb0; cursor: not-allowed; }
+  .helper-note { font-size: 11.5px; color: #666; margin-top: 6px; line-height: 1.6; }
+  .helper-note strong { color: #3b1d54; }
+  .current-home-block { margin: 14px 0 4px; padding: 14px; background: #faf8fc; border: 1px solid #e6dff0; border-radius: 10px; }
+  .current-home-block > strong { display: block; font-size: 13.5px; color: #3b1d54; margin-bottom: 4px; }
+  .current-home-block .field { margin-bottom: 10px; }
+  .current-home-block .row-2:last-child .field { margin-bottom: 0; }
+  .current-home-block .helper-note { margin: 0 0 10px; }
+  .validation-alert { display: none; margin-top: 12px; background: #fff5f7; border: 1px solid #f3c2cb; color: #8c1d32; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; line-height: 1.6; }
+
+  /* 結果エリア */
+  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .relock-notice { display: none; background: #fff8e6; border: 1px solid #e6c36a; color: #7a5200; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 700; margin-bottom: 14px; line-height: 1.6; }
+  .meta-line { font-size: 13px; color: #5b2c83; margin: 8px 0 16px; font-weight: bold; line-height: 1.65; }
+
+  .preview-card { background: #faf8fc; border: 1px solid #e6dff0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card h3 { margin: 0 0 10px; font-size: 16px; color: #3b1d54; }
+  .preview-card p { margin: 0; font-size: 14px; line-height: 1.8; color: #333; }
+  .tag-match { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: bold; font-size: 12px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+  .restricted-box { display: none; background: #fff5f7; border: 1px solid #f3c2cb; border-radius: 12px; padding: 18px; margin-bottom: 16px; color: #8c1d32; }
+  .restricted-box h3 { margin: 0 0 8px; font-size: 16px; color: #8c1d32; }
+  .restricted-box p { margin: 0; font-size: 13.5px; line-height: 1.7; }
+
+  /* プレビューロックエリア */
+  .locked-wrapper { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6dff0; }
+  .locked-content { padding: 18px; background: #fff; position: relative; }
+  .locked-content h4 { margin: 18px 0 6px; font-size: 15px; color: #2b1e38; }
+  .locked-content h4:first-child { margin-top: 0; }
+  .locked-content .one-line-summary { font-size: 13px; font-weight: bold; color: #5b2c83; background: #faf8fc; padding: 8px 10px; border-radius: 6px; margin: 0 0 8px; line-height: 1.65; }
+  .locked-content p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; color: #333; }
+  .locked-content p.reading-disclaimer { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #e3d7c4; font-size: 12px; line-height: 1.65; color: #7a634e; text-align: center; }
+
+  .lock-veil { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: absolute; inset: 0; z-index: 3; padding: 24px; text-align: center; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.58) 35%, rgba(255,255,255,0.86) 100%); }
+  .locked-content.unlocked .lock-veil { display: none; }
+  .lock-veil .lock-icon { font-size: 34px; line-height: 1; }
+  .lock-veil .lock-msg { font-size: 14px; font-weight: 800; color: #3b1d54; background: #f4eef9; border: 1px solid #d9c8ea; padding: 10px 14px; border-radius: 10px; line-height: 1.55; }
+  .lock-veil .lock-sub { font-size: 12px; color: #5b2c83; font-weight: 700; }
+  .secret-body { transition: filter 0.2s ease; }
+  .locked-content:not(.unlocked) .secret-body { filter: blur(7px); opacity: 0.55; pointer-events: none; user-select: none; }
+
+  .unlocked-details { display: none; }
+  .locked-content.unlocked .unlocked-details { display: block; }
+
+  .oheng-bars { margin: 10px 0 12px; display: flex; flex-direction: column; gap: 6px; }
+  .oheng-row { display: grid; grid-template-columns: 58px 1fr 44px; align-items: center; gap: 8px; font-size: 12.5px; }
+  .oheng-name { font-weight: 800; color: #3b1d54; }
+  .oheng-track { height: 12px; background: #f0ecf5; border-radius: 999px; overflow: hidden; }
+  .oheng-fill { display: block; height: 100%; border-radius: 999px; }
+  .oheng-0 { background: #2f9e44; }
+  .oheng-1 { background: #e8590c; }
+  .oheng-2 { background: #c49a2c; }
+  .oheng-3 { background: #868e96; }
+  .oheng-4 { background: #1c7ed6; }
+  .oheng-val { text-align: right; font-weight: 700; color: #444; }
+
+  .tip-list { margin: 8px 0 12px; padding-left: 18px; color: #333; font-size: 13.5px; }
+  .tip-list li { margin-bottom: 6px; line-height: 1.7; }
+  .cautions-list { margin: 8px 0 12px; padding-left: 18px; color: #444; font-size: 13px; }
+  .cautions-list li { margin-bottom: 6px; line-height: 1.65; }
+
+  /* 鑑定まとめカード */
+  .one-sheet-card { margin-top: 16px; border: 1.5px solid #5b2c83; border-radius: 12px; padding: 16px; background: #fcfbfe; }
+  .one-sheet-title { font-size: 14.5px; font-weight: 800; color: #3b1d54; margin: 0 0 10px; border-bottom: 1px solid #e6dff0; padding-bottom: 6px; }
+  .one-sheet-row { font-size: 13px; margin-bottom: 7px; line-height: 1.6; }
+  .one-sheet-row strong { color: #2b1e38; }
+  .one-sheet-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .one-sheet-sublist li { margin-bottom: 3px; }
+
+  .paywall-box {
+    margin-top: 14px;
+    background: #faf8fc;
+    border: 1px solid #e6dff0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .paywall-box p { font-size: 15px; font-weight: bold; color: #222; margin: 0 0 6px; }
+  .paywall-box span { display: block; font-size: 13px; color: #666; margin-bottom: 14px; line-height: 1.6; }
+  .btn-pay { background: #e63956; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,86,0.3); }
+  .btn-pay:hover { background: #cc2944; }
+
+  /* PDFダウンロードエリア */
+  .download-area { display: none; margin-top: 18px; }
+  .btn-pdf { width: 100%; padding: 14px; background: #2b1e38; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .btn-pdf:hover { background: #3f2b52; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+
+  /* 同意チェックとお支払いパネル */
+  .consent-box { margin-top: 12px; font-size: 12px; color: #444; background: #faf8fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #ece6f3; }
+  .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
+  .consent-box input[type="checkbox"] { margin-top: 2px; }
+
+  .sub-pay-panel { display: none; margin-bottom: 14px; padding: 12px 14px; background: #faf8fc; border: 1px solid #dfd6ec; border-radius: 10px; font-size: 12.5px; color: #333; line-height: 1.65; }
+  .sub-pay-panel .bank-box { background: #fff; border: 1px dashed #b9a7d4; border-radius: 8px; padding: 10px; margin: 8px 0; }
+  .sub-pay-panel label.sub-label { display: block; font-size: 12px; font-weight: bold; color: #444; margin: 8px 0 4px; }
+  .sub-pay-panel select, .sub-pay-panel input[type="text"], .sub-pay-panel input[type="password"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cfc6de; border-radius: 7px; font-size: 13px; background: #fff;
+  }
+  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #f4eef9; border-radius: 8px; color: #3b1d54; font-weight: bold; font-size: 12.5px; }
+  .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e4dcf0; border-radius: 8px; font-size: 12px; color: #555; }
+  .test-hint { font-size: 11.5px; color: #5b2c83; background: #f4eef9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
+
+  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 12px; color: #555; line-height: 1.7; }
+  .notice-box strong { color: #2b1e38; display: block; margin-bottom: 4px; }
+
+  .footer { background: #f7f5f9; border-top: 1px solid #e6e0ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.7; }
+  .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .footer-links button { background: none; border: none; padding: 0; color: #5b2c83; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
+
+  /* お支払いモーダル・規約モーダル */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+  .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .modal h3 { margin: 0 0 12px; font-size: 18px; color: #2b1e38; }
+  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; line-height: 1.65; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .pay-method { border: 1px solid #ccc; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; font-weight: bold; cursor: pointer; background: #fff; }
+  .pay-method.active { border-color: #5b2c83; background: #f4eef9; color: #5b2c83; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+  .btn-confirm-pay:disabled { background: #e09aa6; cursor: not-allowed; }
+  .policy-body { font-size: 12.5px; color: #444; line-height: 1.8; white-space: pre-line; }
+
+  @media (max-width: 520px) {
+    .row-3 { grid-template-columns: 1fr 1fr; }
+    .row-3 .calendar-field { grid-column: 1 / -1; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <h1>あなたに合う住まいは？</h1>
+    <p>ニックネームと生年月日を入れるだけで、生まれ持った五行（木・火・土・金・水）から、あなたに心地よい住まいの5つのポイントを読み解きます。</p>
+  </div>
+
+  <!-- ニックネーム・性別・生年月日・出生時刻の入力 -->
+  <div class="section" id="inputSection">
+    <div class="row-2">
+      <div class="field">
+        <label for="userName">ニックネーム（本名は不要）</label>
+        <input type="text" id="userName" placeholder="例：そらの風" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gender">性別</label>
+        <select id="gender">
+          <option value="F">女性</option>
+          <option value="M">男性</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-3">
+      <div class="field calendar-field">
+        <label for="calendarType">新暦 / 旧暦</label>
+        <select id="calendarType">
+          <option value="solar" selected>新暦</option>
+          <option value="lunar">旧暦</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="birthDate">生年月日</label>
+        <input type="date" id="birthDate" value="">
+      </div>
+      <div class="field">
+        <label for="birthHour">生まれた時刻</label>
+        <select id="birthHour">
+          <option value="unknown" selected>分からない</option>
+          <option value="0">子の刻（23:30〜01:29）</option>
+          <option value="1">丑の刻（01:30〜03:29）</option>
+          <option value="2">寅の刻（03:30〜05:29）</option>
+          <option value="3">卯の刻（05:30〜07:29）</option>
+          <option value="4">辰の刻（07:30〜09:29）</option>
+          <option value="5">巳の刻（09:30〜11:29）</option>
+          <option value="6">午の刻（11:30〜13:29）</option>
+          <option value="7">未の刻（13:30〜15:29）</option>
+          <option value="8">申の刻（15:30〜17:29）</option>
+          <option value="9">酉の刻（17:30〜19:29）</option>
+          <option value="10">戌の刻（19:30〜21:29）</option>
+          <option value="11">亥の刻（21:30〜23:29）</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-note">
+      ※ <strong>ニックネームだけで大丈夫です。本名は必要ありません。</strong> ご入力の内容はこの画面での鑑定にだけ使われ、ほかの場所への保存や送信はされません。<br>
+      ※ 1月〜2月上旬（立春より前）生まれの方は、命理の基準で前年生まれとして計算されます。旧暦の誕生日は新暦に換算して計算します（1900〜2050年）。満17歳未満の方（男女とも）は詳細な鑑定をご利用いただけません。
+    </div>
+
+    <div class="current-home-block" id="currentHomeBlock">
+      <strong>今の住まい</strong>
+      <div class="helper-note">今お住まいの場所について、5項目すべてをお選びください。すでにベストフィットの住まいに近いか、どんな小さな工夫が役立つかを見るために使います。よく分からない項目は「分からない」をお選びいただけます。その場合も役立つアドバイスをお届けします。</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="currentHomeType">今の住まいの形態</label>
+          <select id="currentHomeType">
+            <option value="" selected>選択してください</option>
+            <option value="apartment">マンション・アパート</option>
+            <option value="house">一戸建て</option>
+            <option value="other">その他</option>
+            <option value="unsure">分からない</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="currentFacing">向き</label>
+          <select id="currentFacing">
+            <option value="" selected>選択してください</option>
+            <option value="unsure">分からない</option>
+            <option value="south">南</option>
+            <option value="southeast">南東</option>
+            <option value="southwest">南西</option>
+            <option value="east">東</option>
+            <option value="west">西</option>
+            <option value="north">北</option>
+            <option value="northeast">北東</option>
+            <option value="northwest">北西</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="currentFloor">階数</label>
+          <select id="currentFloor">
+            <option value="" selected>選択してください</option>
+            <option value="unsure">分からない</option>
+            <option value="low">1〜2階</option>
+            <option value="mid">3〜5階</option>
+            <option value="high">6〜10階</option>
+            <option value="top">11階以上</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="currentSurroundings">周辺環境</label>
+          <select id="currentSurroundings">
+            <option value="" selected>選択してください</option>
+            <option value="unsure">分からない</option>
+            <option value="city">都市部</option>
+            <option value="suburban">郊外・街</option>
+            <option value="rural">田舎・のどかな地域</option>
+            <option value="nature">自然・海・山の近く</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="currentOwnership">所有形態</label>
+          <select id="currentOwnership">
+            <option value="" selected>選択してください</option>
+            <option value="unsure">分からない</option>
+            <option value="own">持ち家</option>
+            <option value="rent">賃貸</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="validation-alert" id="validationAlert" role="alert"></div>
+
+    <button type="button" class="btn-primary" id="previewBtn">住まいの風水をプレビュー</button>
+  </div>
+
+  <!-- 結果・無料プレビュー・ロックエリア -->
+  <div class="section" id="resultSection">
+    <div class="paid-banner" id="paidCompletedBanner">お支払いが完了しました。住まいの5つの鑑定、今の住まいとの比較、引っ越し・購入によい時期、実践のヒントがすべて開きました。</div>
+    <div class="relock-notice" id="relockNotice" role="status">入力情報が変わったため、鑑定が再びロックされました。新しい情報で「住まいの風水をプレビュー」をもう一度ご確認ください。</div>
+    <div id="matchBadgeArea"></div>
+    <strong id="userSummaryTitle" style="font-size:17px;"></strong>
+    <div class="meta-line" id="sajuMetaText"></div>
+
+    <!-- 満17歳未満の利用制限のご案内 -->
+    <div class="restricted-box" id="restrictedBox">
+      <h3>満17歳未満の方への鑑定について</h3>
+      <p>本サービスは、満17歳未満の方（男女とも）に住まいの風水の詳細な鑑定を提供していません。生年月日をもう一度ご確認ください。</p>
+    </div>
+
+    <div id="normalReportWrap">
+      <!-- 無料プレビューエリア -->
+      <div class="preview-card">
+        <h3 id="coreFlowTitle">【無料プレビュー】住まいの風水 鑑定のポイント</h3>
+        <p id="previewSummaryLine"></p>
+      </div>
+
+      <!-- ロックエリア：お支払い前に答えと理由をDOMに入れず、ぼかして表示 -->
+      <div class="locked-wrapper">
+        <div class="locked-content" id="lockedContent">
+          <div class="lock-veil" id="lockVeil" aria-hidden="true">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-msg">住まいについての5つの答えと理由は<br>お支払い後に公開されます</div>
+            <div class="lock-sub">住まいの形態 ・ 向き ・ 階数 ・ 周辺環境 ・ 持ち家／賃貸 ・ 引っ越し・購入の時期 ・ 今の住まいとの比較</div>
+          </div>
+
+          <div class="secret-body" id="secretBody">
+            <h4>1. どんな住まいが合う？ — 住まいの形態</h4>
+            <div class="one-line-summary" id="summaryHouseType">お支払い後に表示される住まいの形態の判定と理由です。</div>
+            <div class="unlocked-details" id="detailHouseTypeWrap">
+              <p id="detailHouseType"></p>
+            </div>
+
+            <h4>2. 住まいが向く方角</h4>
+            <div class="one-line-summary" id="summaryDirection">お支払い後に表示されるおすすめの向きと理由です。</div>
+            <div class="unlocked-details" id="detailDirectionWrap">
+              <p id="detailDirection"></p>
+            </div>
+
+            <h4>3. 何階がよい？ — おすすめの階</h4>
+            <div class="one-line-summary" id="summaryFloor">お支払い後に表示されるおすすめの階と理由です。</div>
+            <div class="unlocked-details" id="detailFloorWrap">
+              <p id="detailFloor"></p>
+            </div>
+
+            <h4>4. どんな環境で暮らす？ — 周辺環境</h4>
+            <div class="one-line-summary" id="summaryEnvironment">お支払い後に表示される周辺環境の判定と理由です。</div>
+            <div class="unlocked-details" id="detailEnvironmentWrap">
+              <p id="detailEnvironment"></p>
+            </div>
+
+            <h4>5. 持ち家か、賃貸か</h4>
+            <div class="one-line-summary" id="summaryOwnership">お支払い後に表示される持ち家・賃貸の判定と理由です。</div>
+            <div class="unlocked-details" id="detailOwnershipWrap">
+              <p id="detailOwnership"></p>
+            </div>
+
+            <h4>6. 引っ越し・購入のよい時期</h4>
+            <div class="one-line-summary" id="summaryTiming">お支払い後に表示される引っ越し・購入のよい年と月、気をつけたい月です。</div>
+            <div class="unlocked-details" id="detailTimingWrap">
+              <p id="detailTiming"></p>
+              <ul class="tip-list" id="timingList"></ul>
+            </div>
+
+            <h4>7. 今の住まいとベストフィットの住まい</h4>
+            <div class="one-line-summary" id="summaryCurrentHome">お支払い後に表示される今の住まいとベストフィットの比較、今すぐできる3つの調整です。</div>
+            <div class="unlocked-details" id="detailCurrentHomeWrap">
+              <p id="detailCurrentHome"></p>
+              <ul class="tip-list" id="currentHomeCompareList"></ul>
+              <p><strong>今すぐできる3つのこと：</strong></p>
+              <ul class="tip-list" id="currentHomeChanges"></ul>
+            </div>
+
+            <div class="unlocked-details" id="paidExtraSection">
+              <h4>8. あなたの命式の五行をくわしく</h4>
+              <div class="oheng-bars" id="ohengBars"></div>
+              <p id="detailOheng"></p>
+
+              <h4>9. 今の住まいで変えるとよいこと</h4>
+              <ul class="tip-list" id="homeTipsList"></ul>
+
+              <h4>10. 住まいを選ぶときに気をつけたいこと</h4>
+              <ul class="cautions-list" id="cautionsList"></ul>
+
+              <!-- 鑑定まとめカード -->
+              <div class="one-sheet-card" id="oneSheetSummaryCard">
+                <div class="one-sheet-title" id="oneSheetTitle">住まいの風水 鑑定まとめ</div>
+                <div class="one-sheet-row" id="sheetHouseType"></div>
+                <div class="one-sheet-row" id="sheetDirection"></div>
+                <div class="one-sheet-row" id="sheetFloor"></div>
+                <div class="one-sheet-row" id="sheetEnvironment"></div>
+                <div class="one-sheet-row" id="sheetOwnership"></div>
+                <div class="one-sheet-row" id="sheetTiming"></div>
+                <div class="one-sheet-row" id="sheetCurrentHome"></div>
+                <div class="one-sheet-row" id="sheetTips"></div>
+              </div>
+            </div>
+          </div>
+          <p class="reading-disclaimer" id="readingDisclaimer">この鑑定は参考用です。重要なご判断はご自身でお願いいたします。</p>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="paywallOverlay">
+        <p>お支払いいただくと、住まいの5つの鑑定と理由、引っ越し・購入のよい時期、今の住まいとの比較、今変えるとよいこと、記念PDFがすべてご覧いただけます</p>
+        <span>住まいの形態・向き・階数・周辺環境・持ち家／賃貸 ・ 引っ越し・購入の時期 ・ 今の住まいとの比較と3つの調整 ・ 五行の根拠 ・ 実践のヒント</span>
+        <button type="button" class="btn-pay" id="openPayModalBtn">¥2,000でお支払いしてすべて見る</button>
+      </div>
+
+      <!-- お支払い完了後に表示される記念PDFの保存ボタン -->
+      <div class="download-area" id="downloadArea">
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">記念PDFを保存</button>
+        <div class="mobile-save-tip" id="mobileSaveStatus">
+          ※ 入力フォームとフッターを除いた鑑定結果の記念PDF（.pdf）を作成して保存します。ブラウザでダウンロードが止まる場合は、ブラウザメニューのダウンロード一覧をご確認いただくか、外部ブラウザで開いてください。
+        </div>
+      </div>
+    </div>
+
+    <!-- ご利用・返金のご案内 -->
+    <div class="notice-box">
+      <strong>ご利用と返金について</strong>
+      ・お支払い方法：クレジットカード、銀行振込、仮想口座振込、決済代行会社が対応するスマホ決済（銀行振込・仮想口座振込は領収書の発行が可能です）<br>
+      ・振込先口座（テスト）：みずほ銀行 101-1234567（口座名義：株式会社バイトビーン）<br>
+      ・本商品は、ご入力いただいた情報をもとにした五行・風水の参考レポート画面と、記念PDFの保存を提供するオンラインコンテンツで、現物の配送はありません。<br>
+      ・住まいの風水鑑定は伝統的な命理・五行の参考と心の安定のためのコンテンツで、専門的な医療・法律・投資・不動産契約の判断に代わるものではありません。<br>
+      ・コンテンツのご覧・提供の前はキャンセル・返金のご相談を承ります。個別鑑定のご覧・提供が完了したデジタルコンテンツは、関連法令に基づきお申し込みの取り消し・返金が制限される場合があります。お支払いのエラー・二重請求・システム障害の際は、確認のうえ速やかに返金または再提供いたします。<br>
+      ・ニックネーム（本名ではありません）・性別・生年月日・出生時刻は鑑定の計算にのみ使用し、本名や住所は収集しません。
+    </div>
+  </div>
+
+  <!-- フッターの事業者情報 -->
+  <footer class="footer" id="siteFooter">
+    <div>
+      <strong>株式会社バイトビーン（ByteBean Inc.）</strong> | 代表者：ファン・チョルウ（Hwang Cheolwoo）<br>
+      事業者登録番号：371-03-04592 | 通信販売業届出：準備中<br>
+      所在地：大韓民国ソウル特別市江南区チャゴクロ101、レミアン江南ヒルズ商街1階101号（チャゴク洞）<br>
+      お問い合わせ：bytebean.contact@gmail.com | 電話：010-9878-9918
+    </div>
+    <div class="footer-links">
+      <button type="button" id="openTermsBtn">利用規約</button>
+      <button type="button" id="openPrivacyBtn">プライバシーポリシー</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 一戸建て＋6階以上の矛盾確認モーダル -->
+<div class="modal-backdrop" id="homeContradictionModal">
+  <div class="modal">
+    <h3>ご選択内容の確認</h3>
+    <p id="homeContradictionMessage" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; color: #333;">一戸建てで6階以上を選択されています。実際の住まい・階数でお間違いありませんか？</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="homeContradictionCancelBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="homeContradictionConfirmBtn">確認する</button>
+    </div>
+  </div>
+</div>
+
+<!-- お支払いモーダル -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>安全なお支払い</h3>
+    <div class="order-summary">
+      <div><strong>商品名：</strong>住まいの風水 詳細鑑定（デジタルレポート）</div>
+      <div><strong>お支払い金額：</strong>¥2,000（税込）</div>
+      <div id="modalBuyerInfo"></div>
+    </div>
+
+    <div class="test-hint">
+      ※ お支払いテストのご案内：テスト用カード番号は <strong>0000-0000-0000-0000</strong>（16桁）、テスト用パスワードの先頭2桁は <strong>00</strong> です。（実際の決済代行会社との連携前のテスト画面です。）
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" data-method="CARD" data-label="クレジットカード">クレジットカード</button>
+      <button type="button" class="pay-method" data-method="TRANSFER" data-label="銀行振込">銀行振込</button>
+      <button type="button" class="pay-method" data-method="VIRTUAL_ACCOUNT" data-label="仮想口座振込">仮想口座振込</button>
+      <button type="button" class="pay-method" data-method="EASY_PAY" data-label="スマホ決済">スマホ決済</button>
+    </div>
+
+    <!-- クレジットカード選択画面 -->
+    <div class="sub-pay-panel" id="cardTestPanel" style="display:block;">
+      <strong>クレジットカードのお支払い情報</strong>
+      <label class="sub-label" for="cardIssuerSelect">カード会社の選択</label>
+      <select id="cardIssuerSelect">
+        <option value="JCB" selected>JCB</option>
+        <option value="VISA">VISA</option>
+        <option value="Mastercard">Mastercard</option>
+        <option value="American Express">American Express</option>
+        <option value="Diners Club">Diners Club</option>
+      </select>
+
+      <label class="sub-label" for="cardNumberInput">カード番号16桁（テスト：0000-0000-0000-0000）</label>
+      <input type="text" id="cardNumberInput" value="0000-0000-0000-0000" maxlength="19" placeholder="0000-0000-0000-0000">
+
+      <div class="card-grid-2">
+        <div>
+          <label class="sub-label" for="cardExpiryInput">有効期限（MM/YY）</label>
+          <input type="text" id="cardExpiryInput" value="12/28" maxlength="5" placeholder="MM/YY">
+        </div>
+        <div>
+          <label class="sub-label" for="cardPwInput">パスワード先頭2桁（テスト：00）</label>
+          <input type="password" id="cardPwInput" value="00" maxlength="2" placeholder="00">
+        </div>
+      </div>
+    </div>
+
+    <!-- スマホ決済選択画面 -->
+    <div class="sub-pay-panel" id="easyPayPanel">
+      <strong>スマホ決済サービスの選択</strong>
+      <label class="sub-label" for="easyPayProviderSelect">スマホ決済サービスを選択</label>
+      <select id="easyPayProviderSelect">
+        <option value="PayPay" selected>PayPay</option>
+        <option value="楽天ペイ">楽天ペイ</option>
+        <option value="au PAY">au PAY</option>
+        <option value="Apple Pay">Apple Pay</option>
+        <option value="Google Pay">Google Pay</option>
+      </select>
+      <div class="easy-pay-note">
+        ・PayPay、楽天ペイ、au PAY などのスマホ決済の流れをシミュレーションします。<br>
+        ・実際のお支払いは、ポートワン（PortOne）および決済代行会社の契約・チャネル設定で該当するスマホ決済が承認・有効化された後に連携されます。
+      </div>
+      <label class="sub-label" for="easyPayPwInput">スマホ決済の確認パスワード先頭2桁（テスト：00）</label>
+      <input type="password" id="easyPayPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <!-- 仮想口座振込・銀行振込・領収書 -->
+    <div class="sub-pay-panel" id="bankTransferPanel">
+      <strong id="bankPanelTitle">仮想口座振込および領収書のご案内</strong>
+
+      <div id="virtualAccountSelectWrap">
+        <label class="sub-label" for="virtualBankSelect">仮想口座の発行銀行を選択</label>
+        <select id="virtualBankSelect">
+          <option value="みずほ銀行" selected>みずほ銀行</option>
+          <option value="三井住友銀行">三井住友銀行</option>
+          <option value="三菱UFJ銀行">三菱UFJ銀行</option>
+          <option value="ゆうちょ銀行">ゆうちょ銀行</option>
+        </select>
+        <div class="virtual-acct-badge" id="generatedVirtualAccount">
+          テスト用仮想口座：みずほ銀行 101-1234567（口座名義：株式会社バイトビーン）
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div><strong>振込先口座（テスト）：</strong>みずほ銀行 101-1234567</div>
+        <div><strong>口座名義：</strong>株式会社バイトビーン</div>
+        <div><strong>ご入金額：</strong>¥2,000</div>
+      </div>
+
+      <label class="sub-label" for="cashReceiptType">領収書の発行申請</label>
+      <select id="cashReceiptType">
+        <option value="DEDUCTION" selected>所得控除用（個人）</option>
+        <option value="EXPENSE">経費精算用（事業者）</option>
+        <option value="NONE">発行しない</option>
+      </select>
+
+      <div id="cashReceiptNumberWrap">
+        <label class="sub-label" for="cashReceiptNumber">領収書の連絡先（携帯番号または事業者番号）</label>
+        <input type="text" id="cashReceiptNumber" value="090-0000-0000" placeholder="例：090-1234-5678 またはメールアドレス">
+      </div>
+
+      <label class="sub-label" for="cashPwInput">お支払い確認パスワード先頭2桁（テスト：00）</label>
+      <input type="password" id="cashPwInput" value="00" maxlength="2" placeholder="00">
+    </div>
+
+    <div class="consent-box">
+      <label>
+        <input type="checkbox" id="payConsentCheck" checked>
+        <span>デジタルコンテンツの提供方法、返金・キャンセルの注意事項、利用規約、プライバシーポリシーを確認しました。</span>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
+      <button type="button" class="btn-confirm-pay" id="confirmPayBtn">お支払いへ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 規約・プライバシーモーダル -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle">ご案内</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="closePolicyModalBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 住まいの風水 鑑定エンジン（プロトタイプ）
+var CHEONGAN_SHORT = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var JIJI = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var JIJI_SHORT = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var DDI_NAME = ["子年（ねずみ年）","丑年（うし年）","寅年（とら年）","卯年（うさぎ年）","辰年（たつ年）","巳年（へび年）","午年（うま年）","未年（ひつじ年）","申年（さる年）","酉年（とり年）","戌年（いぬ年）","亥年（いのしし年）"];
+var ELEM_KO = ["木","火","土","金","水"];
+var ELEM_HJ = ["木","火","土","金","水"];
+var ELEM_TRAIT = ["成長・始まり・柔軟さ","活力・情熱・表現","安定・均衡・大地","決断・秩序・整理","知恵・柔軟さ・休息"];
+var ELEM_COLOR = ["青・緑","赤・オレンジ","黄土色・ベージュ","白・銀・グレー","黒・青"];
+var ELEM_SEASON = ["春","夏","季節の変わり目","秋","冬"];
+var ELEM_DIR_LABEL = ["東","南","中央（南西）","西","北"];
+// 各月（新暦1月〜12月）の月支の主気：丑,寅,卯,辰,巳,午,未,申,酉,戌,亥,子
+var MONTH_BRANCH_ELEM = [2,0,0,2,1,1,2,3,3,2,4,4];
+var STEM_ELEM = [0,0,1,1,2,2,3,3,4,4];
+var BRANCH_HIDDEN = [
+  [{e:4,w:100}],
+  [{e:2,w:60},{e:4,w:30},{e:3,w:10}],
+  [{e:0,w:60},{e:1,w:30},{e:2,w:10}],
+  [{e:0,w:100}],
+  [{e:2,w:60},{e:0,w:30},{e:4,w:10}],
+  [{e:1,w:60},{e:3,w:30},{e:2,w:10}],
+  [{e:1,w:70},{e:2,w:30}],
+  [{e:2,w:60},{e:1,w:30},{e:0,w:10}],
+  [{e:3,w:60},{e:4,w:30},{e:2,w:10}],
+  [{e:3,w:100}],
+  [{e:2,w:60},{e:3,w:30},{e:1,w:10}],
+  [{e:4,w:70},{e:0,w:30}]
+];
+
+function produces(i) { return (i + 1) % 5; }
+function producedBy(i) { return (i + 4) % 5; }
+function controls(i) { return (i + 2) % 5; }
+function controlledBy(i) { return (i + 3) % 5; }
+
+function E(i, kind) {
+  return ELEM_KO[i];
+}
+function EJ(i) { return ELEM_KO[i]; }
+
+var LUNAR_YEAR_MIN = 1900;
+var LUNAR_YEAR_MAX = 2050;
+var LUNAR_BASE_UTC = Date.UTC(1900, 0, 31); // 旧暦 1900-01-01 = 新暦 1900-01-31
+var LUNAR_DATA = [0x830084bd,0x82c404ae,0x82c60a57,0x82fe554d,0xc2c40d26,0x82c60d95,0x83014655,0x82c4056a,0xc2c609ad,0x8300255d,0x82c404ae,0x83006a5b,0xc2c40a4d,0x82c40d25,0x83005da9,0x82c60b55,0xc2c4056a,0x83002ada,0x82c6095d,0x830074bb,0xc2c4049b,0x82c40a4b,0x83005b4b,0x82c406a9,0xc2c40ad4,0x83024bb5,0x82c402b6,0x82c6095b,0xc3002537,0x82c40497,0x82fe6656,0x82c40e4a,0xc2c60ea5,0x830156a9,0x82c605b5,0x82c402b6,0xc30138ae,0x82c4092e,0x83017c8d,0x82c40c95,0xc2c40d4a,0x83016d8a,0x82c60b69,0x82c6056d,0xc301425b,0x82c4025d,0x82c4092d,0x83002d2b,0xc2c40a95,0x83007d55,0x82c40b4a,0x82c60b55,0xc3015555,0x82c604db,0x82c4025b,0x83013857,0xc2c4052b,0x83008a9b,0x82c40695,0x82c406aa,0xc3006aea,0x82c60ab5,0x82c404b6,0x83004aae,0xc2c60a57,0x82c40527,0x82fe3726,0x82c60d95,0xc30076b5,0x82c4056a,0x82c609ad,0x830054dd,0xc2c404ae,0x82c40a4e,0x83004d4d,0x82c40d25,0xc3008d59,0x82c40b54,0x82c60d6a,0x8301695a,0xc2c6095b,0x82c4049b,0x83004a9b,0x82c40a4b,0xc300ab27,0x82c406a5,0x82c406d4,0x83026b75,0xc2c402b6,0x82c6095b,0x830054b7,0x82c40497,0xc2c4064b,0x82fe374a,0x82c60ea5,0x830086d9,0xc2c605ad,0x82c402b6,0x8300596e,0x82c4092e,0xc2c40c96,0x83004e95,0x82c40d4a,0x82c60da5,0xc3002755,0x82c4056c,0x83027abb,0x82c4025d,0xc2c4092d,0x83005cab,0x82c40a95,0x82c40b4a,0xc3013b4a,0x82c60b55,0x8300955d,0x82c404ba,0xc2c60a5b,0x83005557,0x82c4052b,0x82c40a95,0xc3004b95,0x82c406aa,0x82c60ad5,0x830026b5,0xc2c404b6,0x83006a6e,0x82c60a57,0x82c40527,0xc2fe56a6,0x82c60d93,0x82c405aa,0x83003b6a,0xc2c6096d,0x8300b4af,0x82c404ae,0x82c40a4d,0xc3016d0d,0x82c40d25,0x82c40d52,0x83005dd4,0xc2c60b6a,0x82c6096d,0x8300255b,0x82c4049b,0xc3007a57,0x82c40a4b,0x82c40b25,0x83015b25,0xc2c406d4,0x82c60ada,0x830138b6];
+function lunarYearDays(v) { return (v >> 17) & 0x1FF; }
+function lunarLeapMonth(v) { return (v >> 12) & 0xF; }
+function lunarLeapDays(v) { return ((v >> 16) & 1) ? 30 : 29; }
+function lunarMonthDays(v, m) { return ((v >> (12 - m)) & 1) ? 30 : 29; }
+function solarFromLunar(lunarYear, lunarMonth, lunarDay) {
+  if (!(lunarYear >= LUNAR_YEAR_MIN && lunarYear <= LUNAR_YEAR_MAX)) return null;
+  if (!(lunarMonth >= 1 && lunarMonth <= 12) || !(lunarDay >= 1 && lunarDay <= 30)) return null;
+  var v = LUNAR_DATA[lunarYear - LUNAR_YEAR_MIN];
+  if (lunarDay > lunarMonthDays(v, lunarMonth)) return null;
+  var days = 0;
+  for (var yy = LUNAR_YEAR_MIN; yy < lunarYear; yy++) days += lunarYearDays(LUNAR_DATA[yy - LUNAR_YEAR_MIN]);
+  for (var mm = 1; mm < lunarMonth; mm++) days += lunarMonthDays(v, mm);
+  var lp = lunarLeapMonth(v);
+  if (lp > 0 && lp < lunarMonth) days += lunarLeapDays(v);
+  days += (lunarDay - 1);
+  var dt = new Date(LUNAR_BASE_UTC + days * 86400000);
+  return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+}
+
+var DIR_ANSWER = [
+  { name: "東向き", detail: "窓が東を向いている住まい" },
+  { name: "南向き", detail: "窓が南を向いている住まい" },
+  { name: "南向き", detail: "真南を基本に、南西の窓も活かした住まい" },
+  { name: "西向き", detail: "窓が西を向いている住まい" },
+  { name: "北向き", detail: "窓が北を向いている住まい" }
+];
+var FLOOR_ANSWER = [
+  { name: "中層", range: "3〜5階" },
+  { name: "高層", range: "6階以上の見晴らしのよい階" },
+  { name: "低層", range: "1〜3階の地面に近い階" },
+  { name: "中層", range: "4〜7階" },
+  { name: "低層", range: "1〜2階の低い階" }
+];
+var ENV_ANSWER = [
+  { name: "山と森のそば", detail: "山や森に近い場所" },
+  { name: "都市部", detail: "交通や生活施設がそろう街なかの住まい" },
+  { name: "田舎", detail: "畑や家庭菜園ができる場所（都市近郊の田舎も含む）" },
+  { name: "自然の中のシンプルな暮らし", detail: "必要なものだけを残し、自然に囲まれて簡素に暮らす生活" },
+  { name: "水辺", detail: "海・川・湖などのそば" }
+];
+
+var TIPS_BY_ELEM = [
+  [
+    "東向きの窓辺に背の高い観葉植物（ドラセナやサンスベリアなど）を置き、日当たりをよくしてください。",
+    "カーテンを明るいリネンや淡いグリーンに替えると、木の気がやさしく入ってきます。",
+    "机やソファを東向きに置くか東を背にして配置し、玄関の東側の通り道はすっきり空けておきましょう。",
+    "ベランダや台所の窓辺で、ハーブやスプラウトを1〜2鉢育ててみてください。"
+  ],
+  [
+    "南向きの窓をふさいでいるカーテンや家具をどけ、日差しがリビングの奥まで届くようにしましょう。",
+    "電球を3000Kの温かい光に替え、玄関とリビングに照明を1つずつ増やしてください。",
+    "クッションやラグ、額縁の1〜2か所に、朱色やオレンジのような温かい色を差し色として取り入れてください。",
+    "暗く湿りがちな場所（日陰の隅や浴室）を換気して、明るく整えましょう。"
+  ],
+  [
+    "リビングの中央（住まいの中心）は空けておき、大きな家具は壁沿いに寄せて、部屋の流れを安定させましょう。",
+    "陶器の鉢植えや黄土色・ベージュの小物で、土の質感を1〜2か所に添えてください。",
+    "玄関に土色のマットを敷き、靴や傘はかごにまとめて通路をふさがないようにしましょう。",
+    "台所と食卓をすっきり保ち、小さな家庭菜園やハーブ鉢を置く場所を作ってください。"
+  ],
+  [
+    "西向きの窓辺と西の壁にある使わないものや雑多なものを片づけ、こまめに換気しましょう。",
+    "白・グレー・金属素材の小物（トレーや花瓶、照明）を1〜2点置くと、金の気が整います。",
+    "窓を拭き、空気清浄機のフィルターを点検して、空気を清潔に保ちましょう。",
+    "引き出しやクローゼットを1区画ずつ整理し、必要なものだけを残す習慣をつけてください。"
+  ],
+  [
+    "北側に小さな水鉢や水槽、加湿器を置き、水はこまめに替えてください。",
+    "重い濃色のカーテンを明るいものに替え、寝室は北側の静かで暗い場所に置きましょう。",
+    "蛇口の水漏れや結露、カビを点検し、湿気がこもらないようにしてください。",
+    "浴室と洗面台を清潔に保ち、汚れた食器を長く置きっぱなしにしないようにしましょう。"
+  ]
+];
+var REDUCE_BY_ELEM = [
+  "逆に木の気が強まりすぎないよう、植物や木製の小物を増やしすぎず、東側の通路に積み上げたものを片づけましょう。",
+  "赤い小物や強い照明は控えめにし、南向きの窓からの強い日差しはレースのカーテンでやわらげてください。",
+  "土色の小物や陶器を積み重ねすぎず、住まいの中央にものを長く置きっぱなしにしないようにしましょう。",
+  "白や金属の小物を増やしすぎず、西向きの窓辺のとがったものはしまっておきましょう。",
+  "水槽や水の飾りを増やしすぎず、北向きの窓辺の湿気や結露に気を配ってください。"
+];
+var ENV_PLACE_TIP = [
+  "近くの山や森、公園",
+  "人が活気よく行き交う市場や商店街",
+  "家庭菜園や農園、都市近郊の畑",
+  "人の少ない静かな自然の散歩道",
+  "海や川、湖のほとりの小道"
+];
+// 鑑定まとめカード用の短い言い回し（本文のヒントと一言一句同じにならないように別の言葉でまとめる）
+var TIP_SHORT_BY_ELEM = [
+  [
+    "東向きの窓辺を片づけて背の高い緑の植物を置く",
+    "重いカーテンを明るいリネンや淡いグリーンに",
+    "机やソファを東向きにし、東の玄関の通り道を空ける",
+    "窓辺でハーブやスプラウトを1鉢育てる"
+  ],
+  [
+    "南向きの窓を大きく開け、光をさえぎる家具をどける",
+    "玄関とリビングに3000Kの温かい照明を足す",
+    "温かいオレンジや朱色の差し色を1〜2か所置く",
+    "暗く湿った隅を明るく換気する"
+  ],
+  [
+    "リビングの中央を空け、大きな家具を壁際に寄せる",
+    "陶器の鉢や黄土色・ベージュの小物を1〜2点添える",
+    "玄関に土色のマット、靴と傘はかごにまとめる",
+    "台所と食卓を片づけ、ハーブ鉢の置き場所を作る"
+  ],
+  [
+    "西向きの窓と西の壁の不要なものを片づける",
+    "白・グレー・金属の小物を1〜2点置く",
+    "窓を洗い、空気清浄機のフィルターを替える",
+    "クローゼットと引き出しを1区画ずつ整理する"
+  ],
+  [
+    "北側に水鉢や小さな水槽、加湿器を置き、水をこまめに替える",
+    "重い濃色のカーテンを明るいものに替え、北の寝室を静かで暗く保つ",
+    "水漏れを直し、結露やカビに気を配る",
+    "浴室と洗面台を清潔に保ち、食器をためない"
+  ]
+];
+var REDUCE_SHORT_BY_ELEM = [
+  "植物や木製の小物を増やしすぎず、東側の通路を片づける",
+  "赤い差し色と明るすぎる照明は控えめにし、午後の日差しはレースのカーテンでやわらげる",
+  "陶器や土色の小物を積み重ねず、住まいの中央を空けておく",
+  "白や金属の小物を増やしすぎず、西向きの窓辺のとがったものはしまう",
+  "水槽や水の飾りを増やしすぎず、北向きの窓辺の湿気に気を配る"
+];
+var BALANCE_SHORT_BY_CLASS = {
+  "strong": "収納と整理で通り道を空け、余った気を流してあげる",
+  "weak": "寝室はやわらかな灯りと温かいひざ掛けで休まる場所にし、心地よい椅子を1脚足す",
+  "balanced": "植物・温かい照明・陶器・金属・小さな水鉢を少しずつ取り入れて均衡を保つ"
+};
+
+function formatMonthYear(m, y) {
+  return y + "年" + m + "月";
+}
+function formatMonthDayYear(y, m, d) {
+  return y + "年" + m + "月" + d + "日";
+}
+function formatIsoDateJa(iso) {
+  var p = String(iso || "").split("-");
+  if (p.length < 3) return String(iso || "");
+  return Number(p[0]) + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+}
+
+// 引っ越し・購入のよい時期：命式に必要な気（用神）・助ける気（喜神）・抑えたい気（忌神）と
+// 命式の強さから導く、五行にもとづく伝統的な時期の目安。
+function buildHomeTiming(yong, hi, gi, cls, ownership, houseType) {
+  function yearScore(yr) {
+    var g = ((yr - 4) % 10 + 10) % 10;
+    var j = ((yr - 4) % 12 + 12) % 12;
+    var se = STEM_ELEM[g];
+    var be = BRANCH_HIDDEN[j][0].e;
+    var score = 0;
+    if (se === yong) score += 2;
+    if (be === yong) score += 4;
+    if (se === hi) score += 1;
+    if (be === hi) score += 2;
+    if (se === gi) score -= 2;
+    if (be === gi) score -= 4;
+    var bonusElem = cls === "strong" ? produces(yong) : (cls === "weak" ? hi : yong);
+    if (se === bonusElem) score += 0.5;
+    if (be === bonusElem) score += 0.5;
+    return score;
+  }
+  function rankedYears(fromYear, toYear) {
+    var arr = [];
+    for (var yr = fromYear; yr <= toYear; yr++) arr.push({ year: yr, score: yearScore(yr) });
+    return arr.sort(function (a, b) { return (b.score - a.score) || (a.year - b.year); });
+  }
+  // 主なおすすめ：最良の年は必ず2027〜2029年の範囲から先に選ぶ。
+  var nearRanked = rankedYears(2027, 2029);
+  var goodYears = nearRanked.filter(function (x) { return x.score > 0; }).slice(0, 2);
+  if (goodYears.length === 0) goodYears = nearRanked.slice(0, 1);
+  goodYears.sort(function (a, b) { return a.year - b.year; });
+  var y1 = goodYears[0].year;
+  var y2 = goodYears.length > 1 ? goodYears[1].year : null;
+  // 2030年以降の年は、2027〜2029年のあとに短い一文でだけ添える。
+  var farYear = rankedYears(2030, 2035)[0].year;
+
+  function monthsFor(elem) {
+    var arr = [];
+    for (var mm = 1; mm <= 12; mm++) if (MONTH_BRANCH_ELEM[mm - 1] === elem) arr.push(mm);
+    return arr;
+  }
+  function pickTwo(arr) {
+    if (arr.length <= 2) return arr.slice();
+    if (arr.length === 4) return [arr[1], arr[3]];
+    return [arr[0], arr[arr.length - 1]];
+  }
+  var gm = pickTwo(monthsFor(yong));
+  var bm = pickTwo(monthsFor(hi));
+  var cm = pickTwo(monthsFor(gi));
+  function pair(list, year) {
+    if (list.length === 1) return formatMonthYear(list[0], year);
+    return formatMonthYear(list[0], year) + "と" + formatMonthYear(list[1], year);
+  }
+  var gmTxt = pair(gm, y1);
+  var gmTxt2 = y2 ? pair(gm, y2) : "";
+  var bmTxt = pair(bm, y1);
+  var cmTxt = pair(cm, y1);
+  var yearsTxt = y2 ? (y1 + "年・" + y2 + "年") : (y1 + "年");
+  var elemY = E(yong), elemH = E(hi), elemG = E(gi);
+  var isOwn = ownership === "持ち家";
+  var isDetached = houseType === "一戸建て";
+
+  var summaryAnswer = "最適な年は" + yearsTxt + "。動きやすい月は" + gmTxt + "、気をつけたい月は" + cmTxt + "です。";
+  var sheet = "最も良い時期：" + yearsTxt + " ・ 良い月：" + gmTxt + " ・ 注意する月：" + cmTxt;
+
+  function splitPair(list, year) {
+    if (list.length === 1) return [formatMonthYear(list[0], year)];
+    return [formatMonthYear(list[0], year), formatMonthYear(list[1], year)];
+  }
+  function joinList(items) {
+    if (items.length === 1) return items[0];
+    if (items.length === 2) return items[0] + "と" + items[1];
+    return items.join("、");
+  }
+  var gmAllList = splitPair(gm, y1).concat(y2 ? splitPair(gm, y2) : []);
+  var overview = "命式に必要な" + elemY + "の気と、それを助ける" + elemH + "の気を踏まえると、最も良い時期は" + yearsTxt + "です。" +
+    "最良の年は" + y1 + "年で、" + gmTxt + "は月の" + elemY + "の気が最も強まるので、物件探し・契約・引っ越しの日程はこの月を中心に組み立ててください。" +
+    (y2 ? gmTxt2 + "も第二の候補としてよく合います。" : "") +
+    "もしその時期が合わなければ、" + bmTxt + "は" + elemH + "の気が助けになり、やわらかな予備の選択肢になります。" +
+    "気をつけたいのは" + cmTxt + "で、" + elemG + "の気が強まる時期です。契約や引っ越しを急がず、少なくとも2〜3件は比べてから決めてください。" +
+    "もう少し先の予定なら、2029年より後の次の良い年は" + farYear + "年です。";
+
+  var list = [];
+  list.push("最適な年：" + yearsTxt + "。" + y1 + "年で最も良い月は" + gmTxt + "です。");
+  list.push("動きやすい月：" + joinList(gmAllList) + "。時期が厳しいときは" + bmTxt + "も助けになります。");
+  list.push("気をつけたい月：" + cmTxt + "。この月は、内見の記録やローンの条件、引っ越しの見積もり、敷金の書類をよく確認してから決めてください。");
+
+  var profileLine;
+  if (cls === "strong") {
+    if (isOwn) profileLine = "命式は強めで持ち家が合うあなたは、物件探しの前に予算の上限をしっかり決めておくのがおすすめです。良い月に縁のある物件が見つかったら、迷わず進めてよいですが、勢いで予算を超えないよう気をつけてください。";
+    else profileLine = "命式は強めで賃貸が合うあなたは、良い月に候補を広く見て、複数の賃貸を比べてみましょう。勢いがあるぶん、必要以上に早く決めてしまわないことが大切です。";
+  } else if (cls === "weak") {
+    if (isOwn) profileLine = "自分の気はやや控えめなので、管理の行き届いた安定した物件を選び、書類の手続きには余裕をみてください。毎月の負担が無理なく、ローンを背伸びさせないときに持ち家が心地よく感じられます。";
+    else profileLine = "自分の気はやや控えめなので、準備に余裕を持ち、できれば昼間に友人と一緒に引っ越し、賃貸の条件はシンプルで柔軟にしておくと安心です。";
+  } else {
+    if (isOwn) profileLine = "命式はほどよく整っているので、じっくり計画するのが一番です。" + gmTxt + "の数か月前から探し始め、少なくとも3つの地域を比べてから決めてください。";
+    else profileLine = "命式はほどよく整っているので、良い月を活かして、最初に見た一軒で決めず、地域と賃貸条件を落ち着いて比べてみましょう。";
+  }
+  list.push(profileLine);
+
+  if (isDetached) list.push("一戸建てが合うあなたは、契約前に屋根・断熱・排水・庭の状態を確認し、できれば時間帯を変えて2回見に行くと安心です。");
+  else list.push("マンションが合うあなたは、契約前に管理状態・上下階の騒音・日当たり・管理費を確認しておきましょう。");
+
+  list.push("この時期の目安は五行にもとづく伝統的な参考情報で、不動産価格や金利を予測するものではありません。予算や賃貸の契約時期、ご家族の予定を優先してください。");
+
+  return { summaryAnswer: summaryAnswer, sheet: sheet, overview: overview, list: list };
+}
+
+// ---- 今の住まい vs ベストフィットの住まい ----
+var CURRENT_HOME_VALUES = {
+  currentHomeType: { apartment: "マンション・アパート", house: "一戸建て", other: "その他", unsure: "分からない" },
+  currentFacing: { south: "南", southeast: "南東", southwest: "南西", east: "東", west: "西", north: "北", northeast: "北東", northwest: "北西", unsure: "分からない" },
+  currentFloor: { low: "1〜2階", mid: "3〜5階", high: "6〜10階", top: "11階以上", unsure: "分からない" },
+  currentSurroundings: { city: "都市部", suburban: "郊外・街", rural: "田舎・のどかな地域", nature: "自然・海・山の近く", unsure: "分からない" },
+  currentOwnership: { own: "持ち家", rent: "賃貸", unsure: "分からない" }
+};
+var FACING_OPPOSITE = { south: "north", north: "south", east: "west", west: "east", northeast: "southwest", southwest: "northeast", southeast: "northwest", northwest: "southeast" };
+var FACE_ACCENT = [
+  "葉の茂った鉢植え、淡いグリーンのクッション、明るいリネンのカーテン",
+  "温かいフロアランプ、やわらかなオレンジか朱色のひざ掛け、リビングをもう1つ明るくする照明",
+  "陶器の鉢植え、黄土色かベージュのラグ、小さな石の小皿",
+  "白かグレーの花瓶、ヘアライン仕上げの金属のランプ、すっきり片づいた台",
+  "小さな水鉢、紺色のクッション、加湿器"
+];
+
+function cleanCurrentHomeValue(field, value) {
+  var allowed = CURRENT_HOME_VALUES[field];
+  return (typeof value === "string" && allowed && Object.prototype.hasOwnProperty.call(allowed, value)) ? value : "unsure";
+}
+function faceWord(v) {
+  var l = CURRENT_HOME_VALUES.currentFacing[v];
+  return (v === "unsure") ? l : l + "向き";
+}
+
+function buildCurrentHomeCompare(name, cur, yong, hi, gi, cls, ownership, houseType, dirName, floorName, floorRange, envName) {
+  var bestDetached = houseType === "一戸建て";
+  var bestTypeLabel = bestDetached ? "一戸建て" : "マンション";
+  var mainFacing = yong === 0 ? "east" : (yong === 1 ? "south" : (yong === 2 ? "south" : (yong === 3 ? "west" : "north")));
+  var mainLabel = CURRENT_HOME_VALUES.currentFacing[mainFacing];
+  var helperDir = ELEM_DIR_LABEL[hi];
+  var helperFacing = helperDir === "中央（南西）" ? "southwest" : (helperDir === "東" ? "east" : (helperDir === "南" ? "south" : (helperDir === "西" ? "west" : (helperDir === "北" ? "north" : ""))));
+  var elemY = E(yong);
+  var bestFloorText = bestDetached ? "1〜3階" : (floorName === "高層" ? "6階以上" : (floorName === "中層" ? floorRange : "1〜2階"));
+  var bestFloorShort = bestDetached ? "1〜3階" : (floorName === "高層" ? "6階以上" : (floorName === "中層" ? floorRange : "1〜2階"));
+  var bestBand = bestDetached ? "low" : (floorName === "高層" ? "high" : (floorName === "中層" ? "mid" : "low"));
+  var bestOwn = ownership === "持ち家";
+  var dims = [];
+
+  // 1) 住まいの形態
+  (function () {
+    var v = cur.currentHomeType;
+    var curTypePhrase = v === "house" ? "一戸建て" : "マンション・アパート";
+    var d = { key: "住まいの形態", status: "match", line: "", action: "" };
+    if (v === "other") {
+      // 「その他」は住まいの形態を一切決めつけず、向き・階数・周辺環境・所有形態だけで比べる。
+      d.status = "neutral";
+      d.line = "住まいの形態：今の住まいは「その他」が選ばれているため、この鑑定では住まいの形態について何も決めつけず、推測もしません。以下の比較と3つの調整は、向き・階数・周辺環境・持ち家か賃貸かだけをもとにしています。あなたの命式に合う住まいの形態は1番をご覧ください。";
+      d.action = "";
+    } else if (v === "unsure") {
+      d.status = "unsure";
+      d.line = "住まいの形態：今の住まいを何と呼ぶかはっきりしないとのことですね。専用の玄関や屋根、庭があれば一戸建てのアドバイスを、建物の玄関や壁を共有していればマンションのアドバイスを参考にしてください。あなたに合う形態は" + bestTypeLabel + "です。";
+      d.action = "住まいの外を一周してみてください。玄関を出てすぐ庭や道に出るなら一戸建て、共有の廊下やエレベーターに出るならマンションとして扱うとよいでしょう。";
+    } else if ((v === "house") === bestDetached) {
+      d.status = "match";
+      d.line = "住まいの形態：今の住まいは" + curTypePhrase + "で、あなたに合う形態（" + bestTypeLabel + "）と一致しています。" + (bestDetached ? "地面に近い空間と庭を活かし続けてください。" : "建物のセキュリティと管理を活かし続けてください。");
+      d.action = bestDetached ? "庭や玄関前の日当たりのよい一角に椅子と鉢植えを置き、玄関までの道を空けておきましょう。" : "玄関を明るくすっきり保ち、建物の不具合は早めに管理会社へ伝えて、住まいを整った状態に保ちましょう。";
+    } else {
+      d.status = "mismatch";
+      if (bestDetached) {
+        var bridge = yong === 0 ? "一番日当たりのよい窓辺に背の高い鉢植えの木を置き、ベランダや窓辺でハーブを育ててみてください" : (yong === 1 ? "日当たりのよい窓辺に椅子を2脚と温かいランプを置いて、小さな日光浴スペースを作ってみてください" : "窓辺にハーブを植えた大きな陶器の鉢を置き、土色のラグを敷いてみてください");
+        d.line = "住まいの形態：今の住まいは" + curTypePhrase + "ですが、あなたに合う形態は" + bestTypeLabel + "です。引っ越さなくても、同じ考え方は活かせます。" + bridge + "。";
+        d.action = yong === 0 ? "一番日当たりのよい東向きの窓辺に、背の高い鉢植えの木かサンスベリアを置き、ベランダや台所の窓辺でハーブを育て始めてください。" : (yong === 1 ? "一番日当たりのよい南向きの窓辺に椅子を2脚と小さなテーブルを置き、朝日を浴びるスペースにしてください。明るいカーテンをかけて夜も明るさを保ちましょう。" : "窓辺にハーブを植えた大きな陶器の鉢を2つ置き、リビングに土色のラグを敷いて落ち着かせてください。");
+      } else {
+        var bridge2 = yong === 3 ? "メインの部屋を1つ、余計なものを置かず整った状態に保ち、白・グレー・金属の小物を1〜2点添えてみてください" : "メインの部屋の風通しをよくし、水漏れを直し、加湿器や小さな水の飾りを置いてみてください";
+        d.line = "住まいの形態：今の住まいは" + curTypePhrase + "ですが、あなたに合う形態は" + bestTypeLabel + "です。引っ越さなくても、同じ考え方は活かせます。" + bridge2 + "。";
+        d.action = yong === 3 ? "メインの部屋を1つ選び、余計なものを置かず整った状態に保ちましょう。台の上を片づけ、白・グレー・ヘアライン金属の小物を1〜2点添えてください。" : "メインの部屋の風通しをよくし、水漏れする蛇口を直し、リビングに小さな加湿器か新鮮な水を入れた器を置いてください。";
+      }
+    }
+    dims.push(d);
+  })();
+
+  // 2) 向き
+  (function () {
+    var v = cur.currentFacing;
+    var label = CURRENT_HOME_VALUES.currentFacing[v];
+    var d = { key: "向き", status: "match", line: "", action: "" };
+    if (v === "unsure") {
+      d.status = "unsure";
+      d.line = "向き：今の住まいがどの方向を向いているか分からないとのことですね。メインの窓に立ってスマートフォンのコンパスを見ると、向いている方向がそのまま住まいの向きです。ひとまずは" + mainLabel + "側を優先の角として、明るくすっきり保ってください。";
+      d.action = "メインの窓でスマートフォンのコンパスを使い、今の向きを確かめてみてください。それまでは" + mainLabel + "側に" + FACE_ACCENT[yong] + "を置いておきましょう。";
+    } else if (v === mainFacing || (yong === 2 && v === "southwest")) {
+      d.status = "match";
+      d.line = (yong === 2 && v === "southwest") ? "向き：今の住まいは南西向きで、土の気に合う2つの向きのうちの1つです（メインは南）。南西の窓を明るく開けておきましょう。" : "向き：今の住まいは" + label + "向きで、あなたに合う向きと一致しています。" + mainLabel + "側の窓を明るく、さえぎるもののない状態に保ちましょう。";
+      d.action = mainLabel + "側のカーテンは昼間に開け、ほこりを払ったり洗ったりして、日差しがしっかり入るようにしてください。";
+    } else if (v === helperFacing) {
+      d.status = "close";
+      d.line = "向き：今の住まいは" + label + "向きで、あなたの命式を助けるサブの向きです。メインの向きは" + mainLabel + "向きです。" + label + "側を明るく保ちつつ、" + mainLabel + "側に" + elemY + "の要素を添えてください。";
+      d.action = "今週、" + mainLabel + "側のリビングに" + FACE_ACCENT[yong] + "を置いてみてください。";
+    } else if (FACING_OPPOSITE[v] === mainFacing) {
+      d.status = "mismatch";
+      d.line = "向き：今の住まいは" + label + "向きで、あなたに合う" + mainLabel + "向きとはほぼ反対です。" + label + "側の強い日差しはレースのカーテンでやわらげ、" + FACE_ACCENT[yong] + "で" + elemY + "の気をメインのリビングに取り入れてください。";
+      d.action = label + "側の重いカーテンをレースか光を通す薄いものに替え、" + mainLabel + "側に" + FACE_ACCENT[yong] + "を置いてください。";
+    } else {
+      d.status = "partial";
+      d.line = "向き：今の住まいは" + label + "向きで、メインの" + mainLabel + "向きではありません。" + mainLabel + "側に" + FACE_ACCENT[yong] + "を置いて" + elemY + "の気を強め、" + label + "側はすっきり整えておきましょう。";
+      d.action = "メインの部屋の" + mainLabel + "側に" + FACE_ACCENT[yong] + "を置き、その角は雑多なものを置かず空けておいてください。";
+    }
+    dims.push(d);
+  })();
+
+  // 3) 階数
+  (function () {
+    var v = cur.currentFloor;
+    var label = CURRENT_HOME_VALUES.currentFloor[v];
+    var d = { key: "階数", status: "match", line: "", action: "" };
+    if (v === "unsure") {
+      d.status = "unsure";
+      d.line = "階数：何階に住んでいるか分からないとのことですね。あなたに合う階は" + bestFloorText + "です。玄関や賃貸契約書で階数を確かめてから、その階に合う工夫を試してください。低層は地に足をつけること、中層はバランス、高層は光と見晴らしを大切にします。";
+      d.action = "玄関や賃貸契約書で階数を確かめ、朝の光が一番よく入る窓辺にメインの椅子を置いてください。";
+    } else if (bestDetached && cur.currentHomeType === "house" && v !== "low") {
+      if (v === "mid") {
+        d.status = "close";
+        d.line = "階数：一戸建ての" + label + "にお住まいですね。あなたに合う階は" + bestFloorText + "で、3階はその範囲に入っています。メインのリビングと寝室は1階〜3階に置くとよいでしょう。";
+        d.action = "一戸建てのメインのリビングと寝室を1階〜3階に置き、普段使う椅子を1脚、低い階の窓辺に移してください。";
+      } else {
+        d.status = "mismatch";
+        d.line = "階数：一戸建ての" + label + "にお住まいで、あなたに合う階は" + bestFloorText + "です。一戸建てでは、メインのリビングと寝室を1階〜3階に置くとよいでしょう。";
+        d.action = "一戸建てのメインのリビングと寝室を1階〜3階に置き、普段使う椅子を1脚、低い階の窓辺に移してください。";
+      }
+    } else if (bestBand === "low") {
+      if (v === "low") {
+        d.status = "match";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）の範囲内です。毎朝数分窓を開けて空気を入れ替えましょう。";
+        d.action = "毎朝メインの窓を10分開け、窓辺を空けて新鮮な空気と光が部屋に入るようにしてください。";
+      } else if (bestDetached && v === "mid") {
+        d.status = "close";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）と3階で重なっています。3階以下をメインの生活空間にすると、より心地よく過ごせます。";
+        d.action = "低めのソファと厚手のラグで部屋を落ち着かせ、3階より下の窓辺に背の高い植物を1つ置いてください。";
+      } else {
+        d.status = "mismatch";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）より高い階です。厚手のラグや低くしっかりしたソファ・肘掛け椅子、背の高い床置きの植物で、空間に落ち着きを持たせられます。地上近くの公園や中庭で過ごす時間も取り入れてください。";
+        d.action = "メインの部屋に厚手のラグと低くて重みのある肘掛け椅子かソファを置き、窓辺に背の高い植物を1つ置いてください。賃貸なら、動かしやすい軽い家具を選びましょう。";
+      }
+    } else if (bestBand === "high") {
+      if (v === "high") {
+        d.status = "match";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）の範囲内です。毎朝数分窓を開けて空気を入れ替えましょう。";
+        d.action = "毎朝メインの窓を10分開け、窓辺を空けて新鮮な空気と光が部屋に入るようにしてください。";
+      } else if (v === "top") {
+        d.status = "close";
+        d.line = "階数：" + label + "で、高い階の範囲には入っていますが、最も心地よい階より上です。" + (cls === "weak" ? "6〜8階のほうが回復にやさしい階です。" : "6〜10階のほうが落ち着きます。") + "中厚手のカーテンと植物を1つ足して、空間を落ち着かせてください。";
+        d.action = "重い床までのカーテンを中厚手のものに替え、窓辺に鉢植えを1つ置いてください。次に引っ越すときは" + (cls === "weak" ? "6〜8階" : "6〜10階") + "を目安にしましょう。";
+      } else {
+        d.status = "mismatch";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）より低い階です。カーテンを開けておき、メインの椅子を一番明るい窓辺に置き、温かいランプを添えて部屋を持ち上げましょう。次に引っ越すときは、見晴らしのよい高い階を見てみてください。";
+        d.action = "窓まわりを片づけ、軽いカーテンをかけ、一番明るい窓辺に椅子を1脚置いて朝の光を浴びてください。";
+      }
+    } else {
+      if (v === "mid") {
+        d.status = "match";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）の範囲内です。毎朝数分窓を開けて空気を入れ替えましょう。";
+        d.action = "毎朝メインの窓を10分開け、窓辺を空けて新鮮な空気と光が部屋に入るようにしてください。";
+      } else if (v === "high") {
+        d.status = "close";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）と重なる部分があります。メインの座る場所は見晴らしの低いほうへ向け、次に引っ越すときは4〜7階を見てみましょう。";
+        d.action = "低めのソファ、ウールのラグ、丸いサイドテーブルで部屋を落ち着かせ、高い空間に安定感を持たせてください。";
+      } else if (v === "top") {
+        d.status = "mismatch";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）より高い階です。低めのソファとウールのラグで部屋を落ち着かせ、中厚手のカーテンを選んで、開放的すぎる印象をやわらげてください。";
+        d.action = "低めのソファ、ウールのラグ、丸いサイドテーブルで部屋を落ち着かせ、高い空間に安定感を持たせてください。";
+      } else {
+        d.status = "mismatch";
+        d.line = "階数：" + label + "で、あなたに合う階（" + bestFloorText + "）より低い階です。メインの窓の向かいに背の高い鏡と温かいフロアランプを置いて光を持ち上げ、次に引っ越すときは4〜7階を目安にしましょう。";
+        d.action = "メインの窓の向かいに背の高い鏡を立てかけ（穴あけ不要）、温かいフロアランプを足して明るさを持ち上げてください。";
+      }
+    }
+    dims.push(d);
+  })();
+
+  // 4) 周辺環境
+  (function () {
+    var v = cur.currentSurroundings;
+    var d = { key: "周辺環境", status: "match", line: "", action: "" };
+    var rel = "match";
+    if (v !== "unsure") {
+      if (yong === 0) rel = v === "nature" ? "match" : ((v === "rural" || v === "suburban") ? "close" : "mismatch");
+      else if (yong === 1) rel = v === "city" ? "match" : (v === "suburban" ? "close" : "mismatch");
+      else if (yong === 2) rel = v === "rural" ? "match" : (v === "suburban" ? "close" : "mismatch");
+      else if (yong === 3) rel = (v === "nature" || v === "rural") ? "match" : (v === "suburban" ? "close" : "mismatch");
+      else rel = v === "nature" ? "match" : ((v === "rural" || v === "suburban") ? "close" : "mismatch");
+    }
+    var surrPhrase = v === "city" ? "都市部" : (v === "suburban" ? "郊外の街" : (v === "rural" ? "のどかな田舎" : "自然・海・山の近く"));
+    var envMatchUse = ["週に何度か、木々や公園の中を短く散歩してください", "近くの市場やカフェ、駅まで歩き、人とのつながりを保ってください", "家庭菜園を手入れしたり、直売所に寄ったり、畑の道をよく歩いたりしてください", "静かな自然へ続く簡単な散歩道を決め、家の余分なものを片づけてください", "水辺をよく歩き、窓を開けて風を通してください"];
+    var envBridge = ["定期的に緑の中を歩き、観葉植物を少し足して、山の感覚を近づけてください", "温かい照明を足し、週に一度は街へ出て人のにぎわいを感じてください", "鉢でハーブや野菜を育て、市民農園や直売所に通ってみてください", "部屋を1つ、余計なものを置かず静かに保ち、週に一度は公園や静かな散歩道を訪れてください", "屋内に小さな噴水や加湿器を置き、週に一度は川や湖のほとりを歩いてください"];
+    var envMatchAct = ["木立の道を歩いたり、公園の木陰に座ったりする", "近所のにぎやかな市場やカフェを訪ねる", "家庭菜園をいじったり、近くの畑の道を歩いたりする", "静かな散歩道を歩き、家の棚を1つ片づける", "水辺を歩いたり、水のそばに数分座ったりする"];
+    var envGapAct = ["家に葉の茂った植物を2つ置き、毎日15分歩ける公園や並木道を見つけ、グリーン系のクッションかラグを添えてください。", "夕暮れには温かい照明をつけ、週に一度は街での人づきあいの予定を入れ、近くのカフェや市場を決まった行きつけにしてください。", "窓辺か日当たりのよい場所でハーブやスプラウト、ミニトマトを育て、週に一度は直売所や市民農園を訪れてください。", "寝室から余分な飾りや画面を片づけ、植物1つと自然な質感のものを1つ見える所に置き、週に一度は静かな自然の散歩道を歩いてください。", "メインの部屋に小さな卓上噴水か水槽、加湿器を置き、週に一度は川・湖・海辺を歩く予定を入れてください。"];
+    if (v === "unsure") {
+      d.status = "unsure";
+      d.line = "周辺環境：今のあたりをどう説明してよいか分からないとのことですね。メインの窓から見てみましょう。建物と車が多いなら都市部、家や店が並ぶなら郊外、広い畑なら田舎、木や丘、水があるなら自然です。あなたに合う環境は" + envName + "です。";
+      d.action = "メインの窓から写真を撮り、何が目に入るかメモしてみてください。緑が多いならその窓辺に葉の茂った植物を、水や広い空が多いなら小さな水鉢か明るいレースのカーテンを添えてください。";
+    } else if (rel === "match") {
+      d.status = "match";
+      d.line = "周辺環境：" + surrPhrase + "にお住まいで、あなたに合う環境（" + envName + "）と合っています。これを習慣にしてみてください。" + envMatchUse[yong] + "。";
+      d.action = "今週1時間、住まいの周辺を楽しむ時間をつくってみてください。" + envMatchAct[yong] + "。";
+    } else if (rel === "close") {
+      d.status = "close";
+      d.line = "周辺環境：" + surrPhrase + "にお住まいで、あなたに合う環境（" + envName + "）まであと一歩です。" + envBridge[yong] + "。";
+      d.action = envGapAct[yong];
+    } else {
+      d.status = "mismatch";
+      d.line = "周辺環境：" + surrPhrase + "にお住まいで、あなたに合う環境（" + envName + "）とはかなり違います。" + envBridge[yong] + "。";
+      d.action = envGapAct[yong];
+    }
+    dims.push(d);
+  })();
+
+  // 5) 所有形態
+  (function () {
+    var v = cur.currentOwnership;
+    var d = { key: "所有形態", status: "match", line: "", action: "" };
+    if (v === "unsure") {
+      d.status = "unsure";
+      d.line = "所有形態：持ち家か賃貸か分からないとのことですね。賃貸なら、元に戻せる工夫だけで済ませましょう。持ち家なら、小さな改善を自分で進められます。あなたに合うのは" + (bestOwn ? "持ち家" : "賃貸") + "です。";
+      d.action = "賃貸契約書や登記の書類で、どこまで手を加えてよいか確かめ、固定するものを取り付ける前には必ず確認してください。";
+    } else if ((v === "own") === bestOwn) {
+      d.status = "match";
+      d.line = bestOwn ? "所有形態：今の住まいは持ち家で、あなたに合うおすすめと一致しています。住まいは無理のない予算の範囲に収め、少しずつ手を入れて育てていきましょう。" : "所有形態：今の住まいは賃貸で、あなたに合うおすすめと一致しています。その身軽さを活かし、持ち運べる工夫を選びましょう。";
+      d.action = bestOwn ? "電球の交換やカーテンレール、新しいラグなど、元に戻せるか持ち運べる小さな改善を1つ選び、無理のない予算で試してください。" : "突っ張りカーテンや置き型の棚、取り外せるフックなど、賃貸でもできる工夫を選んでください。";
+    } else if (v === "rent" && bestOwn) {
+      d.status = "mismatch";
+      d.line = "所有形態：今は賃貸ですが、あなたの命式には持ち家のほうが合っています。今の暮らしのままで大丈夫です。大家さんにどこまで小さな変更ができるか確認し、取り外せるフックや差し込み式の照明を使い、購入を考え始めるときは6番の良い時期を思い出してください。";
+      d.action = "突っ張りカーテンや置き型の棚、取り外せるフックなど、賃貸でもできる工夫を選んでください。";
+    } else {
+      d.status = "mismatch";
+      d.line = "所有形態：今は持ち家ですが、あなたの命式には賃貸のほうが軽やかに合います。高額なリフォームは控え、部屋を1つ、後で使い道を変えたり貸したりしやすい状態にしておくと、その身軽さを保てます。";
+      d.action = "電球の交換やカーテンレール、新しいラグなど、元に戻せるか持ち運べる小さな改善を1つ選び、無理のない予算で試してください。";
+    }
+    dims.push(d);
+  })();
+
+  var priority = { mismatch: 0, partial: 1, unsure: 1, neutral: 1, close: 2, match: 3 };
+  var ordered = dims.map(function (d, i) { return { d: d, i: i }; }).sort(function (a, b) { return (priority[a.d.status] - priority[b.d.status]) || (a.i - b.i); }).map(function (x) { return x.d; });
+  var changes = [];
+  for (var k = 0; k < ordered.length && changes.length < 3; k++) {
+    var act = ordered[k].action;
+    if (act && changes.indexOf(act) === -1) changes.push(act);
+  }
+  for (var k2 = 0; k2 < dims.length && changes.length < 3; k2++) {
+    if (dims[k2].action && changes.indexOf(dims[k2].action) === -1) changes.push(dims[k2].action);
+  }
+  if (changes.length < 3) changes.push("毎週、住まいの中で軽やかに感じたことを小さなノートに書き、1か所ずつ整えてみてください。");
+  changes = changes.slice(0, 3);
+
+  var curTypeShortMap = { apartment: "マンション・アパート", house: "一戸建て", other: "その他", unsure: "分からない" };
+  var curLabelShort = curTypeShortMap[cur.currentHomeType] || "分からない";
+  var summary = "今の住まい：" + [curLabelShort, faceWord(cur.currentFacing), CURRENT_HOME_VALUES.currentFloor[cur.currentFloor], CURRENT_HOME_VALUES.currentSurroundings[cur.currentSurroundings], CURRENT_HOME_VALUES.currentOwnership[cur.currentOwnership]].join("、") + "。 " +
+    "ベストフィット：" + [houseType, dirName, bestFloorShort, envName, ownership].join("、") + "。";
+  var gapLabels = dims.filter(function (x) { return x.status !== "match" && x.status !== "neutral"; }).map(function (x) { return x.key + (x.status === "unsure" ? "（分からない）" : ""); });
+  var sheetTypeNote = cur.currentHomeType === "other" ? "今の住まいの形態：その他（推測しない） · " : "";
+  var sheet = sheetTypeNote + "ベストフィット：" + [houseType, dirName, bestFloorShort, envName, ownership].join(" · ") + " · ずれ：" + (gapLabels.length ? gapLabels.join("、") : "なし") + " · 調整3つ";
+  var overview = cur.currentHomeType === "other"
+    ? "今の住まいと、あなたの命式に最も合う住まいを比べてみます。住まいの形態は「その他」が選ばれているため、今の住まいの形態について何も決めつけず、推測もしません。比較と3つの調整は、向き・階数・周辺環境・持ち家か賃貸か、この4つの情報だけを使って書いています。各行で、すでに合っているところと、少しの工夫で近づけるところを示し、3つの調整は差が大きいところから選んでいます。"
+    : "今の住まいと、あなたの命式に最も合う住まいを比べてみます。各行で、すでに合っているところと、少しの工夫で近づけるところを示し、最後の3つの調整は差が大きいところから選んでいて、持ち家でも賃貸でも無理なくできるものです。";
+  return { overview: overview, compareLines: dims.map(function (x) { return x.line; }), changes: changes, summary: summary, sheet: sheet };
+}
+
+// ---- 年齢の言葉づかい（文章のみ）: 満17〜19歳 または 満80歳以上 ----
+function ageGroupFor(dateStr) {
+  var parts = String(dateStr || "").split("-").map(Number);
+  if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return "adult";
+  var now = new Date();
+  var age = now.getFullYear() - parts[0];
+  var curM = now.getMonth() + 1;
+  var curD = now.getDate();
+  if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+  if (age >= 17 && age <= 19) return "youth";
+  if (age >= 80) return "senior";
+  return "adult";
+}
+var AGE_HUMANIZE_RULES_JA = [
+  // 6) 時期の案内（年・月の数字はそのまま、表現だけ今のお住まい中心に）
+  ["物件探し・契約・引っ越しの日程はこの月を中心に組み立ててください。", "今のお住まいの部屋の整え方や家具の配置は、この月を中心に組み立ててください。"],
+  ["の気が強まる時期です。契約や引っ越しを急がず、少なくとも2〜3件は比べてから決めてください。", "の気が強まる時期です。部屋の整え方や家具の配置を急がず、少なくとも2〜3案は比べてから決めてください。"],
+  ["。動きやすい月は", "。暮らしの空間を整えやすい月は"],
+  ["動きやすい月：", "暮らしの空間を整えやすい月："],
+  [". この月は、内見の記録やローンの条件、引っ越しの見積もり、敷金の書類をよく確認してから決めてください。", ". この月は、部屋の片づけリストや家具の配置、照明やカーテンなどの小さな工夫をよく確認してから決めてください。"],
+  ["この月は、内見の記録やローンの条件、引っ越しの見積もり、敷金の書類をよく確認してから決めてください。", "この月は、部屋の片づけリストや家具の配置、照明やカーテンなどの小さな工夫をよく確認してから決めてください。"],
+  ["命式は強めで持ち家が合うあなたは、物件探しの前に予算の上限をしっかり決めておくのがおすすめです。良い月に縁のある物件が見つかったら、迷わず進めてよいですが、勢いで予算を超えないよう気をつけてください。", "命式は強めで今のお住まいを自分の手で整えるのが合うあなたは、部屋を新しくする前に、変えるものと残すものを整理しておくのがおすすめです。良い月に気に入る部屋の整え方や家具の配置が見つかったら、迷わず進めてよいですが、勢いで無理をしすぎないよう気をつけてください。"],
+  ["命式は強めで賃貸が合うあなたは、良い月に候補を広く見て、複数の賃貸を比べてみましょう。勢いがあるぶん、必要以上に早く決めてしまわないことが大切です。", "命式は強めで今のお住まいを軽やかに整えるのが合うあなたは、良い月に部屋の整え方を広く見て、複数の暮らしの空間の配置を比べてみましょう。勢いがあるぶん、必要以上に早く決めてしまわないことが大切です。"],
+  ["自分の気はやや控えめなので、管理の行き届いた安定した物件を選び、書類の手続きには余裕をみてください。毎月の負担が無理なく、ローンを背伸びさせないときに持ち家が心地よく感じられます。", "自分の気はやや控えめなので、整えやすい落ち着いた暮らしの空間をつくり、準備には余裕をみてください。無理なく続けられるときに、今のお住まいが心地よく感じられます。"],
+  ["自分の気はやや控えめなので、準備に余裕を持ち、できれば昼間に友人と一緒に引っ越し、賃貸の条件はシンプルで柔軟にしておくと安心です。", "自分の気はやや控えめなので、準備に余裕を持ち、できれば昼間に友人と一緒に部屋を整え、家具の配置はシンプルで柔軟にしておくと安心です。"],
+  ["の数か月前から探し始め、少なくとも3つの地域を比べてから決めてください。", "の数か月前から部屋の整え方を計画し、少なくとも3通りの配置を比べてから決めてください。"],
+  ["命式はほどよく整っているので、良い月を活かして、最初に見た一軒で決めず、地域と賃貸条件を落ち着いて比べてみましょう。", "命式はほどよく整っているので、良い月を活かして、最初に見た一案で決めず、部屋の整え方と家具の配置を落ち着いて比べてみましょう。"],
+  ["一戸建てが合うあなたは、契約前に屋根・断熱・排水・庭の状態を確認し、できれば時間帯を変えて2回見に行くと安心です。", "一戸建てが合うあなたは、暮らしの空間を変える前に屋根・断熱・排水・庭の状態を確認し、できれば時間帯を変えて2回、部屋の光と空気を確かめると安心です。"],
+  ["マンションが合うあなたは、契約前に管理状態・上下階の騒音・日当たり・管理費を確認しておきましょう。", "マンションが合うあなたは、暮らしの空間を変える前に管理状態・上下階の騒音・日当たり・管理費を確認しておきましょう。"],
+  ["この時期の目安は五行にもとづく伝統的な参考情報で、不動産価格や金利を予測するものではありません。予算や賃貸の契約時期、ご家族の予定を優先してください。", "この時期の目安は五行にもとづく伝統的な参考情報で、これからの暮らしの変化を予測するものではありません。日々のリズムや部屋の整え方の予定、ご家族の予定を優先してください。"],
+  // 7) 今の住まいとの比較
+  ["向き・階数・周辺環境・持ち家か賃貸かだけをもとにしています。", "向き・階数・周辺環境・今のお住まいの暮らし方だけをもとにしています。"],
+  ["向き・階数・周辺環境・持ち家か賃貸か、この4つの情報だけを使って書いています。", "向き・階数・周辺環境・今のお住まいの暮らし方、この4つの情報だけを使って書いています。"],
+  ["最後の3つの調整は差が大きいところから選んでいて、持ち家でも賃貸でも無理なくできるものです。", "最後の3つの調整は差が大きいところから選んでいて、今のお住まいでも無理なくできるものです。"],
+  ["玄関や賃貸契約書で階数を確かめてから、その階に合う工夫を試してください。", "玄関や建物の案内で階数を確かめてから、その階に合う工夫を試してください。"],
+  ["玄関や賃貸契約書で階数を確かめ、朝の光が一番よく入る窓辺にメインの椅子を置いてください。", "玄関や建物の案内で階数を確かめ、朝の光が一番よく入る窓辺にメインの椅子を置いてください。"],
+  ["賃貸なら、動かしやすい軽い家具を選びましょう。", "後で動かしやすい軽い家具を選びましょう。"],
+  ["所有形態：持ち家か賃貸か分からないとのことですね。賃貸なら、元に戻せる工夫だけで済ませましょう。持ち家なら、小さな改善を自分で進められます。あなたに合うのは", "暮らしの空間：今のお住まいをどう整えればよいか分からないとのことですね。元に戻せる工夫から始めて、小さな改善を自分で進めてみましょう。今のお住まいに合う暮らし方は"],
+  ["暮らし方は持ち家です。", "暮らし方は自分の手で少しずつ整える形です。"],
+  ["暮らし方は賃貸です。", "暮らし方は身軽に整える形です。"],
+  ["賃貸契約書や登記の書類で、どこまで手を加えてよいか確かめ、固定するものを取り付ける前には必ず確認してください。", "今のお住まいでどこまで手を加えてよいか確かめ、固定するものを取り付ける前には必ず確認してください。"],
+  ["所有形態：今の住まいは持ち家で、あなたに合うおすすめと一致しています。住まいは無理のない予算の範囲に収め、少しずつ手を入れて育てていきましょう。", "暮らしの空間：今のお住まいを自分の手で整えていて、あなたに合う暮らし方と一致しています。無理のない範囲で、少しずつ手を入れて育てていきましょう。"],
+  ["所有形態：今の住まいは賃貸で、あなたに合うおすすめと一致しています。その身軽さを活かし、持ち運べる工夫を選びましょう。", "暮らしの空間：今のお住まいを身軽に整えていて、あなたに合う暮らし方と一致しています。その身軽さを活かし、持ち運べる工夫を選びましょう。"],
+  ["電球の交換やカーテンレール、新しいラグなど、元に戻せるか持ち運べる小さな改善を1つ選び、無理のない予算で試してください。", "電球の交換やカーテンレール、新しいラグなど、元に戻せるか持ち運べる小さな改善を1つ選び、無理のない範囲で試してください。"],
+  ["突っ張りカーテンや置き型の棚、取り外せるフックなど、賃貸でもできる工夫を選んでください。", "突っ張りカーテンや置き型の棚、取り外せるフックなど、今のお住まいでもできる工夫を選んでください。"],
+  ["所有形態：今は賃貸ですが、あなたの命式には持ち家のほうが合っています。今の暮らしのままで大丈夫です。大家さんにどこまで小さな変更ができるか確認し、取り外せるフックや差し込み式の照明を使い、購入を考え始めるときは6番の良い時期を思い出してください。", "暮らしの空間：今は身軽に暮らしていますが、あなたの命式には今のお住まいを自分の手で大切に整える暮らしのほうが合っています。今の暮らしのままで大丈夫です。どこまで小さな変更ができるか確認し、取り外せるフックや差し込み式の照明を使い、暮らしの空間を新しく整えるときは6番の部屋の整え方の時期を思い出してください。"],
+  ["所有形態：今は持ち家ですが、あなたの命式には賃貸のほうが軽やかに合います。高額なリフォームは控え、部屋を1つ、後で使い道を変えたり貸したりしやすい状態にしておくと、その身軽さを保てます。", "暮らしの空間：今のお住まいを自分の手で整えていますが、あなたの命式には身軽に変えられる暮らしのほうが軽やかに合います。高額なリフォームは控え、部屋を1つ、後で使い道を変えやすい状態にしておくと、その身軽さを保てます。"],
+  // 5) 暮らし方の根拠
+  ["そのため持ち家が合います。無理なローンを組むより、払える範囲で買うのが原則です。", "そのため今のお住まいを自分の手で少しずつ整える暮らしが合います。無理な負担を抱えるより、できる範囲で育てるのが原則です。"],
+  ["住まいを軽やかに移せる賃貸のほうが、持ち家の重みより負担が少なくて済みます。", "暮らしの空間を軽やかに整えられるほうが、重く構えるより負担が少なくて済みます。"],
+  ["所有にこだわらず柔軟に住まいを移るほうが心地よく暮らせます。", "形にこだわらず柔軟に暮らしの空間を整えるほうが心地よく暮らせます。"],
+  ["土地に縛られるより賃貸のほうがあなたに向いています。", "土地に縛られるより暮らしの空間を軽やかに整えるほうがあなたに向いています。"],
+  ["今の命式の状態では、賃貸で身軽さを保つほうがよいでしょう。", "今の命式の状態では、暮らしの空間を身軽に整えるほうがよいでしょう。"],
+  ["収益と返済計画を先に計算しておきましょう。", "暮らしに無理が出ないよう計画を先に立てておきましょう。"],
+  ["賃貸でも、望む向き・階・日当たりのよい住まいを選べば、同じ風水の効果を楽しめます。", "今のお住まいでも、望む向き・階・日当たりを活かせば、同じ風水の効果を楽しめます。"],
+  // 10) 気をつけたいこと
+  ["の環境や購入が今の事情では難しいときは、家の中の小物・照明・整理で同じ気を補えます。", "の環境や希望する暮らし方が今の事情では難しいときは、今のお住まいの中の小物・照明・整理で同じ気を補えます。"],
+  ["の環境や賃貸が今の事情では難しいときは、家の中の小物・照明・整理で同じ気を補えます。", "の環境や希望する暮らし方が今の事情では難しいときは、今のお住まいの中の小物・照明・整理で同じ気を補えます。"],
+  ["階数と持ち家・賃貸は、騒音・湿気・管理費・ローンなど実際の生活条件とあわせて決めてください。", "階数と暮らしの空間は、騒音・湿気・管理費・日当たりなど実際の生活条件とあわせて整えてください。"],
+  ["この鑑定は伝統的な風水の参考情報で、医療・法律・投資・不動産の判断に代わるものではありません。", "この鑑定は伝統的な風水の参考情報で、医療・法律・投資・住まいの暮らし方の判断に代わるものではありません。"],
+  // プレビュー文
+  ["住まいの形態・向き・階数・周辺環境・持ち家か賃貸 — の答えと理由を読み解きました。", "住まいの形態・向き・階数・周辺環境・今のお住まいの暮らし方 — の答えと理由を読み解きました。"],
+  ["具体的な答え、五行の根拠、引っ越し・購入のよい時期、今の住まいとベストフィットの比較、今の住まいで変えるとよいことは、下のロックされたエリアでご覧いただけます。", "具体的な答え、五行の根拠、今のお住まい・暮らしの空間・部屋の整え方によい時期、今の住まいとベストフィットの比較、今の住まいで変えるとよいことは、下のロックされたエリアでご覧いただけます。"],
+  // 残りの表現
+  ["持ち家 / 賃貸", "今のお住まいの暮らし方"],
+  ["持ち家・賃貸", "今のお住まいの暮らし方"],
+  ["持ち家か賃貸か", "今のお住まいの暮らし方"],
+  ["持ち家でも賃貸でも", "今のお住まいでも"],
+  ["所有形態", "暮らしの空間"],
+  ["持ち家", "自分の住まい"],
+  ["賃貸", "借りて暮らす住まい"],
+  ["購入", "暮らしの空間づくり"],
+  ["ローン", "負担"],
+  ["契約", "約束"],
+  ["物件", "暮らしの空間"],
+  ["不動産", "住まい"],
+  ["所有", "暮らし"],
+  ["登記", "案内"],
+  ["売買", "やりとり"],
+  ["家賃", "生活費"],
+  ["大家", "管理元"]
+];
+function ageHumanizeReport(data, group) {
+  if (!data || group === "adult") return data;
+  var rules = AGE_HUMANIZE_RULES_JA;
+  function fix(s) {
+    var out = String(s);
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (typeof r[0] === "string") out = out.split(r[0]).join(r[1]);
+      else out = out.replace(r[0], r[1]);
+    }
+    return out;
+  }
+  var SKIP_KEYS = { name:1, genderCode:1, gender:1, calendarType:1, calendarLabel:1, dateStr:1, hourVal:1, currentHomeType:1, currentFacing:1, currentFloor:1, currentSurroundings:1, currentOwnership:1, birthDisplay:1, solarDate:1, ddi:1, dayGanJi:1, hourText:1, saju:1, dm:1, dmLabel:1, isYang:1, elemPct:1, ratioPct:1, strengthClass:1, deukryeongTxt:1, yong:1, hi:1, gi:1, yongMode:1, ageGroup:1, tipSummary:1 };
+  function walk(v, key) {
+    if (key && SKIP_KEYS[key]) return v;
+    if (typeof v === "string") return fix(v);
+    if (Object.prototype.toString.call(v) === "[object Array]") {
+      for (var i = 0; i < v.length; i++) v[i] = walk(v[i], "");
+      return v;
+    }
+    if (v && typeof v === "object") {
+      for (var k in v) { if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = walk(v[k], k); }
+      return v;
+    }
+    return v;
+  }
+  walk(data);
+  data.answers.ownership.label = "今のお住まいの暮らし方";
+  data.answers.ownership.answer = "今のお住まい中心";
+  data.answers.ownership.summary = "今のお住まいを大切に — 暮らしの空間と部屋の整え方";
+  data.answers.ownership.reason = "今回は今のお住まい・暮らしの空間・部屋の整え方を中心にご案内します。 " + data.answers.ownership.reason;
+  data.timing.overview = "今のお住まいの暮らしの空間と部屋の整え方を中心に見た時期の目安です。 " + data.timing.overview;
+  return data;
+}
+
+function computeReport(input) {
+  var name = String(input.name || "").trim();
+  var genderCode = input.genderCode === "M" ? "M" : "F";
+  var gender = genderCode === "M" ? "男性" : "女性";
+  var calendarType = input.calendarType === "lunar" ? "lunar" : "solar";
+  var calendarLabel = calendarType === "lunar" ? "旧暦" : "新暦";
+  var dateStr = input.dateStr;
+  var hourVal = input.hourVal;
+  var cur = {
+    currentHomeType: cleanCurrentHomeValue("currentHomeType", input.currentHomeType),
+    currentFacing: cleanCurrentHomeValue("currentFacing", input.currentFacing),
+    currentFloor: cleanCurrentHomeValue("currentFloor", input.currentFloor),
+    currentSurroundings: cleanCurrentHomeValue("currentSurroundings", input.currentSurroundings),
+    currentOwnership: cleanCurrentHomeValue("currentOwnership", input.currentOwnership)
+  };
+
+  var parts = String(dateStr).split("-").map(Number);
+  var rawY = parts[0], rawM = parts[1], rawD = parts[2];
+  var lunarConverted = null;
+  if (calendarType === "lunar") {
+    lunarConverted = solarFromLunar(rawY, rawM, rawD);
+    if (!lunarConverted) lunarConverted = { y: rawY, m: rawM, d: rawD };
+  }
+  var solar = calendarType === "lunar" ? { y: lunarConverted.y, m: lunarConverted.m, d: lunarConverted.d } : { y: rawY, m: rawM, d: rawD };
+  var y = solar.y, m = solar.m, d = solar.d;
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  // 生年月日の表示文字列は五行の詳細などで使うので、ほかの文字列より先に作る。
+  var birthDisplay = (calendarType === "lunar" && lunarConverted)
+    ? ("旧暦 " + formatMonthDayYear(rawY, rawM, rawD) + "（新暦 " + formatMonthDayYear(lunarConverted.y, lunarConverted.m, lunarConverted.d) + "に換算）")
+    : (calendarLabel + " " + formatMonthDayYear(y, m, d));
+
+  var sajuYear = y;
+  if (m === 1 || (m === 2 && d < 4)) sajuYear -= 1;
+  var yGan = ((sajuYear - 4) % 10 + 10) % 10;
+  var yJi = ((sajuYear - 4) % 12 + 12) % 12;
+
+  var monthSolarStart = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+  var solarMonth = m;
+  if (d < monthSolarStart[m - 1]) solarMonth -= 1;
+  if (solarMonth <= 0) solarMonth += 12;
+  var mJi = solarMonth % 12;
+  var mGanStart = ((yGan % 5) * 2 + 2) % 10;
+  var mOffset = (mJi - 2 + 12) % 12;
+  var mGan = (mGanStart + mOffset) % 10;
+
+  var diffDays = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+  var dayCycle = ((10 + diffDays) % 60 + 60) % 60;
+  var dGan = dayCycle % 10;
+  var dJi = dayCycle % 12;
+
+  var hourNum = null;
+  var hGan = null, hJi = null;
+  var hourUnknown = (hourVal === "unknown" || hourVal === "" || hourVal === null || hourVal === undefined);
+  if (!hourUnknown) {
+    hourNum = parseInt(hourVal, 10);
+    if (isNaN(hourNum) || hourNum < 0 || hourNum > 11) { hourNum = null; hourUnknown = true; }
+  }
+  if (hourNum !== null) {
+    hJi = hourNum % 12;
+    hGan = ((dGan % 5) * 2 + hourNum) % 10;
+  }
+
+  var W = [0, 0, 0, 0, 0];
+  function addStem(g, wgt) { W[STEM_ELEM[g]] += wgt; }
+  function addBranch(j, wgt) {
+    var hid = BRANCH_HIDDEN[j];
+    for (var k = 0; k < hid.length; k++) W[hid[k].e] += wgt * hid[k].w / 100;
+  }
+  addStem(yGan, 100); addBranch(yJi, 100);
+  addStem(mGan, 100); addBranch(mJi, 180);
+  addStem(dGan, 100); addBranch(dJi, 100);
+  if (hGan !== null) { addStem(hGan, 100); addBranch(hJi, 100); }
+  var totalW = W[0] + W[1] + W[2] + W[3] + W[4];
+  var pct = W.map(function (v) { return Math.round(v / totalW * 100); });
+  var pctSum = pct[0] + pct[1] + pct[2] + pct[3] + pct[4];
+  if (pctSum !== 100) {
+    var mi = 0;
+    for (var q = 1; q < 5; q++) if (W[q] > W[mi]) mi = q;
+    pct[mi] += (100 - pctSum);
+  }
+
+  var dm = STEM_ELEM[dGan];
+  var isYang = (dGan % 2 === 0);
+  var dmYY = isYang ? "陽" : "陰";
+  var dmLabel = CHEONGAN_SHORT[dGan] + ELEM_KO[dm] + "（" + dmYY + ELEM_KO[dm] + "）";
+
+  var bi = dm, ins = producedBy(dm), sik = produces(dm), jae = controls(dm), gwan = controlledBy(dm);
+  var supportW = W[bi] + W[ins];
+  var drainW = W[sik] + W[jae] + W[gwan];
+  var ratio = supportW / (supportW + drainW);
+  var monthMain = BRANCH_HIDDEN[mJi][0].e;
+  var deukryeongTxt = "";
+  if (monthMain === dm) { ratio += 0.05; deukryeongTxt = "生まれ月の月支（" + JIJI[mJi] + "）の季節の気が日主と同じ側なので、季節が味方してくれます。"; }
+  else if (monthMain === ins) { ratio += 0.04; deukryeongTxt = "生まれ月の月支（" + JIJI[mJi] + "）は日主を生かす気を持っているので、季節は味方に近いです。"; }
+  else if (monthMain === sik || monthMain === jae || monthMain === gwan) { ratio -= 0.03; deukryeongTxt = "生まれ月の月支（" + JIJI[mJi] + "）の季節の気は日主を消耗させたり抑えたりする側なので、季節の助けは弱めです。"; }
+  ratio = Math.max(0.05, Math.min(0.95, ratio));
+  var ratioPct = Math.round(ratio * 100);
+  var cls = ratio >= 0.53 ? "strong" : (ratio <= 0.43 ? "weak" : "balanced");
+
+  // 命式に最も必要な気（用神）
+  var yong, yongMode;
+  if (cls === "strong") {
+    if (pct[ins] > pct[bi] && pct[ins] >= 16) {
+      yong = jae;
+      yongMode = "命式は強めで、あなたを生かす" + E(ins) + "が日主の" + E(bi) + "より強いため、" + E(jae) + "で抑えて均衡を取り戻します。";
+    } else if (pct[gwan] >= 10) {
+      yong = gwan;
+      yongMode = "命式は強めで、日主の" + E(bi) + "が満ちているので、" + E(gwan) + "で引き締めて均衡を取り戻します。";
+    } else {
+      yong = sik;
+      yongMode = "強めの気を" + E(sik) + "に外へ流し、余分を発散させて均衡を取り戻します。";
+    }
+  } else if (cls === "weak") {
+    if (pct[ins] >= pct[bi] && pct[ins] > 0) {
+      yong = ins;
+      yongMode = "日主の気が弱めなので、それを生かす" + E(ins) + "で根を強めます。";
+    } else {
+      yong = bi;
+      yongMode = "日主の気が弱めなので、同じ" + E(bi) + "の気を足して力と均衡を補います。";
+    }
+  } else {
+    // 中化：最も少ない五行を補う
+    var minE = 0;
+    for (var z = 1; z < 5; z++) if (pct[z] < pct[minE]) minE = z;
+    yong = minE;
+    yongMode = "五行がほどよく整っているので、最も少ない" + E(minE) + "を補って均衡を整えます。";
+  }
+  var hi;
+  if (cls === "weak") hi = (yong === ins) ? bi : ins;
+  else hi = producedBy(yong);
+  // 忌神は必ず用神・喜神と違う五行にする（喜神＝忌神の矛盾を防ぐ）。
+  var gi = -1;
+  if (cls === "strong") {
+    var giCands = [];
+    if (bi !== yong && bi !== hi) giCands.push(bi);
+    if (ins !== yong && ins !== hi) giCands.push(ins);
+    if (giCands.length === 0) {
+      for (var gc = 0; gc < 5; gc++) if (gc !== yong && gc !== hi) giCands.push(gc);
+    }
+    gi = giCands[0];
+    for (var gk = 1; gk < giCands.length; gk++) {
+      if (pct[giCands[gk]] > pct[gi]) gi = giCands[gk];
+    }
+  } else {
+    gi = controlledBy(yong);
+  }
+  if (gi === hi || gi === yong) {
+    var bestGi = -1;
+    for (var gb = 0; gb < 5; gb++) {
+      if (gb === yong || gb === hi) continue;
+      if (bestGi < 0 || pct[gb] > pct[bestGi]) bestGi = gb;
+    }
+    gi = bestGi;
+  }
+
+  // ---- 1) 住まいの形態 ----
+  var houseType, houseBase;
+  if (yong === 0) {
+    houseType = "一戸建て";
+    houseBase = "あなたの命式に最も必要なのは" + E(0) + "の気で、地面から上へ伸びていく成長の気です。庭や菜園、ベランダのプランターで自分で木や草を育てられる一戸建てが、" + E(0) + "の気を最も活かせる住まいです。";
+  } else if (yong === 2) {
+    houseType = "一戸建て";
+    houseBase = "あなたの命式に最も必要なのは" + E(2) + "の気で、大地と安定の気です。地面に直接つながり、菜園や庭を置ける一戸建てが、" + E(2) + "の気を補うのに向いています。";
+  } else if (yong === 1) {
+    if (isYang) {
+      houseType = "一戸建て";
+      houseBase = "あなたの命式に最も必要なのは" + E(1) + "の気で、暖かさと太陽の光の気です。日主が陽の要素なので、外へ向かって活動する住まいが似合います。日当たりのよい庭のある一戸建てが、" + E(1) + "の気を活かすのに向いています。";
+    } else {
+      houseType = "マンション";
+      houseBase = "あなたの命式に最も必要なのは" + E(1) + "の気で、暖かさと太陽の光の気です。日主が陰の要素なので、安定した空間で光を長くためるほうが似合います。南向きの大きな窓から日差しが奥まで入るマンションが、" + E(1) + "の気を活かすのに向いています。";
+    }
+  } else if (yong === 3) {
+    houseType = "マンション";
+    houseBase = "あなたの命式に最も必要なのは" + E(3) + "の気で、しっかりした骨組み・秩序・整理の気です。間取りがすっきり整い、セキュリティと管理が行き届いたマンションが、" + E(3) + "の気を活かすのに向いています。";
+  } else {
+    houseType = "マンション";
+    houseBase = "あなたの命式に最も必要なのは" + E(4) + "の気で、流れ・柔軟さ・手入れの気です。暖房や配管、管理のしっかりしたマンションが、" + E(4) + "の気を心地よく支えてくれます。";
+  }
+  var houseStrengthNote;
+  if (cls === "strong") {
+    houseStrengthNote = "日主の" + dmLabel + "の気は強め（" + ratioPct + "%）なので、" + (houseType === "一戸建て" ? "自分の空間で気をのびのびと広げるのがよく合います。" : "隣の部屋からの影響が少なく静かな建物・部屋を選ぶとよいでしょう。");
+  } else if (cls === "weak") {
+    if (houseType === "一戸建て") {
+      houseStrengthNote = "日主の" + dmLabel + "の気はやや弱め（" + ratioPct + "%）なので、一戸建てなら防犯と断熱をしっかり整え、庭は広すぎず居心地のよい大きさにすると回復に役立ちます。";
+    } else {
+      houseStrengthNote = "日主の" + dmLabel + "の気はやや弱め（" + ratioPct + "%）なので、管理・セキュリティ・断熱のしっかりしたマンションで休むと回復に役立ちます。";
+    }
+  } else {
+    houseStrengthNote = "日主の" + dmLabel + "の気はほどよく整っている（" + ratioPct + "%）ので、どちらの形態でも日当たりと暮らしやすさのよいほうを選べば安心です。";
+  }
+  var houseReason = houseBase + " " + houseStrengthNote + "（" + yongMode + "）";
+
+  // ---- 2) 方角 ----
+  var dir = DIR_ANSWER[yong];
+  var dirLabel = ELEM_DIR_LABEL[yong];
+  var dirReason;
+  if (yong === 2) {
+    dirReason = "土は中央に位置し、南西につながる気なので、住まいは南を基本に、南西の窓からさらに光を取り入れるとよいでしょう。南向きで南西の角が明るい住まいは、" + name + "さんが土の気を迎えるのに向いています。";
+  } else {
+    dirReason = "あなたの命式に最も必要なのは" + E(yong) + "の気なので、最も合う方角は" + dirLabel + "です。メインの窓が" + dirLabel + "を向く" + dir.name + "の住まいは、" + name + "さんがその気を迎えるのにふさわしい形です。";
+  }
+  if (yong === 2 || ELEM_DIR_LABEL[hi] === dirLabel) {
+    dirReason += " それを助ける" + E(hi) + "の気も南につながるので、明るく日当たりのよい南向きのリビングが両方を支えます。";
+  } else {
+    dirReason += " それを助ける" + E(hi) + "の気は" + ELEM_DIR_LABEL[hi] + "の方角に当たるので、リビングの補助の窓やカーテン、照明などで取り入れると、より安定します。";
+  }
+  dirReason += " " + E(gi) + "の気にあたる" + ELEM_DIR_LABEL[gi] + "側は、強い日差しを窓ごとふさぐのではなく、カーテンやブラインドでやわらげる程度にしましょう。";
+
+  // ---- 3) 階数 ----
+  // 一戸建ては現実に低い階しかないため、住まいの形態が一戸建てのときは
+  // おすすめの階を1〜3階（低層）に限定する。
+  var fl = FLOOR_ANSWER[yong];
+  var isDetached = (houseType === "一戸建て");
+  var floorName = fl.name;
+  var floorRange = fl.range;
+  var floorBase, floorStrengthNote;
+  if (isDetached) {
+    floorName = "低層";
+    floorRange = "1〜3階（1階〜3階）の、地面と庭に近い低層の階";
+    if (yong === 0) floorBase = "木は地面に根を張ってから上へ伸びる気です。一戸建てでは1〜3階の低い階が、土と庭に近く木が根づく場所になり、朝の光も窓に届きます。";
+    else if (yong === 1) floorBase = "火は上へ昇る気ですが、一戸建てでは1〜3階が日差しと風を取り込む現実的な範囲です。南からの光がよい1〜3階を選び、まぶしさや道路の騒音はレースのカーテンでやわらげましょう。";
+    else if (yong === 2) floorBase = "土は低く平らな大地の気です。一戸建ては地面に直接つながるので、1〜3階の低い階が庭と足元の土を近く感じられる階です。";
+    else floorBase = "一戸建ては地面から低い位置にあるので、1〜3階が現実的な範囲で、大地に最も近づける階です。";
+    if (cls === "strong") floorStrengthNote = "命式は強めなので、低い階で地に足をつけましょう。庭側を開け、風を通し、部屋はすっきり整えてください。";
+    else if (cls === "weak") floorStrengthNote = "命式はやや控えめなので、1階、または庭に面した静かな2階・3階が、休むのに心地よい拠り所になります。";
+    else floorStrengthNote = "命式はほどよく整っているので、1〜3階のうち、日当たりがよく道路の騒音が少ない階を選びましょう。";
+  } else {
+    if (yong === 0) floorBase = "木は根を張ってから上へ伸びる気です。高すぎず低すぎない中層（3〜5階）で光と風をほどよく受けられると、バランスがよくなります。";
+    else if (yong === 1) floorBase = "火は上へ昇る気なので、高層（6階以上）で日差しと風をさえぎるものなく受けられるのがよいでしょう。騒音や強い風はカーテンでやわらげてください。";
+    else if (yong === 2) floorBase = "土は低く平らな大地の気なので、低層（1〜3階）で地面の気を近くに感じるほうがよいでしょう。";
+    else if (yong === 3) floorBase = "金は取り込んで整える気なので、中層（4〜7階）で周りを落ち着いて見渡し、整った空間を保つのによいでしょう。";
+    else floorBase = "水は低いところへ流れる気なので、低層（1〜2階）が似合います。ただし湿気と換気には気を配ってください。";
+    if (floorName === "高層") {
+      if (cls === "strong") floorStrengthNote = "気が強めなので、見晴らしのよい高い階で気をのびのびと広げましょう。";
+      else if (cls === "weak") floorStrengthNote = "ただ気がやや弱めなので、高層の中でも高すぎない6〜8階が回復に向いています。";
+      else floorStrengthNote = "6〜10階くらいで、日当たりがよく騒音の少ない階を選んでください。";
+    } else if (floorName === "低層") {
+      if (cls === "strong") floorStrengthNote = "ただ気が強めなので、低層の中でも3〜4階くらいに少し上げてみましょう。";
+      else if (cls === "weak") floorStrengthNote = "特に1〜2階の低いところが回復に心地よいです。";
+      else floorStrengthNote = "1〜3階の中から、日当たりがよく騒音の少ない階を選んでください。";
+    } else {
+      if (cls === "strong") floorStrengthNote = "中層の中でも少し高い側（5〜7階）を選んでもよいでしょう。";
+      else if (cls === "weak") floorStrengthNote = "中層の中でも少し低い側（3〜4階）が回復に心地よいです。";
+      else floorStrengthNote = "日当たりと騒音の条件がよい中間の階を選んでください。";
+    }
+  }
+  var floorReason = floorBase + " " + floorStrengthNote + " おすすめの階は" + floorName + " — " + floorRange + "です。";
+
+  // ---- 4) 周辺環境 ----
+  var env = ENV_ANSWER[yong];
+  var envBase;
+  if (yong === 0) envBase = "木は森と木々の気なので、山のふもとや公園、森に近く暮らすことがその気を活かします。";
+  else if (yong === 1) envBase = "火は人・灯り・活気の気なので、交通や生活施設が近い都市部の住まいが似合います。ただし家の中は静かで整えておきましょう。";
+  else if (yong === 2) envBase = "土は土壌・穀物・大地の気なので、畑や菜園を手入れできる田舎（都市近郊の田舎も含む）が似合います。";
+  else if (yong === 3) envBase = "金は余分を削り、必要なものだけを残す気です。人や灯りであふれる都心より、必要なものだけを残して自然の中で簡素に暮らす生活が均衡を助けます。街を離れるのが難しければ、街の外れの静かな住宅地を選び、家の中を少ないもので整えてみてください。";
+  else envBase = "水は水と流れの気なので、海・川・湖の近くに暮らすと心が澄みます。";
+  var envStrengthNote;
+  if (cls === "strong") {
+    if (yong === 0) envStrengthNote = "命式は強めなので、山の静けさに、定期的な散歩や家庭菜園、地元の活気ある市場への買い物を組み合わせると、あなたの勢いが滞らずに流れます。";
+    else if (yong === 1) envStrengthNote = "命式は強めで、にぎやかな街のテンポともよく合います。家の中には、くつろげる静かな部屋を1つ用意しておきましょう。";
+    else if (yong === 2) envStrengthNote = "命式は強めなので、田舎で暮らすときは、地元の市場や市民農園、街への用事など、人と活動のリズムを定期的に取り入れると最もよく合います。";
+    else if (yong === 3) envStrengthNote = "命式は強めなので、自然の中のシンプルな暮らしは余分なものを手放す余裕を与えてくれます。毎日の元気な散歩と時々の街への外出を添えると、静けさが停滞しません。";
+    else envStrengthNote = "命式は強めなので、水辺の暮らしには活動的な習慣を合わせるとよく働きます。岸辺や川沿いの朝の散歩、近くのカフェや市場を決めて体を動かしましょう。";
+  } else if (cls === "weak") {
+    if (yong === 0) envStrengthNote = "山と木々の近くの静けさは回復に向いていて、力を蓄えるのに役立ちます。";
+    else if (yong === 1) envStrengthNote = "街の暮らしが負担に感じるときは、家の中を静かで穏やかに保ち、週末は近くの公園で休んでください。";
+    else if (yong === 2) envStrengthNote = "田舎の穏やかなテンポは回復に向いていて、力を蓄えるのに役立ちます。";
+    else if (yong === 3) envStrengthNote = "このように静かで簡素な環境は、弱りがちな気を大事に守り、回復するのに向いています。";
+    else envStrengthNote = "水の穏やかさは回復に向いていて、力を蓄えるのに役立ちます。";
+  } else {
+    envStrengthNote = "暮らしの事情が許す範囲で、このような場所の雰囲気を身近に感じてください。整った命式は、安定した環境によく応えます。";
+  }
+  var envReason = envBase + " " + envStrengthNote;
+
+  // ---- 5) 持ち家 / 賃貸 ----
+  var jaePct = pct[jae];
+  var ownScore = 0;
+  var ownFactors = [];
+  if (jaePct >= 22) { ownScore += 2; ownFactors.push("お金と財産をつかさどる" + E(jae) + "の気が" + jaePct + "%ではっきりしています"); }
+  else if (jaePct >= 12) { ownScore += 1; ownFactors.push("お金と財産をつかさどる" + E(jae) + "の気が" + jaePct + "%でほどほどです"); }
+  else { ownScore -= 1; ownFactors.push("お金と財産をつかさどる" + E(jae) + "の気が" + jaePct + "%で少なめです"); }
+  if (cls === "strong") { ownScore += 2; ownFactors.push("日主の気が強めです"); }
+  else if (cls === "balanced") { ownScore += 1; ownFactors.push("日主の気が整っています"); }
+  else { ownScore -= 2; ownFactors.push("日主の気がやや弱めです"); }
+  if (yong === 2) ownScore += 1;
+  if (gi === 2) ownScore -= 1;
+  if (pct[2] >= 20) ownScore += 1;
+
+  var ownership, ownReason;
+  if (ownScore >= 2) {
+    ownership = "持ち家";
+    var whyOwn = [];
+    whyOwn.push("お金と財産をつかさどる" + E(jae) + "の気が" + jaePct + "%で" + (jaePct >= 22 ? "はっきりしており" : "ほどほどで") + "、");
+    whyOwn.push("日主の気も" + (cls === "strong" ? "強め（" + ratioPct + "%）なので" : (cls === "weak" ? "やや弱め（" + ratioPct + "%）でも" : "ほどよく整っている（" + ratioPct + "%）なので")) + "、");
+    whyOwn.push("住まいという重みのある大地を担う力があります。");
+    if (pct[2] >= 20) whyOwn.push("土の気も" + pct[2] + "%と豊かなので、大地の気が支えてくれます。");
+    if (yong === 2) whyOwn.push("土があなたの命式に最も必要な気なので、土地を持つと安定感がより大きくなります。");
+    whyOwn.push("そのため持ち家が合います。無理なローンを組むより、払える範囲で買うのが原則です。");
+    ownReason = whyOwn.join("");
+  } else {
+    ownership = "賃貸";
+    var whyRent = [];
+    if (cls === "weak") whyRent.push("日主の" + dmLabel + "の気はやや弱め（" + ratioPct + "%）なので、住まいを軽やかに移せる賃貸のほうが、持ち家の重みより負担が少なくて済みます。");
+    else if (jaePct < 12) whyRent.push("お金と財産をつかさどる" + E(jae) + "の気が" + jaePct + "%と少なめなので、所有にこだわらず柔軟に住まいを移るほうが心地よく暮らせます。");
+    else if (gi === 2) whyRent.push("土の気は抑えたい要素なので、土地に縛られるより賃貸のほうがあなたに向いています。");
+    else whyRent.push("今の命式の状態では、賃貸で身軽さを保つほうがよいでしょう。");
+    if (jaePct >= 20 && cls !== "strong") whyRent.push("お金と財産をつかさどる" + E(jae) + "の気が" + jaePct + "%と多く見えても、日主には担いきれない場合があるので、収益と返済計画を先に計算しておきましょう。");
+    whyRent.push("賃貸でも、望む向き・階・日当たりのよい住まいを選べば、同じ風水の効果を楽しめます。");
+    ownReason = whyRent.join(" ");
+  }
+
+  // ---- 引っ越し・購入のよい時期 ----
+  var timing = buildHomeTiming(yong, hi, gi, cls, ownership, houseType);
+  var currentHome = buildCurrentHomeCompare(name, cur, yong, hi, gi, cls, ownership, houseType, dir.name, floorName, floorRange, env.name);
+
+  // ---- ヒント ----
+  var tips = [];
+  var elemTips = TIPS_BY_ELEM[yong];
+  for (var t = 0; t < 3; t++) tips.push(elemTips[t]);
+  tips.push("方角：" + (yong === 2 ? "南向きと南西向きの窓を明るくすっきり保ち、日差しは通す軽いカーテンをかけましょう。" : "リビングと寝室の大きな窓を" + ELEM_DIR_LABEL[yong] + "に向けて開け、その壁を家具で完全にふさがず、空けておきましょう。"));
+  tips.push("増やしすぎない：" + REDUCE_BY_ELEM[gi]);
+  tips.push(elemTips[3]);
+  if (cls === "strong") tips.push("気が満ちやすいので、収納と整理で空間を空け、気が巡るようにしましょう。大きな家具を減らして通路を広めに取るとよいです。");
+  else if (cls === "weak") tips.push("気がやや弱めなので、寝室はやわらかな灯りと温かい毛布のある回復の場所にし、リビングには背もたれの楽な椅子を置きましょう。");
+  else tips.push("気が整っているので、植物・照明・陶器・金属・水鉢を少しずつ取り入れ、偏らないように保ちましょう。");
+  tips.push("週末は" + ENV_PLACE_TIP[yong] + "で1〜2時間を過ごし、" + E(yong) + "の気を補ってください。");
+
+  // ---- 気をつけたいこと ----
+  var cautions = [
+    "予算・通勤・一緒に暮らす人が風水より先です。風水は選択肢を比べるときの参考にしてください。",
+    "同じ" + dir.name + "でも、前の建物や窓の大きさ、ひさしによって日差しの量は変わります。決める前に実際の採光と風通しをご自身で確かめてください。",
+    env.name + "の環境や" + (ownership === "持ち家" ? "購入" : "賃貸") + "が今の事情では難しいときは、家の中の小物・照明・整理で同じ気を補えます。",
+    "階数と持ち家・賃貸は、騒音・湿気・管理費・ローンなど実際の生活条件とあわせて決めてください。",
+    "この鑑定は伝統的な風水の参考情報で、医療・法律・投資・不動産の判断に代わるものではありません。"
+  ];
+
+  // ---- 五行の詳細 ----
+  var clsLabel = cls === "strong" ? "強め" : (cls === "weak" ? "弱め" : "ほどよく整った状態");
+  var ohengDetail =
+    name + "さんの命式は" + birthDisplay +
+    (hourUnknown ? "（出生時刻が分からないため、年月日のみで鑑定）" : "（" + JIJI[hJi] + "の刻生まれ）") + "を基本にしています。" +
+    "年柱 " + CHEONGAN_SHORT[yGan] + JIJI_SHORT[yJi] + "・月柱 " + CHEONGAN_SHORT[mGan] + JIJI_SHORT[mJi] +
+    "・日柱 " + CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi] +
+    (hourUnknown ? "" : "・時柱 " + CHEONGAN_SHORT[hGan] + JIJI_SHORT[hJi]) + "です。 " +
+    "日主は" + dmLabel + "で、五行の分布は木 " + pct[0] + "%、火 " + pct[1] + "%、土 " + pct[2] + "%、金 " + pct[3] + "%、水 " + pct[4] + "%です。 " +
+    "日主を支える気の割合は" + ratioPct + "%で、" + clsLabel + "に当たります。 " + deukryeongTxt + " " +
+    "したがって、あなたの命式に最も必要なのは" + E(yong) + "の気です。 " + yongMode + " それを助けるのは" + E(hi) + "の気、抑えたいのは" + E(gi) + "の気です。 " +
+    "まとめると、" + E(yong) + "の気を身近に保ち、" + E(gi) + "の気が強くなりすぎないようにすると、住環境が最も心地よくなります。";
+
+  // ---- プレビュー文 ----
+  var previewLine =
+    name + "さん（" + gender + " ・ " + DDI_NAME[yJi] + " ・ 日柱 " + CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi] + "）の生まれ持った五行をもとに、" +
+    "住まいについての5つの質問 — 住まいの形態・向き・階数・周辺環境・持ち家か賃貸 — の答えと理由を読み解きました。 " +
+    "具体的な答え、五行の根拠、引っ越し・購入のよい時期、今の住まいとベストフィットの比較、今の住まいで変えるとよいことは、下のロックされたエリアでご覧いただけます。";
+
+  var hText = hourUnknown ? "出生時刻不明・年月日のみ" : JIJI[hJi] + "の刻";
+  var sajuText = "年柱 " + CHEONGAN_SHORT[yGan] + JIJI_SHORT[yJi] + " ・ 月柱 " + CHEONGAN_SHORT[mGan] + JIJI_SHORT[mJi] +
+    " ・ 日柱 " + CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi] + (hourUnknown ? "" : " ・ 時柱 " + CHEONGAN_SHORT[hGan] + JIJI_SHORT[hJi]) +
+    " ・ " + birthDisplay + " ・ 性別：" + gender + "（" + hText + "）";
+
+  var reportData = {
+    name: name, genderCode: genderCode, gender: gender, calendarType: calendarType, calendarLabel: calendarLabel,
+    dateStr: dateStr, hourVal: hourUnknown ? "unknown" : String(hourNum),
+    currentHomeType: cur.currentHomeType, currentFacing: cur.currentFacing, currentFloor: cur.currentFloor,
+    currentSurroundings: cur.currentSurroundings, currentOwnership: cur.currentOwnership,
+    birthDisplay: birthDisplay, solarDate: y + "-" + pad2(m) + "-" + pad2(d),
+    ddi: DDI_NAME[yJi], dayGanJi: CHEONGAN_SHORT[dGan] + JIJI_SHORT[dJi], hourText: hText,
+    saju: sajuText, dm: dm, dmLabel: dmLabel, isYang: isYang,
+    elemPct: pct, ratioPct: ratioPct, strengthClass: cls, deukryeongTxt: deukryeongTxt,
+    yong: yong, hi: hi, gi: gi, yongMode: yongMode,
+    previewLine: previewLine, ohengDetail: ohengDetail,
+    answers: {
+      houseType: { label: "住まいの形態", answer: houseType, summary: houseType + " — " + (houseType === "一戸建て" ? "土地と庭のある住まい" : "管理と構造のしっかりした集合住宅"), reason: houseReason },
+      direction: { label: "住まいが向く方角", answer: dir.name, summary: dir.name + " — " + dir.detail, reason: dirReason },
+      floor: { label: "おすすめの階", answer: floorName, summary: floorName + " — " + floorRange, reason: floorReason },
+      environment: { label: "周辺環境", answer: env.name, summary: env.name + " — " + env.detail, reason: envReason },
+      ownership: { label: "持ち家 / 賃貸", answer: ownership, summary: ownership + " — " + (ownership === "持ち家" ? "根を下ろして自分の場所を持つ暮らし" : "必要なときに身軽に移れる暮らし"), reason: ownReason }
+    },
+    timing: timing,
+    currentHome: currentHome,
+    tips: tips, cautions: cautions,
+    sheetTipLines: TIP_SHORT_BY_ELEM[yong].concat([REDUCE_SHORT_BY_ELEM[gi], BALANCE_SHORT_BY_CLASS[cls]]),
+    tipSummary: tips.slice(0, 3)
+  };
+  var ageGroup = ageGroupFor(reportData.solarDate);
+  if (ageGroup !== "adult") { reportData.ageGroup = ageGroup; reportData = ageHumanizeReport(reportData, ageGroup); }
+  return reportData;
+}
+
+  // ======================= 画面・状態・お支払いロジック =======================
+  var PAYMENT_AMOUNT = 2000;
+  var DEPOSIT_BANK_INFO = "みずほ銀行 101-1234567（口座名義：株式会社バイトビーン）";
+  var TEST_PW_PREFIX = "00";
+  var STORAGE_REPORT = "fengshui_ja_report_data";
+  var STORAGE_PAYMENT = "fengshui_ja_verified_payment";
+
+  var currentReportData = null;
+  var lastRenderedSignature = "";
+  var selectedPayMethod = "CARD";
+  var selectedPayLabel = "クレジットカード";
+  var isPaying = false;
+  var isReportUnlocked = false;
+  var paidCustomerSignature = "";
+
+  function $(id) { return document.getElementById(id); }
+
+  function safeScroll(el, opts) {
+    try {
+      if (el && typeof el.scrollIntoView === "function") el.scrollIntoView(opts || { behavior: "smooth", block: "start" });
+    } catch (e) {}
+  }
+
+  function isRestrictedUnder17(dateStr) {
+    if (!dateStr) return false;
+    var parts = String(dateStr).split("-").map(Number);
+    if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) return false;
+    var now = new Date();
+    var age = now.getFullYear() - parts[0];
+    var curM = now.getMonth() + 1;
+    var curD = now.getDate();
+    if (curM < parts[1] || (curM === parts[1] && curD < parts[2])) age -= 1;
+    return age < 17;
+  }
+
+  function readFormIdentity() {
+    return {
+      name: String($("userName").value || "").trim(),
+      genderCode: String($("gender").value || ""),
+      calendarType: String($("calendarType").value || ""),
+      dateStr: String($("birthDate").value || "").trim(),
+      hourVal: String($("birthHour").value || ""),
+      currentHomeType: String($("currentHomeType").value || ""),
+      currentFacing: String($("currentFacing").value || ""),
+      currentFloor: String($("currentFloor").value || ""),
+      currentSurroundings: String($("currentSurroundings").value || ""),
+      currentOwnership: String($("currentOwnership").value || "")
+    };
+  }
+
+  // 未選択（""）は「分からない」と区別して署名に残す（空欄に戻したときも再ロックするため）。
+  function sigCurrentHomeValue(field, value) {
+    if (value === "" || value === null || value === undefined) return "";
+    return cleanCurrentHomeValue(field, value);
+  }
+
+  function normalizeIdentitySignature(id) {
+    var cleanName = String(id.name || "").trim().replace(/\s+/g, " ");
+    var cleanGender = Object.prototype.hasOwnProperty.call(ALLOWED_GENDER_VALUES, id.genderCode) ? id.genderCode : ("INVALID:" + String(id.genderCode));
+    var cleanCal = Object.prototype.hasOwnProperty.call(ALLOWED_CALENDAR_VALUES, id.calendarType) ? id.calendarType : ("INVALID:" + String(id.calendarType));
+    var cleanDate = String(id.dateStr || "").trim();
+    var cleanHour = (id.hourVal === undefined || id.hourVal === null || id.hourVal === "") ? "unknown" : String(id.hourVal);
+    var cleanCurType = sigCurrentHomeValue("currentHomeType", id.currentHomeType);
+    var cleanCurFacing = sigCurrentHomeValue("currentFacing", id.currentFacing);
+    var cleanCurFloor = sigCurrentHomeValue("currentFloor", id.currentFloor);
+    var cleanCurSurr = sigCurrentHomeValue("currentSurroundings", id.currentSurroundings);
+    var cleanCurOwn = sigCurrentHomeValue("currentOwnership", id.currentOwnership);
+    return cleanName + "|" + cleanGender + "|" + cleanCal + "|" + cleanDate + "|" + cleanHour + "|" + cleanCurType + "|" + cleanCurFacing + "|" + cleanCurFloor + "|" + cleanCurSurr + "|" + cleanCurOwn;
+  }
+
+  function syncCoreFlowHeading(unlocked) {
+    var heading = $("coreFlowTitle");
+    if (!heading) return;
+    heading.innerText = unlocked ? "住まいの風水 鑑定のポイント" : "【無料プレビュー】住まいの風水 鑑定のポイント";
+  }
+
+  function syncPaidBanner() {
+    var banner = $("paidCompletedBanner");
+    if (!banner) return;
+    banner.style.display = isReportUnlocked ? "block" : "none";
+  }
+
+  function setActionButtonLabel(unlocked) {
+    var btn = $("previewBtn");
+    if (!btn) return;
+    btn.innerText = unlocked ? "鑑定結果を見る" : "住まいの風水をプレビュー";
+  }
+
+  function showValidation(message, focusEl) {
+    var box = $("validationAlert");
+    box.innerText = message;
+    box.style.display = "block";
+    if (focusEl && typeof focusEl.focus === "function") { try { focusEl.focus(); } catch (e) {} }
+    safeScroll(box, { behavior: "smooth", block: "center" });
+  }
+
+  function hideValidation() {
+    var box = $("validationAlert");
+    box.innerText = "";
+    box.style.display = "none";
+  }
+
+  function clearStorage() {
+    try {
+      sessionStorage.removeItem(STORAGE_REPORT);
+      sessionStorage.removeItem(STORAGE_PAYMENT);
+    } catch (e) {}
+  }
+
+  function placeholderSummary() {
+    return {
+      summaryHouseType: "お支払い後に表示される住まいの形態の判定と理由です。",
+      summaryDirection: "お支払い後に表示されるおすすめの向きと理由です。",
+      summaryFloor: "お支払い後に表示されるおすすめの階と理由です。",
+      summaryEnvironment: "お支払い後に表示される周辺環境の判定と理由です。",
+      summaryOwnership: (currentAgeGroup !== "adult") ? "お支払い後に表示される今のお住まいの環境づくりのヒントと理由です。" : "お支払い後に表示される持ち家・賃貸の判定と理由です。",
+      summaryTiming: (currentAgeGroup !== "adult") ? "お支払い後に表示される暮らしの空間と部屋の整え方によい年と月、気をつけたい月です。" : "お支払い後に表示される引っ越し・購入のよい年と月、気をつけたい月です。",
+      summaryCurrentHome: "お支払い後に表示される今の住まいとベストフィットの比較、今すぐできる3つの調整です。"
+    };
+  }
+
+  function clearDetailedDOM() {
+    var ph = placeholderSummary();
+    Object.keys(ph).forEach(function (id) { $(id).innerText = ph[id]; });
+    $("detailHouseType").innerText = "";
+    $("detailDirection").innerText = "";
+    $("detailFloor").innerText = "";
+    $("detailEnvironment").innerText = "";
+    $("detailOwnership").innerText = "";
+    $("detailTiming").innerText = "";
+    $("timingList").innerHTML = "";
+    $("detailCurrentHome").innerText = "";
+    $("currentHomeCompareList").innerHTML = "";
+    $("currentHomeChanges").innerHTML = "";
+    $("detailOheng").innerText = "";
+    $("ohengBars").innerHTML = "";
+    $("homeTipsList").innerHTML = "";
+    $("cautionsList").innerHTML = "";
+    $("oneSheetTitle").innerText = "住まいの風水 鑑定まとめ";
+    $("sheetHouseType").innerHTML = "";
+    $("sheetDirection").innerHTML = "";
+    $("sheetFloor").innerHTML = "";
+    $("sheetEnvironment").innerHTML = "";
+    $("sheetOwnership").innerHTML = "";
+    $("sheetTiming").innerHTML = "";
+    $("sheetCurrentHome").innerHTML = "";
+    $("sheetTips").innerHTML = "";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var currentAgeGroup = "adult";
+  var ageStaticTouched = false;
+  var ageStaticBackup = {};
+  function ageQSA(sel) { try { return document.querySelectorAll(sel) || []; } catch (e) { return []; } }
+  function ageSetText(el, txt) { if (el) el.textContent = txt; }
+  function applyAgeStaticDOM(group) {
+    var ageFit = (group === "youth" || group === "senior");
+    currentAgeGroup = group;
+    if (!ageFit && !ageStaticTouched) return;
+    var hs = ageQSA("h4");
+    if (hs.length >= 10) {
+      ageSetText(hs[4], ageFit ? "5. 今のお住まいを大切に — 暮らしの空間と部屋の整え方" : "5. 持ち家か、賃貸か");
+      ageSetText(hs[5], ageFit ? "6. 暮らしの空間と部屋の整え方によい時期" : "6. 引っ越し・購入のよい時期");
+      ageSetText(hs[9], ageFit ? "10. 今のお住まいでの暮らしで気をつけたいこと" : "10. 住まいを選ぶときに気をつけたいこと");
+    }
+    var lockSub = ageQSA(".lock-sub");
+    if (lockSub.length) ageSetText(lockSub[0], ageFit ? "住まいの形態 ・ 向き ・ 階数 ・ 周辺環境 ・ 暮らしの空間 ・ 部屋の整え方の時期 ・ 今の住まいとの比較" : "住まいの形態 ・ 向き ・ 階数 ・ 周辺環境 ・ 持ち家／賃貸 ・ 引っ越し・購入の時期 ・ 今の住まいとの比較");
+    var pwP = ageQSA("#paywallOverlay p");
+    if (pwP.length) ageSetText(pwP[0], ageFit ? "お支払いいただくと、住まいの5つの鑑定と理由、今のお住まい・暮らしの空間・部屋の整え方、今の住まいとの比較、今変えるとよいこと、記念PDFがすべてご覧いただけます" : "お支払いいただくと、住まいの5つの鑑定と理由、引っ越し・購入のよい時期、今の住まいとの比較、今変えるとよいこと、記念PDFがすべてご覧いただけます");
+    var pwS = ageQSA("#paywallOverlay span");
+    if (pwS.length) ageSetText(pwS[0], ageFit ? "住まいの形態・向き・階数・周辺環境・暮らしの空間 ・ 部屋の整え方の時期 ・ 今の住まいとの比較と3つの調整 ・ 五行の根拠 ・ 実践のヒント" : "住まいの形態・向き・階数・周辺環境・持ち家／賃貸 ・ 引っ越し・購入の時期 ・ 今の住まいとの比較と3つの調整 ・ 五行の根拠 ・ 実践のヒント");
+    var labels = ageQSA('label[for="currentOwnership"]');
+    if (labels.length) ageSetText(labels[0], ageFit ? "住まいの暮らし方" : "所有形態");
+    var soEl = $("summaryOwnership");
+    if (soEl) {
+      ageSetText(soEl, ageFit ? "お支払い後に表示される今のお住まいの環境づくりのヒントと理由です。" : "お支払い後に表示される持ち家・賃貸の判定と理由です。");
+    }
+    var nb = ageQSA(".notice-box");
+    if (nb.length) {
+      if (ageFit) {
+        if (ageStaticBackup.notice === undefined) ageStaticBackup.notice = nb[0].innerHTML;
+        nb[0].innerHTML = String(ageStaticBackup.notice).split("不動産契約の判断").join("住まいの暮らし方の判断").split("不動産の判断").join("住まいの暮らし方の判断");
+      } else if (ageStaticBackup.notice !== undefined) {
+        nb[0].innerHTML = ageStaticBackup.notice;
+      }
+    }
+    var ep = ageQSA(".easy-pay-note");
+    if (ep.length) {
+      if (ageFit) {
+        if (ageStaticBackup.easy === undefined) ageStaticBackup.easy = ep[0].innerHTML;
+        ep[0].innerHTML = String(ageStaticBackup.easy).split("決済代行会社の契約・チャネル").join("決済代行会社の連携・チャネル");
+      } else if (ageStaticBackup.easy !== undefined) {
+        ep[0].innerHTML = ageStaticBackup.easy;
+      }
+    }
+    try {
+      var sel = $("currentOwnership");
+      if (sel && sel.options && sel.options.length) {
+        for (var oi = 0; oi < sel.options.length; oi++) {
+          var op = sel.options[oi];
+          if (op.value === "own") op.textContent = ageFit ? "自分の手で整える住まい" : "持ち家";
+          else if (op.value === "rent") op.textContent = ageFit ? "借りて暮らす住まい" : "賃貸";
+        }
+      }
+    } catch (e) {}
+    ageStaticTouched = ageFit;
+  }
+  function isAgeFitGroup(group) { return group === "youth" || group === "senior"; }
+
+  function renderReportToDOM(data, includeFullDetails) {
+    currentAgeGroup = (data && data.ageGroup) ? data.ageGroup : "adult";
+    applyAgeStaticDOM(currentAgeGroup);
+    var genderLabel = data.gender || (data.genderCode === "M" ? "男性" : "女性");
+
+    $("matchBadgeArea").innerHTML =
+      '<div class="tag-match">' + escapeHtml(data.ddi) + ' ・ 日柱 ' + escapeHtml(data.dayGanJi) + ' ・ 住まいの風水マッチ</div>';
+
+    $("userSummaryTitle").innerText =
+      data.name + "さん（" + genderLabel + " ・ " + data.ddi + " ・ 日柱 " + data.dayGanJi + "）— 住まいの風水鑑定";
+    $("sajuMetaText").innerText = data.saju;
+    // お支払い完了後はプレビュー案内の代わりに、お支払い完了の案内を表示する。
+    var ageGroup = (data && data.ageGroup) ? data.ageGroup : "adult";
+    $("previewSummaryLine").innerText = includeFullDetails
+      ? ((ageGroup === "youth" || ageGroup === "senior") ? "お支払いが完了し、住まいの5つの鑑定、今のお住まい・暮らしの空間・部屋の整え方、今の住まいとの比較、五行の根拠、実践のヒント、記念PDFがすべて開きました。下でご確認ください。" : "お支払いが完了し、住まいの5つの鑑定、引っ越し・購入のよい時期、今の住まいとの比較、五行の根拠、実践のヒント、記念PDFがすべて開きました。下でご確認ください。")
+      : data.previewLine;
+    var lockVeilEl = $("lockVeil");
+    if (lockVeilEl) lockVeilEl.style.display = includeFullDetails ? "none" : "";
+
+    if (!includeFullDetails) {
+      clearDetailedDOM();
+      syncCoreFlowHeading(false);
+      return;
+    }
+
+    var ans = data.answers;
+    $("summaryHouseType").innerText = "答え：" + ans.houseType.summary;
+    $("summaryDirection").innerText = "答え：" + ans.direction.summary;
+    $("summaryFloor").innerText = "答え：" + ans.floor.summary;
+    $("summaryEnvironment").innerText = "答え：" + ans.environment.summary;
+    $("summaryOwnership").innerText = "答え：" + ans.ownership.summary;
+    $("summaryTiming").innerText = "答え：" + data.timing.summaryAnswer;
+    $("summaryCurrentHome").innerText = data.currentHome.summary;
+
+    $("detailHouseType").innerText = ans.houseType.reason;
+    $("detailDirection").innerText = ans.direction.reason;
+    $("detailFloor").innerText = ans.floor.reason;
+    $("detailEnvironment").innerText = ans.environment.reason;
+    $("detailOwnership").innerText = ans.ownership.reason;
+    $("detailTiming").innerText = data.timing.overview;
+    $("timingList").innerHTML = (data.timing.list || []).map(function (t) {
+      return "<li>" + escapeHtml(t) + "</li>";
+    }).join("");
+    $("detailCurrentHome").innerText = data.currentHome.overview;
+    $("currentHomeCompareList").innerHTML = (data.currentHome.compareLines || []).map(function (t) {
+      return "<li>" + escapeHtml(t) + "</li>";
+    }).join("");
+    $("currentHomeChanges").innerHTML = (data.currentHome.changes || []).map(function (t) {
+      return "<li>" + escapeHtml(t) + "</li>";
+    }).join("");
+
+    var barsHtml = "";
+    for (var e = 0; e < 5; e++) {
+      barsHtml +=
+        '<div class="oheng-row">' +
+          '<span class="oheng-name">' + escapeHtml(ELEM_KO[e] + "（" + ELEM_HJ[e] + "）") + '</span>' +
+          '<span class="oheng-track"><span class="oheng-fill oheng-' + e + '" style="width:' + data.elemPct[e] + '%"></span></span>' +
+          '<span class="oheng-val">' + data.elemPct[e] + '%</span>' +
+        '</div>';
+    }
+    $("ohengBars").innerHTML = barsHtml;
+    $("detailOheng").innerText = data.ohengDetail;
+
+    $("homeTipsList").innerHTML = (data.tips || []).map(function (t) {
+      return "<li>" + escapeHtml(t) + "</li>";
+    }).join("");
+
+    $("cautionsList").innerHTML = (data.cautions || []).map(function (c) {
+      return "<li>" + escapeHtml(c) + "</li>";
+    }).join("");
+
+    $("oneSheetTitle").innerText = data.name + "さん — 住まいの風水 鑑定まとめ";
+    $("sheetHouseType").innerHTML = "<strong>住まいの形態：</strong> " + escapeHtml(ans.houseType.summary);
+    $("sheetDirection").innerHTML = "<strong>住まいが向く方角：</strong> " + escapeHtml(ans.direction.summary);
+    $("sheetFloor").innerHTML = "<strong>おすすめの階：</strong> " + escapeHtml(ans.floor.summary);
+    $("sheetEnvironment").innerHTML = "<strong>周辺環境：</strong> " + escapeHtml(ans.environment.summary);
+    $("sheetOwnership").innerHTML = "<strong>" + ((ageGroup === "youth" || ageGroup === "senior") ? "今のお住まいの暮らし方" : "持ち家 / 賃貸") + "：</strong> " + escapeHtml(ans.ownership.summary);
+    $("sheetTiming").innerHTML = "<strong>" + ((ageGroup === "youth" || ageGroup === "senior") ? "暮らしの空間・部屋の整え方によい時期" : "引っ越し・購入によい時期") + "：</strong> " + escapeHtml(data.timing.sheet);
+    $("sheetCurrentHome").innerHTML = "<strong>今の住まいとの比較：</strong> " + escapeHtml(data.currentHome.sheet);
+    $("sheetTips").innerHTML = "<strong>今の住まいで変えるとよいこと：</strong>" +
+      '<ul class="one-sheet-sublist">' +
+      (data.sheetTipLines || []).map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") +
+      "</ul>";
+
+    syncCoreFlowHeading(true);
+  }
+
+  function applyLockedUI() {
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    var payBtnUnlock = $("openPayModalBtn");
+    if (payBtnUnlock) payBtnUnlock.disabled = false;
+    syncPaidBanner();
+    var lockVeilEl = $("lockVeil");
+    if (lockVeilEl) lockVeilEl.style.display = "";
+    $("lockedContent").classList.remove("unlocked");
+    $("paywallOverlay").style.display = "block";
+    $("downloadArea").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+  }
+
+  // ---------- 入力チェック（厳密かつ分かりやすい日本語案内） ----------
+  function isValidCalendarDate(y, m, d) {
+    if (!(y >= 1 && y <= 9999)) return false;
+    if (!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return false;
+    var dt = new Date(2000, 0, 1);
+    dt.setFullYear(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+
+  // 名前に <, >, @, script, javascript:, メールアドレスが含まれていたらブロックする。（出力は innerText/escapeHtml でエスケープ）
+  var NAME_FORBIDDEN_PATTERN = /[<>@]|script|javascript:|[^\s@]+@[^\s@]+\.[^\s@]+/i;
+  var ERR_NAME_FORBIDDEN = "ニックネームには <、>、@、script などの文字やメールアドレスは使えません。";
+  // 性別・新暦/旧暦・出生時刻は許可された選択値のみ通す。（改ざんされた不正値はブロック）
+  var ALLOWED_GENDER_VALUES = { F: true, M: true };
+  var ALLOWED_CALENDAR_VALUES = { solar: true, lunar: true };
+  function isValidBirthHourValue(v) {
+    var s = String(v === undefined || v === null ? "" : v);
+    if (s === "unknown") return true;
+    return /^(?:[0-9]|1[01])$/.test(s);
+  }
+  var ERR_GENDER_INVALID = "性別の選択値が正しくありません。もう一度お選びください。";
+  var ERR_CALENDAR_INVALID = "新暦・旧暦の選択値が正しくありません。もう一度お選びください。";
+  var ERR_BIRTH_HOUR_INVALID = "出生時刻の選択値が正しくありません。もう一度お選びください。";
+
+  // 名前にお名前・ニックネームの文字（漢字・ひらがな・カタカナ・英字など）が
+  // 1文字でも含まれるかを確認する。空・数字・記号・空白だけなら false。
+  function hasNameLetter(name) {
+    var s = String(name || "");
+    try { if (typeof s.normalize === "function") s = s.normalize("NFKC"); } catch (e) {}
+    s = s.replace(/[\s\u3000]+/g, "");
+    if (!s) return false;
+    try { if (new RegExp("\\p{L}", "u").test(s)) return true; } catch (e) {}
+    return /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/.test(s);
+  }
+
+  function nameCharLength(name) {
+    var s = String(name || "");
+    if (typeof Array.from === "function") return Array.from(s).length;
+    return s.length;
+  }
+
+  var CURRENT_HOME_FIELDS = [
+    { id: "currentHomeType", label: "住まいの形態" },
+    { id: "currentFacing", label: "向き" },
+    { id: "currentFloor", label: "階数" },
+    { id: "currentSurroundings", label: "周辺環境" },
+    { id: "currentOwnership", label: "所有形態" }
+  ];
+
+  function validateInputs() {
+    var id = readFormIdentity();
+    var errors = [];
+    var focusEl = null;
+    function addError(msg, el) {
+      errors.push(msg);
+      if (!focusEl && el) focusEl = el;
+    }
+
+    // 0) 選択値（性別・新暦/旧暦・出生時刻）が許可された値か確認する。
+    var rawGenderVal = String($("gender").value || "");
+    var rawCalendarVal = String($("calendarType").value || "");
+    var rawHourVal = String($("birthHour").value || "");
+    if (!Object.prototype.hasOwnProperty.call(ALLOWED_GENDER_VALUES, rawGenderVal)) {
+      addError(ERR_GENDER_INVALID, $("gender"));
+    }
+    if (!Object.prototype.hasOwnProperty.call(ALLOWED_CALENDAR_VALUES, rawCalendarVal)) {
+      addError(ERR_CALENDAR_INVALID, $("calendarType"));
+    }
+    if (!isValidBirthHourValue(rawHourVal)) {
+      addError(ERR_BIRTH_HOUR_INVALID, $("birthHour"));
+    }
+
+    // 1) ニックネーム（空白のみ・20文字超・スクリプト/HTML/メール・数字/記号のみは不可）
+    var rawNameVal = String($("userName").value || "");
+    if (rawNameVal.length > 0 && rawNameVal.trim() === "") {
+      addError("ニックネームは空白のみでは入力できません。", $("userName"));
+    } else if (!id.name) {
+      addError("ニックネームを入力してください。本名は必要ありません。", $("userName"));
+    } else if (NAME_FORBIDDEN_PATTERN.test(id.name)) {
+      addError(ERR_NAME_FORBIDDEN, $("userName"));
+    } else if (!hasNameLetter(id.name)) {
+      addError("数字や記号だけでなく、お名前やニックネームの文字を入れてください。", $("userName"));
+    } else if (nameCharLength(id.name) > 20) {
+      addError("ニックネームは20文字以内でご入力ください。", $("userName"));
+    }
+
+    // 2) 生年月日（形式→実在する日付→範囲→未来→旧暦→年齢の順に確認）
+    var nowDate = new Date();
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    var todayStr = nowDate.getFullYear() + "-" + pad2(nowDate.getMonth() + 1) + "-" + pad2(nowDate.getDate());
+    var dateStr = id.dateStr;
+    var ageCheckDate = null;
+    if (!dateStr) {
+      addError("生年月日を入力してください。", $("birthDate"));
+    } else {
+      var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+      if (!dm) {
+        addError("存在しない日付です。正しい生年月日をご確認ください。", $("birthDate"));
+      } else {
+        var y = Number(dm[1]), m = Number(dm[2]), d = Number(dm[3]);
+        if (!isValidCalendarDate(y, m, d)) {
+          addError("存在しない日付です。正しい生年月日をご確認ください。", $("birthDate"));
+        } else if (dateStr < "1900-01-01") {
+          addError("1900年1月1日以降の日付をご入力ください。", $("birthDate"));
+        } else if (dateStr > todayStr) {
+          addError("未来の日付は選べません。生まれた日をご入力ください。", $("birthDate"));
+        } else if (id.calendarType === "lunar") {
+          var lunarSolar = solarFromLunar(y, m, d);
+          if (!lunarSolar) {
+            addError("存在しない日付です。正しい生年月日をご確認ください。（旧暦の日付をご確認ください）", $("birthDate"));
+          } else {
+            var lunarIso = lunarSolar.y + "-" + pad2(lunarSolar.m) + "-" + pad2(lunarSolar.d);
+            if (lunarIso > todayStr) {
+              addError("未来の日付は選べません。生まれた日をご入力ください。", $("birthDate"));
+            } else {
+              ageCheckDate = lunarIso;
+            }
+          }
+        } else {
+          ageCheckDate = dateStr;
+        }
+      }
+    }
+
+    // 3) 年齢制限（満17歳未満は鑑定不可）
+    if (ageCheckDate && isRestrictedUnder17(ageCheckDate)) {
+      addError("満17歳以上の方のみご利用いただけます。生年月日をご確認ください。", $("birthDate"));
+    }
+
+    // 4) 今の住まい5項目（未選択・許可外の改ざん値を項目名付きで案内）
+    var missingCurrent = [];
+    CURRENT_HOME_FIELDS.forEach(function (f) {
+      var rawHomeVal = String($(f.id).value || "");
+      var allowedHome = CURRENT_HOME_VALUES[f.id];
+      if (rawHomeVal === "" || !allowedHome || !Object.prototype.hasOwnProperty.call(allowedHome, rawHomeVal)) {
+        missingCurrent.push(f);
+      }
+    });
+    if (missingCurrent.length > 0) {
+      var missingLabels = missingCurrent.map(function (f) { return f.label; }).join("・");
+      addError("今の住まいの情報を選んでください。分からない場合は「分からない」をお選びいただけます。（未選択：" + missingLabels + "）", $(missingCurrent[0].id));
+    }
+
+    return { id: id, errors: errors, focusEl: focusEl };
+  }
+
+  function runPreview() {
+    hideValidation();
+    clearValidationStyle();
+    var validation = validateInputs();
+    var id = validation.id;
+
+    if (validation.errors.length > 0) {
+      currentReportData = null;
+      lastRenderedSignature = "";
+      closePayModal();
+      applyLockedUI();
+      clearStorage();
+      $("restrictedBox").style.display = "none";
+      $("normalReportWrap").style.display = "block";
+      $("relockNotice").style.display = "none";
+      $("resultSection").style.display = "none";
+      showValidation(validation.errors.join(" "), validation.focusEl);
+      return;
+    }
+    $("restrictedBox").style.display = "none";
+    $("normalReportWrap").style.display = "block";
+
+    var sig = normalizeIdentitySignature(id);
+
+    // お支払いが完了していて、入力値がお支払い当時と完全に同じときだけ開く。
+    if (isReportUnlocked && paidCustomerSignature && sig === paidCustomerSignature && currentReportData && lastRenderedSignature === sig) {
+      renderReportToDOM(currentReportData, true);
+      $("resultSection").style.display = "block";
+      unlockReportUI(false);
+      return;
+    }
+
+    // お支払い後に入力が変わっていたら、必ずもう一度ロックする。
+    if (isReportUnlocked && sig !== paidCustomerSignature) {
+      lockAfterInputChange(true);
+    }
+
+    var report = computeReport(id);
+    currentReportData = report;
+    lastRenderedSignature = sig;
+
+    renderReportToDOM(report, false);
+    applyLockedUI();
+    $("relockNotice").style.display = "none";
+    $("resultSection").style.display = "block";
+    safeScroll($("resultSection"), { behavior: "smooth", block: "start" });
+  }
+
+  // お支払い後に10個の入力（ニックネーム・性別・生年月日・出生時刻・新暦/旧暦・今の住まい5項目）の
+  // どれか1つでも変わったら、その場で再ロックする
+  function lockAfterInputChange(wasUnlocked) {
+    var prevPreviewLine = currentReportData ? currentReportData.previewLine : "";
+    isReportUnlocked = false;
+    paidCustomerSignature = "";
+    var payBtnRelock = $("openPayModalBtn");
+    if (payBtnRelock) payBtnRelock.disabled = false;
+    currentReportData = null;
+    lastRenderedSignature = "";
+    clearStorage();
+    clearDetailedDOM();
+    var lockVeilEl = $("lockVeil");
+    if (lockVeilEl) lockVeilEl.style.display = "";
+    $("lockedContent").classList.remove("unlocked");
+    $("downloadArea").style.display = "none";
+    $("paidCompletedBanner").style.display = "none";
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    if (wasUnlocked) {
+      $("paywallOverlay").style.display = "block";
+      $("relockNotice").style.display = "block";
+      $("resultSection").style.display = "block";
+      $("matchBadgeArea").innerHTML = '<div class="tag-match">入力変更 ・ 再ロック</div>';
+      $("userSummaryTitle").innerText = "入力情報が変わったため、鑑定が再びロックされました";
+      $("sajuMetaText").innerText = "新しい情報で「住まいの風水をプレビュー」をもう一度ご確認ください。";
+      $("previewSummaryLine").innerText = prevPreviewLine || "入力情報が変わったため、お支払い済みの鑑定が閉じました。新しい情報でプレビューを確認し、必要ならもう一度お支払いください。";
+      safeScroll($("relockNotice"), { behavior: "smooth", block: "center" });
+    } else {
+      $("relockNotice").style.display = "none";
+      $("paywallOverlay").style.display = "block";
+      $("resultSection").style.display = "none";
+      hideValidation();
+    }
+  }
+
+  function onIdentityFieldChanged() {
+    var id = readFormIdentity();
+    try { applyAgeStaticDOM(ageGroupFor(id.dateStr)); } catch (e) {}
+    var sig = normalizeIdentitySignature(id);
+    if (isReportUnlocked) {
+      // お支払い後は、どの入力項目でも入力イベントが起きた瞬間に再ロックする。
+      lockAfterInputChange(true);
+      return;
+    }
+    if (currentReportData && lastRenderedSignature && sig !== lastRenderedSignature) {
+      lockAfterInputChange(false);
+      showValidation("入力情報が変わりました。新しい情報で「住まいの風水をプレビュー」をもう一度押してください。", null);
+      var box = $("validationAlert");
+      box.style.background = "#fff8e6";
+      box.style.borderColor = "#e6c36a";
+      box.style.color = "#7a5200";
+    }
+  }
+
+  function clearValidationStyle() {
+    var box = $("validationAlert");
+    box.style.background = "";
+    box.style.borderColor = "";
+    box.style.color = "";
+  }
+
+  // ---------- お支払い ----------
+  function updateVirtualAccountPreview() {
+    var bank = $("virtualBankSelect").value || "みずほ銀行";
+    var bankPrefixMap = { "みずほ銀行": "101", "三井住友銀行": "202", "三菱UFJ銀行": "303", "ゆうちょ銀行": "404" };
+    var prefix = bankPrefixMap[bank] || "101";
+    $("generatedVirtualAccount").innerText =
+      "テスト用仮想口座：" + bank + " " + prefix + "-1234567（口座名義：株式会社バイトビーン）";
+  }
+
+  function syncPaymentPanels() {
+    var cardPanel = $("cardTestPanel");
+    var easyPanel = $("easyPayPanel");
+    var bankPanel = $("bankTransferPanel");
+    var virtualWrap = $("virtualAccountSelectWrap");
+    var bankTitle = $("bankPanelTitle");
+
+    cardPanel.style.display = "none";
+    easyPanel.style.display = "none";
+    bankPanel.style.display = "none";
+
+    if (selectedPayMethod === "CARD") {
+      cardPanel.style.display = "block";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      easyPanel.style.display = "block";
+    } else if (selectedPayMethod === "VIRTUAL_ACCOUNT") {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "block";
+      bankTitle.innerText = "仮想口座振込および領収書のご案内";
+      updateVirtualAccountPreview();
+      syncCashReceiptInputVisibility();
+    } else {
+      bankPanel.style.display = "block";
+      virtualWrap.style.display = "none";
+      bankTitle.innerText = "銀行振込および領収書のご案内";
+      syncCashReceiptInputVisibility();
+    }
+  }
+
+  function syncCashReceiptInputVisibility() {
+    var typeSelect = $("cashReceiptType");
+    var numWrap = $("cashReceiptNumberWrap");
+    numWrap.style.display = (typeSelect.value === "NONE") ? "none" : "block";
+  }
+
+  function openPayModal() {
+    // すでにお支払い済みでロックが解除されている状態では、再決済をブロックする。（入力変更で再ロックされた後にのみ決済可能）
+    if (isReportUnlocked) { closePayModal(); return; }
+    var payValidation = validateInputs();
+    if (payValidation.errors.length > 0) {
+      closePayModal();
+      showValidation(payValidation.errors.join(" "), payValidation.focusEl);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      alert("先に住まいの風水のプレビューをご覧ください。");
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr)) {
+      alert("満17歳以上の方のみご利用いただけます。");
+      return;
+    }
+    var genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
+    var birthInfo = currentReportData.birthDisplay || (currentReportData.calendarLabel + " " + formatIsoDateJa(currentReportData.dateStr));
+    $("modalBuyerInfo").innerText =
+      "お申し込み：" + currentReportData.name + "さん（" + genderLabel + " ・ " + birthInfo + " ・ " + currentReportData.hourText + "）";
+    isPaying = false;
+    var payGuardBtn = $("confirmPayBtn");
+    if (payGuardBtn) { payGuardBtn.disabled = false; payGuardBtn.innerText = "お支払いへ"; }
+    syncPaymentPanels();
+    $("payModal").style.display = "flex";
+  }
+
+  function closePayModal() {
+    $("payModal").style.display = "none";
+  }
+
+  // ---------- 一戸建て＋6階以上の矛盾確認 ----------
+  var HOME_CONTRADICTION_MESSAGE = "一戸建てで6階以上を選択されています。実際の住まい・階数でお間違いありませんか？";
+
+  function isHomeContradiction(id) {
+    return !!id && id.currentHomeType === "house" && (id.currentFloor === "high" || id.currentFloor === "top");
+  }
+
+  function openHomeContradictionModal() {
+    var msgEl = $("homeContradictionMessage");
+    if (msgEl) msgEl.innerText = HOME_CONTRADICTION_MESSAGE;
+    $("homeContradictionModal").style.display = "flex";
+  }
+
+  function closeHomeContradictionModal() {
+    var modal = $("homeContradictionModal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function confirmHomeContradictionAndOpenPayModal() {
+    closeHomeContradictionModal();
+    openPayModal();
+  }
+
+  function cancelHomeContradictionAndReturn() {
+    closeHomeContradictionModal();
+    $("payModal").style.display = "none";
+    var typeEl = $("currentHomeType");
+    var floorEl = $("currentFloor");
+    safeScroll(typeEl, { behavior: "smooth", block: "center" });
+    try { if (typeEl && typeof typeEl.focus === "function") typeEl.focus(); } catch (e) {}
+    safeScroll(floorEl, { behavior: "smooth", block: "center" });
+    try { if (floorEl && typeof floorEl.focus === "function") floorEl.focus(); } catch (e) {}
+  }
+
+  function handleOpenPayModalClick() {
+    if (isReportUnlocked) { closePayModal(); return; }
+    var check = validateInputs();
+    var sameAsReport = !!(currentReportData && check.errors.length === 0 &&
+      normalizeIdentitySignature(check.id) === normalizeIdentitySignature(currentReportData));
+    if (sameAsReport && !isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr) && isHomeContradiction(check.id)) {
+      openHomeContradictionModal();
+      return;
+    }
+    openPayModal();
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll(".pay-method").forEach(function (m) { m.classList.remove("active"); });
+    el.classList.add("active");
+    selectedPayMethod = el.getAttribute("data-method") || "CARD";
+    selectedPayLabel = el.getAttribute("data-label") || "クレジットカード";
+    syncPaymentPanels();
+  }
+
+  function requestPayment() {
+    // お支払い完了でロックが解除されている状態では、再決済を許可しない。
+    if (isReportUnlocked) { closePayModal(); return; }
+    if (isPaying) return;
+    isPaying = true;
+    var confirmBtn = $("confirmPayBtn");
+    if (confirmBtn) confirmBtn.disabled = true;
+    function resetPayGuard() {
+      isPaying = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
+    var payValidation = validateInputs();
+    if (payValidation.errors.length > 0) {
+      resetPayGuard();
+      closePayModal();
+      currentReportData = null;
+      lastRenderedSignature = "";
+      applyLockedUI();
+      clearStorage();
+      $("resultSection").style.display = "none";
+      showValidation(payValidation.errors.join(" "), payValidation.focusEl);
+      return;
+    }
+    if (!currentReportData || !currentReportData.name) {
+      resetPayGuard();
+      alert("先に住まいの風水のプレビューをご覧ください。");
+      return;
+    }
+    if (isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr)) {
+      resetPayGuard();
+      alert("満17歳以上の方のみご利用いただけます。");
+      return;
+    }
+    // フォームの値がお支払い対象の鑑定と違う場合は、お支払いを進めない
+    var nowId = readFormIdentity();
+    if (normalizeIdentitySignature(nowId) !== normalizeIdentitySignature(currentReportData)) {
+      resetPayGuard();
+      closePayModal();
+      lockAfterInputChange(false);
+      showValidation("入力情報が変わりました。新しい情報でプレビューをもう一度ご確認ください。", null);
+      return;
+    }
+    if (!$("payConsentCheck").checked) {
+      resetPayGuard();
+      alert("デジタルコンテンツの提供方法と返金・利用案内の確認にチェックを入れてください。");
+      return;
+    }
+
+    var pwVal = "";
+    var extraInfo = "";
+
+    if (selectedPayMethod === "CARD") {
+      pwVal = ($("cardPwInput").value || "").trim();
+      var issuer = $("cardIssuerSelect").value;
+      var cardNo = ($("cardNumberInput").value || "").trim();
+      var expiry = ($("cardExpiryInput").value || "").trim();
+      if (!cardNo || !expiry || !pwVal) {
+        resetPayGuard();
+        alert("カード番号16桁、有効期限、パスワード先頭2桁（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = issuer + "（" + cardNo + "）";
+    } else if (selectedPayMethod === "EASY_PAY") {
+      pwVal = ($("easyPayPwInput").value || "").trim();
+      var provider = $("easyPayProviderSelect").value;
+      if (!pwVal) {
+        resetPayGuard();
+        alert("スマホ決済の確認パスワード先頭2桁（テスト：00）を入力してください。");
+        return;
+      }
+      extraInfo = "スマホ決済（" + provider + "）";
+    } else {
+      pwVal = ($("cashPwInput").value || "").trim();
+      if (!pwVal) {
+        resetPayGuard();
+        alert("お支払い確認パスワード先頭2桁（テスト：00）を入力してください。");
+        return;
+      }
+      if (selectedPayMethod === "VIRTUAL_ACCOUNT") extraInfo = $("generatedVirtualAccount").innerText;
+      else extraInfo = DEPOSIT_BANK_INFO;
+    }
+
+    if (pwVal !== TEST_PW_PREFIX) {
+      resetPayGuard();
+      alert("テスト用パスワードの先頭2桁は00です。00を入力してください。");
+      return;
+    }
+
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "お支払い処理中...";
+
+    var orderId = "FENGSHUI_JA_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    var buyerSig = normalizeIdentitySignature(currentReportData);
+
+    var cashType = $("cashReceiptType").value;
+    var cashNumber = ($("cashReceiptNumber").value || "").trim();
+
+    try {
+      sessionStorage.setItem(STORAGE_REPORT, JSON.stringify(currentReportData));
+      sessionStorage.setItem(STORAGE_PAYMENT, JSON.stringify({
+        ok: true,
+        orderId: orderId,
+        amount: PAYMENT_AMOUNT,
+        method: selectedPayMethod,
+        methodLabel: selectedPayLabel,
+        extraInfo: extraInfo,
+        depositAccount: DEPOSIT_BANK_INFO,
+        cashReceipt: { type: cashType, number: cashNumber },
+        buyerSignature: buyerSig,
+        paidAt: Date.now()
+      }));
+    } catch (e) {}
+
+    closePayModal();
+    if (currentReportData) renderReportToDOM(currentReportData, true);
+    unlockReportUI(true);
+    alert("お支払いが完了しました。");
+
+    // 連続クリック（ダブルクリック）の再入を防ぐため、成功後もボタンをロックしたままにする。
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = "お支払い完了";
+  }
+
+  function unlockReportUI(shouldScrollTop) {
+    isReportUnlocked = true;
+    var payBtnLock = $("openPayModalBtn");
+    if (payBtnLock) payBtnLock.disabled = true;
+    if (currentReportData) {
+      paidCustomerSignature = normalizeIdentitySignature(currentReportData);
+      renderReportToDOM(currentReportData, true);
+    }
+    syncPaidBanner();
+    $("relockNotice").style.display = "none";
+    $("resultSection").style.display = "block";
+    $("lockedContent").classList.add("unlocked");
+    $("paywallOverlay").style.display = "none";
+    $("downloadArea").style.display = "block";
+    setActionButtonLabel(true);
+    syncCoreFlowHeading(true);
+    if (shouldScrollTop) safeScroll($("resultSection"), { behavior: "smooth", block: "start" });
+  }
+
+  // ============================================================
+  // Souvenir PDF: dedicated cover page (page 1) + the full detailed
+  // reading (page 2+), auto-paginated with no clipped sentences.
+  // ============================================================
+  var SOUV_W = 1240;
+  var SOUV_H = 1754;
+  var SOUV_BG = "#F8F1E3";
+  var SOUV_BROWN_LINE = "#9E866B";
+  var SOUV_BROWN = "#7A634E";
+  var SOUV_BROWN_DEEP = "#5C432D";
+  var SOUV_INK = "#4A3321";
+  var SOUV_BODY = "#3A3027";
+  var SOUV_FONT = "'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif";
+  var SOUV_BRAND_TOP = "サジュイモ · 伝統四柱推命鑑定";
+  var SOUV_BRAND_FOOTER = "サジュイモ";
+  var SOUV_DISCLAIMER = "この鑑定は参考用です。重要なご判断はご自身でお願いいたします。";
+  var SOUV_LEFT = 96;
+  var SOUV_RIGHT = SOUV_W - 96;
+  var SOUV_WIDTH = SOUV_RIGHT - SOUV_LEFT;
+  var SOUV_CONT_TOP = 196;
+  var SOUV_CONTENT_BOTTOM = SOUV_H - 170;
+  var SOUV_FOOTER_RULE_Y = SOUV_H - 134;
+  var SOUV_FOOTER_Y = SOUV_H - 94;
+  var SOUV_NO_LINE_START = "、。，．・：；？！）」』】〉》〕］｝»”’ー…‥—–,.;:!?)]}%";
+  var SOUV_NO_LINE_END = "（「『【〈《〔［｛«“‘([{";
+
+  function souvFont(size, bold) {
+    return (bold ? "bold " : "") + size + "px " + SOUV_FONT;
+  }
+  function souvPad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function souvYmd(d) {
+    return d.getFullYear() + "-" + souvPad2(d.getMonth() + 1) + "-" + souvPad2(d.getDate());
+  }
+
+  function souvFormatDateTime(d) {
+    return "鑑定日時 " + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
+      souvPad2(d.getHours()) + "時" + souvPad2(d.getMinutes()) + "分";
+  }
+
+  // Latin words stay whole; CJK characters wrap one by one.
+  function souvTokenize(str) {
+    var units = [];
+    var i = 0;
+    while (i < str.length) {
+      var ch = str.charAt(i);
+      if (/[A-Za-z0-9]/.test(ch)) {
+        var j = i + 1;
+        while (j < str.length && /[A-Za-z0-9_'’\-\.\/]/.test(str.charAt(j))) j++;
+        units.push(str.slice(i, j));
+        i = j;
+      } else {
+        units.push(ch);
+        i++;
+      }
+    }
+    return units;
+  }
+
+  // Wraps every line of the whole text without any line-count or length cap.
+  function souvWrap(ctx, text, maxWidth, font) {
+    ctx.font = font;
+    var src = String(text === undefined || text === null ? "" : text);
+    var out = [];
+    var paras = src.split("\n");
+    for (var p = 0; p < paras.length; p++) {
+      var para = paras[p];
+      if (para === "") { out.push(""); continue; }
+      var units = souvTokenize(para);
+      var line = "";
+      for (var u = 0; u < units.length; u++) {
+        var unit = units[u];
+        // A single token longer than a line is split into characters.
+        if (line === "" && unit.length > 1 && ctx.measureText(unit).width > maxWidth) {
+          var pieces = unit.split("");
+          for (var q = 0; q < pieces.length; q++) units.splice(u + 1 + q, 0, pieces[q]);
+          unit = units[u];
+        }
+        if (line !== "" && ctx.measureText(line + unit).width > maxWidth) {
+          var lastCh = line.charAt(line.length - 1);
+          if (unit.length === 1 && SOUV_NO_LINE_START.indexOf(unit) !== -1) {
+            if (line.length > 1 && !/[A-Za-z0-9]/.test(lastCh)) {
+              out.push(line.slice(0, -1));
+              line = lastCh + unit;
+            } else {
+              out.push(line + unit);
+              line = "";
+            }
+            continue;
+          }
+          if (line.length > 1 && SOUV_NO_LINE_END.indexOf(lastCh) !== -1) {
+            out.push(line.slice(0, -1));
+            line = lastCh + unit;
+            continue;
+          }
+          out.push(line);
+          line = unit;
+        } else {
+          line += unit;
+        }
+      }
+      if (line !== "") out.push(line);
+    }
+    if (out.length === 0) out.push("");
+    return out;
+  }
+
+  // Page 1: dedicated souvenir cover, matching the exact sample layout:
+  //   #F8F1E3 full-page background, thin double #9E866B border, centered text only
+  //   (no icons, no cards, no boxes).
+  // opts: { brandTop, title, birthText, dateTimeText, dedicationLines: [line1, line2] }
+  function souvFitSize(ctx, text, maxWidth, startSize, minSize, bold) {
+    var size = startSize;
+    while (size > minSize) {
+      ctx.font = souvFont(size, bold);
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 1;
+    }
+    ctx.font = souvFont(size, bold);
+    return size;
+  }
+
+  function souvDrawCover(opts) {
+    var canvas = document.createElement("canvas");
+    canvas.width = SOUV_W;
+    canvas.height = SOUV_H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+
+    // 1) background: #F8F1E3 fills 100% of page 1
+    ctx.fillStyle = "#F8F1E3";
+    ctx.fillRect(0, 0, SOUV_W, SOUV_H);
+
+    // 2) double brown border: thin crisp lines, #9E866B
+    ctx.strokeStyle = "#9E866B";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+
+    // every line of cover text is centered horizontally
+    ctx.textAlign = "center";
+    var cx = SOUV_W / 2;
+    var maxTextW = SOUV_W * 0.84;
+
+    // 3) y = 0.19H: small muted brown top text
+    ctx.fillStyle = "#7A634E";
+    ctx.font = souvFont(30, false);
+    ctx.fillText(opts.brandTop, cx, 0.19 * SOUV_H);
+
+    // 4) y = 0.32H: large bold dark brown title (buyer name + product name)
+    ctx.fillStyle = "#4A3321";
+    var titleSize = souvFitSize(ctx, opts.title, maxTextW, 78, 30, true);
+    var titleFont = souvFont(titleSize, true);
+    var titleLines = souvWrap(ctx, opts.title, maxTextW + 60, titleFont);
+    ctx.font = titleFont;
+    if (titleLines.length <= 1) {
+      ctx.fillText(opts.title, cx, 0.32 * SOUV_H);
+    } else {
+      var tLH = Math.round(titleSize * 1.25);
+      var tStart = 0.32 * SOUV_H - ((titleLines.length - 1) * tLH) / 2;
+      for (var ti = 0; ti < titleLines.length; ti++) {
+        ctx.fillText(titleLines[ti], cx, tStart + ti * tLH);
+      }
+    }
+
+    // 5) y = 0.385H: medium brown birth date
+    ctx.fillStyle = "#5C432D";
+    var bSize = souvFitSize(ctx, opts.birthText, maxTextW, 38, 18, false);
+    ctx.font = souvFont(bSize, false);
+    ctx.fillText(opts.birthText, cx, 0.385 * SOUV_H);
+
+    // 6) y = 0.425H: medium brown reading date and time
+    ctx.fillStyle = "#5C432D";
+    var dSize = souvFitSize(ctx, opts.dateTimeText, maxTextW, 34, 18, false);
+    ctx.font = souvFont(dSize, false);
+    ctx.fillText(opts.dateTimeText, cx, 0.425 * SOUV_H);
+
+    // 7) y = 0.84H and y = 0.875H: two-line small muted brown dedication
+    ctx.fillStyle = "#7A634E";
+    var dedLines = opts.dedicationLines || [];
+    var dedYs = [0.84 * SOUV_H, 0.875 * SOUV_H];
+    for (var d = 0; d < dedLines.length && d < dedYs.length; d++) {
+      var sSize = souvFitSize(ctx, dedLines[d], maxTextW, 30, 16, false);
+      ctx.font = souvFont(sSize, false);
+      ctx.fillText(dedLines[d], cx, dedYs[d]);
+    }
+
+    return canvas;
+  }
+
+  // Body pages (page 2+): flows the whole detailed reading onto pages.
+  // opts: { title, sajuText, footLeft }
+  function souvCreateBodyFlow(opts) {
+    var pages = [];
+    var ctx = null;
+    var y = 0;
+    var contentTop = 0;
+    var hasContent = false;
+    var pageLineCounts = [];
+
+    function beginPage() {
+      var canvas = document.createElement("canvas");
+      canvas.width = SOUV_W;
+      canvas.height = SOUV_H;
+      var c = canvas.getContext("2d");
+      if (!c) throw new Error("Canvas context unavailable");
+      c.fillStyle = SOUV_BG;
+      c.fillRect(0, 0, SOUV_W, SOUV_H);
+      c.strokeStyle = SOUV_BROWN_LINE;
+      c.lineWidth = 1.5;
+      c.strokeRect(0.045 * SOUV_W, 0.035 * SOUV_H, 0.91 * SOUV_W, 0.93 * SOUV_H);
+      c.lineWidth = 1;
+      c.strokeRect(0.057 * SOUV_W, 0.044 * SOUV_H, 0.886 * SOUV_W, 0.912 * SOUV_H);
+      c.textAlign = "left";
+      pages.push({ canvas: canvas, ctx: c });
+      pageLineCounts.push(0);
+      ctx = c;
+      return c;
+    }
+
+    function startFirstBodyPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_INK;
+      var headFont = souvFont(40, true);
+      var titleLines = souvWrap(c, opts.title, SOUV_WIDTH, headFont);
+      var hy = 132;
+      c.font = headFont;
+      for (var i = 0; i < titleLines.length; i++) {
+        c.fillText(titleLines[i], SOUV_LEFT, hy);
+        hy += 52;
+      }
+      hy += 6;
+      if (opts.sajuText) {
+        var sajuFont = souvFont(21, false);
+        var sajuLines = souvWrap(c, opts.sajuText, SOUV_WIDTH, sajuFont);
+        c.fillStyle = SOUV_BROWN;
+        c.font = sajuFont;
+        for (var s = 0; s < sajuLines.length; s++) {
+          c.fillText(sajuLines[s], SOUV_LEFT, hy);
+          hy += 30;
+        }
+      }
+      hy += 18;
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, hy);
+      c.lineTo(SOUV_RIGHT, hy);
+      c.stroke();
+      y = hy + 56;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    function newContinuationPage() {
+      var c = beginPage();
+      c.fillStyle = SOUV_BROWN;
+      c.font = souvFont(22, true);
+      c.textAlign = "left";
+      c.fillText(opts.title, SOUV_LEFT, 112);
+      c.textAlign = "right";
+      c.font = souvFont(20, false);
+      c.fillText(SOUV_BRAND_FOOTER, SOUV_RIGHT, 112);
+      c.textAlign = "left";
+      c.strokeStyle = "#D8C6AC";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(SOUV_LEFT, 134);
+      c.lineTo(SOUV_RIGHT, 134);
+      c.stroke();
+      y = SOUV_CONT_TOP;
+      contentTop = y;
+      hasContent = false;
+    }
+
+    // Last-page guard: when a reading would spill only a handful of lines onto its
+    // final body page, the body is re-flowed with progressively tighter line height,
+    // section gap (sb) and paragraph gap (sa) - same text, nothing removed - so the
+    // last body page carries at least SOUV_MIN_LAST_LINES content lines.
+    var SOUV_MIN_LAST_LINES = 6;
+    var SOUV_FIT_SCALES = [1, 0.97, 0.95, 0.93, 0.92, 0.90, 0.88, 0.86, 0.84, 0.82, 0.80, 0.78, 0.76, 0.74, 0.72, 0.70];
+    var souvFitScale = 1;
+
+    function styleFor(kind) {
+      var st;
+      if (kind === "heading") st = { size: 30, bold: true, lh: 44, color: SOUV_INK, sb: 26, sa: 8, indent: 0, keepNext: true };
+      else if (kind === "subheading") st = { size: 24, bold: true, lh: 36, color: SOUV_INK, sb: 14, sa: 4, indent: 0, keepNext: true };
+      else if (kind === "summary") st = { size: 24, bold: true, lh: 35, color: SOUV_BROWN_DEEP, sb: 0, sa: 10, indent: 14 };
+      else if (kind === "item") st = { size: 21.5, bold: false, lh: 32, color: "#3A3027", sb: 0, sa: 5, indent: 26 };
+      else if (kind === "note") st = { size: 20, bold: false, lh: 30, color: "#6A5847", sb: 4, sa: 6, indent: 14 };
+      else st = { size: 22, bold: false, lh: 33, color: SOUV_BODY, sb: 0, sa: 12, indent: 0 };
+      if (souvFitScale !== 1) {
+        st.lh = Math.round(st.lh * souvFitScale * 2) / 2;
+        st.sb = Math.round(st.sb * souvFitScale);
+        st.sa = Math.round(st.sa * souvFitScale);
+      }
+      return st;
+    }
+
+    function measureBlocks(blocks) {
+      var out = [];
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        var text = String(b.text === undefined || b.text === null ? "" : b.text);
+        if (text.replace(/\s+/g, "") === "") continue;
+        var st = styleFor(b.kind);
+        var font = souvFont(st.size, st.bold);
+        var x = SOUV_LEFT + st.indent;
+        var w = SOUV_WIDTH - st.indent;
+        var lines = souvWrap(ctx, text, w, font);
+        out.push({ b: b, st: st, font: font, x: x, lines: lines, lh: st.lh });
+      }
+      return out;
+    }
+
+    function layoutOnce(blocks, scale) {
+      souvFitScale = scale;
+      pages = [];
+      pageLineCounts = [];
+      ctx = null;
+      y = 0;
+      contentTop = 0;
+      hasContent = false;
+      startFirstBodyPage();
+      var measured = measureBlocks(blocks);
+      for (var i = 0; i < measured.length; i++) {
+        var m = measured[i];
+        var st = m.st;
+        var next = measured[i + 1] || null;
+        var sb = hasContent ? st.sb : 0;
+
+        // Never leave a heading alone at the bottom of a page: the heading
+        // must fit together with the first two lines of what follows it.
+        if (st.keepNext && next) {
+          var afterHeading = y + sb + m.lines.length * m.lh + st.sa + next.st.sb;
+          var nextFitsFresh = (next.lines.length - 1) * next.lh <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP;
+          // If the next block fits on a fresh page, require all of it after the heading;
+          // otherwise require at least the first two lines.
+          var needBottom = nextFitsFresh
+            ? afterHeading + (next.lines.length - 1) * next.lh
+            : afterHeading + (Math.min(2, next.lines.length) - 1) * next.lh;
+          if (hasContent && needBottom > SOUV_CONTENT_BOTTOM) {
+            newContinuationPage();
+            sb = 0;
+          }
+        }
+
+        // A block that fits on a fresh page is never split: move it whole.
+        var blockLastOffset = (m.lines.length - 1) * m.lh;
+        if (hasContent && y + sb + blockLastOffset > SOUV_CONTENT_BOTTOM &&
+            blockLastOffset <= SOUV_CONTENT_BOTTOM - SOUV_CONT_TOP) {
+          newContinuationPage();
+          sb = 0;
+        }
+
+        y += sb;
+        for (var li = 0; li < m.lines.length; li++) {
+          if (hasContent && y > SOUV_CONTENT_BOTTOM) newContinuationPage();
+          ctx.font = m.font;
+          ctx.fillStyle = st.color;
+          ctx.fillText(m.lines[li], m.x, y);
+          y += m.lh;
+          hasContent = true;
+          pageLineCounts[pageLineCounts.length - 1] += 1;
+        }
+        y += st.sa;
+      }
+
+      // Footer on every body page: {name} · {YYYY-MM-DD} · {brand} + page label
+      var totalPages = pages.length + 1; // + the cover page
+      for (var p = 0; p < pages.length; p++) {
+        var fc = pages[p].ctx;
+        fc.strokeStyle = "#D8C6AC";
+        fc.lineWidth = 2;
+        fc.beginPath();
+        fc.moveTo(SOUV_LEFT, SOUV_FOOTER_RULE_Y);
+        fc.lineTo(SOUV_RIGHT, SOUV_FOOTER_RULE_Y);
+        fc.stroke();
+        fc.textAlign = "left";
+        fc.fillStyle = "#7A634E";
+        fc.font = souvFont(20, false);
+        fc.fillText(opts.footLeft, SOUV_LEFT, SOUV_FOOTER_Y);
+        fc.textAlign = "right";
+        fc.fillText((p + 2) + " / " + totalPages, SOUV_RIGHT, SOUV_FOOTER_Y);
+        fc.textAlign = "left";
+      }
+
+      // Reference disclaimer: small muted text at the very bottom of the last body page (above the footer).
+      if (SOUV_DISCLAIMER && pages.length) {
+        var discCtx = pages[pages.length - 1].ctx;
+        var discFont = souvFont(16, false);
+        var discLines = souvWrap(discCtx, SOUV_DISCLAIMER, SOUV_WIDTH, discFont);
+        discCtx.font = discFont;
+        discCtx.fillStyle = "#7A634E";
+        discCtx.textAlign = "center";
+        var discLineH = 24;
+        var discBaseY = SOUV_FOOTER_RULE_Y - 10;
+        var discTopY = discBaseY - (discLines.length - 1) * discLineH;
+        for (var dli = 0; dli < discLines.length; dli++) {
+          discCtx.fillText(discLines[dli], SOUV_W / 2, discTopY + dli * discLineH);
+        }
+        discCtx.textAlign = "left";
+      }
+
+      return pages;
+    }
+
+    // Normal spacing first; only if the last body page would hold fewer than
+    // SOUV_MIN_LAST_LINES lines, retry with a slightly tighter fit scale.
+    function drawAll(blocks) {
+      var best = null;
+      for (var fi = 0; fi < SOUV_FIT_SCALES.length; fi++) {
+        var attempt = layoutOnce(blocks, SOUV_FIT_SCALES[fi]);
+        var lastLines = pageLineCounts[pageLineCounts.length - 1] || 0;
+        if (!best || lastLines > best.lastLines) best = { scale: SOUV_FIT_SCALES[fi], lastLines: lastLines };
+        if (attempt.length <= 1 || lastLines >= SOUV_MIN_LAST_LINES) {
+          best = { scale: SOUV_FIT_SCALES[fi], lastLines: lastLines };
+          break;
+        }
+      }
+      if (best && best.scale !== souvFitScale) layoutOnce(blocks, best.scale);
+      var out = [];
+      for (var c = 0; c < pages.length; c++) out.push(pages[c].canvas);
+      return out;
+    }
+
+
+    return { drawAll: drawAll };
+  }
+
+  function souvDataUrlToBytes(dataUrl) {
+    var base64Part = String(dataUrl || "").split(",")[1] || "";
+    var binaryStr = atob(base64Part);
+    var len = binaryStr.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = binaryStr.charCodeAt(i);
+    return bytes;
+  }
+
+  // Builds a valid %PDF-1.4 file with one DCTDecode JPEG image per page.
+  // pageImages: [{ bytes: Uint8Array(JPEG), width, height }]
+  function souvBuildPdf(pageImages) {
+    var pageW = 595;
+    var pageH = 842;
+    var margin = 24;
+    var maxW = pageW - margin * 2;
+    var maxH = pageH - margin * 2;
+    var pageCount = pageImages.length;
+    if (!pageCount) throw new Error("No PDF pages");
+    var encoder = new TextEncoder();
+    var chunks = [];
+    var totalLen = 0;
+    var offsets = {};
+
+    function pushChunk(data) {
+      var arr = (typeof data === "string") ? encoder.encode(data) : data;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function beginObj(num) { offsets[num] = totalLen; pushChunk(num + " 0 obj\n"); }
+    function endObj() { pushChunk("endobj\n"); }
+
+    pushChunk("%PDF-1.4\n");
+
+    beginObj(1);
+    pushChunk("<< /Type /Catalog /Pages 2 0 R >>\n");
+    endObj();
+
+    var kids = [];
+    for (var ki = 0; ki < pageCount; ki++) kids.push((3 + ki * 3) + " 0 R");
+    beginObj(2);
+    pushChunk("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\n");
+    endObj();
+
+    for (var i = 0; i < pageCount; i++) {
+      var page = pageImages[i];
+      var jpegBytes = page.bytes;
+      var imgWidth = page.width;
+      var imgHeight = page.height;
+      var scale = Math.min(maxW / imgWidth, maxH / imgHeight);
+      var drawW = (imgWidth * scale).toFixed(2);
+      var drawH = (imgHeight * scale).toFixed(2);
+      var drawX = (margin + (maxW - Number(drawW)) / 2).toFixed(2);
+      var drawY = (margin + (maxH - Number(drawH)) / 2).toFixed(2);
+      var contentStr = "q\n" + drawW + " 0 0 " + drawH + " " + drawX + " " + drawY + " cm\n/Im1 Do\nQ\n";
+      var contentBytes = encoder.encode(contentStr);
+
+      var pageObj = 3 + i * 3;
+      var imgObj = 4 + i * 3;
+      var contObj = 5 + i * 3;
+
+      beginObj(pageObj);
+      pushChunk("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+        "/Resources << /XObject << /Im1 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\n");
+      endObj();
+
+      beginObj(imgObj);
+      pushChunk("<< /Type /XObject /Subtype /Image /Width " + imgWidth + " /Height " + imgHeight +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+      pushChunk(jpegBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+
+      beginObj(contObj);
+      pushChunk("<< /Length " + contentBytes.length + " >>\nstream\n");
+      pushChunk(contentBytes);
+      pushChunk("\nendstream\n");
+      endObj();
+    }
+
+    var objCount = 2 + pageCount * 3;
+    var xrefOffset = totalLen;
+    var tailStr = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+    for (var n = 1; n <= objCount; n++) {
+      tailStr += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    tailStr += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF";
+    pushChunk(tailStr);
+
+    var merged = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var k = 0; k < chunks.length; k++) {
+      merged.set(chunks[k], pos);
+      pos += chunks[k].length;
+    }
+    return merged;
+  }
+
+  function souvBuildPdfFromCanvases(canvases) {
+    var pageImages = [];
+    for (var i = 0; i < canvases.length; i++) {
+      pageImages.push({
+        bytes: souvDataUrlToBytes(canvases[i].toDataURL("image/jpeg", 0.92)),
+        width: canvases[i].width,
+        height: canvases[i].height
+      });
+    }
+    return souvBuildPdf(pageImages);
+  }
+
+  function souvFengshuiTitle(data) {
+    return (data.name || "ご依頼者") + "様の風水・住まい鑑定";
+  }
+
+  function souvCollectBlocks(data) {
+    var blocks = [];
+    function heading(t) { blocks.push({ kind: "heading", text: t }); }
+    function sub(t) { blocks.push({ kind: "subheading", text: t }); }
+    function summary(t) { if (t) blocks.push({ kind: "summary", text: t }); }
+    function text(t) { if (t) blocks.push({ kind: "text", text: t }); }
+    function item(t) { if (t) blocks.push({ kind: "item", text: t }); }
+    function bullet(t) { if (t) blocks.push({ kind: "item", text: "・" + t }); }
+
+    var ans = data.answers || {};
+
+    heading("1. どんな住まいが合う？ — 住まいの形態");
+    summary("答え：" + ((ans.houseType || {}).summary || ""));
+    text((ans.houseType || {}).reason || "");
+
+    heading("2. 住まいが向く方角");
+    summary("答え：" + ((ans.direction || {}).summary || ""));
+    text((ans.direction || {}).reason || "");
+
+    heading("3. 何階がよい？ — おすすめの階");
+    summary("答え：" + ((ans.floor || {}).summary || ""));
+    text((ans.floor || {}).reason || "");
+
+    heading("4. どんな環境で暮らす？ — 周辺環境");
+    summary("答え：" + ((ans.environment || {}).summary || ""));
+    text((ans.environment || {}).reason || "");
+
+    heading(isAgeFitGroup(data.ageGroup) ? "5. 今のお住まいを大切に — 暮らしの空間と部屋の整え方" : "5. 持ち家か、賃貸か");
+    summary("答え：" + ((ans.ownership || {}).summary || ""));
+    text((ans.ownership || {}).reason || "");
+
+    var timing = data.timing || {};
+    heading(isAgeFitGroup(data.ageGroup) ? "6. 暮らしの空間と部屋の整え方によい時期" : "6. 引っ越し・購入のよい時期");
+    summary("答え：" + (timing.summaryAnswer || ""));
+    text(timing.overview || "");
+    var tl = timing.list || [];
+    for (var i = 0; i < tl.length; i++) bullet(tl[i]);
+
+    var cur = data.currentHome || {};
+    heading("7. 今の住まいとベストフィットの住まい");
+    summary(cur.summary || "");
+    text(cur.overview || "");
+    var cmp = cur.compareLines || [];
+    for (var c = 0; c < cmp.length; c++) bullet(cmp[c]);
+    var changes = cur.changes || [];
+    if (changes.length) {
+      sub("今すぐできる3つのこと：");
+      for (var k = 0; k < changes.length; k++) item((k + 1) + ". " + changes[k]);
+    }
+
+    heading("8. あなたの命式の五行をくわしく");
+    var pct = data.elemPct || [];
+    var bars = [];
+    for (var e = 0; e < 5; e++) {
+      bars.push(ELEM_KO[e] + "（" + ELEM_HJ[e] + "） " + pct[e] + "%");
+    }
+    if (bars.length) item(bars.join("・"));
+    text(data.ohengDetail || "");
+
+    heading("9. 今の住まいで変えるとよいこと");
+    var tips = data.tips || [];
+    for (var t = 0; t < tips.length; t++) item((t + 1) + ". " + tips[t]);
+
+    heading(isAgeFitGroup(data.ageGroup) ? "10. 今のお住まいでの暮らしで気をつけたいこと" : "10. 住まいを選ぶときに気をつけたいこと");
+    var cautions = data.cautions || [];
+    for (var cc = 0; cc < cautions.length; cc++) bullet(cautions[cc]);
+
+    return blocks;
+  }
+
+  function souvBirthTextJa(data) {
+    var p = String(data.dateStr || "").split("-").map(Number);
+    var s = (p.length >= 3 && p[0] && p[1] && p[2]) ? (p[0] + "年" + p[1] + "月" + p[2] + "日生") : String(data.dateStr || "");
+    if (data.calendarType === "lunar") s += "（旧暦）";
+    return s;
+  }
+
+  function renderSouvenirPdfPages(data) {
+    var now = new Date();
+    var name = data.name || "ご依頼者";
+    var cover = souvDrawCover({
+      brandTop: SOUV_BRAND_TOP,
+      title: souvFengshuiTitle(data),
+      birthText: souvBirthTextJa(data),
+      dateTimeText: souvFormatDateTime(now),
+      dedicationLines: ["この鑑定書は" + name + "様お一人のためにお作りしました。", "末永く大切にお持ちください。"]
+    });
+    var flow = souvCreateBodyFlow({
+      title: souvFengshuiTitle(data),
+      sajuText: data.saju || "",
+      footLeft: name + " · " + souvYmd(now) + " · " + SOUV_BRAND_FOOTER
+    });
+    var body = flow.drawAll(souvCollectBlocks(data));
+    return [cover].concat(body);
+  }
+
+  function downloadOnePagePdf() {
+    if (!isReportUnlocked || !currentReportData) {
+      alert("お支払い完了後に記念PDFを保存できます。");
+      return;
+    }
+    var statusEl = $("mobileSaveStatus");
+    var safeName = String(currentReportData.name || "住まいの風水").replace(/[^\u3040-\u30FF\u4E00-\u9FFFa-zA-Z0-9_-]/g, "_");
+    var fileName = safeName + "_風水・住まい鑑定_サジュイモ.pdf";
+
+    try {
+      var canvases = renderSouvenirPdfPages(currentReportData);
+      var pdfBytes = souvBuildPdfFromCanvases(canvases);
+
+      var blob = new Blob([pdfBytes], { type: "application/pdf" });
+      var blobUrl = URL.createObjectURL(blob);
+
+      var link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = fileName;
+      link.rel = "noopener";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      var ua = navigator.userAgent || "";
+      var isIosOrInApp = /iPhone|iPad|iPod|Instagram|FBAN|FBAV|Line|YouTube/i.test(ua);
+      if (isIosOrInApp) {
+        setTimeout(function () { try { window.open(blobUrl, "_blank", "noopener"); } catch (e) {} }, 250);
+      }
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 20000);
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          "<strong>" + escapeHtml(fileName) + "</strong>（全" + canvases.length + "ページ・約" + Math.max(1, Math.round(pdfBytes.length / 1024)) +
+          "キロバイト）を作成してダウンロードしました。表紙1ページと鑑定結果の画像を内蔵しているので、ほかの端末やビューアでもそのまま表示されます。";
+      }
+    } catch (err) {
+      if (statusEl) statusEl.innerHTML = "PDFファイルの作成中に問題が発生しました。外部ブラウザ（SafariまたはChrome）でもう一度お試しください。";
+    }
+  }
+
+  // ---------- 規約 / プライバシー ----------
+  function openPolicyModal(type) {
+    var titleEl = $("policyTitle");
+    var bodyEl = $("policyBody");
+    if (type === "terms") {
+      titleEl.innerText = "利用規約（株式会社バイトビーン）";
+      bodyEl.innerText =
+        "第1条（目的）\n本規約は、株式会社バイトビーン（以下「当社」）が提供するオンラインの生年月日・風水デジタルレポートサービスの利用条件および手続きを定めるものです。\n\n" +
+        "第2条（サービスの提供とお支払い方法）\n1. ご入力いただいたニックネーム（本名ではありません）・性別・生年月日・出生時刻をもとに、五行・風水の分析と住まいの鑑定内容を画面および記念PDFで提供します。満17歳未満の方は詳細な鑑定をご利用いただけません。\n2. 対応するお支払い方法は、クレジットカード、銀行振込、仮想口座振込（前払い）、および提携PG社連携のスマホ決済です。振込先口座（テスト）はみずほ銀行 101-1234567（株式会社バイトビーン）です。現金決済は領収書の発行が可能です。\n3. 住まいの風水鑑定は伝統的な五行の参考情報であり、専門的な医療・法律・投資・不動産契約の判断に代わるものではありません。\n\n" +
+        "第3条（お支払いと返金）\n1. コンテンツのご覧・ご提供の前は、キャンセル・返金のご相談を承ります。デジタルコンテンツのご覧・ご提供が完了した後は、関連法令に基づき返金が制限される場合があります。\n2. 二重請求、お支払いのエラー、当社側のシステム障害があった場合は、確認のうえ返金またはコンテンツの再提供を行います。\n\n" +
+        "第4条（権利とお問い合わせ）\nコンテンツおよび画面構成の無断複製・再配布を禁止します。お問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
+    } else {
+      titleEl.innerText = "プライバシーポリシー（株式会社バイトビーン）";
+      bodyEl.innerText =
+        "1. 収集する情報\n住まいの風水鑑定の提供、お支払い処理、お問い合わせ対応のため、ニックネーム（本名ではありません）、性別、生年月日、出生時刻（任意）、お支払いの注文情報、領収書の申請情報、お問い合わせの際の連絡先やメールアドレスを収集する場合があります。本名や住所は収集しません。\n\n" +
+        "2. 利用目的\n五行・風水レポートの作成と提供、お支払いの確認と返金対応、領収書の発行と取引確認、お問い合わせ対応、サービスの安定運営。\n\n" +
+        "3. 個人情報処理の委託\n当社は、電子決済を円滑に処理するため、以下のとおりお支払い業務を委託しています。\n・受託会社：Korea PortOne Co., Ltd.（ポートワン）および契約した電子決済代行会社\n・委託業務：クレジットカード、銀行振込、仮想口座振込、スマホ決済の処理と精算\n\n" +
+        "4. 保有および利用期間\nサービス提供の目的を達成したとき、または関連法令に定める取引記録の保存期間の間、管理し、破棄対象の情報は安全に削除します。\n\n" +
+        "5. お問い合わせ\n株式会社バイトビーン 個人情報のお問い合わせ：bytebean.contact@gmail.com / 010-9878-9918";
+    }
+    $("policyModal").style.display = "flex";
+  }
+
+  function closePolicyModal() {
+    $("policyModal").style.display = "none";
+  }
+
+  // ---------- 初期化と復元 ----------
+  window.addEventListener("DOMContentLoaded", function () {
+    clearDetailedDOM();
+    syncPaidBanner();
+    setActionButtonLabel(false);
+    syncCoreFlowHeading(false);
+
+    $("previewBtn").addEventListener("click", function () { clearValidationStyle(); runPreview(); });
+    $("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
+    $("homeContradictionConfirmBtn").addEventListener("click", confirmHomeContradictionAndOpenPayModal);
+    $("homeContradictionCancelBtn").addEventListener("click", cancelHomeContradictionAndReturn);
+    $("closePayModalBtn").addEventListener("click", closePayModal);
+    $("confirmPayBtn").addEventListener("click", requestPayment);
+    $("virtualBankSelect").addEventListener("change", updateVirtualAccountPreview);
+    $("cashReceiptType").addEventListener("change", syncCashReceiptInputVisibility);
+    $("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
+    $("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
+    $("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
+    $("closePolicyModalBtn").addEventListener("click", closePolicyModal);
+
+    document.querySelectorAll(".pay-method").forEach(function (el) {
+      el.addEventListener("click", function () { selectMethod(el); });
+    });
+
+    // 入力が変わったとき（お支払い後ならその場で再ロック）
+    ["userName", "gender", "calendarType", "birthDate", "birthHour", "currentHomeType", "currentFacing", "currentFloor", "currentSurroundings", "currentOwnership"].forEach(function (id) {
+      var el = $(id);
+      el.addEventListener("input", onIdentityFieldChanged);
+      el.addEventListener("change", onIdentityFieldChanged);
+    });
+
+    try {
+      var verifiedPaymentRaw = sessionStorage.getItem(STORAGE_PAYMENT);
+      var savedReportRaw = sessionStorage.getItem(STORAGE_REPORT);
+      if (verifiedPaymentRaw && savedReportRaw) {
+        var verifiedPayment = JSON.parse(verifiedPaymentRaw);
+        var savedReport = JSON.parse(savedReportRaw);
+        if (
+          verifiedPayment && verifiedPayment.ok === true &&
+          Number(verifiedPayment.amount) === PAYMENT_AMOUNT &&
+          savedReport && savedReport.name &&
+          !isRestrictedUnder17(savedReport.dateStr)
+        ) {
+          var sig = normalizeIdentitySignature(savedReport);
+          if (verifiedPayment.buyerSignature === sig) {
+            currentReportData = savedReport;
+            lastRenderedSignature = sig;
+            $("userName").value = savedReport.name;
+            $("gender").value = savedReport.genderCode || "F";
+            $("calendarType").value = savedReport.calendarType || "solar";
+            $("birthDate").value = savedReport.dateStr || "";
+            $("birthHour").value = savedReport.hourVal || "unknown";
+            $("currentHomeType").value = cleanCurrentHomeValue("currentHomeType", savedReport.currentHomeType);
+            $("currentFacing").value = cleanCurrentHomeValue("currentFacing", savedReport.currentFacing);
+            $("currentFloor").value = cleanCurrentHomeValue("currentFloor", savedReport.currentFloor);
+            $("currentSurroundings").value = cleanCurrentHomeValue("currentSurroundings", savedReport.currentSurroundings);
+            $("currentOwnership").value = cleanCurrentHomeValue("currentOwnership", savedReport.currentOwnership);
+            renderReportToDOM(savedReport, true);
+            $("resultSection").style.display = "block";
+            unlockReportUI(false);
+          }
+        }
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
