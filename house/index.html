@@ -391,8 +391,7 @@
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>결제를 하시면 다섯 가지 주거지 풀이와 이유, 이사·매수 좋은 시기, 지금 사는 집 비교와 세 가지 조정, 지금 집에서 바꿀 점을 바로 보실 수 있습니다</p>
-        <span>주택 형태 · 방향 · 층 · 생활 환경 · 자가/임대 전체 열람 + 이사·매수 좋은 시기 + 지금 사는 집 비교와 세 가지 조정 + 명리·오행 근거 + 실천 팁</span>
+        <p>19,900원 상세풀이에서는 어울리는 주택 형태, 방향과 층, 생활 환경까지 자세히 풀어드립니다.</p>
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 전체 풀이 보기</button>
       </div>
 
@@ -1982,7 +1981,7 @@ function computeReport(input) {
     var lockSub = ageQSA(".lock-sub");
     if (lockSub.length) ageSetText(lockSub[0], ageFit ? "주택 형태 · 방향 · 층 · 생활 환경 · 생활 공간 돌봄 · 방 정리 좋은 시기 · 지금 사는 집 비교" : "주택 형태 · 방향 · 층 · 생활 환경 · 자가/임대 · 이사·매수 좋은 시기 · 지금 집 비교");
     var pwP = ageQSA("#paywallOverlay p");
-    if (pwP.length) ageSetText(pwP[0], ageFit ? "결제를 하시면 다섯 가지 주거지 풀이와 이유, 생활 공간과 방 정리에 좋은 시기, 지금 사는 집 비교와 세 가지 조정, 지금 집에서 바꿀 점을 바로 보실 수 있습니다" : "결제를 하시면 다섯 가지 주거지 풀이와 이유, 이사·매수 좋은 시기, 지금 사는 집 비교와 세 가지 조정, 지금 집에서 바꿀 점을 바로 보실 수 있습니다");
+    if (pwP.length) ageSetText(pwP[0], "19,900원 상세풀이에서는 어울리는 주택 형태, 방향과 층, 생활 환경까지 자세히 풀어드립니다.");
     var pwS = ageQSA("#paywallOverlay span");
     if (pwS.length) ageSetText(pwS[0], ageFit ? "주택 형태 · 방향 · 층 · 생활 환경 · 생활 공간 전체 열람 + 생활 공간·방 정리 좋은 시기 + 지금 사는 집 비교와 세 가지 조정 + 명리·오행 근거 + 실천 팁" : "주택 형태 · 방향 · 층 · 생활 환경 · 자가/임대 전체 열람 + 이사·매수 좋은 시기 + 지금 사는 집 비교와 세 가지 조정 + 명리·오행 근거 + 실천 팁");
     var labels = ageQSA('label[for="currentOwnership"]');
