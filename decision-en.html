@@ -6,7 +6,7 @@
 <title>Decision Reading — Should You Go Ahead? Your Decision Fortune</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f3f1f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f1f2f5; margin: 0; padding: 20px; color: #222; line-height: 1.65; }
   .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
   .header { background: linear-gradient(135deg, #1f2b46, #37476e); color: #fff; padding: 28px 24px; text-align: center; }
   .header h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.4; font-weight: 700; }
@@ -45,11 +45,11 @@
   .sub-group .choice-row:last-child { margin-bottom: 0; }
   .selected-note { font-size: 11.5px; color: #55607a; margin-top: 6px; }
 
-  #resultSection { display: none; border-top: 8px solid #f3f1f5; }
+  #resultSection { display: none; border-top: 8px solid #f1f2f5; }
   .paid-banner { display: none; background: #eef7f0; border: 1px solid #7bc48b; color: #1b5e2b; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; margin-bottom: 14px; }
   .meta-line { font-size: 12.5px; color: #2c4a8a; margin: 8px 0 16px; font-weight: 700; }
 
-  .preview-card { background: #faf9fc; border: 1px solid #e1e4ef; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .preview-card { background: #f9fafc; border: 1px solid #e1e4ef; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
   .preview-card h3 { margin: 0 0 10px; font-size: 15.5px; color: #1f2b46; }
   .preview-card p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #333; }
   .tag-decision { display: inline-block; background: #eef2ff; color: #3b5bdb; font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
@@ -88,7 +88,7 @@
 
   .paywall-box {
     margin-top: 14px;
-    background: #faf9fc;
+    background: #f9fafc;
     border: 1px solid #e1e4ef;
     border-radius: 12px;
     padding: 20px;
@@ -102,9 +102,9 @@
   .download-area { display: none; margin-top: 18px; }
   .btn-pdf { width: 100%; padding: 14px; background: #1f2b46; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
   .btn-pdf:hover { background: #2f3f63; }
-  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f8f7fa; padding: 10px 12px; border-radius: 8px; }
+  .mobile-save-tip { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.6; background: #f7f8fa; padding: 10px 12px; border-radius: 8px; }
 
-  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #faf9fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #e8ebf4; }
+  .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #f9fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid #e8ebf4; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
@@ -115,17 +115,17 @@
   #paypal-status:empty { display: none; }
   #paypal-status.paypal-status-error { color: #8c1d32; background: #fff5f7; border-color: #e5a9b5; }
 
-  .notice-box { margin-top: 18px; padding: 14px; background: #f8f7fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
+  .notice-box { margin-top: 18px; padding: 14px; background: #f7f8fa; border-radius: 10px; font-size: 11.5px; color: #555; line-height: 1.65; }
   .notice-box strong { color: #1f2b46; display: block; margin-bottom: 4px; }
 
-  .footer { background: #f7f6f9; border-top: 1px solid #e6e3ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
+  .footer { background: #f6f7f9; border-top: 1px solid #e3e6ec; padding: 18px 20px; font-size: 11.5px; color: #666; line-height: 1.65; }
   .footer-links { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
   .footer-links button { background: none; border: none; padding: 0; color: #2c4a8a; text-decoration: underline; font-size: 11.5px; cursor: pointer; }
 
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
   .modal { background: #fff; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
   .modal h3 { margin: 0 0 12px; font-size: 17px; color: #1f2b46; }
-  .order-summary { background: #f8f7fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
+  .order-summary { background: #f7f8fa; padding: 12px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.65; }
   .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
   .btn-cancel { flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
   .policy-body { font-size: 12px; color: #444; line-height: 1.75; white-space: pre-line; }
