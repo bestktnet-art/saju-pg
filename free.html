@@ -31,8 +31,8 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <label for="name">이름 (닉네임 가능)</label>
 <input id="name" placeholder="예: 봄이" autocomplete="off">
 
-<label for="birth">생년월일</label>
-<input id="birth" type="date">
+<label for="birth">생년월일 (숫자 8자리)</label>
+<input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="예: 19620101" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
 
 <label for="concern">지금 제일 마음에 걸리는 것</label>
 <select id="concern">
@@ -147,8 +147,9 @@ function show(){
   var concern=document.getElementById('concern').value;
   err.style.display='none';
   if(!birth){err.textContent='생년월일을 넣어주세요.';err.style.display='block';return;}
-  var p=birth.split('-').map(Number);
-  var y=p[0],m=p[1],d=p[2];
+  var digits=birth.replace(/[^0-9]/g,'');
+  var y=+digits.slice(0,4),m=+digits.slice(4,6),d=+digits.slice(6,8);
+  if(digits.length!==8){y=m=d=NaN;}
   var dt=new Date(Date.UTC(y,m-1,d));
   if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){
     err.textContent='생년월일을 다시 확인해주세요.';err.style.display='block';return;
