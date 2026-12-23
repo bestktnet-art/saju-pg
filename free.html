@@ -20,6 +20,14 @@ button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cu
 #pay .menu{background:#fff;color:#7a4a21;border:1px solid #7a4a21;margin-top:10px}
 #pay p{color:#7a6a58;line-height:1.6;font-size:15px}
 .err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}
+.cal{display:flex;gap:8px;margin:6px 0}
+.cal label{flex:1;margin:0}
+.cal input{position:absolute;opacity:0;width:auto}
+.cal span{display:block;text-align:center;padding:13px;border:1px solid #d8c9b4;border-radius:12px;font-size:17px;background:#fff}
+.cal input:checked+span{background:#7a4a21;color:#fff;font-weight:700}
+#leapWrap{display:none;font-weight:400;margin:10px 0 0}
+#leapWrap input{width:auto;margin-right:8px}
+#conv{color:#7a6a58;font-size:15px}
 small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 </style>
 </head>
@@ -32,7 +40,12 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <input id="name" placeholder="예: 봄이" autocomplete="off">
 
 <label for="birth">생년월일 (숫자 8자리)</label>
+<div class="cal">
+<label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>양력</span></label>
+<label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>음력</span></label>
+</div>
 <input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="예: 19620101" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
+<label id="leapWrap"><input type="checkbox" id="leap">윤달이에요</label>
 
 <label for="concern">지금 제일 마음에 걸리는 것</label>
 <select id="concern">
@@ -49,7 +62,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <section id="result">
 <div class="who" id="who"></div>
 <p class="line" id="line"></p>
-<p id="ageNote"></p>
+<p id="conv"></p><p id="ageNote"></p>
 </section>
 
 <section id="pay">
@@ -140,6 +153,28 @@ function dayStemIndex(y,m,d){
   var idx=((54+diff)%60+60)%60;
   return idx%10;
 }
+
+function lunarToSolar(y,m,d,leap,locale){
+  try{
+    var fmt=new Intl.DateTimeFormat(locale,{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+    var start=Date.UTC(y,0,1);
+    for(var i=0;i<430;i++){
+      var t=new Date(start+i*86400000);
+      var ry=0,rm=0,rd=0,rl=false;
+      fmt.formatToParts(t).forEach(function(p){
+        if(p.type==='relatedYear')ry=+p.value;
+        if(p.type==='month'){rm=parseInt(p.value.replace(/[^0-9]/g,''),10);if(/윤|閏|bis/.test(p.value))rl=true;}
+        if(p.type==='day')rd=+p.value;
+      });
+      if(ry===y&&rm===m&&rd===d&&rl===leap)return t;
+    }
+  }catch(e){}
+  return null;
+}
+function calChanged(){
+  var lunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
+  document.getElementById('leapWrap').style.display=lunar?'block':'none';
+}
 function show(){
   var err=document.getElementById('err');
   var name=document.getElementById('name').value.trim()||'손님';
@@ -150,9 +185,23 @@ function show(){
   var digits=birth.replace(/[^0-9]/g,'');
   var y=+digits.slice(0,4),m=+digits.slice(4,6),d=+digits.slice(6,8);
   if(digits.length!==8){y=m=d=NaN;}
-  var dt=new Date(Date.UTC(y,m-1,d));
-  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){
-    err.textContent='생년월일을 다시 확인해주세요.';err.style.display='block';return;
+  var isLunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
+  var convText='';
+  if(isLunar){
+    if(digits.length!==8||m<1||m>12||d<1||d>30){
+      err.textContent='음력 생년월일을 다시 확인해주세요.';err.style.display='block';return;
+    }
+    var solar=lunarToSolar(y,m,d,document.getElementById('leap').checked,'ko-KR-u-ca-dangi');
+    if(!solar){
+      err.textContent='그 음력 날짜가 없어요. 날짜와 윤달을 다시 확인해주세요.';err.style.display='block';return;
+    }
+    convText='음력 '+y+'년 '+m+'월 '+d+'일 → 양력 '+solar.getUTCFullYear()+'년 '+(solar.getUTCMonth()+1)+'월 '+solar.getUTCDate()+'일로 계산했어요.';
+    y=solar.getUTCFullYear();m=solar.getUTCMonth()+1;d=solar.getUTCDate();
+  }else{
+    var dt=new Date(Date.UTC(y,m-1,d));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){
+      err.textContent='생년월일을 다시 확인해주세요.';err.style.display='block';return;
+    }
   }
   var now=new Date();
   var age=now.getFullYear()-y-((now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))?1:0);
@@ -164,6 +213,7 @@ function show(){
   var note='';
   if(age>=70)note='오랜 세월 버텨오신 시간 자체가 이미 큰 복이에요. 무리하지 마시고 몸과 마음을 먼저 챙기세요.';
   else if(age>=50)note='지금까지 버텨오신 시간이 헛되지 않았어요. 서두르지 않으셔도 길이 열립니다.';
+  document.getElementById('conv').textContent=convText;
   document.getElementById('ageNote').textContent=note;
   document.getElementById('result').style.display='block';
   document.getElementById('pay').style.display='block';

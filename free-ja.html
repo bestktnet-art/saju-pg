@@ -2,34 +2,73 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>無料ひとこと鑑定</title>
 <script src="https://www.paypal.com/sdk/js?client-id=BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E&currency=JPY"></script>
-<style>body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}h1{font-size:26px;margin:0 0 6px}.sub{color:#7a6a58;margin:0 0 18px;line-height:1.5}label{display:block;font-weight:700;margin:14px 0 6px}input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}#result .who{font-weight:700;font-size:18px}#result .line{font-size:19px;margin:10px 0}#pay{display:none;margin-top:18px}#pay p{color:#7a6a58;line-height:1.6;font-size:15px}#pay a.menu{display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px}.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}</style></head>
+<style>body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}h1{font-size:26px;margin:0 0 6px}.sub{color:#7a6a58;margin:0 0 18px;line-height:1.5}label{display:block;font-weight:700;margin:14px 0 6px}input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}#result .who{font-weight:700;font-size:18px}#result .line{font-size:19px;margin:10px 0}#pay{display:none;margin-top:18px}#pay p{color:#7a6a58;line-height:1.6;font-size:15px}#pay a.menu{display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px}.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}.cal{display:flex;gap:8px;margin:6px 0}
+.cal label{flex:1;margin:0}
+.cal input{position:absolute;opacity:0;width:auto}
+.cal span{display:block;text-align:center;padding:13px;border:1px solid #d8c9b4;border-radius:12px;font-size:17px;background:#fff}
+.cal input:checked+span{background:#7a4a21;color:#fff;font-weight:700}
+#leapWrap{display:none;font-weight:400;margin:10px 0 0}
+#leapWrap input{width:auto;margin-right:8px}
+#conv{color:#7a6a58;font-size:15px}
+small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}</style></head>
 <body><main><h1>無料ひとこと鑑定</h1><p class="sub">生まれた日の気の流れで、今の悩みに届く一言を先にお見せします。</p>
 <label for="name">名前（ニックネーム可）</label><input id="name" placeholder="例：はる" autocomplete="off">
-<label for="birth">生年月日（数字8桁）</label><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="例：19620101" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
+<label for="birth">生年月日（数字8桁）</label><div class="cal"><label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>新暦（陽暦）</span></label><label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>旧暦（陰暦）</span></label></div><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="例：19620101" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"><label id="leapWrap"><input type="checkbox" id="leap">閏月です</label>
 <label for="concern">今いちばん気になっていること</label><select id="concern"><option value="love">恋愛・人</option><option value="money">お金</option><option value="work">仕事</option><option value="home">家・引っ越し</option><option value="mind">心・決断</option></select>
 <button type="button" onclick="show()">無料で一言を見る</button><p class="err" id="err"></p>
-<section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="ageNote"></p></section>
+<section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いの後、名前（ニックネーム可）、生年月日、性別と悩みをメッセージで送ってください。</p><div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/ja/menu.html">詳しい鑑定をすべて見る</a></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
 <script>
 var NATURE=["まっすぐ伸びる大きな木", "風にしなっても折れない草やつる", "広く照らす真昼の太陽", "近くの人を温めるろうそくの火", "どっしりと座る大きな山", "種を抱いて育てる畑の土", "硬く鍛えられた鉄", "光を受けて輝く宝石", "遠くまで流れる大きな川", "静かに染み込む露と泉"];
 var LINES={"love": ["まっすぐな心が長所です。相手が近づける隙を少しだけ開けてください。", "柔らかく包む力があります。自分の心も同じだけ大切にしてください。", "明るく照らす人なので、周りに人が集まります。全部一人で背負わないでください。", "近くの人を温める性質です。その温かさに気づく人が来ます。", "簡単には揺れない人です。ゆっくり信頼を積む出会いが長く続きます。", "相手を包む心が大きいです。受け取ることも覚えると、関係が楽になります。", "率直でしっかりした性質です。言葉を少し柔らかくすると、心が届きます。", "繊細に輝く人です。大切にしてくれない場所は避けて大丈夫です。", "心が広く、人を受け止めます。自分の気持ちの波も、時々休ませてください。", "静かに染み込む心です。急がない出会いに、本当の気持ちが見えます。"], "money": ["まっすぐ伸びる力があり、稼ぐ力はあります。漏れる所を一つ止めれば、貯まり始めます。", "しなっても折れない性質です。小さく着実に貯める方法が合っています。", "広く使う分、入ってくる道も広いです。大きな支出の前に一日置いてみてください。", "大切に守る力があります。大切な人のための支出は、巡って戻ってきます。", "どっしり積み上げる性質です。急な投資より、今の場所を守る方が有利です。", "種を育てるように貯める人です。今まいた小さなお金が、時間を食べて育ちます。", "きっぱり区切る力があります。使わない支出を整理すると、息が楽になります。", "物の価値を見抜く目があります。安いからではなく、長く使える物を選んでください。", "お金が流れ込む道が広い性質です。流れ出る道も一緒に見てください。", "静かに染み込むように貯まる性質です。目立たない貯金が、後で大きな力になります。"], "work": ["まっすぐ育つ木のように、上へ伸びる力があります。今の場所でもう少し根を張ってください。", "どこにいてもなじむ性質です。自分のやり方が通る場所を選べば大丈夫です。", "人の前に立つと輝く性質です。隠さず、見せても大丈夫です。", "丁寧で温かい仕事ぶりです。気づいてくれる人が必ず現れます。", "場所を守る力が大きいです。揺れる時期ほど、耐える方が勝ちます。", "人を育て、気にかける仕事に強いです。その苦労が居場所として戻ってきます。", "決断力のある性質です。決めたことを先延ばしにしない時、道が開きます。", "繊細な仕上がりが武器です。雑に流す場所より、精密な仕事が合っています。", "広く見て遠くへ行く性質です。一つの場所に縛られなくて大丈夫です。", "静かに掘り下げる力があります。一人で深くする仕事で成果が出ます。"], "home": ["根を下ろす場所が大切な性質です。日が当たる方をまず見てください。", "どこでも生き抜く力があります。心が休める隅を一つ作ってください。", "明るく開けた家が合います。暗い隅から片づけると、気が巡ります。", "温かい明かりのような家が似合います。大切な人と集まる場所を大切にしてください。", "どっしり安定した場所が合います。急いで移るより、今の家を整えてみてください。", "包み込む家の性質です。家族が集まる食卓が福を呼びます。", "しっかりしてすっきりした空間が合います。使わない物を減らすと、心も軽くなります。", "光が入る窓辺が大切な性質です。小さくても、きれいな物を一つ置いてください。", "水のように流れる場所が合います。詰まらず、風が通るようにしてください。", "静かに休める家が似合います。寝る場所だけは一番楽にしてください。"], "mind": ["まっすぐな心は、もう答えを知っています。人の言葉に曲げなくて大丈夫です。", "しなることは弱さではありません。回り道も、結局は届きます。", "心が明るい時に決めてください。暗い夜の答えは、朝にもう一度見てください。", "小さな明かりを守るように心を大切にしてください。答えは近くにあります。", "揺れても場所を守る性質です。急いで決めなくても、崩れません。", "抱えて待つ力があります。時が来れば、種は自分で芽を出します。", "切るものと守るものを分ける性質です。決めれば心が軽くなります。", "繊細な心なので、人より先に感じます。その感覚を無視しないでください。", "心の波が大きい時は待ってください。静かになれば、道が見えます。", "静かに染み込む答えがあります。一人の時間に、その答えが聞こえます。"]};
 function dayStemIndex(y,m,d){var diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/86400000);var idx=((54+diff)%60+60)%60;return idx%10;}
+
+function lunarToSolar(y,m,d,leap,locale){
+  try{
+    var fmt=new Intl.DateTimeFormat(locale,{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+    var start=Date.UTC(y,0,1);
+    for(var i=0;i<430;i++){
+      var t=new Date(start+i*86400000);
+      var ry=0,rm=0,rd=0,rl=false;
+      fmt.formatToParts(t).forEach(function(p){
+        if(p.type==='relatedYear')ry=+p.value;
+        if(p.type==='month'){rm=parseInt(p.value.replace(/[^0-9]/g,''),10);if(/윤|閏|bis/.test(p.value))rl=true;}
+        if(p.type==='day')rd=+p.value;
+      });
+      if(ry===y&&rm===m&&rd===d&&rl===leap)return t;
+    }
+  }catch(e){}
+  return null;
+}
+function calChanged(){
+  var lunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
+  document.getElementById('leapWrap').style.display=lunar?'block':'none';
+}
 function show(){
  var err=document.getElementById('err');err.style.display='none';
  var name=document.getElementById('name').value.trim()||"あなた";
  var birth=document.getElementById('birth').value;var concern=document.getElementById('concern').value;
  if(!birth){err.textContent="生年月日を入れてください。";err.style.display='block';return;}
  var digits=birth.replace(/[^0-9]/g,'');var y=+digits.slice(0,4),m=+digits.slice(4,6),d=+digits.slice(6,8);if(digits.length!==8){y=m=d=NaN;}
- var dt=new Date(Date.UTC(y,m-1,d));
- if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){err.textContent="生年月日をもう一度確認してください。";err.style.display='block';return;}
+ var isLunar=document.querySelector('input[name="cal"]:checked').value==='lunar';var convText='';
+ if(isLunar){
+  if(digits.length!==8||m<1||m>12||d<1||d>30){err.textContent="旧暦の生年月日をもう一度確認してください。";err.style.display='block';return;}
+  var solar=lunarToSolar(y,m,d,document.getElementById('leap').checked,'en-u-ca-chinese');
+  if(!solar){err.textContent="その旧暦の日付はありません。日付と閏月をもう一度確認してください。";err.style.display='block';return;}
+  convText='旧暦 '+y+'年'+m+'月'+d+'日 → 新暦 '+solar.getUTCFullYear()+'年'+(solar.getUTCMonth()+1)+'月'+solar.getUTCDate()+'日で計算しました。';
+  y=solar.getUTCFullYear();m=solar.getUTCMonth()+1;d=solar.getUTCDate();
+ }else{
+  var dt=new Date(Date.UTC(y,m-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){err.textContent="生年月日をもう一度確認してください。";err.style.display='block';return;}
+ }
  var now=new Date();var age=now.getFullYear()-y-((now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))?1:0);
  if(age<17){err.textContent="17歳以上の方のみご利用いただけます。";err.style.display='block';return;}
  if(age>110){err.textContent="生年月日をもう一度確認してください。";err.style.display='block';return;}
  var s=dayStemIndex(y,m,d);
  document.getElementById('who').textContent=name+'さんは、'+NATURE[s]+'のような性質です。';
  document.getElementById('line').textContent=LINES[concern][s];
- document.getElementById('ageNote').textContent=age>=70?"長い年月を耐えてこられた時間そのものが、すでに大きな福です。無理をせず、体と心を先に大切にしてください。":(age>=50?"ここまで耐えてこられた時間は、無駄ではありません。急がなくても道は開きます。":'');
+ document.getElementById('conv').textContent=convText;document.getElementById('ageNote').textContent=age>=70?"長い年月を耐えてこられた時間そのものが、すでに大きな福です。無理をせず、体と心を先に大切にしてください。":(age>=50?"ここまで耐えてこられた時間は、無駄ではありません。急がなくても道は開きます。":'');
  document.getElementById('result').style.display='block';
  document.getElementById('pay').style.display='block';
  if(!window._pp){window._pp=1;paypal.Buttons({createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:'990'},description:"ひとこと鑑定"}]}),onApprove:(data,actions)=>actions.order.capture().then(()=>{document.getElementById('done').textContent="ありがとうございます。名前（ニックネーム可）、生年月日、性別と悩みをメッセージで送ってください。詳しい鑑定をお送りします。";})}).render('#pp');}
