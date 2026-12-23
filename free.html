@@ -39,12 +39,12 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <label for="name">이름 (닉네임 가능)</label>
 <input id="name" placeholder="예: 봄이" autocomplete="off">
 
-<label for="birth">생년월일 (숫자 8자리)</label>
+<label for="birth">생년월일 (숫자만 쳐주세요)</label>
 <div class="cal">
 <label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>양력</span></label>
 <label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>음력</span></label>
 </div>
-<input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="예: 19620101" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
+<input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="예: 19621101 (1962111도 돼요)" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
 <label id="leapWrap"><input type="checkbox" id="leap">윤달이에요</label>
 
 <label for="concern">지금 제일 마음에 걸리는 것</label>
@@ -206,6 +206,18 @@ function calChanged(){
   var lunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
   document.getElementById('leapWrap').style.display=lunar?'block':'none';
 }
+// 8자리(19621101)도, 0을 뺀 7자리(1962111=1962년 11월 1일)도 받아준다
+function parseBirth(digits){
+  if(digits.length===8)return{y:+digits.slice(0,4),m:+digits.slice(4,6),d:+digits.slice(6,8)};
+  if(digits.length===7){
+    var y=+digits.slice(0,4),r=digits.slice(4);
+    var m2=+r.slice(0,2),d1=+r.slice(2);
+    if(m2>=10&&m2<=12&&d1>=1&&d1<=9)return{y:y,m:m2,d:d1};
+    var m1=+r.slice(0,1),d2=+r.slice(1);
+    if(m1>=1&&m1<=9&&d2>=1&&d2<=31)return{y:y,m:m1,d:d2};
+  }
+  return null;
+}
 function show(){
   var err=document.getElementById('err');
   var name=document.getElementById('name').value.trim()||'손님';
@@ -214,12 +226,13 @@ function show(){
   err.style.display='none';
   if(!birth){err.textContent='생년월일을 넣어주세요.';err.style.display='block';return;}
   var digits=birth.replace(/[^0-9]/g,'');
-  var y=+digits.slice(0,4),m=+digits.slice(4,6),d=+digits.slice(6,8);
-  if(digits.length!==8){y=m=d=NaN;}
+  var parsed=parseBirth(digits);
+  if(!parsed){err.textContent='생년월일을 다시 확인해주세요. 예: 19621101 (1962111도 돼요)';err.style.display='block';return;}
+  var y=parsed.y,m=parsed.m,d=parsed.d;
   var isLunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
   var convText='';
   if(isLunar){
-    if(digits.length!==8||m<1||m>12||d<1||d>30){
+    if(m<1||m>12||d<1||d>30){
       err.textContent='음력 생년월일을 다시 확인해주세요.';err.style.display='block';return;
     }
     var solar=lunarToSolar(y,m,d,document.getElementById('leap').checked);
