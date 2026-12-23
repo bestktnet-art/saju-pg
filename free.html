@@ -282,7 +282,7 @@ work:'지금 자리에서 버티는 힘이 곧 실력으로 인정받는 흐름�
 decision:'마음이 이미 한쪽으로 기울어 있어요. 다만 결정은 서두를수록 후회가 남습니다. 집, 투자, 이혼, 학교처럼 큰일은 날짜를 정해두고 그날까지만 고민하세요. 정한 뒤에는 뒤돌아보지 않는 것이 이 결의 운을 살립니다.',
 pet:'반려견은 주인님의 기분을 그대로 읽어요. 규칙적인 산책과 일정한 목소리가 제일 큰 안정입니다. 아픈 곳이 있으면 미루지 말고 살펴주세요. 함께 있는 평범한 시간이 서로에게 복이에요.',
 group:'모임에서는 중심을 잡는 역할이 자연스러워요. 다만 모든 사람의 몫까지 떠안으면 지칩니다. 할 일과 안 할 일을 나누세요. 진심이 통하는 한두 사람이 결국 오래 남습니다.'};
-function markPay(){try{localStorage.setItem('sajuPaid','1');}catch(e){}}
+function markPay(){window._sajuPaid=true;try{localStorage.setItem('sajuPaid','1');}catch(e){}}
 function openDetail(){
   var d=null;try{d=JSON.parse(localStorage.getItem('sajuFree')||'null');}catch(e){}
   if(!d)d=window._sajuFree||null;
@@ -295,6 +295,35 @@ function openDetail(){
   document.getElementById('detail').style.display='block';
   document.getElementById('detail').scrollIntoView({behavior:'smooth'});
 }
+// 결제창(영수증)에서 돌아오면 저장해 둔 sajuFree로 폼을 복원하고 상세풀이를 자동으로 연다
+var _restoring=false;
+function restoreAndOpen(clearPaidFlag){
+  if(_restoring)return false;
+  if(!document.getElementById('detailBody')||!document.getElementById('birth'))return false;
+  _restoring=true;
+  try{
+    var d=null;try{d=JSON.parse(localStorage.getItem('sajuFree')||'null');}catch(e){}
+    if(!d)d=window._sajuFree||null;
+    if(!d)return false;
+    document.getElementById('name').value=d.name||'';
+    document.getElementById('birth').value=d.birth||'';
+    var calEl=document.querySelector('input[name="cal"][value="'+(d.cal==='lunar'?'lunar':'solar')+'"]');if(calEl)calEl.checked=true;calChanged();
+    document.getElementById('leap').checked=d.cal==='lunar'?!!d.leap:false;
+    var dc=d.concern==='mind'?'decision':d.concern;if(dc&&document.querySelector('#concern option[value="'+dc+'"]'))document.getElementById('concern').value=dc;
+    show();openDetail();
+    if(clearPaidFlag){try{localStorage.removeItem('sajuPaid');}catch(e){}window._sajuPaid=false;}
+    return true;
+  }catch(e){return false;}finally{_restoring=false;}
+}
 </script>
-<script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script><script>if(new URLSearchParams(location.search).get('paid')==='1'){try{var d=null;try{d=JSON.parse(localStorage.getItem('sajuFree')||'null');}catch(e){}if(!d)d=window._sajuFree||null;if(d){document.getElementById('name').value=d.name||'';document.getElementById('birth').value=d.birth||'';var calEl=document.querySelector('input[name="cal"][value="'+(d.cal==='lunar'?'lunar':'solar')+'"]');if(calEl)calEl.checked=true;calChanged();document.getElementById('leap').checked=d.cal==='lunar'?!!d.leap:false;var dc=d.concern==='mind'?'decision':d.concern;if(dc&&document.querySelector('#concern option[value="'+dc+'"]'))document.getElementById('concern').value=dc;show();openDetail();}}catch(e){}}</script></body>
+<script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script><script>
+(function(){
+  function paidFlag(){try{return localStorage.getItem('sajuPaid')==='1';}catch(e){return false;}}
+  // ① ?paid=1 리다이렉트 ② sajuPaid가 남아 있는 채로 다시 열린 경우(영수증 창을 닫고 재접속 등)
+  if(new URLSearchParams(location.search).get('paid')==='1'||paidFlag())restoreAndOpen(true);
+  // ③ 영수증에서 뒤로가기(bfcache pageshow) 또는 앱/탭 전환 후 화면 복귀(visibilitychange)
+  window.addEventListener('pageshow',function(){if(paidFlag()||window._sajuPaid===true)restoreAndOpen(true);});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(paidFlag()||window._sajuPaid===true))restoreAndOpen(true);});
+})();
+</script></body>
 </html>
