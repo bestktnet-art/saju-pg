@@ -62,11 +62,16 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 </section>
 
 <section id="pay">
-<p>한 줄은 여기까지예요. 생년월일 전체를 보고 고민 하나를 더 깊이 풀어드리는 한줄운세는 4,900원입니다. 결제하신 뒤 이름(닉네임 가능), 생년월일, 성별과 고민을 DM으로 보내주세요.</p>
-<a href="https://www.payapp.kr/L/z4qzd0">한줄운세 4,900원 결제하기</a>
+<p>한 줄은 여기까지예요. 생년월일 전체를 보고 고민 하나를 더 깊이 풀어드리는 한줄운세는 4,900원입니다. 결제하신 뒤 이 화면으로 돌아와 아래 버튼을 누르시면 상세 한줄풀이가 바로 열립니다.</p>
+<a href="https://www.payapp.kr/L/z4qzd0" onclick="markPay()">한줄운세 4,900원 결제하기</a>
+<button type="button" onclick="openDetail()">결제 마쳤어요, 상세 한줄풀이 보기</button>
 <a class="menu" href="https://bestktnet-art.github.io/saju-pg/ko-menu/ko/menu.html">자세한 풀이 전체 보기</a>
 </section>
 
+<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
+<div class="who" style="font-weight:700;font-size:18px">상세 한줄풀이</div>
+<div id="detailBody"></div>
+</section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
 </main>
 
@@ -264,6 +269,27 @@ document.getElementById('result').style.display='block';
   document.getElementById('pay').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
+
+var DETAIL={
+reunion:'연락이 끊긴 사람과의 실은 아직 완전히 끊어지지 않았어요. 다만 먼저 매달리는 모양이 되면 상대는 더 멀어집니다. 짧은 안부 한 번, 그 뒤에는 기다림이 답이에요. 상대의 마음이 움직이는 때는 계절이 바뀌는 무렵이니, 그때까지 내 생활을 단단히 세워두세요.',
+love:'인연은 멀리서 찾지 않아도 돼요. 이미 곁을 스치는 사람 중에 마음이 편한 사람이 있습니다. 조건보다 함께 있을 때 숨이 편한지를 보세요. 서두른 만남보다 천천히 믿음이 쌓이는 만남이 오래갑니다.',
+money:'돈의 흐름은 막힌 게 아니라 새는 곳이 있는 모양이에요. 고정 지출 하나만 정리해도 숨통이 트입니다. 큰돈을 한 번에 굴리려 하지 말고, 작게 나눠 모으는 쪽이 이 결에는 맞아요. 들어오는 돈보다 지키는 돈이 복을 만듭니다.',
+work:'지금 자리에서 버티는 힘이 곧 실력으로 인정받는 흐름이에요. 옮기더라도 준비가 끝난 뒤에 움직이세요. 윗사람과의 말 한마디가 길을 여니, 불만은 짧게, 제안은 분명하게 전하시면 돼요.',
+decision:'마음이 이미 한쪽으로 기울어 있어요. 다만 결정은 서두를수록 후회가 남습니다. 집, 투자, 이혼, 학교처럼 큰일은 날짜를 정해두고 그날까지만 고민하세요. 정한 뒤에는 뒤돌아보지 않는 것이 이 결의 운을 살립니다.',
+pet:'반려견은 주인님의 기분을 그대로 읽어요. 규칙적인 산책과 일정한 목소리가 제일 큰 안정입니다. 아픈 곳이 있으면 미루지 말고 살펴주세요. 함께 있는 평범한 시간이 서로에게 복이에요.',
+group:'모임에서는 중심을 잡는 역할이 자연스러워요. 다만 모든 사람의 몫까지 떠안으면 지칩니다. 할 일과 안 할 일을 나누세요. 진심이 통하는 한두 사람이 결국 오래 남습니다.'};
+function markPay(){try{localStorage.setItem('sajuPaid','1');}catch(e){}}
+function openDetail(){
+  var d=null;try{d=JSON.parse(localStorage.getItem('sajuFree')||'null');}catch(e){}
+  if(!d){alert('먼저 생년월일을 넣고 무료 한 줄을 봐주세요.');return;}
+  var body=document.getElementById('detailBody');
+  body.innerHTML='';
+  var lines=[d.name+'님은 '+NATURE[d.stem]+' 같은 '+STEMS[d.stem]+'의 결이에요.',LINES[d.concern][d.stem],DETAIL[d.concern]||''];
+  if(d.age>=50)lines.push('지금까지 버텨오신 시간이 헛되지 않았어요. 서두르지 않으셔도 길이 열립니다.');
+  lines.forEach(function(t){var p=document.createElement('p');p.textContent=t;body.appendChild(p);});
+  document.getElementById('detail').style.display='block';
+  document.getElementById('detail').scrollIntoView({behavior:'smooth'});
+}
 </script>
-<script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script></body>
+<script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script><script>if(new URLSearchParams(location.search).get('paid')==='1'){try{var d=JSON.parse(localStorage.getItem('sajuFree')||'null');if(d){document.getElementById('name').value=d.name;document.getElementById('birth').value=d.birth;document.getElementById('concern').value=d.concern;show();openDetail();}}catch(e){}}</script></body>
 </html>
