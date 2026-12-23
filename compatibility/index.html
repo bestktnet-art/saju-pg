@@ -338,7 +338,9 @@
         <div class="mobile-save-tip" id="mobileSaveStatus">
           ※ 입력 폼과 푸터를 제외한 궁합운 기념 PDF가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 저장이 번거로운 경우 외부 브라우저 열기 또는 다운로드 목록을 확인해 주세요.
         </div>
-      </div>
+      
+<a href="../start.html" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+</div>
     </div>
 
     <!-- 서비스 이용 및 환불 유의사항 -->
@@ -3458,7 +3460,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     box.appendChild(phoneInput);
 
     var help = document.createElement('p');
-    help.textContent = '결제창에서 결제를 마치면 이 화면으로 자동으로 돌아옵니다. 연락처는 PayApp 결제 요청에만 쓰이며 저장하지 않습니다.';
+    help.textContent = '결제창에서 결제를 마치면 이 화면으로 자동으로 돌아옵니다. 연락처는 PayApp 결제 요청에만 쓰이며 저장하지 않습니다. 이메일은 받지 않습니다. 결제창에 이메일 체크가 보이면 체크를 풀어주세요.';
     help.style.cssText = 'margin:10px 0 0;font-size:13px;color:#7a6a58;line-height:1.5;';
     box.appendChild(help);
 
