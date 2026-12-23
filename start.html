@@ -57,5 +57,21 @@
   var id = (l === 'ja') ? 'ja' : (l === 'ko' ? 'ko' : 'en');
   document.getElementById(id).classList.add('reco');
 </script>
+<script>
+(function(){
+  function goPaid(){
+    try{
+      if(localStorage.getItem('sajuPaid')==='1' && localStorage.getItem('sajuFree')){
+        location.replace('free.html?paid=1');
+      }
+    }catch(e){}
+  }
+  goPaid();
+  window.addEventListener('pageshow', goPaid);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible') goPaid();
+  });
+})();
+</script>
 </body>
 </html>
