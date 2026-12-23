@@ -21,12 +21,15 @@
   .chips a{flex:1 1 30%;text-align:center;background:#ebf1fc;color:#182336;text-decoration:none;font-weight:700;font-size:16px;padding:13px 4px;border-radius:999px}
   a.direct{display:block;text-align:center;color:#182336;font-size:17px;font-weight:700;padding:14px 8px 2px;text-decoration:underline;text-underline-offset:4px}
   .note{text-align:center;color:#b2c0d9;font-size:14px;line-height:1.6;margin-top:22px}
+  .switch{text-align:center;margin-top:18px}
+  .switch a{color:#b2c0d9;font-size:15px;text-decoration:none;margin:0 10px}
+  .switch a.on{color:#f2d492;font-weight:800}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>사주이모</h1>
-  <p class="sub">그랜드 오픈이라 <b>한줄은 무료</b>입니다.<br>나라와 고민을 고르면, 생년월일 넣고 무료 한줄이 바로 떠요.</p>
+  <h1 id="title">사주이모</h1>
+  <p class="sub" id="sub">그랜드 오픈이라 <b>한줄은 무료</b>입니다.<br>생년월일 넣고 무료 한줄이 바로 떠요.</p>
 
   <section class="card" id="ko">
     <p class="lang">한국어</p>
@@ -49,13 +52,27 @@
     <a class="direct" href="USA/menu.html">Go straight to full readings · $20</a>
   </section>
 
-  <p class="note">한줄만 무료입니다. 상세 풀이는 유료입니다.<br>17세 이상만 보세요.</p>
+  <p class="note" id="note">한줄만 무료입니다. 상세 풀이는 유료입니다.<br>17세 이상만 보세요.</p>
+  <p class="switch"><a href="?country=ko" id="sw-ko">한국어</a><a href="?country=ja" id="sw-ja">日本語</a><a href="?country=en" id="sw-en">English</a></p>
 </div>
 <script>
-  // 손님 기기 언어로 해당 나라 칸만 표시. 자동 이동은 하지 않는다(혼란 방지).
+  // 나라 분리: 한 번에 한 나라만 보인다. 주소 ?country=ko/ja/en 이 우선, 없으면 기기 언어.
+  var TEXT = {
+    ko: {title:'사주이모', sub:'그랜드 오픈이라 <b>한줄은 무료</b>입니다.<br>생년월일 넣고 무료 한줄이 바로 떠요.', note:'한줄만 무료입니다. 상세 풀이는 유료입니다.<br>17세 이상만 보세요.'},
+    ja: {title:'サジュイモ', sub:'グランドオープンにつき<b>ひとことは無料</b>です。<br>生年月日を入れると、無料のひとことがすぐ出ます。', note:'無料はひとことだけです。詳しい鑑定は有料です。<br>17歳以上の方のみご利用いただけます。'},
+    en: {title:'Saju Imo', sub:'Grand opening — <b>your one line is free</b>.<br>Enter your date of birth and see it right away.', note:'Only the one line is free. Detailed readings are paid.<br>Ages 17 and over only.'}
+  };
+  var q = new URLSearchParams(location.search).get('country');
   var l = (navigator.language || 'ko').slice(0,2);
-  var id = (l === 'ja') ? 'ja' : (l === 'ko' ? 'ko' : 'en');
-  document.getElementById(id).classList.add('reco');
+  var id = (q === 'ko' || q === 'ja' || q === 'en') ? q : (l === 'ja' ? 'ja' : (l === 'ko' ? 'ko' : 'en'));
+  ['ko','ja','en'].forEach(function(c){
+    document.getElementById(c).style.display = (c === id) ? 'block' : 'none';
+    document.getElementById('sw-' + c).classList.toggle('on', c === id);
+  });
+  document.getElementById('title').textContent = TEXT[id].title;
+  document.getElementById('sub').innerHTML = TEXT[id].sub;
+  document.getElementById('note').innerHTML = TEXT[id].note;
+  document.documentElement.lang = id;
 </script>
 <script>
 (function(){
