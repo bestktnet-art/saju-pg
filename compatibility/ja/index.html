@@ -134,7 +134,7 @@
   <div class="header">
     <h1>私たち、本当に相性がいいの？</h1>
     <p>おふたりの生年月日から、運気の流れやよく合うポイント、気をつけたい時期と関係を深めるヒントを読み解きます。</p>
-    <div class="header-scope">2,000円（税込） · 全5セクション ＋ 記念PDF付き</div>
+    <div class="header-scope">2,000円（税込） · 全5セクション </div>
   </div>
 
   <!-- おふたり分の入力エリア -->
@@ -316,8 +316,8 @@
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>2,000円（税込）で全5セクションと記念PDFをご覧いただけます</p>
-        <span>含まれる内容：① おふたりの運気と相性の流れ（スコア） ② よく合うポイント ③ すれ違いやすい点と気をつけたい時期 ④ 関係をよくするための工夫 ⑤ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 記念PDF</span>
+        <p>2,000円（税込）で全5セクションをご覧いただけます</p>
+        <span>含まれる内容：① おふたりの運気と相性の流れ（スコア） ② よく合うポイント ③ すれ違いやすい点と気をつけたい時期 ④ 関係をよくするための工夫 ⑤ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
       </div>
 
@@ -334,8 +334,8 @@
     <div class="notice-box">
       <strong>ご利用・お支払い・返金に関するご案内</strong>
       · お支払い方法：PayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。<br>
-      · 決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（自動更新はありません）。<br>
-      · 本商品はご入力情報をもとに鑑定結果を画面表示および印刷/PDF保存で提供するデジタルコンテンツです（郵送物はありません）。<br>
+      · 決済はPayPalを通じて安全に処理され、決済完了後ただちに詳細鑑定をその場でご覧いただけます（自動更新はありません）。<br>
+      · 本商品はご入力情報をもとに鑑定結果を画面表示で提供するデジタルコンテンツです（郵送物はありません）。<br>
       · 占術・統計データに基づく読み物であり、医療・法律・投資等の専門的判断を代替するものではありません。<br>
       · 閲覧前のキャンセルはお問い合わせ窓口にてご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金・キャンセルの対象外となります。二重決済やシステム不具合の際は確認のうえ速やかに対応いたします。
     </div>
@@ -373,9 +373,9 @@
   <div class="modal">
     <h3>お支払い手続き</h3>
     <div class="order-summary">
-      <div><strong>商品名：</strong>相性の詳細鑑定レポート（2,000円・税込／記念PDF付き）</div>
+      <div><strong>商品名：</strong>相性の詳細鑑定レポート（2,000円・税込）</div>
       <div><strong>お支払い金額：</strong>2,000円（税込）</div>
-      <div><strong>収録内容：</strong>全5セクション（相性の流れ・よく合うポイント・気をつけたい時期・関係をよくする工夫・ひと言3つ＆避けたい行動4つ）＋ 記念PDF</div>
+      <div><strong>収録内容：</strong>全5セクション（相性の流れ・よく合うポイント・気をつけたい時期・関係をよくする工夫・ひと言3つ＆避けたい行動4つ）</div>
       <div id="modalBuyerInfo"></div>
     </div>
 
@@ -476,7 +476,7 @@
   const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
   const PAYPAL_CURRENCY = "JPY";
   const PAYPAL_AMOUNT = "2000";
-  const PAYPAL_DESCRIPTION = "相性の詳細鑑定レポート（記念PDF付き）";
+  const PAYPAL_DESCRIPTION = "相性の詳細鑑定レポート";
   const PAYPAL_EMPTY_CLIENT_ID_MESSAGE = "PayPal Client IDが未設定です。スクリプト内の PAYPAL_CLIENT_ID を入力するとPayPal決済ボタンが表示されます。";
 
   let currentReportData = null;

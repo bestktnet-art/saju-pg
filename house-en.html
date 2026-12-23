@@ -397,7 +397,7 @@
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>Pay to open all five parts of your home reading and the reasons, the best timing to move or buy, your current home vs. best-fit comparison, what to change now, and a souvenir PDF</p>
+        <p>Pay to open all five parts of your home reading and the reasons, the best timing to move or buy, your current home vs. best-fit comparison, what to change now right away</p>
         <span>Type of home, direction, floor, living environment, own or rent, best timing to move or buy, current-home comparison with three changes, the five-element basis, and practical tips</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Pay $20 and See the Full Reading</button>
       </div>
@@ -415,8 +415,8 @@
     <div class="notice-box">
       <strong>Service and Refund Information</strong>
       &middot; Payment: PayPal Checkout — pay with a PayPal account or a debit/credit card supported by PayPal (USD $20.00, one-time payment).<br>
-      &middot; Digital delivery: Immediately after PayPal captures your $20.00 USD payment, the full reading and the souvenir PDF unlock on screen and by download.<br>
-      &middot; This is online content: a home feng shui reference report on screen, based on the information you enter, plus a souvenir PDF you can save. Nothing is shipped.<br>
+      &middot; After payment, the full reading opens on screen right away.<br>
+      &middot; This is online content: a home feng shui reference report on screen, based on the information you enter. Nothing is shipped.<br>
       &middot; This feng shui reading is traditional five-element reference content for reflection and peace of mind. It does not replace professional medical, legal, investment, or real estate advice.<br>
       &middot; You may ask about cancellation or a refund before the content is opened or provided. Once a personalized reading has been opened or provided, refunds may be limited under applicable law. If there is a payment error, a double charge, or a system problem, we will check and refund or provide the content again promptly.<br>
       &middot; Your nickname (not your real name), gender, date of birth, and birth time are used only to calculate the reading. We do not collect real names or addresses.
@@ -1913,7 +1913,7 @@ function computeReport(input) {
     var lockSub = ageQSA(".lock-sub");
     if (lockSub.length) ageSetText(lockSub[0], ageFit ? "Type of home · Direction · Floor · Living environment · Your current living space · Best timing for tidying your rooms · Current home vs. best fit" : "Type of home · Direction · Floor · Living environment · Own or rent · Best timing to move or buy · Current home vs. best fit");
     var pwP = ageQSA("#paywallOverlay p");
-    if (pwP.length) ageSetText(pwP[0], ageFit ? "Pay to open all five parts of your home reading and the reasons, your current living space and daily comfort, your current home vs. best-fit comparison, what to change now, and a souvenir PDF" : "Pay to open all five parts of your home reading and the reasons, the best timing to move or buy, your current home vs. best-fit comparison, what to change now, and a souvenir PDF");
+    if (pwP.length) ageSetText(pwP[0], ageFit ? "Pay to open all five parts of your home reading and the reasons, your current living space and daily comfort, your current home vs. best-fit comparison, what to change now right away" : "Pay to open all five parts of your home reading and the reasons, the best timing to move or buy, your current home vs. best-fit comparison, what to change now right away");
     var pwS = ageQSA("#paywallOverlay span");
     if (pwS.length) ageSetText(pwS[0], ageFit ? "Type of home, direction, floor, living environment, your current living space, best timing for your living space and daily comfort, current-home comparison with three changes, the five-element basis, and practical tips" : "Type of home, direction, floor, living environment, own or rent, best timing to move or buy, current-home comparison with three changes, the five-element basis, and practical tips");
     var labels = ageQSA('label[for="currentOwnership"]');

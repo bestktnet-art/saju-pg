@@ -156,7 +156,7 @@
   <div class="header">
     <h1>夫婦運 — おふたりの結婚運と夫婦の歩み</h1>
     <p>おふたりの生年月日から、夫婦としての歩みの流れ、よく噛み合うところ、気をつけたい点、お子さまと家族の歩みのヒントを読み解きます。</p>
-    <div class="header-scope">2,000円（税込／¥2,000） · 全6セクション ＋ 記念PDF付き</div>
+    <div class="header-scope">2,000円（税込／¥2,000） · 全6セクション </div>
   </div>
 
   <!-- おふたり分の入力エリア -->
@@ -401,8 +401,8 @@
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>2,000円（税込／¥2,000）で全6セクションと記念PDFをご覧いただけます</p>
-        <span id="paywallScopeNote">含まれる内容：① おふたりの夫婦運と歩みの流れ（スコア） ② 夫婦として噛み合うところ ③ 気をつけたい点と時期（両家のご両親・兄弟姉妹・友人関係・職場・お金） ④ 夫婦仲を深めるための工夫 ⑤ お子さまと家族の歩み ⑥ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 記念PDF</span>
+        <p>2,000円（税込／¥2,000）で全6セクションをご覧いただけます</p>
+        <span id="paywallScopeNote">含まれる内容：① おふたりの夫婦運と歩みの流れ（スコア） ② 夫婦として噛み合うところ ③ 気をつけたい点と時期（両家のご両親・兄弟姉妹・友人関係・職場・お金） ④ 夫婦仲を深めるための工夫 ⑤ お子さまと家族の歩み ⑥ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で夫婦運の詳細鑑定を見る</button>
       </div>
 
@@ -420,8 +420,8 @@
       <strong>ご利用・お支払い・返金に関するご案内</strong>
       · 販売価格：2,000円（税込／¥2,000）<br>
       · お支払い方法：PayPal（PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカード）によるオンライン決済です。<br>
-      · 決済はPayPalを通じて安全に処理され、決済完了後ただちにデジタル鑑定および記念PDFをご利用いただけます（自動更新はありません）。<br>
-      · 本商品はご入力情報をもとに鑑定結果を画面表示および印刷/PDF保存で提供するデジタルコンテンツです（郵送物はありません）。<br>
+      · 決済はPayPalを通じて安全に処理され、決済完了後ただちに詳細鑑定をその場でご覧いただけます（自動更新はありません）。<br>
+      · 本商品はご入力情報をもとに鑑定結果を画面表示で提供するデジタルコンテンツです（郵送物はありません）。<br>
       · 占術・統計データに基づく読み物であり、医療・法律・投資等の専門的判断を代替するものではありません。<br>
       · 閲覧前のキャンセルはお問い合わせ窓口にてご相談いただけますが、デジタルコンテンツの閲覧・提供完了後は性質上、原則として返金・キャンセルの対象外となります。二重決済やシステム不具合の際は確認のうえ速やかに対応いたします。
     </div>
@@ -459,9 +459,9 @@
   <div class="modal">
     <h3>お支払い手続き</h3>
     <div class="order-summary">
-      <div><strong>商品名：</strong>夫婦運 詳細鑑定レポート（2,000円・税込／¥2,000／記念PDF付き）</div>
+      <div><strong>商品名：</strong>夫婦運 詳細鑑定レポート（2,000円・税込／¥2,000）</div>
       <div><strong>お支払い金額：</strong>¥2,000（税込・2,000円）</div>
-      <div><strong>収録内容：</strong>全6セクション（夫婦運の流れ・噛み合うところ・気をつけたい点と5つの注意・仲を深める工夫・お子さまと家族の歩み・ひと言3つ＆避けたい行動4つ）＋ 記念PDF</div>
+      <div><strong>収録内容：</strong>全6セクション（夫婦運の流れ・噛み合うところ・気をつけたい点と5つの注意・仲を深める工夫・お子さまと家族の歩み・ひと言3つ＆避けたい行動4つ）</div>
       <div id="modalBuyerInfo"></div>
     </div>
 
@@ -530,7 +530,7 @@
   const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
   const PAYPAL_CURRENCY = "JPY";
   const PAYPAL_AMOUNT = "2000";
-  const PAYPAL_DESCRIPTION = "夫婦運 詳細鑑定レポート（記念PDF付き）";
+  const PAYPAL_DESCRIPTION = "夫婦運 詳細鑑定レポート";
   const PAYPAL_EMPTY_CLIENT_ID_MESSAGE = "PayPal Client IDが未設定です。スクリプト内の PAYPAL_CLIENT_ID を入力するとPayPal決済ボタンが表示されます。";
 
   let currentReportData = null;
@@ -1064,8 +1064,8 @@
   const COUPLE_TOPIC_FAMILY70_TITLE_JA = "ご家族・ご親族";
   const COUPLE_TOPIC_WORK_TITLE_JA = "職場・仕事";
   const COUPLE_TOPIC_WORK70_TITLE_JA = "暮らし";
-  const COUPLE_PAYWALL_SCOPE_DEFAULT_JA = "含まれる内容：① おふたりの夫婦運と歩みの流れ（スコア） ② 夫婦として噛み合うところ ③ 気をつけたい点と時期（両家のご両親・兄弟姉妹・友人関係・職場・お金） ④ 夫婦仲を深めるための工夫 ⑤ お子さまと家族の歩み ⑥ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 記念PDF";
-  const COUPLE_PAYWALL_SCOPE_FAMILY70_JA = "含まれる内容：① おふたりの夫婦運と歩みの流れ（スコア） ② 夫婦として噛み合うところ ③ 気をつけたい点と時期（ご家族・ご親族・兄弟姉妹・友人関係・暮らし・お金） ④ 夫婦仲を深めるための工夫 ⑤ お子さまと家族の歩み ⑥ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）＋ 記念PDF";
+  const COUPLE_PAYWALL_SCOPE_DEFAULT_JA = "含まれる内容：① おふたりの夫婦運と歩みの流れ（スコア） ② 夫婦として噛み合うところ ③ 気をつけたい点と時期（両家のご両親・兄弟姉妹・友人関係・職場・お金） ④ 夫婦仲を深めるための工夫 ⑤ お子さまと家族の歩み ⑥ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）";
+  const COUPLE_PAYWALL_SCOPE_FAMILY70_JA = "含まれる内容：① おふたりの夫婦運と歩みの流れ（スコア） ② 夫婦として噛み合うところ ③ 気をつけたい点と時期（ご家族・ご親族・兄弟姉妹・友人関係・暮らし・お金） ④ 夫婦仲を深めるための工夫 ⑤ お子さまと家族の歩み ⑥ すぐ使えるひと言（3つ・LINEコピー可）＋ 避けたい行動（4つ）";
   /* 70+ の固定見出し・結びつき範囲の案内（DOM）を年齢に合わせて切り替える。70歳未満・再ロック時は元の文言に戻す。 */
   function syncCoupleSenior70LabelsJa(senior70) {
     var parentsEl = document.getElementById("cautionTopicParentsTitle");

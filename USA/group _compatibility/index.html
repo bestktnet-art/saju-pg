@@ -218,8 +218,8 @@
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p id="paywallHeadline">Unlock the full group reading and Souvenir PDF for $25</p>
-        <span>Includes: 1) Group score and 3+ year outlook 2) One-line style per member 3) 3 ways to stay strong + reasons it can get tough 4) 3 practical maintenance habits 5) 3 English phrases + habits to avoid + Souvenir PDF</span>
+        <p id="paywallHeadline">Pay $25 and see the full group reading right away</p>
+        <span>Includes: 1) Group score and 3+ year outlook 2) One-line style per member 3) 3 ways to stay strong + reasons it can get tough 4) 3 practical maintenance habits 5) 3 English phrases + habits to avoid</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($25)</button>
       </div>
 
@@ -235,8 +235,8 @@
       <strong>Service &amp; Refund Policy</strong>
       - Pricing by group size: 3 people $25, 4 people $30, 5 people $35, 6 people $40.<br>
       - Payment: Secure direct checkout through PayPal (pay with a PayPal account, or a debit/credit card via PayPal).<br>
-      - Digital delivery: Your full reading and the Souvenir PDF unlock immediately after PayPal captures the payment.<br>
-      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
+      - After payment, the full reading opens on screen right away.<br>
+      - This is a digital reading you see on screen. Nothing is shipped.<br>
       - Readings are reflective conversation starters and do not replace professional counseling, legal, or financial advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
@@ -249,7 +249,7 @@
       Address: 101, 1F Raemian Gangnam Hills Sangga, 101 Jagok-ro, Gangnam-gu, Seoul<br>
       Support: bytebean.contact@gmail.com | Tel: 010-9878-9918
     </div>
-    <div style="margin-top:8px;">Payments are processed securely through PayPal Checkout (PayPal account or debit/credit card via PayPal). Digital content is delivered immediately after payment is captured.</div>
+    <div style="margin-top:8px;">Payments are processed securely through PayPal Checkout (PayPal account or debit/credit card via PayPal). After payment, the full reading opens on screen right away.</div>
     <div class="footer-links">
       <button type="button" id="openTermsBtn">Terms of Service</button>
       <button type="button" id="openPrivacyBtn">Privacy Policy</button>
@@ -276,7 +276,7 @@
   <div class="modal">
     <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>Item:</strong> Group Compatibility Full Reading (Digital Report + Souvenir PDF)</div>
+      <div><strong>Item:</strong> Group Compatibility Full Reading</div>
       <div id="modalAmountLine"><strong>Amount:</strong> $25</div>
       <div id="modalMembersLine"><strong>Group:</strong> 3 members</div>
       <div><strong>Included:</strong> Group Score &amp; 3+ Year Outlook · Member Styles · 3 Continuity Tips &amp; Risk Factors · 3 Maintenance Habits · 3 Phrases &amp; Habits to Avoid</div>
@@ -319,7 +319,7 @@
   const MAX_NAME_LEN = 20;
   const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
   const PAYPAL_CURRENCY = "USD";
-  const PAYPAL_DESCRIPTION = "Group Compatibility Reading (Digital Report + Souvenir PDF)";
+  const PAYPAL_DESCRIPTION = "Group Compatibility Reading";
   const SCORE_SCALE_TEXT = "90–100 Excellent · 80–89 Very good · 70–79 Good · 60–69 Fair · 59 or below Challenging";
 
   const DEFAULT_ROSTER = [
@@ -459,7 +459,7 @@
     if (previewBtn) previewBtn.innerText = "Preview Group Reading ($" + price + ")";
 
     const payHeadline = document.getElementById("paywallHeadline");
-    if (payHeadline) payHeadline.innerText = "Unlock the full group reading and Souvenir PDF for $" + price;
+    if (payHeadline) payHeadline.innerText = "See the full group reading right after payment for $" + price;
 
     const openPayBtn = document.getElementById("openPayModalBtn");
     if (openPayBtn) openPayBtn.innerText = "Unlock Full Reading ($" + price + ")";

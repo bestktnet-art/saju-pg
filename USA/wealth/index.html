@@ -152,7 +152,7 @@
   <div class="header">
     <h1>Where Does Your Money Gather, and When Does It Arrive?</h1>
     <p>A wealth reading built from your Five Elements and the flow of your Wealth Stars (Direct and Indirect Wealth) and Output stars — from just a nickname and birth date. No real name needed.</p>
-    <div class="header-scope">Full Reading $20 · 5 Sections + Souvenir PDF</div>
+    <div class="header-scope">Full Reading $20 · 5 Sections</div>
   </div>
 
   <!-- Name · Gender · Birth date · Birth time inputs -->
@@ -280,8 +280,8 @@
       </div>
 
       <div class="paywall-box" id="paywallOverlay">
-        <p>Unlock the full wealth reading and Souvenir PDF for $20</p>
-        <span id="paywallFeatureNote">Includes: 1) Your natural wealth vessel 2) How money gathers (Output &amp; Wealth flow) 3) 4 spending &amp; investing patterns to watch 4) 2027–2028 wealth timing 5) 4 action tips + Souvenir PDF</span>
+        <p>Pay $20 and see the full wealth reading right away</p>
+        <span id="paywallFeatureNote">Includes: 1) Your natural wealth vessel 2) How money gathers (Output &amp; Wealth flow) 3) 4 spending &amp; investing patterns to watch 4) 2027–2028 wealth timing 5) 4 action tips</span>
         <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
       </div>
 
@@ -298,8 +298,8 @@
     <div class="notice-box">
       <strong>Service &amp; Refund Policy</strong>
       - Payment: PayPal Checkout — pay with a PayPal account or a debit/credit card supported by PayPal (USD $20.00, one-time payment).<br>
-      - Digital delivery: Immediately after PayPal captures your $20.00 USD payment, the full reading and the Souvenir PDF unlock on screen and by download.<br>
-      - This service delivers a digital reading on screen plus a downloadable Souvenir PDF with no physical shipment.<br>
+      - After payment, the full reading opens on screen right away.<br>
+      - This is a digital reading you see on screen. Nothing is shipped.<br>
       - This wealth reading draws on the traditional Five Elements and the flow of Wealth and Output stars for reflection. It does not recommend any specific financial product or investment. Investments carry the risk of losing principal, and all decisions and responsibility are your own. It does not replace professional tax, legal, or investment advice.<br>
       - Before accessing or receiving a tailored reading, cancellation inquiries are welcome. Once a customized digital reading has been accessed or delivered, refunds may be limited under applicable consumer rules, except in cases of duplicate billing, payment error, or system fault.
     </div>
@@ -325,7 +325,7 @@
   <div class="modal">
     <h3>Secure Checkout</h3>
     <div class="order-summary">
-      <div><strong>Item:</strong> Wealth Reading Full Report (Digital Report + Souvenir PDF)</div>
+      <div><strong>Item:</strong> Wealth Reading Full Report</div>
       <div><strong>Amount:</strong> $20</div>
       <div><strong>Included:</strong> Natural Wealth Vessel · How Money Gathers · 4 Patterns to Watch · 2027–2028 Timing · 4 Action Tips &amp; Key Summary</div>
       <div id="modalBuyerInfo"></div>
@@ -399,7 +399,7 @@
   const PAYPAL_CLIENT_ID = "BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E"; // 여기에 PayPal Client ID를 입력하세요
   const PAYPAL_CURRENCY = "USD";
   const PAYPAL_AMOUNT = "20.00";
-  const PAYPAL_DESCRIPTION = "Wealth Reading Full Report (Digital Report + Souvenir PDF)";
+  const PAYPAL_DESCRIPTION = "Wealth Reading Full Report";
   const MAX_NAME_LEN = 20;
 
   /* ============================ Free preview copy ============================ */
@@ -554,8 +554,8 @@
   function applyAgeSectionLabels(grp) {
     setText("cautionHeading", grp === "youth" ? "3. Spending & Saving Patterns to Watch" : "3. Spending & Investing Patterns to Watch");
     setText("paywallFeatureNote", grp === "youth"
-      ? "Includes: 1) Your natural wealth vessel 2) How money gathers (Output & Wealth flow) 3) 4 spending & saving patterns to watch 4) 2027\u20132028 wealth timing 5) 4 action tips + Souvenir PDF"
-      : "Includes: 1) Your natural wealth vessel 2) How money gathers (Output & Wealth flow) 3) 4 spending & investing patterns to watch 4) 2027\u20132028 wealth timing 5) 4 action tips + Souvenir PDF");
+      ? "Includes: 1) Your natural wealth vessel 2) How money gathers (Output & Wealth flow) 3) 4 spending & saving patterns to watch 4) 2027\u20132028 wealth timing 5) 4 action tips"
+      : "Includes: 1) Your natural wealth vessel 2) How money gathers (Output & Wealth flow) 3) 4 spending & investing patterns to watch 4) 2027\u20132028 wealth timing 5) 4 action tips");
   }
 
   // Returns null when the birth date is valid; otherwise an error message for the user.
