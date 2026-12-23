@@ -62,10 +62,9 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 </section>
 
 <section id="pay">
-<p>한 줄은 여기까지예요. 생년월일 전체를 보고 고민 하나를 더 깊이 풀어드리는 한줄운세는 4,900원입니다. 결제하신 뒤 이 화면으로 돌아와 아래 버튼을 누르시면 상세 한줄풀이가 바로 열립니다.</p>
-<p style="font-size:13px;opacity:.85;margin:6px 0 10px;">※ 결제 후 영수증에서 맨 위 × 말고 휴대폰 뒤로가기(&lt;)로 돌아오시면 상세 한줄풀이가 바로 열립니다. (안 열리면 아래 버튼을 눌러주세요.)</p>
-<a href="https://www.payapp.kr/L/z4qzd0" onclick="markPay()">한줄운세 4,900원 결제하기</a>
-<button type="button" onclick="openDetail()">결제 마쳤어요, 상세 한줄풀이 보기</button>
+<p>한 줄은 여기까지예요. 생년월일 전체를 보고 고민 하나를 더 깊이 풀어드리는 한줄운세는 4,900원입니다. 결제를 마치면 결제 확인 후 상세 한줄풀이 화면으로 자동으로 이동합니다.</p>
+<p style="font-size:13px;opacity:.85;margin:6px 0 10px;">※ 결제창에서 결제를 마치면 자동으로 돌아오며, 확인 중에는 잠시 「결제 확인 중」 안내가 보일 수 있습니다.</p>
+<a href="#" id="freePayBtn" role="button">한줄운세 4,900원 결제하기</a>
 <a class="menu" href="https://bestktnet-art.github.io/saju-pg/ko-menu/ko/menu.html">자세한 풀이 전체 보기</a>
 </section>
 
@@ -283,8 +282,8 @@ work:'지금 자리에서 버티는 힘이 곧 실력으로 인정받는 흐름�
 decision:'마음이 이미 한쪽으로 기울어 있어요. 다만 결정은 서두를수록 후회가 남습니다. 집, 투자, 이혼, 학교처럼 큰일은 날짜를 정해두고 그날까지만 고민하세요. 정한 뒤에는 뒤돌아보지 않는 것이 이 결의 운을 살립니다.',
 pet:'반려견은 주인님의 기분을 그대로 읽어요. 규칙적인 산책과 일정한 목소리가 제일 큰 안정입니다. 아픈 곳이 있으면 미루지 말고 살펴주세요. 함께 있는 평범한 시간이 서로에게 복이에요.',
 group:'모임에서는 중심을 잡는 역할이 자연스러워요. 다만 모든 사람의 몫까지 떠안으면 지칩니다. 할 일과 안 할 일을 나누세요. 진심이 통하는 한두 사람이 결국 오래 남습니다.'};
-function markPay(){window._sajuPaid=true;try{localStorage.setItem('sajuPaid','1');}catch(e){}}
 function openDetail(){
+  if(window.__koPayVerifiedProduct!=='free-detail'){if(typeof window.__koPayShowNotice==='function')window.__koPayShowNotice('결제가 확인되면 상세 한줄풀이가 자동으로 열립니다.', false);return;}
   var d=null;try{d=JSON.parse(localStorage.getItem('sajuFree')||'null');}catch(e){}
   if(!d)d=window._sajuFree||null;
   if(!d){alert('먼저 생년월일을 넣고 무료 한 줄을 봐주세요.');return;}
@@ -318,13 +317,386 @@ function restoreAndOpen(clearPaidFlag){
 }
 </script>
 <script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script><script>
-(function(){
-  function paidFlag(){try{return localStorage.getItem('sajuPaid')==='1';}catch(e){return false;}}
-  // ① ?paid=1 리다이렉트 ② sajuPaid가 남아 있는 채로 다시 열린 경우(영수증 창을 닫고 재접속 등)
-  if(new URLSearchParams(location.search).get('paid')==='1'||paidFlag())restoreAndOpen(true);
-  // ③ 영수증에서 뒤로가기(bfcache pageshow) 또는 앱/탭 전환 후 화면 복귀(visibilitychange)
-  window.addEventListener('pageshow',function(){if(paidFlag()||window._sajuPaid===true)restoreAndOpen(true);});
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(paidFlag()||window._sajuPaid===true))restoreAndOpen(true);});
+const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
+(function () {
+  'use strict';
+
+  /* 사주이모 한국 결제 가드 — PayApp 서버(/api/pay/create, /api/pay/status) 검증 전에는 상세 풀이를 열지 않습니다. */
+  var PRODUCT_ID = 'free-detail';
+  var PRODUCT_NAME = '사주이모 한줄운세';
+  var PRICE_TEXT = '4,900원';
+  var MODE = 'free'; /* 'detail' | 'free' */
+  var INPUT_KEY = 'sajuInput_' + PRODUCT_ID;
+  var PAYCHECK_KEY = 'sajuPayCheck_' + PRODUCT_ID;
+
+  function byId(id) { return document.getElementById(id); }
+  function isPlaceholder() { return String(PAYAPP_API_BASE).indexOf('YOUR-WORKER') !== -1; }
+  function apiUrl(path) { return String(PAYAPP_API_BASE).replace(/\/+$/, '') + path; }
+
+  function getQuery() {
+    var out = {};
+    var q = String((location && location.search) || '').replace(/^\?/, '');
+    if (!q) return out;
+    var parts = q.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var pair = parts[i];
+      if (!pair) continue;
+      var eq = pair.indexOf('=');
+      var k = eq < 0 ? pair : pair.slice(0, eq);
+      var v = eq < 0 ? '' : pair.slice(eq + 1);
+      try { k = decodeURIComponent(k.replace(/\+/g, ' ')); } catch (e) {}
+      try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+      out[k] = v;
+    }
+    return out;
+  }
+
+  function scrubUrl() {
+    try {
+      if (!window.history || typeof window.history.replaceState !== 'function') return;
+      var q = getQuery();
+      var keep = [];
+      for (var k in q) {
+        if (!Object.prototype.hasOwnProperty.call(q, k)) continue;
+        if (k === 'paid' || k === 'order' || k === 'token' || k === 'sig') continue;
+        keep.push(encodeURIComponent(k) + '=' + encodeURIComponent(q[k]));
+      }
+      var path = (location && location.pathname) ? location.pathname : '';
+      var hash = (location && location.hash) ? location.hash : '';
+      window.history.replaceState(null, '', path + (keep.length ? '?' + keep.join('&') : '') + hash);
+    } catch (e) {}
+  }
+
+  var noticeEl = null;
+  function showNotice(text, isError) {
+    if (!noticeEl) {
+      noticeEl = document.createElement('div');
+      noticeEl.id = 'koPayNotice';
+      noticeEl.setAttribute('role', 'status');
+      noticeEl.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;max-width:92%;padding:12px 16px;border-radius:12px;background:#202f48;color:#fff;font-size:14px;line-height:1.55;z-index:2147483646;box-shadow:0 8px 24px rgba(0,0,0,.25);box-sizing:border-box;';
+      (document.body || document.documentElement).appendChild(noticeEl);
+    }
+    noticeEl.textContent = String(text || '');
+    noticeEl.style.background = isError ? '#7f1d1d' : '#202f48';
+    noticeEl.style.display = 'block';
+  }
+  window.__koPayShowNotice = showNotice;
+
+  /* ── 연락처(결제완료 통지용) 모달 ───────────────────────────── */
+  var modal = null, phoneInput = null, errEl = null, submitBtn = null, submitting = false;
+
+  function buildModal() {
+    if (modal) return;
+    modal = document.createElement('div');
+    modal.id = 'koPayModal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:2147483647;box-sizing:border-box;';
+
+    var box = document.createElement('div');
+    box.style.cssText = 'background:#fff;color:#3b2a1a;border-radius:18px;padding:24px;max-width:420px;width:100%;box-sizing:border-box;font-family:system-ui,-apple-system,\'Noto Sans KR\',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.25);';
+
+    var title = document.createElement('h2');
+    title.textContent = '연락처 확인';
+    title.style.cssText = 'margin:0 0 8px;font-size:21px;';
+    box.appendChild(title);
+
+    var prod = document.createElement('p');
+    prod.textContent = PRODUCT_NAME + ' · ' + PRICE_TEXT;
+    prod.style.cssText = 'margin:0 0 16px;color:#7a6a58;line-height:1.5;';
+    box.appendChild(prod);
+
+    var label = document.createElement('label');
+    label.textContent = '연락처(결제완료 통지용)';
+    label.setAttribute('for', 'koPayPhone');
+    label.style.cssText = 'display:block;font-weight:700;margin:0 0 6px;';
+    box.appendChild(label);
+
+    phoneInput = document.createElement('input');
+    phoneInput.id = 'koPayPhone';
+    phoneInput.type = 'tel';
+    phoneInput.setAttribute('inputmode', 'numeric');
+    phoneInput.setAttribute('autocomplete', 'tel');
+    phoneInput.setAttribute('maxlength', '13');
+    phoneInput.setAttribute('placeholder', '010-1234-5678');
+    phoneInput.setAttribute('data-ko-pay-sensitive', '1');
+    phoneInput.style.cssText = 'width:100%;box-sizing:border-box;padding:14px;font-size:18px;border:1px solid #d8c9b4;border-radius:12px;color:#3b2a1a;';
+    box.appendChild(phoneInput);
+
+    var help = document.createElement('p');
+    help.textContent = '결제창에서 결제를 마치면 이 화면으로 자동으로 돌아옵니다. 연락처는 PayApp 결제 요청에만 쓰이며 저장하지 않습니다.';
+    help.style.cssText = 'margin:10px 0 0;font-size:13px;color:#7a6a58;line-height:1.5;';
+    box.appendChild(help);
+
+    errEl = document.createElement('p');
+    errEl.id = 'koPayError';
+    errEl.setAttribute('role', 'alert');
+    errEl.style.cssText = 'margin:12px 0 0;min-height:20px;color:#b3261e;font-size:14px;line-height:1.5;';
+    box.appendChild(errEl);
+
+    var actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;margin-top:16px;';
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.id = 'koPayCancelBtn';
+    cancelBtn.textContent = '취소';
+    cancelBtn.style.cssText = 'flex:1;padding:14px;border-radius:12px;border:1px solid #d8c9b4;background:#fff;color:#3b2a1a;font-size:16px;font-weight:700;cursor:pointer;';
+    cancelBtn.addEventListener('click', closeModal);
+    actions.appendChild(cancelBtn);
+
+    submitBtn = document.createElement('button');
+    submitBtn.type = 'button';
+    submitBtn.id = 'koPaySubmitBtn';
+    submitBtn.textContent = '결제창 열기';
+    submitBtn.style.cssText = 'flex:2;padding:14px;border-radius:12px;border:0;background:#7a4a21;color:#fff;font-size:16px;font-weight:700;cursor:pointer;';
+    submitBtn.addEventListener('click', submitPhone);
+    actions.appendChild(submitBtn);
+
+    box.appendChild(actions);
+    modal.appendChild(box);
+    (document.body || document.documentElement).appendChild(modal);
+
+    phoneInput.addEventListener('keydown', function (event) {
+      if (event && event.key === 'Enter') {
+        if (event.preventDefault) event.preventDefault();
+        submitPhone();
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event && event.key === 'Escape' && modal && modal.style.display === 'flex') closeModal();
+    });
+    modal.addEventListener('click', function (event) {
+      if (event && event.target === modal) closeModal();
+    });
+  }
+
+  function openModal() {
+    buildModal();
+    errEl.textContent = '';
+    modal.style.display = 'flex';
+    try { phoneInput.focus(); } catch (e) {}
+  }
+
+  function closeModal() {
+    if (!modal || submitting) return;
+    modal.style.display = 'none';
+    errEl.textContent = '';
+  }
+
+  function submitPhone() {
+    if (submitting) return;
+    if (isPlaceholder()) {
+      errEl.textContent = '결제 서버 주소(PAYAPP_API_BASE)가 아직 설정되지 않았습니다.';
+      return;
+    }
+    var digits = String(phoneInput.value || '').replace(/[^0-9]/g, '');
+    if (!/^01[016789][0-9]{7,8}$/.test(digits)) {
+      errEl.textContent = '연락처(결제완료 통지용)를 다시 확인해 주세요. 예: 010-1234-5678';
+      return;
+    }
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '결제창 여는 중…';
+    errEl.textContent = '';
+    fetch(apiUrl('/api/pay/create'), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'omit',
+      body: JSON.stringify({productId: PRODUCT_ID, recvphone: digits})
+    })
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          return {status: response.status, data: data};
+        });
+      })
+      .then(function (result) {
+        var data = result.data || {};
+        if (data.ok !== true || !data.payurl) {
+          throw new Error(data.message || '결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        }
+        var payurl = String(data.payurl);
+        if (!/^https?:\/\//i.test(payurl)) throw new Error('결제 주소가 올바르지 않습니다.');
+        phoneInput.value = '';
+        window.location.href = payurl;
+      })
+      .catch(function (error) {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '결제창 열기';
+        errEl.textContent = (error && error.message) ? error.message : '결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      });
+  }
+
+  /* ── 입력 저장/복원 ─────────────────────────────────────────── */
+  function saveCurrentInput() {
+    try {
+      if (MODE === 'detail') {
+        var hook = window.__koPay;
+        if (!hook || typeof hook.saveInput !== 'function') return false;
+        localStorage.setItem(INPUT_KEY, JSON.stringify(hook.saveInput()));
+        return true;
+      }
+      return !!(localStorage.getItem('sajuFree'));
+    } catch (e) { return false; }
+  }
+  function readSavedInput() {
+    try {
+      var raw = localStorage.getItem(MODE === 'detail' ? INPUT_KEY : 'sajuFree');
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      return d && typeof d === 'object' ? d : null;
+    } catch (e) { return null; }
+  }
+
+  window.__koPayPrompt = function () {
+    if (MODE === 'detail') {
+      var pv = byId('previewBtn');
+      if (pv) pv.click();
+      var rs = byId('resultSection');
+      var rb = byId('restrictedBox');
+      var nr = byId('normalReportWrap');
+      if (!rs || rs.style.display !== 'block') return false;
+      if (rb && rb.style.display === 'block') return false;
+      if (nr && nr.style.display === 'none') return false;
+    } else {
+      if (!window._sajuFree && !readSavedInput()) {
+        showNotice('먼저 생년월일을 넣고 무료 한 줄을 봐주세요.', true);
+        return false;
+      }
+    }
+    saveCurrentInput();
+    openModal();
+    return true;
+  };
+
+  if (MODE === 'free') {
+    var freePayBtn = byId('freePayBtn');
+    if (freePayBtn) {
+      freePayBtn.addEventListener('click', function (event) {
+        if (event && event.preventDefault) event.preventDefault();
+        if (event && event.stopPropagation) event.stopPropagation();
+        window.__koPayPrompt();
+      });
+    }
+  } else {
+    /* 결제 확인 후 사용자가 입력을 바꿔 페이지가 다시 잠기면, 이전 결제 검증 표시도 지운다. */
+    var clearVerifiedOnEdit = function (event) {
+      if (window.__koPayVerifiedProduct !== PRODUCT_ID) return;
+      var t = event && event.target;
+      var tid = (t && t.id) ? String(t.id) : '';
+      if (tid.indexOf('koPay') === 0) return;
+      window.__koPayVerifiedProduct = null;
+    };
+    document.addEventListener('input', clearVerifiedOnEdit, true);
+    document.addEventListener('change', clearVerifiedOnEdit, true);
+  }
+
+  function openVerified() {
+    if (MODE === 'detail') {
+      var hook = window.__koPay;
+      if (!hook || hook.product !== PRODUCT_ID) return false;
+      var saved = readSavedInput();
+      if (saved) {
+        try { hook.restoreInput(saved); } catch (e) {}
+      }
+      return !!hook.unlock();
+    }
+    if (typeof window.restoreAndOpen === 'function') {
+      var ok = window.restoreAndOpen(true);
+      return ok !== false;
+    }
+    return false;
+  }
+
+  var verifyStarted = false;
+  function verifyPayment(params) {
+    if (verifyStarted) return;
+    if (isPlaceholder()) {
+      showNotice('결제 서버 주소가 아직 설정되지 않아 결제 확인을 할 수 없습니다.', true);
+      return;
+    }
+    verifyStarted = true;
+    var statusUrl = apiUrl('/api/pay/status') + '?order=' + encodeURIComponent(params.order) +
+      (params.token ? '&token=' + encodeURIComponent(params.token) : '&sig=' + encodeURIComponent(params.sig));
+    var tries = 0;
+    function check() {
+      tries += 1;
+      if (tries === 1) showNotice('결제 확인 중입니다. 잠시만 기다려 주세요.', false);
+      fetch(statusUrl, {cache: 'no-store', credentials: 'omit'})
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            return {status: response.status, data: data};
+          });
+        })
+        .then(function (result) {
+          var data = result.data || {};
+          if (result.status === 403) {
+            showNotice('결제 확인 정보가 올바르지 않습니다.', true);
+            return true;
+          }
+          if (data.ok === true && data.status === 'paid') {
+            if (data.productId !== PRODUCT_ID) {
+              showNotice('이 결제는 이 페이지의 상품과 일치하지 않아 상세 풀이를 열 수 없습니다.', true);
+              return true;
+            }
+            window.__koPayVerifiedProduct = PRODUCT_ID;
+            try { sessionStorage.setItem(PAYCHECK_KEY, JSON.stringify({order: params.order, token: params.token || '', sig: params.sig || ''})); } catch (e) {}
+            scrubUrl();
+            var opened = false;
+            try { opened = openVerified(); } catch (e) { opened = false; }
+            if (opened) showNotice('결제가 확인되었습니다. 상세 풀이를 열었습니다.', false);
+            else showNotice('결제가 확인되었습니다. 입력하셨던 정보를 다시 넣고 미리보기를 눌러 주세요.', false);
+            return true;
+          }
+          if (data.status === 'canceled' || data.status === 'refunded' || data.status === 'partially_refunded' || data.status === 'failed') {
+            showNotice('결제가 완료되지 않았거나 취소되었습니다.', true);
+            return true;
+          }
+          if (tries < 10) return false;
+          showNotice('아직 결제 확인 중입니다. 잠시 후 이 페이지를 새로고침해 주세요.', false);
+          return true;
+        })
+        .catch(function () {
+          if (tries < 10) return false;
+          showNotice('결제 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.', true);
+          return true;
+        })
+        .then(function (stop) {
+          if (!stop) setTimeout(check, 1500);
+        });
+    }
+    check();
+  }
+
+  function boot() {
+    var q = getQuery();
+    var order = q.order || '';
+    var token = q.token || '';
+    var sig = q.sig || '';
+    if (!order || (!token && !sig)) {
+      /* 주소에 결제 확인 정보가 없으면, 직전에 이 페이지에서 서버 검증을 마친 같은 상품 주문이 있는지 다시 확인한다. */
+      var stored = null;
+      try { stored = JSON.parse(sessionStorage.getItem(PAYCHECK_KEY) || 'null'); } catch (e) {}
+      if (stored && stored.order && (stored.token || stored.sig) && window.__koPayVerifiedProduct !== PRODUCT_ID) {
+        verifyPayment(stored);
+        return;
+      }
+      if (q.paid === '1') {
+        showNotice('결제 확인 정보가 없어 상세 풀이를 열 수 없습니다. 결제하셨다면 주문번호를 가지고 문의해 주세요.', true);
+      }
+      return;
+    }
+    if (window.__koPayVerifiedProduct === PRODUCT_ID) return;
+    verifyPayment({order: order, token: token, sig: sig});
+  }
+
+  if (MODE === 'detail') {
+    window.addEventListener('DOMContentLoaded', boot);
+  } else {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  }
 })();
 </script></body>
 </html>
