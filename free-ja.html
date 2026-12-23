@@ -16,7 +16,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}</style></head
 <label for="birth">生年月日（数字だけ）</label><div class="cal"><label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>新暦（陽暦）</span></label><label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>旧暦（陰暦）</span></label></div><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="例：19621101（1962111でも可）" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"><label id="leapWrap"><input type="checkbox" id="leap">閏月です</label>
 <label for="concern">今いちばん気になっていること</label><select id="concern"><option value="reunion">復縁</option><option value="love">恋愛</option><option value="money">金運</option><option value="work">仕事</option><option value="decision">決断</option><option value="pet">愛犬</option><option value="group">仲間運</option></select>
 <button type="button" onclick="show()">無料で一言を見る</button><p class="err" id="err"></p>
-<section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p></section>
+<section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いの後、名前（ニックネーム可）、生年月日、性別と悩みをメッセージで送ってください。</p><div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/ja/menu.html">詳しい鑑定をすべて見る</a></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
 <script>
@@ -85,7 +85,8 @@ function show(){
  document.getElementById('who').textContent=name+'さんは、'+NATURE[s]+'のような性質です。';
  document.getElementById('line').textContent=LINES[concern][s];
  document.getElementById('conv').textContent=convText;document.getElementById('ageNote').textContent=age>=70?"長い年月を耐えてこられた時間そのものが、すでに大きな福です。無理をせず、体と心を先に大切にしてください。":(age>=50?"ここまで耐えてこられた時間は、無駄ではありません。急がなくても道は開きます。":'');
- document.getElementById('result').style.display='block';
+ document.getElementById('decisionNote').textContent=concern==='decision'?"決断の詳しい鑑定では、家、投資、離婚、学校など、今迷っていることを GO / STOP でご相談いただけます。":'';
+document.getElementById('result').style.display='block';
  document.getElementById('pay').style.display='block';
  if(!window._pp){window._pp=1;paypal.Buttons({createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:'990'},description:"ひとこと鑑定"}]}),onApprove:(data,actions)=>actions.order.capture().then(()=>{document.getElementById('done').textContent="ありがとうございます。名前（ニックネーム可）、生年月日、性別と悩みをメッセージで送ってください。詳しい鑑定をお送りします。";})}).render('#pp');}
  document.getElementById('result').scrollIntoView({behavior:'smooth'});

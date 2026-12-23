@@ -8,7 +8,7 @@
 <label for="birth">Date of birth (8 numbers)</label><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Example: 19620101" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
 <label for="concern">What weighs on you most right now</label><select id="concern"><option value="reunion">Reunion</option><option value="love">Love</option><option value="money">Money</option><option value="work">Career</option><option value="decision">Decision</option><option value="pet">My Dog</option><option value="group">Group</option></select>
 <button type="button" onclick="show()">See my free line</button><p class="err" id="err"></p>
-<section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="ageNote"></p></section>
+<section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>That is where the free line ends. The one-line reading, looking at your whole birth date and going deeper into one concern, is $4.90. After payment, send your name (a nickname is fine), date of birth, gender and concern by message.</p><div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/USA/menu.html">See all detailed readings</a></section>
 <small>A reading for reference, based on traditional myeongri. It does not replace medical, legal or investment judgment. Ages 17 and over only.</small></main>
 <script>
@@ -30,7 +30,8 @@ function show(){
  document.getElementById('who').textContent=name+', you are like '+NATURE[s]+'.';
  document.getElementById('line').textContent=LINES[concern][s];
  document.getElementById('ageNote').textContent=age>=70?"The years you have endured are already a great blessing in themselves. Please do not overdo it, and care for body and heart first.":(age>=50?"The time you have endured so far has not been wasted. The road opens even without hurrying.":'');
- document.getElementById('result').style.display='block';
+ document.getElementById('decisionNote').textContent=concern==='decision'?"In the detailed Decision reading, we look at what you are weighing — a house, an investment, divorce, school, and more — and give you a clear GO or STOP.":'';
+document.getElementById('result').style.display='block';
  document.getElementById('pay').style.display='block';
  if(!window._pp){window._pp=1;paypal.Buttons({createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:'4.90'},description:"One-line reading"}]}),onApprove:(data,actions)=>actions.order.capture().then(()=>{document.getElementById('done').textContent="Thank you. Please send your name (a nickname is fine), date of birth, gender and concern by message, and your detailed reading will follow.";})}).render('#pp');}
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
