@@ -72,6 +72,8 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <div class="who" style="font-weight:700;font-size:18px">상세 한줄풀이</div>
 <div id="detailBody"></div>
 
+<p id="detailCtaNote" style="margin:24px 0 0;font-size:16px">19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.</p>
+<a id="detailCta" href="ko-menu/ko/menu.html" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
 <a href="start.html" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
@@ -291,9 +293,16 @@ function openDetail(){
   if(!d){alert('먼저 생년월일을 넣고 무료 한 줄을 봐주세요.');return;}
   var body=document.getElementById('detailBody');
   body.innerHTML='';
-  var lines=[d.name+'님은 '+NATURE[d.stem]+' 같은 '+STEMS[d.stem]+'의 결이에요.',LINES[d.concern][d.stem],DETAIL[d.concern]||''];
+  var lineConcern=d.concern==='mind'?'decision':d.concern;
+  var lines=[d.name+'님은 '+NATURE[d.stem]+' 같은 '+STEMS[d.stem]+'의 결이에요.',(LINES[lineConcern]||[])[d.stem]||'',DETAIL[lineConcern]||''];
   if(d.age>=50)lines.push('지금까지 버텨오신 시간이 헛되지 않았어요. 서두르지 않으셔도 길이 열립니다.');
   lines.forEach(function(t){var p=document.createElement('p');p.textContent=t;body.appendChild(p);});
+  var ctaPaths={reunion:'index.html',love:'love/',money:'money/',work:'career-ko.html',decision:'decision-ko.html',pet:'pet/',group:'korea/group/'};
+  var ctaConcern=lineConcern;
+  var ctaBase=(location.pathname.indexOf('/upload/')>=0)?'../':'';
+  document.getElementById('detailCta').href=ctaBase+(ctaPaths[ctaConcern]||'ko-menu/ko/menu.html');
+  var ctaNotes={reunion:'19,900원 상세풀이에서는 연락 시기, 추천 문구, 피해야 할 행동까지 자세히 풀어드립니다.',love:'19,900원 상세풀이에서는 인연이 다가오는 시기, 끌리는 상대의 특징, 다가갈 때와 기다릴 때까지 자세히 풀어드립니다.',money:'19,900원 상세풀이에서는 돈이 모이는 방식, 주의할 소비 패턴, 시기별 재물 흐름까지 자세히 풀어드립니다.',work:'19,900원 상세풀이에서는 이직 시기, 상사·동료 관계, 인정받는 시기까지 자세히 풀어드립니다.',decision:'19,900원 상세풀이에서는 GO/STOP 결론, 이유, 좋은 시기까지 자세히 풀어드립니다.',pet:'19,900원 상세풀이에서는 반려견의 성향, 환경·놀이 처방, 주인과의 궁합까지 자세히 풀어드립니다.',group:'19,900원 상세풀이에서는 모임 조화 점수, 멤버별 스타일, 실천 습관까지 자세히 풀어드립니다.'};
+  document.getElementById('detailCtaNote').textContent=ctaNotes[ctaConcern]||'19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.';
   document.getElementById('detail').style.display='block';
   document.getElementById('detail').scrollIntoView({behavior:'smooth'});
 }
