@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사주이모 무료 한줄운세</title>
+<style>
+body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}
+main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:#7a6a58;margin:0 0 18px;line-height:1.5}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}
+button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}
+#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}
+#result .who{font-weight:700;font-size:18px}
+#result .line{font-size:19px;margin:10px 0}
+#pay{display:none;margin-top:18px}
+#pay a{display:block;text-align:center;background:#222;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px}
+#pay .menu{background:#fff;color:#7a4a21;border:1px solid #7a4a21;margin-top:10px}
+#pay p{color:#7a6a58;line-height:1.6;font-size:15px}
+.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}
+.cal{display:flex;gap:8px;margin:6px 0}
+.cal label{flex:1;margin:0}
+.cal input{position:absolute;opacity:0;width:auto}
+.cal span{display:block;text-align:center;padding:13px;border:1px solid #d8c9b4;border-radius:12px;font-size:17px;background:#fff}
+.cal input:checked+span{background:#7a4a21;color:#fff;font-weight:700}
+#leapWrap{display:none;font-weight:400;margin:10px 0 0}
+#leapWrap input{width:auto;margin-right:8px}
+#conv{color:#7a6a58;font-size:15px}
+small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<h1>무료 한줄운세</h1>
+<p class="sub">태어난 날의 기운으로, 지금 고민에 닿는 한 줄을 먼저 보여드립니다.</p>
+
+<label for="name">이름 (닉네임 가능)</label>
+<input id="name" placeholder="예: 봄이" autocomplete="off">
+
+<label for="birth">생년월일 (숫자만 쳐주세요)</label>
+<div class="cal">
+<label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>양력</span></label>
+<label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>음력</span></label>
+</div>
+<input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="예: 19621101 (1962111도 돼요)" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
+<label id="leapWrap"><input type="checkbox" id="leap">윤달이에요</label>
+
+<label for="concern">지금 제일 마음에 걸리는 것</label>
+<select id="concern">
+<option value="reunion">재회</option><option value="love">연애</option><option value="money">재물</option><option value="work">직장</option><option value="decision">결정운</option><option value="pet">반려견</option><option value="group">모임운</option>
+</select>
+
+<button type="button" onclick="show()">무료로 한 줄 보기</button>
+<p class="err" id="err"></p>
+
+<section id="result">
+<div class="who" id="who"></div>
+<p class="line" id="line"></p>
+<p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p>
+</section>
+
+<section id="pay">
+<p>한 줄은 여기까지예요. 생년월일 전체를 보고 고민 하나를 더 깊이 풀어드리는 한줄운세는 4,900원입니다. 결제하신 뒤 이 화면으로 돌아와 아래 버튼을 누르시면 상세 한줄풀이가 바로 열립니다.</p>
+<a href="https://www.payapp.kr/L/z4qzd0" onclick="markPay()">한줄운세 4,900원 결제하기</a>
+<button type="button" onclick="openDetail()">결제 마쳤어요, 상세 한줄풀이 보기</button>
+<a class="menu" href="https://bestktnet-art.github.io/saju-pg/ko-menu/ko/menu.html">자세한 풀이 전체 보기</a>
+</section>
+
+<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
+<div class="who" style="font-weight:700;font-size:18px">상세 한줄풀이</div>
+<div id="detailBody"></div>
+</section>
+<small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
+</main>
+
+<script>
+var STEMS=['갑목','을목','병화','정화','무토','기토','경금','신금','임수','계수'];
+var NATURE=[
+'곧게 자라는 큰 나무',
+'바람에 휘어도 꺾이지 않는 풀과 덩굴',
+'넓게 비추는 한낮의 해',
+'가까운 사람을 따뜻하게 하는 촛불',
+'묵직하게 자리를 지키는 큰 산',
+'씨앗을 품어 기르는 밭흙',
+'단단하게 벼려진 무쇠',
+'빛을 받아 반짝이는 보석',
+'멀리까지 흘러가는 큰 강',
+'조용히 스며드는 이슬과 샘물'
+];
+var LINES={
+love:[
+'곧은 마음이 장점이에요. 다만 상대가 다가올 틈을 조금만 열어두세요.',
+'부드럽게 감싸는 힘이 있어요. 내 마음도 같은 만큼 챙기셔야 해요.',
+'밝게 비추는 사람이라 곁에 사람이 모여요. 혼자 다 짊어지지는 마세요.',
+'가까운 사람을 따뜻하게 하는 결이에요. 그 온기를 알아보는 사람이 옵니다.',
+'쉽게 흔들리지 않는 사람이에요. 천천히 믿음을 쌓는 만남이 오래갑니다.',
+'상대를 품어주는 마음이 커요. 받는 것도 연습하시면 관계가 편해져요.',
+'솔직하고 단단한 결이에요. 말 한마디만 부드럽게 다듬으면 마음이 닿아요.',
+'섬세하게 빛나는 사람이에요. 나를 함부로 대하는 자리는 피하셔도 돼요.',
+'마음이 넓어 사람을 품어요. 내 감정의 물결도 가끔은 쉬게 해주세요.',
+'조용히 스며드는 마음이에요. 서두르지 않는 만남에서 진심이 보입니다.'],
+money:[
+'곧게 뻗는 기운이라 버는 힘은 있어요. 새는 곳 하나만 막으면 모이기 시작해요.',
+'휘어져도 꺾이지 않는 결이에요. 작게 꾸준히 모으는 방식이 잘 맞아요.',
+'넓게 쓰는 만큼 들어오는 길도 넓어요. 큰 지출 전 하루만 묵혀보세요.',
+'알뜰하게 지키는 힘이 있어요. 가까운 사람을 위한 지출이 결국 돌아옵니다.',
+'묵직하게 쌓는 결이에요. 급한 투자보다 자리를 지키는 쪽이 유리해요.',
+'씨앗을 기르듯 모으는 사람이에요. 지금 심은 작은 돈이 시간을 먹고 자라요.',
+'단단하게 끊고 맺는 힘이 있어요. 안 쓰는 지출을 정리하면 숨통이 트여요.',
+'값어치를 알아보는 눈이 있어요. 싸다고 사기보다 오래 쓸 것을 고르세요.',
+'돈이 흘러드는 길이 넓은 결이에요. 흘러나가는 길도 함께 살펴보세요.',
+'조용히 스며들듯 모이는 결이에요. 티 나지 않는 저축이 나중에 큰 힘이 돼요.'],
+work:[
+'곧게 자라는 나무처럼 위로 뻗는 힘이 있어요. 지금 자리에서 뿌리를 더 내리세요.',
+'어디에 있어도 적응하는 결이에요. 내 방식이 통하는 자리를 고르시면 돼요.',
+'사람들 앞에 설 때 빛나는 결이에요. 숨기지 말고 드러내셔도 괜찮아요.',
+'꼼꼼하고 따뜻한 일솜씨예요. 알아주는 사람이 반드시 나타납니다.',
+'자리를 지키는 힘이 커요. 흔들리는 시기일수록 버티는 쪽이 이깁니다.',
+'사람을 기르고 챙기는 일에 강해요. 그 수고가 자리로 돌아옵니다.',
+'결단력이 있는 결이에요. 정한 일은 미루지 않을 때 길이 열려요.',
+'섬세한 완성도가 무기예요. 대충 넘기는 자리보다 정교한 일이 맞아요.',
+'넓게 보고 멀리 가는 결이에요. 한자리에만 묶이지 않아도 돼요.',
+'조용히 파고드는 힘이 있어요. 혼자 깊이 하는 일에서 성과가 납니다.'],
+home:[
+'뿌리내릴 자리가 중요한 결이에요. 햇빛이 드는 쪽을 먼저 살펴보세요.',
+'어디서든 살아내는 힘이 있어요. 마음이 쉬는 구석 하나를 만드세요.',
+'밝고 열린 집이 잘 맞아요. 어두운 구석부터 정리하면 기운이 돌아요.',
+'따뜻한 불빛 같은 집이 어울려요. 가까운 사람과 모이는 자리를 챙기세요.',
+'묵직하고 안정된 자리가 맞아요. 서둘러 옮기기보다 지금 집을 다져보세요.',
+'품어주는 집의 결이에요. 식구들이 모이는 식탁이 복을 부릅니다.',
+'단단하고 깔끔한 공간이 맞아요. 안 쓰는 물건을 비우면 마음도 비워져요.',
+'빛이 드는 창가가 중요한 결이에요. 작은 것 하나라도 예쁜 것을 두세요.',
+'물처럼 흐르는 자리가 맞아요. 막힌 곳 없이 바람이 통하게 해주세요.',
+'조용히 쉬는 집이 어울려요. 잠자리만큼은 제일 편하게 만드세요.'],
+decision:[
+'곧은 마음이 이미 답을 알고 있어요. 남의 말에 휘지 않으셔도 돼요.',
+'휘어지는 것은 약한 게 아니에요. 돌아가는 길도 결국 닿습니다.',
+'마음이 밝아질 때 결정하세요. 어두운 밤에 내린 답은 아침에 다시 보세요.',
+'작은 불빛을 지키듯 마음을 챙기세요. 답은 가까운 곳에 있어요.',
+'흔들려도 자리는 지키는 결이에요. 급하게 정하지 않아도 무너지지 않아요.',
+'품고 기다리는 힘이 있어요. 때가 되면 씨앗이 알아서 틉니다.',
+'끊을 것과 지킬 것을 가르는 결이에요. 정하면 마음이 가벼워집니다.',
+'섬세한 마음이라 남보다 먼저 느껴요. 그 느낌을 무시하지 마세요.',
+'마음의 물결이 클 때는 기다리세요. 잔잔해지면 길이 보입니다.',
+'조용히 스며드는 답이 있어요. 혼자 있는 시간에 그 답이 들립니다.'],
+reunion:[
+'곧은 마음이라 한번 정하면 오래 가요. 먼저 연락하기보다 상대가 돌아올 자리를 비워두세요.',
+'부드럽게 감싸는 결이에요. 헤어진 이유를 탓하기보다 달라진 모습을 보여주는 게 먼저예요.',
+'밝은 기운이 다시 닿는 결이에요. 무거운 말보다 가벼운 안부가 문을 엽니다.',
+'가까운 사람을 따뜻하게 하는 결이에요. 그 온기를 기억하는 사람은 쉽게 잊지 못해요.',
+'쉽게 흔들리지 않는 사람이에요. 조급해하지 않을수록 다시 만날 흐름이 단단해져요.',
+'품어주는 마음이 커요. 다만 상대 몫까지 다 안으려 하면 다시 지쳐요.',
+'솔직하고 단단한 결이에요. 사과할 건 짧게, 변명은 빼고 전하면 닿아요.',
+'섬세하게 빛나는 결이에요. 자존심을 세우기보다 솔직한 한마디가 더 강해요.',
+'마음이 넓어 흐름을 타는 결이에요. 연락이 오는 시기를 재촉하지 마세요.',
+'조용히 스며드는 마음이에요. 서두르지 않는 기다림에서 다시 이어질 실이 보여요.'],
+pet:[
+'곧게 자라는 나무 같은 결이에요. 반려견에게는 규칙적인 산책 시간이 제일 큰 사랑이에요.',
+'부드럽게 감싸는 결이라 반려견이 곁에서 편히 쉬어요. 목소리를 낮추면 더 가까워져요.',
+'밝게 비추는 사람이라 반려견도 함께 있을 때 표정이 밝아져요. 햇빛 산책이 잘 맞아요.',
+'따뜻한 촛불 같은 결이에요. 반려견이 불안할 때 곁에 있어주는 것만으로 충분해요.',
+'묵직하게 자리를 지키는 결이에요. 반려견에게는 변하지 않는 일상이 안정이에요.',
+'씨앗을 품어 기르는 결이에요. 반려견의 작은 습관까지 챙기는 마음이 복으로 돌아와요.',
+'단단하고 솔직한 결이에요. 훈련은 짧고 분명하게, 칭찬은 바로 해주세요.',
+'섬세하게 알아채는 결이에요. 반려견의 작은 신호를 남보다 먼저 읽으실 거예요.',
+'넓게 품는 마음이라 반려견과 먼 길도 잘 맞아요. 물과 쉬는 시간을 챙기세요.',
+'조용히 스며드는 결이에요. 반려견과 말없이 함께 있는 시간이 서로에게 약이에요.'],
+group:[
+'곧은 마음이라 모임에서 중심을 잡아요. 다만 남의 의견도 한 번은 들어주세요.',
+'부드럽게 잇는 결이라 사람들 사이를 편하게 만들어요. 그 역할이 인정받습니다.',
+'밝게 비추는 사람이라 모임 분위기가 살아나요. 혼자 다 이끌려 하지는 마세요.',
+'가까운 사람을 따뜻하게 하는 결이에요. 작은 모임에서 더 빛나실 거예요.',
+'쉽게 흔들리지 않아 모임에서 믿음을 얻어요. 약속을 지키는 모습이 무기예요.',
+'품어주는 마음이 커서 사람들이 기대요. 내 몫의 쉼도 챙기셔야 오래갑니다.',
+'솔직하고 단단한 결이에요. 할 말은 하되, 말투만 부드럽게 하면 적이 없어요.',
+'섬세하게 빛나는 결이라 모임에서 분위기를 읽는 눈이 좋아요.',
+'마음이 넓어 여러 사람과 어울려요. 깊이 맞는 한두 사람을 곁에 두세요.',
+'조용히 스며드는 결이에요. 말수 적어도 진심이 전해지는 사람으로 남아요.']
+};
+// 2000-01-01 = 무오일 (60갑자 55번째, 0부터 세면 54)
+function dayStemIndex(y,m,d){
+  var base=Date.UTC(2000,0,1);
+  var target=Date.UTC(y,m-1,d);
+  var diff=Math.round((target-base)/86400000);
+  var idx=((54+diff)%60+60)%60;
+  return idx%10;
+}
+
+// 음력 변환: 휴대폰 웹뷰에서 Intl 음력 달력이 안 되는 경우가 있어 표로 직접 계산 (1900~2100)
+var LUNAR_INFO=[0x4bd8,0x4ae0,0xa570,0x54d5,0xd260,0xd950,0x16554,0x56a0,0x9ad0,0x55d2,0x4ae0,0xa5b6,0xa4d0,0xd250,0x1d255,0xb540,0xd6a0,0xada2,0x95b0,0x14977,0x4970,0xa4b0,0xb4b5,0x6a50,0x6d40,0x1ab54,0x2b60,0x9570,0x52f2,0x4970,0x6566,0xd4a0,0xea50,0x6e95,0x5ad0,0x2b60,0x186e3,0x92e0,0x1c8d7,0xc950,0xd4a0,0x1d8a6,0xb550,0x56a0,0x1a5b4,0x25d0,0x92d0,0xd2b2,0xa950,0xb557,0x6ca0,0xb550,0x15355,0x4da0,0xa5b0,0x14573,0x52b0,0xa9a8,0xe950,0x6aa0,0xaea6,0xab50,0x4b60,0xaae4,0xa570,0x5260,0xf263,0xd950,0x5b57,0x56a0,0x96d0,0x4dd5,0x4ad0,0xa4d0,0xd4d4,0xd250,0xd558,0xb540,0xb6a0,0x195a6,0x95b0,0x49b0,0xa974,0xa4b0,0xb27a,0x6a50,0x6d40,0xaf46,0xab60,0x9570,0x4af5,0x4970,0x64b0,0x74a3,0xea50,0x6b58,0x55c0,0xab60,0x96d5,0x92e0,0xc960,0xd954,0xd4a0,0xda50,0x7552,0x56a0,0xabb7,0x25d0,0x92d0,0xcab5,0xa950,0xb4a0,0xbaa4,0xad50,0x55d9,0x4ba0,0xa5b0,0x15176,0x52b0,0xa930,0x7954,0x6aa0,0xad50,0x5b52,0x4b60,0xa6e6,0xa4e0,0xd260,0xea65,0xd530,0x5aa0,0x76a3,0x96d0,0x4afb,0x4ad0,0xa4d0,0x1d0b6,0xd250,0xd520,0xdd45,0xb5a0,0x56d0,0x55b2,0x49b0,0xa577,0xa4b0,0xaa50,0x1b255,0x6d20,0xada0,0x14b63,0x9370,0x49f8,0x4970,0x64b0,0x168a6,0xea50,0x6b20,0x1a6c4,0xaae0,0xa2e0,0xd2e3,0xc960,0xd557,0xd4a0,0xda50,0x5d55,0x56a0,0xa6d0,0x55d4,0x52d0,0xa9b8,0xa950,0xb4a0,0xb6a6,0xad50,0x55a0,0xaba4,0xa5b0,0x52b0,0xb273,0x6930,0x7337,0x6aa0,0xad50,0x14b55,0x4b60,0xa570,0x54e4,0xd160,0xe968,0xd520,0xdaa0,0x16aa6,0x56d0,0x4ae0,0xa9d4,0xa2d0,0xd150,0xf252,0xd520];
+function lunarToSolar(y,m,d,leap){
+  if(y<1900||y>2100||m<1||m>12||d<1||d>30)return null;
+  var info=LUNAR_INFO[y-1900];
+  var leapMonth=info&0xf;
+  function leapDays(yy){var inf=LUNAR_INFO[yy-1900];return (inf&0xf)?((inf&0x10000)?30:29):0;}
+  function monthDays(yy,mm){return (LUNAR_INFO[yy-1900]&(0x10000>>mm))?30:29;}
+  function yearDays(yy){var s=348;for(var i=0x8000;i>0x8;i>>=1){if(LUNAR_INFO[yy-1900]&i)s+=1;}return s+leapDays(yy);}
+  if(leap&&leapMonth!==m)return null;
+  var md=leap?leapDays(y):monthDays(y,m);
+  if(d>md)return null;
+  var offset=0;
+  for(var yy=1900;yy<y;yy++)offset+=yearDays(yy);
+  for(var mm=1;mm<m;mm++){offset+=monthDays(y,mm);if(leapMonth===mm)offset+=leapDays(y);}
+  if(leap)offset+=monthDays(y,m);
+  offset+=d-1;
+  return new Date(Date.UTC(1900,0,31)+offset*86400000);
+}
+function calChanged(){
+  var lunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
+  document.getElementById('leapWrap').style.display=lunar?'block':'none';
+}
+// 8자리(19621101)도, 0을 뺀 7자리(1962111=1962년 11월 1일)도 받아준다
+function parseBirth(digits){
+  if(digits.length===8)return{y:+digits.slice(0,4),m:+digits.slice(4,6),d:+digits.slice(6,8)};
+  if(digits.length===7){
+    var y=+digits.slice(0,4),r=digits.slice(4);
+    var m2=+r.slice(0,2),d1=+r.slice(2);
+    if(m2>=10&&m2<=12&&d1>=1&&d1<=9)return{y:y,m:m2,d:d1};
+    var m1=+r.slice(0,1),d2=+r.slice(1);
+    if(m1>=1&&m1<=9&&d2>=1&&d2<=31)return{y:y,m:m1,d:d2};
+  }
+  return null;
+}
+function show(){
+  var err=document.getElementById('err');
+  var name=document.getElementById('name').value.trim()||'손님';
+  var birth=document.getElementById('birth').value;
+  var concern=document.getElementById('concern').value;
+  err.style.display='none';
+  if(!birth){err.textContent='생년월일을 넣어주세요.';err.style.display='block';return;}
+  var digits=birth.replace(/[^0-9]/g,'');
+  var parsed=parseBirth(digits);
+  if(!parsed){err.textContent='생년월일을 다시 확인해주세요. 예: 19621101 (1962111도 돼요)';err.style.display='block';return;}
+  var y=parsed.y,m=parsed.m,d=parsed.d;
+  var isLunar=document.querySelector('input[name="cal"]:checked').value==='lunar';
+  var convText='';
+  if(isLunar){
+    if(m<1||m>12||d<1||d>30){
+      err.textContent='음력 생년월일을 다시 확인해주세요.';err.style.display='block';return;
+    }
+    var solar=lunarToSolar(y,m,d,document.getElementById('leap').checked);
+    if(!solar){
+      err.textContent='그 음력 날짜가 없어요. 날짜와 윤달을 다시 확인해주세요.';err.style.display='block';return;
+    }
+    convText='음력 '+y+'년 '+m+'월 '+d+'일 → 양력 '+solar.getUTCFullYear()+'년 '+(solar.getUTCMonth()+1)+'월 '+solar.getUTCDate()+'일로 계산했어요.';
+    y=solar.getUTCFullYear();m=solar.getUTCMonth()+1;d=solar.getUTCDate();
+  }else{
+    var dt=new Date(Date.UTC(y,m-1,d));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d){
+      err.textContent='생년월일을 다시 확인해주세요.';err.style.display='block';return;
+    }
+  }
+  var now=new Date();
+  var age=now.getFullYear()-y-((now.getMonth()+1<m||(now.getMonth()+1===m&&now.getDate()<d))?1:0);
+  if(age<17){err.textContent='17세 이상만 이용하실 수 있어요.';err.style.display='block';return;}
+  if(age>110){err.textContent='생년월일을 다시 확인해주세요.';err.style.display='block';return;}
+  var s=dayStemIndex(y,m,d);
+  document.getElementById('who').textContent=name+'님은 '+NATURE[s]+' 같은 '+STEMS[s]+'의 결이에요.';
+  document.getElementById('line').textContent=LINES[concern][s];
+  var note='';
+  if(age>=70)note='오랜 세월 버텨오신 시간 자체가 이미 큰 복이에요. 무리하지 마시고 몸과 마음을 먼저 챙기세요.';
+  else if(age>=50)note='지금까지 버텨오신 시간이 헛되지 않았어요. 서두르지 않으셔도 길이 열립니다.';
+  document.getElementById('conv').textContent=convText;
+  document.getElementById('ageNote').textContent=note;
+  document.getElementById('decisionNote').textContent=concern==='decision'?"결정운 상세풀이에서는 집, 투자, 이혼, 학교 등 지금 고민하시는 일을 놓고 GO/STOP으로 상담해드립니다.":'';
+document.getElementById('result').style.display='block';
+  document.getElementById('pay').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+
+var DETAIL={
+reunion:'연락이 끊긴 사람과의 실은 아직 완전히 끊어지지 않았어요. 다만 먼저 매달리는 모양이 되면 상대는 더 멀어집니다. 짧은 안부 한 번, 그 뒤에는 기다림이 답이에요. 상대의 마음이 움직이는 때는 계절이 바뀌는 무렵이니, 그때까지 내 생활을 단단히 세워두세요.',
+love:'인연은 멀리서 찾지 않아도 돼요. 이미 곁을 스치는 사람 중에 마음이 편한 사람이 있습니다. 조건보다 함께 있을 때 숨이 편한지를 보세요. 서두른 만남보다 천천히 믿음이 쌓이는 만남이 오래갑니다.',
+money:'돈의 흐름은 막힌 게 아니라 새는 곳이 있는 모양이에요. 고정 지출 하나만 정리해도 숨통이 트입니다. 큰돈을 한 번에 굴리려 하지 말고, 작게 나눠 모으는 쪽이 이 결에는 맞아요. 들어오는 돈보다 지키는 돈이 복을 만듭니다.',
+work:'지금 자리에서 버티는 힘이 곧 실력으로 인정받는 흐름이에요. 옮기더라도 준비가 끝난 뒤에 움직이세요. 윗사람과의 말 한마디가 길을 여니, 불만은 짧게, 제안은 분명하게 전하시면 돼요.',
+decision:'마음이 이미 한쪽으로 기울어 있어요. 다만 결정은 서두를수록 후회가 남습니다. 집, 투자, 이혼, 학교처럼 큰일은 날짜를 정해두고 그날까지만 고민하세요. 정한 뒤에는 뒤돌아보지 않는 것이 이 결의 운을 살립니다.',
+pet:'반려견은 주인님의 기분을 그대로 읽어요. 규칙적인 산책과 일정한 목소리가 제일 큰 안정입니다. 아픈 곳이 있으면 미루지 말고 살펴주세요. 함께 있는 평범한 시간이 서로에게 복이에요.',
+group:'모임에서는 중심을 잡는 역할이 자연스러워요. 다만 모든 사람의 몫까지 떠안으면 지칩니다. 할 일과 안 할 일을 나누세요. 진심이 통하는 한두 사람이 결국 오래 남습니다.'};
+function markPay(){try{localStorage.setItem('sajuPaid','1');}catch(e){}}
+function openDetail(){
+  var d=null;try{d=JSON.parse(localStorage.getItem('sajuFree')||'null');}catch(e){}
+  if(!d){alert('먼저 생년월일을 넣고 무료 한 줄을 봐주세요.');return;}
+  var body=document.getElementById('detailBody');
+  body.innerHTML='';
+  var lines=[d.name+'님은 '+NATURE[d.stem]+' 같은 '+STEMS[d.stem]+'의 결이에요.',LINES[d.concern][d.stem],DETAIL[d.concern]||''];
+  if(d.age>=50)lines.push('지금까지 버텨오신 시간이 헛되지 않았어요. 서두르지 않으셔도 길이 열립니다.');
+  lines.forEach(function(t){var p=document.createElement('p');p.textContent=t;body.appendChild(p);});
+  document.getElementById('detail').style.display='block';
+  document.getElementById('detail').scrollIntoView({behavior:'smooth'});
+}
+</script>
+<script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script><script>if(new URLSearchParams(location.search).get('paid')==='1'){try{var d=JSON.parse(localStorage.getItem('sajuFree')||'null');if(d){document.getElementById('name').value=d.name;document.getElementById('birth').value=d.birth;document.getElementById('concern').value=d.concern;show();openDetail();}}catch(e){}}</script></body>
+</html>
