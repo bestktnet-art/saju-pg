@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주이모 — 무료 한줄부터</title>
+<meta name="description" content="그랜드 오픈이라 한줄은 무료입니다. 한국·日本語·English, 무료 한줄 먼저 보세요.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Malgun Gothic","Hiragino Sans",sans-serif;background:#1d1836;color:#fff;min-height:100vh;padding:28px 18px 40px}
+  .wrap{max-width:520px;margin:0 auto}
+  h1{font-size:34px;text-align:center;letter-spacing:.02em}
+  .sub{text-align:center;color:#d8d2f2;font-size:17px;line-height:1.55;margin:12px 0 26px}
+  .sub b{color:#f2d492}
+  .card{background:#fff;color:#1d1836;border-radius:20px;padding:18px;margin-bottom:16px}
+  .card.reco{outline:4px solid #f2d492}
+  .lang{font-size:15px;color:#6b6390;font-weight:700;margin-bottom:10px}
+  a.free{display:block;background:#1d1836;color:#fff;text-decoration:none;text-align:center;font-size:23px;font-weight:800;padding:20px 12px;border-radius:14px}
+  a.free small{display:block;font-size:15px;font-weight:600;color:#f2d492;margin-top:5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips a{flex:1 1 30%;text-align:center;background:#efeafd;color:#1d1836;text-decoration:none;font-weight:700;font-size:16px;padding:13px 4px;border-radius:999px}
+  a.direct{display:block;text-align:center;color:#1d1836;font-size:17px;font-weight:700;padding:14px 8px 2px;text-decoration:underline;text-underline-offset:4px}
+  .note{text-align:center;color:#b9b2d9;font-size:14px;line-height:1.6;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>사주이모</h1>
+  <p class="sub">그랜드 오픈이라 <b>한줄은 무료</b>입니다.<br>나라와 고민을 고르면, 생년월일 넣고 무료 한줄이 바로 떠요.</p>
+
+  <section class="card" id="ko">
+    <p class="lang">한국어</p>
+    <a class="free" href="free.html">무료 한줄 보기<small>상세 풀이는 4,900원부터</small></a>
+    <div class="chips"><a href="free.html?concern=love">연애·재회</a><a href="free.html?concern=money">돈</a><a href="free.html?concern=work">일·직장</a><a href="free.html?concern=home">집·이사</a><a href="free.html?concern=mind">마음·결정</a></div>
+    <a class="direct" href="ko-menu/ko/menu.html">상세 풀이 바로 보기 · 19,900원</a>
+  </section>
+
+  <section class="card" id="ja">
+    <p class="lang">日本語</p>
+    <a class="free" href="free-ja.html">無料でひとこと見る<small>詳しい鑑定は ¥990 から</small></a>
+    <div class="chips"><a href="free-ja.html?concern=love">恋愛・復縁</a><a href="free-ja.html?concern=money">お金</a><a href="free-ja.html?concern=work">仕事</a><a href="free-ja.html?concern=home">家・引っ越し</a><a href="free-ja.html?concern=mind">心・決断</a></div>
+    <a class="direct" href="ja/menu.html">詳しい鑑定を直接見る · ¥2,000</a>
+  </section>
+
+  <section class="card" id="en">
+    <p class="lang">English</p>
+    <a class="free" href="free-en.html">See my free one line<small>Detailed reading from $4.90</small></a>
+    <div class="chips"><a href="free-en.html?concern=love">Love</a><a href="free-en.html?concern=money">Money</a><a href="free-en.html?concern=work">Work</a><a href="free-en.html?concern=home">Home</a><a href="free-en.html?concern=mind">Decision</a></div>
+    <a class="direct" href="USA/menu.html">Go straight to full readings · $20</a>
+  </section>
+
+  <p class="note">한줄만 무료입니다. 상세 풀이는 유료입니다.<br>17세 이상만 보세요.</p>
+</div>
+<script>
+  // 손님 기기 언어로 해당 나라 칸만 표시. 자동 이동은 하지 않는다(혼란 방지).
+  var l = (navigator.language || 'ko').slice(0,2);
+  var id = (l === 'ja') ? 'ja' : (l === 'ko' ? 'ko' : 'en');
+  document.getElementById(id).classList.add('reco');
+</script>
+</body>
+</html>

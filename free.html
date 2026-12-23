@@ -169,5 +169,5 @@ function show(){
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 </script>
-</body>
+<script>var c=new URLSearchParams(location.search).get('concern');if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script></body>
 </html>
