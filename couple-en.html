@@ -115,7 +115,6 @@
   .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #eef2f9; border-radius: 8px; color: #1d3154; font-weight: 700; font-size: 12px; }
   .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #dce3f0; border-radius: 8px; font-size: 11.5px; color: #555; }
   .test-hint { font-size: 11.5px; color: #284679; background: #eef2f9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
-  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
   .paypal-section { margin-top: 12px; }
   #paypal-button-container { min-height: 48px; margin-top: 4px; }
   #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #284679; background: #eef2f9; border: 1px solid #d2ddef; border-radius: 8px; padding: 10px 12px; }
@@ -174,28 +173,10 @@
           </select>
         </div>
       </div>
-      <div class="row-3">
+      <div class="row-2">
         <div class="field">
           <label for="birthDateA">Birth Date</label>
           <input type="date" id="birthDateA" value="1994-01-01">
-        </div>
-        <div class="field">
-          <label for="birthHourA">Birth Time</label>
-          <select id="birthHourA">
-            <option value="unknown" selected>Not Sure / Skip</option>
-            <option value="0">11pm-1am</option>
-            <option value="1">1am-3am</option>
-            <option value="2">3am-5am</option>
-            <option value="3">5am-7am</option>
-            <option value="4">7am-9am</option>
-            <option value="5">9am-11am</option>
-            <option value="6">11am-1pm</option>
-            <option value="7">1pm-3pm</option>
-            <option value="8">3pm-5pm</option>
-            <option value="9">5pm-7pm</option>
-            <option value="10">7pm-9pm</option>
-            <option value="11">9pm-11pm</option>
-          </select>
         </div>
       </div>
     </div>
@@ -215,33 +196,15 @@
           </select>
         </div>
       </div>
-      <div class="row-3">
+      <div class="row-2">
         <div class="field">
           <label for="birthDateB">Birth Date</label>
           <input type="date" id="birthDateB" value="1992-05-14">
         </div>
-        <div class="field">
-          <label for="birthHourB">Birth Time</label>
-          <select id="birthHourB">
-            <option value="unknown" selected>Not Sure / Skip</option>
-            <option value="0">11pm-1am</option>
-            <option value="1">1am-3am</option>
-            <option value="2">3am-5am</option>
-            <option value="3">5am-7am</option>
-            <option value="4">7am-9am</option>
-            <option value="5">9am-11am</option>
-            <option value="6">11am-1pm</option>
-            <option value="7">1pm-3pm</option>
-            <option value="8">3pm-5pm</option>
-            <option value="9">5pm-7pm</option>
-            <option value="10">7pm-9pm</option>
-            <option value="11">9pm-11pm</option>
-          </select>
-        </div>
       </div>
     </div>
 
-    <div class="helper-note">Nicknames are welcome (up to 30 characters). If birth time is unsure, select Not Sure / Skip. Detailed readings are restricted for anyone under age 17.</div>
+    <div class="helper-note">Nicknames are welcome (up to 30 characters). Detailed readings are restricted for anyone under age 17.</div>
     <div class="validation-alert" id="validationAlertBox" role="alert"></div>
     <button type="button" class="btn-primary" id="previewBtn">Preview Marriage Reading</button>
   </div>
@@ -347,7 +310,18 @@
       <div class="paywall-box" id="paywallOverlay">
         <p>Pay $20 and see the full Marriage Reading right away</p>
         <span>Includes: 1) Marriage flow and score 2) Where you click naturally as a couple 3) Cautions and timing to watch, with five family-life areas 4) Ways to strengthen the marriage 5) 3 messages for your spouse and 4 habits to avoid 6) Children &amp; family rhythm 7) How your personalities differ</span>
-        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">Unlock Full Reading ($20)</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+          </label>
+        </div>
+
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">I've paid — view my full reading</button>
       </div>
 
@@ -391,36 +365,6 @@
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="compatSameConfirmCancelBtn">Cancel</button>
       <button type="button" class="btn-confirm-pay" id="compatSameConfirmOkBtn">Confirm</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>Secure Checkout</h3>
-    <div class="order-summary">
-      <div><strong>Item:</strong> Marriage Reading</div>
-      <div><strong>Amount:</strong> $20</div>
-      <div><strong>Included:</strong> Marriage Flow &amp; Score · Where You Click · Cautions &amp; Timing · Five Caution Areas · Marriage Tips · Children &amp; Family Rhythm · 3 Messages &amp; 4 Habits to Avoid</div>
-      <div id="modalBuyerInfo"></div>
-    </div>
-
-    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
-
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
-      </label>
-    </div>
-
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
     </div>
   </div>
 </div>
@@ -2784,7 +2728,7 @@
   }
 
   function attachFormRelockListeners() {
-    const ids = ["userNameA", "genderA", "birthDateA", "birthHourA", "userNameB", "genderB", "birthDateB", "birthHourB", "payConsentCheck"];
+    const ids = ["userNameA", "genderA", "birthDateA", "userNameB", "genderB", "birthDateB", "payConsentCheck"];
     ids.forEach(function (id) {
       const el = document.getElementById(id);
       if (!el || typeof el.addEventListener !== "function") return;
@@ -2898,8 +2842,8 @@
     const genderCodeB = document.getElementById("genderB").value === "M" ? "M" : "F";
     const dateStrA = document.getElementById("birthDateA").value;
     const dateStrB = document.getElementById("birthDateB").value;
-    const hourValA = document.getElementById("birthHourA").value;
-    const hourValB = document.getElementById("birthHourB").value;
+    const hourValA = "unknown";
+    const hourValB = "unknown";
 
     const nameError = getPairNameError();
     if (nameError) {
@@ -3956,8 +3900,8 @@
   function getCompatFieldError() {
     const gA = document.getElementById("genderA").value;
     const gB = document.getElementById("genderB").value;
-    const hA = document.getElementById("birthHourA").value;
-    const hB = document.getElementById("birthHourB").value;
+    const hA = "unknown";
+    const hB = "unknown";
     if (gA !== "F" && gA !== "M") return "Input error: Please select a valid gender for Person 1.";
     if (gB !== "F" && gB !== "M") return "Input error: Please select a valid gender for Person 2.";
     if (hA !== "unknown" && !/^(?:[0-9]|1[01])$/.test(hA)) return "Input error: Please select a valid birth time for Person 1.";
@@ -4001,9 +3945,21 @@
     if (nameA && nameA.focus) nameA.focus();
   }
 
+  var pairSameConfirmAccepted = false;
+  window.__paywallConfirmGate = function () {
+    if (pairSameConfirmAccepted) return false;
+    if (isReportUnlocked) return false;
+    if (!currentReportData || !currentReportData.personA || !currentReportData.personB) return false;
+    if (!isSamePersonPair(currentReportData.personA, currentReportData.personB)) return false;
+    if (getPaymentGuardError()) return false;
+    openCompatSameConfirmModal();
+    return true;
+  };
+
   function confirmCompatSameAndOpenPayModal() {
     if (isReportUnlocked) { closeCompatSameConfirmModal(); return; }
     closeCompatSameConfirmModal();
+    pairSameConfirmAccepted = true;
     openPayModal();
   }
 
@@ -4169,6 +4125,9 @@
       const buttons = window.paypal.Buttons({
         style: { layout: "vertical", shape: "rect", label: "paypal" },
         onClick: function (data, actions) {
+          if (window.__paywallConfirmGate && window.__paywallConfirmGate()) {
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
           const guardError = getPaymentGuardError();
           if (guardError) {
             alert(guardError);
@@ -4262,15 +4221,11 @@
       clearInvalidResult(AGE_OVER_80_MESSAGE);
       return;
     }
-    document.getElementById("modalBuyerInfo").innerText =
-      "Couple: " + currentReportData.personA.name + " & " + currentReportData.personB.name;
     isPaying = false;
-    document.getElementById("payModal").style.display = "flex";
     setupPayPalCheckout();
   }
 
   function closePayModal() {
-    document.getElementById("payModal").style.display = "none";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -4329,11 +4284,14 @@
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
 
-    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("previewBtn").addEventListener("click", function () {
+      pairSameConfirmAccepted = false; runPreview();
+      var pwEl = document.getElementById("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupPayPalCheckout();
+    });
     document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
     document.getElementById("compatSameConfirmCancelBtn").addEventListener("click", focusBackToPairInput);
     document.getElementById("compatSameConfirmOkBtn").addEventListener("click", confirmCompatSameAndOpenPayModal);
-    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     attachFormRelockListeners();
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadMarriageOnePagePdf);
     document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
@@ -4363,11 +4321,9 @@
           document.getElementById("userNameA").value = savedReport.personA.name || "";
           document.getElementById("genderA").value = savedReport.personA.genderCode || "F";
           document.getElementById("birthDateA").value = savedReport.personA.dateStr || "";
-          document.getElementById("birthHourA").value = savedReport.personA.hourVal || "unknown";
           document.getElementById("userNameB").value = savedReport.personB.name || "";
           document.getElementById("genderB").value = savedReport.personB.genderCode || "M";
           document.getElementById("birthDateB").value = savedReport.personB.dateStr || "";
-          document.getElementById("birthHourB").value = savedReport.personB.hourVal || "unknown";
 
           renderReportToDOM(savedReport, true);
           document.getElementById("resultSection").style.display = "block";

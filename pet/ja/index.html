@@ -94,7 +94,6 @@
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
 
-  .paypal-secure-note { font-size: 12px; color: #555; margin: 0 0 10px; line-height: 1.65; }
   .paypal-section { margin-top: 12px; }
   #paypal-button-container { min-height: 48px; margin-top: 4px; }
   #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #284679; background: #eef2f9; border: 1px solid #d2ddef; border-radius: 8px; padding: 10px 12px; }
@@ -170,17 +169,11 @@
         <input type="text" id="customBreedInput" placeholder="例：ミックス、その他">
       </div>
 
-      <div class="row-2">
-        <div class="field">
-          <label for="petBirthDate">生年月日（任意）</label>
-          <input type="date" id="petBirthDate" value="">
-        </div>
-        <div class="field">
-          <label for="petAge">年齢（歳）</label>
-          <input type="number" id="petAge" min="0" step="1" placeholder="例：8" value="8">
-        </div>
+      <div class="field">
+        <label for="petAge">年齢（歳）</label>
+        <input type="number" id="petAge" min="0" step="1" placeholder="例：8" value="8">
       </div>
-      <div class="helper-note">※ 生年月日がわからない場合は年齢だけご入力ください。年齢から推定した生まれ年と干支・五行の流れをもとに読み解きます。</div>
+      <div class="helper-note">※ 年齢から推定した生まれ年と干支・五行の流れをもとに読み解きます。</div>
     </div>
 
     <div class="block-card">
@@ -268,7 +261,18 @@
       <div class="paywall-box" id="paywallOverlay">
         <p>2,000円（税込）で全5セクションをご覧いただけます</p>
         <span>含まれる内容：① 性格と今の流れ ② 環境・遊びの工夫 ③ 体調の流れと気をつけたい時期 ④ 飼い主さんとの相性とラッキーカラー ⑤ すぐ使えるひと言（3つ・コピー可）＋ 避けたい行動（4つ）</span>
-        <button type="button" class="btn-pay" id="openPayModalBtn">2,000円（税込）で詳細鑑定を見る</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">2,000円（税込）で詳細鑑定を見る</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>デジタルコンテンツの提供方法、返金・キャンセル規定、利用規約およびプライバシーポリシーに同意します。</span>
+          </label>
+        </div>
+
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">支払い済みです、詳しい鑑定を見る</button>
       </div>
 
@@ -307,7 +311,6 @@
   </footer>
 </div>
 
-<!-- 決済モーダル -->
 <!-- 決済前の入力内容確認モーダル -->
 <div class="modal-backdrop" id="petConfirmModal">
   <div class="modal">
@@ -317,37 +320,6 @@
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="petConfirmCancelBtn">戻って修正</button>
       <button type="button" class="btn-confirm-pay" id="petConfirmOkBtn">確認する</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>お支払い手続き</h3>
-    <div class="order-summary">
-      <div><strong>商品名：</strong>ペット鑑定の詳細レポート（2,000円・税込）</div>
-      <div><strong>お支払い金額：</strong>2,000円（税込）</div>
-      <div><strong>収録内容：</strong>全5セクション（性格と流れ・環境と遊び・体調の時期・飼い主さんとの相性とラッキーカラー・ひと言3つ＆避けたい行動4つ）</div>
-      <div id="modalBuyerInfo"></div>
-      <div class="confirm-sentence" id="modalConfirmSentence" style="display:none;"></div>
-    </div>
-
-    <p class="paypal-secure-note">PayPalで安全にお支払いいただけます。PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカードをご利用いただけます。</p>
-
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>デジタルコンテンツの提供方法、返金・キャンセル規定、利用規約およびプライバシーポリシーに同意します。</span>
-      </label>
-    </div>
-
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
     </div>
   </div>
 </div>
@@ -854,7 +826,6 @@
     } catch (e) {}
 
     document.getElementById("petName").value = "";
-    document.getElementById("petBirthDate").value = "";
     document.getElementById("petAge").value = "";
     document.getElementById("customBreedInput").value = "";
     document.getElementById("ownerName").value = "";
@@ -982,7 +953,7 @@
     if (breedErr) return breedErr;
     const ageErr = validatePetAgeInput(
       document.getElementById("petAge").value,
-      document.getElementById("petBirthDate").value
+      ""
     );
     if (ageErr) return ageErr;
     const ownerDateErr = validateOwnerBirthDateValue(document.getElementById("ownerBirthDate").value);
@@ -1037,7 +1008,7 @@
     const customBreed = (document.getElementById("customBreedInput").value || "").trim();
     const resolvedBreed = (selectedBreed === "その他") ? (customBreed || "その他") : selectedBreed;
 
-    const petBirthDate = document.getElementById("petBirthDate").value;
+    const petBirthDate = "";
     const rawAgeInput = document.getElementById("petAge").value;
     const rawAgeStr = String(rawAgeInput || "").trim();
     let age = null;
@@ -2068,6 +2039,9 @@
       const buttons = window.paypal.Buttons({
         style: { layout: "vertical", shape: "rect", label: "paypal" },
         onClick: function (data, actions) {
+          if (window.__paywallConfirmGate && window.__paywallConfirmGate()) {
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
           const guardError = getPaymentGuardError();
           if (guardError) {
             alert(guardError);
@@ -2145,16 +2119,7 @@
       alert("先にうちの子のヒント（無料プレビュー）をご確認ください。");
       return;
     }
-    document.getElementById("modalBuyerInfo").innerText =
-      "お申し込み者：" + currentReportData.ownerName + "（" + currentReportData.petName + "・" + currentReportData.speciesLabel + "）";
-    const modalConfirmEl = document.getElementById("modalConfirmSentence");
-    if (modalConfirmEl) {
-      const confirmText = getConfirmSentence(currentReportData);
-      modalConfirmEl.innerText = confirmText;
-      modalConfirmEl.style.display = confirmText ? "block" : "none";
-    }
     isPaying = false;
-    document.getElementById("payModal").style.display = "flex";
     setupPayPalCheckout();
   }
 
@@ -2203,14 +2168,24 @@
     if (previewBtn && previewBtn.focus) previewBtn.focus();
   }
 
+  var petConfirmAccepted = false;
+  window.__paywallConfirmGate = function () {
+    if (petConfirmAccepted) return false;
+    if (isPetUnlockedOrPaid()) return false;
+    if (!currentReportData || !currentReportData.petName) return false;
+    if (getPetFormError()) return false;
+    openPetConfirmModal();
+    return true;
+  };
+
   function confirmPetConfirmModal() {
     if (isPetUnlockedOrPaid()) { closePetConfirmModal(); return; }
     closePetConfirmModal();
+    petConfirmAccepted = true;
     openPayModal();
   }
 
   function closePayModal() {
-    document.getElementById("payModal").style.display = "none";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -2277,17 +2252,20 @@
       syncBreedOptions(this.value, null);
     });
     document.getElementById("petBreed").addEventListener("change", syncCustomBreedVisibility);
-    ["animalSpecies", "petGender", "petName", "petBreed", "customBreedInput", "petBirthDate", "petAge", "ownerName", "ownerBirthDate"].forEach(function (id) {
+    ["animalSpecies", "petGender", "petName", "petBreed", "customBreedInput", "petAge", "ownerName", "ownerBirthDate"].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       el.addEventListener("input", handlePetInputChange);
       el.addEventListener("change", handlePetInputChange);
     });
-    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("previewBtn").addEventListener("click", function () {
+      petConfirmAccepted = false; runPreview();
+      var pwEl = document.getElementById("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupPayPalCheckout();
+    });
     document.getElementById("openPayModalBtn").addEventListener("click", openPetConfirmModal);
     document.getElementById("petConfirmOkBtn").addEventListener("click", confirmPetConfirmModal);
     document.getElementById("petConfirmCancelBtn").addEventListener("click", cancelPetConfirmModal);
-    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadPetJpSummaryPdf);
     document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
@@ -2319,7 +2297,6 @@
           document.getElementById("petGender").value = savedReport.petGenderCode || "F";
           document.getElementById("petName").value = savedReport.petName || "";
           document.getElementById("customBreedInput").value = savedReport.customBreed || "";
-          document.getElementById("petBirthDate").value = savedReport.petBirthDate || "";
           document.getElementById("petAge").value = (savedReport.age !== null && savedReport.age !== undefined) ? String(savedReport.age) : "";
           document.getElementById("ownerName").value = savedReport.ownerName || "";
           document.getElementById("ownerBirthDate").value = savedReport.ownerBirthDate || "";

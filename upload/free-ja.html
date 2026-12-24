@@ -91,7 +91,8 @@ function parseBirth(digits){
 }
 function show(){
  var err=document.getElementById('err');err.style.display='none';
- var name=document.getElementById('name').value.trim()||"あなた";
+ var name=document.getElementById('name').value.trim();
+ if(!name){err.textContent="お名前（ニックネーム）を入力してください。";err.style.display='block';return;}
  var birth=document.getElementById('birth').value;var concern=document.getElementById('concern').value;
  if(!birth){err.textContent="生年月日を入れてください。";err.style.display='block';return;}
  var digits=birth.replace(/[^0-9]/g,'');var parsed=parseBirth(digits);

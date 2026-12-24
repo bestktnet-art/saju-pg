@@ -114,7 +114,6 @@
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
 
-  .paypal-secure-note { font-size: 12px; color: #555; margin: 0 0 10px; line-height: 1.65; }
   .paypal-section { margin-top: 12px; }
   #paypal-button-container { min-height: 48px; margin-top: 4px; }
   #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #284679; background: #eef2f9; border: 1px solid #d2ddef; border-radius: 8px; padding: 10px 12px; }
@@ -167,7 +166,7 @@
       </div>
     </div>
 
-    <div class="row-3">
+    <div class="row-2">
       <div class="field calendar-field">
         <label for="calendarType">新暦 / 旧暦</label>
         <select id="calendarType">
@@ -178,24 +177,6 @@
       <div class="field">
         <label for="birthDate">生年月日</label>
         <input type="date" id="birthDate" value="">
-      </div>
-      <div class="field">
-        <label for="birthHour">生まれた時刻</label>
-        <select id="birthHour">
-          <option value="unknown" selected>分からない</option>
-          <option value="0">子の刻（23:30〜01:29）</option>
-          <option value="1">丑の刻（01:30〜03:29）</option>
-          <option value="2">寅の刻（03:30〜05:29）</option>
-          <option value="3">卯の刻（05:30〜07:29）</option>
-          <option value="4">辰の刻（07:30〜09:29）</option>
-          <option value="5">巳の刻（09:30〜11:29）</option>
-          <option value="6">午の刻（11:30〜13:29）</option>
-          <option value="7">未の刻（13:30〜15:29）</option>
-          <option value="8">申の刻（15:30〜17:29）</option>
-          <option value="9">酉の刻（17:30〜19:29）</option>
-          <option value="10">戌の刻（19:30〜21:29）</option>
-          <option value="11">亥の刻（21:30〜23:29）</option>
-        </select>
       </div>
     </div>
     <div class="helper-note">
@@ -384,7 +365,18 @@
       <div class="paywall-box" id="paywallOverlay">
         <p>お支払いいただくと、住まいの5つの鑑定と理由、引っ越し・購入のよい時期、今の住まいとの比較、今変えるとよいことがすべてその場でご覧いただけます</p>
         <span>住まいの形態・向き・階数・周辺環境・持ち家／賃貸 ・ 引っ越し・購入の時期 ・ 今の住まいとの比較と3つの調整 ・ 五行の根拠 ・ 実践のヒント</span>
-        <button type="button" class="btn-pay" id="openPayModalBtn">¥2,000でお支払いしてすべて見る</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">¥2,000でお支払いしてすべて見る</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>デジタルコンテンツの提供方法、返金・キャンセルの注意事項、利用規約、プライバシーポリシーを確認しました。</span>
+          </label>
+        </div>
+
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">支払い済みです、詳しい鑑定を見る</button>
       </div>
 
@@ -432,36 +424,6 @@
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="homeContradictionCancelBtn">キャンセル</button>
       <button type="button" class="btn-confirm-pay" id="homeContradictionConfirmBtn">確認する</button>
-    </div>
-  </div>
-</div>
-
-<!-- お支払いモーダル -->
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>安全なお支払い</h3>
-    <div class="order-summary">
-      <div><strong>商品名：</strong>住まいの風水 詳細鑑定（デジタルレポート）</div>
-      <div><strong>お支払い金額：</strong>¥2,000（税込）</div>
-      <div id="modalBuyerInfo"></div>
-    </div>
-
-    <p class="paypal-secure-note">PayPalで安全にお支払いいただけます。PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカードをご利用いただけます。</p>
-
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>デジタルコンテンツの提供方法、返金・キャンセルの注意事項、利用規約、プライバシーポリシーを確認しました。</span>
-      </label>
-    </div>
-
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
     </div>
   </div>
 </div>
@@ -1582,7 +1544,7 @@ function computeReport(input) {
       genderCode: String($("gender").value || ""),
       calendarType: String($("calendarType").value || ""),
       dateStr: String($("birthDate").value || "").trim(),
-      hourVal: String($("birthHour").value || ""),
+      hourVal: "unknown",
       currentHomeType: String($("currentHomeType").value || ""),
       currentFacing: String($("currentFacing").value || ""),
       currentFloor: String($("currentFloor").value || ""),
@@ -1912,7 +1874,7 @@ function computeReport(input) {
     // 0) 選択値（性別・新暦/旧暦・出生時刻）が許可された値か確認する。
     var rawGenderVal = String($("gender").value || "");
     var rawCalendarVal = String($("calendarType").value || "");
-    var rawHourVal = String($("birthHour").value || "");
+    var rawHourVal = "unknown";
     if (!Object.prototype.hasOwnProperty.call(ALLOWED_GENDER_VALUES, rawGenderVal)) {
       addError(ERR_GENDER_INVALID, $("gender"));
     }
@@ -2262,6 +2224,9 @@ function computeReport(input) {
       const buttons = window.paypal.Buttons({
         style: { layout: "vertical", shape: "rect", label: "paypal" },
         onClick: function (data, actions) {
+          if (window.__paywallConfirmGate && window.__paywallConfirmGate()) {
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
           const guardError = getPaymentGuardError();
           if (guardError) {
             alert(guardError);
@@ -2347,15 +2312,11 @@ function computeReport(input) {
     }
     var genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "男性" : "女性");
     var birthInfo = currentReportData.birthDisplay || (currentReportData.calendarLabel + " " + formatIsoDateJa(currentReportData.dateStr));
-    $("modalBuyerInfo").innerText =
-      "お申し込み：" + currentReportData.name + "さん（" + genderLabel + " ・ " + birthInfo + " ・ " + currentReportData.hourText + "）";
     isPaying = false;
-    $("payModal").style.display = "flex";
     setupPayPalCheckout();
   }
 
   function closePayModal() {
-    $("payModal").style.display = "none";
   }
 
   // ---------- 一戸建て＋6階以上の矛盾確認 ----------
@@ -2376,14 +2337,28 @@ function computeReport(input) {
     if (modal) modal.style.display = "none";
   }
 
+  var homeContradictionAccepted = false;
+  window.__paywallConfirmGate = function () {
+    if (homeContradictionAccepted) return false;
+    if (isReportUnlocked) return false;
+    if (!currentReportData) return false;
+    var gateCheck = validateInputs();
+    if (!gateCheck || gateCheck.errors.length > 0) return false;
+    if (normalizeIdentitySignature(gateCheck.id) !== normalizeIdentitySignature(currentReportData)) return false;
+    if (isRestrictedUnder17(currentReportData.solarDate || currentReportData.dateStr)) return false;
+    if (!isHomeContradiction(gateCheck.id)) return false;
+    openHomeContradictionModal();
+    return true;
+  };
+
   function confirmHomeContradictionAndOpenPayModal() {
     closeHomeContradictionModal();
+    homeContradictionAccepted = true;
     openPayModal();
   }
 
   function cancelHomeContradictionAndReturn() {
     closeHomeContradictionModal();
-    $("payModal").style.display = "none";
     var typeEl = $("currentHomeType");
     var floorEl = $("currentFloor");
     safeScroll(typeEl, { behavior: "smooth", block: "center" });
@@ -3141,11 +3116,15 @@ function computeReport(input) {
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
 
-    $("previewBtn").addEventListener("click", function () { clearValidationStyle(); runPreview(); });
+    $("previewBtn").addEventListener("click", function () {
+      homeContradictionAccepted = false; clearValidationStyle();
+      runPreview();
+      var pwEl = $("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupPayPalCheckout();
+    });
     $("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
     $("homeContradictionConfirmBtn").addEventListener("click", confirmHomeContradictionAndOpenPayModal);
     $("homeContradictionCancelBtn").addEventListener("click", cancelHomeContradictionAndReturn);
-    $("closePayModalBtn").addEventListener("click", closePayModal);
     $("downloadPdfBtn").addEventListener("click", downloadOnePagePdf);
     $("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     $("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
@@ -3153,7 +3132,7 @@ function computeReport(input) {
 
 
     // 入力が変わったとき（お支払い後ならその場で再ロック）
-    ["userName", "gender", "calendarType", "birthDate", "birthHour", "currentHomeType", "currentFacing", "currentFloor", "currentSurroundings", "currentOwnership"].forEach(function (id) {
+    ["userName", "gender", "calendarType", "birthDate", "currentHomeType", "currentFacing", "currentFloor", "currentSurroundings", "currentOwnership"].forEach(function (id) {
       var el = $(id);
       el.addEventListener("input", onIdentityFieldChanged);
       el.addEventListener("change", onIdentityFieldChanged);
@@ -3179,7 +3158,6 @@ function computeReport(input) {
             $("gender").value = savedReport.genderCode || "F";
             $("calendarType").value = savedReport.calendarType || "solar";
             $("birthDate").value = savedReport.dateStr || "";
-            $("birthHour").value = savedReport.hourVal || "unknown";
             $("currentHomeType").value = cleanCurrentHomeValue("currentHomeType", savedReport.currentHomeType);
             $("currentFacing").value = cleanCurrentHomeValue("currentFacing", savedReport.currentFacing);
             $("currentFloor").value = cleanCurrentHomeValue("currentFloor", savedReport.currentFloor);

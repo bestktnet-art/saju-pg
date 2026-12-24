@@ -98,7 +98,6 @@
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
-  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
   .paypal-section { margin-top: 12px; }
   #paypal-button-container { min-height: 48px; margin-top: 4px; }
   #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #284679; background: #eef2f9; border: 1px solid #d2ddef; border-radius: 8px; padding: 10px 12px; }
@@ -220,7 +219,18 @@
       <div class="paywall-box" id="paywallOverlay">
         <p id="paywallHeadline">Pay $25 and see the full group reading right away</p>
         <span>Includes: 1) Group score and 3+ year outlook 2) One-line style per member 3) 3 ways to stay strong + reasons it can get tough 4) 3 practical maintenance habits 5) 3 English phrases + habits to avoid</span>
-        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($25)</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">Unlock Full Reading ($25)</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+          </label>
+        </div>
+
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">I've paid — view my full reading</button>
       </div>
 
@@ -269,36 +279,6 @@
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="groupAgeConfirmCancelBtn">Cancel</button>
       <button type="button" class="btn-confirm-pay" id="groupAgeConfirmOkBtn">Confirm</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>Secure Checkout</h3>
-    <div class="order-summary">
-      <div><strong>Item:</strong> Group Compatibility Full Reading</div>
-      <div id="modalAmountLine"><strong>Amount:</strong> $25</div>
-      <div id="modalMembersLine"><strong>Group:</strong> 3 members</div>
-      <div><strong>Included:</strong> Group Score &amp; 3+ Year Outlook · Member Styles · 3 Continuity Tips &amp; Risk Factors · 3 Maintenance Habits · 3 Phrases &amp; Habits to Avoid</div>
-    </div>
-
-    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
-
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
-      </label>
-    </div>
-
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
     </div>
   </div>
 </div>
@@ -2673,9 +2653,23 @@
     if (yearInput && yearInput.focus) yearInput.focus();
   }
 
+  var groupAgeConfirmAccepted = false;
+  window.__paywallConfirmGate = function () {
+    if (groupAgeConfirmAccepted) return false;
+    if (isReportUnlocked || hasVerifiedPayment()) return false;
+    if (validateRoster() || !currentReportData) return false;
+    if (buildSignatureFromMembers(rosterState) !== currentReportData.sig) return false;
+    var gateAge17 = getAge17Members();
+    var gateDup = getDuplicateMembers();
+    if (gateAge17.length === 0 && gateDup.length === 0) return false;
+    openGroupAgeConfirmModal(gateAge17, gateDup);
+    return true;
+  };
+
   function confirmGroupAgeAndOpenPayModal() {
     if (isReportUnlocked || hasVerifiedPayment()) { closeGroupAgeConfirmModal(); return; }
     closeGroupAgeConfirmModal();
+    groupAgeConfirmAccepted = true;
     openPayModal();
   }
 
@@ -2716,15 +2710,11 @@
 
     syncPriceUI();
     const namesSummary = currentReportData.members.map(function (m) { return m.name; }).join(", ");
-    document.getElementById("modalMembersLine").innerHTML =
-      "<strong>Group (" + currentReportData.members.length + " members):</strong> " + escapeHtml(namesSummary);
     isPaying = false;
-    document.getElementById("payModal").style.display = "flex";
     setupGroupPayPalCheckout();
   }
 
   function closePayModal() {
-    document.getElementById("payModal").style.display = "none";
   }
 
   function setPayPalStatus(message, isError) {
@@ -2878,6 +2868,9 @@
       const buttons = window.paypal.Buttons({
         style: { layout: "vertical", shape: "rect", label: "paypal" },
         onClick: function (data, actions) {
+          if (window.__paywallConfirmGate && window.__paywallConfirmGate()) {
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
           const guardError = getGroupPaymentGuardError();
           if (guardError) {
             alert(guardError);
@@ -3026,9 +3019,12 @@
     clearDetailedDOM();
 
     document.getElementById("addMemberBtn").addEventListener("click", addMember);
-    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("previewBtn").addEventListener("click", function () {
+      runPreview();
+      var pwEl = document.getElementById("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupGroupPayPalCheckout();
+    });
     document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
-    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     attachFormRelockListeners();
     document.getElementById("groupAgeConfirmCancelBtn").addEventListener("click", focusBackToRosterInput);
     document.getElementById("groupAgeConfirmOkBtn").addEventListener("click", confirmGroupAgeAndOpenPayModal);

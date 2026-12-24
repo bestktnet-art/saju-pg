@@ -47,7 +47,8 @@ function openDetail(){
 function dayStemIndex(y,m,d){var diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/86400000);var idx=((54+diff)%60+60)%60;return idx%10;}
 function show(){
  var err=document.getElementById('err');err.style.display='none';
- var name=document.getElementById('name').value.trim()||"Friend";
+ var name=document.getElementById('name').value.trim();
+ if(!name){err.textContent="Please enter your name (or nickname).";err.style.display='block';return;}
  var birth=document.getElementById('birth').value;var concern=document.getElementById('concern').value;
  if(!birth){err.textContent="Please enter your date of birth.";err.style.display='block';return;}
  var digits=birth.replace(/[^0-9]/g,'');var y=+digits.slice(0,4),m=+digits.slice(4,6),d=+digits.slice(6,8);if(digits.length!==8){y=m=d=NaN;}

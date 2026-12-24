@@ -52,7 +52,6 @@
   .download-area { display: none; margin-top: 18px; }
   .btn-pdf { width: 100%; padding: 14px; background: #1e2838; color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
-  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
   .consent-box { margin-top: 12px; font-size: 11.5px; color: #444; background: #f8f9fc; padding: 10px 12px; border-radius: 8px; border: 1px solid #e6ebf3; }
   .consent-box label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0; }
   .consent-box input[type="checkbox"] { margin-top: 2px; }
@@ -97,29 +96,10 @@
         </select>
       </div>
     </div>
-    <div class="row-3">
+    <div class="row-2">
       <div class="field">
         <label for="birthDate">Birth Date</label>
         <input type="date" id="birthDate">
-      </div>
-      <div class="field">
-        <label for="birthHour">Birth Time</label>
-        <select id="birthHour">
-          <option value="">Select time or "I don't know"</option>
-          <option value="unknown">I don't know</option>
-          <option value="0">11pm–1am</option>
-          <option value="1">1am–3am</option>
-          <option value="2">3am–5am</option>
-          <option value="3">5am–7am</option>
-          <option value="4">7am–9am</option>
-          <option value="5">9am–11am</option>
-          <option value="6">11am–1pm</option>
-          <option value="7">1pm–3pm</option>
-          <option value="8">3pm–5pm</option>
-          <option value="9">5pm–7pm</option>
-          <option value="10">7pm–9pm</option>
-          <option value="11">9pm–11pm</option>
-        </select>
       </div>
     </div>
     <div class="helper-note">All fields are required. Detailed readings are restricted for users under age 17.</div>
@@ -179,7 +159,17 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <div><strong>Unlock Full 2027 Reading — $20</strong></div>
-        <button type="button" class="btn-pay" id="openPayModalBtn">Pay $20 &amp; Unlock</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">Pay $20 &amp; Unlock</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+          </label>
+        </div>
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">I've paid — view my full reading</button>
       </div>
 
@@ -200,27 +190,6 @@
       <button type="button" id="openPrivacyBtn">Privacy Policy</button>
     </div>
   </footer>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>Checkout — $20</h3>
-    <div id="modalBuyerInfo" style="font-size:13px; margin-bottom:12px;"></div>
-    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
-      </label>
-    </div>
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
-    </div>
-  </div>
 </div>
 
 <div class="modal-backdrop" id="policyModal">
@@ -554,7 +523,7 @@
       name: (document.getElementById("userName").value || "").trim(),
       gender: document.getElementById("gender").value,
       birthDate: document.getElementById("birthDate").value,
-      birthHour: document.getElementById("birthHour").value
+      birthHour: "unknown"
     };
   }
 
@@ -1464,7 +1433,6 @@
       payerName: payerName
     };
     savePaidMap();
-    document.getElementById("payModal").style.display = "none";
     document.getElementById("resultSection").style.display = "block";
     syncPaidStateForInput(currentInput);
     isPaying = false;
@@ -2184,39 +2152,34 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("previewBtn").addEventListener("click", onPreview);
+    document.getElementById("previewBtn").addEventListener("click", function () {
+      onPreview();
+      var pwEl = document.getElementById("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupPayPalCheckout();
+    });
     document.getElementById("openPayModalBtn").addEventListener("click", () => {
       if (isUnlocked) return;
       const liveInpForPay = readInput();
       const liveNameError = getNameValidationError(document.getElementById("userName").value || "");
       const liveSelectError = getSelectValidationError();
       if (liveNameError || liveSelectError) {
-        document.getElementById("payModal").style.display = "none";
         return showErr(liveNameError || liveSelectError);
       }
       if (!hasNameLetter(liveInpForPay.name)) {
-        document.getElementById("payModal").style.display = "none";
         return showErr(NAME_LETTER_ERROR);
       }
       const liveDateError = getBirthDateInputError(liveInpForPay.birthDate);
       if (liveDateError) {
-        document.getElementById("payModal").style.display = "none";
         return showErr(liveDateError);
       }
       if (isRestrictedUnder17(liveInpForPay.birthDate)) {
-        document.getElementById("payModal").style.display = "none";
         return showErr("Detailed readings are not available for users under age 17.");
       }
       if (!currentReport || !currentInput || sig(liveInpForPay) !== sig(currentInput)) {
         return showErr("Preview your reading first.");
       }
-      document.getElementById("modalBuyerInfo").textContent = `${currentReport.name} (${currentReport.meta})`;
       isPaying = false;
-      document.getElementById("payModal").style.display = "flex";
       setupPayPalCheckout();
-    });
-    document.getElementById("closePayModalBtn").addEventListener("click", () => {
-      document.getElementById("payModal").style.display = "none";
     });
     document.getElementById("downloadPdfBtn").addEventListener("click", onPdf);
     document.getElementById("closePolicyModalBtn").addEventListener("click", () => {
@@ -2251,7 +2214,7 @@
       document.getElementById("paidCompletedBanner").style.display = "none";
       document.getElementById("freePreviewBox").style.display = "block";
     }
-    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "payConsentCheck"];
+    const relockControlIds = ["userName", "gender", "birthDate", "payConsentCheck"];
     const relockControls = [];
     relockControlIds.forEach(id => {
       const el = document.getElementById(id);

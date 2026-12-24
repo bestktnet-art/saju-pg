@@ -99,7 +99,6 @@
   .consent-box input[type="checkbox"] { margin-top: 2px; }
 
 
-  .paypal-secure-note { font-size: 12px; color: #555; margin: 0 0 10px; line-height: 1.65; }
   .paypal-section { margin-top: 12px; }
   #paypal-button-container { min-height: 48px; margin-top: 4px; }
   #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #284679; background: #eef2f9; border: 1px solid #d2ddef; border-radius: 8px; padding: 10px 12px; }
@@ -220,7 +219,18 @@
       <div class="paywall-box" id="paywallOverlay">
         <p id="paywallHeadline">¥2,000のお支払いでグループ相性の全編をその場でご覧いただけます</p>
         <span>収録内容：1) グループの調和スコアと3年以上の見通し 2) メンバーごとのひとことスタイル 3) 長続きさせる3つの方法＋難しくなる理由 4) つながりを保つ実践的な習慣3つ 5) 気まずさを和らげるひと言3つ＋避けたい習慣</span>
-        <button type="button" class="btn-pay" id="openPayModalBtn">全編を見る（¥2,000）</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">全編を見る（¥2,000）</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>デジタル提供の条件・返金のご案内・利用規約・プライバシーポリシーを確認しました。</span>
+          </label>
+        </div>
+
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">支払い済みです、詳しい鑑定を見る</button>
       </div>
 
@@ -267,36 +277,6 @@
     <div class="modal-actions">
       <button type="button" class="btn-cancel" id="groupAgeConfirmCancelBtn">戻って修正</button>
       <button type="button" class="btn-confirm-pay" id="groupAgeConfirmOkBtn">確認する</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>安全なお支払い</h3>
-    <div class="order-summary">
-      <div><strong>商品：</strong>グループ相性の詳細鑑定（デジタルレポート）</div>
-      <div id="modalAmountLine"><strong>お支払い金額：</strong>¥2,000</div>
-      <div id="modalMembersLine"><strong>人数：</strong>3名</div>
-      <div><strong>含まれる内容：</strong>グループのスコアと3年以上の見通し・メンバーのスタイル・長続きのコツ3つと注意点・維持の習慣3つ・ひと言3つと避けたい習慣</div>
-    </div>
-
-    <p class="paypal-secure-note">PayPalで安全にお支払いいただけます。PayPalアカウント、またはPayPalが対応するクレジットカード・デビットカードをご利用いただけます。</p>
-
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>デジタル提供の条件・返金のご案内・利用規約・プライバシーポリシーを確認しました。</span>
-      </label>
-    </div>
-
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">キャンセル</button>
     </div>
   </div>
 </div>
@@ -2710,6 +2690,9 @@
       const buttons = window.paypal.Buttons({
         style: { layout: "vertical", shape: "rect", label: "paypal" },
         onClick: function (data, actions) {
+          if (window.__paywallConfirmGate && window.__paywallConfirmGate()) {
+            return (actions && typeof actions.reject === "function") ? actions.reject() : false;
+          }
           const guardError = getPaymentGuardError();
           if (guardError) {
             alert(guardError);
@@ -2865,9 +2848,23 @@
     if (yearInput && yearInput.focus) yearInput.focus();
   }
 
+  var groupAgeConfirmAccepted = false;
+  window.__paywallConfirmGate = function () {
+    if (groupAgeConfirmAccepted) return false;
+    if (isReportUnlocked || hasVerifiedPayment()) return false;
+    if (validateRoster() || !currentReportData) return false;
+    if (buildSignatureFromMembers(rosterState) !== currentReportData.sig) return false;
+    var gateAge17 = getAge17Members();
+    var gateDup = getDuplicateMembers();
+    if (gateAge17.length === 0 && gateDup.length === 0) return false;
+    openGroupAgeConfirmModal(gateAge17, gateDup);
+    return true;
+  };
+
   function confirmGroupAgeAndOpenPayModal() {
     if (isReportUnlocked || hasVerifiedPayment()) { closeGroupAgeConfirmModal(); return; }
     closeGroupAgeConfirmModal();
+    groupAgeConfirmAccepted = true;
     openPayModal();
   }
 
@@ -2915,15 +2912,11 @@
 
     syncPriceUI();
     const namesSummary = currentReportData.members.map(function (m) { return m.name; }).join("、");
-    document.getElementById("modalMembersLine").innerHTML =
-      "<strong>メンバー（" + currentReportData.members.length + "名）：</strong>" + escapeHtml(namesSummary);
     isPaying = false;
-    document.getElementById("payModal").style.display = "flex";
     setupPayPalCheckout();
   }
 
   function closePayModal() {
-    document.getElementById("payModal").style.display = "none";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -3008,9 +3001,12 @@
     clearDetailedDOM();
 
     document.getElementById("addMemberBtn").addEventListener("click", addMember);
-    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("previewBtn").addEventListener("click", function () {
+      runPreview();
+      var pwEl = document.getElementById("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupPayPalCheckout();
+    });
     document.getElementById("openPayModalBtn").addEventListener("click", handleOpenPayModalClick);
-    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     attachFormRelockListeners();
     document.getElementById("groupAgeConfirmCancelBtn").addEventListener("click", focusBackToRosterInput);
     document.getElementById("groupAgeConfirmOkBtn").addEventListener("click", confirmGroupAgeAndOpenPayModal);

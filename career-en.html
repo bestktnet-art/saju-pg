@@ -95,7 +95,6 @@
   .virtual-acct-badge { margin-top: 8px; padding: 9px 10px; background: #eef2f9; border-radius: 8px; color: #1d3154; font-weight: 700; font-size: 12px; }
   .easy-pay-note { margin-top: 8px; padding: 9px 10px; background: #fff; border: 1px solid #dce3f0; border-radius: 8px; font-size: 11.5px; color: #555; }
   .test-hint { font-size: 11.5px; color: #284679; background: #eef2f9; padding: 8px 10px; border-radius: 7px; margin-bottom: 10px; }
-  .paypal-secure-note { font-size: 11.5px; color: #555; margin: 0 0 10px; line-height: 1.6; }
   .paypal-section { margin-top: 12px; }
   #paypal-button-container { min-height: 48px; margin-top: 4px; }
   #paypal-status { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; color: #284679; background: #eef2f9; border: 1px solid #d2ddef; border-radius: 8px; padding: 10px 12px; }
@@ -153,28 +152,10 @@
       </div>
     </div>
 
-    <div class="row-3">
+    <div class="row-2">
       <div class="field">
         <label for="birthDate">Birth Date</label>
         <input type="date" id="birthDate" value="1994-01-01">
-      </div>
-      <div class="field">
-        <label for="birthHour">Birth Time</label>
-        <select id="birthHour">
-          <option value="unknown" selected>Not Sure / Skip</option>
-          <option value="0">11pm-1am</option>
-          <option value="1">1am-3am</option>
-          <option value="2">3am-5am</option>
-          <option value="3">5am-7am</option>
-          <option value="4">7am-9am</option>
-          <option value="5">9am-11am</option>
-          <option value="6">11am-1pm</option>
-          <option value="7">1pm-3pm</option>
-          <option value="8">3pm-5pm</option>
-          <option value="9">5pm-7pm</option>
-          <option value="10">7pm-9pm</option>
-          <option value="11">9pm-11pm</option>
-        </select>
       </div>
     </div>
     <div class="helper-note">Nicknames are welcome (up to 30 characters). Detailed readings are restricted for users under age 17.</div>
@@ -252,7 +233,18 @@
       <div class="paywall-box" id="paywallOverlay">
         <p>Pay $20 and see the full career reading right away</p>
         <span>Includes: 1) Current flow at work 2) Timing for a job change or move 3) Boss and coworker dynamics 4) Promotion and recognition windows 5) Months to move carefully, 3 work scripts and 3 habits to avoid</span>
-        <button type="button" class="btn-pay" id="openPayModalBtn">Unlock Full Reading ($20)</button>
+        <button type="button" class="btn-pay" id="openPayModalBtn" style="display:none;">Unlock Full Reading ($20)</button>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="payConsentCheck" checked>
+            <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
+          </label>
+        </div>
+
+        <div class="paypal-section">
+          <div id="paypal-button-container"></div>
+          <div id="paypal-status" role="status" aria-live="polite"></div>
+        </div>
         <button type="button" id="paidReturnBtn" style="display:block;width:100%;margin-top:10px;background:#284679;color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">I've paid — view my full reading</button>
       </div>
 
@@ -286,36 +278,6 @@
       <button type="button" id="openPrivacyBtn">Privacy Policy</button>
     </div>
   </footer>
-</div>
-
-<div class="modal-backdrop" id="payModal">
-  <div class="modal">
-    <h3>Secure Checkout</h3>
-    <div class="order-summary">
-      <div><strong>Item:</strong> Career &amp; Work Reading Full Report</div>
-      <div><strong>Amount:</strong> $20</div>
-      <div><strong>Included:</strong> Current Flow at Work · Job Change Timing · Boss &amp; Coworker Dynamics · Promotion &amp; Recognition · Careful Months · 3 Work Scripts &amp; 3 Habits to Avoid</div>
-      <div id="modalBuyerInfo"></div>
-    </div>
-
-    <p class="paypal-secure-note">Secure payment with PayPal. You can pay with a PayPal account or a debit/credit card.</p>
-
-    <div class="consent-box">
-      <label>
-        <input type="checkbox" id="payConsentCheck" checked>
-        <span>I have read the digital delivery terms, refund notes, Terms of Service, and Privacy Policy.</span>
-      </label>
-    </div>
-
-    <div class="paypal-section">
-      <div id="paypal-button-container"></div>
-      <div id="paypal-status" role="status" aria-live="polite"></div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn-cancel" id="closePayModalBtn">Cancel</button>
-    </div>
-  </div>
 </div>
 
 <div class="modal-backdrop" id="policyModal">
@@ -2682,7 +2644,7 @@
     if (!currentReportData) return "";
     const liveName = (document.getElementById("userName").value || "").trim();
     const liveGenderCode = document.getElementById("gender").value === "M" ? "M" : "F";
-    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, document.getElementById("birthDate").value || "", document.getElementById("birthHour").value || "");
+    const liveSig = normalizeIdentitySignature(liveName, liveGenderCode, document.getElementById("birthDate").value || "", "unknown");
     const reportSig = normalizeIdentitySignature(currentReportData.name, currentReportData.genderCode, currentReportData.dateStr, currentReportData.hourVal);
     if (liveSig !== reportSig) return "Your inputs have changed. Please preview again before paying.";
     return "";
@@ -2718,7 +2680,7 @@
     const genderCode = document.getElementById("gender").value === "M" ? "M" : "F";
     const gender = genderCode === "M" ? "Male" : "Female";
     const dateStr = document.getElementById("birthDate").value;
-    const hourVal = document.getElementById("birthHour").value;
+    const hourVal = "unknown";
     const isHourUnknown = (hourVal === "unknown");
 
     if (rawNameValue === "" && !dateStr) {
@@ -4146,14 +4108,10 @@
     }
     const genderLabel = currentReportData.gender || (currentReportData.genderCode === "M" ? "Male" : "Female");
     const birthInfo = currentReportData.birthDisplay || currentReportData.dateStr;
-    document.getElementById("modalBuyerInfo").innerText =
-      "Applicant: " + currentReportData.name + " (" + genderLabel + " · " + birthInfo + " · " + currentReportData.hourText + ")";
-    document.getElementById("payModal").style.display = "flex";
     setupPayPalCheckout();
   }
 
   function closePayModal() {
-    document.getElementById("payModal").style.display = "none";
   }
 
   function unlockReportUI(shouldScrollTop) {
@@ -4219,15 +4177,18 @@
     setActionButtonLabel(false);
     syncCoreFlowHeading(false);
 
-    document.getElementById("previewBtn").addEventListener("click", runPreview);
+    document.getElementById("previewBtn").addEventListener("click", function () {
+      runPreview();
+      var pwEl = document.getElementById("paywallOverlay");
+      if (pwEl && pwEl.style.display === "block") setupPayPalCheckout();
+    });
     document.getElementById("openPayModalBtn").addEventListener("click", openPayModal);
-    document.getElementById("closePayModalBtn").addEventListener("click", closePayModal);
     document.getElementById("downloadPdfBtn").addEventListener("click", downloadCareerPdf);
     document.getElementById("openTermsBtn").addEventListener("click", function () { openPolicyModal("terms"); });
     document.getElementById("openPrivacyBtn").addEventListener("click", function () { openPolicyModal("privacy"); });
     document.getElementById("closePolicyModalBtn").addEventListener("click", closePolicyModal);
 
-    const relockControlIds = ["userName", "gender", "birthDate", "birthHour", "payConsentCheck"];
+    const relockControlIds = ["userName", "gender", "birthDate", "payConsentCheck"];
     const relockControls = [];
     relockControlIds.forEach(function (id) {
       const el = document.getElementById(id);
@@ -4275,7 +4236,6 @@
             document.getElementById("gender").value = savedReport.gender === "Male" ? "M" : "F";
           }
           if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
-          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
 
           renderReportToDOM(savedReport, true);
           document.getElementById("resultSection").style.display = "block";
