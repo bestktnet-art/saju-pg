@@ -168,10 +168,6 @@
         <input type="date" id="birthDate" value="1994-01-01">
       </div>
     </div>
-    <div class="field">
-      <label for="koPayPhone">휴대폰 번호</label>
-      <input type="tel" id="koPayPhone" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
-    </div>
     <div class="helper-note">※ 1~2월 초순(입춘·설날 전) 출생자는 명리 연도 기준으로 전년도 띠가 적용되며, 1994년 입춘 이후 출생자부터 개띠로 반영됩니다. 만 17세 미만(남녀 모두)은 사주 풀이가 제한됩니다.</div>
 
     <div class="error-banner" id="inputErrorBanner" role="alert"></div>
@@ -242,6 +238,10 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <p>19,900원 상세풀이에서는 연락 시기, 추천 문구, 피해야 할 행동까지 자세히 풀어드립니다.</p>
+        <div class="field" style="text-align:left;margin:14px 0 12px;">
+          <label for="koPayPhone">전화(결제 통지용)</label>
+          <input type="tel" id="koPayPhone" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
+        </div>
         <button type="button" class="btn-pay" id="openPayModalBtn">19,900원 결제하고 상세 풀이 보기</button>
       </div>
 

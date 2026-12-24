@@ -1374,7 +1374,7 @@
       }
       const script = document.createElement("script");
       script.id = "paypal-sdk-script";
-      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture";
+      script.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(clientId) + "&currency=" + encodeURIComponent(PAYPAL_CURRENCY) + "&intent=capture&locale=en_US";
       script.async = true;
       script.onload = function () {
         if (window.paypal && typeof window.paypal.Buttons === "function") resolve(window.paypal);
