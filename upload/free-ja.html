@@ -26,7 +26,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}</style></head
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p><p id="refundNote" style="margin:0 0 12px;color:#3b2a1a;font-size:16px;font-weight:700;line-height:1.6">お支払いが終わると、この画面でそのまま開きます。開かない場合は返金します。</p>
 <div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/ja/menu.html">詳しい鑑定をすべて見る</a></section>
-<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="ja/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">¥2,000の詳しい鑑定を見る</a><a href="start.html?country=ja" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">終了</a></section>
+<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../ja/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">¥2,000の詳しい鑑定を見る</a><a href="../start.html?country=ja" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">終了</a></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
 <script>
 var NATURE=["まっすぐ伸びる大きな木", "風にしなっても折れない草やつる", "広く照らす真昼の太陽", "近くの人を温めるろうそくの火", "どっしりと座る大きな山", "種を抱いて育てる畑の土", "硬く鍛えられた鉄", "光を受けて輝く宝石", "遠くまで流れる大きな川", "静かに染み込む露と泉"];
@@ -40,14 +40,14 @@ decision:'心はすでにどちらかへ傾いています。ただ、決断は�
 pet:'愛犬は飼い主の気分をそのまま読み取ります。決まった散歩と、いつも同じ穏やかな声が一番の安心です。気になる所があれば、先延ばしにせず見てあげてください。一緒にいる何でもない時間が、お互いの福です。',
 group:'集まりでは、中心を担う役割が自然です。ただ、全員の分まで背負うと疲れてしまいます。やることとやらないことを分けてください。真心が通じる一人か二人が、結局長く残ります。'};
 var _saved=null;
-var UPSELL_NOTES={"reunion": "¥2,000の詳しい鑑定では、連絡の時期、おすすめの文面、避けたい行動まで詳しくお伝えします。", "love": "¥2,000の詳しい鑑定では、ご縁が近づく時期、惹かれる相手の特徴、近づく時と待つ時まで詳しくお伝えします。", "money": "¥2,000の詳しい鑑定では、お金が貯まる仕組み、気をつけたい使い方、時期別の金運まで詳しくお伝えします。", "work": "¥2,000の詳しい鑑定では、転職の時期、上司・同僚との関係、認められる時期まで詳しくお伝えします。", "decision": "¥2,000の詳しい鑑定では、GO/STOPの結論、その理由、良い時期まで詳しくお伝えします。", "pet": "¥2,000の詳しい鑑定では、愛犬の性格、環境・遊びの工夫、飼い主さんとの相性まで詳しくお伝えします。", "group": "¥2,000の詳しい鑑定では、仲間の調和スコア、一人ひとりのスタイル、続けるための習慣まで詳しくお伝えします。"};var UPSELL_PATHS={"reunion": "ja/", "love": "love/ja/", "money": "wealth-ja.html", "work": "career-ja.html", "decision": "decision-ja.html", "pet": "pet/ja/", "group": "ja/group/"};function openDetail(){
+var UPSELL_NOTES={"reunion": "¥2,000の詳しい鑑定では、連絡の時期、おすすめの文面、避けたい行動まで詳しくお伝えします。", "love": "¥2,000の詳しい鑑定では、ご縁が近づく時期、惹かれる相手の特徴、近づく時と待つ時まで詳しくお伝えします。", "money": "¥2,000の詳しい鑑定では、お金が貯まる仕組み、気をつけたい使い方、時期別の金運まで詳しくお伝えします。", "work": "¥2,000の詳しい鑑定では、転職の時期、上司・同僚との関係、認められる時期まで詳しくお伝えします。", "decision": "¥2,000の詳しい鑑定では、GO/STOPの結論、その理由、良い時期まで詳しくお伝えします。", "pet": "¥2,000の詳しい鑑定では、愛犬の性格、環境・遊びの工夫、飼い主さんとの相性まで詳しくお伝えします。", "group": "¥2,000の詳しい鑑定では、仲間の調和スコア、一人ひとりのスタイル、続けるための習慣まで詳しくお伝えします。"};var UPSELL_PATHS={"reunion": "../ja/", "love": "../love/ja/", "money": "../wealth-ja.html", "work": "../career-ja.html", "decision": "../decision-ja.html", "pet": "../pet/ja/", "group": "../ja/group/"};function openDetail(){
  if(!_saved)return false;
  var d=_saved,body=document.getElementById('detailBody');body.innerHTML='';
  var lines=[d.name+'さんは、'+NATURE[d.stem]+'のような性質です。',LINES[d.concern][d.stem],DETAIL[d.concern]||''];
  if(d.age>=70)lines.push('長い年月を耐えてこられた時間そのものが、すでに大きな福です。無理をせず、体と心を先に大切にしてください。');
  else if(d.age>=50)lines.push('ここまで耐えてこられた時間は、無駄ではありません。急がなくても道は開きます。');
  lines.forEach(function(t){var p=document.createElement('p');p.textContent=t;body.appendChild(p);});
- document.getElementById('upsellNote').textContent=UPSELL_NOTES[d.concern]||"¥2,000の詳しい鑑定では、お悩みひとつを生年月日全体で詳しくお伝えします。";document.getElementById('upsellBtn').href=UPSELL_PATHS[d.concern]||'ja/menu.html';document.getElementById('detail').style.display='block';
+ document.getElementById('upsellNote').textContent=UPSELL_NOTES[d.concern]||"¥2,000の詳しい鑑定では、お悩みひとつを生年月日全体で詳しくお伝えします。";document.getElementById('upsellBtn').href=UPSELL_PATHS[d.concern]||'../ja/menu.html';document.getElementById('detail').style.display='block';
  document.getElementById('detail').scrollIntoView({behavior:'smooth'});
  return true;
 }
