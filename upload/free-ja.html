@@ -19,12 +19,13 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}</style></head
 <p style="margin:0 0 4px">正直でしっかりした性質です。謝ることは短く、言い訳なしで伝えると届きます。</p>
 <p style="margin:0">連絡が途絶えた人との糸は、まだ完全には切れていません。ただ、先にすがりつく形になると、相手はもっと離れてしまいます。短い挨拶を一度だけ。その後は待つことが答えです。相手の心が動くのは季節の変わり目ごろです。それまでに、ご自分の暮らしをしっかり整えておいてください。</p>
 </div>
+<p id="refundNote" style="margin:0 0 12px;color:#3b2a1a;font-size:16px;font-weight:700;line-height:1.6">お支払いが終わると、この画面でそのまま開きます。開かない場合は返金します。</p>
 <label for="name">名前（ニックネーム可）</label><input id="name" placeholder="例：はる" autocomplete="off">
 <label for="birth">生年月日（数字だけ）</label><div class="cal"><label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>新暦（陽暦）</span></label><label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>旧暦（陰暦）</span></label></div><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="例：19621101（1962111でも可）" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"><label id="leapWrap"><input type="checkbox" id="leap">閏月です</label>
 <label for="concern">今いちばん気になっていること</label><select id="concern"><option value="reunion">復縁</option><option value="love">恋愛</option><option value="money">金運</option><option value="work">仕事</option><option value="decision">決断</option><option value="pet">愛犬</option><option value="group">仲間運</option></select>
 <button type="button" onclick="show()">無料で一言を見る</button><p class="err" id="err"></p>
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
-<section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p><p id="refundNote" style="margin:0 0 12px;color:#3b2a1a;font-size:16px;font-weight:700;line-height:1.6">お支払いが終わると、この画面でそのまま開きます。開かない場合は返金します。</p>
+<section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p>
 <div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/ja/menu.html">詳しい鑑定をすべて見る</a></section>
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../ja/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">¥2,000の詳しい鑑定を見る</a><a href="../start.html?country=ja" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">終了</a></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
