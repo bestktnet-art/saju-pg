@@ -148,7 +148,7 @@
       </div>
     </div>
 
-    <div class="row-3">
+    <div class="row-2">
       <div class="field calendar-field">
         <label for="calendarType">양력 / 음력</label>
         <select id="calendarType">
@@ -160,24 +160,10 @@
         <label for="birthDate">생년월일</label>
         <input type="date" id="birthDate" value="1994-01-01">
       </div>
-      <div class="field">
-        <label for="birthHour">태어난 시</label>
-        <select id="birthHour">
-          <option value="unknown" selected>모름 (시간 미상)</option>
-          <option value="0">자시 (23:30~01:29)</option>
-          <option value="1">축시 (01:30~03:29)</option>
-          <option value="2">인시 (03:30~05:29)</option>
-          <option value="3">묘시 (05:30~07:29)</option>
-          <option value="4">진시 (07:30~09:29)</option>
-          <option value="5">사시 (09:30~11:29)</option>
-          <option value="6">오시 (11:30~13:29)</option>
-          <option value="7">미시 (13:30~15:29)</option>
-          <option value="8">신시 (15:30~17:29)</option>
-          <option value="9">유시 (17:30~19:29)</option>
-          <option value="10">술시 (19:30~21:29)</option>
-          <option value="11">해시 (21:30~23:29)</option>
-        </select>
-      </div>
+    </div>
+    <div class="field">
+      <label for="koPayPhone">휴대폰 번호</label>
+      <input type="tel" id="koPayPhone" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
     </div>
     <div class="helper-note">※ 입춘·설날 전 출생자는 명리 연도 기준 전년도 띠가 적용되며, 만 17세 미만(남녀 모두)은 풀이가 제한됩니다.</div>
 
@@ -1769,7 +1755,6 @@
     document.getElementById("gender").value = "F";
     document.getElementById("calendarType").value = "solar";
     document.getElementById("birthDate").value = "";
-    document.getElementById("birthHour").value = "unknown";
 
     applyLockedSummaryHints();
     clearDetailedDOM();
@@ -1916,7 +1901,7 @@
     const calendarType = document.getElementById("calendarType").value === "lunar" ? "lunar" : "solar";
     const calendarLabel = calendarType === "lunar" ? "음력" : "양력";
     const dateStr = document.getElementById("birthDate").value;
-    const hourVal = document.getElementById("birthHour").value;
+    const hourVal = "unknown";
     const isHourUnknown = (hourVal === "unknown");
 
     const previewValidationError = getNameValidationError(rawNameValue) || getSelectValidationError();
@@ -3328,7 +3313,7 @@
   }
 
   function openPayModal() {
-    /* [PAYAPP] 기존 테스트 결제 모달 대신 서버 결제(연락처 확인 → PayApp) 흐름을 엽니다. */
+    /* [PAYAPP] 팝업 없이 메인 화면의 입력값·휴대폰 번호를 확인한 뒤 PayApp 결제창으로 바로 이동합니다. */
     if (window.__koPayPrompt) window.__koPayPrompt();
   }
 
@@ -3437,7 +3422,7 @@
         selectMethod(el);
       });
     });
-    const relockControlIds = ["userName", "gender", "calendarType", "birthDate", "birthHour", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
+    const relockControlIds = ["userName", "gender", "calendarType", "birthDate", "cardIssuerSelect", "cardNumberInput", "cardExpiryInput", "cardPwInput", "easyPayProviderSelect", "easyPayPwInput", "virtualBankSelect", "cashReceiptType", "cashReceiptNumber", "cashPwInput", "payConsentCheck"];
     const relockControls = [];
     relockControlIds.forEach(function (id) {
       const el = document.getElementById(id);
@@ -3448,6 +3433,7 @@
         const allFormControls = document.querySelectorAll("input, select, textarea");
         for (let i = 0; i < allFormControls.length; i++) {
           const node = allFormControls[i];
+          if (node && node.id === "koPayPhone") continue;
           if (node && node.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(String(node.tagName).toUpperCase()) && relockControls.indexOf(node) === -1) {
             relockControls.push(node);
           }
@@ -3485,7 +3471,6 @@
           }
           if (savedReport.calendarType) document.getElementById("calendarType").value = savedReport.calendarType;
           if (savedReport.dateStr) document.getElementById("birthDate").value = savedReport.dateStr;
-          if (savedReport.hourVal) document.getElementById("birthHour").value = savedReport.hourVal;
 
           renderReportToDOM(savedReport, true);
           document.getElementById("resultSection").style.display = "block";
@@ -3502,7 +3487,7 @@
   /* [PAYAPP] 서버 결제 검증(__koPayVerifiedProduct) 후에만 입력 복원·열람을 합니다. */
   window.__koPay = {
     product: 'career',
-    fieldIds: ["userName", "gender", "calendarType", "birthDate", "birthHour"],
+    fieldIds: ["userName", "gender", "calendarType", "birthDate"],
     saveInput: function () {
       var out = {};
       for (var i = 0; i < this.fieldIds.length; i++) {
@@ -3608,123 +3593,18 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   }
   window.__koPayShowNotice = showNotice;
 
-  /* ── 연락처(결제완료 통지용) 모달 ───────────────────────────── */
-  var modal = null, phoneInput = null, errEl = null, submitBtn = null, submitting = false;
+  /* ── 한 화면 결제: 메인 화면의 휴대폰 번호를 확인해 PayApp 결제창으로 바로 이동 ── */
+  var submitting = false;
 
-  function buildModal() {
-    if (modal) return;
-    modal = document.createElement('div');
-    modal.id = 'koPayModal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:2147483647;box-sizing:border-box;';
-
-    var box = document.createElement('div');
-    box.style.cssText = 'background:#fff;color:#3b2a1a;border-radius:18px;padding:24px;max-width:420px;width:100%;box-sizing:border-box;font-family:system-ui,-apple-system,\'Noto Sans KR\',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.25);';
-
-    var title = document.createElement('h2');
-    title.textContent = '연락처 확인';
-    title.style.cssText = 'margin:0 0 8px;font-size:21px;';
-    box.appendChild(title);
-
-    var prod = document.createElement('p');
-    prod.textContent = PRODUCT_NAME + ' · ' + PRICE_TEXT;
-    prod.style.cssText = 'margin:0 0 16px;color:#7a6a58;line-height:1.5;';
-    box.appendChild(prod);
-
-    var label = document.createElement('label');
-    label.textContent = '연락처(결제완료 통지용)';
-    label.setAttribute('for', 'koPayPhone');
-    label.style.cssText = 'display:block;font-weight:700;margin:0 0 6px;';
-    box.appendChild(label);
-
-    phoneInput = document.createElement('input');
-    phoneInput.id = 'koPayPhone';
-    phoneInput.type = 'tel';
-    phoneInput.setAttribute('inputmode', 'numeric');
-    phoneInput.setAttribute('autocomplete', 'tel');
-    phoneInput.setAttribute('maxlength', '13');
-    phoneInput.setAttribute('placeholder', '010-1234-5678');
-    phoneInput.setAttribute('data-ko-pay-sensitive', '1');
-    phoneInput.style.cssText = 'width:100%;box-sizing:border-box;padding:14px;font-size:18px;border:1px solid #d8c9b4;border-radius:12px;color:#3b2a1a;';
-    box.appendChild(phoneInput);
-
-    var help = document.createElement('p');
-    help.textContent = '결제창에서 결제를 마치면 이 화면으로 자동으로 돌아옵니다. 연락처는 PayApp 결제 요청에만 쓰이며 저장하지 않습니다. 이메일은 받지 않습니다. 다음 화면에서 ‘전체동의’를 누르시고, 이메일 체크가 보이면 체크를 풀어 주세요.';
-    help.style.cssText = 'margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff7e6;font-size:15px;font-weight:600;color:#3b2a1a;line-height:1.65;';
-    box.appendChild(help);
-
-    errEl = document.createElement('p');
-    errEl.id = 'koPayError';
-    errEl.setAttribute('role', 'alert');
-    errEl.style.cssText = 'margin:12px 0 0;min-height:20px;color:#b3261e;font-size:14px;line-height:1.5;';
-    box.appendChild(errEl);
-
-    var actions = document.createElement('div');
-    actions.style.cssText = 'display:flex;gap:8px;margin-top:16px;';
-
-    var cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.id = 'koPayCancelBtn';
-    cancelBtn.textContent = '취소';
-    cancelBtn.style.cssText = 'flex:1;padding:14px;border-radius:12px;border:1px solid #d8c9b4;background:#fff;color:#3b2a1a;font-size:16px;font-weight:700;cursor:pointer;';
-    cancelBtn.addEventListener('click', closeModal);
-    actions.appendChild(cancelBtn);
-
-    submitBtn = document.createElement('button');
-    submitBtn.type = 'button';
-    submitBtn.id = 'koPaySubmitBtn';
-    submitBtn.textContent = '결제창 열기';
-    submitBtn.style.cssText = 'flex:2;padding:14px;border-radius:12px;border:0;background:#7a4a21;color:#fff;font-size:16px;font-weight:700;cursor:pointer;';
-    submitBtn.addEventListener('click', submitPhone);
-    actions.appendChild(submitBtn);
-
-    box.appendChild(actions);
-    modal.appendChild(box);
-    (document.body || document.documentElement).appendChild(modal);
-
-    phoneInput.addEventListener('keydown', function (event) {
-      if (event && event.key === 'Enter') {
-        if (event.preventDefault) event.preventDefault();
-        submitPhone();
-      }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event && event.key === 'Escape' && modal && modal.style.display === 'flex') closeModal();
-    });
-    modal.addEventListener('click', function (event) {
-      if (event && event.target === modal) closeModal();
-    });
+  function readPhoneDigits() {
+    var el = byId('koPayPhone');
+    return el ? String(el.value || '').replace(/[^0-9]/g, '') : '';
   }
 
-  function openModal() {
-    buildModal();
-    errEl.textContent = '';
-    modal.style.display = 'flex';
-    try { phoneInput.focus(); } catch (e) {}
-  }
-
-  function closeModal() {
-    if (!modal || submitting) return;
-    modal.style.display = 'none';
-    errEl.textContent = '';
-  }
-
-  function submitPhone() {
+  function submitPhone(digits) {
     if (submitting) return;
-    if (isPlaceholder()) {
-      errEl.textContent = '결제 서버 주소(PAYAPP_API_BASE)가 아직 설정되지 않았습니다.';
-      return;
-    }
-    var digits = String(phoneInput.value || '').replace(/[^0-9]/g, '');
-    if (!/^01[016789][0-9]{7,8}$/.test(digits)) {
-      errEl.textContent = '연락처(결제완료 통지용)를 다시 확인해 주세요. 예: 010-1234-5678';
-      return;
-    }
     submitting = true;
-    submitBtn.disabled = true;
-    submitBtn.textContent = '결제창 여는 중…';
-    errEl.textContent = '';
+    showNotice('결제창을 여는 중입니다…', false);
     fetch(apiUrl('/api/pay/create'), {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -3743,14 +3623,13 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
         }
         var payurl = String(data.payurl);
         if (!/^https?:\/\//i.test(payurl)) throw new Error('결제 주소가 올바르지 않습니다.');
-        phoneInput.value = '';
+        var phoneEl = byId('koPayPhone');
+        if (phoneEl) phoneEl.value = '';
         window.location.href = payurl;
       })
       .catch(function (error) {
         submitting = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = '결제창 열기';
-        errEl.textContent = (error && error.message) ? error.message : '결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        showNotice((error && error.message) ? error.message : '결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
       });
   }
 
@@ -3776,6 +3655,11 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   }
 
   window.__koPayPrompt = function () {
+    if (submitting) return false;
+    if (isPlaceholder()) {
+      showNotice('결제 서버 주소(PAYAPP_API_BASE)가 아직 설정되지 않았습니다.', true);
+      return false;
+    }
     if (MODE === 'detail') {
       var pv = byId('previewBtn');
       if (pv) pv.click();
@@ -3791,8 +3675,20 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
         return false;
       }
     }
+    var phoneEl = byId('koPayPhone');
+    var digits = readPhoneDigits();
+    if (!/^01[016789][0-9]{7,8}$/.test(digits)) {
+      showNotice('휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678', true);
+      if (phoneEl) {
+        try {
+          phoneEl.focus();
+          if (phoneEl.scrollIntoView) phoneEl.scrollIntoView({behavior: 'smooth', block: 'center'});
+        } catch (e) {}
+      }
+      return false;
+    }
     saveCurrentInput();
-    openModal();
+    submitPhone(digits);
     return true;
   };
 
