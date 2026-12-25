@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>無料ひとこと鑑定</title>
 <script src="https://www.paypal.com/sdk/js?client-id=BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E&currency=JPY&locale=ja_JP"></script>
-<style>body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}label{display:block;font-weight:700;margin:14px 0 6px}input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}#result .who{font-weight:700;font-size:18px}#result .line{font-size:19px;margin:10px 0}#pay{display:none;margin-top:18px}#pay p{color:#7a6a58;line-height:1.6;font-size:15px}#pay a.menu{display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px}.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}.cal{display:flex;gap:8px;margin:6px 0}
+<style>body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}label{display:block;font-weight:700;margin:14px 0 6px}input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}#result .who{font-weight:700;font-size:18px}#result .line{font-size:19px;margin:10px 0}#pay{display:none;margin-top:18px}#pay p{color:#7a6a58;line-height:1.6;font-size:15px}#pay a.exit{display:block;text-align:center;background:#4b5563;color:#fff;padding:18px 12px;min-height:56px;box-sizing:border-box;border-radius:14px;text-decoration:none;font-weight:800;font-size:19px;margin-top:12px}.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}.cal{display:flex;gap:8px;margin:6px 0}
 .cal label{flex:1;margin:0}
 .cal input{position:absolute;opacity:0;width:auto}
 .cal span{display:block;text-align:center;padding:13px;border:1px solid #d8c9b4;border-radius:12px;font-size:17px;background:#fff}
@@ -18,7 +18,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <button type="button" onclick="show()">無料で一言を見る</button><p class="err" id="err"></p>
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p>
-<div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/ja/menu.html">詳しい鑑定をすべて見る</a></section>
+<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="start.html?country=ja">終了</a></section>
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
 <script>
@@ -33,6 +33,14 @@ decision:'心はすでにどちらかへ傾いています。ただ、決断は�
 pet:'愛犬は飼い主の気分をそのまま読み取ります。決まった散歩と、いつも同じ穏やかな声が一番の安心です。気になる所があれば、先延ばしにせず見てあげてください。一緒にいる何でもない時間が、お互いの福です。',
 group:'集まりでは、中心を担う役割が自然です。ただ、全員の分まで背負うと疲れてしまいます。やることとやらないことを分けてください。真心が通じる一人か二人が、結局長く残ります。'};
 var _saved=null;
+var PAYTRY_KEY='sajuPayTry';
+function payStartUrl(){return (location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ja';}
+function leaveToStart(){try{window.location.replace(payStartUrl());}catch(e){}}
+function markPayTry(){try{sessionStorage.setItem(PAYTRY_KEY,'1');}catch(e){}}
+function clearPayTry(){try{sessionStorage.removeItem(PAYTRY_KEY);}catch(e){}}
+function hasPayTry(){try{return sessionStorage.getItem(PAYTRY_KEY)==='1';}catch(e){return false;}}
+function onPayReturn(){var q=new URLSearchParams(location.search);if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;if(hasPayTry()){clearPayTry();leaveToStart();}}
+if(window.addEventListener){window.addEventListener('pageshow',function(e){if(e&&e.persisted)onPayReturn();});window.addEventListener('popstate',onPayReturn);}
 function openDetail(){
  if(!_saved||!LINES[_saved.concern])return false;
  var d=_saved,body=document.getElementById('detailBody');body.innerHTML='';
@@ -114,14 +122,14 @@ function show(){
  document.getElementById('decisionNote').textContent=concern==='decision'?"決断の詳しい鑑定では、家、投資、離婚、学校など、今迷っていることを GO / STOP でご相談いただけます。":'';
  document.getElementById('result').style.display='block';
  document.getElementById('pay').style.display='block';
- if(!window._pp){window._pp=1;paypal.Buttons({createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:'990'},description:"ひとこと鑑定"}]}),onApprove:(data,actions)=>actions.order.capture().then(()=>{document.getElementById('done').textContent=openDetail()?"ありがとうございます。":"生年月日を入れて、無料の一言をもう一度見てください。";})}).render('#pp');}
+ if(!window._pp){window._pp=1;paypal.Buttons({createOrder:(data,actions)=>{markPayTry();return actions.order.create({purchase_units:[{amount:{value:'990'},description:"ひとこと鑑定"}]});},onApprove:(data,actions)=>{clearPayTry();return actions.order.capture().then(()=>{document.getElementById('done').textContent=openDetail()?"ありがとうございます。":"生年月日を入れて、無料の一言をもう一度見てください。";});},onCancel:()=>{clearPayTry();leaveToStart();}}).render('#pp');}
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 </script><script>
 (function(){
   var q=new URLSearchParams(location.search);
   var c=q.get('concern');if(c==='mind')c='decision';
-  if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
+  if(c&&LINES[c]){document.getElementById('concern').value=c;if(hasPayTry()){clearPayTry();leaveToStart();}return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
   location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ja');
 })();

@@ -15,7 +15,7 @@ button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cu
 #result .line{font-size:19px;margin:10px 0}
 #pay{display:none;margin-top:18px}
 #pay a{display:block;text-align:center;background:#222;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px}
-#pay .menu{background:#fff;color:#7a4a21;border:1px solid #7a4a21;margin-top:10px}
+#pay .exit{display:block;text-align:center;background:#4b5563;color:#fff;font-size:19px;font-weight:800;min-height:56px;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:12px;box-sizing:border-box}
 #pay p{color:#7a6a58;line-height:1.6;font-size:15px}
 .err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}
 .cal{display:flex;gap:8px;margin:6px 0}
@@ -60,7 +60,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <input id="koPayPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
 </div>
 <a href="#" id="freePayBtn" role="button">한줄운세 4,900원 결제하기</a>
-<a class="menu" href="https://bestktnet-art.github.io/saju-pg/ko-menu/ko/menu.html">자세한 풀이 전체 보기</a>
+<a class="exit" id="freeExitBtn" href="start.html?country=ko" role="button">종료</a>
 </section>
 
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
@@ -69,7 +69,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 
 <p id="detailCtaNote" style="margin:24px 0 0;font-size:16px">19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.</p>
 <a id="detailCta" href="ko-menu/ko/menu.html" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
-<a href="start.html" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="start.html?country=ko" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
 </main>
@@ -345,6 +345,25 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   var INPUT_KEY = 'sajuInput_' + PRODUCT_ID;
   var PAYCHECK_KEY = 'sajuPayCheck_' + PRODUCT_ID;
 
+  /* 결제 취소·닫기 뒤 자동 재오픈 차단: PayApp으로 떠날 때 표시를 남기고, 확정 결제 없이 이 화면에 돌아오면
+     결제창을 다시 열지 않고 운세 종류 화면(start.html?country=ko)으로 보낸다. 결제창은 결제 버튼 클릭 때만 열린다. */
+  var PAYTRY_KEY = 'sajuPayTry_' + PRODUCT_ID;
+  function startUrl() { return (location.pathname.indexOf('/upload/') >= 0 ? '../' : '') + 'start.html?country=ko'; }
+  function leaveToStart() { try { window.location.replace(startUrl()); } catch (e) {} }
+  function markPayTry() { try { sessionStorage.setItem(PAYTRY_KEY, '1'); } catch (e) {} }
+  function clearPayTry() { try { sessionStorage.removeItem(PAYTRY_KEY); } catch (e) {} }
+  function hasPayTry() { try { return sessionStorage.getItem(PAYTRY_KEY) === '1'; } catch (e) { return false; } }
+  function onPayReturn() {
+    if (window.__koPayVerifiedProduct === PRODUCT_ID) return;
+    var q = getQuery();
+    if (q.order || q.paid === '1') return;
+    if (hasPayTry()) { clearPayTry(); leaveToStart(); }
+  }
+  if (window.addEventListener) {
+    window.addEventListener('pageshow', function (event) { if (event && event.persisted) onPayReturn(); });
+    window.addEventListener('popstate', onPayReturn);
+  }
+
   function byId(id) { return document.getElementById(id); }
   function isPlaceholder() { return String(PAYAPP_API_BASE).indexOf('YOUR-WORKER') !== -1; }
   function apiUrl(path) { return String(PAYAPP_API_BASE).replace(/\/+$/, '') + path; }
@@ -430,6 +449,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
         if (!/^https?:\/\//i.test(payurl)) throw new Error('결제 주소가 올바르지 않습니다.');
         var phoneEl = byId('koPayPhone');
         if (phoneEl) phoneEl.value = '';
+        markPayTry();
         window.location.href = payurl;
       })
       .catch(function (error) {
@@ -568,6 +588,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
               return true;
             }
             window.__koPayVerifiedProduct = PRODUCT_ID;
+            clearPayTry();
             try { sessionStorage.setItem(PAYCHECK_KEY, JSON.stringify({order: params.order, token: params.token || '', sig: params.sig || ''})); } catch (e) {}
             scrubUrl();
             var opened = false;
@@ -577,7 +598,8 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
             return true;
           }
           if (data.status === 'canceled' || data.status === 'refunded' || data.status === 'partially_refunded' || data.status === 'failed') {
-            showNotice('결제가 완료되지 않았거나 취소되었습니다.', true);
+            clearPayTry();
+            leaveToStart();
             return true;
           }
           if (tries < 10) return false;
@@ -602,6 +624,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     var token = q.token || '';
     var sig = q.sig || '';
     if (!order || (!token && !sig)) {
+      if (hasPayTry()) { clearPayTry(); leaveToStart(); return; }
       /* 주소에 결제 확인 정보가 없으면, 직전에 이 페이지에서 서버 검증을 마친 같은 상품 주문이 있는지 다시 확인한다. */
       var stored = null;
       try { stored = JSON.parse(sessionStorage.getItem(PAYCHECK_KEY) || 'null'); } catch (e) {}
