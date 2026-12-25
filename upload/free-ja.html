@@ -20,8 +20,8 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p>
 <p class="priceLabel">詳しいひとこと鑑定 · ¥990（税込）</p>
-<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="../start.html?country=ja&v=20261226e">終了</a></section>
-<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../ja/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">¥2,000の詳しい鑑定を見る</a><a href="../start.html?country=ja&v=20261226e" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">終了</a></section>
+<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="../start.html?country=ja&v=20261226f">終了</a></section>
+<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../ja/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">¥2,000の詳しい鑑定を見る</a><a href="../start.html?country=ja&v=20261226f" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">終了</a></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
 <script>
 var NATURE=["まっすぐ伸びる大きな木", "風にしなっても折れない草やつる", "広く照らす真昼の太陽", "近くの人を温めるろうそくの火", "どっしりと座る大きな山", "種を抱いて育てる畑の土", "硬く鍛えられた鉄", "光を受けて輝く宝石", "遠くまで流れる大きな川", "静かに染み込む露と泉"];
@@ -36,16 +36,18 @@ pet:'愛犬は飼い主の気分をそのまま読み取ります。決まった
 group:'集まりでは、中心を担う役割が自然です。ただ、全員の分まで背負うと疲れてしまいます。やることとやらないことを分けてください。真心が通じる一人か二人が、結局長く残ります。'};
 var _saved=null;
 var PAYTRY_KEY='sajuPayTry';
-var START_VERSION='20261226e';
+var START_VERSION='20261226f';
 /* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다 (sajuFree* 본인 입력값은 예외). */
 var PAY_KEY_RE=/pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
 var PAY_EXPLICIT=['sajuPayTry','sajuPaid','sajuPendingOrder','saju_pending_order','saju_verified_payment','lastPay'];
+/* PayPal SDK 가 같은 도메인 localStorage 에 스스로 쓰는 키(__paypal..._storage__)는 우리 결제 대기 상태가 아니다. */
+var PAY_SDK_KEY_RE=/^__paypal/i;
 function payStartUrl(){return (location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ja&v='+START_VERSION;}
 var __leavingToStart=false;function leaveToStart(){if(__leavingToStart)return;__leavingToStart=true;try{window.location.replace(payStartUrl());}catch(e){}}
 function markPayTry(){try{sessionStorage.setItem(PAYTRY_KEY,'1');}catch(e){}}
 function clearPayTry(){try{sessionStorage.removeItem(PAYTRY_KEY);}catch(e){}}
 function clearAllPayState(){
-  function purge(store){try{var names=[];for(var i=0;i<store.length;i++){var k=store.key(i);if(k)names.push(k);}for(var a=0;a<PAY_EXPLICIT.length;a++){try{store.removeItem(PAY_EXPLICIT[a]);}catch(e){}}for(var j=0;j<names.length;j++){var n=names[j];if(!n)continue;if(n==='sajuFree'||n.indexOf('sajuFree')===0)continue;if(PAY_KEY_RE.test(n)){try{store.removeItem(n);}catch(e){}}}}catch(e){}}
+  function purge(store){try{var names=[];for(var i=0;i<store.length;i++){var k=store.key(i);if(k)names.push(k);}for(var a=0;a<PAY_EXPLICIT.length;a++){try{store.removeItem(PAY_EXPLICIT[a]);}catch(e){}}for(var j=0;j<names.length;j++){var n=names[j];if(!n)continue;if(n==='sajuFree'||n.indexOf('sajuFree')===0||PAY_SDK_KEY_RE.test(n))continue;if(PAY_KEY_RE.test(n)){try{store.removeItem(n);}catch(e){}}}}catch(e){}}
   clearPayTry();
   try{purge(sessionStorage);}catch(e){}
   try{purge(localStorage);}catch(e){}
@@ -53,7 +55,7 @@ function clearAllPayState(){
 }
 window.clearAllPayState=clearAllPayState;
 function clearPayFlags(){clearAllPayState();}
-function hasPendingPayState(){function scan(store){try{for(var i=0;i<store.length;i++){var k=store.key(i);if(!k)continue;if(k==='sajuFree'||k.indexOf('sajuFree')===0)continue;if(PAY_KEY_RE.test(k))return true;}}catch(e){}return false;}return scan(sessionStorage)||scan(localStorage);}
+function hasPendingPayState(){function scan(store){try{for(var i=0;i<store.length;i++){var k=store.key(i);if(!k)continue;if(k==='sajuFree'||k.indexOf('sajuFree')===0||PAY_SDK_KEY_RE.test(k))continue;if(PAY_KEY_RE.test(k))return true;}}catch(e){}return false;}return scan(sessionStorage)||scan(localStorage);}
 function hasPayTry(){try{if(sessionStorage.getItem(PAYTRY_KEY)==='1')return true;if(localStorage.getItem(PAYTRY_KEY)==='1')return true;}catch(e){}return hasPendingPayState();}
 /* 정상 결제 복귀가 아니면 항상 결제 대기 상태를 지운다. 잔존 플래그·pageshow(persisted)·popstate 는 지운 뒤 start 로 보낸다. */
 function onPayReturn(kind){var q=new URLSearchParams(location.search);if(q.get('order')&&(q.get('token')||q.get('sig')))return;if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;var had=hasPendingPayState();clearAllPayState();if(had||kind==='pageshow-persisted'||kind==='popstate')leaveToStart();}
@@ -149,6 +151,6 @@ function show(){
   var c=q.get('concern');if(c==='mind')c='decision';
   if(c&&LINES[c]){document.getElementById('concern').value=c;var __p=hasPendingPayState();clearAllPayState();if(__p){leaveToStart();}return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ja&v=20261226e');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ja&v=20261226f');
 })();
 </script></body></html>
