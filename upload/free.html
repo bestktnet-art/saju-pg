@@ -20,6 +20,10 @@ button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cu
 #pay a{display:block;text-align:center;background:#222;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:17px}
 #pay .exit{display:block;text-align:center;background:#4b5563;color:#fff;font-size:19px;font-weight:800;min-height:56px;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:12px;box-sizing:border-box}
 #pay p{color:#7a6a58;line-height:1.6;font-size:15px}
+#koPayExtBox{display:none;margin-top:16px;padding:16px;border:2px solid #7a4a21;border-radius:16px;background:#fff8ea;text-align:center}
+#koPayExtBox p{margin:0 0 12px;color:#3b2a1a;font-size:17px;font-weight:700;line-height:1.55}
+#koPayExtBox a.ext{display:block;text-align:center;background:#7a4a21;color:#fff;padding:18px 12px;border-radius:14px;text-decoration:none;font-weight:800;font-size:20px;min-height:56px;box-sizing:border-box}
+#koPayExtBox a.chrome{display:none;text-align:center;background:#284679;color:#fff;padding:16px 12px;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px;margin-top:12px;min-height:52px;box-sizing:border-box}
 .err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}
 .cal{display:flex;gap:8px;margin:6px 0}
 .cal label{flex:1;margin:0}
@@ -63,7 +67,12 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <input id="koPayPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
 </div>
 <a href="#" id="freePayBtn" role="button">한줄운세 4,900원 결제하기</a>
-<a class="exit" id="freeExitBtn" href="../start.html?country=ko&v=20261226c" role="button">종료</a>
+<div id="koPayExtBox" role="region" aria-live="polite">
+<p>결제창이 새 창으로 열립니다.<br>안 열리면 아래 <b>결제창 열기</b> 버튼을 눌러 주세요.</p>
+<a class="ext" id="koPayExtLink" href="#" target="_blank" rel="noopener noreferrer" role="button">결제창 열기</a>
+<a class="chrome" id="koPayChromeLink" href="#" role="button">외부 브라우저(Chrome)로 열기</a>
+</div>
+<a class="exit" id="freeExitBtn" href="../start.html?country=ko&v=20261226d" role="button">종료</a>
 </section>
 
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
@@ -72,7 +81,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 
 <p id="detailCtaNote" style="margin:24px 0 0;font-size:16px">19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.</p>
 <a id="detailCta" href="../ko-menu/ko/menu.html" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
-<a href="../start.html?country=ko&v=20261226c" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="../start.html?country=ko&v=20261226d" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
 </main>
@@ -333,7 +342,7 @@ function restoreAndOpen(clearPaidFlag){
   var c=q.get('concern');if(c==='mind')c='decision';
   if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261226c');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261226d');
 })();
 </script><script>
 const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
@@ -351,7 +360,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   /* 결제 취소·닫기 뒤 자동 재오픈 차단: PayApp으로 떠날 때 표시를 남기고, 확정 결제 없이 이 화면에 돌아오면
      결제창을 다시 열지 않고 운세 종류 화면(start.html?country=ko)으로 보낸다. 결제창은 결제 버튼 클릭 때만 열린다. */
   var PAYTRY_KEY = 'sajuPayTry_' + PRODUCT_ID;
-  var START_VERSION = '20261226c';
+  var START_VERSION = '20261226d';
   /* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다.
      sajuFree*(본인 입력값)와 서버가 paid로 확인해 준 뒤의 결제 확인 기록(PAYCHECK_KEY)만 예외다. */
   var PAY_KEY_RE = /pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
@@ -525,6 +534,57 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     return el ? String(el.value || '').replace(/[^0-9]/g, '') : '';
   }
 
+  /* ── 인스타그램 인앱 브라우저(IAB): 현재 탭을 PayApp 주소로 덮어쓰지 않는다 ──
+     인스타 IAB 는 탭 URL 이 PayApp 주소로 바뀌면 그 주소를 탭 메모리에 붙잡아 두고
+     프로필의 「무료한줄보기」를 다시 눌렀을 때 start.html 대신 PayApp 주소를 재오픈한다.
+     그래서 IAB 에서는 현재 탭을 바꾸지 않고 window.open 새 창 → 안 되면 화면의
+     [결제창 열기](target=_blank) / [외부 브라우저(Chrome)로 열기](intent://) 로만 연다. */
+  function uaText() { try { return String((navigator && navigator.userAgent) || ''); } catch (e) { return ''; } }
+  function isInstagramIAB() { return /\bInstagram\b/i.test(uaText()); }
+  function isAndroidUA() { return /Android/i.test(uaText()); }
+  function currentPageUrl() {
+    var href = '';
+    try { href = String((location && location.href) || ''); } catch (e) {}
+    if (/^https?:\/\//i.test(href)) return href;
+    var p = '', q = '';
+    try { p = String((location && location.pathname) || ''); } catch (e) {}
+    try { q = String((location && location.search) || ''); } catch (e) {}
+    return 'https://bestktnet-art.github.io' + p + q;
+  }
+  function buildChromeIntentUrl(payurl) {
+    /* intent://<host+path>#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=<현재 페이지>;end
+       Chrome 이 없거나 실패하면 현재 페이지(free.html)로 떨어지게 해 PayApp 주소가 현재 탭에 남지 않는다. */
+    var m = /^(https?):\/\/([^\/?#]+)([^#]*)/i.exec(String(payurl));
+    if (!m) return '';
+    var scheme = m[1].toLowerCase();
+    return 'intent://' + m[2] + (m[3] || '') + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(currentPageUrl()) + ';end';
+  }
+  function showExtOpenBox(payurl) {
+    var box = byId('koPayExtBox');
+    var ext = byId('koPayExtLink');
+    if (ext) {
+      try { ext.href = payurl; } catch (e) {}
+      ext.setAttribute('href', payurl);
+      ext.setAttribute('target', '_blank');
+      ext.setAttribute('rel', 'noopener noreferrer');
+    }
+    var ch = byId('koPayChromeLink');
+    if (ch) {
+      var intent = isAndroidUA() ? buildChromeIntentUrl(payurl) : '';
+      if (intent) {
+        try { ch.href = intent; } catch (e) {}
+        ch.setAttribute('href', intent);
+        ch.style.display = 'block';
+      } else {
+        ch.style.display = 'none';
+      }
+    }
+    if (box) {
+      box.style.display = 'block';
+      try { if (box.scrollIntoView) box.scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (e) {}
+    }
+  }
+
   function submitPhone(digits) {
     if (submitting) return;
     submitting = true;
@@ -550,7 +610,16 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
         var phoneEl = byId('koPayPhone');
         if (phoneEl) phoneEl.value = '';
         markPayTry();
-        /* 히스토리에서 이 화면(free.html)을 payurl 로 교체한다 — PayApp 왼쪽 위 X/뒤로가기 시
+        if (isInstagramIAB()) {
+          /* 인스타 인앱 브라우저: 현재 탭은 free.html 그대로 둔 채 새 창/외부 브라우저로만 결제창을 연다.
+             (location.replace(payurl) 금지 — 탭 URL 이 PayApp 주소가 되면 인스타가 그 탭을 재오픈한다) */
+          if (noticeEl) noticeEl.style.display = 'none';
+          try { window.open(payurl, '_blank', 'noopener,noreferrer'); } catch (e) {}
+          showExtOpenBox(payurl);
+          /* 결제 버튼은 잠근 상태로 둔다(중복 주문 방지). 다시 열기는 결제 버튼 아래 패널 버튼으로. */
+          return;
+        }
+        /* 일반 브라우저: 히스토리에서 이 화면(free.html)을 payurl 로 교체한다 — PayApp 왼쪽 위 X/뒤로가기 시
            free.html(결제 버튼)이 아니라 그 이전 화면(start.html?country=ko)으로 바로 돌아간다. */
         window.location.replace(payurl);
       })

@@ -12,8 +12,8 @@
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>That is where the free line ends. The one-line reading, looking at your whole birth date and going deeper into one concern, is $4.90. When your payment is complete, your detailed one-line reading opens right here on this screen.</p>
 <p class="priceLabel">Detailed one-line reading · $4.90</p>
-<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="../start.html?country=en&v=20261226c">Exit</a></section>
-<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">Your Detailed One-Line Reading</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../USA/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">See the $20 detailed reading</a><a href="../start.html?country=en&v=20261226c" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">Close</a></section>
+<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="../start.html?country=en&v=20261226d">Exit</a></section>
+<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">Your Detailed One-Line Reading</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../USA/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">See the $20 detailed reading</a><a href="../start.html?country=en&v=20261226d" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">Close</a></section>
 <small>A reading for reference, based on traditional myeongri. It does not replace medical, legal or investment judgment. Ages 17 and over only.</small></main>
 <script>
 var NATURE=["a tall tree growing straight", "grass and vines that bend but never break", "the midday sun, shining wide", "a candle that warms the people close to you", "a great mountain, steady in its place", "field soil that holds and grows seeds", "iron, hardened and true", "a jewel that catches the light", "a wide river flowing far", "dew and spring water, quietly soaking in"];
@@ -28,7 +28,7 @@ pet:'Your dog reads your mood exactly as it is. A regular walk and the same calm
 group:'In a group, holding the center comes naturally to you. But carrying everyone\'s share will wear you out. Divide what you will do from what you will not. In the end, the one or two people whose hearts truly meet yours are the ones who stay.'};
 var _saved=null;
 var PAYTRY_KEY='sajuPayTry';
-var START_VERSION='20261226c';
+var START_VERSION='20261226d';
 /* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다 (sajuFree* 본인 입력값은 예외). */
 var PAY_KEY_RE=/pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
 var PAY_EXPLICIT=['sajuPayTry','sajuPaid','sajuPendingOrder','saju_pending_order','saju_verified_payment','lastPay'];
@@ -94,6 +94,6 @@ function show(){
   var c=q.get('concern');if(c==='mind')c='decision';
   if(c&&LINES[c]){document.getElementById('concern').value=c;var __p=hasPendingPayState();clearAllPayState();if(__p){leaveToStart();}return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=en&v=20261226c');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=en&v=20261226d');
 })();
 </script></body></html>
