@@ -65,9 +65,9 @@
 <script>
   // 나라 분리: 한 번에 한 나라만 보인다. 주소 ?country=ko/ja/en 이 우선, 없으면 기기 언어.
   var TEXT = {
-    ko: {title:'사주이모', sub:'그랜드 오픈이라 <b>한줄은 무료</b>입니다.<br>생년월일 넣고 무료 한줄이 바로 떠요.', note:'한줄만 무료입니다. 상세 풀이는 유료입니다.<br>17세 이상만 보세요.'},
-    ja: {title:'サジュイモ', sub:'グランドオープンにつき<b>ひとことは無料</b>です。<br>生年月日を入れると、無料のひとことがすぐ出ます。', note:'無料はひとことだけです。詳しい鑑定は有料です。<br>17歳以上の方のみご利用いただけます。'},
-    en: {title:'Saju Imo', sub:'Grand opening — <b>your one line is free</b>.<br>Enter your date of birth and see it right away.', note:'Only the one line is free. Detailed readings are paid.<br>Ages 17 and over only.'}
+    ko: {title:'사주이모', docTitle:'사주이모 — 무료 한줄부터', sub:'그랜드 오픈이라 <b>한줄은 무료</b>입니다.<br>생년월일 넣고 무료 한줄이 바로 떠요.', note:'한줄만 무료입니다. 상세 풀이는 유료입니다.<br>17세 이상만 보세요.'},
+    ja: {title:'サジュイモ', docTitle:'四柱イモ｜無料ひとこと鑑定', sub:'グランドオープンにつき<b>ひとことは無料</b>です。<br>生年月日を入れると、無料のひとことがすぐ出ます。', note:'無料はひとことだけです。詳しい鑑定は有料です。<br>17歳以上の方のみご利用いただけます。'},
+    en: {title:'Saju Imo', docTitle:'Korean Fortune｜Free One-Line Reading', sub:'Grand opening — <b>your one line is free</b>.<br>Enter your date of birth and see it right away.', note:'Only the one line is free. Detailed readings are paid.<br>Ages 17 and over only.'}
   };
   var q = new URLSearchParams(location.search).get('country');
   var l = (navigator.language || 'ko').slice(0,2);
@@ -80,6 +80,7 @@
   document.getElementById('sub').innerHTML = TEXT[id].sub;
   document.getElementById('note').innerHTML = TEXT[id].note;
   document.documentElement.lang = id;
+  document.title = TEXT[id].docTitle;
 </script>
 </body>
 </html>

@@ -11,6 +11,7 @@
 #leapWrap input{width:auto;margin-right:8px}
 #conv{color:#7a6a58;font-size:15px}
 small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
+#pay p.priceLabel{margin:6px 0 12px;padding:12px 10px;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:12px;text-align:center;font-size:24px;font-weight:800;color:#7a4a21;line-height:1.35}
 </style></head>
 <body><main><label for="name">名前（ニックネーム可）</label><input id="name" placeholder="例：はる" autocomplete="off">
 <label for="birth">生年月日（数字だけ）</label><div class="cal"><label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>新暦（陽暦）</span></label><label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>旧暦（陰暦）</span></label></div><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="YYYYMMDD" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"><label id="leapWrap"><input type="checkbox" id="leap">閏月です</label>
@@ -18,6 +19,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <button type="button" onclick="show()">無料で一言を見る</button><p class="err" id="err"></p>
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p>
+<p class="priceLabel">詳しいひとこと鑑定 · ¥990（税込）</p>
 <div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="start.html?country=ja">終了</a></section>
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">詳しいひとこと鑑定</div><div id="detailBody"></div></section>
 <small>伝統的な命理をもとにした、参考のための鑑定です。医療・法律・投資の判断に代わるものではありません。17歳以上の方のみご利用いただけます。</small></main>
