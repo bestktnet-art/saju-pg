@@ -7,8 +7,6 @@
 <style>
 body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}
 main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}
-h1{font-size:26px;margin:0 0 6px}
-.sub{color:#7a6a58;margin:0 0 18px;line-height:1.5}
 label{display:block;font-weight:700;margin:14px 0 6px}
 input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}
 button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}
@@ -29,29 +27,10 @@ button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cu
 #leapWrap input{width:auto;margin-right:8px}
 #conv{color:#7a6a58;font-size:15px}
 small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
-
-#inputDetails{margin:6px 0 4px}
-#inputDetails>summary{cursor:pointer;font-weight:700;color:#7a4a21;padding:12px 14px;border:1px solid #d8c9b4;border-radius:12px;background:#fbf4e8;list-style:none}
-#inputDetails>summary::-webkit-details-marker{display:none}
-#inputDetails>summary::after{content:" ▾";float:right;opacity:.7}
-#inputDetails[open]>summary{margin-bottom:12px}
 </style>
 </head>
 <body>
 <main>
-<h1>무료 한줄운세</h1>
-<p class="sub">태어난 날의 기운으로, 지금 고민에 닿는 한 줄을 먼저 보여드립니다.</p>
-
-<div id="samplePreview" style="background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:16px 18px;margin:0 0 18px;line-height:1.7;font-size:15px">
-<p style="margin:0 0 6px;font-weight:700;color:#7a4a21">상세 한줄풀이 예시</p>
-<p style="margin:0 0 8px;font-size:13px;color:#7a6a58">예: 하늘님 · 1990년 5월 15일 · 재회를 고르시면 이 세 줄이 나옵니다.</p>
-<p style="margin:0 0 4px">하늘님은 단단하게 벼려진 무쇠 같은 경금의 결이에요.</p>
-<p style="margin:0 0 4px">솔직하고 단단한 결이에요. 사과할 건 짧게, 변명은 빼고 전하면 닿아요.</p>
-<p style="margin:0">연락이 끊긴 사람과의 실은 아직 완전히 끊어지지 않았어요. 다만 먼저 매달리는 모양이 되면 상대는 더 멀어집니다. 짧은 안부 한 번, 그 뒤에는 기다림이 답이에요. 상대의 마음이 움직이는 때는 계절이 바뀌는 무렵이니, 그때까지 내 생활을 단단히 세워두세요.</p>
-</div>
-<p id="refundNote" style="margin:0 0 12px;color:#3b2a1a;font-size:16px;font-weight:700;line-height:1.6">결제하면 이 화면에서 바로 열립니다. 안 열리면 환불합니다.</p>
-<details id="inputDetails" open>
-<summary id="inputDetailsSummary">입력/고민 다시 선택</summary>
 <label for="name">이름 (닉네임 가능)</label>
 <input id="name" placeholder="예: 봄이" autocomplete="off">
 
@@ -62,14 +41,10 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 </div>
 <input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="YYYYMMDD" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)">
 <label id="leapWrap"><input type="checkbox" id="leap">윤달이에요</label>
-<label for="concern">지금 제일 마음에 걸리는 것</label>
-<select id="concern">
-<option value="reunion">재회</option><option value="love">연애</option><option value="money">재물</option><option value="work">직장</option><option value="decision">결정운</option><option value="pet">반려견</option><option value="group">모임운</option>
-</select>
+<input type="hidden" id="concern" value="">
 
 <button type="button" onclick="show()">무료로 한 줄 보기</button>
 <p class="err" id="err"></p>
-</details>
 
 <section id="result">
 <div class="who" id="who"></div>
@@ -255,6 +230,7 @@ function show(){
   var birth=document.getElementById('birth').value;
   var concern=document.getElementById('concern').value;
   err.style.display='none';
+  if(!LINES[concern]){err.textContent='운세 종류를 먼저 골라주세요.';err.style.display='block';return;}
   if(!birth){err.textContent='생년월일을 넣어주세요.';err.style.display='block';return;}
   var digits=birth.replace(/[^0-9]/g,'');
   var parsed=parseBirth(digits);
@@ -291,7 +267,6 @@ function show(){
   document.getElementById('conv').textContent=convText;
   document.getElementById('ageNote').textContent=note;
   document.getElementById('decisionNote').textContent=concern==='decision'?"결정운 상세풀이에서는 집, 투자, 이혼, 학교 등 지금 고민하시는 일을 놓고 GO/STOP으로 상담해드립니다.":'';
-var __inputDetails=document.getElementById('inputDetails'); if(__inputDetails) __inputDetails.open=false;
   document.getElementById('result').style.display='block';
   document.getElementById('pay').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
@@ -342,14 +317,22 @@ function restoreAndOpen(clearPaidFlag){
     document.getElementById('birth').value=d.birth||'';
     var calEl=document.querySelector('input[name="cal"][value="'+(d.cal==='lunar'?'lunar':'solar')+'"]');if(calEl)calEl.checked=true;calChanged();
     document.getElementById('leap').checked=d.cal==='lunar'?!!d.leap:false;
-    var dc=d.concern==='mind'?'decision':d.concern;if(dc&&document.querySelector('#concern option[value="'+dc+'"]'))document.getElementById('concern').value=dc;
+    var dc=d.concern==='mind'?'decision':d.concern;if(dc&&LINES[dc])document.getElementById('concern').value=dc;
     show();openDetail();
     if(clearPaidFlag){try{localStorage.removeItem('sajuPaid');}catch(e){}window._sajuPaid=false;}
     return true;
   }catch(e){return false;}finally{_restoring=false;}
 }
 </script>
-<script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script><script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var c=q.get('concern');if(c==='mind')c='decision';
+  if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
+  if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko');
+})();
+</script><script>
 const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
 (function () {
   'use strict';

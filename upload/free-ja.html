@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>無料ひとこと鑑定</title>
 <script src="https://www.paypal.com/sdk/js?client-id=BAAmeu3mgTK4xpKUeHOEl8I8qLOX_wXPcCbrbWnzMCHottE7N_xkUWQBa1BB_ldHOSAQc2RZLZ1cFOvU4E&currency=JPY&locale=ja_JP"></script>
-<style>body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}h1{font-size:26px;margin:0 0 6px}.sub{color:#7a6a58;margin:0 0 18px;line-height:1.5}label{display:block;font-weight:700;margin:14px 0 6px}input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}#result .who{font-weight:700;font-size:18px}#result .line{font-size:19px;margin:10px 0}#pay{display:none;margin-top:18px}#pay p{color:#7a6a58;line-height:1.6;font-size:15px}#pay a.menu{display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px}.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}.cal{display:flex;gap:8px;margin:6px 0}
+<style>body{font-family:sans-serif;background:#f7efe3;margin:0;padding:20px;color:#3b2a1a}main{max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 4px 24px rgba(59,42,26,.08)}label{display:block;font-weight:700;margin:14px 0 6px}input,select,button{width:100%;padding:14px;margin:0;font-size:17px;box-sizing:border-box;border:1px solid #d8c9b4;border-radius:12px;background:#fff;color:#3b2a1a}button{background:#7a4a21;color:#fff;border:0;font-weight:700;margin-top:18px;cursor:pointer}#result{display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.7}#result .who{font-weight:700;font-size:18px}#result .line{font-size:19px;margin:10px 0}#pay{display:none;margin-top:18px}#pay p{color:#7a6a58;line-height:1.6;font-size:15px}#pay a.menu{display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px}.err{display:none;color:#b3261e;margin-top:12px;line-height:1.5}.cal{display:flex;gap:8px;margin:6px 0}
 .cal label{flex:1;margin:0}
 .cal input{position:absolute;opacity:0;width:auto}
 .cal span{display:block;text-align:center;padding:13px;border:1px solid #d8c9b4;border-radius:12px;font-size:17px;background:#fff}
@@ -11,28 +11,11 @@
 #leapWrap input{width:auto;margin-right:8px}
 #conv{color:#7a6a58;font-size:15px}
 small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
-details#inputDetails{margin:6px 0 4px}
-details#inputDetails>summary{cursor:pointer;font-weight:700;color:#7a4a21;padding:12px 14px;border:1px solid #d8c9b4;border-radius:12px;background:#fbf4e8;list-style:none}
-details#inputDetails>summary::-webkit-details-marker{display:none}
-details#inputDetails>summary::after{content:" ▾";float:right;opacity:.7}
-details#inputDetails[open]>summary{margin-bottom:12px}
 </style></head>
-<body><main><h1>無料ひとこと鑑定</h1><p class="sub">生まれた日の気の流れで、今の悩みに届く一言を先にお見せします。</p>
-<div id="samplePreview" style="background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:16px 18px;margin:0 0 18px;line-height:1.7;font-size:15px">
-<p style="margin:0 0 6px;font-weight:700;color:#7a4a21">詳しいひとこと鑑定の例</p>
-<p style="margin:0 0 8px;font-size:13px;color:#7a6a58">例：「はる」さん・1990年5月15日・復縁を選ぶと、この三行が出ます。</p>
-<p style="margin:0 0 4px">はるさんは、硬く鍛えられた鉄のような性質です。</p>
-<p style="margin:0 0 4px">正直でしっかりした性質です。謝ることは短く、言い訳なしで伝えると届きます。</p>
-<p style="margin:0">連絡が途絶えた人との糸は、まだ完全には切れていません。ただ、先にすがりつく形になると、相手はもっと離れてしまいます。短い挨拶を一度だけ。その後は待つことが答えです。相手の心が動くのは季節の変わり目ごろです。それまでに、ご自分の暮らしをしっかり整えておいてください。</p>
-</div>
-<p id="refundNote" style="margin:0 0 12px;color:#3b2a1a;font-size:16px;font-weight:700;line-height:1.6">お支払いが終わると、この画面でそのまま開きます。開かない場合は返金します。</p>
-<details id="inputDetails" open>
-<summary id="inputDetailsSummary">入力・お悩みを変更</summary>
-<label for="name">名前（ニックネーム可）</label><input id="name" placeholder="例：はる" autocomplete="off">
+<body><main><label for="name">名前（ニックネーム可）</label><input id="name" placeholder="例：はる" autocomplete="off">
 <label for="birth">生年月日（数字だけ）</label><div class="cal"><label><input type="radio" name="cal" value="solar" checked onchange="calChanged()"><span>新暦（陽暦）</span></label><label><input type="radio" name="cal" value="lunar" onchange="calChanged()"><span>旧暦（陰暦）</span></label></div><input id="birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="YYYYMMDD" autocomplete="bday" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"><label id="leapWrap"><input type="checkbox" id="leap">閏月です</label>
-<label for="concern">今いちばん気になっていること</label><select id="concern"><option value="reunion">復縁</option><option value="love">恋愛</option><option value="money">金運</option><option value="work">仕事</option><option value="decision">決断</option><option value="pet">愛犬</option><option value="group">仲間運</option></select>
+<input type="hidden" id="concern" value="">
 <button type="button" onclick="show()">無料で一言を見る</button><p class="err" id="err"></p>
-</details>
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="conv"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>一言はここまでです。生年月日全体を見て、悩みを一つ深く読み解くひとこと鑑定は ¥990 です。お支払いが終わると、この画面でそのまま詳しいひとこと鑑定が開きます。</p>
 <div id="pp"></div><p id="done"></p><a class="menu" href="https://bestktnet-art.github.io/saju-pg/ja/menu.html">詳しい鑑定をすべて見る</a></section>
@@ -51,7 +34,7 @@ pet:'愛犬は飼い主の気分をそのまま読み取ります。決まった
 group:'集まりでは、中心を担う役割が自然です。ただ、全員の分まで背負うと疲れてしまいます。やることとやらないことを分けてください。真心が通じる一人か二人が、結局長く残ります。'};
 var _saved=null;
 var UPSELL_NOTES={"reunion": "¥2,000の詳しい鑑定では、連絡の時期、おすすめの文面、避けたい行動まで詳しくお伝えします。", "love": "¥2,000の詳しい鑑定では、ご縁が近づく時期、惹かれる相手の特徴、近づく時と待つ時まで詳しくお伝えします。", "money": "¥2,000の詳しい鑑定では、お金が貯まる仕組み、気をつけたい使い方、時期別の金運まで詳しくお伝えします。", "work": "¥2,000の詳しい鑑定では、転職の時期、上司・同僚との関係、認められる時期まで詳しくお伝えします。", "decision": "¥2,000の詳しい鑑定では、GO/STOPの結論、その理由、良い時期まで詳しくお伝えします。", "pet": "¥2,000の詳しい鑑定では、愛犬の性格、環境・遊びの工夫、飼い主さんとの相性まで詳しくお伝えします。", "group": "¥2,000の詳しい鑑定では、仲間の調和スコア、一人ひとりのスタイル、続けるための習慣まで詳しくお伝えします。"};var UPSELL_PATHS={"reunion": "../ja/", "love": "../love/ja/", "money": "../wealth-ja.html", "work": "../career-ja.html", "decision": "../decision-ja.html", "pet": "../pet/ja/", "group": "../ja/group/"};function openDetail(){
- if(!_saved)return false;
+ if(!_saved||!LINES[_saved.concern])return false;
  var d=_saved,body=document.getElementById('detailBody');body.innerHTML='';
  var lines=[d.name+'さんは、'+NATURE[d.stem]+'のような性質です。',LINES[d.concern][d.stem],DETAIL[d.concern]||''];
  if(d.age>=70)lines.push('長い年月を耐えてこられた時間そのものが、すでに大きな福です。無理をせず、体と心を先に大切にしてください。');
@@ -103,6 +86,7 @@ function show(){
  var name=document.getElementById('name').value.trim();
  if(!name){err.textContent="お名前（ニックネーム）を入力してください。";err.style.display='block';return;}
  var birth=document.getElementById('birth').value;var concern=document.getElementById('concern').value;
+ if(!LINES[concern]){err.textContent="運勢の種類を先に選んでください。";err.style.display='block';return;}
  if(!birth){err.textContent="生年月日を入れてください。";err.style.display='block';return;}
  var digits=birth.replace(/[^0-9]/g,'');var parsed=parseBirth(digits);
  if(!parsed){err.textContent="生年月日をもう一度確認してください。YYYYMMDD";err.style.display='block';return;}
@@ -128,10 +112,17 @@ function show(){
  document.getElementById('line').textContent=LINES[concern][s];
  document.getElementById('conv').textContent=convText;document.getElementById('ageNote').textContent=age>=70?"長い年月を耐えてこられた時間そのものが、すでに大きな福です。無理をせず、体と心を先に大切にしてください。":(age>=50?"ここまで耐えてこられた時間は、無駄ではありません。急がなくても道は開きます。":'');
  document.getElementById('decisionNote').textContent=concern==='decision'?"決断の詳しい鑑定では、家、投資、離婚、学校など、今迷っていることを GO / STOP でご相談いただけます。":'';
-var __inputDetails=document.getElementById('inputDetails'); if(__inputDetails) __inputDetails.open=false;
  document.getElementById('result').style.display='block';
  document.getElementById('pay').style.display='block';
  if(!window._pp){window._pp=1;paypal.Buttons({createOrder:(data,actions)=>actions.order.create({purchase_units:[{amount:{value:'990'},description:"ひとこと鑑定"}]}),onApprove:(data,actions)=>actions.order.capture().then(()=>{document.getElementById('done').textContent=openDetail()?"ありがとうございます。":"生年月日を入れて、無料の一言をもう一度見てください。";})}).render('#pp');}
  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
-</script><script>var c=new URLSearchParams(location.search).get('concern');if(c==='mind')c='decision';if(c&&document.querySelector('#concern option[value="'+c+'"]'))document.getElementById('concern').value=c;</script></body></html>
+</script><script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var c=q.get('concern');if(c==='mind')c='decision';
+  if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
+  if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ja');
+})();
+</script></body></html>
