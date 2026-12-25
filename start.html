@@ -2,6 +2,33 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+/* saju-pg 결제 대기 상태 완전 초기화(v=20261226c): 이 페이지가 열리거나 다시 보일 때마다 남은 결제 시도·주문·대기 기록을 sessionStorage/localStorage 양쪽에서 전부 지운다. */
+(function(){
+  var RE=/(pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry)/i;
+  var EXPLICIT=['sajuPayTry_free-detail','sajuPayTry','sajuPaid','sajuPendingOrder','saju_pending_order','saju_verified_payment','lastPay'];
+  function purge(store){
+    try{
+      var names=[],i;
+      for(i=0;i<store.length;i++){var k=store.key(i);if(k)names.push(k);}
+      for(i=0;i<EXPLICIT.length;i++){try{store.removeItem(EXPLICIT[i]);}catch(e){}}
+      for(i=0;i<names.length;i++){var n=names[i];if(n&&RE.test(n)){try{store.removeItem(n);}catch(e){}}}
+    }catch(e){}
+  }
+  function clearAllPayState(){
+    try{purge(sessionStorage);}catch(e){}
+    try{purge(localStorage);}catch(e){}
+    try{window._ppCreatePromise=null;window.__payInFlight=false;window._payInFlight=false;window._sajuPaid=false;window.__koPayVerifiedProduct=null;}catch(e){}
+  }
+  window.clearAllPayState=clearAllPayState;
+  clearAllPayState();
+  try{
+    window.addEventListener('pageshow',function(){clearAllPayState();});
+    window.addEventListener('popstate',function(){clearAllPayState();});
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')clearAllPayState();});
+  }catch(e){}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -41,7 +68,7 @@
   <section class="card" id="ko">
     <p class="lang">한국어</p>
     <p class="pick">운세 종류를 고르세요 · 한줄은 무료</p>
-    <div class="cats"><a href="free.html?concern=reunion&v=20261226b">재회</a><a href="free.html?concern=love&v=20261226b">연애</a><a href="free.html?concern=money&v=20261226b">재물</a><a href="free.html?concern=work&v=20261226b">직장</a><a href="free.html?concern=decision&v=20261226b">결정운</a><a href="free.html?concern=pet&v=20261226b">반려견</a><a href="free.html?concern=group&v=20261226b">모임운</a></div>
+    <div class="cats"><a href="free.html?concern=reunion&v=20261226c">재회</a><a href="free.html?concern=love&v=20261226c">연애</a><a href="free.html?concern=money&v=20261226c">재물</a><a href="free.html?concern=work&v=20261226c">직장</a><a href="free.html?concern=decision&v=20261226c">결정운</a><a href="free.html?concern=pet&v=20261226c">반려견</a><a href="free.html?concern=group&v=20261226c">모임운</a></div>
     <p class="from">상세 풀이는 4,900원부터</p>
     <a class="direct" href="ko-menu/ko/menu.html">상세 풀이 바로 보기 · 19,900원</a>
   </section>
@@ -49,7 +76,7 @@
   <section class="card" id="ja">
     <p class="lang">日本語</p>
     <p class="pick">運勢の種類を選んでください · ひとことは無料</p>
-    <div class="cats"><a href="upload/free-ja.html?concern=reunion&v=20261226b">復縁</a><a href="upload/free-ja.html?concern=love&v=20261226b">恋愛</a><a href="upload/free-ja.html?concern=money&v=20261226b">金運</a><a href="upload/free-ja.html?concern=work&v=20261226b">仕事</a><a href="upload/free-ja.html?concern=decision&v=20261226b">決断</a><a href="upload/free-ja.html?concern=pet&v=20261226b">愛犬</a><a href="upload/free-ja.html?concern=group&v=20261226b">仲間運</a></div>
+    <div class="cats"><a href="upload/free-ja.html?concern=reunion&v=20261226c">復縁</a><a href="upload/free-ja.html?concern=love&v=20261226c">恋愛</a><a href="upload/free-ja.html?concern=money&v=20261226c">金運</a><a href="upload/free-ja.html?concern=work&v=20261226c">仕事</a><a href="upload/free-ja.html?concern=decision&v=20261226c">決断</a><a href="upload/free-ja.html?concern=pet&v=20261226c">愛犬</a><a href="upload/free-ja.html?concern=group&v=20261226c">仲間運</a></div>
     <p class="from">詳しい鑑定は ¥990 から</p>
     <a class="direct" href="ja/menu.html">詳しい鑑定を直接見る · ¥2,000</a>
   </section>
@@ -57,7 +84,7 @@
   <section class="card" id="en">
     <p class="lang">English</p>
     <p class="pick">Choose your topic · one line is free</p>
-    <div class="cats"><a href="upload/free-en.html?concern=reunion&v=20261226b">Reunion</a><a href="upload/free-en.html?concern=love&v=20261226b">Love</a><a href="upload/free-en.html?concern=money&v=20261226b">Money</a><a href="upload/free-en.html?concern=work&v=20261226b">Career</a><a href="upload/free-en.html?concern=decision&v=20261226b">Decision</a><a href="upload/free-en.html?concern=pet&v=20261226b">My Dog</a><a href="upload/free-en.html?concern=group&v=20261226b">Group</a></div>
+    <div class="cats"><a href="upload/free-en.html?concern=reunion&v=20261226c">Reunion</a><a href="upload/free-en.html?concern=love&v=20261226c">Love</a><a href="upload/free-en.html?concern=money&v=20261226c">Money</a><a href="upload/free-en.html?concern=work&v=20261226c">Career</a><a href="upload/free-en.html?concern=decision&v=20261226c">Decision</a><a href="upload/free-en.html?concern=pet&v=20261226c">My Dog</a><a href="upload/free-en.html?concern=group&v=20261226c">Group</a></div>
     <p class="from">Detailed reading from $4.90</p>
     <a class="direct" href="USA/menu.html">Go straight to full readings · $20</a>
   </section>

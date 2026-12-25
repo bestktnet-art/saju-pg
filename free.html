@@ -63,7 +63,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <input id="koPayPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
 </div>
 <a href="#" id="freePayBtn" role="button">한줄운세 4,900원 결제하기</a>
-<a class="exit" id="freeExitBtn" href="start.html?country=ko&v=20261226b" role="button">종료</a>
+<a class="exit" id="freeExitBtn" href="start.html?country=ko&v=20261226c" role="button">종료</a>
 </section>
 
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
@@ -72,7 +72,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 
 <p id="detailCtaNote" style="margin:24px 0 0;font-size:16px">19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.</p>
 <a id="detailCta" href="ko-menu/ko/menu.html" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
-<a href="start.html?country=ko&v=20261226b" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="start.html?country=ko&v=20261226c" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
 </main>
@@ -333,7 +333,7 @@ function restoreAndOpen(clearPaidFlag){
   var c=q.get('concern');if(c==='mind')c='decision';
   if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261226b');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261226c');
 })();
 </script><script>
 const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
@@ -351,49 +351,88 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   /* 결제 취소·닫기 뒤 자동 재오픈 차단: PayApp으로 떠날 때 표시를 남기고, 확정 결제 없이 이 화면에 돌아오면
      결제창을 다시 열지 않고 운세 종류 화면(start.html?country=ko)으로 보낸다. 결제창은 결제 버튼 클릭 때만 열린다. */
   var PAYTRY_KEY = 'sajuPayTry_' + PRODUCT_ID;
-  var START_VERSION = '20261226b';
+  var START_VERSION = '20261226c';
+  /* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다.
+     sajuFree*(본인 입력값)와 서버가 paid로 확인해 준 뒤의 결제 확인 기록(PAYCHECK_KEY)만 예외다. */
+  var PAY_KEY_RE = /pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
+  var PAY_EXPLICIT = ['sajuPayTry_free-detail', 'sajuPayTry', 'sajuPaid', 'sajuPendingOrder', 'saju_pending_order', 'saju_verified_payment', 'lastPay'];
   function startUrl() { return (location.pathname.indexOf('/upload/') >= 0 ? '../' : '') + 'start.html?country=ko&v=' + START_VERSION; }
-  function leaveToStart() { try { window.location.replace(startUrl()); } catch (e) {} }
+  var __leavingToStart = false;
+  function leaveToStart() { if (__leavingToStart) return; __leavingToStart = true; try { window.location.replace(startUrl()); } catch (e) {} }
   function markPayTry() { try { sessionStorage.setItem(PAYTRY_KEY, '1'); } catch (e) {} }
   function clearPayTry() { try { sessionStorage.removeItem(PAYTRY_KEY); } catch (e) {} }
-  /* 이전 결제 시도·결제 상태 기록(sajuPayTry*, sajuPaid)을 sessionStorage/localStorage 양쪽에서 모두 지운다. */
-  function clearPayFlags() {
+  /* 서버가 paid로 확인한 직후의 결제 확인 기록(같은 주문 재검증용). 없거나 깨졌으면 null. */
+  function storedVerifiedCheck() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem(PAYCHECK_KEY) || 'null');
+      return (s && s.order && (s.token || s.sig)) ? s : null;
+    } catch (e) { return null; }
+  }
+  /* 이전 결제 시도·결제 상태·대기 주문 기록을 sessionStorage/localStorage 양쪽에서 모두 지우고 진행 중 전역 변수도 되돌린다. */
+  function clearAllPayState() {
+    function purge(store) {
+      try {
+        var names = [];
+        for (var i = 0; i < store.length; i++) { var k = store.key(i); if (k) names.push(k); }
+        for (var a = 0; a < PAY_EXPLICIT.length; a++) { try { store.removeItem(PAY_EXPLICIT[a]); } catch (e) {} }
+        for (var j = 0; j < names.length; j++) {
+          var n = names[j];
+          if (!n) continue;
+          if (n === 'sajuFree' || n.indexOf('sajuFree') === 0) continue;
+          if (PAY_KEY_RE.test(n)) { try { store.removeItem(n); } catch (e) {} }
+        }
+      } catch (e) {}
+    }
     clearPayTry();
-    try {
-      for (var i = sessionStorage.length - 1; i >= 0; i--) {
-        var k = sessionStorage.key(i);
-        if (k && (k.indexOf('sajuPayTry') === 0 || k === 'sajuPaid')) sessionStorage.removeItem(k);
-      }
-    } catch (e) {}
-    try {
-      for (var j = localStorage.length - 1; j >= 0; j--) {
-        var lk = localStorage.key(j);
-        if (lk && (lk.indexOf('sajuPayTry') === 0 || lk === 'sajuPaid')) localStorage.removeItem(lk);
-      }
-    } catch (e) {}
-    window._sajuPaid = false;
+    try { purge(sessionStorage); } catch (e) {}
+    try { purge(localStorage); } catch (e) {}
+    try { window._ppCreatePromise = null; window.__payInFlight = false; window._sajuPaid = false; } catch (e) {}
+  }
+  window.clearAllPayState = clearAllPayState;
+  function clearPayFlags() { clearAllPayState(); }
+  /* 남아 있는 결제 대기·시도·주문 흔적이 있는지 (sajuFree* 와 서버 확인을 마친 PAYCHECK_KEY 는 제외) */
+  function hasPendingPayState() {
+    var verified = storedVerifiedCheck();
+    function scan(store) {
+      try {
+        for (var i = 0; i < store.length; i++) {
+          var k = store.key(i);
+          if (!k) continue;
+          if (k === 'sajuFree' || k.indexOf('sajuFree') === 0) continue;
+          if (k === PAYCHECK_KEY && verified) continue;
+          if (PAY_KEY_RE.test(k)) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    return scan(sessionStorage) || scan(localStorage);
   }
   function hasPayTry() {
     try {
       if (sessionStorage.getItem(PAYTRY_KEY) === '1') return true;
       if (localStorage.getItem(PAYTRY_KEY) === '1') return true;
     } catch (e) {}
-    return false;
+    return hasPendingPayState();
   }
-  function onPayReturn() {
+  /* 정상 결제 복귀(주문번호+토큰)가 아니면 항상 결제 대기 상태를 지운다.
+     잔존 플래그·pageshow(persisted)·popstate 는 지운 뒤 start 로 보낸다.
+     visibilitychange 는 결제 시도 흔적이 남아 있을 때만(외부 결제창을 닫고 돌아온 경우) start 로 보낸다. */
+  function onPayReturn(kind) {
     if (window.__koPayVerifiedProduct === PRODUCT_ID) return;
     var q = getQuery();
-    if (q.order || q.paid === '1') return;
-    if (hasPayTry()) { clearPayFlags(); leaveToStart(); }
+    if (q.order && (q.token || q.sig)) return;
+    var had = hasPendingPayState();
+    clearAllPayState();
+    if (had || kind === 'pageshow-persisted' || kind === 'popstate') leaveToStart();
   }
   if (window.addEventListener) {
-    window.addEventListener('pageshow', function (event) { if (event && event.persisted) onPayReturn(); });
-    window.addEventListener('popstate', onPayReturn);
+    window.addEventListener('pageshow', function (event) { onPayReturn(event && event.persisted ? 'pageshow-persisted' : 'pageshow'); });
+    window.addEventListener('popstate', function () { onPayReturn('popstate'); });
   }
   /* 인스타 웹뷰가 PayApp을 외부 창(Custom Tab 등)으로 띄운 경우: 그 창이 닫히고 이 화면이 다시 보이면
      결제 시도 표시가 남아 있을 때만 start 로 보낸다. (결제창을 여는 코드는 없다) */
   if (document && document.addEventListener) {
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') onPayReturn(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') onPayReturn('visibilitychange'); });
   }
 
   function byId(id) { return document.getElementById(id); }
@@ -694,22 +733,25 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     var order = q.order || '';
     var token = q.token || '';
     var sig = q.sig || '';
-    if (!order || (!token && !sig)) {
-      if (hasPayTry()) { clearPayFlags(); leaveToStart(); return; }
-      /* 주소에 결제 확인 정보가 없으면, 직전에 이 페이지에서 서버 검증을 마친 같은 상품 주문이 있는지 다시 확인한다. */
-      var stored = null;
-      try { stored = JSON.parse(sessionStorage.getItem(PAYCHECK_KEY) || 'null'); } catch (e) {}
-      if (stored && stored.order && (stored.token || stored.sig) && window.__koPayVerifiedProduct !== PRODUCT_ID) {
-        verifyPayment(stored);
-        return;
-      }
-      if (q.paid === '1') {
-        showNotice('결제 확인 정보가 없어 상세 풀이를 열 수 없습니다. 결제하셨다면 주문번호를 가지고 문의해 주세요.', true);
-      }
+    /* 정상 결제 복귀(주문번호+토큰)만 검증을 시작하고, 이때는 결제 대기 상태를 지우지 않는다. */
+    if (order && (token || sig)) {
+      if (window.__koPayVerifiedProduct === PRODUCT_ID) return;
+      verifyPayment({order: order, token: token, sig: sig});
       return;
     }
-    if (window.__koPayVerifiedProduct === PRODUCT_ID) return;
-    verifyPayment({order: order, token: token, sig: sig});
+    /* 정상 결제 복귀가 아니면: 잔존 여부를 먼저 보고 결제 대기 상태를 전부 지운다. */
+    var stored = storedVerifiedCheck();
+    var hadPending = hasPendingPayState();
+    clearAllPayState();
+    /* 주소에 결제 확인 정보가 없으면, 직전에 이 페이지에서 서버 검증을 마친 같은 상품 주문이 있는지 다시 확인한다. */
+    if (stored && window.__koPayVerifiedProduct !== PRODUCT_ID) {
+      verifyPayment(stored);
+      return;
+    }
+    if (hadPending) { leaveToStart(); return; }
+    if (q.paid === '1') {
+      showNotice('결제 확인 정보가 없어 상세 풀이를 열 수 없습니다. 결제하셨다면 주문번호를 가지고 문의해 주세요.', true);
+    }
   }
 
   if (MODE === 'detail') {

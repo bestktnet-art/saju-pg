@@ -12,8 +12,8 @@
 <section id="result"><div class="who" id="who"></div><p class="line" id="line"></p><p id="ageNote"></p><p id="decisionNote"></p></section>
 <section id="pay"><p>That is where the free line ends. The one-line reading, looking at your whole birth date and going deeper into one concern, is $4.90. When your payment is complete, your detailed one-line reading opens right here on this screen.</p>
 <p class="priceLabel">Detailed one-line reading · $4.90</p>
-<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="../start.html?country=en&v=20261226b">Exit</a></section>
-<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">Your Detailed One-Line Reading</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../USA/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">See the $20 detailed reading</a><a href="../start.html?country=en&v=20261226b" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">Close</a></section>
+<div id="pp"></div><p id="done"></p><a class="exit" id="freeExitBtn" href="../start.html?country=en&v=20261226c">Exit</a></section>
+<section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8"><div style="font-weight:700;font-size:18px">Your Detailed One-Line Reading</div><div id="detailBody"></div><p id="upsellNote" style="margin:18px 0 0"></p><a id="upsellBtn" href="../USA/menu.html" style="display:block;text-align:center;background:#7a4a21;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">See the $20 detailed reading</a><a href="../start.html?country=en&v=20261226c" style="display:block;text-align:center;background:#fff;color:#7a4a21;border:1px solid #7a4a21;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">Close</a></section>
 <small>A reading for reference, based on traditional myeongri. It does not replace medical, legal or investment judgment. Ages 17 and over only.</small></main>
 <script>
 var NATURE=["a tall tree growing straight", "grass and vines that bend but never break", "the midday sun, shining wide", "a candle that warms the people close to you", "a great mountain, steady in its place", "field soil that holds and grows seeds", "iron, hardened and true", "a jewel that catches the light", "a wide river flowing far", "dew and spring water, quietly soaking in"];
@@ -28,16 +28,29 @@ pet:'Your dog reads your mood exactly as it is. A regular walk and the same calm
 group:'In a group, holding the center comes naturally to you. But carrying everyone\'s share will wear you out. Divide what you will do from what you will not. In the end, the one or two people whose hearts truly meet yours are the ones who stay.'};
 var _saved=null;
 var PAYTRY_KEY='sajuPayTry';
-var START_VERSION='20261226b';
+var START_VERSION='20261226c';
+/* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다 (sajuFree* 본인 입력값은 예외). */
+var PAY_KEY_RE=/pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
+var PAY_EXPLICIT=['sajuPayTry','sajuPaid','sajuPendingOrder','saju_pending_order','saju_verified_payment','lastPay'];
 function payStartUrl(){return (location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=en&v='+START_VERSION;}
-function leaveToStart(){try{window.location.replace(payStartUrl());}catch(e){}}
+var __leavingToStart=false;function leaveToStart(){if(__leavingToStart)return;__leavingToStart=true;try{window.location.replace(payStartUrl());}catch(e){}}
 function markPayTry(){try{sessionStorage.setItem(PAYTRY_KEY,'1');}catch(e){}}
 function clearPayTry(){try{sessionStorage.removeItem(PAYTRY_KEY);}catch(e){}}
-function clearPayFlags(){clearPayTry();try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&(k.indexOf('sajuPayTry')===0||k==='sajuPaid'))sessionStorage.removeItem(k);}}catch(e){}try{for(var j=localStorage.length-1;j>=0;j--){var lk=localStorage.key(j);if(lk&&(lk.indexOf('sajuPayTry')===0||lk==='sajuPaid'))localStorage.removeItem(lk);}}catch(e){}window._sajuPaid=false;}
-function hasPayTry(){try{if(sessionStorage.getItem(PAYTRY_KEY)==='1')return true;if(localStorage.getItem(PAYTRY_KEY)==='1')return true;}catch(e){}return false;}
-function onPayReturn(){var q=new URLSearchParams(location.search);if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;if(hasPayTry()){clearPayFlags();leaveToStart();}}
-if(window.addEventListener){window.addEventListener('pageshow',function(e){if(e&&e.persisted)onPayReturn();});window.addEventListener('popstate',onPayReturn);}
-if(document&&document.addEventListener){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')onPayReturn();});}
+function clearAllPayState(){
+  function purge(store){try{var names=[];for(var i=0;i<store.length;i++){var k=store.key(i);if(k)names.push(k);}for(var a=0;a<PAY_EXPLICIT.length;a++){try{store.removeItem(PAY_EXPLICIT[a]);}catch(e){}}for(var j=0;j<names.length;j++){var n=names[j];if(!n)continue;if(n==='sajuFree'||n.indexOf('sajuFree')===0)continue;if(PAY_KEY_RE.test(n)){try{store.removeItem(n);}catch(e){}}}}catch(e){}}
+  clearPayTry();
+  try{purge(sessionStorage);}catch(e){}
+  try{purge(localStorage);}catch(e){}
+  try{window._ppCreatePromise=null;window.__payInFlight=false;window._sajuPaid=false;}catch(e){}
+}
+window.clearAllPayState=clearAllPayState;
+function clearPayFlags(){clearAllPayState();}
+function hasPendingPayState(){function scan(store){try{for(var i=0;i<store.length;i++){var k=store.key(i);if(!k)continue;if(k==='sajuFree'||k.indexOf('sajuFree')===0)continue;if(PAY_KEY_RE.test(k))return true;}}catch(e){}return false;}return scan(sessionStorage)||scan(localStorage);}
+function hasPayTry(){try{if(sessionStorage.getItem(PAYTRY_KEY)==='1')return true;if(localStorage.getItem(PAYTRY_KEY)==='1')return true;}catch(e){}return hasPendingPayState();}
+/* 정상 결제 복귀가 아니면 항상 결제 대기 상태를 지운다. 잔존 플래그·pageshow(persisted)·popstate 는 지운 뒤 start 로 보낸다. */
+function onPayReturn(kind){var q=new URLSearchParams(location.search);if(q.get('order')&&(q.get('token')||q.get('sig')))return;if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;var had=hasPendingPayState();clearAllPayState();if(had||kind==='pageshow-persisted'||kind==='popstate')leaveToStart();}
+if(window.addEventListener){window.addEventListener('pageshow',function(e){onPayReturn(e&&e.persisted?'pageshow-persisted':'pageshow');});window.addEventListener('popstate',function(){onPayReturn('popstate');});}
+if(document&&document.addEventListener){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')onPayReturn('visibilitychange');});}
 var UPSELL_NOTES={"reunion": "In the $20 detailed reading, you get the timing to reach out, message wording, and actions to avoid, in full.", "love": "In the $20 detailed reading, you get when love draws near, the kind of person you attract, and when to step closer or wait, in full.", "money": "In the $20 detailed reading, you get how money gathers for you, spending patterns to watch, and your money timing, in full.", "work": "In the $20 detailed reading, you get job-change timing, relations with your boss and coworkers, and when recognition comes, in full.", "decision": "In the $20 detailed reading, you get a clear GO or STOP, the reasons, and the good timing, in full.", "pet": "In the $20 detailed reading, you get your dog's nature, home and play tips, and your bond together, in full.", "group": "In the $20 detailed reading, you get your group's harmony score, each member's style, and habits that keep you close, in full."};var UPSELL_PATHS={"reunion": "../USA/", "love": "../USA/love/", "money": "../USA/wealth/", "work": "../career-en.html", "decision": "../decision-en.html", "pet": "../USA/pet/", "group": "../USA/group%20_compatibility/"};function openDetail(){
  if(!_saved||!LINES[_saved.concern])return false;
  var d=_saved,body=document.getElementById('detailBody');body.innerHTML='';
@@ -79,8 +92,8 @@ function show(){
 (function(){
   var q=new URLSearchParams(location.search);
   var c=q.get('concern');if(c==='mind')c='decision';
-  if(c&&LINES[c]){document.getElementById('concern').value=c;if(hasPayTry()){clearPayFlags();leaveToStart();}return;}
+  if(c&&LINES[c]){document.getElementById('concern').value=c;var __p=hasPendingPayState();clearAllPayState();if(__p){leaveToStart();}return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=en&v=20261226b');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=en&v=20261226c');
 })();
 </script></body></html>
