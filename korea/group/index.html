@@ -228,10 +228,6 @@
 
       <div class="paywall-box" id="paywallOverlay">
         <p id="paywallHeadline">19,900원 상세풀이에서는 모임 조화 점수, 멤버별 스타일, 실천 습관까지 자세히 풀어드립니다.</p>
-        <div class="field" style="text-align:left;margin:14px 0 12px;">
-          <label for="koPayPhone">전화(결제 통지용)</label>
-          <input type="tel" id="koPayPhone" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" autocomplete="tel" data-ko-pay-sensitive="1">
-        </div>
         <button type="button" class="btn-pay" id="openPayModalBtn">전체 운세 잠금 해제 (19,900원)</button>
       </div>
 
@@ -2820,7 +2816,7 @@
   }
 
   function openPayModal() {
-    /* [PAYAPP] 팝업 없이 메인 화면의 입력값·휴대폰 번호를 확인한 뒤 PayApp 결제창으로 바로 이동합니다. */
+    /* [PAYAPP] 팝업 없이 메인 화면의 입력값을 확인한 뒤 PayApp 결제창으로 바로 이동합니다. */
     if (window.__koPayPrompt) window.__koPayPrompt();
   }
 
@@ -2908,7 +2904,6 @@
     });
     if (document.querySelectorAll) {
       document.querySelectorAll("input, select, textarea").forEach(function (el) {
-        if (el.id === "koPayPhone") return;
         if (!el || typeof el.addEventListener !== "function") return;
         el.addEventListener("input", handleAnyFormInputChange);
         el.addEventListener("change", handleAnyFormInputChange);
@@ -3075,15 +3070,11 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   }
   window.__koPayShowNotice = showNotice;
 
-  /* ── 한 화면 결제: 메인 화면의 휴대폰 번호를 확인해 PayApp 결제창으로 바로 이동 ── */
+  /* ── 한 화면 결제: 메인 화면의 입력값을 확인한 뒤 PayApp 결제창으로 바로 이동 ── */
+  var PAY_RECV_PHONE = '01000000000'; /* PayApp 필수값 고정 — 구매자 번호를 받지 않는다 */
   var submitting = false;
 
-  function readPhoneDigits() {
-    var el = byId('koPayPhone');
-    return el ? String(el.value || '').replace(/[^0-9]/g, '') : '';
-  }
-
-  function submitPhone(digits) {
+  function submitPay() {
     if (submitting) return;
     submitting = true;
     showNotice('결제창을 여는 중입니다…', false);
@@ -3091,7 +3082,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       credentials: 'omit',
-      body: JSON.stringify({productId: PRODUCT_ID, recvphone: digits})
+      body: JSON.stringify({productId: PRODUCT_ID, recvphone: PAY_RECV_PHONE})
     })
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (data) {
@@ -3105,8 +3096,6 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
         }
         var payurl = String(data.payurl);
         if (!/^https?:\/\//i.test(payurl)) throw new Error('결제 주소가 올바르지 않습니다.');
-        var phoneEl = byId('koPayPhone');
-        if (phoneEl) phoneEl.value = '';
         window.location.href = payurl;
       })
       .catch(function (error) {
@@ -3157,20 +3146,8 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
         return false;
       }
     }
-    var phoneEl = byId('koPayPhone');
-    var digits = readPhoneDigits();
-    if (!/^01[016789][0-9]{7,8}$/.test(digits)) {
-      showNotice('휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678', true);
-      if (phoneEl) {
-        try {
-          phoneEl.focus();
-          if (phoneEl.scrollIntoView) phoneEl.scrollIntoView({behavior: 'smooth', block: 'center'});
-        } catch (e) {}
-      }
-      return false;
-    }
     saveCurrentInput();
-    submitPhone(digits);
+    submitPay();
     return true;
   };
 
