@@ -1480,7 +1480,8 @@
             purchase_units: [{
               description: PAYPAL_DESCRIPTION,
               amount: { currency_code: PAYPAL_CURRENCY, value: PAYPAL_AMOUNT }
-            }]
+            }],
+            application_context: { shipping_preference: 'NO_SHIPPING' }
           };
           const orderPromise = actions.order.create(orderRequest);
           if (orderPromise && typeof orderPromise.catch === "function") {
