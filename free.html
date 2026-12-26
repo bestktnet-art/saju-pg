@@ -68,7 +68,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <a class="ext" id="koPayExtLink" href="#" target="_blank" rel="noopener noreferrer" role="button">결제창 열기</a>
 <a class="chrome" id="koPayChromeLink" href="#" role="button">외부 브라우저(Chrome)로 열기</a>
 </div>
-<a class="exit" id="freeExitBtn" href="start.html?country=ko&v=20261226f" role="button">종료</a>
+<a class="exit" id="freeExitBtn" href="start.html?country=ko&v=20261226g" role="button">종료</a>
 </section>
 
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
@@ -77,7 +77,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 
 <p id="detailCtaNote" style="margin:24px 0 0;font-size:16px">19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.</p>
 <a id="detailCta" href="ko-menu/ko/menu.html" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
-<a href="start.html?country=ko&v=20261226f" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="start.html?country=ko&v=20261226g" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
 </main>
@@ -338,7 +338,7 @@ function restoreAndOpen(clearPaidFlag){
   var c=q.get('concern');if(c==='mind')c='decision';
   if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261226f');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261226g');
 })();
 </script><script>
 const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
@@ -356,7 +356,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   /* 결제 취소·닫기 뒤 자동 재오픈 차단: PayApp으로 떠날 때 표시를 남기고, 확정 결제 없이 이 화면에 돌아오면
      결제창을 다시 열지 않고 운세 종류 화면(start.html?country=ko)으로 보낸다. 결제창은 결제 버튼 클릭 때만 열린다. */
   var PAYTRY_KEY = 'sajuPayTry_' + PRODUCT_ID;
-  var START_VERSION = '20261226f';
+  var START_VERSION = '20261226g';
   /* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다.
      sajuFree*(본인 입력값)와 서버가 paid로 확인해 준 뒤의 결제 확인 기록(PAYCHECK_KEY)만 예외다. */
   var PAY_KEY_RE = /pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
