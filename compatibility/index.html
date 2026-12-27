@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>우리 둘, 정말 잘 맞는 걸까?</title>
+<script>
+/* 결제 확인 전용 화면(v=20261227a): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
+(function(){try{var s=String(location.search||'');if(/[?&]order=[^&]+/.test(s)&&/[?&](token|sig)=[^&]+/.test(s)){document.documentElement.setAttribute('data-kopay-verify','1');setTimeout(function(){try{document.documentElement.removeAttribute('data-kopay-verify');}catch(e){}},8000);}}catch(e){}})();
+</script>
+<style>
+html[data-kopay-verify] body{visibility:hidden}
+#koPayVerifyOverlay{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483645;background:#f7efe3;color:#3b2a1a;font-family:sans-serif;text-align:center;padding:28px 20px;box-sizing:border-box;overflow:auto;flex-direction:column;align-items:center;justify-content:center}
+#koPayVerifyOverlay .kpv-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:30px 22px;box-shadow:0 4px 24px rgba(59,42,26,.10);box-sizing:border-box}
+#koPayVerifyOverlay .kpv-spin{width:48px;height:48px;margin:0 auto 22px;border:5px solid #e8d9bf;border-top-color:#7a4a21;border-radius:50%;box-sizing:border-box;animation:koPaySpin .9s linear infinite}
+@keyframes koPaySpin{to{transform:rotate(360deg)}}
+#koPayVerifyOverlay .kpv-title{font-size:21px;font-weight:800;line-height:1.45;margin:0 0 12px}
+#koPayVerifyOverlay .kpv-sub{font-size:16px;line-height:1.65;color:#7a6a58;margin:0}
+#koPayVerifyOverlay .kpv-count{font-size:13px;color:#9a8a76;margin:10px 0 0;min-height:18px}
+#koPayVerifyOverlay .kpv-retry{display:none;width:100%;max-width:320px;margin:20px auto 0;background:#7a4a21;color:#fff;border:0;border-radius:14px;font-size:19px;font-weight:800;padding:17px 12px;min-height:56px;cursor:pointer;box-sizing:border-box}
+#koPayVerifyOverlay .kpv-exit{display:inline-block;margin-top:20px;color:#7a6a58;font-size:15px;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:10px 8px;cursor:pointer}
+</style>
 <style>
   * { box-sizing: border-box; }
   body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f1f2f5; margin: 0; padding: 20px; color: #222; line-height: 1.6; }
@@ -302,7 +318,7 @@
           ※ 입력 폼과 푸터를 제외한 궁합운 기념 PDF가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 저장이 번거로운 경우 외부 브라우저 열기 또는 다운로드 목록을 확인해 주세요.
         </div>
       
-<a href="../start.html" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="../start.html?v=20261227a" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </div>
     </div>
 
@@ -3499,7 +3515,127 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     return false;
   }
 
+  /* 결제 확인 화면 「처음으로 나가기」: 결제 대기 상태를 정리하고 start.html?country=ko 로 보낸다. */
+  var START_VERSION = '20261227a';
+  function startUrl() {
+    var p = String((location && location.pathname) || '');
+    var m = /\/saju-pg\/(.*)$/.exec(p);
+    var rest = m ? m[1] : p.replace(/^\/+/, '');
+    var segs = rest.split('/');
+    segs.pop();
+    var up = '';
+    for (var i = 0; i < segs.length; i++) up += '../';
+    return up + 'start.html?country=ko&v=' + START_VERSION;
+  }
+  var __leavingToStart = false;
+  function leaveToStart() { if (__leavingToStart) return; __leavingToStart = true; try { window.location.replace(startUrl()); } catch (e) {} }
+  function clearPayStateOnExit() {
+    try {
+      var re = /pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
+      var stores = [];
+      try { stores.push(sessionStorage); } catch (e) {}
+      try { stores.push(localStorage); } catch (e) {}
+      for (var s = 0; s < stores.length; s++) {
+        try {
+          var st = stores[s], names = [];
+          for (var i = 0; i < st.length; i++) { var k = st.key(i); if (k) names.push(k); }
+          for (var j = 0; j < names.length; j++) { if (re.test(names[j])) { try { st.removeItem(names[j]); } catch (e2) {} } }
+        } catch (e) {}
+      }
+    } catch (e) {}
+    try { window.__koPayVerifiedProduct = null; } catch (e) {}
+  }
+  /* ── 결제 확인 전용 화면 (v=20261227a) ─────────────────────────────
+     결제 복귀(?paid=1&order=…&token=…) 직후부터 확인이 끝날 때까지 입력 화면 대신 이 화면만 보여 준다.
+     확인이 끝나면(paid) 새로고침 없이 상세 풀이를 자동으로 연다.
+     확인이 오래 걸리면(45초) 입력값은 그대로 둔 채 「다시 확인」 버튼을 보여 준다. */
+  var VERIFY_POLL_MS = 1500;
+  var VERIFY_TIMEOUT_MS = 45000;
+  var VERIFY_STALL_MS = 15000;
   var verifyStarted = false;
+  var verifyParams = null;
+  var verifyInFlight = false;
+  var verifyAborted = false;
+  var verifyTries = 0;
+  var verifyDeadline = 0;
+  var verifyGen = 0;
+  var verifyWatchdog = 0;
+  var vOverlay = null, vSpinner = null, vTitle = null, vSub = null, vCount = null, vRetryBtn = null, vExitBtn = null;
+
+  function nowMs() { try { return Date.now(); } catch (e) { return 0; } }
+  function ensureVerifyOverlay() {
+    if (vOverlay) return vOverlay;
+    var ov = document.createElement('div');
+    ov.id = 'koPayVerifyOverlay';
+    ov.setAttribute('role', 'status');
+    ov.setAttribute('aria-live', 'polite');
+    ov.style.display = 'none';
+    var card = document.createElement('div');
+    card.className = 'kpv-card';
+    vSpinner = document.createElement('div');
+    vSpinner.className = 'kpv-spin';
+    vSpinner.setAttribute('aria-hidden', 'true');
+    vTitle = document.createElement('p');
+    vTitle.className = 'kpv-title';
+    vSub = document.createElement('p');
+    vSub.className = 'kpv-sub';
+    vCount = document.createElement('p');
+    vCount.className = 'kpv-count';
+    vRetryBtn = document.createElement('button');
+    vRetryBtn.type = 'button';
+    vRetryBtn.id = 'koPayRetryBtn';
+    vRetryBtn.className = 'kpv-retry';
+    vRetryBtn.textContent = '다시 확인';
+    vRetryBtn.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); retryVerifyNow(); });
+    vExitBtn = document.createElement('button');
+    vExitBtn.type = 'button';
+    vExitBtn.id = 'koPayExitBtn';
+    vExitBtn.className = 'kpv-exit';
+    vExitBtn.textContent = '처음으로 나가기';
+    vExitBtn.addEventListener('click', function (e) { if (e && e.preventDefault) e.preventDefault(); exitVerifyNow(); });
+    card.appendChild(vSpinner);
+    card.appendChild(vTitle);
+    card.appendChild(vSub);
+    card.appendChild(vCount);
+    card.appendChild(vRetryBtn);
+    card.appendChild(vExitBtn);
+    ov.appendChild(card);
+    (document.body || document.documentElement).appendChild(ov);
+    vOverlay = ov;
+    return ov;
+  }
+  function revealVerifyOverlay() {
+    ensureVerifyOverlay();
+    vOverlay.style.display = 'flex';
+    try { var h = document.documentElement; if (h && h.removeAttribute) h.removeAttribute('data-kopay-verify'); } catch (e) {}
+    try { if (document.body && document.body.style) document.body.style.overflow = 'hidden'; } catch (e) {}
+  }
+  function setVerifyPendingUI() {
+    revealVerifyOverlay();
+    vOverlay.setAttribute('data-state', 'pending');
+    if (vSpinner) vSpinner.style.display = 'block';
+    vTitle.textContent = '결제 확인 중입니다';
+    vSub.textContent = '잠시만 기다려 주세요. 결제가 확인되면 상세 풀이가 자동으로 열립니다.';
+    vCount.textContent = '결제 확인 중… ' + verifyTries + '회';
+    if (vRetryBtn) vRetryBtn.style.display = 'none';
+  }
+  function setVerifySlowUI() {
+    revealVerifyOverlay();
+    vOverlay.setAttribute('data-state', 'slow');
+    if (vSpinner) vSpinner.style.display = 'block';
+    vTitle.textContent = '결제 확인이 평소보다 조금 늦어지고 있습니다';
+    vSub.textContent = '결제는 정상적으로 진행되었을 수 있습니다. 아래 [다시 확인]을 눌러 바로 다시 확인해 주세요. 입력하신 내용은 그대로 보관되어 있습니다.';
+    vCount.textContent = '';
+    if (vRetryBtn) vRetryBtn.style.display = 'block';
+  }
+  function hideVerifyOverlay() {
+    if (vOverlay) vOverlay.style.display = 'none';
+    try { if (document.body && document.body.style) document.body.style.overflow = ''; } catch (e) {}
+  }
+  function verifyStatusUrl(params) {
+    return apiUrl('/api/pay/status') + '?order=' + encodeURIComponent(params.order) +
+      (params.token ? '&token=' + encodeURIComponent(params.token) : '&sig=' + encodeURIComponent(params.sig));
+  }
   function verifyPayment(params) {
     if (verifyStarted) return;
     if (isPlaceholder()) {
@@ -3507,56 +3643,102 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
       return;
     }
     verifyStarted = true;
-    var statusUrl = apiUrl('/api/pay/status') + '?order=' + encodeURIComponent(params.order) +
-      (params.token ? '&token=' + encodeURIComponent(params.token) : '&sig=' + encodeURIComponent(params.sig));
-    var tries = 0;
-    function check() {
-      tries += 1;
-      if (tries === 1) showNotice('결제 확인 중입니다. 잠시만 기다려 주세요.', false);
-      fetch(statusUrl, {cache: 'no-store', credentials: 'omit'})
-        .then(function (response) {
-          return response.json().catch(function () { return {}; }).then(function (data) {
-            return {status: response.status, data: data};
-          });
-        })
-        .then(function (result) {
-          var data = result.data || {};
-          if (result.status === 403) {
-            showNotice('결제 확인 정보가 올바르지 않습니다.', true);
-            return true;
-          }
-          if (data.ok === true && data.status === 'paid') {
-            if (data.productId !== PRODUCT_ID) {
-              showNotice('이 결제는 이 페이지의 상품과 일치하지 않아 상세 풀이를 열 수 없습니다.', true);
-              return true;
-            }
-            window.__koPayVerifiedProduct = PRODUCT_ID;
-            try { sessionStorage.setItem(PAYCHECK_KEY, JSON.stringify({order: params.order, token: params.token || '', sig: params.sig || ''})); } catch (e) {}
-            scrubUrl();
-            var opened = false;
-            try { opened = openVerified(); } catch (e) { opened = false; }
-            if (opened) showNotice('결제가 확인되었습니다. 상세 풀이를 열었습니다.', false);
-            else showNotice('결제가 확인되었습니다. 입력하셨던 정보를 다시 넣고 미리보기를 눌러 주세요.', false);
-            return true;
-          }
-          if (data.status === 'canceled' || data.status === 'refunded' || data.status === 'partially_refunded' || data.status === 'failed') {
-            showNotice('결제가 완료되지 않았거나 취소되었습니다.', true);
-            return true;
-          }
-          if (tries < 10) return false;
-          showNotice('아직 결제 확인 중입니다. 잠시 후 이 페이지를 새로고침해 주세요.', false);
-          return true;
-        })
-        .catch(function () {
-          if (tries < 10) return false;
-          showNotice('결제 확인에 실패했습니다. 잠시 후 다시 시도해 주세요.', true);
-          return true;
-        })
-        .then(function (stop) {
-          if (!stop) setTimeout(check, 1500);
+    verifyParams = params;
+    verifyTries = 0;
+    verifyInFlight = false;
+    verifyAborted = false;
+    verifyDeadline = nowMs() + VERIFY_TIMEOUT_MS;
+    setVerifyPendingUI();
+    checkStatus();
+  }
+  function retryVerifyNow() {
+    if (verifyAborted || !verifyParams) return;
+    verifyDeadline = nowMs() + VERIFY_TIMEOUT_MS;
+    setVerifyPendingUI();
+    /* 이전 요청이 아직 안 끝났으면 무효화하고 즉시 다시 조회한다. */
+    if (verifyInFlight) { verifyInFlight = false; verifyGen += 1; }
+    checkStatus();
+  }
+  function exitVerifyNow() {
+    verifyAborted = true;
+    verifyParams = null;
+    try { if (verifyWatchdog) { clearTimeout(verifyWatchdog); verifyWatchdog = 0; } } catch (e) {}
+    hideVerifyOverlay();
+    try { clearPayStateOnExit(); } catch (e) {}
+    leaveToStart();
+  }
+  function scheduleNextCheck() {
+    if (verifyAborted) return;
+    if (nowMs() >= verifyDeadline) { setVerifySlowUI(); return; }
+    setTimeout(checkStatus, VERIFY_POLL_MS);
+  }
+  function checkStatus() {
+    if (verifyAborted || verifyInFlight || !verifyParams) return;
+    verifyInFlight = true;
+    verifyTries += 1;
+    var myGen = ++verifyGen;
+    if (vCount) vCount.textContent = '결제 확인 중… ' + verifyTries + '회';
+    var params = verifyParams;
+    /* 응답이 오지 않고 멈춘 경우(15초) 그 요청을 무효화하고 다시 조회한다 — 무한 대기 방지. */
+    try { if (verifyWatchdog) clearTimeout(verifyWatchdog); } catch (e) {}
+    verifyWatchdog = setTimeout(function () {
+      if (verifyAborted || myGen !== verifyGen) return;
+      verifyInFlight = false;
+      verifyGen += 1;
+      if (nowMs() >= verifyDeadline) { setVerifySlowUI(); return; }
+      checkStatus();
+    }, VERIFY_STALL_MS);
+    fetch(verifyStatusUrl(params), {cache: 'no-store', credentials: 'omit'})
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          return {status: response.status, data: data};
         });
-    }
-    check();
+      })
+      .then(function (result) {
+        if (myGen !== verifyGen) return;
+        verifyInFlight = false;
+        try { if (verifyWatchdog) { clearTimeout(verifyWatchdog); verifyWatchdog = 0; } } catch (e) {}
+        if (verifyAborted) return;
+        var data = result.data || {};
+        if (result.status === 403) {
+          verifyAborted = true;
+          hideVerifyOverlay();
+          showNotice('결제 확인 정보가 올바르지 않습니다.', true);
+          return;
+        }
+        if (data.ok === true && data.status === 'paid') {
+          if (data.productId !== PRODUCT_ID) {
+            verifyAborted = true;
+            hideVerifyOverlay();
+            showNotice('이 결제는 이 페이지의 상품과 일치하지 않아 상세 풀이를 열 수 없습니다.', true);
+            return;
+          }
+          verifyAborted = true;
+          window.__koPayVerifiedProduct = PRODUCT_ID;
+          try { sessionStorage.setItem(PAYCHECK_KEY, JSON.stringify({order: params.order, token: params.token || '', sig: params.sig || ''})); } catch (e) {}
+          scrubUrl();
+          hideVerifyOverlay();
+          var opened = false;
+          try { opened = openVerified(); } catch (e) { opened = false; }
+          if (opened) showNotice('결제가 확인되었습니다. 상세 풀이를 열었습니다.', false);
+          else showNotice('결제가 확인되었습니다. 입력하셨던 정보를 다시 넣고 미리보기를 눌러 주세요.', false);
+          return;
+        }
+        if (data.status === 'canceled' || data.status === 'refunded' || data.status === 'partially_refunded' || data.status === 'failed') {
+          verifyAborted = true;
+          hideVerifyOverlay();
+          showNotice('결제가 완료되지 않았거나 취소되었습니다.', true);
+          return;
+        }
+        scheduleNextCheck();
+      })
+      .catch(function () {
+        if (myGen !== verifyGen) return;
+        verifyInFlight = false;
+        try { if (verifyWatchdog) { clearTimeout(verifyWatchdog); verifyWatchdog = 0; } } catch (e) {}
+        if (verifyAborted) return;
+        scheduleNextCheck();
+      });
   }
 
   function boot() {
