@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>우리 부부, 어떤 결로 함께 갈까? | 부부운</title>
 <script>
-/* 결제 확인 전용 화면(v=20261227a): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
+/* 결제 확인 전용 화면(v=20261227b): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
 (function(){try{var s=String(location.search||'');if(/[?&]order=[^&]+/.test(s)&&/[?&](token|sig)=[^&]+/.test(s)){document.documentElement.setAttribute('data-kopay-verify','1');setTimeout(function(){try{document.documentElement.removeAttribute('data-kopay-verify');}catch(e){}},8000);}}catch(e){}})();
 </script>
 <style>
@@ -159,7 +159,7 @@ html[data-kopay-verify] body{visibility:hidden}
   .caution-area-title { font-size: 13px; font-weight: 800; color: #1d3154; margin: 10px 0 4px; }
 </style>
 </head>
-<body>
+<body data-saju-carry="pair" data-saju-lang="ko">
 
 <div class="wrap">
   <div class="header">
@@ -196,7 +196,7 @@ html[data-kopay-verify] body{visibility:hidden}
         </div>
         <div class="field">
           <label for="birthDateA">생년월일</label>
-          <input type="date" id="birthDateA" value="1994-01-01">
+          <input type="text" id="birthDateA" value="19940101" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
         </div>
       </div>
     </div>
@@ -227,7 +227,7 @@ html[data-kopay-verify] body{visibility:hidden}
         </div>
         <div class="field">
           <label for="birthDateB">생년월일</label>
-          <input type="date" id="birthDateB" value="1992-05-14">
+          <input type="text" id="birthDateB" value="19920514" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
         </div>
       </div>
     </div>
@@ -343,7 +343,7 @@ html[data-kopay-verify] body{visibility:hidden}
           ※ 입력 폼과 푸터를 제외한 부부운 기념 PDF가 생성되어 다운로드됩니다. 사파리·크롬·인앱 브라우저에서 저장이 번거로운 경우 외부 브라우저 열기 또는 다운로드 목록을 확인해 주세요.
         </div>
       
-<a href="start.html?v=20261227a" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="start.html?v=20261227b" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </div>
     </div>
 
@@ -517,6 +517,7 @@ html[data-kopay-verify] body{visibility:hidden}
   </div>
 </div>
 
+<script src="saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];
@@ -4200,7 +4201,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   }
 
   /* 결제 확인 화면 「처음으로 나가기」: 결제 대기 상태를 정리하고 start.html?country=ko 로 보낸다. */
-  var START_VERSION = '20261227a';
+  var START_VERSION = '20261227b';
   function startUrl() {
     var p = String((location && location.pathname) || '');
     var m = /\/saju-pg\/(.*)$/.exec(p);
@@ -4229,7 +4230,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     } catch (e) {}
     try { window.__koPayVerifiedProduct = null; } catch (e) {}
   }
-  /* ── 결제 확인 전용 화면 (v=20261227a) ─────────────────────────────
+  /* ── 결제 확인 전용 화면 (v=20261227b) ─────────────────────────────
      결제 복귀(?paid=1&order=…&token=…) 직후부터 확인이 끝날 때까지 입력 화면 대신 이 화면만 보여 준다.
      확인이 끝나면(paid) 새로고침 없이 상세 풀이를 자동으로 연다.
      확인이 오래 걸리면(45초) 입력값은 그대로 둔 채 「다시 확인」 버튼을 보여 준다. */

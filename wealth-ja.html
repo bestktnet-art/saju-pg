@@ -130,7 +130,7 @@
   .tip-list li { margin-bottom: 6px; line-height: 1.75; }
 </style>
 </head>
-<body>
+<body data-saju-carry="single" data-saju-lang="ja">
 
 <div class="wrap">
   <div class="header">
@@ -165,7 +165,7 @@
       </div>
       <div class="field">
         <label for="birthDate">生年月日</label>
-        <input type="date" id="birthDate">
+        <input type="text" id="birthDate" value="" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
       </div>
     </div>
     <div class="helper-note">※ ニックネームだけで大丈夫です。本名はお聞きしません。1〜2月の初め（立春前）に生まれた方は、暦の年として前年の干支が適用されます。満17歳以上の方のみご利用いただけます（17歳未満の方はご利用いただけません）。</div>
@@ -309,6 +309,7 @@
   </div>
 </div>
 
+<script src="saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   "use strict";

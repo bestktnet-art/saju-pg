@@ -157,7 +157,7 @@
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="single" data-saju-lang="en">
 
 <div class="wrap">
   <div class="header">
@@ -191,7 +191,7 @@
       </div>
       <div class="field">
         <label for="birthDate">Date of birth</label>
-        <input type="date" id="birthDate" value="">
+        <input type="text" id="birthDate" value="" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
       </div>
     </div>
     <div class="helper-note">
@@ -454,6 +454,7 @@
   </div>
 </div>
 
+<script src="saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   // Home feng shui reading engine prototype (for testing)

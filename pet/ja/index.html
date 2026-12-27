@@ -122,7 +122,7 @@
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="pet" data-saju-lang="ja">
 
 <div class="wrap">
   <div class="header">
@@ -185,7 +185,7 @@
         </div>
         <div class="field">
           <label for="ownerBirthDate">飼い主 生年月日</label>
-          <input type="date" id="ownerBirthDate" value="1994-01-01">
+          <input type="text" id="ownerBirthDate" value="19940101" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
         </div>
       </div>
     </div>
@@ -335,6 +335,7 @@
   </div>
 </div>
 
+<script src="../../saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   const WEEKDAY_JP = ["日", "月", "火", "水", "木", "金", "土"];

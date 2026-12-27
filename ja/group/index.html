@@ -126,7 +126,7 @@
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="group" data-saju-lang="ja">
 
 <div class="wrap">
   <div class="header">
@@ -291,6 +291,7 @@
   </div>
 </div>
 
+<script src="../../saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   const MIN_MEMBERS = 3;
@@ -2998,6 +2999,7 @@
 
   window.addEventListener("DOMContentLoaded", function () {
     syncPriceUI();
+    try { if (window.__sajuProfileApplyGroup) window.__sajuProfileApplyGroup(rosterState); } catch (e) {}
     renderRosterCards();
     clearDetailedDOM();
 

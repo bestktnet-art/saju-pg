@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>내게 맞는 집은 어디일까? | 주거지 풍수 풀이</title>
 <script>
-/* 결제 확인 전용 화면(v=20261227a): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
+/* 결제 확인 전용 화면(v=20261227b): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
 (function(){try{var s=String(location.search||'');if(/[?&]order=[^&]+/.test(s)&&/[?&](token|sig)=[^&]+/.test(s)){document.documentElement.setAttribute('data-kopay-verify','1');setTimeout(function(){try{document.documentElement.removeAttribute('data-kopay-verify');}catch(e){}},8000);}}catch(e){}})();
 </script>
 <style>
@@ -168,7 +168,7 @@ html[data-kopay-verify] body{visibility:hidden}
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="single" data-saju-lang="ko">
 
 <div class="wrap">
   <div class="header">
@@ -202,7 +202,7 @@ html[data-kopay-verify] body{visibility:hidden}
       </div>
       <div class="field">
         <label for="birthDate">생년월일</label>
-        <input type="date" id="birthDate" value="">
+        <input type="text" id="birthDate" value="" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
       </div>
     </div>
     <div class="helper-note">
@@ -400,7 +400,7 @@ html[data-kopay-verify] body{visibility:hidden}
           ※ 입력 폼과 푸터를 제외한 결과 기념 PDF(.pdf)가 생성되어 저장됩니다. 사파리·크롬·인앱 브라우저에서 다운로드가 차단될 경우 브라우저 메뉴의 다운로드 목록 또는 외부 브라우저 열기를 이용해 주세요.
         </div>
       
-<a href="../start.html?v=20261227a" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a href="../start.html?v=20261227b" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </div>
     </div>
 
@@ -574,6 +574,7 @@ html[data-kopay-verify] body{visibility:hidden}
   </div>
 </div>
 
+<script src="../saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   // 풍수지리 풀이 엔진 프로토타입 (테스트용)
@@ -3393,7 +3394,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   }
 
   /* 결제 확인 화면 「처음으로 나가기」: 결제 대기 상태를 정리하고 start.html?country=ko 로 보낸다. */
-  var START_VERSION = '20261227a';
+  var START_VERSION = '20261227b';
   function startUrl() {
     var p = String((location && location.pathname) || '');
     var m = /\/saju-pg\/(.*)$/.exec(p);
@@ -3422,7 +3423,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     } catch (e) {}
     try { window.__koPayVerifiedProduct = null; } catch (e) {}
   }
-  /* ── 결제 확인 전용 화면 (v=20261227a) ─────────────────────────────
+  /* ── 결제 확인 전용 화면 (v=20261227b) ─────────────────────────────
      결제 복귀(?paid=1&order=…&token=…) 직후부터 확인이 끝날 때까지 입력 화면 대신 이 화면만 보여 준다.
      확인이 끝나면(paid) 새로고침 없이 상세 풀이를 자동으로 연다.
      확인이 오래 걸리면(45초) 입력값은 그대로 둔 채 「다시 확인」 버튼을 보여 준다. */

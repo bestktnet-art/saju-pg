@@ -145,7 +145,7 @@
 </style>
 
 </head>
-<body>
+<body data-saju-carry="single" data-saju-lang="en">
 
 <div class="wrap">
   <div class="header">
@@ -180,7 +180,7 @@
       </div>
       <div class="field">
         <label for="birthDate">Birth Date</label>
-        <input type="date" id="birthDate">
+        <input type="text" id="birthDate" value="" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
       </div>
     </div>
     <div class="helper-note">A nickname is all you need — no real name. Births from January to early February (before the start of spring) take the previous year's zodiac sign. Detailed readings are restricted for users under age 17.</div>
@@ -330,6 +330,7 @@
   </div>
 </div>
 
+<script src="../../saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   "use strict";

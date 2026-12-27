@@ -67,7 +67,7 @@
   .btn-confirm-pay { flex: 2; padding: 12px; background: #e63956; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
 </style>
 </head>
-<body>
+<body data-saju-carry="none" data-saju-lang="ko">
 
 <div class="wrap">
   <div class="header">
@@ -95,7 +95,7 @@
     <div class="row-2">
       <div class="field">
         <label>양력 생년월일</label>
-        <input type="date" id="birthDate" value="1993-10-14">
+        <input type="text" id="birthDate" value="19931014" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
       </div>
       <div class="field">
         <label>태어난 시간</label>
@@ -180,6 +180,7 @@
   </div>
 </div>
 
+<script src="saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   const CHEONGAN = ["갑(甲)", "을(乙)", "병(丙)", "정(丁)", "무(戊)", "기(己)", "경(庚)", "신(辛)", "임(壬)", "계(癸)"];

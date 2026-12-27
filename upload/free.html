@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <title>사주이모 무료 한줄운세</title>
 <script>
-/* 결제 확인 전용 화면(v=20261227a): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
+/* 결제 확인 전용 화면(v=20261227b): 결제 복귀(?paid=1&order=…&token=…) 직후 확인이 끝날 때까지 입력 화면을 먼저 보여 주지 않는다. */
 (function(){try{var s=String(location.search||'');if(/[?&]order=[^&]+/.test(s)&&/[?&](token|sig)=[^&]+/.test(s)){document.documentElement.setAttribute('data-kopay-verify','1');setTimeout(function(){try{document.documentElement.removeAttribute('data-kopay-verify');}catch(e){}},8000);}}catch(e){}})();
 </script>
 <style>
@@ -84,7 +84,7 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <a class="ext" id="koPayExtLink" href="#" target="_blank" rel="noopener noreferrer" role="button">결제창 열기</a>
 <a class="chrome" id="koPayChromeLink" href="#" role="button">외부 브라우저(Chrome)로 열기</a>
 </div>
-<a class="exit" id="freeExitBtn" href="../start.html?country=ko&v=20261227a" role="button">종료</a>
+<a class="exit" id="freeExitBtn" href="../start.html?country=ko&v=20261227b" role="button">종료</a>
 </section>
 
 <section id="detail" style="display:none;background:#fbf4e8;border:1px solid #e8d9bf;border-radius:16px;padding:20px;margin-top:20px;line-height:1.8">
@@ -92,8 +92,8 @@ small{display:block;color:#9a8a76;margin-top:22px;line-height:1.6}
 <div id="detailBody"></div>
 
 <p id="detailCtaNote" style="margin:24px 0 0;font-size:16px">19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.</p>
-<a id="detailCta" href="../ko-menu/ko/menu.html?v=20261227a" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
-<a href="../start.html?country=ko&v=20261227a" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
+<a id="detailCta" href="../ko-menu/ko/menu.html?v=20261227b" style="display:block;text-align:center;background:#8a5a12;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">19,900원 상세풀이 보기</a>
+<a href="../start.html?country=ko&v=20261227b" style="display:block;text-align:center;background:#284679;color:#fff;font-size:20px;font-weight:800;padding:18px 12px;border-radius:14px;text-decoration:none;margin-top:24px">종료</a>
 </section>
 <small>전통 명리를 바탕으로 한 참고용 풀이입니다. 의료·법률·투자 판단을 대신하지 않습니다. 17세 이상만 이용하실 수 있습니다.</small>
 </main>
@@ -297,6 +297,7 @@ function show(){
   var rec={name:name,birth:birth,cal:isLunar?'lunar':'solar',leap:isLunar?document.getElementById('leap').checked:false,concern:concern,stem:s,age:age,convText:convText};
   window._sajuFree=rec;
   try{localStorage.setItem('sajuFree',JSON.stringify(rec));}catch(e){}
+  try{var __pd=parseBirth(digits);var __ymd=('0000'+__pd.y).slice(-4)+('0'+__pd.m).slice(-2)+('0'+__pd.d).slice(-2);var __op=null;try{__op=JSON.parse(localStorage.getItem('sajuProfile')||'null');}catch(e2){}var __pr={v:1,name:name,birthYmd:__ymd,birthDate:__ymd.slice(0,4)+'-'+__ymd.slice(4,6)+'-'+__ymd.slice(6,8),cal:rec.cal,leap:!!rec.leap,updatedAt:Date.now()};if(__op&&(__op.gender==='M'||__op.gender==='F'||__op.gender==='N'))__pr.gender=__op.gender;localStorage.setItem('sajuProfile',JSON.stringify(__pr));}catch(e){}
 }
 
 var DETAIL={
@@ -321,7 +322,7 @@ function openDetail(){
   var ctaPaths={reunion:'index.html',love:'love/',money:'money/',work:'career-ko.html',decision:'decision-ko.html',pet:'pet/',group:'korea/group/'};
   var ctaConcern=lineConcern;
   var ctaBase=(location.pathname.indexOf('/upload/')>=0)?'../':'';
-  document.getElementById('detailCta').href=ctaBase+(ctaPaths[ctaConcern]||'ko-menu/ko/menu.html')+'?v=20261227a';
+  document.getElementById('detailCta').href=ctaBase+(ctaPaths[ctaConcern]||'ko-menu/ko/menu.html')+'?v=20261227b';
   var ctaNotes={reunion:'19,900원 상세풀이에서는 연락 시기, 추천 문구, 피해야 할 행동까지 자세히 풀어드립니다.',love:'19,900원 상세풀이에서는 인연이 다가오는 시기, 끌리는 상대의 특징, 다가갈 때와 기다릴 때까지 자세히 풀어드립니다.',money:'19,900원 상세풀이에서는 돈이 모이는 방식, 주의할 소비 패턴, 시기별 재물 흐름까지 자세히 풀어드립니다.',work:'19,900원 상세풀이에서는 이직 시기, 상사·동료 관계, 인정받는 시기까지 자세히 풀어드립니다.',decision:'19,900원 상세풀이에서는 GO/STOP 결론, 이유, 좋은 시기까지 자세히 풀어드립니다.',pet:'19,900원 상세풀이에서는 반려견의 성향, 환경·놀이 처방, 주인과의 궁합까지 자세히 풀어드립니다.',group:'19,900원 상세풀이에서는 모임 조화 점수, 멤버별 스타일, 실천 습관까지 자세히 풀어드립니다.'};
   document.getElementById('detailCtaNote').textContent=ctaNotes[ctaConcern]||'19,900원 상세풀이에서는 고민 하나를 생년월일 전체로 자세히 풀어드립니다. 보시고 판단하세요.';
   document.getElementById('detail').style.display='block';
@@ -354,7 +355,7 @@ function restoreAndOpen(clearPaidFlag){
   var c=q.get('concern');if(c==='mind')c='decision';
   if(c&&LINES[c]){document.getElementById('concern').value=c;return;}
   if(q.get('paid')==='1'||q.get('order')||q.get('token')||q.get('sig')||q.get('PayerID')||q.get('paymentId')||q.get('ba_token'))return;
-  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261227a');
+  location.replace((location.pathname.indexOf('/upload/')>=0?'../':'')+'start.html?country=ko&v=20261227b');
 })();
 </script><script>
 const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
@@ -372,7 +373,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
   /* 결제 취소·닫기 뒤 자동 재오픈 차단: PayApp으로 떠날 때 표시를 남기고, 확정 결제 없이 이 화면에 돌아오면
      결제창을 다시 열지 않고 운세 종류 화면(start.html?country=ko)으로 보낸다. 결제창은 결제 버튼 클릭 때만 열린다. */
   var PAYTRY_KEY = 'sajuPayTry_' + PRODUCT_ID;
-  var START_VERSION = '20261227a';
+  var START_VERSION = '20261227b';
   /* 결제 대기 상태 완전 초기화: 이 패턴에 걸리는 sessionStorage/localStorage 키는 전부 지운다.
      sajuFree*(본인 입력값)와 서버가 paid로 확인해 준 뒤의 결제 확인 기록(PAYCHECK_KEY)만 예외다. */
   var PAY_KEY_RE = /pay|payapp|paypal|pending|order|checkout|sajuPay|sajuPaid|returnurl|lastPay|payTry/i;
@@ -729,7 +730,7 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     return false;
   }
 
-  /* ── 결제 확인 전용 화면 (v=20261227a) ─────────────────────────────
+  /* ── 결제 확인 전용 화면 (v=20261227b) ─────────────────────────────
      결제 복귀(?paid=1&order=…&token=…) 직후부터 확인이 끝날 때까지 입력 화면 대신 이 화면만 보여 준다.
      확인이 끝나면(paid) 새로고침 없이 상세 풀이를 자동으로 연다.
      확인이 오래 걸리면(45초) 입력값은 그대로 둔 채 「다시 확인」 버튼을 보여 준다. */
@@ -959,5 +960,5 @@ const PAYAPP_API_BASE = 'https://bytebean-payapp-server.bytebean.workers.dev';
     else boot();
   }
 })();
-</script></body>
+</script><script>(function(){try{var p=JSON.parse(localStorage.getItem('sajuProfile')||'null');if(!p||!p.name||!p.birthYmd)return;var n=document.getElementById('name'),b=document.getElementById('birth');if(n&&!n.value)n.value=p.name;if(b&&!b.value)b.value=p.birthYmd;if(p.cal==='lunar'){var r=document.querySelector('input[name="cal"][value="lunar"]');if(r){r.checked=true;if(typeof calChanged==='function')calChanged();}}if(p.leap){var l=document.getElementById('leap');if(l)l.checked=true;}}catch(e){}})();</script></body>
 </html>

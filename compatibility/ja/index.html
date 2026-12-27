@@ -127,7 +127,7 @@
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="pair" data-saju-lang="ja">
 
 <div class="wrap">
   <div class="header">
@@ -164,7 +164,7 @@
         </div>
         <div class="field">
           <label for="birthDateA">生年月日</label>
-          <input type="date" id="birthDateA" value="1994-01-01">
+          <input type="text" id="birthDateA" value="19940101" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
         </div>
       </div>
     </div>
@@ -195,7 +195,7 @@
         </div>
         <div class="field">
           <label for="birthDateB">生年月日</label>
-          <input type="date" id="birthDateB" value="1992-05-14">
+          <input type="text" id="birthDateB" value="19920514" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
         </div>
       </div>
     </div>
@@ -354,6 +354,7 @@
   </div>
 </div>
 
+<script src="../../saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   const JIKKAN = ["甲（きのえ）", "乙（きのと）", "丙（ひのえ）", "丁（ひのと）", "戊（つちのえ）", "己（つちのと）", "庚（かのえ）", "辛（かのと）", "壬（みずのえ）", "癸（みずのと）"];

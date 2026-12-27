@@ -114,7 +114,7 @@
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="single" data-saju-lang="ja">
 
 <div class="wrap">
   <div class="header">
@@ -148,7 +148,7 @@
       </div>
       <div class="field">
         <label for="birthDate">生年月日</label>
-        <input type="date" id="birthDate" value="1994-01-01">
+        <input type="text" id="birthDate" value="19940101" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
       </div>
     </div>
     <div class="helper-note">※ 立春・旧正月前生まれの方は暦年基準で前年の干支が適用され、17歳未満（男女とも）は詳細鑑定の対象外です。</div>
@@ -280,6 +280,7 @@
   </div>
 </div>
 
+<script src="../../saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
   const CHEONGAN_KR = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
@@ -1217,7 +1218,7 @@
     const raw = String(dateStr || "").trim();
     if (!raw) return "生年月日を入力してください。";
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-    if (!m) return "生年月日の形式が正しくありません。年-月-日（例: 1990-02-22）の形式で入力してください。";
+    if (!m) return "生年月日を8桁の数字（例: 19621101）で入力してください。";
     const y = Number(m[1]);
     const mo = Number(m[2]);
     const da = Number(m[3]);

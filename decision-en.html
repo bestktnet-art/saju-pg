@@ -136,7 +136,7 @@
   }
 </style>
 </head>
-<body>
+<body data-saju-carry="single" data-saju-lang="en">
 
 <div class="wrap">
   <div class="header">
@@ -246,7 +246,7 @@
       <div class="row-2">
         <div class="field">
           <label for="birthDate">Birth Date</label>
-          <input type="date" id="birthDate" value="">
+          <input type="text" id="birthDate" value="" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="bday" placeholder="19621101" data-ymd="1">
         </div>
       </div>
       <div class="helper-note">Detailed decision readings are available for ages 17 and over.</div>
@@ -385,6 +385,7 @@
   </div>
 </div>
 
+<script src="saju-profile.js?v=20261227b"></script>
 <script>
 (function () {
 
@@ -2925,7 +2926,7 @@
     const raw = String(dateStr || "").trim();
     if (!raw) return "Please enter a valid birth date before previewing.";
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-    if (!m) return "Please enter the birth date as year-month-day (for example, 1990-02-22).";
+    if (!m) return "Please enter an 8-digit birth date (e.g. 19621101).";
     const y = Number(m[1]);
     const mo = Number(m[2]);
     const da = Number(m[3]);
